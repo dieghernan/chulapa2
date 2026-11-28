@@ -3,6 +3,7 @@ layout: default
 title: A guide to Madrid's covered markets
 subtitle: Where to start and what to try
 header_type: post
+header_img: /test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg
 published: false
 categories: [guides]
 tags: [madrid, markets, food]

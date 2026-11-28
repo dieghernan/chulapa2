@@ -31,6 +31,7 @@ Set these in `_config.yml`.
 | `lang` | `en-US` | Site language for `<html lang>` and translated dates. `locale` is read when `lang` is unset. | chulapa |
 | `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | chulapa |
 | `twitter_site` | | Adds `via` to the "Share on X" link. | chulapa |
+| `words_per_minute` | `200` | Reading speed for the reading time in the tag and category clouds. | chulapa |
 
 When `author.name` is unset, the author card and footer use the GitHub owner
 name, and the footer then falls back to `title`.
@@ -85,7 +86,8 @@ Set these per page, or for many pages with Jekyll's
 
 | Key | Values | Effect | Status |
 | --- | --- | --- | --- |
-| `layout` | `default`, `minimal` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. | chulapa |
+| `layout` | `default`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. | chulapa |
+| `include_collection` | Comma-separated collection names | Limits a cloud to those collections. Without it, the cloud covers every collection and shows each entry's collection. | chulapa |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
@@ -162,4 +164,5 @@ the reason and any replacement, and record the change in the
 
 | Key | Reason | Replacement |
 | --- | --- | --- |
+| `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
 | `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |

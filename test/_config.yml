@@ -34,6 +34,6 @@ defaults:
   - scope:
       path: test/_posts
     values:
-      cloudtag_url: /test/tags
-      cloudcategory_url: /test/categories
+      cloudtag_url: /test/tags/
+      cloudcategory_url: /test/categories/
       permalink: /test/posts/:title/

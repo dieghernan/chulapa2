@@ -29,14 +29,14 @@ test("links categories and tags to their cloud sections as Chulapa did", async (
   await page.goto(post("plaza-mayor"));
   const categories = page.getByRole("list", { name: "Categories" }).getByRole("link");
   await expect(categories).toHaveText(["test", "Plaza Mayor"]);
-  await expect(categories.nth(1)).toHaveAttribute("href", /\/chulapa2\/test\/categories#Plaza%2520Mayor$/);
+  await expect(categories.nth(1)).toHaveAttribute("href", /\/chulapa2\/test\/categories\/#Plaza%2520Mayor$/);
   await expect(categories.first()).toHaveAttribute("rel", "tag");
 
   const tags = page.getByRole("list", { name: "Tags" }).getByRole("link");
-  await expect(tags).toHaveText(["100% local", "tags"]);
-  await expect(tags.first()).toHaveAttribute("href", /\/test\/tags#100%2525%2520local$/);
+  await expect(tags).toHaveText(["100% local", "tags", "city walks"]);
+  await expect(tags.first()).toHaveAttribute("href", /\/test\/tags\/#100%2525%2520local$/);
   // A label equal to the field name gets a leading % so it cannot clash with the cloud.
-  await expect(tags.nth(1)).toHaveAttribute("href", /\/test\/tags#%25tags$/);
+  await expect(tags.nth(1)).toHaveAttribute("href", /\/test\/tags\/#%25tags$/);
 
   // Without cloudtag_url the tags are plain badges.
   await page.goto("test/article/sink/");

@@ -1,0 +1,73 @@
+{%- comment -%}
+  Tag or category cloud, as in chulapa: buttons sized by how many documents
+  use each label, then a section per label listing those documents, newest
+  first. Rendered by components/collection-documents.html with
+  field='tags' or field='categories'.
+{%- endcomment -%}
+{%- if include.field == 'categories' -%}
+  {%- assign cloud_theme = 'secondary' -%}
+  {%- assign cloud_icon = 'bi-folder2-open' -%}
+  {%- assign cloud_kind = 'category' -%}
+  {%- assign cloud_name = 'Categories' -%}
+{%- else -%}
+  {%- assign cloud_theme = 'primary' -%}
+  {%- assign cloud_icon = 'bi-tag-fill' -%}
+  {%- assign cloud_kind = 'tag' -%}
+  {%- assign cloud_name = 'Tags' -%}
+{%- endif -%}
+{%- assign cloud_docs = alldocs | sort: 'date' | reverse -%}
+{%- assign cloud_groups = cloud_docs | map: include.field | compact | where_exp: 'label', 'label != empty' | group_by_exp: 'label', 'label' -%}
+{%- assign cloud_sizes = cloud_groups | map: 'size' | uniq | sort | reverse -%}
+{%- assign cloud_labels = '' | split: ',' -%}
+{%- assign cloud_counts = '' | split: ',' -%}
+{%- for size in cloud_sizes -%}
+  {%- for group in cloud_groups -%}
+    {%- if group.size == size -%}
+      {%- assign cloud_labels = cloud_labels | push: group.name -%}
+      {%- assign cloud_counts = cloud_counts | push: size -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign cloud_mid = cloud_counts.first | plus: cloud_counts.last | divided_by: 2 -%}
+{%- assign cloud_fragment_ids = '' | split: ',' -%}
+{%- for label in cloud_labels -%}
+  {%- include snippets/cloud-fragment.html label=label field=include.field -%}
+  {%- assign cloud_fragment_ids = cloud_fragment_ids | push: cloud_fragment_id -%}
+{%- endfor -%}
+{%- assign words_per_minute = site.words_per_minute | default: 200 -%}
+{%- if cloud_labels.size > 0 %}
+<nav class="d-flex flex-wrap gap-2 pt-12" id="{{ include.field }}" aria-label="{{ cloud_name }}">
+  {%- for label in cloud_labels %}
+  {%- assign cloud_fragment_id = cloud_fragment_ids[forloop.index0] %}
+  {%- assign cloud_size = cloud_counts[forloop.index0] | minus: cloud_mid | times: 0.025 | plus: 1 %}
+  <a class="btn-solid theme-{{ cloud_theme }}" href="#{{ cloud_fragment_id | url_encode | escape }}" style="--bs-btn-font-size: clamp(0.8rem, {{ cloud_size }}rem, 1.2rem)">
+    <i class="bi {{ cloud_icon }}" aria-hidden="true"></i>{{ label | escape }}<span class="badge theme-{{ cloud_theme }}">{{ cloud_counts[forloop.index0] }}</span>
+  </a>
+  {%- endfor %}
+</nav>
+{%- assign cloud_legacy_ids = '' | split: ',' %}
+{%- for label in cloud_labels %}
+{%- assign cloud_fragment_id = cloud_fragment_ids[forloop.index0] %}
+{%- assign cloud_count = cloud_counts[forloop.index0] %}
+<section class="chulapa-cloud{{ cloud_kind }} pt-12" id="{{ cloud_fragment_id | escape }}">
+  {%- comment -%} chulapa used hyphens for spaces in older fragments; keep them where they are unique. {%- endcomment %}
+  {%- assign cloud_legacy_id = label | replace: ' ', '-' %}
+  {%- unless cloud_legacy_id == include.field or cloud_fragment_ids contains cloud_legacy_id or cloud_legacy_ids contains cloud_legacy_id %}
+  <span id="{{ cloud_legacy_id | escape }}"></span>
+  {%- assign cloud_legacy_ids = cloud_legacy_ids | push: cloud_legacy_id %}
+  {%- endunless %}
+  <div class="d-flex align-items-center gap-2 border-bottom mb-4">
+    <h2 class="fs-lg my-0"><i class="bi {{ cloud_icon }} me-2" aria-hidden="true"></i>{{ label | escape }}</h2>
+    <span class="badge theme-{{ cloud_theme }}">{{ cloud_count }}</span>
+  </div>
+  {%- for document in cloud_docs %}
+  {%- if document[include.field] contains label %}
+  {% include components/cloud-entry.html document=document showcol=showcol words_per_minute=words_per_minute %}
+  {%- endif %}
+  {%- endfor %}
+  <div class="text-end">
+    <a class="btn-icon" href="#{{ include.field }}" aria-label="Back to the {{ cloud_name | downcase }}"><i class="bi bi-chevron-up" aria-hidden="true"></i></a>
+  </div>
+</section>
+{%- endfor %}
+{%- endif -%}

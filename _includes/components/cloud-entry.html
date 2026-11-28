@@ -1,0 +1,35 @@
+{%- comment -%}
+  One document in a cloud section, as in chulapa: title, subtitle, date,
+  reading time, collection and an optional thumbnail from header_img.
+  {% include components/cloud-entry.html document=document showcol=true words_per_minute=200 %}
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign entry = include.document -%}
+{%- assign entry_words = entry.content | strip_html | number_of_words -%}
+{%- assign entry_minutes = entry_words | divided_by: include.words_per_minute -%}
+{%- assign entry_image = entry.header_img | strip -%}
+{%- assign entry_title = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+<article class="chulapa-cloud-entry row g-3 mb-4">
+    <div class="col">
+      <h3 class="fs-md mb-1"><a href="{{ entry.url | absolute_url | escape }}">{{ entry_title }}</a></h3>
+      {%- if entry.subtitle %}
+      <p class="mb-1">{{ entry.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- endif %}
+      <p class="small d-flex flex-wrap align-items-center gap-2 mb-0">
+        {%- if entry.date and entry.show_date != false %}
+        {%- assign entry_date = entry.date | date: '%B %d, %Y' %}
+        <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=entry_date lang=page_language %}</time></span>
+        {%- endif %}
+        <span><i class="bi bi-clock me-1" aria-hidden="true"></i>{% if entry_minutes < 1 %}&lt; 1’{% else %}{{ entry_minutes }}’{% endif %}<span class="visually-hidden"> reading time</span></span>
+        {%- if include.showcol %}
+        <span class="badge border">{{ entry.collection }}</span>
+        {%- endif %}
+      </p>
+    </div>
+    {%- unless entry_image == empty %}
+    <a class="col-2 position-relative" href="{{ entry.url | absolute_url | escape }}" tabindex="-1" aria-hidden="true">
+      <img class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-3" src="{{ entry_image | absolute_url | escape }}" alt="" loading="lazy">
+    </a>
+    {%- endunless %}
+  </article>
+{%- comment -%} The caller indents the first line. {%- endcomment -%}
