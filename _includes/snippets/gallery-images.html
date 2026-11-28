@@ -1,0 +1,26 @@
+{%- comment -%}
+  Sets gallery_images, the image URLs for snippets/masonry.html and
+  snippets/carousel.html, from chulapa's parameters:
+  - internal: the image_col value given to static files with front matter
+    defaults, sorted by index_sort (default modified_time), newest first
+    unless index_sort_asc.
+  - external: a comma-separated list of image URLs.
+  - random shuffles the images when the site is built; index_items limits
+    them (default 100).
+{%- endcomment -%}
+{%- assign gallery_images = nil -%}
+{%- if include.internal -%}
+  {%- assign gallery_sort = include.index_sort | default: 'modified_time' -%}
+  {%- assign gallery_files = site.static_files | where: 'image_col', include.internal | sort: gallery_sort -%}
+  {%- unless include.index_sort_asc -%}{%- assign gallery_files = gallery_files | reverse -%}{%- endunless -%}
+  {%- assign gallery_images = gallery_files | map: 'path' -%}
+{%- elsif include.external -%}
+  {%- assign gallery_images = include.external | strip_newlines | replace: ' ', '' | split: ',' -%}
+{%- endif -%}
+{%- if gallery_images.size > 0 -%}
+  {%- if include.random -%}{%- assign gallery_images = gallery_images | sample: gallery_images.size -%}{%- endif -%}
+  {%- assign gallery_limit = include.index_items | default: 100 -%}
+  {%- assign gallery_images = gallery_images | slice: 0, gallery_limit -%}
+{%- else -%}
+  {%- assign gallery_images = nil -%}
+{%- endif -%}

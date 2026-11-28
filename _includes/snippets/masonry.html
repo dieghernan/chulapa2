@@ -1,0 +1,15 @@
+{%- comment -%}
+  Public include kept from chulapa: a masonry gallery in CSS columns.
+  {% include snippets/masonry.html internal="gallery" %}
+  {% include snippets/masonry.html external="https://…/a.jpg, https://…/b.jpg" %}
+  See snippets/gallery-images.html for the parameters. photoswipe waits for
+  the optional behaviors audit and has no effect yet.
+{%- endcomment -%}
+{%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
+{%- if gallery_images -%}
+<div class="chulapa-masonry my-5">
+  {%- for image in gallery_images %}
+  <img class="d-block w-100 rounded-5" src="{{ image | absolute_url | escape }}" alt="Gallery image {{ forloop.index }}" loading="lazy">
+  {%- endfor %}
+</div>
+{%- endif -%}

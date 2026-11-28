@@ -1,0 +1,28 @@
+---
+layout: default
+title: Gallery snippets
+subtitle: Masonry and carousel with light and dark photos of Madrid
+header_type: base
+permalink: /test/snippets/gallery/
+published: false
+---
+
+Photos from the [chulapa2 collection on Unsplash](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2).
+The external images load from the Unsplash CDN, and the internal ones are
+the fixtures under `test/_fixtures`.
+
+## Masonry, external
+
+{% include snippets/masonry.html external="https://images.unsplash.com/photo-1458909760068-5a3e1baf59c6?w=800&q=80&fm=jpg, https://images.unsplash.com/photo-1741353171152-5a9cfc05e094?w=800&q=80&fm=jpg, https://images.unsplash.com/photo-1654712780549-23e9cd6d96f8?w=800&q=80&fm=jpg, https://images.unsplash.com/photo-1574556462575-eb106a5865a0?w=800&q=80&fm=jpg, https://images.unsplash.com/photo-1790458080857-f8cd8772c439?w=800&q=80&fm=jpg, https://images.unsplash.com/photo-1581614915522-8a73eee6f752?w=800&q=80&fm=jpg" %}
+
+## Masonry, internal
+
+{% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
+
+## Carousel, external
+
+{% include snippets/carousel.html external="https://images.unsplash.com/photo-1768988799508-50401910c300?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1711052251313-5eafe9c9b192?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1773731914131-9a1b29fda396?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1592304367067-f2cac632764a?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1683369327811-e8d44aa54058?w=1600&q=80&fm=jpg" controls=true indicators=true %}
+
+## Carousel, internal
+
+{% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true interval=4000 %}

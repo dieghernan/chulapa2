@@ -52,6 +52,13 @@ These settings and front matter keys behave as in chulapa:
   instead of a preview that loads YouTube on activation, so `nolazy` and
   `video_res` have no effect. The video metadata parameters wait for the
   metadata audit.
+- The `snippets/masonry.html` and `snippets/carousel.html` includes, with
+  `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
+  `index_items` and, for the carousel, `interval`, `controls` and
+  `indicators`. The carousel uses Bootstrap's own, with images at a shared
+  height and their own width, the active one centered. It plays on load and always
+  shows a play and pause button below the images. `photoswipe` has no
+  effect until the optional behaviors audit.
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.

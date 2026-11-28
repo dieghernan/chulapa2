@@ -37,3 +37,8 @@ defaults:
       cloudtag_url: /test/tags/
       cloudcategory_url: /test/categories/
       permalink: /test/posts/:title/
+  # Photos for the internal gallery snippets.
+  - scope:
+      path: test/_fixtures
+    values:
+      image_col: madrid
