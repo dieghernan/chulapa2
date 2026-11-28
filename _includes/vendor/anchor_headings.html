@@ -69,6 +69,15 @@
       {% continue %}
     {% endif %}
 
+    {% comment %}
+      chulapa2 changes to v1.0.13 (dieghernan/chulapa2#30), as in chulapa:
+      - Reset the ID for each node so a heading without an ID does not reuse
+        the previous heading's permalink.
+      - Rebuild headings without added whitespace or a space before the
+        anchor, so headings without a permalink keep their original text.
+    {% endcomment %}
+    {% assign html_id = false %}
+
     {% assign nextChar = node | replace: '"', '' | strip | slice: 0, 1 %}
     {% assign headerLevel = nextChar | times: 1 %}
 
@@ -141,25 +150,9 @@
 
       {% capture anchor %}<a {{ anchor }}>{{ include.anchorBody | replace: '%heading%', escaped_header | default: '' }}</a>{% endcapture %}
 
-      <!-- In order to prevent adding extra space after a heading, we'll let the 'anchor' value contain it -->
-      {% if beforeHeading %}
-        {% capture anchor %}{{ anchor }} {% endcapture %}
-      {% else %}
-        {% capture anchor %} {{ anchor }}{% endcapture %}
-      {% endif %}
     {% endif %}
 
-    {% capture new_heading %}
-<h{{ _hAttrToStrip }}
-  {{ include.bodyPrefix }}
-  {% if beforeHeading %}
-    {{ anchor }}{{ header }}
-  {% else %}
-    {{ header }}{{ anchor }}
-  {% endif %}
-  {{ include.bodySuffix }}
-</h{{ headerLevel }}>
-    {% endcapture %}
+    {% capture new_heading %}<h{{ _hAttrToStrip }}{{ include.bodyPrefix }}{% if beforeHeading %}{{ anchor }}{{ header }}{% else %}{{ header }}{{ anchor }}{% endif %}{{ include.bodySuffix }}</h{{ headerLevel }}>{% endcapture %}
 
     <!--
     If we have content after the `</hX>` tag, then we'll want to append that here so we don't lost any content.

@@ -172,6 +172,17 @@ test("adds a permalink to each content heading, shown on hover and focus", async
   await expect(page.locator("#chulapa-toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
 });
 
+test("leaves headings without an id unchanged", async ({ page }) => {
+  await page.goto("test/article/toc/");
+  // An HTML heading without an id after one with an id gets no permalink (#30).
+  const heading = page.locator("main h2").filter({ hasText: "An HTML heading without an id" });
+  await expect(heading.locator(".chulapa-heading-anchor")).toHaveCount(0);
+  // Headings keep their original text, without added whitespace.
+  expect(await heading.evaluate((element) => element.innerHTML)).toBe("An HTML heading without an id");
+  const anchored = page.locator('main h2[id="getting-there"]');
+  expect(await anchored.evaluate((element) => element.firstChild.textContent)).toBe("Getting there");
+});
+
 // Dark mode with the generated palette, and the GitDev skin, at Bootstrap's sm, md and lg breakpoints.
 for (const [label, path, dark] of [["dark mode", "test/dual/test/article/toc/", true], ["GitDev", "test/gitdev/test/article/toc/", false]]) {
   for (const width of [576, 768, 1024]) {

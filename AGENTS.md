@@ -59,7 +59,11 @@ Custom CSS, Sass and JavaScript must address a concrete requirement that cannot 
 ### Vendor dependencies and skins
 
 - Treat `vendor` and other vendored third-party files as read-only. Put
-  chulapa2 customizations in project-owned files.
+  chulapa2 customizations in project-owned files. The one exception is
+  `_includes/vendor/anchor_headings.html`, which carries a marked bug fix
+  from [issue #30](https://github.com/dieghernan/chulapa2/issues/30), as
+  chulapa's copy does. Keep the change block and reapply it when updating
+  the include.
 - Skins can override Bootstrap 6 colors, typography, spacing, component
   styling, borders, and corner radii. Apply these overrides through the
   theming APIs and project-owned CSS.

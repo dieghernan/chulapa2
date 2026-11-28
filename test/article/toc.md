@@ -44,3 +44,7 @@ The market stalls open early, and the shared tables fill before noon. Visitors w
 {: .no_toc}
 
 The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. 
+
+<h2>An HTML heading without an id</h2>
+
+The permalink include must not reuse the previous heading's link here.
