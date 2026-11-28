@@ -48,3 +48,16 @@ test("leaves the mobile drawer menu intact across resizes", async ({ page }) => 
   await page.setViewportSize({ width: 1024, height: 700 });
   await expect(page.getByRole("button", { name: "More" })).toBeVisible();
 });
+
+test("leaves the menu wrapper out of the layout while the overflow is off", async ({ page }) => {
+  // Between navbar.js wrapping the list and the overflow starting, and in the
+  // drawer, the list keeps its own alignment, as before the wrapper existed.
+  await page.setViewportSize({ width: 576, height: 700 });
+  await page.goto(page_url);
+  const display = () => page.locator("#primary-menu .navbar-nav").evaluate((list) => getComputedStyle(list.parentElement).display);
+  await expect.poll(display).toBe("contents");
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await expect.poll(display).toBe("flex");
+  await page.setViewportSize({ width: 576, height: 700 });
+  await expect.poll(display).toBe("contents");
+});

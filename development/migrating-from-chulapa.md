@@ -36,9 +36,8 @@ These settings and front matter keys behave as in chulapa:
   `<main>`, aligned with the article. Random articles are still picked when
   the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
   and categories show as badges without links.
-- The `cloudtag` and `cloudcategory` layouts, their `cloudtag2` and
-  `cloudcategory2` aliases, `include_collection`, `words_per_minute` and the
-  `components/collection-documents.html` include. Cloud links keep chulapa's
+- The `cloudtag` and `cloudcategory` layouts, `include_collection`,
+  `words_per_minute` and the `components/collection-documents.html` include. Cloud links keep chulapa's
   fragments, including the older hyphenated ones where they are unique.
   The cloud no longer emits Schema.org JSON-LD or Microformats2, which the
   metadata audit will decide.
@@ -55,6 +54,9 @@ See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
 
 ## Retired features
 
+- The deprecated `cloudtag2` and `cloudcategory2` layouts. Change them to
+  `layout: cloudtag` or `layout: cloudcategory`. Otherwise the page renders
+  without any layout.
 - HTML minification and the `compress` layout. chulapa2 emits readable
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. See the

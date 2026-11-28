@@ -59,7 +59,7 @@ test("keeps chulapa's fragments, including the older hyphenated ones", async ({ 
   await expect(page.locator('section[id="100%25%20local"]')).toBeInViewport();
 });
 
-test("builds the category cloud over every collection through the legacy alias", async ({ page }) => {
+test("builds the category cloud over every collection", async ({ page }) => {
   await page.goto("test/categories/");
   const buttons = page.getByRole("navigation", { name: "Categories" }).getByRole("link");
   await expect(buttons.first()).toHaveText("test5");

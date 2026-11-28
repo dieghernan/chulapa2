@@ -86,7 +86,7 @@ Set these per page, or for many pages with Jekyll's
 
 | Key | Values | Effect | Status |
 | --- | --- | --- | --- |
-| `layout` | `default`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. `cloudtag2` and `cloudcategory2` remain as aliases. | chulapa |
+| `layout` | `default`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. | chulapa |
 | `include_collection` | Comma-separated collection names | Limits a cloud to those collections. Without it, the cloud covers every collection and shows each entry's collection. | chulapa |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |
@@ -164,4 +164,5 @@ the reason and any replacement, and record the change in the
 
 | Key | Reason | Replacement |
 | --- | --- | --- |
+| `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
 | `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |
