@@ -132,6 +132,9 @@ const sinkTargets = {
   "toc-subsection": (page) => page.locator("#chulapa-toc").getByRole("link", { name: "The tables", exact: true }),
   "kramdown-toc": (page) => page.locator("#markdown-toc a").first(),
   "content-link": (page) => page.locator("main article").getByRole("link", { name: "the shared tables" }),
+  // Bootstrap colors these with the tertiary gray, --bs-fg-3.
+  "blockquote-footer": (page) => page.locator(".blockquote-footer"),
+  "figure-caption": (page) => page.locator(".figure-caption"),
   "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
   "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
 };

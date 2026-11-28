@@ -42,9 +42,11 @@ edge. The author card sits to the left from `lg` and above the article on
 smaller screens. The breadcrumb uses Bootstrap 6's native component with
 `px-0` links in the primary foreground color and no hover background, so it
 reads as Chulapa's inline links and aligns with the dates. Bootstrap's
-tertiary text color for breadcrumb links fell below 4.5:1 in Butterfly Dim,
-Deeply and Twitter Dim, and its light-mode link color does too without a
-skin. Share links and author links keep the text color
+tertiary text color for breadcrumb links fell below 4.5:1 on Deeply's
+breadcrumb surface, and its light-mode link color does too without a skin.
+Butterfly Dim and Twitter Dim define their own `--bs-fg-3`, mixed from their
+text and background, because Bootstrap's gray fell below 4.5:1 on their
+backgrounds for captions, quote footers and other tertiary text. Share links and author links keep the text color
 until hovered. Dates keep Chulapa's lower-case format, and `<s>` marks the
 publication date when `last_modified_at` is set. Share and author icons use
 Bootstrap Icons, without Chulapa's square brand variants. The author avatar
