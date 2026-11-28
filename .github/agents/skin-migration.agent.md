@@ -23,3 +23,7 @@ configuration. Update it with a fast-forward pull before reading it.
    renderings using the [test guide](../../test/README.md).
 6. Record measured contrast exceptions, intentional differences, and open
    work in the migration guide. Keep the skin migration issue current.
+7. When a change adds, extends or retires a `_config.yml` setting or front
+   matter key, update the [configuration reference](../../development/configuration.md)
+   and its Status column. List retired chulapa keys with the reason and any
+   replacement.
