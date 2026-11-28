@@ -77,6 +77,18 @@ These custom properties can be set in `vars` or in CSS:
 The [theming reference](theming.md#skin-settings) describes each skin
 setting, the tokens accepted in `vars` and the legacy `vars` names.
 
+### Custom files
+
+Add these files to the site to extend every page built on `minimal`, such as
+`default`. They need no configuration.
+
+| File | Content | Output | Status |
+| --- | --- | --- | --- |
+| `_includes/custom/custom_head_before_css.html` | HTML | Inside `<head>`, before the stylesheets. | chulapa |
+| `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. | chulapa |
+| `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. | chulapa |
+| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheets. Sass compiles with Dart Sass. | chulapa |
+
 ## Page front matter
 
 Set these per page, or for many pages with Jekyll's

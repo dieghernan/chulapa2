@@ -1,0 +1,30 @@
+require "jekyll"
+
+# Build one page with the chulapa hooks and custom.scss that a site would add.
+# The fixtures live in test/_hooks, which the main build ignores.
+root = File.expand_path("..", __dir__)
+hooks = File.join(root, "test", "_hooks")
+
+config = Jekyll.configuration(
+  "config" => %w[_config.yml test/_config.yml].map { |file| File.join(root, file) },
+  "source" => root,
+  "destination" => File.join(root, "_site_test", "test", "hooks"),
+  "baseurl" => "/chulapa2/test/hooks",
+  # scripts/preview-test.mjs passes the URL for the configured test port.
+  "url" => ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173"),
+  "unpublished" => true,
+  "quiet" => true
+)
+site = Jekyll::Site.new(config)
+# A site's own _includes take precedence over the theme's.
+site_includes = File.join(hooks, "_includes")
+theme_includes = site.includes_load_paths
+site.define_singleton_method(:includes_load_paths) { [site_includes, *theme_includes] }
+site.read
+site.pages.select! { |page| page.path == "test/markdown.md" || page.path.start_with?("assets/") }
+site.pages << Jekyll::Page.new(site, hooks, "assets/css", "custom.scss")
+site.static_files.select! { |file| file.relative_path.start_with?("/assets/") }
+site.posts.docs.clear
+site.render
+site.cleanup
+site.write
