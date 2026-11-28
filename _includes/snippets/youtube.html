@@ -1,0 +1,5 @@
+{%- comment -%}
+  Public include kept from chulapa: a YouTube player, the same as
+  {% include snippets/video.html provider="youtube" id="..." %}
+{%- endcomment -%}
+{%- include snippets/video.html provider='youtube' id=include.id name=include.name -%}

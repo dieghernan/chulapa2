@@ -1,0 +1,47 @@
+{%- comment -%}
+  Public include kept from chulapa: a responsive video player.
+  {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
+  {% include snippets/video.html fileurl="/assets/video/sample.mp4" name="Sample" %}
+  fileurl takes precedence over provider, which accepts youtube, vimeo,
+  dailymotion, google-drive and bilibili. Players load lazily; nolazy and
+  video_res are accepted for compatibility and have no effect. Video metadata
+  parameters wait for the metadata audit. An incomplete embed renders nothing.
+{%- endcomment -%}
+{%- assign video_file = include.fileurl | strip -%}
+{%- assign video_id = include.id | strip -%}
+{%- assign video_url = nil -%}
+{%- if include.fileurl -%}
+  {%- unless video_file == empty -%}{%- assign video_url = video_file | absolute_url -%}{%- endunless -%}
+{%- elsif video_id != empty -%}
+  {%- assign video_key = video_id | url_encode -%}
+  {%- case include.provider -%}
+    {%- when 'youtube' -%}
+      {%- assign video_url = 'https://www.youtube-nocookie.com/embed/' | append: video_key -%}
+      {%- assign video_provider = 'YouTube' -%}
+    {%- when 'vimeo' -%}
+      {%- assign video_url = 'https://player.vimeo.com/video/' | append: video_key | append: '?dnt=true' -%}
+      {%- assign video_provider = 'Vimeo' -%}
+    {%- when 'dailymotion' -%}
+      {%- assign video_url = 'https://www.dailymotion.com/embed/video/' | append: video_key -%}
+      {%- assign video_provider = 'Dailymotion' -%}
+    {%- when 'google-drive' -%}
+      {%- assign video_url = 'https://drive.google.com/file/d/' | append: video_key | append: '/preview' -%}
+      {%- assign video_provider = 'Google Drive' -%}
+    {%- when 'bilibili' -%}
+      {%- assign video_url = 'https://player.bilibili.com/player.html?bvid=' | append: video_key | append: '&page=1&as_wide=1&high_quality=1&danmaku=0' -%}
+      {%- assign video_provider = 'Bilibili' -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- if video_url -%}
+  {%- if include.fileurl -%}
+    {%- assign video_name = include.name | strip | default: 'Video' -%}
+<video class="d-block w-100 ratio-16x9 rounded-5 my-5" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
+  <a href="{{ video_url | escape }}">{{ video_name | escape }}</a>
+</video>
+  {%- else -%}
+    {%- assign video_default_name = 'Video from ' | append: video_provider -%}
+    {%- assign video_name = include.name | strip | default: video_default_name -%}
+<iframe class="d-block w-100 ratio-16x9 rounded-5 border-0 my-5" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+  {%- endif -%}
+{%- endif -%}

@@ -47,6 +47,11 @@ These settings and front matter keys behave as in chulapa:
   with Dart Sass. Dart Sass deprecates `@import` and the global color
   functions, so prefer `@use` and module functions such as
   `color.adjust()`. A plain `assets/css/custom.css` also works.
+- The `snippets/video.html`, `snippets/youtube.html` and
+  `snippets/spotify.html` includes. Video players now load as lazy iframes
+  instead of a preview that loads YouTube on activation, so `nolazy` and
+  `video_res` have no effect. The video metadata parameters wait for the
+  metadata audit.
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
