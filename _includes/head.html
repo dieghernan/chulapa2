@@ -9,12 +9,24 @@
 {%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or content contains 'chulapa-heading-anchor' or content contains 'class="bi ' -%}
   {%- assign load_icons = true -%}
 {%- endif -%}
+{%- comment -%} chulapa's public hooks and custom stylesheet, written directly or compiled from custom.scss. {%- endcomment -%}
+{%- capture custom_head_before_css -%}{% include custom/custom_head_before_css.html %}{%- endcapture -%}
+{%- capture custom_head -%}{% include custom/custom_head.html %}{%- endcapture -%}
+{%- assign custom_head_before_css = custom_head_before_css | strip -%}
+{%- assign custom_head = custom_head | strip -%}
+{%- assign custom_stylesheet = site.pages | where: 'url', '/assets/css/custom.css' | first -%}
+{%- unless custom_stylesheet -%}
+  {%- assign custom_stylesheet = site.static_files | where: 'relative_path', '/assets/css/custom.css' | first -%}
+{%- endunless -%}
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if document_page_title != empty and document_page_title != document_site_title %}{{ document_page_title | escape_once }} · {% endif %}{{ document_site_title | escape_once }}</title>
     {%- if show_color_mode_selector %}
     <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>
+    {%- endif %}
+    {%- if custom_head_before_css != '' %}
+    {{ custom_head_before_css }}
     {%- endif %}
     <link rel="stylesheet" href="{{ bootstrap_dist }}/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
@@ -30,4 +42,10 @@
     <link rel="stylesheet" href="{{ '/assets/css/highlighter.css' | absolute_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/callouts.css' | absolute_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/layout.css' | absolute_url }}">
+    {%- if custom_stylesheet %}
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | absolute_url }}">
+    {%- endif %}
+    {%- if custom_head != '' %}
+    {{ custom_head }}
+    {%- endif %}
   </head>{%- comment -%} The caller indents the first line and ends the last one. {%- endcomment -%}

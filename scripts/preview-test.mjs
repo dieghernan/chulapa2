@@ -37,5 +37,6 @@ for (const [configs, path, flags] of builds) {
     "--baseurl", `/chulapa2${path}`, "--destination", `_site_test${path}`]);
 }
 run(["exec", "ruby", "scripts/build-skin-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url });
+run(["exec", "ruby", "scripts/build-hook-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url });
 run(["exec", "jekyll", "serve", "--skip-initial-build", "--no-watch", "--host", "127.0.0.1",
   "--port", port, "--baseurl", "/chulapa2", "--destination", "_site_test"]);

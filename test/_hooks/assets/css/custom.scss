@@ -1,0 +1,14 @@
+---
+---
+// Dart Sass features: a variable, nesting and a module function.
+@use "sass:color";
+
+$hook-outline: #285d70;
+
+main {
+  outline-color: color.adjust($hook-outline, $lightness: -10%);
+
+  p {
+    letter-spacing: 0.01em;
+  }
+}

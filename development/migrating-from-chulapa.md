@@ -37,10 +37,16 @@ These settings and front matter keys behave as in chulapa:
   the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
   and categories show as badges without links.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
-  `words_per_minute` and the `components/collection-documents.html` include. Cloud links keep chulapa's
-  fragments, including the older hyphenated ones where they are unique.
-  The cloud no longer emits Schema.org JSON-LD or Microformats2, which the
-  metadata audit will decide.
+  `words_per_minute` and the `components/collection-documents.html`
+  include. Cloud links keep chulapa's fragments, including the older
+  hyphenated ones where they are unique. The cloud no longer emits
+  Schema.org JSON-LD or Microformats2, which the metadata audit will
+  decide.
+- The `custom_head_before_css`, `custom_head` and `custom_bottomscripts`
+  hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
+  with Dart Sass. Dart Sass deprecates `@import` and the global color
+  functions, so prefer `@use` and module functions such as
+  `color.adjust()`. A plain `assets/css/custom.css` also works.
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
