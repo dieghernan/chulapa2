@@ -40,7 +40,10 @@ const drawer = document.getElementById("primary-menu");
 const menu = drawer?.querySelector(".navbar-nav");
 if (bundle && menu) {
   const { NavOverflow } = await import(bundle.src);
+  // Until the overflow runs, the wrapper takes no part in the layout, so the
+  // list keeps its own alignment classes.
   const wrapper = document.createElement("div");
+  wrapper.className = "d-contents";
   menu.before(wrapper);
   wrapper.append(menu);
 
@@ -62,6 +65,7 @@ if (bundle && menu) {
       '<div class="menu nav-overflow-menu"></div>';
     if (colorMode) colorMode.before(toggleItem);
     else menu.append(toggleItem);
+    wrapper.classList.remove("d-contents");
     NavOverflow.getOrCreateInstance(wrapper);
   };
   const disable = () => {
@@ -70,6 +74,7 @@ if (bundle && menu) {
     toggleItem = null;
     menu.classList.remove("nav");
     wrapper.classList.remove("nav-overflow", "nav-overflow-initialized");
+    wrapper.classList.add("d-contents");
   };
 
   new ResizeObserver(() => {
