@@ -299,17 +299,20 @@
 
 /* Chulapa's previous and next links take the body background and text at
    rest, and the primary theme colors, without Bootstrap's darker shade, on
-   hover and press. */
+   hover and press. Skins can set the --chulapa-post-nav-* colors, as Deeply
+   and GitDev Dark do. */
 .chulapa-post-nav .btn-solid {
+  --_post-nav-hover-bg: var(--chulapa-post-nav-hover-bg, var(--bs-theme-bg));
+  --_post-nav-hover-color: var(--chulapa-post-nav-hover-color, var(--bs-theme-contrast));
   --bs-btn-bg: transparent;
   --bs-btn-border-color: transparent;
-  --bs-btn-color: var(--bs-fg-body);
-  --bs-btn-hover-bg: var(--bs-theme-bg);
-  --bs-btn-hover-border-color: var(--bs-theme-bg);
-  --bs-btn-hover-color: var(--bs-theme-contrast);
-  --bs-btn-active-bg: var(--bs-theme-bg);
-  --bs-btn-active-border-color: var(--bs-theme-bg);
-  --bs-btn-active-color: var(--bs-theme-contrast);
+  --bs-btn-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
+  --bs-btn-hover-bg: var(--_post-nav-hover-bg);
+  --bs-btn-hover-border-color: var(--_post-nav-hover-bg);
+  --bs-btn-hover-color: var(--_post-nav-hover-color);
+  --bs-btn-active-bg: var(--_post-nav-hover-bg);
+  --bs-btn-active-border-color: var(--_post-nav-hover-bg);
+  --bs-btn-active-color: var(--_post-nav-hover-color);
 }
 
 /* As in Chulapa, only the outer corner of each link is rounded. */

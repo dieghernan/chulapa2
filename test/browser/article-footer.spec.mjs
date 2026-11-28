@@ -48,6 +48,27 @@ test("highlights previous and next with the exact primary on hover, as Chulapa d
   expect(Number.parseFloat(await previous.evaluate((link) => getComputedStyle(link).borderTopLeftRadius))).toBeGreaterThan(0);
 });
 
+test("keeps Deeply's primary links and GitDev Dark's white highlight", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const link = () => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first();
+  const token = (name) => page.evaluate((property) => {
+    const probe = document.createElement("span");
+    probe.style.color = `var(${property})`;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, name);
+
+  await page.goto("test/skins/deeply/test/posts/opening-hours/");
+  await expect(link()).toHaveCSS("color", await token("--bs-primary-fg"));
+
+  await page.goto("test/skins/gitdev-dark/test/posts/opening-hours/");
+  await link().hover();
+  await expect(link()).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(link()).toHaveCSS("color", await token("--bs-primary-base"));
+});
+
 test("links categories and tags to their cloud sections as Chulapa did", async ({ page }) => {
   await page.goto(post("plaza-mayor"));
   const categories = page.getByRole("list", { name: "Categories" }).getByRole("link");
