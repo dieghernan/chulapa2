@@ -4,7 +4,7 @@ root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
 preview_path = "/chulapa2/test/skins"
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md]
 
 skins.each do |skin|
   config = Jekyll.configuration(

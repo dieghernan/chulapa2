@@ -304,3 +304,9 @@
   --bs-btn-border-color: transparent;
   --bs-btn-color: var(--bs-fg-body);
 }
+
+/* Chulapa's cloud entries keep their titles in the text color until hovered. */
+.chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}

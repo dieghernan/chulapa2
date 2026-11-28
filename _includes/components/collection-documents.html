@@ -1,0 +1,22 @@
+{%- comment -%}
+  Public include kept from chulapa. Collects the documents of the collections
+  in the page's include_collection, a comma-separated list, or of every
+  collection, and renders them with the include named in renderer:
+  {% include components/collection-documents.html renderer='components/cloud.html' field='tags' %}
+  Sets alldocs, and showcol when the list spans more than one collection.
+{%- endcomment -%}
+{%- assign collection_names = page.include_collection | split: ',' -%}
+{%- if collection_names.size > 0 -%}
+  {%- assign alldocs = '' | split: ',' -%}
+  {%- for collection_name in collection_names -%}
+    {%- assign collection_label = collection_name | strip -%}
+    {%- assign collection_docs = site.documents | where: 'collection', collection_label -%}
+    {%- assign alldocs = alldocs | concat: collection_docs -%}
+  {%- endfor -%}
+  {%- assign showcol = false -%}
+  {%- if collection_names.size > 1 -%}{%- assign showcol = true -%}{%- endif -%}
+{%- else -%}
+  {%- assign alldocs = site.documents -%}
+  {%- assign showcol = true -%}
+{%- endif -%}
+{%- include {{ include.renderer }} field=include.field -%}

@@ -36,6 +36,12 @@ These settings and front matter keys behave as in chulapa:
   `<main>`, aligned with the article. Random articles are still picked when
   the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
   and categories show as badges without links.
+- The `cloudtag` and `cloudcategory` layouts, their `cloudtag2` and
+  `cloudcategory2` aliases, `include_collection`, `words_per_minute` and the
+  `components/collection-documents.html` include. Cloud links keep chulapa's
+  fragments, including the older hyphenated ones where they are unique.
+  The cloud no longer emits Schema.org JSON-LD or Microformats2, which the
+  metadata audit will decide.
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
@@ -116,7 +122,6 @@ Set them through `vars` or the custom properties in the
 ## Not available yet
 
 - The other chulapa layouts, such as `archive`, `landingpage` and `search`.
-- The tag and category cloud pages, which the footer badges link to.
 - The `citation` block, "How to cite this post".
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its

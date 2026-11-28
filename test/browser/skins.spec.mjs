@@ -141,6 +141,14 @@ const sinkTargets = {
   "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
 };
 const callouts = ["note", "tip", "important", "warning", "caution"];
+// The tag cloud's buttons, section headings and entries.
+const cloudTargets = {
+  "cloud-button": (page) => page.getByRole("navigation", { name: "Tags" }).getByRole("link").first(),
+  "cloud-count": (page) => page.locator("section.chulapa-cloudtag .badge").first(),
+  "cloud-entry-title": (page) => page.locator(".chulapa-cloud-entry h3 a").first(),
+  "cloud-entry-meta": (page) => page.locator(".chulapa-cloud-entry time").first(),
+  "cloud-top-link": (page) => page.getByRole("link", { name: "Back to the tags" }).first(),
+};
 // The article footer options, on a post with a neighbour on each side.
 const footerTargets = {
   "post-nav-link": (page) => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first(),
@@ -161,6 +169,8 @@ function sinkExceptions(skin) {
     if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
     // The previous and next links take the primary button colors except at rest.
     if (name === "solid-primary" && state !== "normal") inherited[`${state}/post-nav-link/${metric}`] = ratio;
+    // The tag cloud buttons are solid primary buttons.
+    if (name === "solid-primary") inherited[`${state}/cloud-button/${metric}`] = ratio;
     if (name === "footer-attribution") {
       inherited[`${state}/footer-icon-link/${metric}`] = ratio;
       inherited[`${state}/footer-icon-fallback/${metric}`] = ratio;
@@ -189,6 +199,13 @@ for (const [skin] of catalog) {
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} footer overflow`).toBe(true);
       await audit(page, `${skin} article footer at ${width}px`, sinkExceptions(skin));
+
+      await page.goto(`test/skins/${skin}/test/tags/`);
+      for (const [name, locate] of Object.entries(cloudTargets)) {
+        await locate(page).evaluate((element, label) => { element.dataset.contrast = label; }, name);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} cloud overflow`).toBe(true);
+      await audit(page, `${skin} tag cloud at ${width}px`, sinkExceptions(skin));
     }
 
     // The side table of contents takes the skin's navbar surface and stays readable.

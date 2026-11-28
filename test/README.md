@@ -41,6 +41,7 @@ after changing sources or configuration.
 | [Article header options](http://127.0.0.1:4173/chulapa2/test/article/full/) and [in Spanish](http://127.0.0.1:4173/chulapa2/test/article/es/) | Breadcrumb, translated dates, share links, page and site authors, and icon fallbacks. |
 | [Tables of contents](http://127.0.0.1:4173/chulapa2/test/article/toc/) | In-page index, Kramdown index, side drawer and section highlighting. |
 | [Article footer](http://127.0.0.1:4173/chulapa2/test/posts/opening-hours/) and [cloud link encoding](http://127.0.0.1:4173/chulapa2/test/posts/plaza-mayor/) | Previous and next posts, categories, tags, related and random articles from `test/_posts`. |
+| [Tag cloud](http://127.0.0.1:4173/chulapa2/test/tags/) and [category cloud](http://127.0.0.1:4173/chulapa2/test/categories/) | Buttons sized by use, sections per label, encoded and legacy fragments, and the `cloudcategory2` alias. |
 | [Long navbar menu](http://127.0.0.1:4173/chulapa2/test/navbar-overflow/test/article/toc/) | Trailing items move into the More menu on the expanded navbar. |
 | [Chulapa components sink](http://127.0.0.1:4173/chulapa2/test/skins/focal/test/article/sink/) | Every rebuilt Chulapa component in each skin, audited for contrast in all states. |
 
