@@ -187,3 +187,60 @@
 .chulapa-breadcrumb .breadcrumb {
   --bs-breadcrumb-link-hover-bg: transparent;
 }
+
+/* Chulapa's tables of contents: show_toc, show_sidetoc and Kramdown's {:toc}. */
+.chulapa-toc {
+  --bs-nav-link-color: var(--bs-fg-body);
+  --bs-nav-link-hover-color: var(--bs-link-hover-color);
+}
+
+.chulapa-toc > .nav > .nav-item > .nav-link,
+#markdown-toc > li > a {
+  font-weight: var(--bs-font-weight-bold);
+}
+
+.chulapa-toc .nav .nav .nav-link,
+#markdown-toc ul {
+  font-size: 0.9em;
+}
+
+#markdown-toc {
+  padding: 1rem 1.5rem;
+  border-radius: var(--bs-radius-5);
+  background-color: var(--bs-bg-1);
+  list-style: none;
+}
+
+#markdown-toc ul {
+  padding-inline-start: 1.5rem;
+  list-style: none;
+}
+
+#markdown-toc a {
+  color: var(--bs-fg-body);
+  text-decoration: none;
+}
+
+#markdown-toc a:hover {
+  color: var(--bs-link-hover-color);
+}
+
+/* As in Chulapa, the side table of contents opens from a translucent tab at the left edge. */
+.chulapa-sidetoc-toggle {
+  inset-block-end: 3rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  opacity: 0.6;
+}
+
+.chulapa-sidetoc-toggle:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+#sidetoc .nav-link.active {
+  text-decoration: underline;
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.2em;
+}

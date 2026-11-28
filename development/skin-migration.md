@@ -48,6 +48,14 @@ Bootstrap Icons, without Chulapa's square brand variants. The author avatar
 uses Bootstrap's `avatar-xl` (4rem) instead of Chulapa's `8vmax`, and
 `.chulapa-author` keeps its links in the text color until hovered.
 
+Both tables of contents use the vendored jekyll-toc 1.2.0 include, unchanged
+from Chulapa, so they work without JavaScript. `show_toc` renders a shaded
+box above the article with bold sections and smaller subsections, and
+Kramdown's `{:toc}` index shares that look. `show_sidetoc` opens a Bootstrap 6
+drawer from a translucent tab at the left edge, inside `.chulapa-navbar` so it
+takes the skin's navbar colors. Bootstrap's ScrollSpy replaces Chulapa's
+script to mark the current section, and following an entry closes the drawer.
+
 The article column does not use Bootstrap 6's `.prose`. `.prose` is a flex
 column, so inline content that Markdown or an include leaves at the top
 level, such as text next to an image, splits into separate rows. The article

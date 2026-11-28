@@ -1,0 +1,23 @@
+{%- comment -%}
+  Chulapa's side table of contents, rebuilt on Bootstrap 6's drawer. The
+  caller passes the generated list as include.toc. The wrapper gives the
+  drawer the skin's navbar colors, as in Chulapa.
+{%- endcomment -%}
+<div class="chulapa-navbar chulapa-sidetoc">
+    <button class="btn-solid theme-primary chulapa-sidetoc-toggle position-fixed start-0 z-fixed" type="button"
+            data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc"
+            aria-label="Open the table of contents" title="Table of contents">
+      <i class="bi bi-list-ul" aria-hidden="true"></i>
+    </button>
+    <dialog class="drawer drawer-start" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+      <div class="drawer-header">
+        <h2 class="drawer-title fs-lg" id="chulapa-sidetoc-title">{{ page.title | markdownify | strip_html | strip | escape_once }}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+      </div>
+      <div class="drawer-body">
+        <nav id="sidetoc" aria-label="Table of contents">
+          {{ include.toc }}
+        </nav>
+      </div>
+    </dialog>
+  </div>{%- comment -%} The caller indents the first line and ends the last one. {%- endcomment -%}

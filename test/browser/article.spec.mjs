@@ -89,3 +89,60 @@ test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) =
   await first.hover();
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
+
+const tocEntries = ["Opening hours", "Weekdays", "Weekends", "Food stalls", "Tapas", "Getting there"];
+
+test("renders the in-page table of contents and highlights the visible section", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/article/toc/");
+  const toc = page.getByRole("navigation", { name: "Table of contents" });
+  // h_max: 3 drops the h4, and no_toc headings stay out, as with jekyll-toc in Chulapa.
+  await expect(toc.getByRole("link")).toHaveText(tocEntries);
+  await expect(toc.getByRole("link", { name: "Opening hours" })).toHaveCSS("font-weight", "700");
+  await expect(toc.getByRole("link", { name: "Weekdays" })).not.toHaveCSS("font-weight", "700");
+  expect((await readContrast(toc.getByRole("link", { name: "Food stalls" }))).text).toBeGreaterThanOrEqual(4.5);
+
+  await toc.getByRole("link", { name: "Food stalls" }).click();
+  await expect(page).toHaveURL(/#food-stalls$/);
+  await expect(toc.locator(".nav-link.active")).toHaveText("Food stalls");
+
+  // Kramdown's {:toc} index shares the look.
+  const kramdown = page.locator("#markdown-toc");
+  await expect(kramdown).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(kramdown).toHaveCSS("list-style-type", "none");
+});
+
+for (const width of [390, 1280]) {
+  test(`opens the side table of contents in a drawer at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("test/article/toc/");
+    const toggle = page.getByRole("button", { name: "Open the table of contents" });
+    await expect(toggle).toBeVisible();
+    const box = await toggle.boundingBox();
+    expect(box.x).toBe(0);
+    expect(box.width).toBeGreaterThanOrEqual(44);
+
+    await toggle.click();
+    const drawer = page.getByRole("dialog", { name: "A guide to the market" });
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole("link")).toHaveText(tocEntries);
+
+    // A link closes the drawer and moves to its section.
+    await drawer.getByRole("link", { name: "Tapas" }).click();
+    await expect(drawer).toBeHidden();
+    await expect(page).toHaveURL(/#tapas$/);
+    await expect(page.locator("#sidetoc .nav-link.active")).toHaveText("Tapas");
+
+    await toggle.click();
+    await expect(drawer).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+}
+
+test("omits the tables of contents when the options are off", async ({ page }) => {
+  await page.goto("test/article/full/");
+  await expect(page.getByRole("navigation", { name: "Table of contents" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open the table of contents" })).toHaveCount(0);
+});

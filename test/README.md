@@ -39,6 +39,7 @@ after changing sources or configuration.
 | [Hero with a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/hero-photo/) and [without a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/hero/) | Overlay contrast, project links, and the active skin's surface in GitDev and GitDev Dark. |
 | [Splash with a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/splash-photo/) and [without a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/splash/) | Full-screen hero with larger type and the same skin colors. |
 | [Article header options](http://127.0.0.1:4173/chulapa2/test/article/full/) and [in Spanish](http://127.0.0.1:4173/chulapa2/test/article/es/) | Breadcrumb, translated dates, share links, page and site authors, and icon fallbacks. |
+| [Tables of contents](http://127.0.0.1:4173/chulapa2/test/article/toc/) | In-page index, Kramdown index, side drawer and section highlighting. |
 
 Use the [Unsplash Madrid collection](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2)
 or the [Pexels Madrid collection](https://www.pexels.com/es-es/collections/chulapa2-56djped/)

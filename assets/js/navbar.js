@@ -5,10 +5,12 @@ if (header) {
   }).observe(header);
 }
 
-const drawer = document.getElementById("primary-menu");
-const closeButton = drawer?.querySelector('[data-bs-dismiss="drawer"]');
+// Close a drawer before following a link to a section of the same page, such
+// as a menu item or a side table of contents entry.
+for (const drawer of document.querySelectorAll("dialog.drawer")) {
+  const closeButton = drawer.querySelector('[data-bs-dismiss="drawer"]');
+  if (!closeButton) continue;
 
-if (closeButton) {
   drawer.addEventListener("click", (event) => {
     if (!drawer.open || event.defaultPrevented || event.button !== 0 ||
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
