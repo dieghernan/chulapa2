@@ -317,6 +317,15 @@ Check off verified work, link the relevant pull requests, and update the
 remaining checklist as the scope changes. Record local validation separately
 from merging or publishing.
 
+Track problems found in the other projects during the migration in their own
+issues. Fix chulapa2's own code, but leave the other project's code unchanged:
+
+- chulapa issues, such as bugs, contrast failures or documentation debt, go
+  in [dieghernan/chulapa#235](https://github.com/dieghernan/chulapa/issues/235).
+  Add a checkbox item with the file, the measured result and a suggested fix.
+- Bootstrap 6 issues go in [issue #24](https://github.com/dieghernan/chulapa2/issues/24),
+  with the version, how to reproduce it and any local workaround.
+
 ### Phase 1 — Technical foundation
 
 - Consult the [Bootstrap 6 documentation index](https://getbootstrap.com/llms.txt)

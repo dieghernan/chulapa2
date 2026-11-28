@@ -13,6 +13,11 @@ for the checklist by skin family.
 Use the [migration agent](../.github/agents/skin-migration.agent.md) for the
 workflow and the [test guide](../test/README.md) for verification.
 
+When a migration finds a problem in chulapa itself, such as a contrast
+failure, fix chulapa2 and add the chulapa problem as a checkbox item to
+[dieghernan/chulapa#235](https://github.com/dieghernan/chulapa/issues/235).
+Bootstrap 6 problems go in [issue #24](https://github.com/dieghernan/chulapa2/issues/24).
+
 ## Layouts, includes, and assets
 
 `default` inherits from `minimal`. The shared `head.html`, `navbar.html`,
