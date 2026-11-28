@@ -1,11 +1,12 @@
 {%- comment -%}
-  Up to three related or random documents, as in Chulapa:
+  Up to six related or random documents in a carousel (issue #33):
   {% include components/recommendations.html mode='related' %}
   A document scores one point for each tag it shares with the page and one
   more when it belongs to the same collection. Documents scoring 3 or more
   are listed by score, then newest first. Jekyll dates every document, but
   a missing date would sort last. The random mode shuffles the same documents
-  when the site is built.
+  when the site is built. Each card shows the document's og_image or
+  header_img, or an icon without either.
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
 {%- assign recommendation_keys = '' | split: ',' -%}
@@ -33,31 +34,45 @@
   {%- assign recommendation_name = 'Related articles' -%}
 {%- endif -%}
 {%- if recommendation_keys.size > 0 -%}
-<nav class="d-flex flex-column gap-3 pt-5 border-top" aria-label="{{ recommendation_name }}">
-          {%- if recommendation_label %}
-          {{ recommendation_label }}
-          {%- endif %}
-          <ul class="row row-cols-1 sm:row-cols-3 g-3 list-unstyled mb-0">
-            {%- for recommendation_key in recommendation_keys limit: 3 %}
-            {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
-            {%- assign document = recommendation_docs[recommendation_index] %}
-            <li class="col">
-              <div class="card chulapa-related h-100">
-                <div class="card-body">
-                  <p class="card-title fw-bold mb-0"><a href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
-                  {%- if document.subtitle %}
-                  <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+<nav class="pt-5 border-top" aria-label="{{ recommendation_name }}">
+          <div class="carousel contains-inline chulapa-recommendations" id="chulapa-{{ include.mode | default: 'related' }}" data-bs-ends="stop">
+            <div class="d-flex align-items-center gap-3">
+              {%- if recommendation_label %}
+              {{ recommendation_label }}
+              {%- endif %}
+              <div class="d-flex gap-2 ms-auto">
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-{{ include.mode | default: 'related' }}" data-bs-slide="prev" aria-label="Previous {{ recommendation_name | downcase }}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-{{ include.mode | default: 'related' }}" data-bs-slide="next" aria-label="Next {{ recommendation_name | downcase }}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <ul class="carousel-inner list-unstyled mb-0">
+              {%- for recommendation_key in recommendation_keys limit: 6 %}
+              {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
+              {%- assign document = recommendation_docs[recommendation_index] %}
+              {%- assign recommendation_image = document.og_image | default: document.header_img | strip %}
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100 overflow-hidden">
+                  {%- if recommendation_image != empty %}
+                  <img class="card-img-top d-block w-100 object-fit-cover" src="{{ recommendation_image | absolute_url | escape }}" alt="" loading="lazy">
+                  {%- else %}
+                  <div class="card-img-top d-flex align-items-center justify-content-center bg-subtle-primary fg-primary" aria-hidden="true"><i class="bi bi-journal-text fs-3xl"></i></div>
+                  {%- endif %}
+                  <div class="card-body">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
+                    {%- if document.subtitle %}
+                    <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+                    {%- endif %}
+                  </div>
+                  {%- if document.date and document.show_date != false %}
+                  {%- assign recommendation_date = document.date | date: '%B %d, %Y' %}
+                  <div class="card-footer bg-transparent small">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
+                  </div>
                   {%- endif %}
                 </div>
-                {%- if document.date and document.show_date != false %}
-                {%- assign recommendation_date = document.date | date: '%B %d, %Y' %}
-                <div class="card-footer bg-transparent small">
-                  <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
-                </div>
-                {%- endif %}
-              </div>
-            </li>
-            {%- endfor %}
-          </ul>
+              </li>
+              {%- endfor %}
+            </ul>
+          </div>
         </nav>
 {%- endif -%}

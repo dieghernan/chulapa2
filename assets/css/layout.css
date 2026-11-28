@@ -284,6 +284,32 @@
   flex-direction: row;
 }
 
+/* Related and random documents scroll in a carousel: a peek of the next card
+   on narrow columns, three cards on wide ones (issue #33). */
+.chulapa-recommendations {
+  --bs-carousel-items-gap: var(--bs-spacer-3);
+}
+
+.chulapa-recommendations .carousel-inner {
+  --bs-carousel-items: 1.25;
+}
+
+@container (width >= 540px) {
+  .chulapa-recommendations .carousel-inner {
+    --bs-carousel-items: 2.25;
+  }
+}
+
+@container (width >= 720px) {
+  .chulapa-recommendations .carousel-inner {
+    --bs-carousel-items: 3;
+  }
+}
+
+.chulapa-related .card-img-top {
+  aspect-ratio: 3 / 2;
+}
+
 /* Chulapa's related and random cards set their titles in the heading face, in the text color until hovered. */
 .chulapa-related .card-title {
   font-family: var(--bs-heading-font-family);

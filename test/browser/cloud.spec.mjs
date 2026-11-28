@@ -7,7 +7,7 @@ test("sizes the tag buttons by use and links each one to its section", async ({ 
   const cloud = page.getByRole("navigation", { name: "Tags" });
   const buttons = cloud.getByRole("link");
   await expect(buttons).toHaveText([
-    "food3", "madrid3", "markets2", "100% local1", "tags1", "city walks1", "neighbourhoods1", "city-walks1",
+    "food5", "madrid5", "markets4", "100% local1", "tags1", "city walks1", "neighbourhoods1", "city-walks1",
   ]);
   expect(await fontSize(buttons.first())).toBeGreaterThan(await fontSize(buttons.last()));
   await expect(buttons.first().locator(".bi-tag-fill")).toBeAttached();
@@ -25,14 +25,17 @@ test("sizes the tag buttons by use and links each one to its section", async ({ 
 test("lists each label's documents newest first", async ({ page }) => {
   await page.goto("test/tags/");
   const food = page.locator('section[id="food"]');
-  await expect(food.locator("h3")).toHaveText(["Tapas near the markets", "Market opening hours", "A guide to Madrid’s covered markets"]);
-  await expect(food.locator("time").first()).toHaveAttribute("datetime", /^2026-03-20T/);
-  await expect(food.getByText("< 1’")).toHaveCount(3);
+  await expect(food.locator("h3")).toHaveText([
+    "What things cost at the market", "Taxis after dinner", "Tapas near the markets",
+    "Market opening hours", "A guide to Madrid’s covered markets",
+  ]);
+  await expect(food.locator("time").first()).toHaveAttribute("datetime", /^2026-06-20T/);
+  await expect(food.getByText("< 1’")).toHaveCount(5);
   // A single collection shows no collection badge.
   await expect(food.locator(".badge.border")).toHaveCount(0);
 
   // The thumbnail repeats the title link, so it is hidden from assistive technology.
-  const thumbnail = food.locator(".chulapa-cloud-entry > a");
+  const thumbnail = food.locator(".chulapa-cloud-entry > a").first();
   await expect(thumbnail).toHaveAttribute("aria-hidden", "true");
   await expect(thumbnail).toHaveAttribute("tabindex", "-1");
   await expect(thumbnail.locator("img")).toHaveAttribute("alt", "");
@@ -62,7 +65,7 @@ test("keeps chulapa's fragments, including the older hyphenated ones", async ({ 
 test("builds the category cloud over every collection", async ({ page }) => {
   await page.goto("test/categories/");
   const buttons = page.getByRole("navigation", { name: "Categories" }).getByRole("link");
-  await expect(buttons.first()).toHaveText("test5");
+  await expect(buttons.first()).toHaveText("test8");
   await expect(buttons.first().locator(".bi-folder2-open")).toBeAttached();
   await expect(buttons.first()).toHaveClass(/theme-secondary/);
   // Several collections show each entry's collection.
