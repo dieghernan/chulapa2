@@ -12,8 +12,9 @@ npm test
 
 Playwright builds and serves the fixtures through `npm run preview:test` on a
 free port, so a running preview or another checkout's test run does not
-interfere. Set `CHULAPA2_TEST_PORT` to choose the port. To run just the skin
-and Kitchen Sink tests, use
+interfere. Set `CHULAPA2_TEST_PORT` to choose the port. The suite runs two
+browsers at a time, because more stalled page loads on Windows; pass
+`--workers` to change it. To run just the skin and Kitchen Sink tests, use
 `npm test -- test/browser/skins.spec.mjs test/browser/kitchen-sink.spec.mjs`.
 
 ## Preview the fixtures
