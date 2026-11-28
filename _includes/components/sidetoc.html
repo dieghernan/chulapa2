@@ -6,7 +6,7 @@
 {%- comment -%} A page without a title still gives the dialog an accessible name. {%- endcomment -%}
 {%- assign sidetoc_title = page.title | markdownify | strip_html | strip | default: "Table of contents" -%}
 <div class="chulapa-navbar chulapa-sidetoc">
-    <button class="btn-solid theme-primary chulapa-sidetoc-toggle position-fixed start-0 z-fixed" type="button"
+    <button class="btn-solid theme-primary chulapa-sidetoc-toggle position-fixed start-0 z-fixed rounded-start-0 rounded-end opacity-50" type="button"
             data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc"
             aria-label="Open the table of contents" title="Table of contents">
       <i class="bi bi-plus-lg" aria-hidden="true"></i>

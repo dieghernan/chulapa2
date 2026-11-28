@@ -9,7 +9,7 @@
             {%- if page.previous.url %}
             {%- assign previous_title = page.previous.title | markdownify | strip_html | strip %}
             <li class="col-6">
-              <a class="btn-solid theme-primary w-100 justify-content-start" href="{{ page.previous.url | absolute_url | escape }}" rel="prev">
+              <a class="btn-solid theme-primary w-100 justify-content-start rounded-start rounded-end-0" href="{{ page.previous.url | absolute_url | escape }}" rel="prev">
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 <span class="text-truncate">{% if previous_title != empty %}<span class="visually-hidden">Previous: </span>{{ previous_title | escape_once }}{% else %}Previous{% endif %}</span>
               </a>
@@ -18,7 +18,7 @@
             {%- if page.next.url %}
             {%- assign next_title = page.next.title | markdownify | strip_html | strip %}
             <li class="col-6 ms-auto">
-              <a class="btn-solid theme-primary w-100 justify-content-end" href="{{ page.next.url | absolute_url | escape }}" rel="next">
+              <a class="btn-solid theme-primary w-100 justify-content-end rounded-start-0 rounded-end" href="{{ page.next.url | absolute_url | escape }}" rel="next">
                 <span class="text-truncate">{% if next_title != empty %}<span class="visually-hidden">Next: </span>{{ next_title | escape_once }}{% else %}Next{% endif %}</span>
                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
               </a>
