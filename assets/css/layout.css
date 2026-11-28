@@ -5,6 +5,7 @@
 :root {
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
+
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
   --bs-menu-color: var(--bs-navbar-color);

@@ -202,3 +202,20 @@ for (const [label, path, dark] of [["dark mode", "test/dual/test/article/toc/", 
     });
   }
 }
+
+test("loads Bootstrap Icons when permalinks are the only icons on the page", async ({ page }) => {
+  // The Markdown fixture has headings but no other option that needs icons.
+  await page.goto("test/markdown/");
+  await expect(page.locator('link[href*="bootstrap-icons"]')).toHaveCount(1);
+  const icon = page.locator(".chulapa-heading-anchor .bi-link-45deg").first();
+  await expect(icon).toHaveCount(1);
+  expect(await icon.evaluate((element) => getComputedStyle(element, "::before").content)).not.toBe("none");
+});
+
+test("names the side table of contents when the page has no title", async ({ page }) => {
+  await page.goto("test/article/untitled/");
+  await page.getByRole("button", { name: "Open the table of contents" }).click();
+  const drawer = page.getByRole("dialog", { name: "Table of contents" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("link")).toHaveText(["First section", "Second section"]);
+});
