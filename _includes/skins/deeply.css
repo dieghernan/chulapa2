@@ -9,6 +9,8 @@ color-scheme: dark;
 --bs-danger-base: #ff4661;
 --bs-info-base: #0e7bbe;
 --bs-warning-base: #0DE2EA;
+/* Chulapa's Deeply set the previous and next links in its primary color. */
+--chulapa-post-nav-color: var(--bs-primary-fg);
 
 {% include skins/tophat.css labels='black,white,white,black,black,black,var(--tophat-inverse-label)' %}
 

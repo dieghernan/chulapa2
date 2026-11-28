@@ -25,6 +25,58 @@ test("links to the previous and next posts", async ({ page }) => {
     .toBeVisible();
 });
 
+test("highlights previous and next with the exact primary on hover, as Chulapa did", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("test/skins/sunset/test/posts/opening-hours/");
+  const nav = page.getByRole("navigation", { name: "Adjacent pages" });
+  const [previous, next] = [nav.getByRole("link").first(), nav.getByRole("link").last()];
+  const primary = await page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.className = "theme-primary";
+    probe.style.backgroundColor = "var(--bs-theme-bg)";
+    document.body.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  });
+  for (const link of [previous, next]) {
+    await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await link.hover();
+    await expect(link).toHaveCSS("background-color", primary);
+    // Pressing keeps the same primary, without Bootstrap's darker shade.
+    await page.mouse.down();
+    await expect(link).toHaveCSS("background-color", primary);
+    // Release away from the link so the press does not follow it.
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+  // Only the outer corner is rounded.
+  await expect(previous).toHaveCSS("border-top-right-radius", "0px");
+  await expect(next).toHaveCSS("border-top-left-radius", "0px");
+  expect(Number.parseFloat(await previous.evaluate((link) => getComputedStyle(link).borderTopLeftRadius))).toBeGreaterThan(0);
+});
+
+test("keeps Deeply's primary links and GitDev Dark's white highlight", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const link = () => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first();
+  const token = (name) => page.evaluate((property) => {
+    const probe = document.createElement("span");
+    probe.style.color = `var(${property})`;
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  }, name);
+
+  await page.goto("test/skins/deeply/test/posts/opening-hours/");
+  await expect(link()).toHaveCSS("color", await token("--bs-primary-fg"));
+
+  await page.goto("test/skins/gitdev-dark/test/posts/opening-hours/");
+  await link().hover();
+  await expect(link()).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(link()).toHaveCSS("color", await token("--bs-primary-base"));
+});
+
 test("links categories and tags to their cloud sections as Chulapa did", async ({ page }) => {
   await page.goto(post("plaza-mayor"));
   const categories = page.getByRole("list", { name: "Categories" }).getByRole("link");

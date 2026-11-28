@@ -16,5 +16,8 @@ color-scheme: dark;
 --gitdev-status-contrast: #24292f;
 --gitdev-navbar-bg: var(--bs-bg-body);
 --gitdev-navbar-hover: #8b949e;
+/* Chulapa's GitDev Dark highlighted the previous and next links in white. */
+--chulapa-post-nav-hover-bg: #ffffff;
+--chulapa-post-nav-hover-color: var(--bs-primary-base);
 
 {% include skins/gitdev-common.css %}
