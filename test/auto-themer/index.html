@@ -20,7 +20,7 @@ published: false
 {% if dark_skin %}{% assign dark_autothemer = dark_skin.autothemer %}{% endif %}
 {% assign enabled = false %}
 {% if light_autothemer == true or dark_autothemer == true %}{% assign enabled = true %}{% endif %}
-<div class="not-prose" id="auto-themer" data-autothemer="{{ enabled }}"
+<div id="auto-themer" data-autothemer="{{ enabled }}"
      style="--auto-themer-primary: {{ primary | escape }}">
   <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
     <div class="form-field">

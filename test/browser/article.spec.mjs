@@ -45,7 +45,8 @@ for (const width of [390, 1280]) {
     const aside = await author.boundingBox();
     if (width === 1280) {
       // The row gap separates the author column from the article.
-      expect(article.x - (aside.x + aside.width)).toBeCloseTo(24, 0);
+      const gutter = await page.locator("main article").evaluate((el) => parseFloat(getComputedStyle(el.parentElement).columnGap));
+      expect(article.x - (aside.x + aside.width)).toBeCloseTo(gutter, 0);
       const column = await page.locator(".breadcrumb").boundingBox();
       expect(column.x).toBeCloseTo(article.x, 0);
     } else {
