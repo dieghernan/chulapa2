@@ -6,7 +6,7 @@
 {%- assign document_page_title = page.title | strip_html | strip -%}
 {%- assign load_icons = false -%}
 {%- assign footer_icons = site.footer.links | map: 'icon' | join: ' ' -%}
-{%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' -%}
+{%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or content contains 'chulapa-heading-anchor' -%}
   {%- assign load_icons = true -%}
 {%- endif -%}
 <head>

@@ -95,7 +95,7 @@ const tocEntries = ["Opening hours", "Weekdays", "Weekends", "Food stalls", "Tap
 test("renders the in-page table of contents and highlights the visible section", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("test/article/toc/");
-  const toc = page.getByRole("navigation", { name: "Table of contents" });
+  const toc = page.getByRole("navigation", { name: "Table of contents", exact: true });
   // h_max: 3 drops the h4, and no_toc headings stay out, as with jekyll-toc in Chulapa.
   await expect(toc.getByRole("link")).toHaveText(tocEntries);
   await expect(toc.getByRole("link", { name: "Opening hours" })).toHaveCSS("font-weight", "700");
@@ -143,6 +143,55 @@ for (const width of [390, 1280]) {
 
 test("omits the tables of contents when the options are off", async ({ page }) => {
   await page.goto("test/article/full/");
-  await expect(page.getByRole("navigation", { name: "Table of contents" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Table of contents", exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Open the table of contents" })).toHaveCount(0);
 });
+
+test("adds a permalink to each content heading, shown on hover and focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/article/toc/");
+  const heading = page.getByRole("heading", { level: 2, name: /Opening hours/ });
+  const anchor = heading.getByRole("link", { name: "Permalink" });
+  await expect(anchor).toHaveAttribute("href", "#opening-hours");
+  await expect(anchor).toHaveCSS("opacity", "0");
+  await heading.hover();
+  await expect(anchor).toHaveCSS("opacity", "1");
+  await page.mouse.move(0, 0);
+  await anchor.focus();
+  const focused = await readContrast(anchor);
+  expect(focused.showsFocus).toBe(true);
+  // The indexes read the headings before the permalinks are added.
+  await expect(page.locator("#toc .chulapa-heading-anchor, #sidetoc .chulapa-heading-anchor")).toHaveCount(0);
+  await expect(page.locator("#toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
+});
+
+// Dark mode with the generated palette, and the GitDev skin, at Bootstrap's sm, md and lg breakpoints.
+for (const [label, path, dark] of [["dark mode", "test/dual/test/article/toc/", true], ["GitDev", "test/gitdev/test/article/toc/", false]]) {
+  for (const width of [576, 768, 1024]) {
+    test(`keeps the tables of contents readable in ${label} at ${width}px`, async ({ page }) => {
+      if (dark) await page.addInitScript(() => localStorage.setItem("chulapa2-color-mode", "dark"));
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      if (dark) await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+
+      const toc = page.getByRole("navigation", { name: "Table of contents", exact: true });
+      for (const name of ["Opening hours", "Weekdays"]) {
+        expect((await readContrast(toc.getByRole("link", { name, exact: true }))).text, name).toBeGreaterThanOrEqual(4.5);
+      }
+      expect((await readContrast(page.locator("#markdown-toc a").first())).text).toBeGreaterThanOrEqual(4.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+      await page.getByRole("button", { name: "Open the table of contents" }).click();
+      const drawer = page.getByRole("dialog", { name: "A guide to the market" });
+      await expect(drawer).toBeVisible();
+      const side = drawer.getByRole("navigation", { name: "Side table of contents" });
+      expect((await readContrast(side.getByRole("link", { name: "Food stalls" }))).text).toBeGreaterThanOrEqual(4.5);
+      if (!dark) {
+        // The drawer takes the skin's navbar surface, as Chulapa's side panel did.
+        const navbar = await page.getByRole("navigation", { name: "Primary", exact: true })
+          .evaluate((nav) => getComputedStyle(nav).backgroundColor);
+        await expect(drawer).toHaveCSS("background-color", navbar);
+      }
+    });
+  }
+}

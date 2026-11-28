@@ -7,7 +7,7 @@
     <button class="btn-solid theme-primary chulapa-sidetoc-toggle position-fixed start-0 z-fixed" type="button"
             data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc"
             aria-label="Open the table of contents" title="Table of contents">
-      <i class="bi bi-list-ul" aria-hidden="true"></i>
+      <i class="bi bi-plus-lg" aria-hidden="true"></i>
     </button>
     <dialog class="drawer drawer-start" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
       <div class="drawer-header">
@@ -15,7 +15,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
       </div>
       <div class="drawer-body">
-        <nav id="sidetoc" aria-label="Table of contents">
+        <nav id="sidetoc" aria-label="Side table of contents">
           {{ include.toc }}
         </nav>
       </div>

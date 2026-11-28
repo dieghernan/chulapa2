@@ -55,6 +55,15 @@ Kramdown's `{:toc}` index shares that look. `show_sidetoc` opens a Bootstrap 6
 drawer from a translucent tab at the left edge, inside `.chulapa-navbar` so it
 takes the skin's navbar colors. Bootstrap's ScrollSpy replaces Chulapa's
 script to mark the current section, and following an entry closes the drawer.
+The navigation landmarks are named "Table of contents" and "Side table of
+contents", and the tab keeps Chulapa's plus icon.
+
+Content headings get a permalink, as Chulapa's script added. chulapa2 uses
+the vendored jekyll-anchor-headings 1.0.13 include in `_includes/vendor/`,
+unchanged, so the links exist without JavaScript. The indexes read the
+headings before the links are added. The link icon appears on hover and
+keyboard focus and stays visible on touch screens. Add `no_anchor` to a
+heading's classes to skip it.
 
 The article column does not use Bootstrap 6's `.prose`. `.prose` is a flex
 column, so inline content that Markdown or an include leaves at the top

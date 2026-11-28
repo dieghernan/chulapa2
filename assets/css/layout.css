@@ -244,3 +244,23 @@
   text-decoration-thickness: 0.125em;
   text-underline-offset: 0.2em;
 }
+
+/* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */
+.chulapa-heading-anchor {
+  margin-inline-start: 0.25em;
+  font-size: 0.6em;
+  vertical-align: middle;
+  text-decoration: none;
+  opacity: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .chulapa-heading-anchor,
+.chulapa-heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .chulapa-heading-anchor {
+    opacity: 0.6;
+  }
+}

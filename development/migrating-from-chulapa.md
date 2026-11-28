@@ -27,6 +27,7 @@ These settings and front matter keys behave as in chulapa:
   the `snippets/datetranslate.html` include.
 - The table of contents options `show_toc`, `show_sidetoc`, `h_min` and
   `h_max`, the `components/toc.html` include and Kramdown's `{:toc}` index.
+- Permalinks on content headings, now generated at build time.
 
 See the [README](../README.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.

@@ -16,6 +16,8 @@ header_in_content: true
 {%- if page.show_sidetoc -%}
   {%- capture page_sidetoc -%}{% include components/toc.html html=content h_min=toc_min h_max=toc_max skip_no_ids=true class="navbar-nav" item_class="nav-item.d-block" submenu_class="navbar-nav.ms-5" anchor_class="nav-link" %}{%- endcapture -%}
 {%- endif -%}
+{%- comment -%} Add heading permalinks after the indexes read the original headings, as Chulapa's script did. {%- endcomment -%}
+{%- capture page_content -%}{% include vendor/anchor_headings.html html=content anchorClass="chulapa-heading-anchor" anchorTitle="Permalink" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink</span>' %}{%- endcapture -%}
 <main{% if page_sidetoc contains '<li' %} data-bs-spy="scroll" data-bs-target="#sidetoc"{% endif %}>
   {{ page_header }}
   <div class="container">
@@ -35,7 +37,7 @@ header_in_content: true
           {{ page_toc }}
         </nav>
         {%- endif %}
-        {{ content }}
+        {{ page_content }}
       </article>
     </div>
   </div>
