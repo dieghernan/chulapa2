@@ -40,13 +40,36 @@ The article options in `default` keep Chulapa's placement. The breadcrumb
 and dates sit above the reading column, and the share links sit at its right
 edge. The author card sits to the left from `lg` and above the article on
 smaller screens. The breadcrumb uses Bootstrap 6's native component with
-`px-0` links and no hover background, so it reads as Chulapa's inline links
-and aligns with the dates. Share links and author links keep the text color
+`px-0` links in the primary foreground color and no hover background, so it
+reads as Chulapa's inline links and aligns with the dates. Bootstrap's
+tertiary text color for breadcrumb links fell below 4.5:1 on Deeply's
+breadcrumb surface, and its light-mode link color does too without a skin.
+Butterfly Dim and Twitter Dim define their own `--bs-fg-3`, mixed from their
+text and background, because Bootstrap's gray fell below 4.5:1 on their
+backgrounds for captions, quote footers and other tertiary text. Share links and author links keep the text color
 until hovered. Dates keep Chulapa's lower-case format, and `<s>` marks the
 publication date when `last_modified_at` is set. Share and author icons use
 Bootstrap Icons, without Chulapa's square brand variants. The author avatar
 uses Bootstrap's `avatar-xl` (4rem) instead of Chulapa's `8vmax`, and
 `.chulapa-author` keeps its links in the text color until hovered.
+
+Both tables of contents use the vendored jekyll-toc 1.2.0 include, unchanged
+from Chulapa, so they work without JavaScript. `show_toc` renders a shaded
+box above the article with bold sections and smaller subsections, and
+Kramdown's `{:toc}` index shares that look. `show_sidetoc` opens a Bootstrap 6
+drawer from a translucent tab at the left edge, inside `.chulapa-navbar` so it
+takes the skin's navbar colors. Bootstrap's ScrollSpy replaces Chulapa's
+script to mark the current section, and following an entry closes the drawer.
+The navigation landmarks are named "Table of contents" and "Side table of
+contents", and the tab keeps Chulapa's plus icon.
+
+Content headings get a permalink, as Chulapa's script added. chulapa2 uses
+the vendored jekyll-anchor-headings 1.0.13 include in `_includes/vendor/`,
+unchanged, so the links exist without JavaScript. The indexes read the
+headings before the links are added. Each link is named "Permalink to" and
+its section title. The icon appears on hover and keyboard focus in the heading
+color, takes the link color when hovered, and stays visible on touch screens. Add `no_anchor` to a
+heading's classes to skip it.
 
 The article column does not use Bootstrap 6's `.prose`. `.prose` is a flex
 column, so inline content that Markdown or an include leaves at the top

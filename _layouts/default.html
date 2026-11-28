@@ -8,7 +8,17 @@ header_in_content: true
   {% endunless %}
 {% endcapture %}
 {% assign page_header = page_header | strip %}
-<main>
+{%- assign toc_min = page.h_min | default: 2 -%}
+{%- assign toc_max = page.h_max | default: 4 -%}
+{%- if page.show_toc -%}
+  {%- capture page_toc -%}{% include components/toc.html html=content h_min=toc_min h_max=toc_max skip_no_ids=true class="nav.flex-column" item_class="nav-item.d-block" submenu_class="nav.flex-column.ms-5" anchor_class="nav-link.justify-content-start.px-0.py-1" %}{%- endcapture -%}
+{%- endif -%}
+{%- if page.show_sidetoc -%}
+  {%- capture page_sidetoc -%}{% include components/toc.html html=content h_min=toc_min h_max=toc_max skip_no_ids=true class="navbar-nav" item_class="nav-item.d-block" submenu_class="navbar-nav.ms-5" anchor_class="nav-link" %}{%- endcapture -%}
+{%- endif -%}
+{%- comment -%} Add heading permalinks after the indexes read the original headings, as Chulapa's script did. {%- endcomment -%}
+{%- capture page_content -%}{% include vendor/anchor_headings.html html=content anchorClass="chulapa-heading-anchor" anchorTitle="Permalink to %heading%" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to %heading%</span>' %}{%- endcapture -%}
+<main{% if page_sidetoc contains '<li' %} data-bs-spy="scroll" data-bs-target="#sidetoc"{% endif %}>
   {{ page_header }}
   <div class="container">
     {%- if page.show_breadcrumb or page.show_date or page.show_sociallinks %}
@@ -20,10 +30,18 @@ header_in_content: true
         {% include components/author.html %}
       </aside>
       {%- endif %}
-      <article class="col-12 lg:col-8 py-5">
+      <article class="col-12 lg:col-8 py-5"{% if page_toc contains '<li' %} data-bs-spy="scroll" data-bs-target="#chulapa-toc"{% endif %}>
         {% if page_header == empty and page.title %}<h1>{{ page.title | escape }}</h1>{% endif %}
-        {{ content }}
+        {%- if page_toc contains '<li' %}
+        <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
+          {{ page_toc }}
+        </nav>
+        {%- endif %}
+        {{ page_content }}
       </article>
     </div>
   </div>
+  {%- if page_sidetoc contains '<li' %}
+  {% include components/sidetoc.html toc=page_sidetoc %}
+  {%- endif %}
 </main>

@@ -1,0 +1,75 @@
+---
+layout: default
+title: Chulapa components sink
+subtitle: Every Chulapa feature rebuilt so far, for each skin
+header_type: post
+project_links:
+  - label: Read the guide
+    url: /test/article/sink/#the-market
+    icon: bi bi-book
+date: 2026-03-05
+last_modified_at: 2026-11-20
+tags: [madrid]
+show_breadcrumb: true
+breadcrumb_list:
+  - label: Articles
+    url: /test/article/
+show_date: true
+show_sociallinks: true
+show_author: true
+author:
+  name: Guest Author
+  url: https://example.com/guest/
+  location: Madrid
+  links:
+    - url: https://github.com/example
+      icon: bi bi-github
+      label: GitHub
+    - url: https://twitter.com/example
+      icon: fab fa-twitter
+      label: Twitter
+show_toc: true
+show_sidetoc: true
+permalink: /test/article/sink/
+published: false
+---
+
+* Kramdown index
+{:toc}
+
+## The market
+
+The stalls open early, and [the shared tables](#the-tables) fill before noon.
+
+### The tables
+
+Visitors compare prices and stay for a second round.
+
+<figure>
+  <blockquote class="blockquote">
+    <p>The market is the heart of the square.</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">A local vendor</figcaption>
+</figure>
+
+<figure class="figure">
+  <img class="figure-img" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E" width="80" height="40" alt="">
+  <figcaption class="figure-caption">Stalls at opening time</figcaption>
+</figure>
+
+## Callouts
+
+Review the opening hours before you go.
+{: .callout-note role="note" aria-label="Note"}
+
+Arrive early to find a table.
+{: .callout-tip role="note" aria-label="Tip"}
+
+Some stalls close on Mondays.
+{: .callout-important role="note" aria-label="Important"}
+
+Card payments may need a minimum amount.
+{: .callout-warning role="note" aria-label="Warning"}
+
+Do not leave bags unattended.
+{: .callout-caution role="note" aria-label="Caution"}
