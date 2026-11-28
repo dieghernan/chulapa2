@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders categories or tags for components/categories.html and tags.html.
+{%- endcomment -%}
+{%- assign term_cloud = include.cloud_url | strip -%}
+{%- if include.terms.size > 0 -%}
+<div class="d-flex align-items-baseline gap-2">
+            <i class="bi {{ include.icon }} small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="{{ include.label }}">
+              {%- for term in include.terms %}
+              {%- include snippets/cloud-fragment.html label=term field=include.field %}
+              {%- if term_cloud != empty %}
+              <li><a class="badge theme-{{ include.theme }} p-category" href="{{ cloud_fragment_id | url_encode | prepend: '#' | prepend: term_cloud | absolute_url | uri_escape | escape }}" rel="tag">{{ term | escape }}</a></li>
+              {%- else %}
+              <li><span class="badge theme-{{ include.theme }} p-category">{{ term | escape }}</span></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+          </div>
+{%- endif -%}

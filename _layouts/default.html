@@ -17,6 +17,17 @@ header_in_content: true
   {%- capture page_sidetoc -%}{% include components/toc.html html=content h_min=toc_min h_max=toc_max skip_no_ids=true class="navbar-nav" item_class="nav-item.d-block" submenu_class="navbar-nav.ms-5" anchor_class="nav-link" %}{%- endcapture -%}
 {%- endif -%}
 {%- comment -%} Add heading permalinks after the indexes read the original headings, as Chulapa's script did. {%- endcomment -%}
+{%- comment -%} The article footer options, in Chulapa's order. {%- endcomment -%}
+{%- if page.show_bottomnavs -%}{%- capture footer_nav -%}{% include components/navbeforeafter.html %}{%- endcapture -%}{%- endif -%}
+{%- if page.show_categories -%}{%- capture footer_categories -%}{% include components/categories.html %}{%- endcapture -%}{%- endif -%}
+{%- if page.show_tags -%}{%- capture footer_tags -%}{% include components/tags.html %}{%- endcapture -%}{%- endif -%}
+{%- if page.show_related -%}{%- capture footer_related -%}{% include components/related.html %}{%- endcapture -%}{%- endif -%}
+{%- if page.show_random -%}{%- capture footer_random -%}{% include components/random.html %}{%- endcapture -%}{%- endif -%}
+{%- assign footer_nav = footer_nav | strip -%}
+{%- assign footer_categories = footer_categories | strip -%}
+{%- assign footer_tags = footer_tags | strip -%}
+{%- assign footer_related = footer_related | strip -%}
+{%- assign footer_random = footer_random | strip -%}
 {%- capture page_content -%}{% include vendor/anchor_headings.html html=content anchorClass="chulapa-heading-anchor" anchorTitle="Permalink to %heading%" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to %heading%</span>' %}{%- endcapture -%}
 <main{% if page_sidetoc contains '<li' %} data-bs-spy="scroll" data-bs-target="#sidetoc"{% endif %}>
   {{ page_header }}
@@ -40,6 +51,31 @@ header_in_content: true
         {{ page_content }}
       </article>
     </div>
+    {%- if footer_nav != '' or footer_categories != '' or footer_tags != '' or footer_related != '' or footer_random != '' %}
+    <div class="row justify-content-center">
+      <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+        {%- if footer_nav != '' %}
+        {{ footer_nav }}
+        {%- endif %}
+        {%- if footer_categories != '' or footer_tags != '' %}
+        <div class="d-flex flex-column gap-2">
+          {%- if footer_categories != '' %}
+          {{ footer_categories }}
+          {%- endif %}
+          {%- if footer_tags != '' %}
+          {{ footer_tags }}
+          {%- endif %}
+        </div>
+        {%- endif %}
+        {%- if footer_related != '' %}
+        {{ footer_related }}
+        {%- endif %}
+        {%- if footer_random != '' %}
+        {{ footer_random }}
+        {%- endif %}
+      </div>
+    </div>
+    {%- endif %}
   </div>
   {%- if page_sidetoc contains '<li' %}
   {% include components/sidetoc.html toc=page_sidetoc %}

@@ -1,0 +1,20 @@
+---
+layout: default
+title: A guide to Madrid's covered markets
+subtitle: Where to start and what to try
+header_type: post
+published: false
+categories: [guides]
+tags: [madrid, markets, food]
+show_date: true
+show_bottomnavs: true
+show_categories: true
+show_tags: true
+show_related: true
+show_random: true
+related_label: <h2>Related articles</h2>
+random_label: <h2>Keep reading</h2>
+---
+
+Article footer fixture: previous and next links, categories, tags, related
+and random articles. Posts under `test/_posts` also get the `test` category.

@@ -29,6 +29,13 @@ These settings and front matter keys behave as in chulapa:
 - The table of contents options `show_toc`, `show_sidetoc`, `h_min` and
   `h_max`, the `components/toc.html` include and Kramdown's `{:toc}` index.
 - Permalinks on content headings, now generated at build time.
+- The article footer options `show_bottomnavs`, `show_categories`,
+  `show_tags`, `show_related` and `show_random`, with `related_label`,
+  `random_label`, `cloudtag_url`, `cloudcategory_url` and the
+  `snippets/cloud-fragment.html` include. The footer now sits inside
+  `<main>`, aligned with the article. Random articles are still picked when
+  the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
+  and categories show as badges without links.
 
 See the [README](../README.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
@@ -102,6 +109,8 @@ Set them through `vars` or the custom properties in the
 ## Not available yet
 
 - The other chulapa layouts, such as `archive`, `landingpage` and `search`.
+- The tag and category cloud pages, which the footer badges link to.
+- The `citation` block, "How to cite this post".
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its
   label, or nothing on a button that already shows one. Use a Bootstrap

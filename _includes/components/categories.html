@@ -1,0 +1,5 @@
+{%- comment -%}
+  The page categories as badges linked to the category cloud, as in Chulapa.
+  Enabled by show_categories; links need cloudcategory_url.
+{%- endcomment -%}
+{%- include components/term-badges.html terms=page.categories field='categories' cloud_url=page.cloudcategory_url icon='bi-folder2-open' label='Categories' theme='secondary' -%}

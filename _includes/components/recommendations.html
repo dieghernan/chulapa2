@@ -1,0 +1,63 @@
+{%- comment -%}
+  Up to three related or random documents, as in Chulapa:
+  {% include components/recommendations.html mode='related' %}
+  A document scores one point for each tag it shares with the page and one
+  more when it belongs to the same collection. Documents scoring 3 or more
+  are listed by score, then newest first. Jekyll dates every document, but
+  a missing date would sort last. The random mode shuffles the same documents
+  when the site is built.
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign recommendation_keys = '' | split: ',' -%}
+{%- assign recommendation_docs = site.documents | where_exp: 'item', 'item.url != page.url' -%}
+{%- if page.tags.size > 0 -%}
+  {%- for document in recommendation_docs -%}
+    {%- assign score = 0 -%}
+    {%- if document.collection == page.collection -%}{%- assign score = 1 -%}{%- endif -%}
+    {%- for tag in page.tags -%}
+      {%- if document.tags contains tag -%}{%- assign score = score | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if score > 2 -%}
+      {%- capture recommendation_key -%}{{ score | prepend: '000' | slice: -3, 3 }}{{ document.date | date: '%Y%m%d%H%M%S' | default: '00000000000000' }}|{{ forloop.index0 }}{%- endcapture -%}
+      {%- assign recommendation_keys = recommendation_keys | push: recommendation_key -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign recommendation_keys = recommendation_keys | sort | reverse -%}
+{%- if include.mode == 'random' -%}
+  {%- assign recommendation_keys = recommendation_keys | sample: recommendation_keys.size -%}
+  {%- assign recommendation_label = page.random_label -%}
+  {%- assign recommendation_name = 'Random articles' -%}
+{%- else -%}
+  {%- assign recommendation_label = page.related_label -%}
+  {%- assign recommendation_name = 'Related articles' -%}
+{%- endif -%}
+{%- if recommendation_keys.size > 0 -%}
+<nav class="d-flex flex-column gap-3 pt-5 border-top" aria-label="{{ recommendation_name }}">
+          {%- if recommendation_label %}
+          {{ recommendation_label }}
+          {%- endif %}
+          <ul class="row row-cols-1 sm:row-cols-3 g-3 list-unstyled mb-0">
+            {%- for recommendation_key in recommendation_keys limit: 3 %}
+            {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
+            {%- assign document = recommendation_docs[recommendation_index] %}
+            <li class="col">
+              <div class="card chulapa-related h-100">
+                <div class="card-body">
+                  <p class="card-title fw-bold mb-0"><a href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
+                  {%- if document.subtitle %}
+                  <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+                  {%- endif %}
+                </div>
+                {%- if document.date and document.show_date != false %}
+                {%- assign recommendation_date = document.date | date: '%B %d, %Y' %}
+                <div class="card-footer bg-transparent small">
+                  <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
+                </div>
+                {%- endif %}
+              </div>
+            </li>
+            {%- endfor %}
+          </ul>
+        </nav>
+{%- endif -%}
