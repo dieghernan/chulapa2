@@ -135,19 +135,32 @@ const sinkTargets = {
   // Bootstrap colors these with the tertiary gray, --bs-fg-3.
   "blockquote-footer": (page) => page.locator(".blockquote-footer"),
   "figure-caption": (page) => page.locator(".figure-caption"),
+  // Without cloudtag_url, tags are plain badges.
+  "tag-badge-text": (page) => page.getByRole("list", { name: "Tags" }).getByText("madrid"),
   "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
   "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
 };
 const callouts = ["note", "tip", "important", "warning", "caution"];
+// The article footer options, on a post with a neighbour on each side.
+const footerTargets = {
+  "post-nav-link": (page) => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first(),
+  "category-badge": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
+  "tag-badge": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
+  "related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
+  "related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
+};
 
-// The header project link is a solid primary button, and the footer links use
-// the colors of the attribution link, so they inherit those recorded exceptions.
+// The header project link is a solid primary button, the previous and next
+// links share its interaction states, and the footer links use the colors of
+// the attribution link, so they inherit those recorded exceptions.
 function sinkExceptions(skin) {
   const recorded = { ...topHatContrast[skin], ...(skin === "skeeblu" ? skeebluFooterContrast : {}) };
   const inherited = {};
   for (const [key, ratio] of Object.entries(recorded)) {
     const [state, name, metric] = key.split("/");
     if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
+    // The previous and next links take the primary button colors except at rest.
+    if (name === "solid-primary" && state !== "normal") inherited[`${state}/post-nav-link/${metric}`] = ratio;
     if (name === "footer-attribution") {
       inherited[`${state}/footer-icon-link/${metric}`] = ratio;
       inherited[`${state}/footer-icon-fallback/${metric}`] = ratio;
@@ -169,9 +182,17 @@ for (const [skin] of catalog) {
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} overflow`).toBe(true);
       await audit(page, `${skin} sink at ${width}px`, sinkExceptions(skin));
+
+      await page.goto(`test/skins/${skin}/test/posts/opening-hours/`);
+      for (const [name, locate] of Object.entries(footerTargets)) {
+        await locate(page).evaluate((element, label) => { element.dataset.contrast = label; }, name);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} footer overflow`).toBe(true);
+      await audit(page, `${skin} article footer at ${width}px`, sinkExceptions(skin));
     }
 
     // The side table of contents takes the skin's navbar surface and stays readable.
+    await page.goto(`test/skins/${skin}/test/article/sink/`);
     const toggle = page.getByRole("button", { name: "Open the table of contents" });
     await toggle.click();
     const drawer = page.getByRole("dialog", { name: "Chulapa components sink" });

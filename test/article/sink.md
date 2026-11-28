@@ -10,6 +10,7 @@ project_links:
 date: 2026-03-05
 last_modified_at: 2026-11-20
 tags: [madrid]
+show_tags: true
 show_breadcrumb: true
 breadcrumb_list:
   - label: Articles

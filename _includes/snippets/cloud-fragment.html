@@ -1,0 +1,11 @@
+{%- comment -%}
+  Public include kept from Chulapa: sets cloud_fragment_id, the fragment that
+  links a tag or category to its section in a cloud page. Spaces and percent
+  signs are encoded, and a label equal to the field name ("tags") gets a
+  leading % so it cannot clash with the cloud's own id.
+  {% include snippets/cloud-fragment.html label=tag field='tags' %}
+{%- endcomment -%}
+{%- assign cloud_fragment_id = include.label | replace: '%', '%25' | replace: ' ', '%20' -%}
+{%- if cloud_fragment_id == include.field -%}
+  {%- assign cloud_fragment_id = cloud_fragment_id | prepend: '%' -%}
+{%- endif -%}

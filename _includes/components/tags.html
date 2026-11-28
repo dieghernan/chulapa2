@@ -1,0 +1,5 @@
+{%- comment -%}
+  The page tags as badges linked to the tag cloud, as in Chulapa. Enabled by
+  show_tags; links need cloudtag_url.
+{%- endcomment -%}
+{%- include components/term-badges.html terms=page.tags field='tags' cloud_url=page.cloudtag_url icon='bi-tag' label='Tags' theme='primary' -%}
