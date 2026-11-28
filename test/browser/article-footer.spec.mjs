@@ -39,9 +39,17 @@ test("highlights previous and next with the exact primary on hover, as Chulapa d
     probe.remove();
     return color;
   });
-  await expect(previous).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await previous.hover();
-  await expect(previous).toHaveCSS("background-color", primary);
+  for (const link of [previous, next]) {
+    await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await link.hover();
+    await expect(link).toHaveCSS("background-color", primary);
+    // Pressing keeps the same primary, without Bootstrap's darker shade.
+    await page.mouse.down();
+    await expect(link).toHaveCSS("background-color", primary);
+    // Release away from the link so the press does not follow it.
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
   // Only the outer corner is rounded.
   await expect(previous).toHaveCSS("border-top-right-radius", "0px");
   await expect(next).toHaveCSS("border-top-left-radius", "0px");
