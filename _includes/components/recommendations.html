@@ -3,8 +3,9 @@
   {% include components/recommendations.html mode='related' %}
   A document scores one point for each tag it shares with the page and one
   more when it belongs to the same collection. Documents scoring 3 or more
-  are listed by score, then newest first. The random mode shuffles the same
-  documents when the site is built.
+  are listed by score, then newest first. Jekyll dates every document, but
+  a missing date would sort last. The random mode shuffles the same documents
+  when the site is built.
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
 {%- assign recommendation_keys = '' | split: ',' -%}
@@ -17,7 +18,7 @@
       {%- if document.tags contains tag -%}{%- assign score = score | plus: 1 -%}{%- endif -%}
     {%- endfor -%}
     {%- if score > 2 -%}
-      {%- capture recommendation_key -%}{{ score | prepend: '000' | slice: -3, 3 }}{{ document.date | date: '%Y%m%d%H%M%S' }}|{{ forloop.index0 }}{%- endcapture -%}
+      {%- capture recommendation_key -%}{{ score | prepend: '000' | slice: -3, 3 }}{{ document.date | date: '%Y%m%d%H%M%S' | default: '00000000000000' }}|{{ forloop.index0 }}{%- endcapture -%}
       {%- assign recommendation_keys = recommendation_keys | push: recommendation_key -%}
     {%- endif -%}
   {%- endfor -%}

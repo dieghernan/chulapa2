@@ -83,6 +83,14 @@ test("keeps the footer inside main, aligned with the article", async ({ page }) 
   await expect(page.locator('link[href*="bootstrap-icons"]')).toHaveCount(1);
 });
 
+test("loads the icons for a post whose only icons are in the footer", async ({ page }) => {
+  await page.goto(post("plaza-mayor"));
+  await expect(page.locator("main time, .chulapa-heading-anchor, #site-color-mode-control")).toHaveCount(0);
+  await expect(page.locator('link[href*="bootstrap-icons"]')).toHaveCount(1);
+  await expect.poll(() => page.locator(".bi-chevron-left")
+    .evaluate((icon) => getComputedStyle(icon, "::before").fontFamily)).toMatch(/bootstrap-icons/);
+});
+
 test("adds no footer row to pages without the options", async ({ page }) => {
   await page.goto("test/article/toc/");
   await expect(page.locator("main > .container > .row")).toHaveCount(1);
