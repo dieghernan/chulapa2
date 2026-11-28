@@ -156,6 +156,10 @@ Kramdown's callout classes keep working on any block, for example
 
 ## Retired chulapa options
 
-None so far. When chulapa2 drops a chulapa key on purpose, add a table here
-with the key, the reason and any replacement, and record the change in the
+When chulapa2 drops a chulapa key or layout on purpose, list it here with
+the reason and any replacement, and record the change in the
 [migration guide](migrating-from-chulapa.md).
+
+| Key | Reason | Replacement |
+| --- | --- | --- |
+| `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |

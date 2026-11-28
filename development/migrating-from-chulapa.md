@@ -47,6 +47,13 @@ environment. Set the Pages publishing source to GitHub Actions. Set `url`
 to the public origin and `baseurl` to the site's path in `_config.yml`.
 See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
 
+## Retired features
+
+- HTML minification and the `compress` layout. chulapa2 emits readable
+  HTML. If a custom layout sets `layout: compress`, change it to
+  `layout: minimal` or remove the line. See the
+  [configuration reference](configuration.md#retired-chulapa-options).
+
 ## Update custom HTML
 
 chulapa2 uses Bootstrap 6. Markup written for Bootstrap 4 in your pages or
