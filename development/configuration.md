@@ -5,9 +5,8 @@ published: false
 # Configuration reference
 
 This draft lists the `_config.yml` settings and front matter keys that
-chulapa2 implements so far. Every key comes from chulapa unless the table
-says otherwise. Keys that chulapa supported but chulapa2 does not implement
-yet are listed in the [migration guide](migrating-from-chulapa.md#not-available-yet)
+chulapa2 implements so far. Every key comes from chulapa. Keys that chulapa
+supported but chulapa2 does not implement yet are listed in the [migration guide](migrating-from-chulapa.md#not-available-yet)
 and tracked in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 
 ## Site settings
@@ -70,7 +69,7 @@ Set these per page, or for many pages with Jekyll's
 | --- | --- | --- |
 | `layout` | `default`, `minimal` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. |
-| `header_in_content` | `true` | Layout front matter for custom layouts that render their own header, so `minimal` does not add a second one. New in chulapa2. |
+| `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. |
 | `lang` or `locale` | Language tag | Overrides the site language for the page. |
 
 ### Header
