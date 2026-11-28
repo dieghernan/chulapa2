@@ -17,6 +17,10 @@ const baseURL = `http://127.0.0.1:${process.env.CHULAPA2_TEST_PORT}/chulapa2/`;
 
 export default defineConfig({
   testDir: "test/browser",
+  // Four or more Chromium instances starting together stalled page loads by
+  // about 10 seconds on Windows, even with a static server and no external
+  // requests; two showed no stalls. Override with --workers.
+  workers: 2,
   use: { baseURL },
   webServer: {
     command: "npm run preview:test",
