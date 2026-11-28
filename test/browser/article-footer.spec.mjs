@@ -25,6 +25,29 @@ test("links to the previous and next posts", async ({ page }) => {
     .toBeVisible();
 });
 
+test("highlights previous and next with the exact primary on hover, as Chulapa did", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("test/skins/sunset/test/posts/opening-hours/");
+  const nav = page.getByRole("navigation", { name: "Adjacent pages" });
+  const [previous, next] = [nav.getByRole("link").first(), nav.getByRole("link").last()];
+  const primary = await page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.className = "theme-primary";
+    probe.style.backgroundColor = "var(--bs-theme-bg)";
+    document.body.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  });
+  await expect(previous).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await previous.hover();
+  await expect(previous).toHaveCSS("background-color", primary);
+  // Only the outer corner is rounded.
+  await expect(previous).toHaveCSS("border-top-right-radius", "0px");
+  await expect(next).toHaveCSS("border-top-left-radius", "0px");
+  expect(Number.parseFloat(await previous.evaluate((link) => getComputedStyle(link).borderTopLeftRadius))).toBeGreaterThan(0);
+});
+
 test("links categories and tags to their cloud sections as Chulapa did", async ({ page }) => {
   await page.goto(post("plaza-mayor"));
   const categories = page.getByRole("list", { name: "Categories" }).getByRole("link");
