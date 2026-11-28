@@ -37,7 +37,7 @@ These settings and front matter keys behave as in chulapa:
   the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
   and categories show as badges without links.
 
-See the [README](../README.md) for each setting and the
+See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
 
 ## Build with GitHub Actions
