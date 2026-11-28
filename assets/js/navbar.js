@@ -30,3 +30,59 @@ for (const drawer of document.querySelectorAll("dialog.drawer")) {
     closeButton.click();
   });
 }
+
+// Bootstrap's nav overflow moves the trailing menu items into a "More" menu,
+// shown as an ellipsis, when the expanded navbar runs out of room. It only
+// measures a single row, so it runs while the menu is inline and stops inside
+// the mobile drawer.
+const bundle = document.querySelector("script[data-bootstrap-bundle]");
+const drawer = document.getElementById("primary-menu");
+const menu = drawer?.querySelector(".navbar-nav");
+if (bundle && menu) {
+  const { NavOverflow } = await import(bundle.src);
+  const wrapper = document.createElement("div");
+  menu.before(wrapper);
+  wrapper.append(menu);
+
+  const colorMode = document.getElementById("site-color-mode-control");
+  colorMode?.classList.add("nav-overflow-keep");
+  menu.querySelector(".nav-link.active")?.closest(".nav-item")?.classList.add("nav-overflow-keep");
+
+  let toggleItem = null;
+  const enable = () => {
+    menu.classList.add("nav");
+    toggleItem = document.createElement("li");
+    toggleItem.className = "nav-item nav-overflow-item d-none";
+    toggleItem.innerHTML =
+      '<button class="nav-link nav-overflow-toggle" type="button" data-bs-toggle="menu" ' +
+      'data-bs-placement="bottom-end" aria-expanded="false" aria-label="More">' +
+      '<svg class="nav-overflow-icon" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">' +
+      '<path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>' +
+      '</svg></button>' +
+      '<div class="menu nav-overflow-menu"></div>';
+    if (colorMode) colorMode.before(toggleItem);
+    else menu.append(toggleItem);
+    NavOverflow.getOrCreateInstance(wrapper);
+  };
+  const disable = () => {
+    NavOverflow.getInstance(wrapper)?.dispose();
+    toggleItem?.remove();
+    toggleItem = null;
+    menu.classList.remove("nav");
+    wrapper.classList.remove("nav-overflow", "nav-overflow-initialized");
+  };
+
+  new ResizeObserver(() => {
+    // The expanded navbar shows its drawer in place.
+    const inline = getComputedStyle(drawer).position === "static";
+    const instance = NavOverflow.getInstance(wrapper);
+    if (inline && !instance) enable();
+    else if (!inline && instance) disable();
+    else instance?.update();
+  }).observe(menu.closest("nav"));
+  // Measure again once late content changes the items' widths: web fonts and
+  // the color mode control, which appears after the first measurement.
+  const update = () => NavOverflow.getInstance(wrapper)?.update();
+  document.fonts.ready.then(update);
+  if (colorMode) new ResizeObserver(update).observe(colorMode);
+}
