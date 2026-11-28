@@ -1,0 +1,30 @@
+# A long primary menu to check Bootstrap's nav overflow between md and xl.
+navbar:
+  nav:
+    - title: Home
+      url: /
+    - title: Markets
+      url: /test/article/
+    - title: Opening hours
+      url: /test/article/toc/
+    - title: Food and drink
+      url: /test/article/full/
+    - title: Neighbourhoods
+      child:
+        - title: Centro
+          url: /test/article/es/
+        - title: Lavapiés
+          url: /test/article/long/
+    - title: Getting there
+      url: /test/markdown/
+    - title: Accessibility
+      url: /test/minimal/
+    - title: Events calendar
+      url: /test/headers/base/
+    - title: About
+      url: /#about
+
+# A colored navbar with the color mode control, which stays visible.
+chulapa-skin:
+  skin: sunset
+  use-dual-mode: true

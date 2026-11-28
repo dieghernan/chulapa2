@@ -16,7 +16,8 @@ These settings and front matter keys behave as in chulapa:
   names, `skin: auto`, `autothemer`, `highlight` and `vars`.
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
   `hero-chulapa-bg-color` and `hero-chulapa-text-color`.
-- `googlefonts`, `navbar` and `footer`.
+- `googlefonts`, `navbar` and `footer`. When the expanded navbar runs out of
+  room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default` and `minimal` layouts, and `header_in_content: true` for
   custom layouts that render their own header.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with

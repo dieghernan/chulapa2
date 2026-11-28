@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+
+const page_url = "test/navbar-overflow/test/article/toc/";
+const items = (page) => page.locator("#primary-menu .navbar-nav > .nav-item:not(.nav-overflow-item)");
+
+test("moves the trailing menu items into More on the expanded navbar", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.goto(page_url);
+  const nav = page.getByRole("navigation", { name: "Primary" });
+  const more = nav.getByRole("button", { name: "More" });
+  await expect(more).toBeVisible();
+
+  // The active item and the color mode control stay in the bar.
+  await expect(nav.getByRole("link", { name: "Opening hours" })).toBeVisible();
+  await expect(page.locator("#site-color-mode")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1024);
+
+  const hidden = await items(page).evaluateAll((list) =>
+    list.filter((item) => item.dataset.bsNavOverflow === "true").map((item) => item.textContent.trim()));
+  expect(hidden.length).toBeGreaterThan(0);
+  expect(hidden).toContain("About");
+
+  await more.focus();
+  await page.keyboard.press("Enter");
+  const overflow = page.locator(".nav-overflow-menu");
+  await expect(overflow).toBeVisible();
+  await expect(overflow.getByRole("link", { name: "About" })).toHaveAttribute("href", /\/#about$/);
+  await page.keyboard.press("Escape");
+  await expect(overflow).toBeHidden();
+});
+
+test("leaves the mobile drawer menu intact across resizes", async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await page.goto(page_url);
+  await expect(page.getByRole("button", { name: "More" })).toBeVisible();
+
+  await page.setViewportSize({ width: 576, height: 700 });
+  await expect(page.locator(".nav-overflow-toggle")).toHaveCount(0);
+  await page.getByRole("button", { name: "Toggle navigation" }).click();
+  const drawer = page.locator("#primary-menu");
+  await expect(drawer).toBeVisible();
+  await expect(items(page)).toHaveCount(10);
+  for (const item of await items(page).all()) await expect(item).toBeVisible();
+  await expect(drawer.locator(".navbar-nav")).toHaveCSS("flex-direction", "column");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+
+  await page.setViewportSize({ width: 1024, height: 700 });
+  await expect(page.getByRole("button", { name: "More" })).toBeVisible();
+});

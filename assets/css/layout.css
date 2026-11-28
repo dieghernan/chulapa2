@@ -273,3 +273,16 @@
     opacity: 0.6;
   }
 }
+
+/* Bootstrap's nav overflow is a query container, so the navbar's expansion
+   query measures it instead of the navbar. navbar.js only runs it on the
+   expanded navbar: keep the row layout there and the menu at the end. */
+.chulapa-navbar .nav-overflow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chulapa-navbar .nav-overflow > .navbar-nav {
+  --bs-nav-link-padding-x: var(--bs-navbar-nav-link-padding-x);
+  flex-direction: row;
+}
