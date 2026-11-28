@@ -5,7 +5,6 @@
 :root {
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
-
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
   --bs-menu-color: var(--bs-navbar-color);
@@ -183,8 +182,12 @@
   text-decoration: none;
 }
 
-/* Chulapa's breadcrumb links are inline text, without the pill hover. */
+/* Chulapa's breadcrumb links are inline colored text, without the pill hover.
+   Bootstrap's tertiary text color falls below 4.5:1 in some skins, and its
+   light-mode link color does too without a skin, so use the primary foreground. */
 .chulapa-breadcrumb .breadcrumb {
+  --bs-breadcrumb-link-color: var(--bs-primary-fg);
+  --bs-breadcrumb-link-hover-color: var(--bs-primary-fg-emphasis);
   --bs-breadcrumb-link-hover-bg: transparent;
 }
 
@@ -257,6 +260,11 @@
 :is(h1, h2, h3, h4, h5, h6):hover > .chulapa-heading-anchor,
 .chulapa-heading-anchor:focus-visible {
   opacity: 1;
+}
+
+/* The icon takes the heading color until the link itself is hovered or focused. */
+.chulapa-heading-anchor:not(:hover, :focus-visible) {
+  color: inherit;
 }
 
 @media (hover: none) {

@@ -40,8 +40,11 @@ The article options in `default` keep Chulapa's placement. The breadcrumb
 and dates sit above the reading column, and the share links sit at its right
 edge. The author card sits to the left from `lg` and above the article on
 smaller screens. The breadcrumb uses Bootstrap 6's native component with
-`px-0` links and no hover background, so it reads as Chulapa's inline links
-and aligns with the dates. Share links and author links keep the text color
+`px-0` links in the primary foreground color and no hover background, so it
+reads as Chulapa's inline links and aligns with the dates. Bootstrap's
+tertiary text color for breadcrumb links fell below 4.5:1 in Butterfly Dim,
+Deeply and Twitter Dim, and its light-mode link color does too without a
+skin. Share links and author links keep the text color
 until hovered. Dates keep Chulapa's lower-case format, and `<s>` marks the
 publication date when `last_modified_at` is set. Share and author icons use
 Bootstrap Icons, without Chulapa's square brand variants. The author avatar
@@ -61,8 +64,9 @@ contents", and the tab keeps Chulapa's plus icon.
 Content headings get a permalink, as Chulapa's script added. chulapa2 uses
 the vendored jekyll-anchor-headings 1.0.13 include in `_includes/vendor/`,
 unchanged, so the links exist without JavaScript. The indexes read the
-headings before the links are added. The link icon appears on hover and
-keyboard focus and stays visible on touch screens. Add `no_anchor` to a
+headings before the links are added. Each link is named "Permalink to" and
+its section title. The icon appears on hover and keyboard focus in the heading
+color, takes the link color when hovered, and stays visible on touch screens. Add `no_anchor` to a
 heading's classes to skip it.
 
 The article column does not use Bootstrap 6's `.prose`. `.prose` is a flex

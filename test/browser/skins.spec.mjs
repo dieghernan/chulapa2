@@ -119,6 +119,70 @@ for (const [skin, scheme] of catalog) {
   });
 }
 
+// Every Chulapa component rebuilt so far, audited in each skin like the skin page.
+const sinkTargets = {
+  "project-link": (page) => page.locator(".chulapa-header").getByRole("link", { name: "Read the guide" }),
+  "breadcrumb-link": (page) => page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Articles" }),
+  "date": (page) => page.locator("main time").first(),
+  "share-link": (page) => page.getByRole("link", { name: "Share on X" }),
+  "author-name": (page) => page.getByRole("complementary", { name: "Author" }).getByRole("link", { name: "Guest Author" }),
+  "author-location": (page) => page.getByRole("complementary", { name: "Author" }).getByRole("link", { name: "Madrid" }),
+  "author-icon-fallback": (page) => page.getByRole("complementary", { name: "Author" }).getByRole("link", { name: "Twitter" }),
+  "toc-section": (page) => page.locator("#chulapa-toc").getByRole("link", { name: "The market", exact: true }),
+  "toc-subsection": (page) => page.locator("#chulapa-toc").getByRole("link", { name: "The tables", exact: true }),
+  "kramdown-toc": (page) => page.locator("#markdown-toc a").first(),
+  "content-link": (page) => page.locator("main article").getByRole("link", { name: "the shared tables" }),
+  "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
+  "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
+};
+const callouts = ["note", "tip", "important", "warning", "caution"];
+
+// The header project link is a solid primary button, and the footer links use
+// the colors of the attribution link, so they inherit those recorded exceptions.
+function sinkExceptions(skin) {
+  const recorded = { ...topHatContrast[skin], ...(skin === "skeeblu" ? skeebluFooterContrast : {}) };
+  const inherited = {};
+  for (const [key, ratio] of Object.entries(recorded)) {
+    const [state, name, metric] = key.split("/");
+    if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
+    if (name === "footer-attribution") {
+      inherited[`${state}/footer-icon-link/${metric}`] = ratio;
+      inherited[`${state}/footer-icon-fallback/${metric}`] = ratio;
+    }
+  }
+  return { ...recorded, ...inherited };
+}
+
+for (const [skin] of catalog) {
+  test(`${skin} renders the Chulapa components sink accessibly`, async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/test/article/sink/`);
+      for (const [name, locate] of Object.entries(sinkTargets)) {
+        await locate(page).evaluate((element, label) => { element.dataset.contrast = label; }, name);
+      }
+      for (const kind of callouts) {
+        await page.locator(`.callout-${kind}`).evaluate((element, label) => { element.dataset.contrast = label; }, `callout-${kind}`);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} overflow`).toBe(true);
+      await audit(page, `${skin} sink at ${width}px`, sinkExceptions(skin));
+    }
+
+    // The side table of contents takes the skin's navbar surface and stays readable.
+    const toggle = page.getByRole("button", { name: "Open the table of contents" });
+    await toggle.click();
+    const drawer = page.getByRole("dialog", { name: "Chulapa components sink" });
+    await expect(drawer).toBeVisible();
+    const navbar = await page.getByRole("navigation", { name: "Primary", exact: true })
+      .evaluate((nav) => getComputedStyle(nav).backgroundColor);
+    await expect(drawer, skin).toHaveCSS("background-color", navbar);
+    const entry = drawer.getByRole("link", { name: "The market", exact: true });
+    // The drawer uses the navbar colors, so it shares any recorded navbar link exception.
+    const minimum = (topHatContrast[skin]?.["normal/navigation-link/text"] ?? 4.505) - 0.005;
+    expect((await readContrast(entry)).text, `${skin} drawer entry`).toBeGreaterThanOrEqual(minimum);
+  });
+}
+
 test("keeps Chulapa's navbar typography in the skins that customize it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   // Chulapa's brand is 1.25rem and bold, and the active link is bold. Media

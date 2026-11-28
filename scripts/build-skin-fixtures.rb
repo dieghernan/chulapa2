@@ -4,7 +4,7 @@ root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
 preview_path = "/chulapa2/test/skins"
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md]
 
 skins.each do |skin|
   config = Jekyll.configuration(
@@ -16,6 +16,13 @@ skins.each do |skin|
     "url" => ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173"),
     "skin_preview_path" => preview_path,
     "chulapa-skin" => { "skin" => skin, "use-dual-mode" => true },
+    # Footer links cover both the Bootstrap Icons and the Font Awesome fallback.
+    "footer" => {
+      "links" => [
+        { "label" => "GitHub", "url" => "https://github.com/dieghernan/chulapa2", "icon" => "bi bi-github" },
+        { "label" => "Email", "url" => "fixture@example.com", "icon" => "fas fa-envelope" }
+      ]
+    },
     "unpublished" => true,
     "quiet" => true
   )

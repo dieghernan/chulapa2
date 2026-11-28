@@ -151,18 +151,25 @@ test("adds a permalink to each content heading, shown on hover and focus", async
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("test/article/toc/");
   const heading = page.getByRole("heading", { level: 2, name: /Opening hours/ });
-  const anchor = heading.getByRole("link", { name: "Permalink" });
+  // The link names its section, for screen readers and as a tooltip.
+  const anchor = heading.getByRole("link", { name: "Permalink to Opening hours" });
   await expect(anchor).toHaveAttribute("href", "#opening-hours");
+  await expect(anchor).toHaveAttribute("title", "Permalink to Opening hours");
   await expect(anchor).toHaveCSS("opacity", "0");
   await heading.hover();
   await expect(anchor).toHaveCSS("opacity", "1");
+  // The icon keeps the heading color until the link itself is hovered.
+  const headingColor = await heading.evaluate((element) => getComputedStyle(element).color);
+  await expect(anchor).toHaveCSS("color", headingColor);
+  await anchor.hover();
+  await expect(anchor).not.toHaveCSS("color", headingColor);
   await page.mouse.move(0, 0);
   await anchor.focus();
   const focused = await readContrast(anchor);
   expect(focused.showsFocus).toBe(true);
   // The indexes read the headings before the permalinks are added.
-  await expect(page.locator("#toc .chulapa-heading-anchor, #sidetoc .chulapa-heading-anchor")).toHaveCount(0);
-  await expect(page.locator("#toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
+  await expect(page.locator("#chulapa-toc .chulapa-heading-anchor, #sidetoc .chulapa-heading-anchor")).toHaveCount(0);
+  await expect(page.locator("#chulapa-toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
 });
 
 // Dark mode with the generated palette, and the GitDev skin, at Bootstrap's sm, md and lg breakpoints.
