@@ -14,7 +14,7 @@ for (const width of [390, 1280]) {
 
     // Dates: the modified date first, then the struck-through publication date.
     const dates = page.locator("time");
-    await expect(dates).toHaveText(["20 nov 2026", "05 mar 2026"]);
+    await expect(dates).toHaveText(["20 Nov 2026", "05 Mar 2026"]);
     await expect(dates.nth(0)).toHaveAttribute("datetime", /^2026-11-20/);
     await expect(page.locator("s time")).toHaveAttribute("datetime", /^2026-03-05/);
 
@@ -229,4 +229,14 @@ test("names the side table of contents when the page has no title", async ({ pag
   const drawer = page.getByRole("dialog", { name: "Table of contents" });
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("link")).toHaveText(["First section", "Second section"]);
+});
+
+test("keeps the case of untranslated dates and capitalizes German names", async ({ page }) => {
+  await page.goto("test/snippets/dates/");
+  await expect(page.locator("#dates li")).toHaveText([
+    "Monday, March 02, 2026",
+    "Monday, March 02, 2026",
+    "lunes, marzo 02, 2026",
+    "Montag, Mär 02, 2026",
+  ]);
 });

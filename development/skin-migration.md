@@ -52,7 +52,7 @@ breadcrumb surface, and its light-mode link color does too without a skin.
 Butterfly Dim and Twitter Dim define their own `--bs-fg-3`, mixed from their
 text and background, because Bootstrap's gray fell below 4.5:1 on their
 backgrounds for captions, quote footers and other tertiary text. Share links and author links keep the text color
-until hovered. Dates keep Chulapa's lower-case format, and `<s>` marks the
+until hovered. Translated dates are in lower case, as in Chulapa, and `<s>` marks the
 publication date when `last_modified_at` is set. Share and author icons use
 Bootstrap Icons, without Chulapa's square brand variants. The author avatar
 uses Bootstrap's `avatar-xl` (4rem) instead of Chulapa's `8vmax`, and

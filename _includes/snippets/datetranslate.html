@@ -1,9 +1,10 @@
 {%- comment -%}
   Public include kept from Chulapa: {% include snippets/datetranslate.html date=formatted lang="es" %}
-  Returns the date in lower case with English day and month names, full or
-  abbreviated, translated into Spanish, French, German or Italian.
+  Translates English day and month names, full or abbreviated, into Spanish,
+  French, German or Italian. Translated dates are in lower case, except for
+  German nouns; English and other languages keep the date as given.
 {%- endcomment -%}
-{%- assign date_text = include.date | downcase -%}
+{%- assign date_text = include.date -%}
 {%- assign date_lang = include.lang | default: site.locale | default: site.lang | default: 'en' | downcase | slice: 0, 2 -%}
 {%- assign date_days = nil -%}
 {%- case date_lang -%}
@@ -14,8 +15,8 @@
     {%- assign date_days = 'lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche' | split: ',' -%}
     {%- assign date_months = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ',' -%}
   {%- when 'de' -%}
-    {%- assign date_days = 'montag,dienstag,mittwoch,donnerstag,freitag,samstag,sonntag' | split: ',' -%}
-    {%- assign date_months = 'januar,februar,märz,april,mai,juni,juli,august,september,oktober,november,dezember' | split: ',' -%}
+    {%- assign date_days = 'Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag' | split: ',' -%}
+    {%- assign date_months = 'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember' | split: ',' -%}
   {%- when 'it' -%}
     {%- assign date_days = 'lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica' | split: ',' -%}
     {%- assign date_months = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ',' -%}
@@ -23,7 +24,7 @@
 {%- if date_days -%}
   {%- assign date_en_days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ',' -%}
   {%- assign date_en_months = 'january,february,march,april,may,june,july,august,september,october,november,december' | split: ',' -%}
-  {%- assign date_words = date_text | split: ' ' -%}
+  {%- assign date_words = date_text | downcase | split: ' ' -%}
   {%- assign date_output = '' | split: ',' -%}
   {%- for word in date_words -%}
     {%- assign date_word = word | remove: ',' | remove: '.' -%}
