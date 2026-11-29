@@ -317,3 +317,10 @@
   color: inherit;
   text-decoration: none;
 }
+
+/* Spotify's player is a light document with transparent corners. Declare
+   the frame light, as chulapa did, so dark skins do not paint an opaque
+   backdrop behind those corners. */
+.chulapa-spotify {
+  color-scheme: light;
+}
