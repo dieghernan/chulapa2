@@ -118,7 +118,14 @@ and update the spacing:
 ```
 
 Use `.theme-warning` in place of `.alert-warning`. The callout classes,
-such as `.callout-note`, need no changes and add a localized title.
+such as `.callout-note`, need no changes. Their colors follow GitHub's
+alerts: important now uses the primary color and caution the danger color,
+where chulapa used danger for important and primary for caution. Note, tip
+and warning keep their info, success and warning colors. Callouts now use
+the body text size, a thin accent band instead of the title bar, a surface
+tinted from the skin's role color, and Bootstrap Icons instead of Font
+Awesome. Screen readers announce the title, so `role` and `aria-label`
+become optional.
 
 ## Update custom CSS
 

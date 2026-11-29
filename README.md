@@ -174,12 +174,13 @@ or `callout-caution` with a Kramdown attribute list, as in chulapa.
 
 ```markdown
 Review the preview before publishing.
-{: .callout-tip role="note" aria-label="Tip"}
+{: .callout-tip}
 ```
 
 For multiple blocks, use a `div` with the callout class and
-`markdown="1"`. The visible title follows the page language for English
-and Spanish. Set the accessible label in the language of your content.
+`markdown="1"`. Each callout shows a Bootstrap Icon and a title in the page
+language: English, Spanish, French, German or Italian. Screen readers
+announce the title, so `role="note"` and `aria-label` are optional.
 
 ## Deploy to GitHub Pages
 

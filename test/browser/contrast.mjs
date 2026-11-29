@@ -43,6 +43,8 @@ export function readContrasts(target) {
         focus: ratio(pixel(...surface, styles.outlineColor), pixel(...surface)),
         fill: ratio(pixel(...background), pixel(...surface)),
         mark: ratio(pixel(...background, mark.backgroundColor), pixel(...background)),
+        // Generated text, such as a callout title, drawn in ::before.
+        before: ratio(pixel(...background, mark.color), pixel(...background)),
         showsMark: mark.opacity === "1" && mark.maskImage !== "none",
         showsFocus: styles.outlineStyle !== "none" && parseFloat(styles.outlineWidth) > 0,
       };

@@ -80,6 +80,9 @@ async function audit(page, context, exceptions = {}) {
         if (state === "normal" && reading.name.startsWith("outline-")) {
           checkContrast("border", reading.border, 3);
         }
+        if (state === "normal" && reading.name.startsWith("callout-")) {
+          checkContrast("title", reading.before, 4.5);
+        }
       }
     }
     expect(failures, context).toEqual([]);

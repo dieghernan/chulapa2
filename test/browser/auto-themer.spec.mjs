@@ -487,8 +487,10 @@ test("styles the legacy Markdown callouts in both color modes", async ({ page })
     const backgrounds = [];
     for (const label of labels) {
       const callout = section.getByRole("note", { name: label, exact: true });
-      await expect(callout).toHaveCSS("border-inline-start-width", "4px");
-      expect((await readContrast(callout)).text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
+      await expect(callout).toHaveCSS("border-inline-start-width", "3px");
+      const reading = await readContrast(callout);
+      expect(reading.text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
+      expect(reading.before, `${mode} ${label} title`).toBeGreaterThanOrEqual(4.5);
       backgrounds.push(await background(callout));
     }
     expect(new Set(backgrounds).size).toBe(labels.length);
@@ -498,6 +500,8 @@ test("styles the legacy Markdown callouts in both color modes", async ({ page })
   await note.evaluate((element) => { element.lang = "es"; });
   const title = await note.evaluate((element) => getComputedStyle(element, "::before").content);
   expect(title).toContain("Nota");
+  await note.evaluate((element) => { element.lang = "de"; });
+  expect(await note.evaluate((element) => getComputedStyle(element, "::before").content)).toContain("Hinweis");
 });
 
 test("renders multiple Markdown blocks inside a legacy callout", async ({ page }) => {
@@ -505,7 +509,7 @@ test("renders multiple Markdown blocks inside a legacy callout", async ({ page }
   const note = page.getByRole("note", { name: "Note" });
   await expect(note).toContainText("This callout contains more than one block.");
   await expect(note.getByRole("listitem")).toHaveCount(2);
-  await expect(note).toHaveCSS("border-inline-start-width", "4px");
+  await expect(note).toHaveCSS("border-inline-start-width", "3px");
 });
 
 test.describe("without JavaScript", () => {
