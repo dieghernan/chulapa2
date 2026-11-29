@@ -324,3 +324,32 @@
 .chulapa-spotify {
   color-scheme: light;
 }
+
+/* Chulapa's masonry gallery: two columns, three from md, with small gaps. */
+.chulapa-masonry {
+  column-count: 2;
+  column-gap: var(--bs-spacer-2);
+}
+
+@media (min-width: 768px) {
+  .chulapa-masonry {
+    column-count: 3;
+  }
+}
+
+.chulapa-masonry > img {
+  margin-block-end: var(--bs-spacer-2);
+  break-inside: avoid;
+}
+
+/* Carousel images share a height and keep their proportions, as in chulapa.
+   Bootstrap's auto-width items let the neighbours peek at the sides instead
+   of leaving empty bands around narrow images. */
+.chulapa-carousel {
+  --bs-carousel-items-gap: var(--bs-spacer-3);
+}
+
+.chulapa-carousel img {
+  block-size: min(60vh, 28rem);
+  max-inline-size: 85cqi;
+}
