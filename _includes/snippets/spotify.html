@@ -1,0 +1,23 @@
+{%- comment -%}
+  Public include kept from chulapa: a Spotify player.
+  {% include snippets/spotify.html id="..." type="track" title="..." %}
+  type is track (default), album or playlist. A direct link stays available
+  to screen readers and shows on keyboard focus.
+{%- endcomment -%}
+{%- assign spotify_id = include.id | strip -%}
+{%- assign spotify_type = include.type | default: 'track' -%}
+{%- if spotify_id != empty -%}
+  {%- case spotify_type -%}
+    {%- when 'track' -%}{%- assign spotify_height = 152 -%}
+    {%- when 'album', 'playlist' -%}{%- assign spotify_height = 352 -%}
+    {%- else -%}{%- assign spotify_height = nil -%}
+  {%- endcase -%}
+  {%- if spotify_height -%}
+    {%- assign spotify_default_title = 'Spotify ' | append: spotify_type -%}
+    {%- assign spotify_title = include.title | strip | default: spotify_default_title -%}
+    {%- assign spotify_path = spotify_id | url_encode | prepend: '/' | prepend: spotify_type -%}
+<iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/{{ spotify_path }}" title="{{ spotify_title | escape }}" height="{{ spotify_height }}" loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<p class="visually-hidden-focusable"><a href="https://open.spotify.com/{{ spotify_path }}">Open {{ spotify_title | escape }}</a></p>
+  {%- endif -%}
+{%- endif -%}
