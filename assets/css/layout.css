@@ -481,3 +481,43 @@
 .callout-important:lang(it) { --chulapa-callout-title: "Importante"; }
 .callout-warning:lang(it) { --chulapa-callout-title: "Avvertenza"; }
 .callout-caution:lang(it) { --chulapa-callout-title: "Attenzione"; }
+
+/* Kramdown task lists: Bootstrap's check, added by the minimal layout, without
+   the list bullet. The boxes are disabled status marks rather than controls, so
+   they keep full opacity and a visible border. */
+.task-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.task-list-item {
+  position: relative;
+  padding-inline-start: calc(1.25rem + var(--bs-spacer-3));
+}
+/* The box sits in the item's margin, so wrapped lines align with the text. */
+.task-list-item-checkbox {
+  --bs-check-border-color: var(--bs-fg-3);
+  --bs-check-disabled-bg: var(--bs-bg-body);
+  --bs-check-disabled-opacity: 1;
+  position: absolute;
+  inset-block-start: calc((1lh - 1.25rem) / 2);
+  inset-inline-start: 0;
+  margin-block: 0;
+}
+
+/* Kramdown footnotes, as in Chulapa: smaller secondary text below a separator,
+   with the back link in the text color and its arrow as text, not an emoji. */
+.footnotes {
+  padding-block-start: var(--bs-spacer-5);
+  margin-block-start: var(--bs-spacer-12);
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-fg-3);
+  border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+.footnotes > ol { padding-inline-start: 2em; margin-block-end: 0; }
+.footnotes li > p:last-child { margin-block-end: var(--bs-spacer-3); }
+.reversefootnote {
+  color: var(--bs-fg-body);
+  font-variant-emoji: text;
+  text-decoration: none;
+}
+.reversefootnote:hover { text-decoration: underline; }

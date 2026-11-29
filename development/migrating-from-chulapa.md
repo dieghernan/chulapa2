@@ -23,6 +23,9 @@ These settings and front matter keys behave as in chulapa:
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
+- Markdown tables, task lists and footnotes. Wide tables now scroll inside
+  Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
+  becoming blocks, and task list boxes use Bootstrap's check.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.

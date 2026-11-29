@@ -75,6 +75,15 @@ Card payments may need a minimum amount.
 Do not leave bags unattended.
 {: .callout-caution role="note" aria-label="Caution"}
 
+## Task list and footnotes
+
+- [x] Check the opening hours.
+- [ ] Bring a reusable bag.
+
+The market opens on Sundays and public holidays.[^hours]
+
+[^hours]: Some stalls open later in winter.
+
 ## Media
 
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}

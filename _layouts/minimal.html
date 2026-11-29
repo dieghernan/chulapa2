@@ -17,9 +17,10 @@
       Markdown tables scroll sideways on narrow screens inside Bootstrap's
       responsive wrapper, added here so that authors write plain Markdown.
       Chulapa set display: block on the table instead, which shrank short
-      tables and split the table from its box.
+      tables and split the table from its box. Task list boxes take
+      Bootstrap's check.
     {% endcomment %}
-    {{ content | replace: '<table', '<div class="table-responsive"><table' | replace: '</table>', '</table></div>' }}
+    {{ content | replace: '<table', '<div class="table-responsive"><table' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' }}
     {% include footer.html %}
     {% include components/scripts.html theme=true %}
     {%- capture custom_bottomscripts -%}{% include custom/custom_bottomscripts.html %}{%- endcapture %}

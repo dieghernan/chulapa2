@@ -251,6 +251,31 @@ test("scrolls wide Markdown tables inside Bootstrap's responsive wrapper", async
   for (const right of rights) expect(right).toBeLessThanOrEqual(column);
 });
 
+test("shows task lists with Bootstrap's check and no bullets", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const list = page.locator("ul.task-list");
+  await expect(list).toHaveCSS("list-style-type", "none");
+  await expect(list).toHaveCSS("padding-inline-start", "0px");
+  const boxes = list.getByRole("checkbox");
+  await expect(boxes).toHaveCount(2);
+  await expect(boxes.first()).toBeChecked();
+  await expect(boxes.first()).toHaveClass(/\bcheck\b/);
+  // Disabled status marks keep full opacity and a visible boundary.
+  await expect(boxes.first()).toHaveCSS("opacity", "1");
+  expect((await readContrast(boxes.last())).border).toBeGreaterThanOrEqual(3);
+});
+
+test("sets footnotes apart in smaller text with a text-style back link", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const notes = page.locator(".footnotes");
+  await expect(notes).toHaveCSS("font-size", "14px");
+  await expect(notes).toHaveCSS("border-top-style", "solid");
+  const backlink = notes.locator(".reversefootnote").first();
+  await expect(backlink).toHaveCSS("text-decoration-line", "none");
+  await expect(backlink).toHaveCSS("font-variant-emoji", "text");
+  expect((await readContrast(notes.locator("li p").first())).text).toBeGreaterThanOrEqual(4.5);
+});
+
 test("keeps the case of untranslated dates and capitalizes German names", async ({ page }) => {
   await page.goto("test/snippets/dates/");
   await expect(page.locator("#dates li")).toHaveText([

@@ -138,6 +138,9 @@ const sinkTargets = {
   // Bootstrap colors these with the tertiary gray, --bs-fg-3.
   "blockquote-footer": (page) => page.locator(".blockquote-footer"),
   "figure-caption": (page) => page.locator(".figure-caption"),
+  "footnote-ref": (page) => page.locator("a.footnote"),
+  "footnote-text": (page) => page.locator(".footnotes li p"),
+  "footnote-backlink": (page) => page.locator(".reversefootnote"),
   // Without cloudtag_url, tags are plain badges.
   "tag-badge-text": (page) => page.getByRole("list", { name: "Tags" }).getByText("madrid"),
   "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
