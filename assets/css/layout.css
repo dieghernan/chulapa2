@@ -522,8 +522,29 @@
 }
 .reversefootnote:hover { text-decoration: underline; }
 
-/* As in Chulapa, image captions are centered under the image. */
-article figure:has(img) > figcaption {
+/* Content images, as in Chulapa: centered blocks with rounded corners that
+   never overflow the column. Images with a class, such as galleries, cards
+   and Bootstrap figures, and images in Leaflet maps keep their own styles. */
+article img:not([class], .leaflet-container *) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+  border-radius: var(--bs-radius-5);
+}
+
+/* Captions take the size and color of Bootstrap's .figure-caption, as in
+   Chulapa. Image captions are centered under the centered image, where
+   Chulapa left-aligned them; table captions stay at the start. */
+article figcaption:not([class]),
+article caption {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-fg-3);
+}
+article figcaption:not([class]) {
+  margin-block-start: var(--bs-spacer-3);
+}
+article figure:has(> img:not([class])) > figcaption:not([class]) {
   text-align: center;
 }
 

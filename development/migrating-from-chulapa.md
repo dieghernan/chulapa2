@@ -26,6 +26,8 @@ These settings and front matter keys behave as in chulapa:
 - Markdown tables, task lists and footnotes. Wide tables now scroll inside
   Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
   becoming blocks, and task list boxes use Bootstrap's check.
+- Content images without a class are centered, rounded blocks at up to the
+  column width. Image captions are centered under them.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.

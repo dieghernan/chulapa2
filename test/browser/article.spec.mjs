@@ -276,9 +276,48 @@ test("sets footnotes apart in smaller text with a text-style back link", async (
   expect((await readContrast(notes.locator("li p").first())).text).toBeGreaterThanOrEqual(4.5);
 });
 
-test("centers image captions and keeps code away from the block edges", async ({ page }) => {
+test("centers content images within the column with small captions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("test/article/reboot/");
-  await expect(page.locator("article figcaption").first()).toHaveCSS("text-align", "center");
+  const column = await page.locator("article").evaluate((article) => {
+    const box = article.getBoundingClientRect();
+    const style = getComputedStyle(article);
+    return { left: box.left + parseFloat(style.paddingLeft), right: box.right - parseFloat(style.paddingRight) };
+  });
+  const images = page.locator("article img:not([class])");
+  await expect(images).toHaveCount(2);
+  for (const image of await images.all()) {
+    await expect(image).toHaveCSS("display", "block");
+    await expect(image).toHaveCSS("border-radius", "8px");
+    const box = await image.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(column.left - 0.5);
+    expect(box.x + box.width).toBeLessThanOrEqual(column.right + 0.5);
+  }
+  // Components keep their own image styles.
+  await expect(page.locator(".card-img-top")).not.toHaveCSS("border-radius", "8px");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  const caption = page.locator("article figcaption").first();
+  await expect(caption).toHaveCSS("font-size", "14px");
+  await expect(caption).toHaveCSS("text-align", "center");
+  expect((await readContrast(caption)).text).toBeGreaterThanOrEqual(4.5);
+});
+
+test("leaves the images of a Leaflet map square", async ({ page }) => {
+  await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
+  await page.goto("test/article/sink/");
+  const map = page.getByRole("region", { name: "Leaflet map" });
+  const popupImage = map.locator(".leaflet-popup img");
+  await expect(popupImage).toBeVisible();
+  await expect(popupImage).toHaveCSS("border-radius", "0px");
+  await expect(popupImage).not.toHaveCSS("display", "block");
+  await expect(map.locator(".leaflet-marker-icon")).toHaveCSS("border-radius", "0px");
+  // A content image outside the map is rounded.
+  await expect(page.locator("article figure > img:not([class])")).toHaveCSS("border-radius", "8px");
+});
+
+test("keeps code away from the edges of highlighted blocks", async ({ page }) => {
+  await page.goto("test/article/reboot/");
   const code = page.locator(".highlight pre").first();
   await expect(code).toHaveCSS("padding", "16px");
   await expect(code).toHaveCSS("border-radius", "8px");

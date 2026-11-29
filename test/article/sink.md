@@ -58,6 +58,11 @@ Visitors compare prices and stay for a second round.
   <figcaption class="figure-caption">Stalls at opening time</figcaption>
 </figure>
 
+<figure>
+  <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E" width="80" height="40" alt="">
+  <figcaption>Stalls at closing time</figcaption>
+</figure>
+
 ## Callouts
 
 Review the opening hours before you go.
@@ -95,3 +100,36 @@ The market opens on Sundays and public holidays.[^hours]
 {% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
 
 {% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true indicators=true %}
+
+## Map
+
+A Leaflet map, as in Chulapa's skin demo. Its tiles, markers and popup images
+keep Leaflet's square corners.
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<div id="sink-leaflet-map" class="leaflet-container my-3" style="height: 22rem" role="region" aria-label="Leaflet map" hidden></div>
+<p><span id="sink-leaflet-status" role="status"></span><a href="https://www.openstreetmap.org/#map=13/40.4153/-3.7074">Open the map on OpenStreetMap</a></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("sink-leaflet-map");
+    // Leaflet needs its stylesheet to position and clip the map tiles.
+    if (!window.L || getComputedStyle(container).overflowX !== "hidden") return;
+    container.hidden = false;
+    const map = L.map(container, { scrollWheelZoom: false }).setView([40.4153, -3.7074], 13);
+    const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    });
+    let loadedTile = false;
+    tiles.once("tileload", () => { loadedTile = true; });
+    tiles.once("load", () => {
+      if (!loadedTile) document.getElementById("sink-leaflet-status").textContent = "Map imagery could not be loaded. ";
+    });
+    tiles.addTo(map);
+    const photo = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E";
+    L.marker([40.4153, -3.7074]).addTo(map)
+      .bindPopup(`<p><img src="${photo}" width="80" height="40" alt="">Plaza Mayor</p>`).openPopup();
+  });
+</script>
