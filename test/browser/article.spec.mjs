@@ -231,6 +231,26 @@ test("names the side table of contents when the page has no title", async ({ pag
   await expect(drawer.getByRole("link")).toHaveText(["First section", "Second section"]);
 });
 
+test("scrolls wide Markdown tables inside Bootstrap's responsive wrapper", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("test/article/reboot/");
+  const tables = page.locator("article table");
+  await expect(tables).toHaveCount(3);
+  await expect(page.locator("article .table-responsive > table")).toHaveCount(3);
+  // Unlike Chulapa's display: block, the tables keep their table box and role.
+  await expect(tables.first()).toHaveCSS("display", "table");
+  await expect(page.getByRole("table")).toHaveCount(3);
+  const sizes = await page.locator("article .table-responsive").evaluateAll((wrappers) =>
+    wrappers.map((wrapper) => ({ client: wrapper.clientWidth, scroll: wrapper.scrollWidth })));
+  expect(sizes[0].scroll).toBe(sizes[0].client);
+  expect(sizes[2].scroll).toBeGreaterThan(sizes[2].client);
+  // The wrappers stay within the article column while the wide table scrolls.
+  const column = await page.locator("article").evaluate((article) => article.getBoundingClientRect().right);
+  const rights = await page.locator("article .table-responsive").evaluateAll((wrappers) =>
+    wrappers.map((wrapper) => wrapper.getBoundingClientRect().right));
+  for (const right of rights) expect(right).toBeLessThanOrEqual(column);
+});
+
 test("keeps the case of untranslated dates and capitalizes German names", async ({ page }) => {
   await page.goto("test/snippets/dates/");
   await expect(page.locator("#dates li")).toHaveText([

@@ -13,7 +13,13 @@
       {% include components/headers.html %}
     {%- endif %}
     <div id="chulapa-content" tabindex="-1"></div>
-    {{ content }}
+    {%- comment %}
+      Markdown tables scroll sideways on narrow screens inside Bootstrap's
+      responsive wrapper, added here so that authors write plain Markdown.
+      Chulapa set display: block on the table instead, which shrank short
+      tables and split the table from its box.
+    {% endcomment %}
+    {{ content | replace: '<table', '<div class="table-responsive"><table' | replace: '</table>', '</table></div>' }}
     {% include footer.html %}
     {% include components/scripts.html theme=true %}
     {%- capture custom_bottomscripts -%}{% include custom/custom_bottomscripts.html %}{%- endcapture %}

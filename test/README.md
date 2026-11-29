@@ -40,6 +40,7 @@ after changing sources or configuration.
 | [Splash with a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/splash-photo/) and [without a photo](http://127.0.0.1:4173/chulapa2/test/gitdev/test/headers/splash/) | Full-screen hero with larger type and the same skin colors. |
 | [Article header options](http://127.0.0.1:4173/chulapa2/test/article/full/) and [in Spanish](http://127.0.0.1:4173/chulapa2/test/article/es/) | Breadcrumb, translated dates, share links, page and site authors, and icon fallbacks. |
 | [Tables of contents](http://127.0.0.1:4173/chulapa2/test/article/toc/) | In-page index, Kramdown index, side drawer and section highlighting. |
+| [Reboot elements](http://127.0.0.1:4173/chulapa2/test/article/reboot/) | The Markdown elements that Chulapa's reboot styled, and wide tables scrolling inside their responsive wrapper. |
 | [Article footer](http://127.0.0.1:4173/chulapa2/test/posts/opening-hours/) and [cloud link encoding](http://127.0.0.1:4173/chulapa2/test/posts/plaza-mayor/) | Previous and next posts, categories, tags, related and random articles from `test/_posts`. |
 | [Tag cloud](http://127.0.0.1:4173/chulapa2/test/tags/) and [category cloud](http://127.0.0.1:4173/chulapa2/test/categories/) | Buttons sized by use, sections per label, and encoded and legacy fragments. |
 | [Media snippets](http://127.0.0.1:4173/chulapa2/test/snippets/media/) | Video players for each provider and file, Spotify players and incomplete embeds. |
