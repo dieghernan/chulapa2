@@ -521,3 +521,16 @@
   text-decoration: none;
 }
 .reversefootnote:hover { text-decoration: underline; }
+
+/* As in Chulapa, image captions are centered under the image. */
+article figure:has(img) > figcaption {
+  text-align: center;
+}
+
+/* Highlighted code blocks: Bootstrap 6 leaves pre without padding, so the
+   code would touch the edge of the highlighter background. The padding and
+   corners match the callouts. */
+.highlight pre {
+  padding: var(--bs-spacer-5);
+  border-radius: var(--bs-radius-5);
+}

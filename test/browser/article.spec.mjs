@@ -276,6 +276,14 @@ test("sets footnotes apart in smaller text with a text-style back link", async (
   expect((await readContrast(notes.locator("li p").first())).text).toBeGreaterThanOrEqual(4.5);
 });
 
+test("centers image captions and keeps code away from the block edges", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  await expect(page.locator("article figcaption").first()).toHaveCSS("text-align", "center");
+  const code = page.locator(".highlight pre").first();
+  await expect(code).toHaveCSS("padding", "16px");
+  await expect(code).toHaveCSS("border-radius", "8px");
+});
+
 test("keeps the case of untranslated dates and capitalizes German names", async ({ page }) => {
   await page.goto("test/snippets/dates/");
   await expect(page.locator("#dates li")).toHaveText([
