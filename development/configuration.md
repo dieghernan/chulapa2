@@ -147,9 +147,9 @@ permalinks without any setting.
 | `show_tags` | Shows `tags` as badges. | chulapa |
 | `cloudcategory_url` | Category cloud page the category badges link to. Without it, they are not links. | chulapa |
 | `cloudtag_url` | Tag cloud page the tag badges link to. Without it, they are not links. | chulapa |
-| `show_related` | Lists up to three related documents. | chulapa |
+| `show_related` | Shows up to six related documents as cards in a carousel. Each card uses the document's `og_image` or `header_img`, or an icon. | Extended |
 | `related_label` | HTML shown above the related documents, such as `<h2>Related</h2>`. | chulapa |
-| `show_random` | Lists up to three of the same documents in an order shuffled at build time. | chulapa |
+| `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. | Extended |
 | `random_label` | HTML shown above the random documents. | chulapa |
 
 A related document shares tags with the page. Each shared tag scores one

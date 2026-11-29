@@ -100,14 +100,17 @@ test("links categories and tags to their cloud sections as Chulapa did", async (
 test("lists related posts by shared tags and collection", async ({ page }) => {
   await page.goto(post("opening-hours"));
   const related = page.getByRole("navigation", { name: "Related articles" });
-  // Three shared tags first, then two; no heading without related_label.
-  await expect(related.getByRole("link")).toHaveText(["A guide to Madrid’s covered markets", "Tapas near the markets"]);
+  // Three shared tags first, then two, newest first; no heading without related_label.
+  await expect(related.getByRole("link")).toHaveText([
+    "A guide to Madrid’s covered markets", "What things cost at the market", "Taxis after dinner",
+    "Lunch at San Miguel", "Tapas near the markets",
+  ]);
   await expect(related.getByRole("heading")).toHaveCount(0);
   await expect(related.locator("time").first()).toHaveAttribute("datetime", /^2026-01-10T/);
 
   const random = page.getByRole("navigation", { name: "Random articles" });
   await expect(random.getByRole("heading", { name: "Keep reading" })).toBeVisible();
-  await expect(random.getByRole("link")).toHaveCount(2);
+  await expect(random.getByRole("link")).toHaveCount(5);
 
   // A post that shares no tags shows no related section, and the label is raw HTML.
   await page.goto(post("lavapies"));
@@ -146,4 +149,36 @@ test("loads the icons for a post whose only icons are in the footer", async ({ p
 test("adds no footer row to pages without the options", async ({ page }) => {
   await page.goto("test/article/toc/");
   await expect(page.locator("main > .container > .row")).toHaveCount(1);
+});
+
+test("shows related documents in a carousel of image cards (#33)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(post("opening-hours"));
+  const related = page.getByRole("navigation", { name: "Related articles" });
+  const cards = related.locator(".carousel-item .card");
+  // og_image wins over header_img, and a document without either shows an icon.
+  await expect(cards.filter({ hasText: "Lunch at San Miguel" }).locator("img")).toHaveAttribute("src", /juan-gomez-XO3v5IAeAR4/);
+  await expect(cards.filter({ hasText: "A guide to Madrid" }).locator("img")).toHaveAttribute("src", /bas-van-der-linden/);
+  await expect(cards.filter({ hasText: "What things cost" }).locator("img")).toHaveCount(0);
+  await expect(cards.filter({ hasText: "What things cost" }).locator(".bi-journal-text")).toBeAttached();
+  // The whole card follows its title link.
+  await expect(cards.first().locator("a.stretched-link")).toHaveCount(1);
+
+  // Three cards fit a wide article column; the carousel stops at its ends.
+  const previous = related.getByRole("button", { name: "Previous related articles" });
+  const next = related.getByRole("button", { name: "Next related articles" });
+  await expect(previous).toBeDisabled();
+  await expect(next).toBeEnabled();
+  const width = await related.locator(".carousel-item").first().evaluate((item) => item.getBoundingClientRect().width);
+  const inner = await related.locator(".carousel-inner").evaluate((element) => element.getBoundingClientRect().width);
+  expect(Math.round(inner / width)).toBe(3);
+  await next.click();
+  await expect(previous).toBeEnabled();
+
+  // On a phone one card shows, with the next one peeking.
+  await page.setViewportSize({ width: 390, height: 900 });
+  const narrow = await related.locator(".carousel-item").first().evaluate((item) => item.getBoundingClientRect().width);
+  const narrowInner = await related.locator(".carousel-inner").evaluate((element) => element.getBoundingClientRect().width);
+  expect(narrowInner / narrow).toBeGreaterThan(1.1);
+  expect(narrowInner / narrow).toBeLessThan(1.5);
 });

@@ -33,9 +33,11 @@ These settings and front matter keys behave as in chulapa:
   `show_tags`, `show_related` and `show_random`, with `related_label`,
   `random_label`, `cloudtag_url`, `cloudcategory_url` and the
   `snippets/cloud-fragment.html` include. The footer now sits inside
-  `<main>`, aligned with the article. Random articles are still picked when
-  the site is built. Without `cloudtag_url` or `cloudcategory_url`, tags
-  and categories show as badges without links.
+  `<main>`, aligned with the article. Related and random articles are now
+  carousels of up to six cards with each document's `og_image` or
+  `header_img`, instead of three cards without images. Random articles are
+  still picked when the site is built. Without `cloudtag_url` or
+  `cloudcategory_url`, tags and categories show as badges without links.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older

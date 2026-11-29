@@ -139,6 +139,11 @@ const sinkTargets = {
   "tag-badge-text": (page) => page.getByRole("list", { name: "Tags" }).getByText("madrid"),
   "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
   "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
+  // The Spotify direct link shows on keyboard focus.
+  "spotify-link": (page) => page.getByRole("link", { name: "Open Belief by John Mayer on Spotify" }),
+  "carousel-control": (page) => page.getByRole("button", { name: "Next image" }),
+  "carousel-play-pause": (page) => page.locator(".chulapa-carousel .carousel-control-play-pause"),
+  "carousel-dot": (page) => page.getByRole("button", { name: "Show image 2" }),
 };
 const callouts = ["note", "tip", "important", "warning", "caution"];
 // The tag cloud's buttons, section headings and entries.
@@ -156,6 +161,8 @@ const footerTargets = {
   "tag-badge": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
   "related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
   "related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
+  "related-control": (page) => page.getByRole("button", { name: "Next related articles" }),
+  "random-title": (page) => page.getByRole("navigation", { name: "Random articles" }).getByRole("link").first(),
 };
 
 // The header project link is a solid primary button, the previous and next
@@ -181,6 +188,8 @@ function sinkExceptions(skin) {
 
 for (const [skin] of catalog) {
   test(`${skin} renders the Chulapa components sink accessibly`, async ({ page }) => {
+    // The sink embeds YouTube and Spotify players; keep the audit offline.
+    await page.route(/(youtube-nocookie|spotify)\.com/, (route) => route.abort());
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`test/skins/${skin}/test/article/sink/`);

@@ -74,3 +74,15 @@ Card payments may need a minimum amount.
 
 Do not leave bags unattended.
 {: .callout-caution role="note" aria-label="Caution"}
+
+## Media
+
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
+
+{% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" %}
+
+## Galleries
+
+{% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
+
+{% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true indicators=true %}

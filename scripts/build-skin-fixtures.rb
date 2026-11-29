@@ -30,7 +30,8 @@ skins.each do |skin|
   site.read
   site.pages.select! { |page| fixture_pages.include?(page.path) || page.path.start_with?("assets/") }
   site.pages.find { |page| page.path == "test/auto-themer/skin.html" }.data["permalink"] = "/"
-  site.static_files.select! { |file| file.relative_path.start_with?("/assets/") }
+  # The sink's galleries read the internal fixture photos.
+  site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/_fixtures/gallery/") }
   site.docs_to_write.clear
   site.render
   site.cleanup
