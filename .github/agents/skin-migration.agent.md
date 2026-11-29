@@ -35,3 +35,6 @@ configuration. Update it with a fast-forward pull before reading it.
    in JavaScript, add it to the
    [localization tracking issue](https://github.com/dieghernan/chulapa2/issues/36)
    as a checkbox item with the file and the strings.
+9. When a change adds or extends an option, or changes chulapa's design or
+   behavior, add an item with the pull request to the
+   [improvements tracking issue](https://github.com/dieghernan/chulapa2/issues/38).
