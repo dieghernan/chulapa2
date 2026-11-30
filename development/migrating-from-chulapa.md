@@ -29,7 +29,6 @@ These settings and front matter keys behave as in chulapa:
   Bootstrap's `.table .table-sm .table-striped`, with a soft header
   underlined in the primary color instead of a primary header. A table
   with its own Kramdown class keeps only that class.
-- Blockquotes keep chulapa's shaded box with larger text.
 - Content images without a class are centered, rounded blocks at up to 95%
   of the column, as in chulapa. Captions, including the `{: .caption}`
   class, are small secondary text in the same centered 95% box, aligned to
