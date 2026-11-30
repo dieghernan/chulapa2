@@ -16,6 +16,10 @@ or its documentation, to compare the rendering of the elements that
 
 ![Madrid rooftops at dusk]({{ '/test/_fixtures/gallery/javygo-mnItwT1ogBM-unsplash.jpg' | relative_url }})
 
+Rooftops of the Centro district at dusk, seen from a terrace above the old
+market, with the towers of the cathedral in the distance.
+{: .caption}
+
 <figure>
   <img src="{{ '/test/_fixtures/gallery/pelayo-arbues-JtvlCing_GU-unsplash.jpg' | relative_url }}" alt="A street in Madrid">
   <figcaption>A figure caption describes the image above.</figcaption>

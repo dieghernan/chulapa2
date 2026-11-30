@@ -534,18 +534,21 @@ article img:not([class], .leaflet-container *) {
 }
 
 /* Captions take the size and color of Bootstrap's .figure-caption, as in
-   Chulapa. Image captions are centered under the centered image, where
-   Chulapa left-aligned them; table captions stay at the start. */
-article figcaption:not([class]),
+   Chulapa, including its documented .caption class, as in {: .caption} after
+   an image. Image captions are centered under the centered image, where
+   Chulapa left-aligned them, and balanced so that long credits wrap into
+   even lines. Table captions stay at the start. */
+article :is(figcaption:not([class]), .caption, .figcaption),
 article caption {
   font-size: var(--bs-font-size-sm);
   color: var(--bs-fg-3);
 }
-article figcaption:not([class]) {
+article figcaption:is(:not([class]), .caption, .figcaption) {
   margin-block-start: var(--bs-spacer-3);
 }
-article figure:has(> img:not([class])) > figcaption:not([class]) {
+article :is(figure:has(> img:not([class])) > figcaption:not([class]), :is(.caption, .figcaption):not(caption)) {
   text-align: center;
+  text-wrap: balance;
 }
 
 /* Highlighted code blocks: Bootstrap 6 leaves pre without padding, so the

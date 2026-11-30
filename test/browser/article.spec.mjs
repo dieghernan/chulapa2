@@ -318,10 +318,13 @@ test("centers content images within the column with small captions", async ({ pa
   await expect(page.locator(".card-img-top")).not.toHaveCSS("border-radius", "8px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 
-  const caption = page.locator("article figcaption").first();
-  await expect(caption).toHaveCSS("font-size", "14px");
-  await expect(caption).toHaveCSS("text-align", "center");
-  expect((await readContrast(caption)).text).toBeGreaterThanOrEqual(4.5);
+  // A figcaption and Chulapa's documented {: .caption} paragraph.
+  for (const caption of [page.locator("article figcaption").first(), page.locator("article p.caption")]) {
+    await expect(caption).toHaveCSS("font-size", "14px");
+    await expect(caption).toHaveCSS("text-align", "center");
+    await expect(caption).toHaveCSS("text-wrap-style", "balance");
+    expect((await readContrast(caption)).text).toBeGreaterThanOrEqual(4.5);
+  }
 });
 
 test("leaves the images of a Leaflet map square", async ({ page }) => {

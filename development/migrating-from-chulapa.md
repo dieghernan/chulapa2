@@ -31,7 +31,9 @@ These settings and front matter keys behave as in chulapa:
   with its own Kramdown class keeps only that class.
 - Blockquotes keep chulapa's shaded box with larger text.
 - Content images without a class are centered, rounded blocks at up to the
-  column width. Image captions are centered under them.
+  column width. Captions, including the `{: .caption}` class, are small
+  secondary text. Image captions are now centered under the image in
+  balanced lines, where chulapa left-aligned them.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
