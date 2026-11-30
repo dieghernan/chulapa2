@@ -29,7 +29,7 @@ navbar:
     - title: About
       url: /#about
 footer:
-  copyright: '&copy; 2026 <span class="chulapa">chulapa2</span>'
+  copyright: '&copy; 2026 dieghernan'
 
 exclude:
   - .Rproj.user

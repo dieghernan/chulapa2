@@ -9,7 +9,7 @@
 {%- assign b6_roles = 'primary,secondary,success,info,warning,danger,accent,inverse' | split: ',' -%}
 {%- assign b6_landscapes = 'harbor,dunes,forest' | split: ',' -%}
 
-<h{{ b6_level }} class="mt-4">Button variants</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-button-variants-title">Button variants</h{{ b6_level }}>
 {%- assign b6_variants = 'solid,outline,subtle,text,styled' | split: ',' %}
 {%- for variant in b6_variants %}
 <p class="fs-sm fg-2 mb-1"><code>.btn-{{ variant }}</code></p>
@@ -48,7 +48,7 @@
   </div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Checks, switches and field cards</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-checks-switches-and-field-cards-title">Checks, switches and field cards</h{{ b6_level }}>
 <div class="d-flex flex-wrap gap-4 mb-3">
   <div class="form-field"><input type="checkbox" id="sink-b6-check-sm" class="check check-sm"><label for="sink-b6-check-sm">Small check</label></div>
   <div class="form-field"><input type="checkbox" id="sink-b6-check-lg" class="check check-lg"><label for="sink-b6-check-lg">Large check</label></div>
@@ -86,7 +86,7 @@
   </div>
 </fieldset>
 
-<h{{ b6_level }} class="mt-4">Ranges and password strength</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-ranges-and-password-strength-title">Ranges and password strength</h{{ b6_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6 form-field">
     <label for="sink-b6-range-bubble">Value bubble</label>
@@ -116,7 +116,7 @@
   </div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Form adornments and one-time codes</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-form-adornments-and-one-time-codes-title">Form adornments and one-time codes</h{{ b6_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6 vstack gap-3">
     <div class="form-field">
@@ -151,7 +151,7 @@
   </div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Combobox and datepicker</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-combobox-and-datepicker-title">Combobox and datepicker</h{{ b6_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6 vstack gap-3">
     <div class="form-field">
@@ -216,7 +216,7 @@
   </div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Validation on submit</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-validation-on-submit-title">Validation on submit</h{{ b6_level }}>
 <form class="row g-3 align-items-end" data-bs-validate>
   <div class="col-12 md:col-8 form-field">
     <label for="sink-b6-required">Newsletter email</label>
@@ -228,7 +228,7 @@
   </div>
 </form>
 
-<h{{ b6_level }} class="mt-4">Table layouts</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-table-layouts-title">Table layouts</h{{ b6_level }}>
 <div class="table-card mb-3">
   <table class="table table-hover">
     <caption class="visually-hidden">Table inside a card</caption>
@@ -251,7 +251,7 @@
   </table>
 </div>
 
-<h{{ b6_level }} class="mt-4">Card variants</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-card-variants-title">Card variants</h{{ b6_level }}>
 <div class="row g-3">
   {%- assign b6_card_roles = 'primary,success,warning' | split: ',' %}
   {%- for role in b6_card_roles %}
@@ -279,15 +279,18 @@
   </div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Accordion variants</h{{ b6_level }}>
-{%- assign b6_accordions = 'accordion accordion-flush,accordion accordion-gap accordion-sm' | split: ',' %}
-{%- for style in b6_accordions %}
+<h{{ b6_level }} class="mt-4" id="sink-accordion-variants-title">Accordion variants</h{{ b6_level }}>
+{%- assign b6_accordions = 'accordion accordion-flush|Flush,accordion accordion-gap accordion-sm|Separated and small' | split: ',' %}
+{%- for entry in b6_accordions %}
 {%- assign b6_group = forloop.index %}
-<div class="{{ style }} mb-3">
+{%- assign style = entry | split: '|' | first %}
+{%- assign b6_label = entry | split: '|' | last %}
+<p class="fs-sm fg-2 mb-1"><code>.{{ style | replace: ' ', ' .' }}</code></p>
+<div class="{{ style }} mb-4">
   {%- for i in (1..2) %}
   <details class="accordion-item" name="sink-b6-accordion-{{ b6_group }}">
     <summary class="accordion-header">
-      <code>.{{ style | replace: ' ', ' .' }}</code> item {{ i }}
+      {{ b6_label }} item {{ i }}
       <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 5 6 6 6-6"/></svg>
     </summary>
     <div class="accordion-body">Native details elements with a shared name keep one item open.</div>
@@ -296,7 +299,7 @@
 </div>
 {%- endfor %}
 
-<h{{ b6_level }} class="mt-4">Dialog sizes and drawer placements</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-dialog-sizes-and-drawer-placements-title">Dialog sizes and drawer placements</h{{ b6_level }}>
 {%- assign b6_dialogs = 'sm,lg,scrollable,fullscreen,nonmodal' | split: ',' %}
 <div class="d-flex flex-wrap gap-2 mb-3">
   {%- for dialog in b6_dialogs %}
@@ -340,7 +343,7 @@
 </dialog>
 {%- endfor %}
 
-<h{{ b6_level }} class="mt-4">Menu variants</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-menu-variants-title">Menu variants</h{{ b6_level }}>
 <div class="d-flex flex-wrap gap-2 mb-3">
   <div>
     <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">Icons and descriptions</button>
@@ -379,7 +382,7 @@
   <a class="menu-item" href="#sink-b6">Another translucent action</a>
 </div>
 
-<h{{ b6_level }} class="mt-4">Toast variants and horizontal collapse</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-toast-variants-and-horizontal-collapse-title">Toast variants and horizontal collapse</h{{ b6_level }}>
 <div class="toast-container position-static vstack gap-3 mb-3">
   {%- assign b6_toast_roles = 'primary,success' | split: ',' %}
   {%- for role in b6_toast_roles %}
@@ -401,7 +404,7 @@
   <div class="card card-body w-12">Horizontal collapse content.</div>
 </div>
 
-<h{{ b6_level }} class="mt-4">Helpers and utilities</h{{ b6_level }}>
+<h{{ b6_level }} class="mt-4" id="sink-helpers-and-utilities-title">Helpers and utilities</h{{ b6_level }}>
 <div class="row g-3 mb-3">
   {%- for role in b6_roles %}
   <div class="col-6 md:col-3">

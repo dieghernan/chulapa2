@@ -30,7 +30,7 @@
         </button>
         <dialog class="drawer drawer-end" id="sink-navbar-menu" aria-labelledby="sink-navbar-menu-title">
           <div class="drawer-header">
-            <h{{ kitchen_sample_level }} class="drawer-title" id="sink-navbar-menu-title">Kitchen Sink navigation</h{{ kitchen_sample_level }}>
+            <h{{ kitchen_sample_level }} class="drawer-title no_toc" id="sink-navbar-menu-title">Kitchen Sink navigation</h{{ kitchen_sample_level }}>
             <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close example navigation"></button>
           </div>
           <div class="drawer-body">
@@ -239,7 +239,7 @@ end
     <div class="row g-3">
       {% for role in roles %}
       <section class="col-12 md:col-6" aria-labelledby="sample-{{ role }}">
-        <h{{ kitchen_sample_level }} class="fs-md" id="sample-{{ role }}">{{ role | capitalize }}</h{{ kitchen_sample_level }}>
+        <h{{ kitchen_sample_level }} class="fs-md no_toc" id="sample-{{ role }}">{{ role | capitalize }}</h{{ kitchen_sample_level }}>
         <p class="alert theme-{{ role }}">{{ role | capitalize }} alert</p>
         <div class="d-flex flex-wrap gap-2">
           <button type="button" class="btn-solid theme-{{ role }}">{{ role | capitalize }} button</button>
@@ -329,7 +329,7 @@ Removing a redirect can break incoming links.
     <h{{ kitchen_section_level }} id="components-title">Cards, feedback and interaction</h{{ kitchen_section_level }}>
     <div class="row g-3">
       <div class="col-12 md:col-6">
-        <h{{ kitchen_sample_level }}>Card</h{{ kitchen_sample_level }}>
+        <h{{ kitchen_sample_level }} id="sink-card-title">Card</h{{ kitchen_sample_level }}>
         <div class="card">
           <img class="card-img-top" src="{{ '/assets/img/kitchen-sink/forest.webp' | absolute_url }}"
                width="800" height="400" loading="lazy" alt="Illustrated green woodland">
@@ -341,7 +341,7 @@ Removing a redirect can break incoming links.
         </div>
       </div>
       <div class="col-12 md:col-6">
-        <h{{ kitchen_sample_level }}>List group</h{{ kitchen_sample_level }}>
+        <h{{ kitchen_sample_level }} id="sink-list-group-title">List group</h{{ kitchen_sample_level }}>
         <ul class="list-group">
           <li class="list-group-item">Queued <span class="badge theme-secondary">2</span></li>
           <li class="list-group-item">Running <span class="badge theme-info">1</span></li>
@@ -387,13 +387,13 @@ Removing a redirect can break incoming links.
       <summary>Show validation details</summary>
       <p>The keyboard can open this disclosure and reach the confirmation dialog.</p>
     </details>
-    <h{{ kitchen_sample_level }} class="mt-3">Dialog</h{{ kitchen_sample_level }}>
+    <h{{ kitchen_sample_level }} class="mt-3" id="sink-dialog-section-title">Dialog</h{{ kitchen_sample_level }}>
     <button type="button" class="btn-solid theme-primary mt-3" data-bs-toggle="dialog" data-bs-target="#sink-dialog" aria-controls="sink-dialog">
       Open dialog
     </button>
     <dialog class="dialog" id="sink-dialog" aria-labelledby="sink-dialog-title">
       <div class="dialog-header">
-        <h{{ kitchen_sample_level }} class="dialog-title" id="sink-dialog-title">Confirm publication</h{{ kitchen_sample_level }}>
+        <h{{ kitchen_sample_level }} class="dialog-title no_toc" id="sink-dialog-title">Confirm publication</h{{ kitchen_sample_level }}>
         <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close dialog"></button>
       </div>
       <div class="dialog-body">
@@ -405,7 +405,7 @@ Removing a redirect can break incoming links.
     <dialog class="dialog" id="sink-static-dialog" data-bs-backdrop="static" data-bs-keyboard="false"
             aria-labelledby="sink-static-title">
       <div class="dialog-header">
-        <h{{ kitchen_sample_level }} class="dialog-title" id="sink-static-title">Confirm the sample</h{{ kitchen_sample_level }}>
+        <h{{ kitchen_sample_level }} class="dialog-title no_toc" id="sink-static-title">Confirm the sample</h{{ kitchen_sample_level }}>
       </div>
       <div class="dialog-body">
         <p>Use the confirmation button to close this dialog.</p>

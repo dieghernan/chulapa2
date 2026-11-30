@@ -5,7 +5,7 @@
   <span class="avatar theme-warning" role="img" aria-label="Marta Díaz">MD</span>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Chips</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-chips-title">Chips</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-2">
   <span class="chip">Draft</span>
   <span class="chip theme-success active">Validated</span>
@@ -13,7 +13,7 @@
   <a class="chip theme-info" href="#palette">View color palette</a>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Close button</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-close-button-title">Close button</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap align-items-center gap-3">
   <div id="sink-close-panel" class="alert theme-info">
     Dismissible sample
@@ -22,19 +22,19 @@
   <button type="button" class="btn-close" disabled aria-label="Disabled close button"></button>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Collapse</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-collapse-title">Collapse</h{{ include.heading_level }}>
 <button type="button" class="btn-outline theme-primary" data-bs-toggle="collapse"
         data-bs-target="#sink-collapse" aria-controls="sink-collapse" aria-expanded="false">Toggle build notes</button>
 <div class="collapse mt-2" id="sink-collapse">
   <div class="card card-body">Review the generated files before publication.</div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Drawer</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-drawer-title">Drawer</h{{ include.heading_level }}>
 <button type="button" class="btn-outline theme-primary" data-bs-toggle="drawer"
         data-bs-target="#sink-build-drawer" aria-controls="sink-build-drawer">Open build drawer</button>
 <dialog class="drawer drawer-end" id="sink-build-drawer" aria-labelledby="sink-build-drawer-title">
   <div class="drawer-header">
-    <h{{ include.heading_level }} class="drawer-title" id="sink-build-drawer-title">Build summary</h{{ include.heading_level }}>
+    <h{{ include.heading_level }} class="drawer-title no_toc" id="sink-build-drawer-title">Build summary</h{{ include.heading_level }}>
     <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close build drawer"></button>
   </div>
   <div class="drawer-body">
@@ -42,7 +42,7 @@
   </div>
 </dialog>
 
-<h{{ include.heading_level }} class="mt-4">Nav overflow</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-nav-overflow-title">Nav overflow</h{{ include.heading_level }}>
 <nav aria-label="Overflow example" style="max-inline-size: 24rem">
   <div class="nav-overflow" data-bs-toggle="nav-overflow">
     <ul class="nav nav-pills">
@@ -56,7 +56,7 @@
   </div>
 </nav>
 
-<h{{ include.heading_level }} class="mt-4">Placeholder</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-placeholder-title">Placeholder</h{{ include.heading_level }}>
 <div class="card">
   <div class="card-body">
     <p>Loading preview</p>
@@ -68,7 +68,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Stepper</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-stepper-title">Stepper</h{{ include.heading_level }}>
 <div class="contains-inline">
   <ol class="stepper sm:stepper-horizontal" aria-label="Publication steps">
     <li class="stepper-item active">Draft</li>
@@ -77,7 +77,7 @@
   </ol>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Toggler</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-toggler-title">Toggler</h{{ include.heading_level }}>
 <button type="button" class="btn-outline theme-primary" data-bs-toggle="toggler"
         data-bs-target="#sink-toggler-surface" aria-controls="sink-toggler-surface">Toggle surface tint</button>
 <div class="border rounded p-3 mt-2" id="sink-toggler-surface" data-bs-attribute="class" data-bs-value="bg-2">
