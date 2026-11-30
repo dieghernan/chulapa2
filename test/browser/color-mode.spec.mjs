@@ -75,7 +75,9 @@ test("keeps a single primary configuration fixed even with a stored dark prefere
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("test/primary/");
   await expect(page.locator("#site-color-mode")).toHaveCount(0);
-  await expect(page.locator('link[href*="/bootstrap-icons@"]')).toHaveCount(0);
+  // Without the color mode control, the icon font loads only for icons on the page.
+  const icons = await page.locator('[class~="bi"]').count();
+  await expect(page.locator('link[href*="/bootstrap-icons@"]')).toHaveCount(icons > 0 ? 1 : 0);
   await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "light");
   await expect(page.locator("html")).toHaveCSS("--auto-themer-primary", "#285d70");
   const stylesheet = await page.request.get("test/primary/assets/css/main.css");
