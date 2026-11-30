@@ -54,14 +54,14 @@ Visitors compare prices and stay for a second round.
 </figure>
 
 <figure class="figure">
-  <img class="figure-img" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E" width="80" height="40" alt="">
+  <img class="figure-img img-fluid rounded" src="https://picsum.photos/id/289/800/500" width="800" height="500" alt="A test photograph">
   <figcaption class="figure-caption">Stalls at opening time</figcaption>
 </figure>
 
-<figure>
-  <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E" width="80" height="40" alt="">
-  <figcaption>Stalls at closing time</figcaption>
-</figure>
+![A test photograph](https://picsum.photos/id/289/800/500)
+
+Stalls at closing time, after the last round of the day.
+{: .caption}
 
 ## Callouts
 
