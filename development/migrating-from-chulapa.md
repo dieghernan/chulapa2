@@ -33,6 +33,9 @@ These settings and front matter keys behave as in chulapa:
   of the column, as in chulapa. Captions, including the `{: .caption}`
   class, are small secondary text in the same centered 95% box, aligned to
   the left as in chulapa.
+- Blockquotes without a class look like Bootstrap's `.blockquote`: a
+  border at the start and body-size text instead of chulapa's shaded box
+  with larger text. Skins that style blockquotes keep their own rules.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.

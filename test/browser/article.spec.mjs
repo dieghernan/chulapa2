@@ -289,6 +289,46 @@ test("shows task lists with Bootstrap's check and no bullets", async ({ page }) 
   }
 });
 
+test("styles blockquotes without a class like Bootstrap's .blockquote", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const properties = [
+    "display", "flex-direction", "row-gap", "padding-inline-start", "margin-bottom", "font-size",
+    "border-inline-start-width", "border-inline-start-style", "border-inline-start-color"
+  ];
+  const read = (quote) => quote.evaluate((element, names) => {
+    const style = getComputedStyle(element);
+    return Object.fromEntries(names.map((name) => [name, style.getPropertyValue(name)]));
+  }, properties);
+  // Bootstrap's own class next to the fixture's quotes as the reference.
+  const reference = await page.locator("article").evaluate((article) => {
+    const quote = document.createElement("blockquote");
+    quote.className = "blockquote";
+    quote.innerHTML = "<p>Reference</p>";
+    article.append(quote);
+    return true;
+  }).then(() => read(page.locator("article blockquote.blockquote")));
+  expect(reference["border-inline-start-width"]).toBe("4px");
+
+  const quotes = page.locator("article blockquote:not([class])");
+  await expect(quotes).toHaveCount(2);
+  for (const quote of await quotes.all()) {
+    expect(await read(quote)).toEqual(reference);
+    await expect(quote.locator(":scope > *").first()).toHaveCSS("margin-bottom", "0px");
+    expect((await readContrast(quote.locator("p").first())).text).toBeGreaterThanOrEqual(4.5);
+  }
+  const footer = quotes.nth(1).locator(".blockquote-footer");
+  await expect(footer).toHaveCSS("font-size", "14px");
+  expect((await readContrast(footer)).text).toBeGreaterThanOrEqual(4.5);
+});
+
+test("leaves the quote inside Bootstrap's figure.blockquote without a second border", async ({ page }) => {
+  await page.goto("test/auto-themer/kitchen-sink/");
+  const figure = page.locator("figure.blockquote").first();
+  await expect(figure).toHaveCSS("border-inline-start-width", "4px");
+  await expect(figure.locator("blockquote")).toHaveCSS("border-inline-start-style", "none");
+  await expect(figure.locator("blockquote")).toHaveCSS("padding-inline-start", "0px");
+});
+
 test("sets footnotes apart in smaller text with a text-style back link", async ({ page }) => {
   await page.goto("test/article/reboot/");
   const notes = page.locator(".footnotes");
