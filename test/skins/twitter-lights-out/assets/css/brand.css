@@ -1,0 +1,13 @@
+@font-face {
+  font-family: Chulapa;
+  src: url("../fonts/chulapa/Chulapa-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.chulapa {
+  font-family: Chulapa, sans-serif;
+  font-weight: 700;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
