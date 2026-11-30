@@ -7,6 +7,34 @@ chulapa-skin: false
 chulapa-skin-dark: false
 googlefonts: []
 
+# The public site's exclusions, plus its home page. Jekyll replaces exclude
+# instead of merging it, so keep this list in step with _config.yml.
+exclude:
+  - .Rproj.user
+  - "*.Rproj"
+  - .claude
+  - .agents
+  - .git
+  - .grok
+  - .posit
+  - AGENTS.md
+  - development
+  - README.md
+  - node_modules
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - playwright-report
+  - scripts
+  - skills-lock.json
+  - test/browser
+  - test/README.md
+  # The public site's home page; test/index.md replaces it.
+  - index.md
+  - test-results
+  - _site_test
+  - _site
+
 # The fixtures keep their own menu, apart from the public site's demos.
 navbar:
   brand:
