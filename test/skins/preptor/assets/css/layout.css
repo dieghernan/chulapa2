@@ -525,9 +525,10 @@
 .reversefootnote:hover { text-decoration: underline; }
 
 /* Content images, as in Chulapa: centered blocks with rounded corners that
-   never overflow the column. Images with a class, such as galleries, cards
-   and Bootstrap figures, and images in Leaflet maps keep their own styles. */
-article img:not([class], .leaflet-container *) {
+   never overflow the column. Images with a class, such as galleries, cards,
+   Bootstrap figures and Leaflet's map tiles and markers, keep their own
+   styles. */
+article img:not([class]) {
   display: block;
   max-inline-size: 100%;
   block-size: auto;
