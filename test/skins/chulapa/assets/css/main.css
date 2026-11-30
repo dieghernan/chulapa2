@@ -1,0 +1,1122 @@
+@font-face {
+  font-family: Chulapa;
+  src: url("../fonts/chulapa/Chulapa-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.chulapa {
+  font-family: Chulapa, sans-serif;
+  font-weight: 700;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+
+/* Bootstrap's root defaults are unlayered. Keep these rules at :root specificity. */
+:root:where([data-bs-theme="light"]) {
+  --bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      color-scheme: light;
+--chulapa-footer-color: rgb(26.7205882353%, 22.4362745098%, 20.6323529412%);
+
+--bs-radius-1: 0;
+
+--bs-radius-2: 0;
+
+--bs-radius-3: 0;
+
+--bs-radius-4: 0;
+
+--bs-radius-5: 0;
+
+--bs-radius-6: 0;
+
+--bs-radius-7: 0;
+
+--bs-radius-8: 0;
+
+--bs-radius-9: 0;
+
+--bs-body-font-family: "Ibarra Real Nova", serif;
+--bs-heading-font-family: "chulapa", sans-serif;
+--bs-heading-font-weight: 700;
+--bs-link-color: #9a4930;
+--bs-primary-base: #edc7b7;
+--bs-secondary-base: #687864;
+--bs-success-base: #88bdbc;
+--bs-warning-base: #fffe7a;
+--bs-danger-base: #dc371d;
+--bs-info-base: #31708e;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: black;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: white;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: white;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+--chulapa-skin-nav-bg: var(--bs-primary-base);
+--chulapa-hero-color: rgb(4.6470588235%, 3.9019607843%, 3.5882352941%);
+--chulapa-skin-nav-fg: #64544d;
+--chulapa-skin-nav-hover: #3b322e;
+--chulapa-skin-nav-active: #000000;
+--chulapa-skin-nav-brand: #000000;
+--chulapa-skin-nav-disabled: #c0a194;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+& :where(h1, h2, h3, h4, footer, blockquote, button:not(.nav-link), legend, label, .alert, .card-header, .nav-tabs, .nav-pills, .badge, .breadcrumb, .pagination) {
+  font-family: var(--bs-heading-font-family);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+}
+    
+:root:where([data-bs-theme="dark"]) {
+  --bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      color-scheme: light;
+--chulapa-footer-color: rgb(26.7205882353%, 22.4362745098%, 20.6323529412%);
+
+--bs-radius-1: 0;
+
+--bs-radius-2: 0;
+
+--bs-radius-3: 0;
+
+--bs-radius-4: 0;
+
+--bs-radius-5: 0;
+
+--bs-radius-6: 0;
+
+--bs-radius-7: 0;
+
+--bs-radius-8: 0;
+
+--bs-radius-9: 0;
+
+--bs-body-font-family: "Ibarra Real Nova", serif;
+--bs-heading-font-family: "chulapa", sans-serif;
+--bs-heading-font-weight: 700;
+--bs-link-color: #9a4930;
+--bs-primary-base: #edc7b7;
+--bs-secondary-base: #687864;
+--bs-success-base: #88bdbc;
+--bs-warning-base: #fffe7a;
+--bs-danger-base: #dc371d;
+--bs-info-base: #31708e;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: black;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: white;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: white;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+--chulapa-skin-nav-bg: var(--bs-primary-base);
+--chulapa-hero-color: rgb(4.6470588235%, 3.9019607843%, 3.5882352941%);
+--chulapa-skin-nav-fg: #64544d;
+--chulapa-skin-nav-hover: #3b322e;
+--chulapa-skin-nav-active: #000000;
+--chulapa-skin-nav-brand: #000000;
+--chulapa-skin-nav-disabled: #c0a194;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+& :where(h1, h2, h3, h4, footer, blockquote, button:not(.nav-link), legend, label, .alert, .card-header, .nav-tabs, .nav-pills, .badge, .breadcrumb, .pagination) {
+  font-family: var(--bs-heading-font-family);
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+color-scheme: dark;
+/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
+--bs-bg-body: light-dark(
+  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
+);
+
+
+
+  
+--bs-bg-1: light-dark(
+  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-2: light-dark(
+  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-3: light-dark(
+  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-4: light-dark(
+  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
+);
+
+--bs-fg-body: light-dark(
+  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
+);
+
+--bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
+/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
+--bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-secondary-fg: oklch(from var(--bs-secondary-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-success-fg: oklch(from var(--bs-success-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-success-fg-emphasis: oklch(from var(--bs-success-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-warning-fg: oklch(from var(--bs-warning-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-danger-fg: oklch(from var(--bs-danger-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-link-color: var(--bs-primary-fg);
+/* Bootstrap underlines links in every state, so hover needs its own color. */
+--bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-body);
+--chulapa-skin-nav-brand: initial;
+--chulapa-skin-nav-brand-hover: initial;
+--chulapa-skin-nav-disabled: initial;
+--chulapa-skin-nav-hover: var(--bs-link-hover-color);
+--chulapa-skin-nav-active: var(--bs-link-color);
+--chulapa-skin-nav-hover-bg: var(--bs-bg-2);
+--chulapa-footer-bg: initial;
+--chulapa-footer-color: initial;
+--chulapa-footer-link-color: initial;
+--chulapa-footer-link-hover-color: initial;
+--chulapa-footer-blend: initial;
+--chulapa-hero-bg: initial;
+--chulapa-hero-color: initial;
+
+& :where(.table thead) {
+  --bs-table-bg: var(--bs-bg-2);
+  --bs-table-color: var(--bs-fg-body);
+}
+}
+    
+/*
+Rouge palettes from chulapa's _sass/highlight directory.
+MIT License
+
+Copyright (c) 2020 dieghernan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/:root .highlight pre {
+  color: #24292f;
+}
+
+
+:root {
+  
+.highlight table td { padding: 5px; }
+.highlight table pre { margin: 0; }
+.highlight .hll { background-color: #ffffcc }
+.highlight pre { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+
+
+
+}
+
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+:root {
+  scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
+}
+
+:where(.chulapa-navbar .menu) {
+  --bs-menu-bg: var(--bs-bg-1);
+  --bs-menu-color: var(--bs-navbar-color);
+  --bs-menu-item-hover-color: var(--bs-navbar-hover-color);
+  --bs-menu-item-hover-bg: var(--chulapa-skin-nav-hover-bg, var(--bs-menu-bg));
+  --bs-menu-item-focus-color: var(--bs-menu-item-hover-color);
+  --bs-menu-item-focus-bg: var(--bs-menu-item-hover-bg);
+  --bs-menu-item-active-color: var(--bs-navbar-active-color);
+  --bs-menu-item-active-bg: var(--bs-menu-bg);
+  --bs-menu-item-disabled-color: var(--bs-navbar-disabled-color);
+}
+
+:where(.chulapa-navbar .menu-item.active) {
+  --bs-menu-item-font-weight: var(--bs-font-weight-semibold);
+}
+
+:where(.chulapa-navbar .menu-item:hover:not(.disabled, :disabled)) {
+  text-decoration: underline;
+}
+
+:where(.chulapa-navbar .menu-item:focus-visible:not(.disabled, :disabled)) {
+  outline: var(--bs-focus-ring-width) solid currentColor;
+  outline-offset: calc(-1 * var(--bs-focus-ring-width));
+}
+
+/* Opinionated: don't change color when hovering brand */
+.chulapa-navbar .navbar-brand:hover,
+.chulapa-navbar .navbar-brand:focus {
+  color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
+}
+@supports (color: contrast-color(white)) {
+  @media (forced-colors: none) {
+    :where(.chulapa-navbar .menu-item:focus-visible:not(.disabled, :disabled)) {
+      outline-color: contrast-color(var(--bs-menu-item-focus-bg));
+    }
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.chulapa-footer {
+  --_footer-bg: var(--chulapa-footer-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1)));
+  --_footer-contrast: var(--chulapa-skin-nav-fg, var(--bs-fg-body));
+  --_footer-blend: var(--chulapa-footer-blend, 1);
+  --_footer-link: var(--chulapa-footer-link-color, color-mix(in srgb, var(--_footer-bg) calc(10% * var(--_footer-blend)), var(--_footer-contrast)));
+  background-color: var(--_footer-bg);
+  color: var(--chulapa-footer-color, color-mix(in srgb, var(--_footer-bg) calc(25% * var(--_footer-blend)), var(--_footer-contrast)));
+}
+
+@supports (color: contrast-color(white)) {
+  .chulapa-footer {
+    --_footer-contrast: contrast-color(var(--_footer-bg));
+  }
+}
+
+.chulapa-footer a {
+  color: var(--_footer-link);
+  font-weight: var(--bs-font-weight-bold);
+}
+
+.chulapa-footer a:hover,
+.chulapa-footer a:focus-visible {
+  color: var(--chulapa-footer-link-hover-color, color-mix(in srgb, var(--_footer-bg) calc(20% * var(--_footer-blend)), var(--_footer-link)));
+}
+
+.chulapa-footer a:focus-visible {
+  outline: var(--bs-focus-ring-width) solid var(--_footer-contrast);
+  outline-offset: 0.15em;
+}
+
+.chulapa-footer-brand {
+  font-size: calc(var(--bs-body-font-size) * 0.8);
+}
+
+/* ==========================================================================
+   Headers
+   ========================================================================== */
+
+.chulapa-header {
+  overflow-wrap: anywhere;
+}
+
+.chulapa-header-banner {
+  height: 20vh;
+}
+
+.chulapa-header-image {
+  max-inline-size: 100%;
+  max-block-size: 30vh;
+}
+
+@media (min-width: 1024px) {
+  .chulapa-header-image {
+    max-block-size: 25vh;
+  }
+}
+
+.chulapa-hero {
+  --_hero-bg: var(--chulapa-hero-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1)));
+  --_hero-contrast: var(--chulapa-skin-nav-fg, var(--bs-fg-body));
+  --_hero-color: var(--chulapa-hero-color, var(--_hero-contrast));
+  background-color: var(--_hero-bg);
+  color: var(--_hero-color);
+  font-family: var(--bs-heading-font-family);
+  min-block-size: 40vh;
+}
+
+/* Chulapa's splash fills the screen; svh keeps it within mobile browser bars. */
+.chulapa-splash {
+  min-block-size: 100svh;
+}
+
+@supports (color: contrast-color(white)) {
+  .chulapa-hero {
+    --_hero-contrast: contrast-color(var(--_hero-bg));
+  }
+}
+
+.chulapa-hero-photo {
+  --_hero-bg: #202020;
+  --_hero-color: white;
+}
+
+/* The overlay follows the photo, which sits at z-index -1 in the header's stacking context. */
+.chulapa-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgb(0 0 0 / 60%);
+  background-image: linear-gradient(transparent, rgb(0 0 0 / 25%));
+}
+
+.chulapa-hero :is(h1, .chulapa-subtitle) {
+  color: inherit;
+}
+
+.chulapa-hero-photo :is(h1, .chulapa-subtitle) {
+  text-shadow: 0.1rem 0.1rem 0.2rem black;
+}
+
+.chulapa-hero hr {
+  --bs-hr-border-color: currentColor;
+  color: inherit;
+  inline-size: 15%;
+}
+
+.chulapa-hero-photo hr {
+  box-shadow: 0.1rem 0.1rem 0.2rem black;
+}
+
+.chulapa-hero .chulapa-btn-project {
+  --bs-btn-bg: transparent;
+  --bs-btn-color: var(--_hero-color);
+  --bs-btn-border-color: var(--_hero-color);
+  --bs-btn-hover-bg: var(--_hero-color);
+  --bs-btn-hover-color: var(--_hero-bg);
+  --bs-btn-hover-border-color: var(--_hero-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+}
+
+.chulapa-hero .chulapa-btn-project:focus-visible {
+  outline: var(--bs-focus-ring-width) solid var(--_hero-color);
+  outline-offset: 0.2em;
+}
+
+/* Chulapa's author card and share links keep links in the text color until hovered. */
+.chulapa-author a:not(:hover, :focus-visible),
+.chulapa-share-links a:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Chulapa's breadcrumb links are inline colored text, without the pill hover.
+   Bootstrap's tertiary text color falls below 4.5:1 in some skins, and its
+   light-mode link color does too without a skin, so use the primary foreground. */
+.chulapa-breadcrumb .breadcrumb {
+  --bs-breadcrumb-link-color: var(--bs-primary-fg);
+  --bs-breadcrumb-link-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-breadcrumb-link-hover-bg: transparent;
+}
+
+/* Chulapa's tables of contents: show_toc, show_sidetoc and Kramdown's {:toc}. */
+.chulapa-toc {
+  --bs-nav-link-color: var(--bs-fg-body);
+  --bs-nav-link-hover-color: var(--bs-link-hover-color);
+}
+
+.chulapa-toc > .nav > .nav-item > .nav-link,
+#markdown-toc > li > a {
+  font-weight: var(--bs-font-weight-bold);
+}
+
+.chulapa-toc .nav .nav .nav-link,
+#markdown-toc ul {
+  font-size: 0.9em;
+}
+
+#markdown-toc {
+  padding: 1rem 1.5rem;
+  border-radius: var(--bs-radius-5);
+  background-color: var(--bs-bg-1);
+  list-style: none;
+}
+
+#markdown-toc ul {
+  padding-inline-start: 1.5rem;
+  list-style: none;
+}
+
+#markdown-toc a {
+  color: var(--bs-fg-body);
+  text-decoration: none;
+}
+
+#markdown-toc a:hover {
+  color: var(--bs-link-hover-color);
+}
+
+/* As in Chulapa, the side table of contents opens from a translucent tab at the left edge. */
+.chulapa-sidetoc-toggle {
+  inset-block-end: 3rem;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+}
+
+.chulapa-sidetoc-toggle:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+#sidetoc .nav-link.active {
+  text-decoration: underline;
+  text-decoration-thickness: 0.125em;
+  text-underline-offset: 0.2em;
+}
+
+/* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */
+.chulapa-heading-anchor {
+  margin-inline-start: 0.25em;
+  font-size: 0.6em;
+  vertical-align: middle;
+  text-decoration: none;
+  opacity: 0;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover > .chulapa-heading-anchor,
+.chulapa-heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* The icon takes the heading color until the link itself is hovered or focused. */
+.chulapa-heading-anchor:not(:hover, :focus-visible) {
+  color: inherit;
+}
+
+@media (hover: none) {
+  .chulapa-heading-anchor {
+    opacity: 0.6;
+  }
+}
+
+/* Bootstrap's nav overflow is a query container, so the navbar's expansion
+   query measures it instead of the navbar. navbar.js only runs it on the
+   expanded navbar: keep the row layout there and the menu at the end. */
+.chulapa-navbar .nav-overflow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chulapa-navbar .nav-overflow > .navbar-nav {
+  --bs-nav-link-padding-x: var(--bs-navbar-nav-link-padding-x);
+  flex-direction: row;
+}
+
+/* Related and random documents scroll in a carousel: a peek of the next card
+   on narrow columns, three cards on wide ones (issue #33). */
+.chulapa-recommendations {
+  --bs-carousel-items-gap: var(--bs-spacer-3);
+}
+
+.chulapa-recommendations .carousel-inner {
+  --bs-carousel-items: 1.25;
+}
+
+@container (width >= 540px) {
+  .chulapa-recommendations .carousel-inner {
+    --bs-carousel-items: 2.25;
+  }
+}
+
+@container (width >= 720px) {
+  .chulapa-recommendations .carousel-inner {
+    --bs-carousel-items: 3;
+  }
+}
+
+.chulapa-related .card-img-top {
+  aspect-ratio: 3 / 2;
+}
+
+/* Chulapa's related and random cards set their titles in the heading face, in the text color until hovered. */
+.chulapa-related .card-title {
+  font-family: var(--bs-heading-font-family);
+}
+
+.chulapa-related .card-title a:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Chulapa's previous and next links take the body background and text at
+   rest, and the primary theme colors, without Bootstrap's darker shade, on
+   hover and press. Skins can set the --chulapa-post-nav-* colors, as Deeply
+   and GitDev Dark do. */
+.chulapa-post-nav .btn-solid {
+  --_post-nav-hover-bg: var(--chulapa-post-nav-hover-bg, var(--bs-theme-bg));
+  --_post-nav-hover-color: var(--chulapa-post-nav-hover-color, var(--bs-theme-contrast));
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
+  --bs-btn-hover-bg: var(--_post-nav-hover-bg);
+  --bs-btn-hover-border-color: var(--_post-nav-hover-bg);
+  --bs-btn-hover-color: var(--_post-nav-hover-color);
+  --bs-btn-active-bg: var(--_post-nav-hover-bg);
+  --bs-btn-active-border-color: var(--_post-nav-hover-bg);
+  --bs-btn-active-color: var(--_post-nav-hover-color);
+}
+
+/* Chulapa's cloud entries keep their titles in the text color until hovered. */
+.chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Spotify's player is a light document with transparent corners. Declare
+   the frame light, as chulapa did, so dark skins do not paint an opaque
+   backdrop behind those corners. */
+.chulapa-spotify {
+  color-scheme: light;
+}
+
+/* Chulapa's masonry gallery: two columns, three from md, with small gaps. */
+.chulapa-masonry {
+  column-count: 2;
+  column-gap: var(--bs-spacer-2);
+}
+
+@media (min-width: 768px) {
+  .chulapa-masonry {
+    column-count: 3;
+  }
+}
+
+.chulapa-masonry > img {
+  margin-block-end: var(--bs-spacer-2);
+  break-inside: avoid;
+}
+
+/* Carousel images share a height and keep their proportions, as in chulapa.
+   Bootstrap's auto-width items let the neighbours peek at the sides instead
+   of leaving empty bands around narrow images. */
+.chulapa-carousel {
+  --bs-carousel-items-gap: var(--bs-spacer-3);
+}
+
+.chulapa-carousel img {
+  block-size: min(60vh, 28rem);
+  max-inline-size: 85cqi;
+}
+
+/* Chulapa's Kramdown callouts, such as {: .callout-note}. Each type takes
+   the color role of GitHub's alerts: note info, tip success, important
+   primary, warning warning and caution danger. Chulapa used danger for
+   important and primary for caution, so the brand color set the severity.
+   The surface is tinted from the role's foreground color, which each color
+   mode already adapts, so the tint stays visible on light and dark skins.
+   A thin band keeps chulapa's accent, and a title with a Bootstrap Icon
+   names the type for every reader. */
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  position: relative;
+  padding: var(--bs-spacer-5);
+  margin-block-end: var(--bs-spacer);
+  color: var(--bs-fg-body);
+  background-color: color-mix(in oklab, var(--chulapa-callout-accent) 12%, var(--bs-bg-body));
+  border-inline-start: 0.1875rem solid var(--chulapa-callout-accent);
+  border-radius: var(--bs-radius-5);
+  overflow-wrap: anywhere;
+}
+
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) > :last-child {
+  margin-block-end: 0;
+}
+
+/* The title follows the icon. Screen readers announce it, so role="note"
+   and aria-label are optional in the markup. */
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution)::before {
+  display: block;
+  margin-block-end: var(--bs-spacer-3);
+  padding-inline-start: 1.5em;
+  color: var(--chulapa-callout-title-color);
+  font-weight: var(--bs-font-weight-semibold, 600);
+  content: var(--chulapa-callout-title);
+}
+
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution)::after {
+  position: absolute;
+  /* Centered on the title's first line. */
+  inset-block-start: calc(var(--bs-spacer-5) + (1lh - 1em) / 2);
+  inset-inline-start: var(--bs-spacer-5);
+  inline-size: 1em;
+  block-size: 1em;
+  background-color: var(--chulapa-callout-title-color);
+  mask: var(--chulapa-callout-icon) center / contain no-repeat;
+  content: "";
+}
+
+.callout-note {
+  --chulapa-callout-accent: var(--bs-info-fg);
+  --chulapa-callout-title-color: var(--bs-info-fg-emphasis);
+  --chulapa-callout-title: "Note";
+  --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/%3E%3Cpath d='m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0'/%3E%3C/svg%3E");
+}
+
+.callout-tip {
+  --chulapa-callout-accent: var(--bs-success-fg);
+  --chulapa-callout-title-color: var(--bs-success-fg-emphasis);
+  --chulapa-callout-title: "Tip";
+  --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1'/%3E%3C/svg%3E");
+}
+
+.callout-important {
+  --chulapa-callout-accent: var(--bs-primary-fg);
+  --chulapa-callout-title-color: var(--bs-primary-fg-emphasis);
+  --chulapa-callout-title: "Important";
+  --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/%3E%3Cpath d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z'/%3E%3C/svg%3E");
+}
+
+.callout-warning {
+  --chulapa-callout-accent: var(--bs-warning-fg);
+  --chulapa-callout-title-color: var(--bs-warning-fg-emphasis);
+  --chulapa-callout-title: "Warning";
+  --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z'/%3E%3Cpath d='M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z'/%3E%3C/svg%3E");
+}
+
+.callout-caution {
+  --chulapa-callout-accent: var(--bs-danger-fg);
+  --chulapa-callout-title-color: var(--bs-danger-fg-emphasis);
+  --chulapa-callout-title: "Caution";
+  --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.54.146A.5.5 0 0 1 4.893 0h6.214a.5.5 0 0 1 .353.146l4.394 4.394a.5.5 0 0 1 .146.353v6.214a.5.5 0 0 1-.146.353l-4.394 4.394a.5.5 0 0 1-.353.146H4.893a.5.5 0 0 1-.353-.146L.146 11.46A.5.5 0 0 1 0 11.107V4.893a.5.5 0 0 1 .146-.353zM5.1 1 1 5.1v5.8L5.1 15h5.8l4.1-4.1V5.1L10.9 1z'/%3E%3Cpath d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z'/%3E%3C/svg%3E");
+}
+
+.callout-note:lang(es) { --chulapa-callout-title: "Nota"; }
+.callout-tip:lang(es) { --chulapa-callout-title: "Consejo"; }
+.callout-important:lang(es) { --chulapa-callout-title: "Importante"; }
+.callout-warning:lang(es) { --chulapa-callout-title: "Advertencia"; }
+.callout-caution:lang(es) { --chulapa-callout-title: "Precaución"; }
+.callout-note:lang(fr) { --chulapa-callout-title: "Remarque"; }
+.callout-tip:lang(fr) { --chulapa-callout-title: "Astuce"; }
+.callout-important:lang(fr) { --chulapa-callout-title: "Important"; }
+.callout-warning:lang(fr) { --chulapa-callout-title: "Avertissement"; }
+.callout-caution:lang(fr) { --chulapa-callout-title: "Attention"; }
+.callout-note:lang(de) { --chulapa-callout-title: "Hinweis"; }
+.callout-tip:lang(de) { --chulapa-callout-title: "Tipp"; }
+.callout-important:lang(de) { --chulapa-callout-title: "Wichtig"; }
+.callout-warning:lang(de) { --chulapa-callout-title: "Warnung"; }
+.callout-caution:lang(de) { --chulapa-callout-title: "Vorsicht"; }
+.callout-note:lang(it) { --chulapa-callout-title: "Nota"; }
+.callout-tip:lang(it) { --chulapa-callout-title: "Suggerimento"; }
+.callout-important:lang(it) { --chulapa-callout-title: "Importante"; }
+.callout-warning:lang(it) { --chulapa-callout-title: "Avvertenza"; }
+.callout-caution:lang(it) { --chulapa-callout-title: "Attenzione"; }
+
+/* Kramdown task lists: Bootstrap's check, added by the minimal layout, without
+   the list bullet. The boxes are disabled status marks rather than controls, so
+   they keep full opacity and a visible border. */
+.task-list {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.task-list-item {
+  position: relative;
+  padding-inline-start: calc(1.25rem + var(--bs-spacer-3));
+}
+/* The box sits in the item's margin, so wrapped lines align with the text.
+   Bootstrap sets --bs-check-size on the box itself, so the item's margin
+   cannot read it and repeats its 1.25rem. */
+.task-list-item-checkbox {
+  --bs-check-border-color: var(--bs-fg-3);
+  --bs-check-disabled-bg: var(--bs-bg-body);
+  --bs-check-disabled-opacity: 1;
+  position: absolute;
+  inset-block-start: calc((1lh - var(--bs-check-size)) / 2);
+  inset-inline-start: 0;
+  margin-block: 0;
+}
+
+/* Kramdown footnotes, as in Chulapa: smaller secondary text below a separator,
+   with the back link in the text color and its arrow as text, not an emoji. */
+.footnotes {
+  padding-block-start: var(--bs-spacer-5);
+  margin-block-start: var(--bs-spacer-12);
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-fg-3);
+  border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+.footnotes > ol { padding-inline-start: 2em; margin-block-end: 0; }
+.footnotes li > p:last-child { margin-block-end: var(--bs-spacer-3); }
+.reversefootnote {
+  color: var(--bs-fg-body);
+  font-variant-emoji: text;
+  text-decoration: none;
+}
+.reversefootnote:hover { text-decoration: underline; }
+
+/* Content images, as in Chulapa's reboot: centered blocks at most 95% of
+   the column, with rounded corners. Images with a class, such as galleries,
+   cards, Bootstrap figures and Leaflet's map tiles and markers, keep their
+   own styles. */
+article img:not([class]) {
+  display: block;
+  max-inline-size: 95%;
+  block-size: auto;
+  margin-inline: auto;
+  border-radius: var(--bs-radius-5);
+}
+
+/* Captions take the size and color of Bootstrap's .figure-caption, as in
+   Chulapa, including its documented .caption class, as in {: .caption} after
+   an image. As in Chulapa, image captions share the image's centered 95%
+   box and start at its left edge. Table captions stay at the table's start. */
+article :is(figcaption:not([class]), .caption, .figcaption),
+article caption {
+  font-size: var(--bs-font-size-sm);
+  color: var(--bs-fg-3);
+}
+article :is(figcaption:not([class]), .caption, .figcaption):not(caption) {
+  max-inline-size: 95%;
+  margin-inline: auto;
+}
+article figcaption:is(:not([class]), .caption, .figcaption) {
+  margin-block-start: var(--bs-spacer-3);
+}
+
+/* Highlighted code blocks: Bootstrap 6 leaves pre without padding, so the
+   code would touch the edge of the highlighter background. The padding and
+   corners match the callouts. */
+.highlight pre {
+  padding: var(--bs-spacer-5);
+  border-radius: var(--bs-radius-5);
+}
+
+/* Table headers on a soft surface, underlined in the primary color. Chulapa
+   filled them with the primary color, which fails text contrast with
+   Bootstrap 6's default primary. */
+article .table > thead {
+  --bs-table-bg: var(--bs-bg-2);
+  --bs-table-color: var(--bs-fg-body);
+}
+
+article .table > thead > tr > th {
+  border-block-end: 2px solid var(--bs-primary-bg);
+}
+
