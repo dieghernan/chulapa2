@@ -43,14 +43,28 @@
           
           
           <li class="nav-item">
-            <a class="nav-link active fw-bold" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/" aria-current="page">Home</a>
+            <a class="nav-link active fw-bold" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/" aria-current="page">Bootstrap</a>
           </li>
           
           
           
           
           <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/#about">About</a>
+            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/test/article/sink/">Components</a>
+          </li>
+          
+          
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/test/headers/hero/">Hero</a>
+          </li>
+          
+          
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/test/skins/butterfly/test/tags/">Tags</a>
           </li>
           
           
@@ -92,6 +106,23 @@
 
 
     </header>
+<div class="container">
+  <nav class="d-flex flex-wrap align-items-center gap-3 py-5 border-bottom" aria-label="Skin previews">
+    <label for="skin-preview">Skin</label>
+    <select class="form-control w-auto" id="skin-preview"><option value="academia">academia</option><option value="butterfly" selected>butterfly</option><option value="butterfly-dark">butterfly-dark</option><option value="butterfly-dim">butterfly-dim</option><option value="chulapa">chulapa</option><option value="deeply">deeply</option><option value="electro">electro</option><option value="focal">focal</option><option value="gitdev">gitdev</option><option value="gitdev-dark">gitdev-dark</option><option value="graymor">graymor</option><option value="hootstrap">hootstrap</option><option value="listen">listen</option><option value="lymcha">lymcha</option><option value="media">media</option><option value="mickie">mickie</option><option value="minco">minco</option><option value="monotone">monotone</option><option value="navi">navi</option><option value="pear">pear</option><option value="preptor">preptor</option><option value="skeeblu">skeeblu</option><option value="sunset">sunset</option><option value="towards">towards</option><option value="twitter">twitter</option><option value="twitter-dim">twitter-dim</option><option value="twitter-lights-out">twitter-lights-out</option><option value="wandoo">wandoo</option></select>
+    <a href="/chulapa2/test/skins/">All skins</a>
+  </nav>
+</div>
+<script type="module">
+  document.getElementById("skin-preview").addEventListener("change", (event) => {
+    const current = "/chulapa2/test/skins/butterfly/";
+    const destination = new URL(window.location.href);
+    if (!destination.pathname.startsWith(current)) return;
+    destination.pathname = `/chulapa2/test/skins/${event.currentTarget.value}/${destination.pathname.slice(current.length)}`;
+    window.location.assign(destination.href);
+  });
+</script>
+
     <div id="chulapa-content" tabindex="-1"></div>
     
 <main>
@@ -100,198 +131,7 @@
     <div class="row justify-content-center">
       <article class="col-12 lg:col-8 py-5">
         <h1>Skin contrast fixture</h1>
-        <label for="skin-preview">Skin</label>
-<select class="form-control" id="skin-preview" aria-describedby="skin-preview-help">
-  
-    
-    
-    
-  <option value="academia">academia</option>
-    
-  
-    
-    
-    
-  <option value="butterfly" selected>butterfly</option>
-    
-  
-    
-    
-    
-  <option value="butterfly-dark">butterfly-dark</option>
-    
-  
-    
-    
-    
-  <option value="butterfly-dim">butterfly-dim</option>
-    
-  
-    
-    
-    
-  <option value="chulapa">chulapa</option>
-    
-  
-    
-    
-    
-  <option value="deeply">deeply</option>
-    
-  
-    
-    
-    
-  <option value="electro">electro</option>
-    
-  
-    
-    
-    
-  <option value="focal">focal</option>
-    
-  
-    
-    
-    
-  <option value="gitdev">gitdev</option>
-    
-  
-    
-    
-    
-  <option value="gitdev-dark">gitdev-dark</option>
-    
-  
-    
-    
-    
-  <option value="graymor">graymor</option>
-    
-  
-    
-    
-    
-  <option value="hootstrap">hootstrap</option>
-    
-  
-    
-    
-    
-  <option value="listen">listen</option>
-    
-  
-    
-    
-    
-  <option value="lymcha">lymcha</option>
-    
-  
-    
-    
-    
-  <option value="media">media</option>
-    
-  
-    
-    
-    
-  <option value="mickie">mickie</option>
-    
-  
-    
-    
-    
-  <option value="minco">minco</option>
-    
-  
-    
-    
-    
-  <option value="monotone">monotone</option>
-    
-  
-    
-    
-    
-  <option value="navi">navi</option>
-    
-  
-    
-    
-    
-  <option value="pear">pear</option>
-    
-  
-    
-    
-    
-  <option value="preptor">preptor</option>
-    
-  
-    
-    
-    
-  <option value="skeeblu">skeeblu</option>
-    
-  
-    
-    
-    
-  <option value="sunset">sunset</option>
-    
-  
-    
-    
-    
-  <option value="towards">towards</option>
-    
-  
-    
-    
-    
-  <option value="twitter">twitter</option>
-    
-  
-    
-    
-    
-  <option value="twitter-dim">twitter-dim</option>
-    
-  
-    
-    
-    
-  <option value="twitter-lights-out">twitter-lights-out</option>
-    
-  
-    
-    
-    
-  <option value="wandoo">wandoo</option>
-    
-  
-    
-    
-    
-  
-</select>
-<p class="form-text mb-3" id="skin-preview-help">Changing the skin reloads this preview and keeps the selected color mode.</p>
-<script type="module">
-  document.getElementById("skin-preview").addEventListener("change", (event) => {
-    const skin = event.currentTarget.value;
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skin)) return;
-
-    const destination = new URL(window.location.href);
-    destination.pathname = destination.pathname.replace(/[^/]+\/?$/, `${encodeURIComponent(skin)}/`);
-    destination.search = "";
-    destination.hash = "";
-    window.location.assign(destination.href);
-  });
-</script>
-
-
-<p>Compare Bootstrap surfaces, component states and typography in the current theme.</p>
+        <p>Compare Bootstrap surfaces, component states and typography in the current theme.</p>
 <p><a href="https://getbootstrap.com/docs/6.0/examples/cheatsheet/">Bootstrap 6 Cheatsheet</a></p>
 <ul class="list-inline">
   <li class="list-inline-item"><a href="#sink-navbar">Navbar</a></li>
