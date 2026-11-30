@@ -414,6 +414,8 @@
   overflow-wrap: anywhere;
 }
 
+/* background-position has no logical keywords, so right-to-left text
+   moves the band to the right explicitly. */
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution):dir(rtl) {
   background-position: right var(--bs-spacer-3) center;
 }
