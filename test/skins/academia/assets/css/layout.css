@@ -524,13 +524,13 @@
 }
 .reversefootnote:hover { text-decoration: underline; }
 
-/* Content images, as in Chulapa: centered blocks with rounded corners that
-   never overflow the column. Images with a class, such as galleries, cards,
-   Bootstrap figures and Leaflet's map tiles and markers, keep their own
-   styles. */
+/* Content images, as in Chulapa's reboot: centered blocks at most 95% of
+   the column, with rounded corners. Images with a class, such as galleries,
+   cards, Bootstrap figures and Leaflet's map tiles and markers, keep their
+   own styles. */
 article img:not([class]) {
   display: block;
-  max-inline-size: 100%;
+  max-inline-size: 95%;
   block-size: auto;
   margin-inline: auto;
   border-radius: var(--bs-radius-5);
@@ -538,20 +538,19 @@ article img:not([class]) {
 
 /* Captions take the size and color of Bootstrap's .figure-caption, as in
    Chulapa, including its documented .caption class, as in {: .caption} after
-   an image. Image captions are centered under the centered image, where
-   Chulapa left-aligned them, and balanced so that long credits wrap into
-   even lines. Table captions stay at the start. */
+   an image. As in Chulapa, image captions share the image's centered 95%
+   box and start at its left edge. Table captions stay at the table's start. */
 article :is(figcaption:not([class]), .caption, .figcaption),
 article caption {
   font-size: var(--bs-font-size-sm);
   color: var(--bs-fg-3);
 }
+article :is(figcaption:not([class]), .caption, .figcaption):not(caption) {
+  max-inline-size: 95%;
+  margin-inline: auto;
+}
 article figcaption:is(:not([class]), .caption, .figcaption) {
   margin-block-start: var(--bs-spacer-3);
-}
-article :is(figure:has(> img:not([class])) > figcaption:not([class]), :is(.caption, .figcaption):not(caption)) {
-  text-align: center;
-  text-wrap: balance;
 }
 
 /* Highlighted code blocks: Bootstrap 6 leaves pre without padding, so the
