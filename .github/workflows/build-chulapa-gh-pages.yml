@@ -58,6 +58,16 @@ jobs:
         shell: bash
         env:
           JEKYLL_ENV: production
+      # Temporary while chulapa2 is in development: publish the skin previews
+      # under /test/skins/<skin>/. Remove before the first stable release (#3).
+      - name: Build the skin previews
+        run: bundle exec ruby scripts/build-skin-fixtures.rb
+        shell: bash
+        env:
+          JEKYLL_ENV: production
+          CHULAPA2_TEST_URL: ${{ steps.pages.outputs.origin }}
+          CHULAPA2_SKIN_BASEURL: ${{ steps.pages.outputs.base_path }}/test/skins
+          CHULAPA2_SKIN_DESTINATION: ${{ github.workspace }}/_site/test/skins
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v5
