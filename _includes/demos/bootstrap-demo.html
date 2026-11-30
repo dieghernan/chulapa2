@@ -1,0 +1,1591 @@
+{%- comment -%}
+  Bootstrap 6 component demo, modeled on the Bootswatch v5 preview page.
+  It uses Bootstrap 6 classes only and expects the default layout, which
+  provides the page container, the article column and the page title.
+{%- endcomment -%}
+{%- assign roles = 'primary,secondary,success,info,warning,danger,accent,inverse' | split: ',' -%}
+{%- assign landscapes = 'harbor,dunes,forest' | split: ',' -%}
+{%- assign accordion_icon = '<svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 5 6 6 6-6"/></svg>' -%}
+{%- assign menu_check = '<svg class="menu-item-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 7 4 5 8-8"/></svg>' -%}
+<div id="bootstrap-demo" class="vstack gap-12">
+
+  <nav aria-label="Demo sections">
+    <div class="nav-overflow" data-bs-toggle="nav-overflow">
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a class="nav-link" href="#bsd-navbars">Navbars</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-buttons">Buttons</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-typography">Typography</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-tables">Tables</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-forms">Forms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-navs">Navs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-indicators">Indicators</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-progress">Progress</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-containers">Containers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-overlays">Overlays</a></li>
+        <li class="nav-item"><a class="nav-link" href="#bsd-helpers">Helpers</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Navbars -->
+  <section class="vstack gap-5" aria-labelledby="bsd-navbars">
+    <h2 id="bsd-navbars">Navbars</h2>
+    {%- assign navbars = 'primary,dark,light,translucent' | split: ',' -%}
+    {%- for variant in navbars %}
+    {%- case variant -%}
+      {%- when 'primary' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-primary rounded-5" data-bs-theme="dark"' -%}
+      {%- when 'dark' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="dark"' -%}
+      {%- when 'light' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="light"' -%}
+      {%- else -%}{%- assign navbar_attrs = 'class="navbar navbar-translucent md:navbar-expand border rounded-5"' -%}
+    {%- endcase %}
+    <nav {{ navbar_attrs }} aria-label="{{ variant | capitalize }} navbar example">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#bsd-navbars">{{ variant | capitalize }}</a>
+        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#bsd-navbar-{{ variant }}" aria-controls="bsd-navbar-{{ variant }}"
+                aria-label="Toggle {{ variant }} navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+        <dialog class="drawer drawer-end" id="bsd-navbar-{{ variant }}" aria-labelledby="bsd-navbar-{{ variant }}-title">
+          <div class="drawer-header">
+            <p class="drawer-title h5" id="bsd-navbar-{{ variant }}-title">{{ variant | capitalize }} menu</p>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+          </div>
+          <div class="drawer-body">
+            <ul class="nav navbar-nav me-auto">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#bsd-navbars">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#bsd-buttons">Features</a></li>
+              <li class="nav-item"><a class="nav-link" href="#bsd-tables">Pricing</a></li>
+              <li class="nav-item">
+                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+                <div class="menu">
+                  <a class="menu-item" href="#bsd-forms">Action</a>
+                  <a class="menu-item" href="#bsd-navs">Another action</a>
+                  <hr class="menu-divider">
+                  <a class="menu-item" href="#bsd-helpers">Separated link</a>
+                </div>
+              </li>
+            </ul>
+            <form class="hstack gap-2" role="search">
+              <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn-solid btn-icon theme-secondary" type="submit" aria-label="Search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+        </dialog>
+      </div>
+    </nav>
+    {%- endfor %}
+  </section>
+
+  <!-- Buttons -->
+  <section class="vstack gap-5" aria-labelledby="bsd-buttons">
+    <h2 id="bsd-buttons">Buttons</h2>
+    {%- assign button_variants = 'solid,outline,subtle,text,styled' | split: ',' %}
+    {%- for variant in button_variants %}
+    <div>
+      <h3 class="h6 fg-2">.btn-{{ variant }}</h3>
+      <div class="d-flex flex-wrap gap-2">
+        {%- for role in roles %}
+        <button type="button" class="{% if variant == 'styled' %}btn-solid {% endif %}btn-{{ variant }} theme-{{ role }}">{{ role | capitalize }}</button>
+        {%- endfor %}
+        {%- if variant == 'solid' %}
+        <button type="button" class="btn-link">Link</button>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endfor %}
+    <div>
+      <h3 class="h6 fg-2">Disabled</h3>
+      <div class="d-flex flex-wrap gap-2">
+        {%- for role in roles %}
+        <button type="button" class="btn-solid theme-{{ role }}" disabled>{{ role | capitalize }}</button>
+        {%- endfor %}
+        <a class="btn-outline theme-primary disabled" role="button" aria-disabled="true">Disabled link</a>
+      </div>
+    </div>
+    <div class="row g-5">
+      <div class="col-12 vstack gap-4">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn-solid theme-primary btn-lg">Large button</button>
+          <button type="button" class="btn-solid theme-primary">Default button</button>
+          <button type="button" class="btn-solid theme-primary btn-sm">Small button</button>
+          <button type="button" class="btn-solid theme-primary btn-xs">Extra small</button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn">Base .btn</button>
+          <button type="button" class="btn-icon" aria-label="Magic"><i class="bi bi-magic" aria-hidden="true"></i></button>
+          <button type="button" class="btn-solid theme-primary btn-icon" aria-label="Confirm"><i class="bi bi-check2" aria-hidden="true"></i></button>
+          <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Auto theme"><i class="bi bi-circle-half" aria-hidden="true"></i></button>
+          <button type="button" class="btn-subtle theme-warning btn-icon" aria-label="Light theme"><i class="bi bi-sun-fill" aria-hidden="true"></i></button>
+          <button type="button" class="btn-solid theme-success"><i class="bi bi-download" aria-hidden="true"></i> Download</button>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          {%- assign group_roles = 'primary,success,info,danger' | split: ',' %}
+          {%- for role in group_roles %}
+          <div class="btn-group" role="group" aria-label="{{ role | capitalize }} split button">
+            <button type="button" class="btn-solid theme-{{ role }}">{{ role | capitalize }}</button>
+            <button type="button" class="btn-solid theme-{{ role }} menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              <span class="visually-hidden">Toggle menu</span>
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#bsd-buttons">Menu link</a>
+              <a class="menu-item" href="#bsd-buttons">Menu link</a>
+            </div>
+          </div>
+          {%- endfor %}
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <div class="btn-group" role="group" aria-label="Button group with nested menu">
+            <button type="button" class="btn-solid theme-primary">1</button>
+            <button type="button" class="btn-solid theme-primary">2</button>
+            <div class="btn-group" role="group">
+              <button type="button" class="btn-solid theme-primary" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+              <div class="menu">
+                <a class="menu-item" href="#bsd-buttons">Menu link</a>
+                <a class="menu-item" href="#bsd-buttons">Menu link</a>
+              </div>
+            </div>
+          </div>
+          <div class="btn-group btn-group-divider" role="group" aria-label="Group with dividers">
+            <button type="button" class="btn-solid theme-accent">Left</button>
+            <button type="button" class="btn-solid theme-accent active" aria-pressed="true">Active</button>
+            <button type="button" class="btn-solid theme-accent">Right</button>
+          </div>
+        </div>
+        <div class="btn-toolbar gap-2" role="toolbar" aria-label="Toolbar with button groups">
+          <div class="btn-group" role="group" aria-label="First group">
+            {%- for i in (1..4) %}
+            <button type="button" class="btn-outline theme-secondary">{{ i }}</button>
+            {%- endfor %}
+          </div>
+          <div class="btn-group" role="group" aria-label="Second group">
+            {%- for i in (5..7) %}
+            <button type="button" class="btn-outline theme-secondary">{{ i }}</button>
+            {%- endfor %}
+          </div>
+          <div class="btn-group" role="group" aria-label="Third group">
+            <button type="button" class="btn-outline theme-secondary">8</button>
+          </div>
+        </div>
+        <div class="vstack gap-2 align-items-start">
+          {%- assign group_sizes = 'lg,default,sm,xs' | split: ',' %}
+          {%- for size in group_sizes %}
+          <div class="btn-group{% unless size == 'default' %} btn-group-{{ size }}{% endunless %}" role="group" aria-label="{{ size | capitalize }} button group">
+            <button type="button" class="btn-outline theme-primary">Left</button>
+            <button type="button" class="btn-outline theme-primary">Middle</button>
+            <button type="button" class="btn-outline theme-primary">Right</button>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+      <div class="col-12 vstack gap-4">
+        <div class="d-grid gap-2">
+          <button class="btn-solid theme-primary btn-lg" type="button">Block button</button>
+          <button class="btn-outline theme-primary btn-lg" type="button">Block button</button>
+        </div>
+        <div class="btn-group align-self-start" role="group" aria-label="Checkbox toggle buttons">
+          <label class="btn-check btn-solid theme-primary"><input type="checkbox" checked autocomplete="off"> Checkbox 1</label>
+          <label class="btn-check btn-solid theme-primary"><input type="checkbox" autocomplete="off"> Checkbox 2</label>
+          <label class="btn-check btn-solid theme-primary"><input type="checkbox" autocomplete="off"> Checkbox 3</label>
+        </div>
+        <div class="btn-group align-self-start" role="group" aria-label="Radio toggle buttons">
+          <label class="btn-check btn-outline theme-primary"><input type="radio" name="bsd-btnradio" checked autocomplete="off"> Radio 1</label>
+          <label class="btn-check btn-outline theme-primary"><input type="radio" name="bsd-btnradio" autocomplete="off"> Radio 2</label>
+          <label class="btn-check btn-outline theme-primary"><input type="radio" name="bsd-btnradio" autocomplete="off"> Radio 3</label>
+        </div>
+        <div class="d-flex gap-4 align-items-start">
+          <div class="btn-group-vertical" role="group" aria-label="Vertical button group">
+            {%- for i in (1..5) %}
+            <button type="button" class="btn-solid theme-primary">Button</button>
+            {%- endfor %}
+          </div>
+          <div class="btn-group-vertical" role="group" aria-label="Vertical radio group">
+            <label class="btn-check btn-outline theme-danger"><input type="radio" name="bsd-vradio" checked autocomplete="off"> Radio 1</label>
+            <label class="btn-check btn-outline theme-danger"><input type="radio" name="bsd-vradio" autocomplete="off"> Radio 2</label>
+            <label class="btn-check btn-outline theme-danger"><input type="radio" name="bsd-vradio" autocomplete="off"> Radio 3</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typography -->
+  <section class="vstack gap-5" aria-labelledby="bsd-typography">
+    <h2 id="bsd-typography">Typography</h2>
+    <div class="row g-5">
+      <div class="col-12 md:col-6">
+        {%- for level in (1..6) %}
+        <p class="h{{ level }}">Heading {{ level }}</p>
+        {%- endfor %}
+        <p class="h3">Heading <small class="fg-2">with faded secondary text</small></p>
+        <p class="fs-lg fw-light">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+      </div>
+      <div class="col-12 md:col-6">
+        <p class="h4">Example body text</p>
+        <p>Nullam quis risus eget <a href="#bsd-typography">urna mollis ornare</a> vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nullam id dolor id nibh ultricies vehicula.</p>
+        <p><small>This line of text is meant to be treated as fine print.</small></p>
+        <p>The following is <strong>rendered as bold text</strong>.</p>
+        <p>The following is <em>rendered as italicized text</em>.</p>
+        <p>An abbreviation of the word attribute is <abbr title="attribute">attr</abbr>.</p>
+        <p>You can use the <mark>mark tag</mark> to <mark class="mark">highlight</mark> text.</p>
+        <p><del>Deleted text</del>, <s>no longer accurate</s>, <ins>an addition</ins> and <u>underlined</u>.</p>
+        <p>Press <kbd><kbd>Ctrl</kbd> + <kbd>,</kbd></kbd> to edit <code>&lt;section&gt;</code>, H<sub>2</sub>O and E = mc<sup>2</sup>.</p>
+        <p>Use <var>y</var> = <var>m</var><var>x</var> + <var>b</var> and expect <samp>Build complete.</samp></p>
+      </div>
+      <div class="col-12">
+        <p class="h4">Emphasis classes</p>
+        <p class="d-flex flex-wrap column-gap-5 row-gap-1">
+          {%- for role in roles %}
+          <span class="fg-{{ role }}">.fg-{{ role }}</span>
+          {%- endfor %}
+          {%- for level in (1..4) %}
+          <span class="fg-{{ level }}">.fg-{{ level }}</span>
+          {%- endfor %}
+        </p>
+      </div>
+    </div>
+    <div>
+      <h3 class="h6 fg-2">Font size scale</h3>
+      {%- assign font_sizes = 'xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl' | split: ',' %}
+      {%- for size in font_sizes %}
+      <p class="fs-{{ size }} lh-sm mb-1 text-truncate">.fs-{{ size }} Sphinx of black quartz</p>
+      {%- endfor %}
+      <p class="mt-3"><span class="fw-light">Light</span>, <span class="fw-normal">normal</span>, <span class="fw-medium">medium</span>, <span class="fw-semibold">semibold</span>, <span class="fw-bold">bold</span>, <span class="fst-italic">italic</span>, <span class="font-monospace">monospace</span>, <span class="text-uppercase">uppercase</span> and <span class="font-tabular-nums">0123456789</span>.</p>
+    </div>
+    <div class="row g-5">
+      {%- assign quote_alignments = 'start,center,end' | split: ',' %}
+      {%- for alignment in quote_alignments %}
+      <div class="col-12 lg:col-4">
+        <figure class="text-{{ alignment }}">
+          <blockquote class="blockquote">
+            <p>A well-known quote, contained in a blockquote element.</p>
+          </blockquote>
+          <figcaption class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite></figcaption>
+        </figure>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="row g-5">
+      <div class="col-12 md:col-4">
+        <h3 class="h6 fg-2">Unstyled and inline lists</h3>
+        <ul class="list-unstyled">
+          <li>This list has no bullets</li>
+          <li>Nested lists keep theirs
+            <ul><li>Nested item</li></ul>
+          </li>
+        </ul>
+        <ul class="list-inline">
+          <li class="list-inline-item">Inline</li>
+          <li class="list-inline-item">list</li>
+          <li class="list-inline-item">items</li>
+        </ul>
+      </div>
+      <div class="col-12 md:col-8">
+        <h3 class="h6 fg-2">Description list</h3>
+        <dl class="row">
+          <dt class="col-12 sm:col-3">Description lists</dt>
+          <dd class="col-12 sm:col-9">A description list is perfect for defining terms.</dd>
+          <dt class="col-12 sm:col-3 text-truncate">Truncated term is truncated</dt>
+          <dd class="col-12 sm:col-9">Long terms are truncated with <code>.text-truncate</code>.</dd>
+        </dl>
+      </div>
+    </div>
+    <div>
+      <h3 class="h6 fg-2">Code block</h3>
+<pre><code>&lt;button class="btn-solid theme-primary"&gt;Save&lt;/button&gt;</code></pre>
+    </div>
+    <article class="prose border rounded-5 p-5" aria-labelledby="bsd-prose-title">
+      <h3 id="bsd-prose-title">Prose wrapper</h3>
+      <p>The <code>.prose</code> class styles long-form content without component classes. It suits <a href="#bsd-typography">Markdown output</a> and adds rhythm to lists, quotes and tables.</p>
+      <ul>
+        <li>Lists get consistent spacing.</li>
+        <li>Inline <code>code</code> and <strong>emphasis</strong> stay readable.</li>
+      </ul>
+      <blockquote><p>Quotes inside prose need no extra classes.</p></blockquote>
+      <div class="not-prose">
+        <button type="button" class="btn-solid theme-primary btn-sm">Component inside .not-prose</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tables -->
+  <section class="vstack gap-5" aria-labelledby="bsd-tables">
+    <h2 id="bsd-tables">Tables</h2>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <caption>Theme rows with <code>.table-hover</code></caption>
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Column heading</th>
+            <th scope="col">Column heading</th>
+            <th scope="col">Column heading</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table-active">
+            <th scope="row">Active</th>
+            <td>Column content</td><td>Column content</td><td>Column content</td>
+          </tr>
+          <tr>
+            <th scope="row">Default</th>
+            <td>Column content</td><td>Column content</td><td>Column content</td>
+          </tr>
+          {%- for role in roles %}
+          <tr class="theme-{{ role }}">
+            <th scope="row">{{ role | capitalize }}</th>
+            <td>Column content</td><td>Column content</td><td>Column content</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- assign table_variants = 'table-striped table-sm,table-striped-columns table-bordered,table-borderless' | split: ',' %}
+    <div class="row g-5">
+      {%- for variant in table_variants %}
+      <div class="col-12 lg:col-4">
+        <div class="table-responsive">
+          <table class="table {{ variant }} caption-top">
+            <caption><code>.{{ variant | replace: ' ', ' .' }}</code></caption>
+            <thead><tr><th scope="col">#</th><th scope="col">First</th><th scope="col">Last</th></tr></thead>
+            <tbody class="table-group-divider">
+              <tr><th scope="row">1</th><td>Mark</td><td>Otto</td></tr>
+              <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td></tr>
+              <tr><th scope="row">3</th><td colspan="2">Larry the Bird</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="table-card">
+      <table class="table table-hover">
+        <caption class="visually-hidden">Table inside a card</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">First</th><th scope="col">Last</th><th scope="col">Handle</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>Mark</td><td>Otto</td><td>@mdo</td></tr>
+          <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@fat</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td colspan="3">2 people</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="table-responsive">
+      <table class="table md:table-stacked">
+        <caption>Stacked below the medium container width</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+        <tbody>
+          <tr><td data-cell="Name">backdrop</td><td data-cell="Type">boolean or 'static'</td><td data-cell="Default">true</td><td data-cell="Description">Closes the dialog on backdrop click.</td></tr>
+          <tr><td data-cell="Name">keyboard</td><td data-cell="Type">boolean</td><td data-cell="Default">true</td><td data-cell="Description">Closes the dialog when Escape is pressed.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Forms -->
+  <section class="vstack gap-5" aria-labelledby="bsd-forms">
+    <h2 id="bsd-forms">Forms</h2>
+    <form class="row g-5" data-bs-validate novalidate>
+      <fieldset class="col-12 lg:col-6 vstack gap-4">
+        <legend>Legend</legend>
+        <div class="form-field">
+          <label for="bsd-static-email" class="form-label">Email</label>
+          <input type="text" readonly class="form-control-plaintext" id="bsd-static-email" value="email@example.com">
+        </div>
+        <div class="form-field">
+          <label for="bsd-email" class="form-label">Email address</label>
+          <input type="email" class="form-control" id="bsd-email" aria-describedby="bsd-email-help" placeholder="Enter email" required>
+          <small id="bsd-email-help" class="form-text">We'll never share your email with anyone else.</small>
+          <div class="invalid-feedback">Enter a valid email address.</div>
+        </div>
+        <div class="form-field">
+          <label for="bsd-password" class="form-label">Password</label>
+          <input type="password" class="form-control" id="bsd-password" placeholder="Password" autocomplete="off">
+          <div class="strength" data-bs-strength>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+            <div class="strength-segment"></div>
+          </div>
+          <span class="strength-text"></span>
+        </div>
+        <div class="form-field">
+          <label for="bsd-select" class="form-label">Example select</label>
+          <select class="form-control" id="bsd-select">
+            {%- for i in (1..5) %}
+            <option>{{ i }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="bsd-select-disabled" class="form-label">Disabled select</label>
+          <select class="form-control" id="bsd-select-disabled" disabled><option>Disabled select</option></select>
+        </div>
+        <div class="form-field">
+          <label for="bsd-multiple" class="form-label">Example multiple select</label>
+          <select multiple class="form-control" id="bsd-multiple">
+            {%- for i in (1..5) %}
+            <option>{{ i }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="bsd-textarea" class="form-label">Example textarea</label>
+          <textarea class="form-control" id="bsd-textarea" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="bsd-file" class="form-label">Default file input example</label>
+          <input class="form-control" type="file" id="bsd-file">
+        </div>
+        <div class="form-field">
+          <label for="bsd-datalist" class="form-label">Datalist</label>
+          <input class="form-control" list="bsd-datalist-options" id="bsd-datalist" placeholder="Type to search...">
+          <datalist id="bsd-datalist-options">
+            <option value="Madrid"></option>
+            <option value="Lisbon"></option>
+            <option value="Paris"></option>
+          </datalist>
+        </div>
+        <div class="row g-3 align-items-end">
+          <div class="col-6 form-field">
+            <label for="bsd-color" class="form-label">Color picker</label>
+            <input type="color" class="form-control form-control-color" id="bsd-color" value="#631aff" title="Choose a color">
+          </div>
+          <div class="col-6 form-field">
+            <label for="bsd-native-date" class="form-label">Native date</label>
+            <input type="date" class="form-control" id="bsd-native-date">
+          </div>
+        </div>
+        <div class="vstack gap-2">
+          {%- assign sizes = 'lg,default,sm' | split: ',' %}
+          {%- for size in sizes %}
+          <input class="form-control{% unless size == 'default' %} form-control-{{ size }}{% endunless %}" type="text" placeholder=".form-control{% unless size == 'default' %}-{{ size }}{% endunless %}" aria-label="{{ size | capitalize }} input">
+          {%- endfor %}
+        </div>
+        <div class="form-field">
+          <label for="bsd-disabled-input" class="form-label">Disabled input</label>
+          <input class="form-control" id="bsd-disabled-input" type="text" placeholder="Disabled input here..." disabled>
+        </div>
+        <div class="form-field">
+          <label for="bsd-readonly-input" class="form-label">Readonly input</label>
+          <input class="form-control" id="bsd-readonly-input" type="text" value="Readonly input here..." readonly>
+        </div>
+      </fieldset>
+
+      <fieldset class="col-12 lg:col-6 vstack gap-4">
+        <legend>Checks, radios and switches</legend>
+        <div class="form-field">
+          <input type="checkbox" id="bsd-check-1" class="check">
+          <label for="bsd-check-1">Default checkbox</label>
+        </div>
+        <div class="form-field">
+          <input type="checkbox" id="bsd-check-2" class="check" checked>
+          <label for="bsd-check-2">Checked checkbox</label>
+        </div>
+        <div class="form-field">
+          <input type="checkbox" id="bsd-check-3" class="check" disabled>
+          <label for="bsd-check-3">Disabled checkbox</label>
+        </div>
+        <div class="form-field">
+          <input type="checkbox" id="bsd-check-4" class="check">
+          <div class="form-field-content">
+            <label for="bsd-check-4">Checkbox with description</label>
+            <small class="form-text">Supporting description for the above label.</small>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-4">
+          <div class="form-field"><input type="checkbox" id="bsd-check-sm" class="check check-sm"><label for="bsd-check-sm">Small</label></div>
+          <div class="form-field"><input type="radio" id="bsd-radio-sm" name="bsd-radio-size" class="radio radio-sm"><label for="bsd-radio-sm">Small</label></div>
+          <div class="form-field"><input type="checkbox" id="bsd-check-lg" class="check check-lg"><label for="bsd-check-lg">Large</label></div>
+          <div class="form-field"><input type="radio" id="bsd-radio-lg" name="bsd-radio-size" class="radio radio-lg"><label for="bsd-radio-lg">Large</label></div>
+        </div>
+        <div class="form-field">
+          <input type="radio" name="bsd-radios" id="bsd-radio-1" class="radio" checked>
+          <label for="bsd-radio-1">Option one is this and that—be sure to include why it's great</label>
+        </div>
+        <div class="form-field">
+          <input type="radio" name="bsd-radios" id="bsd-radio-2" class="radio">
+          <label for="bsd-radio-2">Option two can be something else and selecting it will deselect option one</label>
+        </div>
+        <div class="form-field">
+          <input type="radio" name="bsd-radios" id="bsd-radio-3" class="radio" disabled>
+          <label for="bsd-radio-3">Option three is disabled</label>
+        </div>
+        {%- assign switch_sizes = 'sm,default,lg' | split: ',' %}
+        {%- for size in switch_sizes %}
+        <div class="form-field">
+          <div class="switch{% unless size == 'default' %} switch-{{ size }}{% endunless %}">
+            <input type="checkbox" id="bsd-switch-{{ size }}" role="switch" switch{% if forloop.index == 2 %} checked{% endif %}>
+          </div>
+          <label for="bsd-switch-{{ size }}">{{ size | capitalize }} switch</label>
+        </div>
+        {%- endfor %}
+        <div class="form-field">
+          <div class="switch theme-success">
+            <input type="checkbox" id="bsd-switch-success" role="switch" switch checked>
+          </div>
+          <label for="bsd-switch-success">Themed switch</label>
+        </div>
+        <div class="form-group">
+          <span class="form-label">Select a plan</span>
+          <div class="vstack gap-1">
+            <div class="form-field form-field-card">
+              <input type="radio" id="bsd-plan-basic" class="radio" name="bsd-plan" checked>
+              <div class="form-field-content">
+                <label for="bsd-plan-basic">Basic</label>
+                <small class="form-text">For individuals.</small>
+              </div>
+            </div>
+            <div class="form-field form-field-card">
+              <input type="radio" id="bsd-plan-pro" class="radio" name="bsd-plan">
+              <div class="form-field-content">
+                <label for="bsd-plan-pro">Pro</label>
+                <small class="form-text">For teams.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="col-12 lg:col-6 vstack gap-4">
+        <legend>Ranges</legend>
+        <div class="form-field">
+          <label for="bsd-range" class="form-label">Example range</label>
+          <div class="form-range"><input type="range" class="form-range-input" min="0" max="10" step="0.5" id="bsd-range"></div>
+        </div>
+        <div class="form-field">
+          <label for="bsd-range-bubble" class="form-label">Value bubble</label>
+          <div class="form-range" data-bs-bubble><input type="range" class="form-range-input" min="0" max="100" value="60" id="bsd-range-bubble"></div>
+        </div>
+        <div class="form-field">
+          <label for="bsd-range-ticks" class="form-label">Tick marks</label>
+          <div class="form-range"><input type="range" class="form-range-input" min="0" max="100" step="25" value="50" list="bsd-range-ticks-list" id="bsd-range-ticks"></div>
+          <datalist id="bsd-range-ticks-list">
+            <option value="0" label="Cold"></option>
+            <option value="25"></option>
+            <option value="50" label="Mild"></option>
+            <option value="75"></option>
+            <option value="100" label="Hot"></option>
+          </datalist>
+        </div>
+        <div class="form-field">
+          <label for="bsd-range-disabled" class="form-label">Disabled range</label>
+          <div class="form-range"><input type="range" class="form-range-input" id="bsd-range-disabled" disabled></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="col-12 lg:col-6 vstack gap-4">
+        <legend>Validation</legend>
+        <div class="form-field">
+          <label class="form-label" for="bsd-valid">Valid input</label>
+          <input type="text" value="correct value" class="form-control is-valid" id="bsd-valid" aria-describedby="bsd-valid-feedback">
+          <div class="valid-feedback" id="bsd-valid-feedback">Success! You've done it.</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="bsd-invalid">Invalid input</label>
+          <input type="text" value="wrong value" class="form-control is-invalid" id="bsd-invalid" aria-invalid="true" aria-describedby="bsd-invalid-feedback">
+          <div class="invalid-feedback" id="bsd-invalid-feedback">Sorry, that username's taken. Try another?</div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="bsd-shake">Animated invalid input</label>
+          <input type="text" value="Not quite right" class="form-control is-invalid animation-shake" id="bsd-shake" aria-invalid="true">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="bsd-required">Required field validated on submit</label>
+          <input type="text" class="form-control" id="bsd-required" required>
+          <div class="invalid-feedback">This field is required.</div>
+        </div>
+        <button class="btn-solid theme-primary align-self-start" type="submit">Submit</button>
+      </fieldset>
+    </form>
+
+    <div class="row g-5">
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Input groups</h3>
+        <div class="input-group">
+          <span class="input-group-text" id="bsd-at">@</span>
+          <input type="text" class="form-control" placeholder="Username" aria-label="Username" aria-describedby="bsd-at">
+        </div>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+          <span class="input-group-text">.00</span>
+        </div>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username">
+          <button class="btn-solid theme-primary" type="button">Button</button>
+        </div>
+        <div class="input-group">
+          <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+          <div class="menu">
+            <a class="menu-item" href="#bsd-forms">Action</a>
+            <a class="menu-item" href="#bsd-forms">Another action</a>
+          </div>
+          <input type="text" class="form-control" aria-label="Text input with menu button">
+        </div>
+        {%- for size in sizes %}
+        <div class="input-group{% unless size == 'default' %} input-group-{{ size }}{% endunless %}">
+          <span class="input-group-text">{{ size | capitalize }}</span>
+          <input type="text" class="form-control" aria-label="{{ size | capitalize }} input group">
+        </div>
+        {%- endfor %}
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Floating labels</h3>
+        <div class="form-floating">
+          <label for="bsd-floating-email">Email address</label>
+          <input type="email" class="form-control" id="bsd-floating-email" placeholder="name@example.com">
+        </div>
+        <div class="form-floating">
+          <label for="bsd-floating-password">Password</label>
+          <input type="password" class="form-control" id="bsd-floating-password" placeholder="Password" autocomplete="off">
+        </div>
+        <div class="form-floating">
+          <label for="bsd-floating-select">Works with selects</label>
+          <select class="form-control" id="bsd-floating-select">
+            <option>Open this select menu</option>
+            <option value="1">One</option>
+          </select>
+        </div>
+        <div class="form-floating">
+          <label for="bsd-floating-textarea">Comments</label>
+          <textarea class="form-control" id="bsd-floating-textarea" placeholder="Leave a comment here"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Form adornments</h3>
+        <div class="form-field">
+          <label for="bsd-adorn-search" class="form-label">Search</label>
+          <label class="form-control form-adorn">
+            <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-ghost" id="bsd-adorn-search" placeholder="Search...">
+          </label>
+        </div>
+        <label class="form-control form-adorn">
+          <span class="form-adorn-text" aria-hidden="true">https://</span>
+          <input type="text" class="form-ghost" placeholder="example.com" aria-label="Website">
+        </label>
+        <label class="form-control form-adorn form-adorn-end">
+          <span class="form-adorn-text" aria-hidden="true">EUR</span>
+          <input type="text" class="form-ghost" placeholder="Amount" aria-label="Amount in euros">
+        </label>
+        <div class="form-field">
+          <label for="bsd-ghost" class="form-label">Ghost input</label>
+          <div class="d-flex align-items-center gap-3 p-3 border rounded-3">
+            <i class="bi bi-chat" aria-hidden="true"></i>
+            <input type="text" class="form-ghost" id="bsd-ghost" placeholder="Write without a border">
+          </div>
+        </div>
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">One-time codes</h3>
+        <div class="form-field">
+          <label for="bsd-otp" class="form-label">Verification code</label>
+          <div class="otp" data-bs-otp>
+            <input type="text" class="otp-input" id="bsd-otp" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="bsd-otp-connected" class="form-label">Connected, grouped code</label>
+          <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+            <input type="text" class="otp-input" id="bsd-otp-connected" maxlength="6">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Combobox</h3>
+        <div class="form-field">
+          <label for="bsd-combobox" class="form-label">Country</label>
+          <div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
+            <input class="form-control combobox-input" id="bsd-combobox" placeholder="Pick a country…">
+          </div>
+          <div class="menu">
+            <button class="menu-item" type="button" data-bs-value="es">Spain</button>
+            <button class="menu-item" type="button" data-bs-value="pt">Portugal</button>
+            <button class="menu-item" type="button" data-bs-value="fr">France</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="bsd-combobox-chips" class="form-label">Interests</label>
+          <div class="combobox-control" data-bs-toggle="combobox" data-bs-name="interests" data-bs-multiple="true">
+            <input class="form-ghost combobox-input" id="bsd-combobox-chips" placeholder="Add an interest">
+          </div>
+          <div class="menu" aria-label="Interests">
+            <button class="menu-item" type="button" data-bs-value="design">Design</button>
+            <button class="menu-item" type="button" data-bs-value="music">Music</button>
+            <button class="menu-item" type="button" data-bs-value="engineering">Engineering</button>
+          </div>
+        </div>
+        <div class="form-field">
+          <span class="form-label" id="bsd-combobox-search-label">City with search</span>
+          <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox"
+                  aria-expanded="false" aria-controls="bsd-combobox-search-menu" aria-labelledby="bsd-combobox-search-label"
+                  data-bs-name="city" data-bs-placeholder="Select a city…" data-bs-search="true">
+            <span class="combobox-value">Select a city…</span>
+            <i class="combobox-caret bi bi-chevron-expand" aria-hidden="true"></i>
+          </button>
+          <div class="menu" id="bsd-combobox-search-menu">
+            <div class="combobox-search">
+              <input type="text" class="form-control combobox-search-input" placeholder="Search…" autocomplete="off" aria-label="Search cities">
+            </div>
+            {%- assign cities = 'Madrid,Barcelona,Valencia,Seville,Bilbao' | split: ',' %}
+            {%- for city in cities %}
+            <button class="menu-item" type="button" data-bs-value="{{ city | downcase }}">{{ city }}</button>
+            {%- endfor %}
+            <div class="combobox-no-results">No results found</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Datepicker</h3>
+        <div class="form-field">
+          <label for="bsd-datepicker" class="form-label">Appointment date</label>
+          <input type="text" class="form-control" id="bsd-datepicker" data-bs-toggle="datepicker" autocomplete="off"
+                 data-bs-locale="en-US" data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}'
+                 placeholder="MM/DD/YYYY" aria-describedby="bsd-datepicker-help">
+          <small class="form-text" id="bsd-datepicker-help">Enter a date or choose one from the calendar.</small>
+        </div>
+        <button type="button" class="btn-outline theme-secondary justify-content-start align-self-start" id="bsd-datepicker-range"
+                aria-labelledby="bsd-datepicker-range-label bsd-datepicker-range-value" data-bs-toggle="datepicker"
+                data-bs-selection-mode="multiple-ranged" data-bs-locale="en-US"
+                data-bs-date-format='{"month":"2-digit","day":"2-digit","year":"numeric"}'>
+          <span class="visually-hidden" id="bsd-datepicker-range-label">Date range</span>
+          <i class="bi bi-calendar-week" aria-hidden="true"></i>
+          <span id="bsd-datepicker-range-value" data-bs-datepicker-display>Choose a date range…</span>
+        </button>
+        <div data-bs-toggle="datepicker" data-bs-inline="true" aria-label="Inline calendar"></div>
+      </div>
+    </div>
+
+    <fieldset disabled class="vstack gap-4">
+      <legend>Disabled fieldset</legend>
+      <div class="form-field">
+        <label for="bsd-disabled-text" class="form-label">Disabled input</label>
+        <input type="text" id="bsd-disabled-text" class="form-control" placeholder="Disabled input">
+      </div>
+      <div class="form-field">
+        <input class="check" type="checkbox" id="bsd-disabled-check">
+        <label for="bsd-disabled-check">Can't check this</label>
+      </div>
+      <button type="submit" class="btn-solid theme-primary align-self-start">Submit</button>
+    </fieldset>
+  </section>
+
+  <!-- Navs -->
+  <section class="vstack gap-5" aria-labelledby="bsd-navs">
+    <h2 id="bsd-navs">Navs</h2>
+    <div class="row g-5">
+      <div class="col-12 lg:col-6">
+        <h3 class="h5">Tabs</h3>
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="bsd-home-tab" data-bs-toggle="tab" data-bs-target="#bsd-home" type="button" role="tab" aria-controls="bsd-home" aria-selected="true">Home</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="bsd-profile-tab" data-bs-toggle="tab" data-bs-target="#bsd-profile" type="button" role="tab" aria-controls="bsd-profile" aria-selected="false">Profile</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" disabled>Disabled</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+            <div class="menu">
+              <a class="menu-item" href="#bsd-navs">Action</a>
+              <a class="menu-item" href="#bsd-navs">Another action</a>
+              <hr class="menu-divider">
+              <a class="menu-item" href="#bsd-navs">Separated link</a>
+            </div>
+          </li>
+        </ul>
+        <div class="tab-content pt-4">
+          <div class="tab-pane show active" id="bsd-home" role="tabpanel" aria-labelledby="bsd-home-tab" tabindex="0">
+            <p>Raw denim you probably haven't heard of them jean shorts Austin. Nesciunt tofu stumptown aliqua, retro synth master cleanse.</p>
+          </div>
+          <div class="tab-pane" id="bsd-profile" role="tabpanel" aria-labelledby="bsd-profile-tab" tabindex="0">
+            <p>Food truck fixie locavore, accusamus mcsweeney's marfa nulla single-origin coffee squid.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-4">
+        <h3 class="h5">Pills and underline</h3>
+        {%- assign nav_styles = 'nav-pills,nav-underline,nav-pills nav-fill,nav-underline nav-justified' | split: ',' %}
+        {%- for style in nav_styles %}
+        <ul class="nav {{ style }}">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#bsd-navs">Active</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="#bsd-navs" role="button" data-bs-toggle="menu" aria-expanded="false">Menu</a>
+            <div class="menu">
+              <a class="menu-item" href="#bsd-navs">Action</a>
+              <a class="menu-item" href="#bsd-navs">Another action</a>
+            </div>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#bsd-navs">Link</a></li>
+          <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+        </ul>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-5">
+      <div class="d-flex align-items-start">
+        <div class="nav nav-pills nav-pills-vertical me-4" id="bsd-vtabs" role="tablist" aria-orientation="vertical">
+          <button class="nav-link active" id="bsd-vhome-tab" data-bs-toggle="tab" data-bs-target="#bsd-vhome" type="button" role="tab" aria-controls="bsd-vhome" aria-selected="true">Home</button>
+          <button class="nav-link" id="bsd-vprofile-tab" data-bs-toggle="tab" data-bs-target="#bsd-vprofile" type="button" role="tab" aria-controls="bsd-vprofile" aria-selected="false">Profile</button>
+          <button class="nav-link" id="bsd-vsettings-tab" data-bs-toggle="tab" data-bs-target="#bsd-vsettings" type="button" role="tab" aria-controls="bsd-vsettings" aria-selected="false">Settings</button>
+        </div>
+        <div class="tab-content">
+          <div class="tab-pane show active" id="bsd-vhome" role="tabpanel" aria-labelledby="bsd-vhome-tab" tabindex="0">Vertical pills, home panel.</div>
+          <div class="tab-pane" id="bsd-vprofile" role="tabpanel" aria-labelledby="bsd-vprofile-tab" tabindex="0">Vertical pills, profile panel.</div>
+          <div class="tab-pane" id="bsd-vsettings" role="tabpanel" aria-labelledby="bsd-vsettings-tab" tabindex="0">Vertical pills, settings panel.</div>
+        </div>
+      </div>
+      <div class="list-group" role="tablist" aria-label="List group tabs">
+        <button class="list-group-item list-group-item-action active" id="bsd-list-one-tab" data-bs-toggle="tab" data-bs-target="#bsd-list-one" type="button" role="tab" aria-controls="bsd-list-one" aria-selected="true">List tab one</button>
+        <button class="list-group-item list-group-item-action" id="bsd-list-two-tab" data-bs-toggle="tab" data-bs-target="#bsd-list-two" type="button" role="tab" aria-controls="bsd-list-two" aria-selected="false">List tab two</button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane show active" id="bsd-list-one" role="tabpanel" aria-labelledby="bsd-list-one-tab" tabindex="0">Panel driven by a list group.</div>
+        <div class="tab-pane" id="bsd-list-two" role="tabpanel" aria-labelledby="bsd-list-two-tab" tabindex="0">Second list group panel.</div>
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-12 lg:col-6 vstack gap-3">
+        <h3 class="h5">Breadcrumbs</h3>
+        {%- assign dividers = 'chevron,slash' | split: ',' %}
+        {%- for divider in dividers %}
+        <nav aria-label="Breadcrumb with {{ divider }} dividers">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="#bootstrap-demo">Home</a></li>
+            <li class="breadcrumb-divider"{% if divider == 'chevron' %} aria-hidden="true"></li>{% else %} aria-hidden="true">/</li>{% endif %}
+            <li class="breadcrumb-item"><a class="breadcrumb-link" href="#bsd-navs">Library</a></li>
+            <li class="breadcrumb-divider"{% if divider == 'chevron' %} aria-hidden="true"></li>{% else %} aria-hidden="true">/</li>{% endif %}
+            <li class="breadcrumb-item" aria-current="page"><span class="breadcrumb-link active">Data</span></li>
+          </ol>
+        </nav>
+        {%- endfor %}
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-3">
+        <h3 class="h5">Pagination</h3>
+        {%- assign pager_sizes = 'lg,default,sm' | split: ',' %}
+        {%- for size in pager_sizes %}
+        <nav aria-label="{{ size | capitalize }} pagination">
+          <ul class="pagination{% unless size == 'default' %} pagination-{{ size }}{% endunless %} flex-wrap">
+            <li class="page-item disabled"><span class="page-link" aria-label="Previous"><span aria-hidden="true">&laquo;</span></span></li>
+            <li class="page-item active"><a class="page-link" href="#bsd-navs" aria-current="page">1</a></li>
+            {%- for i in (2..5) %}
+            <li class="page-item"><a class="page-link" href="#bsd-navs">{{ i }}</a></li>
+            {%- endfor %}
+            <li class="page-item"><a class="page-link" href="#bsd-navs" aria-label="Next"><span aria-hidden="true">&raquo;</span></a></li>
+          </ul>
+        </nav>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-12 lg:col-6 vstack gap-3">
+        <h3 class="h5">Stepper</h3>
+        <ol class="stepper" aria-label="Vertical publication steps">
+          <li class="stepper-item active">Draft</li>
+          <li class="stepper-item active" aria-current="step">Review</li>
+          <li class="stepper-item">Publish</li>
+        </ol>
+        <div class="contains-inline">
+          <ol class="stepper stepper-horizontal" aria-label="Themed steps">
+            <li class="stepper-item active theme-accent">Account</li>
+            <li class="stepper-item">Email</li>
+            <li class="stepper-item active theme-success">Profile</li>
+            <li class="stepper-item active theme-danger">Finish</li>
+          </ol>
+        </div>
+      </div>
+      <div class="col-12 lg:col-6 vstack gap-3">
+        <h3 class="h5">Scrollspy</h3>
+        <nav id="bsd-scrollspy-nav" class="nav nav-pills" aria-label="Scrollspy sections">
+          {%- for i in (1..3) %}
+          <a class="nav-link{% if forloop.first %} active{% endif %}" href="#bsd-scroll-{{ i }}">Section {{ i }}</a>
+          {%- endfor %}
+        </nav>
+        <div class="ratio ratio-16x9 border rounded-5">
+          <div class="overflow-auto p-4" data-bs-spy="scroll" data-bs-target="#bsd-scrollspy-nav" tabindex="0" role="region" aria-label="Scrollable sections">
+            {%- for i in (1..3) %}
+            <h4 id="bsd-scroll-{{ i }}" class="h6">Section {{ i }}</h4>
+            <p>Scroll this panel to update the active link. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Indicators -->
+  <section class="vstack gap-5" aria-labelledby="bsd-indicators">
+    <h2 id="bsd-indicators">Indicators</h2>
+    <h3 class="h5">Alerts</h3>
+    <div class="alert theme-warning flex-column align-items-stretch" role="alert">
+      <p class="alert-heading h4 mb-2">Warning!</p>
+      <p>Best check yourself, you're not looking too good. Nulla vitae elit libero, a pharetra augue. <a href="#bsd-indicators" class="alert-link">Read the alert link</a>.</p>
+      <hr class="my-3">
+      <p>Use margin utilities to keep additional content tidy.</p>
+    </div>
+    <div class="row g-4">
+      {%- for role in roles %}
+      <div class="col-12 md:col-6">
+        <div class="alert theme-{{ role }}" role="alert">
+          <i class="bi bi-info-circle flex-shrink-0" aria-hidden="true"></i>
+          <p><strong>{{ role | capitalize }}.</strong> This is a <a href="#bsd-indicators" class="alert-link">dismissible alert</a>.</p>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <h3 class="h5">Badges</h3>
+    {%- assign badge_styles = ',badge-subtle,badge-outline' | split: ',' %}
+    {%- for style in badge_styles %}
+    <div class="d-flex flex-wrap gap-2">
+      {%- for role in roles %}
+      <span class="badge {{ style }} theme-{{ role }}">{{ role | capitalize }}</span>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {%- for role in roles limit: 4 %}
+      <span class="badge badge-lg rounded-pill theme-{{ role }}">Large pill</span>
+      {%- endfor %}
+      <p class="h4 mb-0">Heading <span class="badge theme-secondary">New</span></p>
+      <button type="button" class="btn-solid theme-primary">Notifications <span class="badge theme-inverse">4</span></button>
+      <button type="button" class="btn-solid theme-primary position-relative">
+        Inbox
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill theme-danger">99+<span class="visually-hidden"> unread messages</span></span>
+      </button>
+    </div>
+    <div class="theme-primary d-flex flex-wrap gap-2">
+      <span class="badge theme-contrast">Contrast badge</span>
+      <span class="badge theme-subtle">Subtle badge</span>
+      <span class="badge theme-muted">Muted badge</span>
+    </div>
+
+    <h3 class="h5">Chips</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <span class="chip">Default chip</span>
+      {%- for role in roles limit: 4 %}
+      <span class="chip theme-{{ role }}">{{ role | capitalize }}</span>
+      {%- endfor %}
+      <button type="button" class="chip theme-primary active" aria-pressed="true">Active</button>
+      <span class="chip"><i class="chip-icon bi bi-geo-alt" aria-hidden="true"></i> With icon</span>
+      <span class="chip"><img class="chip-img" src="{{ '/assets/img/kitchen-sink/forest.webp' | absolute_url }}" alt="" width="20" height="20"> With image</span>
+      <span class="chip">Dismissible <button type="button" class="chip-dismiss" aria-label="Remove chip"><i class="bi bi-x-lg" aria-hidden="true"></i></button></span>
+    </div>
+
+    <h3 class="h5">Avatars</h3>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {%- assign avatar_sizes = 'xs,sm,default,lg,xl' | split: ',' %}
+      {%- for size in avatar_sizes %}
+      <span class="avatar{% unless size == 'default' %} avatar-{{ size }}{% endunless %} theme-primary" role="img" aria-label="Avatar {{ size }}">CH</span>
+      {%- endfor %}
+      <span class="avatar avatar-subtle theme-success" role="img" aria-label="Subtle avatar">SU</span>
+      {%- assign statuses = 'online,offline,busy,away' | split: ',' %}
+      {%- for status in statuses %}
+      <span class="avatar">
+        <img class="avatar-img" src="{{ landscapes[forloop.index0] | default: 'harbor' | prepend: '/assets/img/kitchen-sink/' | append: '.webp' | absolute_url }}" alt="Reader {{ forloop.index }}">
+        <span class="avatar-status status-{{ status }}" role="img" aria-label="{{ status | capitalize }}"></span>
+      </span>
+      {%- endfor %}
+      <div class="avatar-stack">
+        {%- for landscape in landscapes %}
+        <span class="avatar"><img class="avatar-img" src="{{ landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' | absolute_url }}" alt="Member {{ forloop.index }}"></span>
+        {%- endfor %}
+        <span class="avatar theme-secondary" role="img" aria-label="5 more members">+5</span>
+      </div>
+    </div>
+
+    <h3 class="h5">Spinners</h3>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {%- for role in roles %}
+      <span class="spinner-border fg-{{ role }}" role="status"><span class="visually-hidden">Loading...</span></span>
+      {%- endfor %}
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      {%- for role in roles %}
+      <span class="spinner-grow fg-{{ role }}" role="status"><span class="visually-hidden">Loading...</span></span>
+      {%- endfor %}
+      <span class="spinner-border spinner-sm" aria-hidden="true"></span>
+      <span class="spinner-grow spinner-sm" aria-hidden="true"></span>
+      <button class="btn-solid theme-primary" type="button" disabled>
+        <span class="spinner-border spinner-sm" aria-hidden="true"></span>
+        <span role="status">Loading...</span>
+      </button>
+    </div>
+
+    <h3 class="h5">Placeholders</h3>
+    <div class="row g-4">
+      {%- assign placeholder_animations = 'placeholder-wave,placeholder-pulse' | split: ',' %}
+      {%- for animation in placeholder_animations %}
+      <div class="col-12 md:col-6">
+        <div class="card" aria-hidden="true">
+          <div class="card-body">
+            <p class="h5 {{ animation }}"><span class="placeholder col-6"></span></p>
+            <p class="{{ animation }}">
+              <span class="placeholder col-7"></span>
+              <span class="placeholder col-4"></span>
+              <span class="placeholder placeholder-lg col-4"></span>
+              <span class="placeholder placeholder-sm col-6"></span>
+              <span class="placeholder placeholder-xs col-8"></span>
+            </p>
+            <span class="btn-solid theme-primary disabled placeholder col-6"></span>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section class="vstack gap-4" aria-labelledby="bsd-progress">
+    <h2 id="bsd-progress">Progress</h2>
+    {%- assign percentages = '25,50,75,100' | split: ',' %}
+    {%- for value in percentages %}
+    <div class="progress" role="progressbar" aria-label="Basic progress {{ value }}" aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar w-{{ value }}">{{ value }}%</div>
+    </div>
+    {%- endfor %}
+    {%- assign progress_roles = 'success,info,warning,danger' | split: ',' %}
+    {%- for role in progress_roles %}
+    {%- assign value = percentages[forloop.index0] %}
+    <div class="progress" role="progressbar" aria-label="{{ role | capitalize }} progress" aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar progress-bar-striped{% if forloop.last %} progress-bar-animated{% endif %} theme-{{ role }} w-{{ value }}"></div>
+    </div>
+    {%- endfor %}
+    <div class="progress-stacked">
+      <div class="progress w-25" role="progressbar" aria-label="Segment one" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="progress w-25" role="progressbar" aria-label="Segment two" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar theme-success"></div>
+      </div>
+      <div class="progress w-25" role="progressbar" aria-label="Segment three" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar theme-info"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Containers -->
+  <section class="vstack gap-5" aria-labelledby="bsd-containers">
+    <h2 id="bsd-containers">Containers</h2>
+    <h3 class="h5">List groups</h3>
+    <div class="row g-4">
+      <div class="col-12 lg:col-4">
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center">Cras justo odio <span class="badge theme-primary rounded-pill">14</span></li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">Dapibus ac facilisis in <span class="badge theme-primary rounded-pill">2</span></li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">Morbi leo risus <span class="badge theme-primary rounded-pill">1</span></li>
+        </ul>
+      </div>
+      <div class="col-12 lg:col-4">
+        <div class="list-group">
+          <a href="#bsd-containers" class="list-group-item list-group-item-action active" aria-current="true">Active item</a>
+          <a href="#bsd-containers" class="list-group-item list-group-item-action">Dapibus ac facilisis in</a>
+          <a class="list-group-item list-group-item-action disabled" aria-disabled="true">Disabled item</a>
+        </div>
+      </div>
+      <div class="col-12 lg:col-4">
+        <div class="list-group">
+          <a href="#bsd-containers" class="list-group-item list-group-item-action active" aria-current="true">
+            <div class="d-flex w-100 justify-content-between">
+              <p class="h5 mb-1">List group item heading</p>
+              <small>3 days ago</small>
+            </div>
+            <p class="mb-1">Donec id elit non mi porta gravida at eget metus.</p>
+            <small>Donec id elit non mi porta.</small>
+          </a>
+          <a href="#bsd-containers" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+              <p class="h5 mb-1">List group item heading</p>
+              <small class="fg-2">3 days ago</small>
+            </div>
+            <p class="mb-1">Donec id elit non mi porta gravida at eget metus.</p>
+            <small class="fg-2">Donec id elit non mi porta.</small>
+          </a>
+        </div>
+      </div>
+      <div class="col-12 lg:col-4">
+        <ol class="list-group list-group-numbered">
+          <li class="list-group-item">A list item</li>
+          <li class="list-group-item">A list item</li>
+          <li class="list-group-item">A list item</li>
+        </ol>
+      </div>
+      <div class="col-12 lg:col-4">
+        <ul class="list-group">
+          {%- for i in (1..3) %}
+          <li class="list-group-item">
+            <div class="form-field">
+              <input type="checkbox" id="bsd-list-check-{{ i }}" class="check"{% if forloop.first %} checked{% endif %}>
+              <label for="bsd-list-check-{{ i }}">Checkbox item {{ i }}</label>
+            </div>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="col-12 lg:col-4">
+        <ul class="list-group list-group-flush border rounded-5">
+          <li class="list-group-item">Flush item</li>
+          <li class="list-group-item">Flush item</li>
+          <li class="list-group-item">Flush item</li>
+        </ul>
+      </div>
+      <div class="col-12 contains-inline">
+        <ul class="list-group md:list-group-horizontal">
+          <li class="list-group-item">Horizontal</li>
+          <li class="list-group-item">list group</li>
+          <li class="list-group-item">from the md container width</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="h5">Cards</h3>
+    <div class="row g-4">
+      {%- for role in roles %}
+      <div class="col-12 md:col-6">
+        <div class="card theme-{{ role }} h-100">
+          <div class="card-header">Header</div>
+          <div class="card-body">
+            <p class="card-title h4">{{ role | capitalize }} card title</p>
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="row g-4">
+      {%- for role in roles %}
+      <div class="col-12 md:col-6">
+        <div class="card card-subtle theme-{{ role }} h-100">
+          <div class="card-body">
+            <p class="card-title h4">{{ role | capitalize }} subtle card</p>
+            <p class="card-text">Some quick example text to build on the card title.</p>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="row g-4">
+      <div class="col-12 md:col-6">
+        <div class="card h-100">
+          <p class="card-header h5">Card header</p>
+          <div class="card-body">
+            <p class="card-title h5">Special title treatment</p>
+            <p class="card-subtitle fg-2">Support card subtitle</p>
+          </div>
+          <img class="card-img" src="{{ '/assets/img/kitchen-sink/harbor.webp' | absolute_url }}" width="800" height="400" loading="lazy" alt="Illustrated blue harbor">
+          <div class="card-body">
+            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+          </div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Cras justo odio</li>
+            <li class="list-group-item">Dapibus ac facilisis in</li>
+          </ul>
+          <div class="card-body flex-row gap-4">
+            <a href="#bsd-containers">Card link</a>
+            <a href="#bsd-containers">Another link</a>
+          </div>
+          <div class="card-footer fg-2">2 days ago</div>
+        </div>
+      </div>
+      <div class="col-12 md:col-6 vstack gap-4">
+        <div class="card text-center">
+          <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs">
+              <li class="nav-item"><a class="nav-link active" aria-current="true" href="#bsd-containers">Active</a></li>
+              <li class="nav-item"><a class="nav-link" href="#bsd-containers">Link</a></li>
+              <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
+            </ul>
+          </div>
+          <div class="card-body">
+            <p class="card-title h5">Card with navigation</p>
+            <a href="#bsd-containers" class="btn-solid theme-primary mx-auto">Go somewhere</a>
+          </div>
+        </div>
+        <div class="card theme-inverse">
+          <img class="card-img" src="{{ '/assets/img/kitchen-sink/dunes.webp' | absolute_url }}" width="800" height="400" loading="lazy" alt="Illustrated ochre dunes">
+          <div class="card-img-overlay">
+            <p class="card-title h4">Image overlay</p>
+            <p class="card-text">Text over the card image.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card card-row">
+          <img class="card-img-start w-50 object-fit-cover" src="{{ '/assets/img/kitchen-sink/forest.webp' | absolute_url }}" width="800" height="400" loading="lazy" alt="Illustrated green woodland">
+          <div class="card-body">
+            <p class="card-title h4">Horizontal card</p>
+            <p class="card-text">A wider card with supporting text below as a natural lead-in to additional content.</p>
+            <p class="card-text"><small class="fg-2">Last updated 3 mins ago</small></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <div class="card card-translucent h-100">
+          <div class="card-body">
+            <p class="card-title h4">Translucent card</p>
+            <p class="card-text">This card has a translucent background with a backdrop blur.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <a href="#bsd-containers" class="card hover-lift text-decoration-none h-100">
+          <div class="card-body">
+            <p class="card-title h5">Hover lift</p>
+            <p class="card-text">This card lifts on hover and keyboard focus.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contains-inline">
+      <div class="card-group">
+        {%- for landscape in landscapes %}
+        <div class="card">
+          <img class="card-img-top" src="{{ landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' | absolute_url }}" width="800" height="400" loading="lazy" alt="Illustrated {{ landscape }}">
+          <div class="card-body">
+            <p class="card-title h5">Card group</p>
+            <p class="card-text">Cards in a group share borders and height.</p>
+          </div>
+          <div class="card-footer"><small class="fg-2">Last updated 3 mins ago</small></div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <h3 class="h5">Accordions</h3>
+    {%- assign accordion_styles = 'accordion,accordion accordion-flush,accordion accordion-gap accordion-sm' | split: ',' %}
+    {%- for style in accordion_styles %}
+    {%- assign accordion_group = forloop.index %}
+    <div class="{{ style }}">
+      {%- for i in (1..3) %}
+      <details class="accordion-item" name="bsd-accordion-{{ accordion_group }}"{% if forloop.first %} open{% endif %}>
+        <summary class="accordion-header">
+          <code>.{{ style | replace: ' ', ' .' }}</code> item #{{ i }}
+          {{ accordion_icon }}
+        </summary>
+        <div class="accordion-body"><strong>This is accordion body {{ i }}.</strong> Native <code>&lt;details&gt;</code> elements with a shared <code>name</code> keep one item open.</div>
+      </details>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+
+    <h3 class="h5">Carousel</h3>
+    <div id="bsd-carousel" class="carousel slide" aria-label="Illustrated landscapes">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="carousel-indicators">
+          {%- for landscape in landscapes %}
+          <button type="button" data-bs-target="#bsd-carousel" data-bs-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}"></button>
+          {%- endfor %}
+        </div>
+        <div>
+          <button class="btn-icon btn-sm" type="button" data-bs-target="#bsd-carousel" data-bs-slide="prev">
+            <span class="carousel-icon-prev" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="btn-icon btn-sm" type="button" data-bs-target="#bsd-carousel" data-bs-slide="next">
+            <span class="carousel-icon-next" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+      <div class="carousel-inner rounded-5">
+        {%- for landscape in landscapes %}
+        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+          <img class="d-block w-100" src="{{ landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' | absolute_url }}" width="800" height="400" loading="lazy" alt="Illustrated {{ landscape }}">
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Overlays -->
+  <section class="vstack gap-5" aria-labelledby="bsd-overlays">
+    <h2 id="bsd-overlays">Dialogs and overlays</h2>
+    <h3 class="h5">Dialogs</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {%- assign dialogs = 'default,static,scrollable,sm,lg,xl,fullscreen,nonmodal' | split: ',' %}
+      {%- for dialog in dialogs %}
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#bsd-dialog-{{ dialog }}"{% if dialog == 'nonmodal' %} data-bs-modal="false"{% endif %}>{{ dialog | capitalize }}</button>
+      {%- endfor %}
+    </div>
+    {%- for dialog in dialogs %}
+    {%- case dialog -%}
+      {%- when 'default', 'nonmodal' -%}{%- assign dialog_class = 'dialog' -%}
+      {%- when 'static' -%}{%- assign dialog_class = 'dialog' -%}
+      {%- when 'scrollable' -%}{%- assign dialog_class = 'dialog dialog-scrollable' -%}
+      {%- else -%}{%- assign dialog_class = 'dialog dialog-' | append: dialog -%}
+    {%- endcase %}
+    <dialog class="{{ dialog_class }}" id="bsd-dialog-{{ dialog }}" aria-labelledby="bsd-dialog-{{ dialog }}-title"{% if dialog == 'static' %} data-bs-backdrop="static" data-bs-keyboard="false"{% endif %}>
+      <div class="dialog-header">
+        <p class="dialog-title h5" id="bsd-dialog-{{ dialog }}-title">{{ dialog | capitalize }} dialog</p>
+        {%- unless dialog == 'static' %}
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+        {%- endunless %}
+      </div>
+      <div class="dialog-body">
+        <p>Modal body text goes here.</p>
+        {%- if dialog == 'scrollable' %}
+        {%- for i in (1..12) %}
+        <p>Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam.</p>
+        {%- endfor %}
+        {%- endif %}
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+        <button type="button" class="btn-solid theme-primary">Save changes</button>
+      </div>
+    </dialog>
+    {%- endfor %}
+
+    <h3 class="h5">Drawers</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {%- assign drawers = 'start,end,top,bottom,sheet' | split: ',' %}
+      {%- for drawer in drawers %}
+      <button class="btn-outline theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#bsd-drawer-{{ drawer }}" aria-controls="bsd-drawer-{{ drawer }}">Drawer {{ drawer }}</button>
+      {%- endfor %}
+    </div>
+    {%- for drawer in drawers %}
+    <dialog class="drawer {% if drawer == 'sheet' %}drawer-bottom drawer-sheet{% else %}drawer-{{ drawer }}{% endif %}" id="bsd-drawer-{{ drawer }}" aria-labelledby="bsd-drawer-{{ drawer }}-title">
+      <div class="drawer-header">
+        <p class="drawer-title h5" id="bsd-drawer-{{ drawer }}-title">Drawer {{ drawer }}</p>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <p>Some text as placeholder. In real life you can have the elements you have chosen. Like, text, images, lists, etc.</p>
+      </div>
+    </dialog>
+    {%- endfor %}
+
+    <h3 class="h5">Menus</h3>
+    <div class="d-flex flex-wrap gap-2">
+      {%- assign placements = 'bottom-start,top-start,right-start,left-start' | split: ',' %}
+      {%- for placement in placements %}
+      <div>
+        <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" data-bs-placement="{{ placement }}" aria-expanded="false">Menu {{ placement }}</button>
+        <div class="menu">
+          <p class="menu-header">Menu header</p>
+          <a class="menu-item active" aria-current="true" href="#bsd-overlays">Active item</a>
+          <a class="menu-item" href="#bsd-overlays">Action</a>
+          <button class="menu-item theme-danger" type="button">Danger action</button>
+          <button class="menu-item" type="button" disabled>Disabled</button>
+          <hr class="menu-divider">
+          <span class="menu-text">Plain menu text</span>
+        </div>
+      </div>
+      {%- endfor %}
+      <div>
+        <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">Icons and descriptions</button>
+        <div class="menu">
+          <button class="menu-item" type="button"><i class="menu-item-icon bi bi-copy" aria-hidden="true"></i> Copy</button>
+          <button class="menu-item" type="button"><i class="menu-item-icon bi bi-scissors" aria-hidden="true"></i> Cut</button>
+          <hr class="menu-divider">
+          <button class="menu-item" type="button">
+            <span class="menu-item-content">Publish now <small class="menu-item-description">Make this page visible immediately</small></span>
+          </button>
+          <button class="menu-item selected" type="button">
+            <span class="menu-item-content">Schedule <small class="menu-item-description">Set a future publish date</small></span>
+            {{ menu_check }}
+          </button>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false">Submenus</button>
+        <div class="menu">
+          {%- assign submenus = 'File,Edit' | split: ',' %}
+          {%- for submenu in submenus %}
+          <div class="submenu">
+            <button class="menu-item" type="button">{{ submenu }}</button>
+            <div class="menu">
+              <a class="menu-item" href="#bsd-overlays">{{ submenu }} action</a>
+              <a class="menu-item" href="#bsd-overlays">Another {{ submenu | downcase }} action</a>
+            </div>
+          </div>
+          {%- endfor %}
+          <hr class="menu-divider">
+          <a class="menu-item" href="#bsd-overlays">Preferences</a>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false" data-bs-auto-close="outside">Form menu</button>
+        <form class="menu p-4 vstack gap-3">
+          <div class="form-field">
+            <label for="bsd-menu-email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="bsd-menu-email" placeholder="email@example.com">
+          </div>
+          <div class="form-field">
+            <input type="checkbox" class="check" id="bsd-menu-remember">
+            <label for="bsd-menu-remember">Remember me</label>
+          </div>
+          <button type="submit" class="btn-solid theme-primary">Sign in</button>
+        </form>
+      </div>
+    </div>
+    <div class="menu show position-static menu-translucent align-self-start" aria-label="Static translucent menu">
+      <span class="menu-header">Static translucent menu</span>
+      <a class="menu-item" href="#bsd-overlays">Action</a>
+      <a class="menu-item" href="#bsd-overlays">Another action</a>
+    </div>
+
+    <h3 class="h5">Popovers and tooltips</h3>
+    {%- assign positions = 'top,right,bottom,left' | split: ',' %}
+    <div class="d-flex flex-wrap gap-2">
+      {%- for position in positions %}
+      <button type="button" class="btn-solid theme-secondary" data-bs-toggle="popover" data-bs-placement="{{ position }}"
+              data-bs-title="Popover title" data-bs-content="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">Popover on {{ position }}</button>
+      {%- endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {%- for position in positions %}
+      <button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-placement="{{ position }}"
+              data-bs-title="Tooltip on {{ position }}">Tooltip on {{ position }}</button>
+      {%- endfor %}
+    </div>
+
+    <h3 class="h5">Toasts</h3>
+    <div class="toast-container position-static vstack gap-3">
+      <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Bootstrap</strong>
+          <small>11 mins ago</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">Hello, world! This is a toast message.</div>
+      </div>
+      {%- assign toast_roles = 'primary,accent,success' | split: ',' %}
+      {%- for role in toast_roles %}
+      <div class="toast show theme-{{ role }}" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">{{ role | capitalize }} toast</strong>
+          <small class="opacity-75">just now</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+          This toast uses <code>.theme-{{ role }}</code>.
+          <div class="hstack gap-2 mt-2">
+            <button type="button" class="btn-solid btn-sm">Take action</button>
+            <button type="button" class="btn-solid theme-secondary btn-sm" data-bs-dismiss="toast">Close</button>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+      <div class="toast show toast-translucent" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Translucent toast</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">A blurred, translucent surface.</div>
+      </div>
+    </div>
+
+    <h3 class="h5">Collapse and toggler</h3>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn-solid theme-primary" data-bs-toggle="collapse" href="#bsd-collapse" role="button" aria-expanded="false" aria-controls="bsd-collapse">Link with href</a>
+      <button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#bsd-collapse-horizontal" aria-expanded="false" aria-controls="bsd-collapse-horizontal">Horizontal collapse</button>
+    </div>
+    <div class="collapse" id="bsd-collapse">
+      <div class="card card-body">Some placeholder content for the collapse component.</div>
+    </div>
+    <div class="collapse collapse-horizontal" id="bsd-collapse-horizontal">
+      <div class="card card-body w-12">Horizontal collapse content.</div>
+    </div>
+    <div class="p-4 rounded-5 border" data-bs-toggle="toggler" data-bs-value="bg-2" data-bs-attribute="class" role="button" tabindex="0">
+      Click this panel to toggle <code>.bg-2</code> with the toggler.
+    </div>
+  </section>
+
+  <!-- Helpers -->
+  <section class="vstack gap-5" aria-labelledby="bsd-helpers">
+    <h2 id="bsd-helpers">Helpers and utilities</h2>
+    <div class="row g-4">
+      {%- for level in (1..4) %}
+      <div class="col-6 md:col-3">
+        <div class="bg-{{ level }} border rounded-5 p-4">.bg-{{ level }}</div>
+      </div>
+      {%- endfor %}
+      {%- for role in roles %}
+      <div class="col-6 md:col-3">
+        <div class="bg-{{ role }} fg-contrast-{{ role }} rounded-5 p-4">.bg-{{ role }}</div>
+      </div>
+      {%- endfor %}
+      {%- for role in roles %}
+      <div class="col-6 md:col-3">
+        <div class="bg-subtle-{{ role }} fg-emphasis-{{ role }} border border-subtle-{{ role }} rounded-5 p-4">.bg-subtle-{{ role }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-4">
+      {%- assign shadows = 'xs,sm,default,lg,xl' | split: ',' %}
+      {%- for shadow in shadows %}
+      <div class="p-4 rounded-5 bg-body shadow{% unless shadow == 'default' %}-{{ shadow }}{% endunless %}">.shadow{% unless shadow == 'default' %}-{{ shadow }}{% endunless %}</div>
+      {%- endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-4 align-items-center">
+      <a class="icon-link icon-link-hover" href="#bsd-helpers">Icon link <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <a href="#bsd-helpers" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-3">Custom focus ring</a>
+      <a href="#bsd-helpers" class="underline-primary underline-offset-3 underline-thickness-2">Underline utilities</a>
+      <button type="button" class="btn-solid theme-warning animation-pop">Pop animation</button>
+    </div>
+    <div class="hstack gap-3 border rounded-5 p-3">
+      <div>First item</div>
+      <div class="ms-auto">Second item</div>
+      <div class="vr"></div>
+      <div>Third item</div>
+    </div>
+    <div class="d-flex divide-x border rounded-5">
+      <div class="px-4 py-3">Divide</div>
+      <div class="px-4 py-3">between</div>
+      <div class="px-4 py-3">items</div>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      {%- for i in (1..6) %}
+      <div class="bg-2 rounded-3 p-3 text-center">.grid {{ i }}</div>
+      {%- endfor %}
+    </div>
+    <div class="row g-4">
+      <div class="col-12 md:col-6">
+        <div class="ratio ratio-16x9 bg-3 rounded-5">
+          <div class="d-flex align-items-center justify-content-center">.ratio-16x9</div>
+        </div>
+      </div>
+      <div class="col-12 md:col-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <p class="card-title h5">Stretched link</p>
+            <p class="card-text text-truncate">The whole card is clickable and this long sentence is truncated with an ellipsis.</p>
+            <a href="#bsd-helpers" class="stretched-link">Go somewhere</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      {%- assign schemes = 'light,dark' | split: ',' %}
+      {%- for scheme in schemes %}
+      <div class="col-12 md:col-6">
+        <div class="p-4 bg-body fg-body border rounded-5" data-bs-theme="{{ scheme }}">
+          <p class="h6">data-bs-theme="{{ scheme }}"</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn-solid theme-primary">Primary</button>
+            <button type="button" class="btn-outline theme-secondary">Secondary</button>
+            <span class="badge theme-success align-self-center">Badge</span>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <p><a class="visually-hidden-focusable" href="#bootstrap-demo">Skip to the demo start</a> Focus the previous link with the keyboard to reveal it.</p>
+  </section>
+</div>

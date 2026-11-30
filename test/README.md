@@ -28,6 +28,7 @@ after changing sources or configuration.
 | Preview | What to check |
 | --- | --- |
 | [Default Kitchen Sink](http://127.0.0.1:4173/chulapa2/) | Bootstrap defaults, component markup and Markdown. |
+| [Bootstrap 6 demo](http://127.0.0.1:4173/chulapa2/test/bootstrap-demo/) | Every Bootstrap 6 component and helper in the default layout, after the Bootswatch preview page. Also under the [GitDev](http://127.0.0.1:4173/chulapa2/test/gitdev/test/bootstrap-demo/) and [dual-mode](http://127.0.0.1:4173/chulapa2/test/dual/test/bootstrap-demo/) builds. |
 | [Auto Themer prototype](http://127.0.0.1:4173/chulapa2/test/auto-themer/) | Palette generation and link overrides. |
 | [Dual-mode preview](http://127.0.0.1:4173/chulapa2/test/dual/) | Generated variants and selectors, including the [standalone Kitchen Sink](http://127.0.0.1:4173/chulapa2/test/dual/test/auto-themer/kitchen-sink/). |
 | [GitDev preview](http://127.0.0.1:4173/chulapa2/test/gitdev/) | Authored colors, fonts, and components. |
