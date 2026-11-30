@@ -325,8 +325,9 @@ test("centers content images within the column with small captions", async ({ pa
     await expect(image).toHaveCSS("display", "block");
     await expect(image).toHaveCSS("border-radius", "8px");
     const box = await image.boundingBox();
-    expect(box.x).toBeGreaterThanOrEqual(column.left - 0.5);
-    expect(box.x + box.width).toBeLessThanOrEqual(column.right + 0.5);
+    // At most 95% of the column, centered.
+    expect(box.width).toBeLessThanOrEqual((column.right - column.left) * 0.95 + 0.5);
+    expect(Math.abs(box.x - column.left - (column.right - box.x - box.width))).toBeLessThanOrEqual(1);
   }
   // Components keep their own image styles.
   await expect(page.locator(".card-img-top")).not.toHaveCSS("border-radius", "8px");
@@ -335,8 +336,11 @@ test("centers content images within the column with small captions", async ({ pa
   // A figcaption and Chulapa's documented {: .caption} paragraph.
   for (const caption of [page.locator("article figcaption").first(), page.locator("article p.caption")]) {
     await expect(caption).toHaveCSS("font-size", "14px");
-    await expect(caption).toHaveCSS("text-align", "center");
-    await expect(caption).toHaveCSS("text-wrap-style", "balance");
+    // As in Chulapa, the caption shares the image's centered 95% box and
+    // starts at its left edge.
+    await expect(caption).toHaveCSS("text-align", "start");
+    const [captionBox, imageBox] = await Promise.all([caption.boundingBox(), caption.locator("xpath=preceding-sibling::*[1]/descendant-or-self::img[1]").boundingBox()]);
+    expect(Math.abs(captionBox.x - imageBox.x)).toBeLessThanOrEqual(1);
     expect((await readContrast(caption)).text).toBeGreaterThanOrEqual(4.5);
   }
 });
@@ -348,10 +352,16 @@ test("leaves the images of a Leaflet map square", async ({ page }) => {
   // Tile requests are blocked, but Leaflet still places the tile images.
   const tiles = map.locator("img.leaflet-tile");
   await expect(tiles.first()).toBeAttached();
-  for (const tile of await tiles.all()) await expect(tile).toHaveCSS("border-radius", "0px");
+  // Tiles keep their square corners and full 256px size, without the 95%
+  // limit of content images, so the map has no seams.
+  for (const tile of await tiles.all()) {
+    await expect(tile).toHaveCSS("border-radius", "0px");
+    await expect(tile).toHaveCSS("max-width", "none");
+    await expect(tile).toHaveCSS("width", "256px");
+  }
   await expect(map.locator(".leaflet-marker-icon")).toHaveCSS("border-radius", "0px");
   // A content image outside the map is rounded.
-  await expect(page.locator("article figure > img:not([class])")).toHaveCSS("border-radius", "8px");
+  await expect(page.locator("article p > img:not([class])")).toHaveCSS("border-radius", "8px");
 });
 
 test("keeps code away from the edges of highlighted blocks", async ({ page }) => {

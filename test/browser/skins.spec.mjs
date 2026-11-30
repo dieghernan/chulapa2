@@ -155,7 +155,7 @@ const sinkTargets = {
   // Bootstrap colors these with the tertiary gray, --bs-fg-3.
   "blockquote-footer": (page) => page.locator(".blockquote-footer"),
   "figure-caption": (page) => page.locator(".figure-caption"),
-  "plain-figcaption": (page) => page.locator("article figcaption:not([class])"),
+  "caption": (page) => page.locator("article p.caption"),
   "blockquote-text": (page) => page.locator("article blockquote p"),
   "table-header": (page) => page.locator("article .table thead th").first(),
   "table-striped-cell": (page) => page.locator("article .table tbody td").first(),
