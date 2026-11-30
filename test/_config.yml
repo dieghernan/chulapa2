@@ -31,6 +31,12 @@ author:
 
 # Tag and category links in the article footer fixtures.
 defaults:
+  # Chulapa's starter sites give every page the default layout, which must not
+  # wrap the theme's Liquid stylesheets.
+  - scope:
+      path: assets
+    values:
+      layout: default
   - scope:
       path: test/_posts
     values:

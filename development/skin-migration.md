@@ -25,7 +25,8 @@ and `footer.html` includes use Chulapa's original entry-point names.
 `components/` holds the markup and script includes. `snippets/` keeps the
 original paths for page language, explicit dark-skin detection, and the
 Bootstrap demo. The demo uses the current Bootstrap 6 component set.
-The stylesheet is published at Chulapa's `assets/css/highlighter.css` path.
+The theme styles, including code highlighting, are published at Chulapa's
+`assets/css/main.css` path.
 The original HTML compression layout remains a separate migration decision.
 
 The `base` page header keeps Chulapa's centered title and optional banner
@@ -160,7 +161,7 @@ are configuration, not classes, and keep their names.
 
 chulapa2 bundles the 16 skins by dieghernan and the 12 TopHat skins. A
 `skin` name outside the catalog adds no skin declarations, and the
-generated `auto-themer.css` starts with a comment naming it. Rebuild these
+generated stylesheet, `main.css`, has a comment naming it. Rebuild these
 Chulapa skins from their palette with the Auto Themer:
 
 ```yaml

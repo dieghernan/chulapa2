@@ -87,7 +87,7 @@ Add these files to the site to extend every page built on `minimal`, such as
 | `_includes/custom/custom_head_before_css.html` | HTML | Inside `<head>`, before the stylesheets. | chulapa |
 | `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. | chulapa |
 | `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. | chulapa |
-| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheets. Sass compiles with Dart Sass. | chulapa |
+| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. | chulapa |
 
 ## Page front matter
 

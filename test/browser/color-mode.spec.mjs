@@ -78,7 +78,7 @@ test("keeps a single primary configuration fixed even with a stored dark prefere
   await expect(page.locator('link[href*="/bootstrap-icons@"]')).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "light");
   await expect(page.locator("html")).toHaveCSS("--auto-themer-primary", "#285d70");
-  const stylesheet = await page.request.get("test/primary/assets/css/auto-themer.css");
+  const stylesheet = await page.request.get("test/primary/assets/css/main.css");
   expect(stylesheet.ok()).toBeTruthy();
   expect(await stylesheet.text()).not.toContain('data-bs-theme="dark"');
 });
@@ -92,7 +92,7 @@ test("applies an explicit primary without generating a palette", async ({ page }
   await expect(root).toHaveCSS("--bs-primary-bg", "#285d70");
   await expect(root).toHaveCSS("--auto-themer-primary", "");
   await expect(link).toHaveCSS("color", "rgb(40, 93, 112)");
-  const stylesheet = await page.request.get("test/explicit-primary/assets/css/auto-themer.css");
+  const stylesheet = await page.request.get("test/explicit-primary/assets/css/main.css");
   expect(await stylesheet.text()).toContain('/* Unknown skin "flatly": no skin declarations applied. */');
 
   // Without a skin, the automatic variant keeps the generator off as well and

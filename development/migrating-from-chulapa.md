@@ -158,6 +158,12 @@ Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming.md).
 
+chulapa2 publishes its styles in one stylesheet at chulapa's
+`assets/css/main.css` path, including the code highlighting that chulapa
+published separately at `assets/css/highlighter.css`. A custom layout or
+script that links or replaces `highlighter.css`, or uses its `csshigh` id,
+no longer finds it. `custom.css` still loads after `main.css`.
+
 ## Not available yet
 
 - The other chulapa layouts, such as `archive`, `landingpage` and `search`.
