@@ -89,6 +89,13 @@ The market opens on Sundays and public holidays.[^hours]
 
 [^hours]: Some stalls open later in winter.
 
+## Table
+
+| Stall | Opens | Closes |
+| --- | --- | --- |
+| Fruit | 08:00 | 14:00 |
+| Bakery | 07:30 | 13:30 |
+
 ## Media
 
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}

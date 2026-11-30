@@ -25,7 +25,11 @@ These settings and front matter keys behave as in chulapa:
 - The Kramdown callout classes, such as `{: .callout-note}`.
 - Markdown tables, task lists and footnotes. Wide tables now scroll inside
   Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
-  becoming blocks, and task list boxes use Bootstrap's check.
+  becoming blocks, and task list boxes use Bootstrap's check. Tables take
+  Bootstrap's `.table .table-sm .table-striped`, with a soft header
+  underlined in the primary color instead of a primary header. A table
+  with its own Kramdown class keeps only that class.
+- Blockquotes keep chulapa's shaded box with larger text.
 - Content images without a class are centered, rounded blocks at up to the
   column width. Image captions are centered under them.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
