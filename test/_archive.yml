@@ -1,0 +1,9 @@
+# The archive fixtures with a second collection, test/_notes: one dated
+# note and one without a date. Only this build reads collections from test/,
+# because collections_dir changes how Jekyll reads test/_posts and
+# test/_fixtures for the other fixtures.
+collections_dir: test
+collections:
+  notes:
+    output: true
+    permalink: /test/notes/:name/

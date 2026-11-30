@@ -99,8 +99,10 @@ Set these per page, or for many pages with Jekyll's
 
 | Key | Values | Effect | Status |
 | --- | --- | --- | --- |
-| `layout` | `default`, `landingpage`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. | chulapa |
-| `include_collection` | Comma-separated collection names | Limits a cloud to those collections. Without it, the cloud covers every collection and shows each entry's collection. | chulapa |
+| `layout` | `default`, `landingpage`, `minimal`, `archive`, `indexcategory`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `archive`, `indexcategory`, `cloudtag` and `cloudcategory` add the documents by date, as index cards or as a tag or category cloud after the content of a `default` page. | chulapa |
+| `include_collection` | Comma-separated collection names | Limits an archive, index or cloud to those collections. Without it, the listing covers every collection and shows each entry's collection. | chulapa |
+| `include_missdates` | `true` | `archive` also lists documents without a date, in an "Undated" group at the `#NA` anchor. | chulapa |
+| `index_sort`, `index_sort_asc`, `index_items` | Field name, `true`, number | `indexcategory` sorts by the field (default `name`), descending unless `index_sort_asc`, and shows up to `index_items` cards (default 10). | chulapa |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
