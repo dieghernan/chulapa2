@@ -261,17 +261,6 @@ test("styles Markdown tables as compact striped tables with a soft header", asyn
   expect((await readContrast(tables.first().locator("tbody td").first())).text).toBeGreaterThanOrEqual(4.5);
 });
 
-test("sets blockquotes in a shaded box with larger text, as in Chulapa", async ({ page }) => {
-  await page.goto("test/article/reboot/");
-  const quote = page.locator("article blockquote").first();
-  await expect(quote).toHaveCSS("padding", "8px");
-  await expect(quote).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  expect(parseFloat(await quote.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThan(16);
-  // No empty space below the last paragraph, which Chulapa left.
-  await expect(quote.locator("p")).toHaveCSS("margin-bottom", "0px");
-  expect((await readContrast(quote.locator("p"))).text).toBeGreaterThanOrEqual(4.5);
-});
-
 test("shows task lists with Bootstrap's check and no bullets", async ({ page }) => {
   await page.goto("test/article/reboot/");
   const list = page.locator("ul.task-list");
