@@ -895,23 +895,49 @@ SOFTWARE.
    the color role of GitHub's alerts: note info, tip success, important
    primary, warning warning and caution danger. Chulapa used danger for
    important and primary for caution, so the brand color set the severity.
-   The surface is tinted from the role's foreground color, which each color
-   mode already adapts, so the tint stays visible on light and dark skins.
-   A thin band keeps chulapa's accent, and a title with a Bootstrap Icon
-   names the type for every reader. */
+   The surface and the border are tinted from the role's foreground color,
+   which each color mode and skin already adapts. Bootstrap's role border
+   tokens come from fixed color scales, so they would not follow a skin's
+   primary color. An inner band keeps chulapa's accent, as in Bootstrap 6's
+   documentation callouts, and a title with a Bootstrap Icon names the type
+   for every reader. Links take the title color. */
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  --bs-link-color: var(--chulapa-callout-title-color);
+  --bs-link-hover-color: color-mix(in oklch, var(--chulapa-callout-title-color), var(--bs-fg-body) 40%);
   position: relative;
   padding: var(--bs-spacer-5);
+  padding-inline-start: var(--bs-spacer-8);
   margin-block-end: var(--bs-spacer);
   color: var(--bs-fg-body);
   background-color: color-mix(in oklab, var(--chulapa-callout-accent) 12%, var(--bs-bg-body));
-  border-inline-start: 0.1875rem solid var(--chulapa-callout-accent);
+  /* The band is a background layer, so ::before and ::after stay free for
+     the title and the icon. */
+  background-image: linear-gradient(var(--chulapa-callout-accent), var(--chulapa-callout-accent));
+  background-position: left var(--bs-spacer-3) center;
+  background-repeat: no-repeat;
+  background-size: 0.25rem calc(100% - 2 * var(--bs-spacer-3));
+  border: 1px solid color-mix(in oklab, var(--chulapa-callout-accent) 45%, var(--bs-bg-body));
   border-radius: var(--bs-radius-5);
   overflow-wrap: anywhere;
 }
 
+/* background-position has no logical keywords, so right-to-left text
+   moves the band to the right explicitly. */
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution):dir(rtl) {
+  background-position: right var(--bs-spacer-3) center;
+}
+
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) > :last-child {
   margin-block-end: 0;
+}
+
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) a {
+  font-weight: var(--bs-font-weight-medium, 500);
+}
+
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution)
+  + :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  margin-block-start: calc(-1 * var(--bs-spacer-1));
 }
 
 /* The title follows the icon. Screen readers announce it, so role="note"
@@ -929,7 +955,7 @@ SOFTWARE.
   position: absolute;
   /* Centered on the title's first line. */
   inset-block-start: calc(var(--bs-spacer-5) + (1lh - 1em) / 2);
-  inset-inline-start: var(--bs-spacer-5);
+  inset-inline-start: var(--bs-spacer-8);
   inline-size: 1em;
   block-size: 1em;
   background-color: var(--chulapa-callout-title-color);
