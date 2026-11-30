@@ -9,7 +9,7 @@ url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # chulapa2 is in development. The browser tests use the defaults.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, "_site_test", "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|
@@ -105,8 +105,8 @@ skins.each do |skin|
   site.read
   site.pages.select! { |page| fixture_pages.include?(page.path) || page.path.start_with?("assets/") }
   site.pages.find { |page| page.path == "test/auto-themer/skin.html" }.data["permalink"] = "/"
-  # The sink's galleries read the internal fixture photos.
-  site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/_fixtures/gallery/") }
+  # The sink's galleries and the index cards read the internal fixture photos.
+  site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/_fixtures/") }
   site.docs_to_write.clear
   site.render
   site.cleanup

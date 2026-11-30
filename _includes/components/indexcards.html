@@ -1,0 +1,61 @@
+{%- comment -%}
+  Public include kept from chulapa: a list of document cards, as on a blog
+  index. It works with include and with jekyll-include-cache's include_cached:
+  {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+  - cacheddocs: the documents, such as site.posts or paginator.posts.
+  - cachedlimit: the most cards to show (default all).
+  Each card shows the document's og_image or header_img in a strip at its
+  start, the title, subtitle and excerpt, the date and up to three tags
+  after its categories, as in chulapa. Badges link to the clouds set by
+  cloudcategory_url and cloudtag_url.
+{%- endcomment -%}
+{%- assign card_docs = include.cacheddocs -%}
+{%- assign card_limit = include.cachedlimit | default: card_docs.size -%}
+{%- if card_docs.size > 0 -%}
+<ul class="list-unstyled d-flex flex-column gap-3 chulapa-indexcards">
+  {%- for post in card_docs limit: card_limit %}
+  {%- assign card_image = post.og_image | default: post.header_img | strip %}
+  {%- assign card_excerpt = post.excerpt | default: post.content | strip_html | strip | truncatewords: 50 %}
+  <li class="card chulapa-indexcard h-entry">
+    {%- if card_image != empty %}
+    <div class="chulapa-indexcard-image" aria-hidden="true">
+      <img class="chulapa-indexcard-img" src="{{ card_image | absolute_url | escape }}" alt="" loading="lazy">
+    </div>
+    {%- endif %}
+    <div class="chulapa-indexcard-content">
+      <article class="card-body">
+        <h2 class="fs-lg mb-0 p-name"><a class="u-url" href="{{ post.url | absolute_url | escape }}">{{ post.title | default: '---' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></h2>
+        {%- if post.subtitle %}
+        <p class="fw-medium mb-0">{{ post.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        {%- endif %}
+        {%- if card_excerpt != empty %}
+        <p class="mb-0 p-summary">{{ card_excerpt }}</p>
+        {%- endif %}
+      </article>
+      {%- if post.date or post.categories.size > 0 or post.tags.size > 0 %}
+      <div class="card-footer bg-transparent border-0 pt-0">
+        {%- if post.date %}
+        <p class="small fst-italic text-end mb-2">
+          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">Updated, first published </span>{% endif -%}
+          <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time>
+        </p>
+        {%- endif %}
+        {%- if post.categories.size > 0 or post.tags.size > 0 %}
+        <ul class="list-unstyled d-flex flex-wrap gap-1 mb-0" aria-label="Categories and tags">
+          {%- for category in post.categories %}
+          {%- include snippets/cloud-fragment.html label=category field='categories' %}
+          <li>{% if post.cloudcategory_url %}<a class="badge theme-secondary p-category" href="{{ cloud_fragment_id | url_encode | prepend: '#' | prepend: post.cloudcategory_url | absolute_url | uri_escape | escape }}">{{ category | escape }}</a>{% else %}<span class="badge theme-secondary p-category">{{ category | escape }}</span>{% endif %}</li>
+          {%- endfor %}
+          {%- for tag in post.tags limit: 3 %}
+          {%- include snippets/cloud-fragment.html label=tag field='tags' %}
+          <li>{% if post.cloudtag_url %}<a class="badge theme-primary p-category" href="{{ cloud_fragment_id | url_encode | prepend: '#' | prepend: post.cloudtag_url | absolute_url | uri_escape | escape }}">{{ tag | escape }}</a>{% else %}<span class="badge theme-primary p-category">{{ tag | escape }}</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif -%}
