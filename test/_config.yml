@@ -7,7 +7,8 @@ chulapa-skin: false
 chulapa-skin-dark: false
 googlefonts: []
 
-# The public site's exclusions, plus its home page.
+# The public site's exclusions, plus its home page. Jekyll replaces exclude
+# instead of merging it, so keep this list in step with _config.yml.
 exclude:
   - .Rproj.user
   - "*.Rproj"

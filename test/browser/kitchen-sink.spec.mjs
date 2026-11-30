@@ -256,18 +256,24 @@ test("runs the Bootstrap 6 additions: combobox, one-time code, datepicker, stren
   await page.keyboard.type("123456");
   await expect(section.locator("#sink-b6-otp")).toHaveValue("123456");
 
-  const calendars = page.locator('[data-vc="calendar"]');
-  const inline = await calendars.count();
+  // The input's calendar opens as a popup on the body, apart from the inline one.
+  const popup = page.locator('body > [data-vc="calendar"][data-vc-input]');
+  await expect(popup).toHaveCount(0);
   await section.locator("#sink-b6-date").click();
-  await expect(calendars).toHaveCount(inline + 1);
+  await expect(popup).toBeVisible();
   await page.keyboard.press("Escape");
 
   await section.locator("#sink-b6-new-password").fill("Tr0ub4dor&3xyz");
   await expect(section.locator(".strength-text")).not.toBeEmpty();
 
   // Bootstrap 6 styles failed fields with :user-invalid after a submit attempt.
+  const required = section.locator("#sink-b6-required");
+  const border = () => required.evaluate((field) => getComputedStyle(field).borderColor);
+  const validBorder = await border();
   await section.getByRole("button", { name: "Subscribe" }).click();
-  await expect(section.locator("#sink-b6-required")).toBeFocused();
+  await expect(required).toBeFocused();
+  expect(await required.evaluate((field) => field.matches(":user-invalid"))).toBe(true);
+  await expect.poll(border).not.toBe(validBorder);
   await expect(section.getByText("Enter an email address to subscribe.")).toBeVisible();
   expect(errors).toEqual([]);
 });
