@@ -493,13 +493,15 @@
   position: relative;
   padding-inline-start: calc(1.25rem + var(--bs-spacer-3));
 }
-/* The box sits in the item's margin, so wrapped lines align with the text. */
+/* The box sits in the item's margin, so wrapped lines align with the text.
+   Bootstrap sets --bs-check-size on the box itself, so the item's margin
+   cannot read it and repeats its 1.25rem. */
 .task-list-item-checkbox {
   --bs-check-border-color: var(--bs-fg-3);
   --bs-check-disabled-bg: var(--bs-bg-body);
   --bs-check-disabled-opacity: 1;
   position: absolute;
-  inset-block-start: calc((1lh - 1.25rem) / 2);
+  inset-block-start: calc((1lh - var(--bs-check-size)) / 2);
   inset-inline-start: 0;
   margin-block: 0;
 }

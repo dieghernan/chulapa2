@@ -284,6 +284,20 @@ test("shows task lists with Bootstrap's check and no bullets", async ({ page }) 
   // Disabled status marks keep full opacity and a visible boundary.
   await expect(boxes.first()).toHaveCSS("opacity", "1");
   expect((await readContrast(boxes.last())).border).toBeGreaterThanOrEqual(3);
+  // Each box is centered on the first line of its item, inside the item's margin.
+  for (const box of await boxes.all()) {
+    const place = await box.evaluate((input) => {
+      const item = input.closest("li");
+      const itemBox = item.getBoundingClientRect(), inputBox = input.getBoundingClientRect();
+      const style = getComputedStyle(item);
+      return {
+        offset: inputBox.top + inputBox.height / 2 - (itemBox.top + parseFloat(style.lineHeight) / 2),
+        gap: parseFloat(style.paddingInlineStart) - inputBox.width,
+      };
+    });
+    expect(Math.abs(place.offset)).toBeLessThanOrEqual(1);
+    expect(place.gap).toBeGreaterThan(0);
+  }
 });
 
 test("sets footnotes apart in smaller text with a text-style back link", async ({ page }) => {
