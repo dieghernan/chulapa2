@@ -47,9 +47,10 @@ test("shows the documented Bootstrap component families with one example navbar"
   const currentItem = breadcrumb.locator(".breadcrumb-item").filter({ hasText: "Breadcrumbs" });
   await expect(currentItem).toHaveAttribute("aria-current", "page");
   await expect(currentItem.locator(".breadcrumb-link.active")).toBeVisible();
-  const alternative = demo.locator(".bd-callout-note");
-  await expect(alternative).toHaveCSS("padding-inline-start", "28px");
-  await expect(alternative).toHaveCSS("border-top-width", "1px");
+  // Callouts draw a Bootstrap Icon before the title.
+  const iconMask = await demo.locator(".callout-note")
+    .evaluate((element) => getComputedStyle(element, "::after").maskImage);
+  expect(iconMask).toMatch(/^url\("data:image\/svg\+xml/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

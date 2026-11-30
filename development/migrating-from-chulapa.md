@@ -23,6 +23,17 @@ These settings and front matter keys behave as in chulapa:
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
+- Markdown tables, task lists and footnotes. Wide tables now scroll inside
+  Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
+  becoming blocks, and task list boxes use Bootstrap's check. Tables take
+  Bootstrap's `.table .table-sm .table-striped`, with a soft header
+  underlined in the primary color instead of a primary header. A table
+  with its own Kramdown class keeps only that class.
+- Blockquotes keep chulapa's shaded box with larger text.
+- Content images without a class are centered, rounded blocks at up to the
+  column width. Captions, including the `{: .caption}` class, are small
+  secondary text. Image captions are now centered under the image in
+  balanced lines, where chulapa left-aligned them.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
@@ -118,7 +129,14 @@ and update the spacing:
 ```
 
 Use `.theme-warning` in place of `.alert-warning`. The callout classes,
-such as `.callout-note`, need no changes and add a localized title.
+such as `.callout-note`, need no changes. Their colors follow GitHub's
+alerts: important now uses the primary color and caution the danger color,
+where chulapa used danger for important and primary for caution. Note, tip
+and warning keep their info, success and warning colors. Callouts now use
+the body text size, a thin accent band instead of the title bar, a surface
+tinted from the skin's role color, and Bootstrap Icons instead of Font
+Awesome. Screen readers announce the title, so `role` and `aria-label`
+become optional.
 
 ## Update custom CSS
 

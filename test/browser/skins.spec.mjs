@@ -80,6 +80,9 @@ async function audit(page, context, exceptions = {}) {
         if (state === "normal" && reading.name.startsWith("outline-")) {
           checkContrast("border", reading.border, 3);
         }
+        if (state === "normal" && reading.name.startsWith("callout-")) {
+          checkContrast("title", reading.before, 4.5);
+        }
       }
     }
     expect(failures, context).toEqual([]);
@@ -135,6 +138,13 @@ const sinkTargets = {
   // Bootstrap colors these with the tertiary gray, --bs-fg-3.
   "blockquote-footer": (page) => page.locator(".blockquote-footer"),
   "figure-caption": (page) => page.locator(".figure-caption"),
+  "plain-figcaption": (page) => page.locator("article figcaption:not([class])"),
+  "blockquote-text": (page) => page.locator("article blockquote p"),
+  "table-header": (page) => page.locator("article .table thead th").first(),
+  "table-striped-cell": (page) => page.locator("article .table tbody td").first(),
+  "footnote-ref": (page) => page.locator("a.footnote"),
+  "footnote-text": (page) => page.locator(".footnotes li p"),
+  "footnote-backlink": (page) => page.locator(".reversefootnote"),
   // Without cloudtag_url, tags are plain badges.
   "tag-badge-text": (page) => page.getByRole("list", { name: "Tags" }).getByText("madrid"),
   "footer-icon-link": (page) => page.getByRole("contentinfo").getByRole("link", { name: "GitHub" }),
@@ -188,8 +198,8 @@ function sinkExceptions(skin) {
 
 for (const [skin] of catalog) {
   test(`${skin} renders the Chulapa components sink accessibly`, async ({ page }) => {
-    // The sink embeds YouTube and Spotify players; keep the audit offline.
-    await page.route(/(youtube-nocookie|spotify)\.com/, (route) => route.abort());
+    // The sink embeds YouTube and Spotify players and map tiles; keep the audit offline.
+    await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`test/skins/${skin}/test/article/sink/`);

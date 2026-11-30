@@ -231,6 +231,136 @@ test("names the side table of contents when the page has no title", async ({ pag
   await expect(drawer.getByRole("link")).toHaveText(["First section", "Second section"]);
 });
 
+test("scrolls wide Markdown tables inside Bootstrap's responsive wrapper", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("test/article/reboot/");
+  const tables = page.locator("article table");
+  await expect(tables).toHaveCount(3);
+  await expect(page.locator("article .table-responsive > table")).toHaveCount(3);
+  // Unlike Chulapa's display: block, the tables keep their table box and role.
+  await expect(tables.first()).toHaveCSS("display", "table");
+  await expect(page.getByRole("table")).toHaveCount(3);
+  const sizes = await page.locator("article .table-responsive").evaluateAll((wrappers) =>
+    wrappers.map((wrapper) => ({ client: wrapper.clientWidth, scroll: wrapper.scrollWidth })));
+  expect(sizes[0].scroll).toBe(sizes[0].client);
+  expect(sizes[2].scroll).toBeGreaterThan(sizes[2].client);
+  // The wrappers stay within the article column while the wide table scrolls.
+  const column = await page.locator("article").evaluate((article) => article.getBoundingClientRect().right);
+  const rights = await page.locator("article .table-responsive").evaluateAll((wrappers) =>
+    wrappers.map((wrapper) => wrapper.getBoundingClientRect().right));
+  for (const right of rights) expect(right).toBeLessThanOrEqual(column);
+});
+
+test("styles Markdown tables as compact striped tables with a soft header", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const tables = page.locator("article table");
+  for (const table of await tables.all()) await expect(table).toHaveClass("table table-sm table-striped");
+  const header = tables.first().locator("thead th").first();
+  await expect(header).toHaveCSS("border-bottom-width", "2px");
+  expect((await readContrast(header)).text).toBeGreaterThanOrEqual(4.5);
+  expect((await readContrast(tables.first().locator("tbody td").first())).text).toBeGreaterThanOrEqual(4.5);
+});
+
+test("sets blockquotes in a shaded box with larger text, as in Chulapa", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const quote = page.locator("article blockquote").first();
+  await expect(quote).toHaveCSS("padding", "8px");
+  await expect(quote).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  expect(parseFloat(await quote.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThan(16);
+  // No empty space below the last paragraph, which Chulapa left.
+  await expect(quote.locator("p")).toHaveCSS("margin-bottom", "0px");
+  expect((await readContrast(quote.locator("p"))).text).toBeGreaterThanOrEqual(4.5);
+});
+
+test("shows task lists with Bootstrap's check and no bullets", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const list = page.locator("ul.task-list");
+  await expect(list).toHaveCSS("list-style-type", "none");
+  await expect(list).toHaveCSS("padding-inline-start", "0px");
+  const boxes = list.getByRole("checkbox");
+  await expect(boxes).toHaveCount(2);
+  await expect(boxes.first()).toBeChecked();
+  await expect(boxes.first()).toHaveClass(/\bcheck\b/);
+  // Disabled status marks keep full opacity and a visible boundary.
+  await expect(boxes.first()).toHaveCSS("opacity", "1");
+  expect((await readContrast(boxes.last())).border).toBeGreaterThanOrEqual(3);
+  // Each box is centered on the first line of its item, inside the item's margin.
+  for (const box of await boxes.all()) {
+    const place = await box.evaluate((input) => {
+      const item = input.closest("li");
+      const itemBox = item.getBoundingClientRect(), inputBox = input.getBoundingClientRect();
+      const style = getComputedStyle(item);
+      return {
+        offset: inputBox.top + inputBox.height / 2 - (itemBox.top + parseFloat(style.lineHeight) / 2),
+        gap: parseFloat(style.paddingInlineStart) - inputBox.width,
+      };
+    });
+    expect(Math.abs(place.offset)).toBeLessThanOrEqual(1);
+    expect(place.gap).toBeGreaterThan(0);
+  }
+});
+
+test("sets footnotes apart in smaller text with a text-style back link", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const notes = page.locator(".footnotes");
+  await expect(notes).toHaveCSS("font-size", "14px");
+  await expect(notes).toHaveCSS("border-top-style", "solid");
+  const backlink = notes.locator(".reversefootnote").first();
+  await expect(backlink).toHaveCSS("text-decoration-line", "none");
+  await expect(backlink).toHaveCSS("font-variant-emoji", "text");
+  expect((await readContrast(notes.locator("li p").first())).text).toBeGreaterThanOrEqual(4.5);
+});
+
+test("centers content images within the column with small captions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("test/article/reboot/");
+  const column = await page.locator("article").evaluate((article) => {
+    const box = article.getBoundingClientRect();
+    const style = getComputedStyle(article);
+    return { left: box.left + parseFloat(style.paddingLeft), right: box.right - parseFloat(style.paddingRight) };
+  });
+  const images = page.locator("article img:not([class])");
+  await expect(images).toHaveCount(2);
+  for (const image of await images.all()) {
+    await expect(image).toHaveCSS("display", "block");
+    await expect(image).toHaveCSS("border-radius", "8px");
+    const box = await image.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(column.left - 0.5);
+    expect(box.x + box.width).toBeLessThanOrEqual(column.right + 0.5);
+  }
+  // Components keep their own image styles.
+  await expect(page.locator(".card-img-top")).not.toHaveCSS("border-radius", "8px");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+
+  // A figcaption and Chulapa's documented {: .caption} paragraph.
+  for (const caption of [page.locator("article figcaption").first(), page.locator("article p.caption")]) {
+    await expect(caption).toHaveCSS("font-size", "14px");
+    await expect(caption).toHaveCSS("text-align", "center");
+    await expect(caption).toHaveCSS("text-wrap-style", "balance");
+    expect((await readContrast(caption)).text).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+test("leaves the images of a Leaflet map square", async ({ page }) => {
+  await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
+  await page.goto("test/article/sink/");
+  const map = page.getByRole("region", { name: "Leaflet map" });
+  const popupImage = map.locator(".leaflet-popup img");
+  await expect(popupImage).toBeVisible();
+  await expect(popupImage).toHaveCSS("border-radius", "0px");
+  await expect(popupImage).not.toHaveCSS("display", "block");
+  await expect(map.locator(".leaflet-marker-icon")).toHaveCSS("border-radius", "0px");
+  // A content image outside the map is rounded.
+  await expect(page.locator("article figure > img:not([class])")).toHaveCSS("border-radius", "8px");
+});
+
+test("keeps code away from the edges of highlighted blocks", async ({ page }) => {
+  await page.goto("test/article/reboot/");
+  const code = page.locator(".highlight pre").first();
+  await expect(code).toHaveCSS("padding", "16px");
+  await expect(code).toHaveCSS("border-radius", "8px");
+});
+
 test("keeps the case of untranslated dates and capitalizes German names", async ({ page }) => {
   await page.goto("test/snippets/dates/");
   await expect(page.locator("#dates li")).toHaveText([
