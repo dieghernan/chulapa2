@@ -52,6 +52,9 @@ test("shows the documented Bootstrap component families with one example navbar"
     .evaluate((element) => getComputedStyle(element, "::after").maskImage);
   expect(iconMask).toMatch(/^url\("data:image\/svg\+xml/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // HTML headings need an id for their permalink and table of contents entry.
+  const withoutId = await demo.locator(":is(h2, h3, h4):not([id], .card-title)").allTextContents();
+  expect(withoutId).toEqual([]);
 });
 
 test("runs the interactive examples in the standalone themed demo", async ({ page }) => {

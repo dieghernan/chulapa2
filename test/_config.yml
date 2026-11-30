@@ -35,6 +35,10 @@ exclude:
   - _site_test
   - _site
 
+# The fixtures keep their own footer wordmark, apart from the public site.
+footer:
+  copyright: '&copy; 2026 <span class="chulapa">chulapa2</span>'
+
 # The fixtures keep their own menu, apart from the public site's demos.
 navbar:
   brand:

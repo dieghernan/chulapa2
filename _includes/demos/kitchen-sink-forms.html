@@ -9,7 +9,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Disabled forms</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-disabled-forms-title">Disabled forms</h{{ include.heading_level }}>
 <fieldset class="row g-3" disabled>
   <legend class="fs-md">Account options</legend>
   <div class="col-12 md:col-6 form-field">
@@ -22,7 +22,7 @@
   </div>
 </fieldset>
 
-<h{{ include.heading_level }} class="mt-4">Form sizing</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-form-sizing-title">Form sizing</h{{ include.heading_level }}>
 <div class="row g-3">
   {% assign sizes = 'sm,default,lg' | split: ',' %}
   {% for size in sizes %}
@@ -33,7 +33,7 @@
   {% endfor %}
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Input groups</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-input-groups-title">Input groups</h{{ include.heading_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6 form-field">
     <label for="sink-handle">Account handle</label>
@@ -51,7 +51,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Floating labels</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-floating-labels-title">Floating labels</h{{ include.heading_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6">
     <div class="form-floating">
@@ -67,7 +67,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Validation</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-validation-title">Validation</h{{ include.heading_level }}>
 <div class="row g-3">
   <div class="col-12 md:col-6 form-field">
     <label for="sink-valid">Project name</label>

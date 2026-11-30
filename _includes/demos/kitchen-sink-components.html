@@ -16,13 +16,13 @@
   {% endfor %}
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Alerts</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-alerts-title">Alerts</h{{ include.heading_level }}>
 <div class="alert theme-warning mt-3">
   This sample alert can be dismissed.
   <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss sample alert"></button>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Badge</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-badge-title">Badge</h{{ include.heading_level }}>
 <p>Build status <span class="badge theme-success">Ready</span> <span class="badge theme-info">Preview</span></p>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-breadcrumbs-title">Breadcrumbs</h{{ include.heading_level }}>
@@ -36,7 +36,7 @@
   </ol>
 </nav>
 
-<h{{ include.heading_level }} class="mt-4">Buttons and button groups</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-buttons-and-button-groups-title">Buttons and button groups</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-2 mb-3">
   <button type="button" class="btn-subtle theme-primary btn-sm">Small subtle</button>
   <button type="button" class="btn-text theme-primary">Text action</button>
@@ -55,7 +55,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Carousel</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-carousel-title">Carousel</h{{ include.heading_level }}>
 <div class="carousel slide" id="sink-carousel" aria-label="Illustrated landscapes">
   <div class="carousel-inner">
     {% assign landscapes = 'harbor,dunes,forest' | split: ',' %}
@@ -79,7 +79,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Menus</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-menus-title">Menus</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-2">
   {% assign placements = 'bottom-start,top-start,left-start,right-start' | split: ',' %}
   {% assign directions = 'Below,Above,Start,End' | split: ',' %}
@@ -98,7 +98,7 @@
   {% endfor %}
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Navigation and tabs</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-navigation-and-tabs-title">Navigation and tabs</h{{ include.heading_level }}>
 <nav class="nav nav-pills mb-3" aria-label="Example section links">
   <a class="nav-link active" href="#palette">Palette</a>
   <a class="nav-link" href="#forms">Forms</a>
@@ -128,7 +128,7 @@
 </nav>
 {% endfor %}
 
-<h{{ include.heading_level }} class="mt-4">Popovers and tooltips</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-popovers-and-tooltips-title">Popovers and tooltips</h{{ include.heading_level }}>
 {% assign positions = 'top,right,bottom,left' | split: ',' %}
 <div class="d-flex flex-wrap gap-2 mb-3">
   {% for position in positions %}
@@ -143,7 +143,7 @@
   {% endfor %}
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Progress bars</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-progress-bars-title">Progress bars</h{{ include.heading_level }}>
 {% assign percentages = '25,50,75,100' | split: ',' %}
 {% assign colors = 'success,info,warning,danger' | split: ',' %}
 {% for value in percentages %}
@@ -161,7 +161,7 @@
   </div>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Scrollspy</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-scrollspy-title">Scrollspy</h{{ include.heading_level }}>
 <nav id="sink-scrollspy-nav" class="nav nav-pills flex-wrap" aria-label="Scrollspy sections">
   {% for step in steps %}
   <a class="nav-link{% if forloop.first %} active{% endif %}" href="#sink-scroll-{{ forloop.index }}">{{ step }}</a>
@@ -171,13 +171,13 @@
      data-bs-spy="scroll" data-bs-target="#sink-scrollspy-nav" role="region" aria-label="Scrollable build stages" tabindex="0">
   {% for step in steps %}
   <div style="min-height: 10rem">
-    <h{{ include.heading_level }} id="sink-scroll-{{ forloop.index }}" class="fs-md">{{ step }} stage</h{{ include.heading_level }}>
+    <h{{ include.heading_level }} id="sink-scroll-{{ forloop.index }}" class="fs-md no_toc">{{ step }} stage</h{{ include.heading_level }}>
     <p>Scroll this panel to see the active section change in the links above.</p>
   </div>
   {% endfor %}
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Spinners</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-spinners-title">Spinners</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-3" role="status">
   {% assign spinner_colors = 'primary,secondary,success,warning,danger,info' | split: ',' %}
   {% for color in spinner_colors %}
@@ -187,7 +187,7 @@
   <span class="visually-hidden">Loading indicators</span>
 </div>
 
-<h{{ include.heading_level }} class="mt-4">Toast</h{{ include.heading_level }}>
+<h{{ include.heading_level }} class="mt-4" id="sink-toast-title">Toast</h{{ include.heading_level }}>
 <button type="button" class="btn-outline theme-primary" data-kitchen-toast>Show toast</button>
 <div id="sink-toast" class="toast mt-3" role="status" aria-live="polite" aria-atomic="true">
   <div class="toast-header">
