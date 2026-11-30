@@ -72,6 +72,7 @@ These custom properties can be set in `vars` or in CSS:
 | Property | Effect | Status |
 | --- | --- | --- |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash colors. chulapa's `hero-chulapa-bg-color` and `hero-chulapa-text-color` in `vars` map to them. | New |
+| `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page colors. Without them, the landing page takes the hero's colors. chulapa's `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color` in `vars` map to them. Set both, so the text keeps its contrast. | New |
 | `--chulapa-footer-bg`, `--chulapa-footer-color`, `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer colors. | New |
 
 The [theming reference](theming.md#skin-settings) describes each skin
@@ -98,7 +99,7 @@ Set these per page, or for many pages with Jekyll's
 
 | Key | Values | Effect | Status |
 | --- | --- | --- | --- |
-| `layout` | `default`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. | chulapa |
+| `layout` | `default`, `landingpage`, `minimal`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `cloudtag` and `cloudcategory` add a tag or category cloud after the content of a `default` page. | chulapa |
 | `include_collection` | Comma-separated collection names | Limits a cloud to those collections. Without it, the cloud covers every collection and shows each entry's collection. | chulapa |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |

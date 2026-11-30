@@ -172,6 +172,27 @@ const sinkTargets = {
   "carousel-play-pause": (page) => page.locator(".chulapa-carousel .carousel-control-play-pause"),
   "carousel-dot": (page) => page.getByRole("button", { name: "Show image 2" }),
 };
+// The landing page paints these on the hero's surface; index cards stay on the body.
+const landingTargets = {
+  "landing-text": (page) => page.locator("main article p").first(),
+  "landing-link": (page) => page.locator("main article p a").first(),
+  "landing-code": (page) => page.locator("main article p code").first(),
+  "landing-breadcrumb": (page) => page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Articles" }),
+  "landing-date": (page) => page.locator("main time").first(),
+  "landing-author": (page) => page.getByRole("complementary", { name: "Author" }).getByRole("link", { name: "Guest Author" }),
+  "landing-callout": (page) => page.locator("main .callout-note"),
+  "landing-category": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
+  "landing-tag": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
+  "landing-related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
+  "landing-related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
+};
+const cardTargets = {
+  "indexcard-title": (page) => page.locator(".chulapa-indexcard .u-url").first(),
+  "indexcard-summary": (page) => page.locator(".chulapa-indexcard .p-summary").first(),
+  "indexcard-date": (page) => page.locator(".chulapa-indexcard time").first(),
+  "indexcard-category": (page) => page.locator(".chulapa-indexcard a.badge.theme-secondary").first(),
+  "indexcard-tag": (page) => page.locator(".chulapa-indexcard a.badge.theme-primary").first(),
+};
 const callouts = ["note", "tip", "important", "warning", "caution"];
 // The tag cloud's buttons, section headings and entries.
 const cloudTargets = {
@@ -215,6 +236,8 @@ function sinkExceptions(skin) {
 
 for (const [skin] of catalog) {
   test(`${skin} renders the Chulapa components sink accessibly`, async ({ page }) => {
+    // Five pages at two widths, each audited in four interaction states.
+    test.slow();
     // The sink embeds YouTube and Spotify players and map tiles; keep the audit offline.
     await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
     for (const width of [390, 1280]) {
@@ -243,6 +266,18 @@ for (const [skin] of catalog) {
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} cloud overflow`).toBe(true);
       await audit(page, `${skin} tag cloud at ${width}px`, sinkExceptions(skin));
+
+      for (const [path, targets, label] of [
+        ["test/article/landing/", landingTargets, "landing page"],
+        ["test/snippets/indexcards/", cardTargets, "index cards"],
+      ]) {
+        await page.goto(`test/skins/${skin}/${path}`);
+        for (const [name, locate] of Object.entries(targets)) {
+          await locate(page).evaluate((element, target) => { element.dataset.contrast = target; }, name);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} ${label} overflow`).toBe(true);
+        await audit(page, `${skin} ${label} at ${width}px`, sinkExceptions(skin));
+      }
     }
 
     // The side table of contents takes the skin's navbar surface and stays readable.

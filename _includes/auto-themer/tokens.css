@@ -28,12 +28,13 @@
   {%- assign option_name = option_key -%}
   {%- if option_prefix == '--' -%}
     {%- assign option_name = option_name | remove_first: '--' -%}
-  {%- elsif option_key == 'hero-chulapa-bg-color' or option_key == 'hero-chulapa-text-color' -%}
-    {%- if option_key == 'hero-chulapa-bg-color' -%}
-      {%- assign option_name = 'chulapa-hero-bg' -%}
-    {%- else -%}
-      {%- assign option_name = 'chulapa-hero-color' -%}
-    {%- endif -%}
+  {%- elsif option_key == 'hero-chulapa-bg-color' or option_key == 'hero-chulapa-text-color' or option_key == 'landingpage-chulapa-bg-color' or option_key == 'landingpage-chulapa-text-color' -%}
+    {%- case option_key -%}
+      {%- when 'hero-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-hero-bg' -%}
+      {%- when 'hero-chulapa-text-color' -%}{%- assign option_name = 'chulapa-hero-color' -%}
+      {%- when 'landingpage-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-landing-bg' -%}
+      {%- else -%}{%- assign option_name = 'chulapa-landing-color' -%}
+    {%- endcase -%}
     {%- assign prefixed_name = option_name | prepend: '--' -%}
     {%- if include.vars[prefixed_name] != nil -%}{%- continue -%}{%- endif -%}
   {%- else -%}

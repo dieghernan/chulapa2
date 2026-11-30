@@ -15,11 +15,21 @@ These settings and front matter keys behave as in chulapa:
 - `chulapa-skin` and `chulapa-skin-dark`, including the original skin
   names, `skin: auto`, `autothemer`, `highlight` and `vars`.
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
-  `hero-chulapa-bg-color` and `hero-chulapa-text-color`.
+  `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
+  `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
 - `googlefonts`, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
-- The `default` and `minimal` layouts, and `header_in_content: true` for
-  custom layouts that render their own header.
+- The `default`, `landingpage` and `minimal` layouts, and
+  `header_in_content: true` for custom layouts that render their own header.
+  As in chulapa, `landingpage` paints the page in the hero's colors. Its
+  secondary text, borders, inline code and callout titles now mix the text
+  color into that surface, so they stay readable on dark colors. Code
+  blocks, alerts and badges keep the page's color mode, as they did.
+- The `components/indexcards.html` include, with `cacheddocs` and
+  `cachedlimit`, through `include` or jekyll-include-cache's
+  `include_cached`. The card image is an image element instead of a CSS
+  background, and the badges link to the clouds only when the document
+  sets `cloudtag_url` or `cloudcategory_url`.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
@@ -132,9 +142,10 @@ and update the spacing:
 
 Use `.theme-warning` in place of `.alert-warning`. The callout classes,
 such as `.callout-note`, need no changes. Their colors follow GitHub's
-alerts: important now uses the primary color and caution the danger color,
-where chulapa used danger for important and primary for caution. Note, tip
-and warning keep their info, success and warning colors. Callouts now use
+alerts, as in chulapa's development version: note info, tip success,
+important primary, warning warning and caution danger. Up to chulapa
+v2.3.0, important used the danger color and caution the primary color.
+Callouts now use
 the body text size, a surface and border tinted from the skin's role
 color, an inner accent band as in Bootstrap 6's documentation instead of
 the title bar, links in the title color, and Bootstrap Icons instead of
@@ -170,7 +181,7 @@ no longer finds it. `custom.css` still loads after `main.css`.
 
 ## Not available yet
 
-- The other chulapa layouts, such as `archive`, `landingpage` and `search`.
+- The other chulapa layouts, such as `archive`, `indexcategory` and `search`.
 - The `citation` block, "How to cite this post".
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its

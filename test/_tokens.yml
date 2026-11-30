@@ -37,6 +37,9 @@ chulapa-skin:
     primary-bg: "#18455b"
     hero-chulapa-bg-color: "#164149"
     hero-chulapa-text-color: "#fff0b5"
+    # chulapa's landing page names, set apart from the hero.
+    landingpage-chulapa-bg-color: "#2b1d3a"
+    landingpage-chulapa-text-color: "#f6e9ff"
     success-base: "oklch(0.63 0.18 145)"
     danger-base: "#8b2535"
     link-color: "#154e85"
