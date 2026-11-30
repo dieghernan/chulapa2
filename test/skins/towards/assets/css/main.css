@@ -687,6 +687,159 @@ SOFTWARE.
   outline-offset: 0.2em;
 }
 
+/* ==========================================================================
+   Landing page
+   ========================================================================== */
+
+/* chulapa's landingpage layout paints the page from the header to the footer
+   with the hero's color, or landingpage-chulapa-bg-color and -text-color.
+   The colors resolve on the body, so the landing page can redefine
+   Bootstrap's surface and text tokens from them without a cycle. */
+body {
+  --_landing-bg: var(--chulapa-landing-bg, var(--chulapa-hero-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1))));
+  --_landing-color: var(--chulapa-landing-color, var(--chulapa-hero-color, var(--chulapa-skin-nav-fg, var(--bs-fg-body))));
+}
+
+/* As in chulapa, the text takes the color that contrasts with the landing
+   surface, rather than the hero's authored text color. */
+@supports (color: contrast-color(white)) {
+  body {
+    --_landing-color: var(--chulapa-landing-color, contrast-color(var(--_landing-bg)));
+  }
+}
+
+/* The neutral tokens mix the text color into the surface, so text, borders
+   and surfaces such as the table of contents stay readable on any color.
+   As in chulapa, components with their own surface, such as code blocks,
+   alerts and badges, keep the page's color mode. */
+.chulapa-landing {
+  --bs-bg-body: var(--_landing-bg);
+  --bs-fg-body: var(--_landing-color);
+  --bs-heading-color: var(--_landing-color);
+  --bs-fg-1: color-mix(in oklch, var(--_landing-color) 92%, var(--_landing-bg));
+  --bs-fg-2: color-mix(in oklch, var(--_landing-color) 84%, var(--_landing-bg));
+  --bs-fg-3: color-mix(in oklch, var(--_landing-color) 76%, var(--_landing-bg));
+  --bs-bg-1: color-mix(in oklch, var(--_landing-color) 6%, var(--_landing-bg));
+  --bs-bg-2: color-mix(in oklch, var(--_landing-color) 10%, var(--_landing-bg));
+  --bs-bg-3: color-mix(in oklch, var(--_landing-color) 14%, var(--_landing-bg));
+  --bs-bg-4: color-mix(in oklch, var(--_landing-color) 18%, var(--_landing-bg));
+  --bs-border-color: color-mix(in oklch, var(--_landing-color) 30%, var(--_landing-bg));
+  /* Bootstrap resolves these on :root from the tokens above. */
+  --bs-border-color-translucent: color-mix(in oklch, var(--_landing-color) 15%, transparent);
+  --bs-code-color: var(--_landing-color);
+  /* The primary focus ring suits the page's surface; the text color keeps
+     the ring visible on the landing one. */
+  --bs-focus-ring-color: var(--_landing-color);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  --bs-link-color: var(--_landing-color);
+  /* Links keep their underline; a mixed hover color would lose contrast. */
+  --bs-link-hover-color: var(--_landing-color);
+  flex-grow: 1;
+  color: var(--_landing-color);
+  background-color: var(--_landing-bg);
+}
+
+/* The browser's focus outline suits the page's surface; as in the footer,
+   the landing page draws it in its text color. */
+.chulapa-landing a:focus-visible {
+  outline: var(--bs-focus-ring-width) solid var(--_landing-color);
+  outline-offset: 0.15em;
+}
+
+/* Without a photo, the hero is the landing surface unless set apart. */
+.chulapa-landing .chulapa-hero {
+  --_hero-bg: var(--chulapa-hero-bg, var(--_landing-bg));
+}
+
+.chulapa-landing .chulapa-breadcrumb .breadcrumb {
+  --bs-breadcrumb-link-color: var(--_landing-color);
+  --bs-breadcrumb-link-hover-color: var(--bs-link-hover-color);
+}
+
+/* Callouts keep their role tint. The title and icon take the text color and
+   the band mixes the role color with it, since the role colors suit the
+   page's surface rather than the landing one. */
+.chulapa-landing :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  --chulapa-callout-title-color: var(--_landing-color);
+  --_landing-band: color-mix(in oklch, var(--chulapa-callout-accent) 55%, var(--_landing-color));
+  background-color: color-mix(in oklab, var(--chulapa-callout-accent) 8%, var(--bs-bg-body));
+  background-image: linear-gradient(var(--_landing-band), var(--_landing-band));
+}
+
+/* As in chulapa, categories are plain text and tags are outlined. */
+.chulapa-landing :is([aria-label="Categories"], [aria-label="Tags"]) .badge {
+  color: var(--_landing-color);
+  background-color: transparent;
+}
+
+.chulapa-landing [aria-label="Tags"] .badge {
+  border: var(--bs-border-width) solid currentColor;
+}
+
+/* As in chulapa, the related and random cards are outlined in the text color. */
+.chulapa-landing .chulapa-related {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--_landing-color);
+  --bs-card-cap-bg: transparent;
+  color: var(--_landing-color);
+}
+
+.chulapa-landing .chulapa-related .card-footer {
+  border-top-color: var(--_landing-color);
+}
+
+/* ==========================================================================
+   Index cards
+   ========================================================================== */
+
+/* chulapa's indexcards: a card with an image strip at its start (on top on
+   phones), a muted border and the title in the text color until hovered. */
+.chulapa-indexcard {
+  --bs-card-border-color: var(--bs-fg-4);
+  overflow: hidden;
+}
+
+.chulapa-indexcard-image {
+  position: relative;
+  min-block-size: 10vh;
+  background-color: color-mix(in oklch, var(--bs-primary-base) 30%, transparent);
+}
+
+.chulapa-indexcard-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 576px) {
+  .chulapa-indexcard {
+    flex-direction: row;
+  }
+
+  .chulapa-indexcard-image {
+    flex: 0 0 8.333%;
+    min-inline-size: 3.5rem;
+  }
+}
+
+.chulapa-indexcard-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.chulapa-indexcard .card-body {
+  gap: var(--bs-spacer-2);
+}
+
+.chulapa-indexcard .u-url:not(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+}
+
 /* Chulapa's author card and share links keep links in the text color until hovered. */
 .chulapa-author a:not(:hover, :focus-visible),
 .chulapa-share-links a:not(:hover, :focus-visible) {
@@ -893,8 +1046,7 @@ SOFTWARE.
 
 /* Chulapa's Kramdown callouts, such as {: .callout-note}. Each type takes
    the color role of GitHub's alerts: note info, tip success, important
-   primary, warning warning and caution danger. Chulapa used danger for
-   important and primary for caution, so the brand color set the severity.
+   primary, warning warning and caution danger, as in chulapa after v2.3.0.
    The surface and the border are tinted from the role's foreground color,
    which each color mode and skin already adapts. Bootstrap's role border
    tokens come from fixed color scales, so they would not follow a skin's
