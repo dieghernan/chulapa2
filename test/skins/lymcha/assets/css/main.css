@@ -668,6 +668,10 @@ SOFTWARE.
   --bs-menu-item-active-color: var(--bs-navbar-active-color);
   --bs-menu-item-active-bg: var(--bs-menu-bg);
   --bs-menu-item-disabled-color: var(--bs-navbar-disabled-color);
+  /* As wide as the longest item, as in chulapa, instead of the narrow
+     nav item that positions it. Bootstrap's min-width and max-width still
+     apply, so long titles wrap only when the screen is too narrow. */
+  width: max-content;
 }
 
 :where(.chulapa-navbar .menu-item.active) {

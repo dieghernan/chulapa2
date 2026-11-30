@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reboot elements · chulapa2</title>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      
+<nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+  <div class="container">
+    <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+      
+      <span><span class="chulapa">chulapa2</span></span>
+    </a>
+    
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav text-start md:ms-auto">
+          
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+          </li>
+          
+          
+          
+          
+          
+          <li class="nav-item position-relative">
+            <button class="nav-link active fw-bold" type="button" data-bs-toggle="menu"
+                    data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-2"
+                    aria-controls="primary-submenu-2-items">
+              <span>Demos</span> <span aria-hidden="true">▾</span>
+            </button>
+            <div class="menu" id="primary-submenu-2-items" aria-labelledby="primary-submenu-2">
+              
+              
+              <a class="menu-item active" href="https://dieghernan.github.io/chulapa2/reboot" aria-current="page"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+              
+              
+              <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+              
+              
+              <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+              
+            </div>
+          </li>
+          
+          
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
+          </li>
+          
+          
+          
+
+
+
+
+
+
+
+<li class="nav-item position-relative" id="site-color-mode-control" hidden>
+  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+          aria-label="Color mode">
+    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+  </button>
+  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+    </button>
+    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+    </button>
+    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+    </button>
+  </div>
+</li>
+
+
+        </ul>
+      </div>
+    </dialog>
+    
+  </div>
+</nav>
+
+
+    </header>
+    <div id="chulapa-content" tabindex="-1"></div>
+    
+<main>
+  <header class="chulapa-header text-center">
+    
+    <div class="container pt-7">
+      <div class="row justify-content-center">
+        <div class="col-12 lg:col-8">
+          <h1 class="fs-4xl">Reboot elements</h1>
+          
+          
+          <p class="chulapa-subtitle fs-lg">The Markdown elements that chulapa’s reboot styled, from its kitchen sink</p>
+          
+          
+          
+          <hr class="mb-0">
+          
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <div class="row justify-content-center">
+      <article class="col-12 lg:col-8 py-5">
+        
+        <p>Each section repeats an example from chulapa’s
+<a href="https://dieghernan.github.io/chulapa/demo/15-kitchen-sink">Kitchen Sink</a>
+or its documentation, to compare the rendering of the elements that
+<code class="language-plaintext highlighter-rouge">_sass/chulapa/_reboot.scss</code> styled.</p><h2 id="images">Images<a href="#images" class="chulapa-heading-anchor" title="Permalink to Images"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images</span></a></h2>
+
+<p><img src="https://picsum.photos/id/289/800/500" alt="A test photograph" /></p>
+
+<p class="caption">Stalls at closing time, after the last round of the day.</p>
+
+<figure class="figure">
+  <img class="figure-img img-fluid rounded" src="https://picsum.photos/id/289/800/500" width="800" height="500" alt="A test photograph" />
+  <figcaption class="figure-caption">Stalls at opening time</figcaption>
+</figure><h2 id="tables">Tables<a href="#tables" class="chulapa-heading-anchor" title="Permalink to Tables"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Tables</span></a></h2>
+
+<p>A short table pairs each file with its purpose.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>File</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_config.yml</code></td>
+      <td>Site settings</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index.md</code></td>
+      <td>Home page</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th style="text-align: left">Check</th>
+      <th style="text-align: center">Status</th>
+      <th style="text-align: right">Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">Links</td>
+      <td style="text-align: center">Done</td>
+      <td style="text-align: right">2 min</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Mobile view</td>
+      <td style="text-align: center">Done</td>
+      <td style="text-align: right">5 min</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Keyboard</td>
+      <td style="text-align: center">Pending</td>
+      <td style="text-align: right">4 min</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Stall</th>
+      <th>Speciality</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">north-corner</code></td>
+      <td><code class="language-plaintext highlighter-rouge">seasonal-fruit-and-vegetables-from-the-valley</code></td>
+      <td>Opens before the bakery and closes after the last delivery</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">south-arcade</code></td>
+      <td><code class="language-plaintext highlighter-rouge">cured-meats-cheese-and-preserves-in-jars</code></td>
+      <td>Shares its tables with the café on rainy mornings</td>
+    </tr>
+  </tbody>
+</table></div><h2 id="horizontal-rule">Horizontal rule<a href="#horizontal-rule" class="chulapa-heading-anchor" title="Permalink to Horizontal rule"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Horizontal rule</span></a></h2>
+
+<p>The paragraph above the rule.</p><hr />
+
+<p>The paragraph below the rule.</p><h2 id="blockquotes">Blockquotes<a href="#blockquotes" class="chulapa-heading-anchor" title="Permalink to Blockquotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blockquotes</span></a></h2>
+
+<blockquote>
+  <p>Preview the article at the width your readers are likely to use.</p>
+</blockquote>
+
+<blockquote>
+  <p class="mb-0">Check the preview with a keyboard before signing off.</p>
+  <footer class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></footer>
+</blockquote><h2 id="code">Code<a href="#code" class="chulapa-heading-anchor" title="Permalink to Code"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Code</span></a></h2>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
+<span class="na">show_toc</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="na">mermaid</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div><h2 id="lists">Lists<a href="#lists" class="chulapa-heading-anchor" title="Permalink to Lists"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Lists</span></a></h2>
+
+<ol>
+  <li>Write the draft.</li>
+  <li>Preview the generated page.</li>
+  <li>Publish after review.</li>
+</ol>
+
+<ul>
+  <li>Check the article metadata.</li>
+  <li>Review the media:
+    <ul>
+      <li>Check image descriptions.</li>
+      <li>Try the video controls.</li>
+    </ul>
+  </li>
+</ul>
+
+<dl>
+  <dt>Draft</dt>
+  <dd>An article still being edited.</dd>
+  <dt>Preview</dt>
+  <dd>A build you can inspect before publication.</dd>
+</dl><h3 id="task-list">Task list<a href="#task-list" class="chulapa-heading-anchor" title="Permalink to Task list"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Task list</span></a></h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox check" disabled="disabled" checked="checked" />Save a backup or migration branch and record important URLs.</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox check" disabled="disabled" />Review local layouts, includes and assets for old theme overrides.</li>
+</ul><h2 id="card">Card<a href="#card" class="chulapa-heading-anchor" title="Permalink to Card"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Card</span></a></h2>
+
+<div class="card mb-5">
+  <img class="card-img-top" src="https://picsum.photos/id/289/400/100" alt="" />
+  <div class="card-body"><h3>A card heading</h3>
+    <p>Cards keep their own spacing.</p>
+  </div>
+</div><h2 id="footnotes">Footnotes<a href="#footnotes" class="chulapa-heading-anchor" title="Permalink to Footnotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footnotes</span></a></h2>
+
+<p>Preview the draft locally,<sup id="fnref:preview"><a href="#fn:preview" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> check its public URL after deployment,<sup id="fnref:canonical"><a href="#fn:canonical" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>
+and sign off after a keyboard pass.<sup id="fnref:keyboard"><a href="#fn:keyboard" class="footnote" rel="footnote" role="doc-noteref">3</a></sup></p>
+
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:preview">
+      <p>A local preview shows your current files before they reach the public site. <a href="#fnref:preview" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:canonical">
+      <p>The canonical URL is the preferred public address for a page. <a href="#fnref:canonical" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:keyboard">
+      <p>Test Tab and Enter on links and controls, and check that focus is visible. <a href="#fnref:keyboard" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 <span class="chulapa">chulapa2</span>
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+  </body>
+</html>
