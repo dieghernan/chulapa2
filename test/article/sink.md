@@ -110,8 +110,8 @@ The market opens on Sundays and public holidays.[^hours]
 
 ## Map
 
-A Leaflet map, as in Chulapa's skin demo. Its tiles, markers and popup images
-keep Leaflet's square corners.
+A Leaflet map, as in Chulapa's skin demo. Its tiles and markers keep
+Leaflet's square corners.
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
@@ -135,8 +135,6 @@ keep Leaflet's square corners.
       if (!loadedTile) document.getElementById("sink-leaflet-status").textContent = "Map imagery could not be loaded. ";
     });
     tiles.addTo(map);
-    const photo = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2740%27/%3E";
-    L.marker([40.4153, -3.7074]).addTo(map)
-      .bindPopup(`<p><img src="${photo}" width="80" height="40" alt="">Plaza Mayor</p>`).openPopup();
+    L.marker([40.4153, -3.7074]).addTo(map).bindPopup("Plaza Mayor").openPopup();
   });
 </script>

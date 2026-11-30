@@ -345,10 +345,10 @@ test("leaves the images of a Leaflet map square", async ({ page }) => {
   await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
   await page.goto("test/article/sink/");
   const map = page.getByRole("region", { name: "Leaflet map" });
-  const popupImage = map.locator(".leaflet-popup img");
-  await expect(popupImage).toBeVisible();
-  await expect(popupImage).toHaveCSS("border-radius", "0px");
-  await expect(popupImage).not.toHaveCSS("display", "block");
+  // Tile requests are blocked, but Leaflet still places the tile images.
+  const tiles = map.locator("img.leaflet-tile");
+  await expect(tiles.first()).toBeAttached();
+  for (const tile of await tiles.all()) await expect(tile).toHaveCSS("border-radius", "0px");
   await expect(map.locator(".leaflet-marker-icon")).toHaveCSS("border-radius", "0px");
   // A content image outside the map is rounded.
   await expect(page.locator("article figure > img:not([class])")).toHaveCSS("border-radius", "8px");
