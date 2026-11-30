@@ -572,17 +572,3 @@ article .table > thead {
 article .table > thead > tr > th {
   border-block-end: 2px solid var(--bs-primary-bg);
 }
-
-/* Blockquotes, as in Chulapa: larger text in a softly shaded box with rounded
-   corners. Skins set their own colors at :root specificity, so this rule only
-   applies the default. The last child drops its margin, which Chulapa left as
-   empty space at the bottom of the box. */
-blockquote {
-  padding: var(--bs-spacer-3);
-  font-size: var(--bs-font-size-lg);
-  color: color-mix(in oklch, var(--bs-fg-body) 80%, var(--bs-bg-1));
-  background-color: var(--bs-bg-1);
-  border-radius: var(--bs-radius-3);
-}
-
-blockquote > :last-child { margin-block-end: 0; }
