@@ -78,6 +78,6 @@ test("uses the default stylesheet for unset or unknown highlighters", async ({ p
   for (const url of ["./", "test/primary/"]) {
     await page.goto(url);
     await expectPalette(codeSample(page), fallback);
-    await expect(page.locator('link[href$="/assets/css/highlighter.css"]')).toHaveCount(1);
+    await expect(page.locator('link[href$="/assets/css/main.css"]')).toHaveCount(1);
   }
 });

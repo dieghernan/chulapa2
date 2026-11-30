@@ -34,13 +34,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
     {%- endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/brand.css' | absolute_url }}">
     {%- include snippets/font-styles.html %}
-    {%- if site['chulapa-skin'] or site['chulapa-skin-dark'] %}
-    <link rel="stylesheet" href="{{ '/assets/css/auto-themer.css' | absolute_url }}">
-    {%- endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/highlighter.css' | absolute_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/layout.css' | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | absolute_url }}">
     {%- if custom_stylesheet %}
     <link rel="stylesheet" href="{{ '/assets/css/custom.css' | absolute_url }}">
     {%- endif %}

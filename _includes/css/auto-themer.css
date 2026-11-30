@@ -1,5 +1,3 @@
----
----
 {%- include snippets/theme-options.html -%}
 {%- assign requested_skins = main_skin_name | append: '|' | append: dark_skin_name | split: '|' -%}
 {%- for requested in requested_skins -%}

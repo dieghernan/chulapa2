@@ -103,9 +103,25 @@ test("changes primary colors without restyling Bootstrap buttons", async ({ page
     .getByRole("link", { name: "Sample link" })).toHaveCSS("color", "rgb(132, 32, 41)");
 });
 
+test("serves one stylesheet as CSS when the site gives every page a layout", async ({ page, request }) => {
+  // test/_config.yml sets layout: default on assets, as chulapa's starter sites do.
+  for (const site of ["", "test/gitdev/"]) {
+    const body = await (await request.get(`${site}assets/css/main.css`)).text();
+    expect(body, site).not.toMatch(/<html|<!doctype/i);
+  }
+  // chulapa2's own styles load from main.css; custom.css is the site's.
+  await page.goto("test/gitdev/");
+  const own = await page.locator('link[rel="stylesheet"][href^="http://127.0.0.1"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href").replace(/^.*\//, "")));
+  expect(own).toEqual(["main.css"]);
+  // The GitDev skin is in the stylesheet.
+  expect(await (await request.get("test/gitdev/assets/css/main.css")).text()).toContain("--gitdev-navbar-hover");
+});
+
 test("keeps the unconfigured site on Bootstrap's default palette", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator('link[href$="/auto-themer.css"]')).toHaveCount(0);
+  const stylesheet = await (await page.request.get("assets/css/main.css")).text();
+  expect(stylesheet).not.toContain("Bootstrap's root defaults are unlayered");
   await expect(page.locator("html")).toHaveCSS("--auto-themer-primary", "");
 });
 
@@ -365,7 +381,7 @@ test("loads configured fonts, colors and component overrides across both modes",
   await expect(button).toHaveCSS("outline-width", "4px");
   expect((await readContrast(button)).focus).toBeGreaterThanOrEqual(3);
   expect((await readContrast(button)).text).toBeGreaterThanOrEqual(4.5);
-  const stylesheet = await page.request.get("test/tokens/assets/css/auto-themer.css");
+  const stylesheet = await page.request.get("test/tokens/assets/css/main.css");
   expect(await stylesheet.text()).not.toMatch(/white; color: red|var\(--missing|\.invalid, body|1px2px/);
 
   await colorMode(page).choose("dark");

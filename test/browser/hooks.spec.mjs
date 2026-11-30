@@ -10,7 +10,7 @@ test("places chulapa's custom hooks around the theme stylesheets and scripts", a
   const position = (name) => order.indexOf(name);
   expect(position("custom_head_before_css")).toBeGreaterThan(-1);
   expect(position("custom_head_before_css")).toBeLessThan(position("bootstrap.min.css"));
-  expect(position("layout.css")).toBeLessThan(position("custom.css"));
+  expect(position("main.css")).toBeLessThan(position("custom.css"));
   expect(position("custom.css")).toBeLessThan(position("custom_head"));
   expect(order.at(-1)).toBe("custom_head");
 
