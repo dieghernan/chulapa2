@@ -13,7 +13,7 @@ navbar:
       child:
         - title: Centro
           url: /test/article/es/
-        - title: Lavapiés
+        - title: Lavapiés and Embajadores street markets
           url: /test/article/long/
     - title: Getting there
       url: /test/markdown/

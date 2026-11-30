@@ -7,6 +7,16 @@ chulapa-skin: false
 chulapa-skin-dark: false
 googlefonts: []
 
+# The fixtures keep their own menu, apart from the public site's demos.
+navbar:
+  brand:
+    title: '<span class="chulapa">chulapa2</span>'
+  nav:
+    - title: Home
+      url: /
+    - title: About
+      url: /#about
+
 auto-themer-preview:
   chulapa-skin:
     autothemer: true

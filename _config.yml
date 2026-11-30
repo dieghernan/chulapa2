@@ -18,6 +18,14 @@ navbar:
   nav:
     - title: Home
       url: /
+    - title: Demos
+      child:
+        - title: '<span class="chulapa">chulapa2</span> Reboot'
+          url: "/reboot"
+        - title: '<span class="chulapa">chulapa2</span> kitchen sink'
+          url: "/sink"
+        - title: '<i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink'
+          url: "/bootstrap6"
     - title: About
       url: /#about
 footer:
@@ -44,3 +52,14 @@ exclude:
   - test/browser
   - test/README.md
   - test-results
+  - _site_test
+  - _site
+include:
+- _pages
+
+# The public demos' internal galleries use the kitchen sink images.
+defaults:
+  - scope:
+      path: assets/img/kitchen-sink
+    values:
+      image_col: kitchen-sink

@@ -15,7 +15,8 @@ navbar:
       url: /#about
     - title: '<em>Examples</em>'
       child:
-        - title: '<span>Minimal example</span>'
+        # Mixed markup and text, as in chulapa2's own branding.
+        - title: '<span class="chulapa">Minimal</span> example'
           url: /test/minimal
 
 footer:
