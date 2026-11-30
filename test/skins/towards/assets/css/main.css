@@ -1031,6 +1031,35 @@ SOFTWARE.
 }
 .reversefootnote:hover { text-decoration: underline; }
 
+/* Blockquotes without a class look like Bootstrap's .blockquote, so Markdown
+   quotes need no class. This copies the .blockquote rules of Bootstrap
+   6.0.0-alpha.2 and its tokens; review it when updating Bootstrap. The rules
+   sit in Bootstrap's content layer with zero specificity, as .blockquote
+   does, so utilities, skins and components keep their styles. Quotes inside
+   Bootstrap's figure.blockquote keep that markup's own look. */
+@layer content {
+  :where(blockquote:not([class], .blockquote *)) {
+    --bs-blockquote-gap: calc(var(--bs-spacer) / 2);
+    --bs-blockquote-padding-x: var(--bs-spacer);
+    --bs-blockquote-margin-y: var(--bs-spacer);
+    --bs-blockquote-font-size: var(--bs-font-size-md);
+    --bs-blockquote-border-width: 0.25rem;
+    --bs-blockquote-border-color: var(--bs-border-color);
+    --bs-blockquote-footer-font-size: var(--bs-font-size-sm);
+    --bs-blockquote-footer-color: var(--bs-fg-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-blockquote-gap);
+    padding-inline-start: var(--bs-blockquote-padding-x);
+    margin-bottom: var(--bs-blockquote-margin-y);
+    font-size: var(--bs-blockquote-font-size);
+    border-inline-start: var(--bs-blockquote-border-width) solid var(--bs-blockquote-border-color);
+  }
+  :where(blockquote:not([class], .blockquote *)) > * {
+    margin-bottom: 0;
+  }
+}
+
 /* Content images, as in Chulapa's reboot: centered blocks at most 95% of
    the column, with rounded corners. Images with a class, such as galleries,
    cards, Bootstrap figures and Leaflet's map tiles and markers, keep their
