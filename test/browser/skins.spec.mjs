@@ -33,11 +33,28 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
 });
 
+test("lets reviewers move between the skins and pages of the previews", async ({ page }) => {
+  await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
+  await page.goto("test/skins/");
+  await expect(page.locator("tbody tr")).toHaveCount(catalog.length);
+  await page.getByRole("row", { name: /^butterfly light/ }).getByRole("link", { name: "Components" }).click();
+  await expect(page).toHaveURL(/\/test\/skins\/butterfly\/test\/article\/sink\/$/);
+  await expect(page.getByRole("navigation", { name: "Primary", exact: true }).getByRole("link", { name: "Components" }))
+    .toHaveAttribute("aria-current", "page");
+  // The selector keeps the page and section in the new skin.
+  await page.goto("test/skins/butterfly/test/article/sink/#callouts");
+  const previews = page.getByRole("navigation", { name: "Skin previews" });
+  await previews.getByLabel("Skin").selectOption("deeply");
+  await expect(page).toHaveURL(/\/test\/skins\/deeply\/test\/article\/sink\/#callouts$/);
+  await page.getByRole("navigation", { name: "Skin previews" }).getByRole("link", { name: "All skins" }).click();
+  await expect(page).toHaveURL(/\/test\/skins\/$/);
+});
+
 async function audit(page, context, exceptions = {}) {
   const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
   const toggle = navigation.getByRole("button", { name: "Toggle navigation" });
   if (await toggle.isVisible()) await toggle.click();
-  const navLink = navigation.getByRole("link", { name: "About" });
+  const navLink = navigation.getByRole("link", { name: "Components" });
   await expect(navLink).toBeVisible();
   await navLink.evaluate((link) => { link.dataset.contrast = "navigation-link"; });
   const footer = page.getByRole("contentinfo");

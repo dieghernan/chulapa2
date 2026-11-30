@@ -5,31 +5,6 @@ permalink: /test/skin-contrast/
 published: false
 ---
 {% if site.skin_preview_path %}
-{% capture skins %}{% include skins/catalog.html %}{% endcapture %}
-{% assign skin_rows = skins | newline_to_br | split: '<br />' %}
-<label for="skin-preview">Skin</label>
-<select class="form-control" id="skin-preview" aria-describedby="skin-preview-help">
-  {% for row in skin_rows %}
-    {% assign fields = row | strip | split: '|' %}
-    {% assign name = fields[0] %}
-    {% if name %}
-  <option value="{{ name | escape }}"{% if name == site.chulapa-skin.skin %} selected{% endif %}>{{ name | escape }}</option>
-    {% endif %}
-  {% endfor %}
-</select>
-<p class="form-text mb-3" id="skin-preview-help">Changing the skin reloads this preview and keeps the selected color mode.</p>
-<script type="module">
-  document.getElementById("skin-preview").addEventListener("change", (event) => {
-    const skin = event.currentTarget.value;
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skin)) return;
-
-    const destination = new URL(window.location.href);
-    destination.pathname = destination.pathname.replace(/[^/]+\/?$/, `${encodeURIComponent(skin)}/`);
-    destination.search = "";
-    destination.hash = "";
-    window.location.assign(destination.href);
-  });
-</script>
 {% include snippets/bootstrapdemo.html %}
 {% endif %}
 <p data-contrast="body-text">Read the <a href="#states" data-contrast="article-link">skin examples</a>.</p>

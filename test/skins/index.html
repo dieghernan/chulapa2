@@ -1,0 +1,44 @@
+---
+layout: default
+title: Skin previews
+subtitle: Every chulapa2 component and Bootstrap 6's kitchen sink in each skin
+header_type: base
+permalink: /test/skins/
+published: false
+---
+<p>Development previews, published while chulapa2 is in development. Open a
+page for a skin, then switch skins from the selector above its content. The
+color mode control in the navigation bar keeps its choice across skins and
+pages.</p>
+{% capture skins %}{% include skins/catalog.html %}{% endcapture %}
+{% assign skin_rows = skins | newline_to_br | split: '<br />' %}
+<table class="table table-sm table-striped align-middle">
+  <caption>Skins, their color mode and their pages</caption>
+  <thead>
+    <tr>
+      <th scope="col">Skin</th>
+      <th scope="col">Mode</th>
+      <th scope="col">Pair</th>
+      <th scope="col">Pages</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for row in skin_rows %}
+    {% assign fields = row | strip | split: '|' %}
+    {% assign name = fields[0] %}
+    {% if name %}
+    <tr>
+      <th scope="row">{{ name | escape }}</th>
+      <td>{{ fields[1] | escape }}</td>
+      <td>{{ fields[2] | default: '—' | escape }}</td>
+      <td>
+        <a href="{{ name | escape }}/">Bootstrap</a> ·
+        <a href="{{ name | escape }}/test/article/sink/">Components</a> ·
+        <a href="{{ name | escape }}/test/headers/hero/">Hero</a> ·
+        <a href="{{ name | escape }}/test/tags/">Tags</a>
+      </td>
+    </tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table>
