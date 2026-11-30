@@ -29,6 +29,27 @@ test("moves the trailing menu items into More on the expanded navbar", async ({ 
   await expect(overflow).toBeHidden();
 });
 
+test("widens submenus to their longest item within the screen", async ({ page }) => {
+  const longItem = "Lavapiés and Embajadores street markets";
+  for (const width of [1600, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(page_url);
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    if (width < 768) await nav.getByRole("button", { name: "Toggle navigation" }).click();
+    await nav.getByRole("button", { name: "Neighbourhoods" }).click();
+    const item = nav.getByRole("link", { name: longItem });
+    await expect(item).toBeVisible();
+    const box = await item.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    // One line when the screen has room, as in chulapa's dropdowns.
+    if (width >= 768) {
+      expect(await item.locator(":scope > span").evaluate((title) => title.getClientRects().length)).toBe(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
 test("leaves the mobile drawer menu intact across resizes", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 700 });
   await page.goto(page_url);

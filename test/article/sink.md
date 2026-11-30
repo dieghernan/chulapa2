@@ -104,6 +104,11 @@ The market opens on Sundays and public holidays.[^hours]
 
 ## Galleries
 
+{% assign externalgallery = "https://picsum.photos/seed/10/600/1200,https://picsum.photos/seed/20/800/500,https://picsum.photos/seed/30/900/1200,https://picsum.photos/seed/33/900/1500" %}
+
+{% include snippets/masonry.html external=externalgallery %}
+
+
 {% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
 
 {% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true indicators=true %}

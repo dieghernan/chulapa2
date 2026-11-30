@@ -128,11 +128,15 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   const drawer = page.getByRole("dialog", { name: await brand.innerText(), exact: true });
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("heading", { name: "Demo brand", exact: true })).toBeVisible();
-  await expect(drawer.getByRole("link", { name: "About" }).locator("span")).toHaveText("About");
+  await expect(drawer.getByRole("link", { name: "About" }).locator("span span")).toHaveText("About");
   await expect(submenu.locator("em")).toHaveText("Examples");
   await submenu.press("Enter");
   const submenuItem = drawer.getByRole("link", { name: "Minimal example" });
-  await expect(submenuItem.locator("span")).toHaveText("Minimal example");
+  // Bootstrap 6 lays out menu items with flex, so mixed markup and text must
+  // stay one inline title on one line, with its space.
+  await expect(submenuItem).toHaveText("Minimal example");
+  await expect(submenuItem.locator(".chulapa")).toHaveText("Minimal");
+  expect(await submenuItem.locator(":scope > span").evaluate((title) => title.getClientRects().length)).toBe(1);
   await expect(submenuItem).toHaveAttribute("aria-current", "page");
   const navBackground = await navbar.evaluate((nav) => getComputedStyle(nav).backgroundColor);
   await expect(navbar.locator(".menu").filter({ has: page.getByText("Minimal example") }))
