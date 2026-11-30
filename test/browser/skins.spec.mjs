@@ -225,6 +225,7 @@ for (const [skin] of catalog) {
       }
       for (const kind of callouts) {
         await page.locator(`.callout-${kind}`).evaluate((element, label) => { element.dataset.contrast = label; }, `callout-${kind}`);
+        await page.locator(`.callout-${kind} a`).evaluate((element, label) => { element.dataset.contrast = label; }, `callout-${kind}-link`);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} overflow`).toBe(true);
       await audit(page, `${skin} sink at ${width}px`, sinkExceptions(skin));

@@ -65,19 +65,19 @@ Stalls at closing time, after the last round of the day.
 
 ## Callouts
 
-Review the opening hours before you go.
+Review the [opening hours](#task-list-and-footnotes) before you go.
 {: .callout-note role="note" aria-label="Note"}
 
-Arrive early to find a table.
+Arrive early to [find a table](#task-list-and-footnotes).
 {: .callout-tip role="note" aria-label="Tip"}
 
-Some stalls close on Mondays.
+Some stalls [close on Mondays](#task-list-and-footnotes).
 {: .callout-important role="note" aria-label="Important"}
 
-Card payments may need a minimum amount.
+Card payments may need a [minimum amount](#task-list-and-footnotes).
 {: .callout-warning role="note" aria-label="Warning"}
 
-Do not leave bags unattended.
+Do not leave [bags](#task-list-and-footnotes) unattended.
 {: .callout-caution role="note" aria-label="Caution"}
 
 ## Task list and footnotes
