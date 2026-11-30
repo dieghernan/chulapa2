@@ -51,6 +51,7 @@ exclude:
   - skills-lock.json
   - test/browser
   - test/README.md
+  - test/index.md
   - test-results
   - _site_test
   - _site

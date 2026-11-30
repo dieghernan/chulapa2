@@ -231,3 +231,43 @@ test("runs Navbar, Collapse, Drawer, Nav overflow and Toggler", async ({ page })
   await expect(navbarToggle).toBeHidden();
   await expect(navbar.getByRole("link", { name: "Surfaces" })).toBeVisible();
 });
+
+test("runs the Bootstrap 6 additions: combobox, one-time code, datepicker, strength and validation", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("./");
+  const section = page.locator("#sink-b6");
+  for (const heading of [
+    "Button variants", "Checks, switches and field cards", "Ranges and password strength",
+    "Form adornments and one-time codes", "Combobox and datepicker", "Validation on submit",
+    "Table layouts", "Card variants", "Accordion variants", "Dialog sizes and drawer placements",
+    "Menu variants", "Toast variants and horizontal collapse", "Helpers and utilities",
+  ]) {
+    await expect(section.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+  }
+
+  await section.locator("#sink-b6-country").click();
+  await section.locator(".menu-item", { hasText: "Portugal" }).click();
+  await expect(section.locator("#sink-b6-country")).toHaveValue("Portugal");
+  await expect(section.locator('input[name="country"]')).toHaveValue("pt");
+
+  await section.locator("#sink-b6-otp").focus();
+  await page.keyboard.type("123456");
+  await expect(section.locator("#sink-b6-otp")).toHaveValue("123456");
+
+  const calendars = page.locator('[data-vc="calendar"]');
+  const inline = await calendars.count();
+  await section.locator("#sink-b6-date").click();
+  await expect(calendars).toHaveCount(inline + 1);
+  await page.keyboard.press("Escape");
+
+  await section.locator("#sink-b6-new-password").fill("Tr0ub4dor&3xyz");
+  await expect(section.locator(".strength-text")).not.toBeEmpty();
+
+  // Bootstrap 6 styles failed fields with :user-invalid after a submit attempt.
+  await section.getByRole("button", { name: "Subscribe" }).click();
+  await expect(section.locator("#sink-b6-required")).toBeFocused();
+  await expect(section.getByText("Enter an email address to subscribe.")).toBeVisible();
+  expect(errors).toEqual([]);
+});
