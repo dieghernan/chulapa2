@@ -37,7 +37,8 @@ These settings and front matter keys behave as in chulapa:
   `cachedlimit`, through `include` or jekyll-include-cache's
   `include_cached`. The card image is an image element instead of a CSS
   background, and the badges link to the clouds only when the document
-  sets `cloudtag_url` or `cloudcategory_url`.
+  sets `cloudtag_url` or `cloudcategory_url`. Cards of undated documents
+  leave out the build-time date that chulapa showed.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
