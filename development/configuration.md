@@ -86,6 +86,10 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 | `search.maxwords` | `30` | Words of each page's text in the index. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
 | `search.show_attrib` | `true` | `false` hides "Powered by MiniSearch" or "Powered by Fuse.js". | chulapa |
 
+Fuse.js is an ES module that the theme fetches with its integrity checked and
+imports from a `blob:` URL, so a site with a strict Content Security Policy
+adds `blob:` to `script-src` for Fuse.js.
+
 A page without a title, or with `include_on_search: false` or `robots:
 noindex`, stays out of the index. `{% include components/search.html
 mode='inline' %}` adds a search box to any page, such as the 404 page: it

@@ -57,7 +57,7 @@ function keepFuseRange(text, [start, end], words) {
 // page, so the module is fetched with its integrity checked, then imported
 // from a blob: each retry makes a new request.
 async function importChecked(url, integrity) {
-  const response = await fetch(url, { integrity, mode: "cors" });
+  const response = await fetch(url, { integrity });
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
   const source = URL.createObjectURL(new Blob([await response.text()], { type: "text/javascript" }));
   try {
