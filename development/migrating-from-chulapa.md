@@ -159,6 +159,10 @@ The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/in
 and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
 show the result. better404.js needs a `sitemap.xml`; without one it suggests
 the home page.
+Unlike chulapa's row spread across the column, the pagination is a compact
+centered group, and its links take the skin's control radius. The theme's
+CSS does this, so the copied `justify-content-around`, `flex-grow-1` and
+`rounded-0` classes can stay.
 
 ### Alerts in Markdown
 
