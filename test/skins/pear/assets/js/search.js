@@ -162,7 +162,8 @@ function render(box, query, results) {
   const list = box.querySelector(".chulapa-search-results");
   const status = box.querySelector("[role=status]");
   const all = box.querySelector(".chulapa-search-all");
-  const limit = box.dataset.mode === "dialog" ? 8 : 50;
+  // The dialog and inline boxes show the first results; the search page shows them all.
+  const limit = box.dataset.mode === "page" ? 50 : 8;
   list.replaceChildren(...results.slice(0, limit).map(({ item, ranges }) => {
     const entry = document.createElement("li");
     // The text where the query matched, or the subtitle or excerpt.
@@ -170,7 +171,7 @@ function render(box, query, results) {
       ?? ["subtitle", "excerpt", "content"].find((name) => item[name]);
     const text = field ? snippet(item[field], ranges[field]) : "";
     const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${mark(item.title, ranges.title)}</a>`;
-    if (box.dataset.mode === "dialog") {
+    if (box.dataset.mode !== "page") {
       entry.innerHTML = title + (text ? `<p class="small fg-2 mb-0 mt-1">${text}</p>` : "");
       return entry;
     }
@@ -225,7 +226,7 @@ for (const box of boxes) {
     clearTimeout(timer);
     timer = setTimeout(run, 150);
   });
-  // The page shows its results as you type; the dialog's Enter opens the search page.
+  // The page shows its results as you type; Enter in the dialog or an inline box opens the search page.
   if (box.dataset.mode === "page") {
     box.querySelector("form").addEventListener("submit", (event) => {
       event.preventDefault();

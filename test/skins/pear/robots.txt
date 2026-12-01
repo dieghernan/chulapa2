@@ -1,0 +1,1 @@
+Sitemap: https://dieghernan.github.io/chulapa2/test/skins/pear/sitemap.xml
