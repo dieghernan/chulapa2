@@ -1102,6 +1102,136 @@ body {
   border-radius: var(--bs-pagination-border-radius);
 }
 
+/* Chulapa's series navigation (snippets/series-chapters.html): one column
+   per series, up to three side by side on wide screens. */
+.chulapa-series-indices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bs-spacer-4) var(--bs-spacer-5);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 992px) {
+  .chulapa-series-columns-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chulapa-series-columns-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.chulapa-series-controls {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+/* The progress bar fills with the primary on a darker track. */
+.chulapa-series-progress {
+  display: block;
+  inline-size: 100%;
+  block-size: 9px;
+  margin-block: var(--bs-spacer-2);
+  appearance: none;
+  overflow: hidden;
+  color: var(--bs-primary-bg);
+  background-color: var(--bs-bg-3);
+  border: 0;
+  border-radius: var(--bs-radius-pill);
+}
+
+.chulapa-series-progress::-webkit-progress-bar {
+  background-color: var(--bs-bg-3);
+}
+
+.chulapa-series-progress::-webkit-progress-value {
+  background-color: var(--bs-primary-bg);
+}
+
+.chulapa-series-progress::-moz-progress-bar {
+  background-color: var(--bs-primary-bg);
+}
+
+@media (forced-colors: active) {
+  .chulapa-series-progress {
+    appearance: auto;
+  }
+}
+
+/* Previous and next share the progress bar's width in two equal halves. */
+.chulapa-series-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bs-spacer-1);
+}
+
+/* Previous and next: outlined in the text color, as in chulapa. */
+.chulapa-series-link {
+  --bs-theme-fg: var(--bs-fg-body);
+  --bs-theme-border: var(--bs-fg-body);
+  --bs-theme-bg: var(--bs-fg-body);
+  --bs-theme-contrast: var(--bs-bg-body);
+  justify-content: center;
+}
+
+/* The step that does not apply on the first or last chapter. */
+.chulapa-series-link:disabled {
+  --bs-theme-fg: var(--bs-fg-3);
+  --bs-theme-border: var(--bs-border-color);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.chulapa-series-item {
+  display: block;
+  min-block-size: 24px;
+  padding-block: 0.125rem;
+}
+
+/* The index sits on the tinted panel, where some skins' link color falls
+   short of 4.5:1 (Focal 4.46:1, Twitter 4.24:1). Mixing in the text color
+   keeps the skin's hue, as chulapa's authored contrast fix did. */
+.chulapa-series-index a {
+  color: color-mix(in oklch, var(--bs-link-color) 70%, var(--bs-fg-body));
+}
+
+.chulapa-series-index a:hover {
+  color: color-mix(in oklch, var(--bs-link-hover-color) 70%, var(--bs-fg-body));
+}
+
+/* Disclosures (series index, BibTeX) mark their state with a chevron that
+   points down once open, in place of the browser's triangle. */
+.chulapa-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-spacer-1);
+  inline-size: fit-content;
+  min-block-size: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.chulapa-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chulapa-disclosure-marker {
+  display: inline-block;
+}
+
+.chulapa-disclosure-marker:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.chulapa-disclosure[open] > summary > .chulapa-disclosure-marker {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chulapa-disclosure-marker {
+    transition: transform 0.15s ease-in-out;
+  }
+}
+
 /* Chulapa's cloud entries keep their titles in the text color until hovered. */
 .chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
   color: inherit;
