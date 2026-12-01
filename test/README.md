@@ -26,9 +26,9 @@ arguments as `npm test`.
 
 Run `npm run preview:test` to build drafts and unpublished fixtures in
 `_site_test/` and preview them at port 4173, or at `CHULAPA2_TEST_PORT` when
-set. The port is written into the fixtures' absolute URLs, so preview and
-test runs in the same checkout rebuild `_site_test/`. Restart the preview
-after changing sources or configuration.
+set. The browser tests build their own copy in `_site_playwright/`, so a
+running preview keeps working during a test run. Restart the preview after
+changing sources or configuration.
 
 | Preview | What to check |
 | --- | --- |

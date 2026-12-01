@@ -12,6 +12,7 @@
 /.jekyll-cache/
 /_site/
 /_site_test/
+/_site_playwright/
 /node_modules/
 /playwright-report/
 /test-results/

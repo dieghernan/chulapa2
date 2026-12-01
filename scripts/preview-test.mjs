@@ -1,4 +1,5 @@
-// Build every test fixture site and serve them from _site_test.
+// Build every test fixture site and serve them from _site_test, or from
+// CHULAPA2_TEST_SITE, which the browser tests set to keep the preview intact.
 // The port comes from CHULAPA2_TEST_PORT (default 4173). Jekyll writes it into
 // absolute URLs, so parallel checkouts each need their own port.
 import { execFileSync } from "node:child_process";
@@ -7,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const port = process.env.CHULAPA2_TEST_PORT || "4173";
+const site = process.env.CHULAPA2_TEST_SITE || "_site_test";
 const url = `http://127.0.0.1:${port}`;
 const urlConfig = join(mkdtempSync(join(tmpdir(), "chulapa2-test-")), "url.yml");
 writeFileSync(urlConfig, `url: "${url}"\n`);
@@ -35,9 +37,9 @@ const run = (args, env = process.env) => execFileSync("bundle", args, { stdio: "
 for (const [configs, path, flags] of builds) {
   const config = ["_config.yml", "test/_config.yml", ...configs, urlConfig].join(",");
   run(["exec", "jekyll", "build", "--config", config, ...flags, "--disable-disk-cache",
-    "--baseurl", `/chulapa2${path}`, "--destination", `_site_test${path}`]);
+    "--baseurl", `/chulapa2${path}`, "--destination", `${site}${path}`]);
 }
-run(["exec", "ruby", "scripts/build-skin-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url });
-run(["exec", "ruby", "scripts/build-hook-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url });
+run(["exec", "ruby", "scripts/build-skin-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });
+run(["exec", "ruby", "scripts/build-hook-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });
 run(["exec", "jekyll", "serve", "--skip-initial-build", "--no-watch", "--host", "127.0.0.1",
-  "--port", port, "--baseurl", "/chulapa2", "--destination", "_site_test"]);
+  "--port", port, "--baseurl", "/chulapa2", "--destination", site]);

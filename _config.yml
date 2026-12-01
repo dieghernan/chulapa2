@@ -54,6 +54,7 @@ exclude:
   - test/index.md
   - test-results
   - _site_test
+  - _site_playwright
   - _site
 include:
 - _pages

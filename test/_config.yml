@@ -33,6 +33,7 @@ exclude:
   - index.md
   - test-results
   - _site_test
+  - _site_playwright
   - _site
 
 # The fixtures keep their own footer wordmark, apart from the public site.
