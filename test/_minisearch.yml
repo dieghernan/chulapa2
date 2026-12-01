@@ -1,0 +1,3 @@
+# The site search with MiniSearch (issue #55), built at /test/search-minisearch.
+search:
+  provider: minisearch

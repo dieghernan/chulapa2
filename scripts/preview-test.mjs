@@ -27,6 +27,8 @@ const builds = [
   [["test/_tokens.yml"], "/test/tokens", ["--unpublished"]],
   [["test/_navbar-overflow.yml"], "/test/navbar-overflow", ["--unpublished"]],
   [["test/_archive.yml"], "/test/archive-notes", ["--unpublished"]],
+  [["test/_primary.yml", "test/_dual.yml", "test/_search.yml"], "/test/search-fuse", ["--unpublished"]],
+  [["test/_search.yml", "test/_minisearch.yml"], "/test/search-minisearch", ["--unpublished"]],
 ];
 
 const shell = process.platform === "win32";

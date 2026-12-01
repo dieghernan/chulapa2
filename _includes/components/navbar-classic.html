@@ -2,6 +2,7 @@
   {%- include snippets/theme-options.html -%}
 {%- endif -%}
 {%- assign nav_items = site.navbar.nav -%}
+{%- include snippets/search-options.html -%}
 {%- comment -%}
   The brand and menu titles accept HTML; site.title is plain text, so escape
   the fallback. Bootstrap 6 lays out the brand, links, menu items and drawer
@@ -17,15 +18,19 @@
   {%- when 'always' -%}
     {%- assign nav_expand = ' navbar-expand' -%}
     {%- assign menu_expand = ' ms-auto' -%}
+    {%- assign search_order = ' order-last' -%}
   {%- when 'never' -%}
     {%- assign nav_expand = '' -%}
     {%- assign menu_expand = '' -%}
+    {%- assign search_order = '' -%}
   {%- when 'sm', 'md', 'lg', 'xl' -%}
     {%- assign nav_expand = expand | prepend: ' ' | append: ':navbar-expand' -%}
     {%- assign menu_expand = expand | prepend: ' ' | append: ':ms-auto' -%}
+    {%- assign search_order = expand | prepend: ' ' | append: ':order-last' -%}
   {%- else -%}
     {%- assign nav_expand = ' md:navbar-expand' -%}
     {%- assign menu_expand = ' md:ms-auto' -%}
+    {%- assign search_order = ' md:order-last' -%}
 {%- endcase %}
 <nav class="chulapa-navbar navbar{{ nav_expand }} bg-1 border-bottom" aria-label="Primary">
   <div class="container">
@@ -35,6 +40,18 @@
       {% endif %}
       <span>{{ brand_title }}</span>
     </a>
+    {%- if search_provider != '' %}
+    {%- comment %}
+      The search icon stays out of the drawer, so it shows at every width; in
+      the expanded navbar it follows the menu. Without JavaScript it opens the
+      search page. The search page itself has no dialog.
+    {% endcomment %}
+    <a class="btn-icon chulapa-search-toggle ms-auto{{ search_order }}" href="{{ search_url | absolute_url | escape }}"
+       aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
+       data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endunless %}>
+      <i class="bi bi-search" aria-hidden="true"></i>
+    </a>
+    {%- endif %}
     {% if nav_items.size > 0 or show_color_mode_selector %}
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -80,3 +97,14 @@
     {% endif %}
   </div>
 </nav>
+{%- if search_provider != '' %}{% unless page.layout == 'search' %}
+<dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-md" id="chulapa-search-title">{{ search_label | escape }}</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+  </div>
+  <div class="dialog-body">
+    {% include components/search.html mode='dialog' %}
+  </div>
+</dialog>
+{%- endunless %}{% endif %}

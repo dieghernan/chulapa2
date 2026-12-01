@@ -1,0 +1,7 @@
+# The site search with Fuse.js (issue #55), built at /test/search-fuse with
+# dual mode. test/_minisearch.yml switches the same fixtures to MiniSearch.
+search:
+  provider: fusejs
+  label: Search the market
+  landing_page: /test/search/
+  maxwords: 60

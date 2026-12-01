@@ -1,4 +1,5 @@
 {%- include snippets/bootstrap-cdn.html -%}
+{%- include snippets/search-options.html -%}
 {%- if show_color_mode_selector == nil -%}
   {%- include snippets/theme-options.html -%}
 {%- endif -%}
@@ -8,7 +9,7 @@
 {%- assign footer_icons = site.footer.links | map: 'icon' | join: ' ' -%}
 {%- comment -%} Menu titles accept HTML, including icons. {%- endcomment -%}
 {%- capture nav_titles -%}{{ site.navbar.brand.title }}{% for item in site.navbar.nav %} {{ item.title }}{% for child in item.child %} {{ child.title }}{% endfor %}{% endfor %}{%- endcapture -%}
-{%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or nav_titles contains 'class="bi ' or content contains 'chulapa-heading-anchor' or content contains 'class="bi ' or content contains '<pre' -%}
+{%- if search_provider != '' or show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or nav_titles contains 'class="bi ' or content contains 'chulapa-heading-anchor' or content contains 'class="bi ' or content contains '<pre' -%}
   {%- assign load_icons = true -%}
 {%- endif -%}
 {%- comment -%} chulapa's public hooks and custom stylesheet, written directly or compiled from custom.scss. {%- endcomment -%}
@@ -28,6 +29,14 @@
     {%- endif %}
     {%- if page['google-scholar'] == true and layout.chulapa_citable and page.citation %}
     {%- include snippets/citation-scholar.html %}
+    {%- endif %}
+    {%- if search_provider == 'fusejs' %}
+    {%- comment %}
+      import() takes no integrity attribute, so the import map checks Fuse.js.
+      Browsers without import map integrity (before Chrome 127, Safari 18 and
+      Firefox 138) load it unchecked.
+    {% endcomment %}
+    <script type="importmap">{"integrity": {"{{ search_fuse_url }}": "{{ search_fuse_integrity }}"}}</script>
     {%- endif %}
     <title>{% if document_page_title != empty and document_page_title != document_site_title %}{{ document_page_title | escape_once }} · {% endif %}{{ document_site_title | escape_once }}</title>
     {%- if show_color_mode_selector %}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  The site search (issue #55), from chulapa's search options:
+    search:
+      provider: minisearch  # or fusejs
+      label: Search         # the navbar icon's name and the field's placeholder
+      landing_page: /search
+      maxwords: 30          # words of each document's text in the index
+      show_attrib: true     # "Powered by" under the results
+  Sets search_provider (empty when search is off or the provider is not
+  available), search_label and search_url. MiniSearch and Fuse.js load from
+  jsDelivr at a fixed version, checked with SRI. chulapa's lunr provider is
+  retired in favor of MiniSearch.
+{%- endcomment -%}
+{%- assign search_provider = site.search.provider | default: '' | strip | downcase -%}
+{%- unless search_provider == 'fusejs' or search_provider == 'minisearch' -%}{%- assign search_provider = '' -%}{%- endunless -%}
+{%- assign search_label = site.search.label | default: 'Search' | strip -%}
+{%- assign search_url = site.search.landing_page | default: '/search' | strip -%}
+{%- assign search_fuse_url = 'https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs' -%}
+{%- assign search_fuse_integrity = 'sha384-q0aLEO7RBzlrypvGA6+2CLbdnwCONRgCmmkPYWRTu5isFkLs7tLZshJIZhY5b1Rk' -%}
+{%- comment -%} The package's own UMD build: jsDelivr's generated .min.js files can change, which breaks SRI. {%- endcomment -%}
+{%- assign search_minisearch_url = 'https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js' -%}
+{%- assign search_minisearch_integrity = 'sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx' -%}

@@ -41,6 +41,11 @@ footer:
   copyright: '&copy; 2026 <span class="chulapa">chulapa2</span>'
 
 # The fixtures keep their own menu, apart from the public site's demos.
+# The public site turns the search on; most test sites keep it off, and
+# test/_search.yml turns it back on for /test/search-fuse and /test/search-minisearch.
+search:
+  provider: ""
+
 navbar:
   brand:
     title: '<span class="chulapa">chulapa2</span>'

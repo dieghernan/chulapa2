@@ -113,6 +113,15 @@ These settings and front matter keys behave as in chulapa:
   next buttons show while some card does not fit. Random articles are
   still picked when the site is built. Without `cloudtag_url` or
   `cloudcategory_url`, tags and categories show as badges without links.
+- The `search` layout and the `search` options `provider`, `label`,
+  `landing_page`, `maxwords` and `show_attrib`, with `include_on_search`, for
+  the `fusejs` provider and the new `minisearch` provider, which replaces
+  `lunr`: sites that set `provider: lunr` change it to `minisearch`. Both
+  read one index, and the libraries load from jsDelivr at a fixed version.
+  The search now opens in a dialog from a navbar icon on every page; the
+  search page reads `?q=`. Every word must match. Pages without a title or
+  with `robots: noindex` stay out of the index, and dates are no longer
+  indexed.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
@@ -257,7 +266,8 @@ no longer finds it. `custom.css` still loads after `main.css`.
 
 ## Not available yet
 
-- The other chulapa layouts, such as `search`.
+- The `algolia`, `google` and `simplesearch` search providers, decided in
+  the integrations audit. The `lunr` provider is retired: use `minisearch`.
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its
   label, or nothing on a button that already shows one. Use a Bootstrap
