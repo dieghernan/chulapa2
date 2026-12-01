@@ -86,3 +86,14 @@ test("lists documents as chulapa's index cards", async ({ page }) => {
   expect(Math.round(phoneStrip.width)).toBe(Math.round(phoneCard.width - 2));
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("leaves out the date of undated documents in index cards", async ({ page }) => {
+  // Jekyll dates an undated document with the build time; the card shows none.
+  await page.goto("test/archive-notes/test/snippets/indexcards-notes/");
+  const cards = page.locator(".chulapa-indexcard");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.filter({ hasText: "A map of the market stalls" }).locator("time")).toHaveText("20/05/2026");
+  const undated = cards.filter({ hasText: "The full list of stalls" });
+  await expect(undated.locator("time")).toHaveCount(0);
+  await expect(undated.locator(".card-footer")).toHaveCount(0);
+});

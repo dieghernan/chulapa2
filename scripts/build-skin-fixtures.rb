@@ -9,7 +9,7 @@ url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # chulapa2 is in development. The browser tests use the defaults.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|
@@ -108,6 +108,8 @@ skins.each do |skin|
   # The sink's galleries and the index cards read the internal fixture photos.
   site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/_fixtures/") }
   site.docs_to_write.clear
+  # jekyll-paginate writes the blog fixture's pages.
+  site.generate
   site.render
   site.cleanup
   # Each skin writes the same source assets to a different destination.

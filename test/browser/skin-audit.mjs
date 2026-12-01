@@ -28,6 +28,12 @@ export function componentExceptions(skin) {
     if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
     // The previous and next links take the primary button colors except at rest.
     if (name === "solid-primary" && state !== "normal") inherited[`${state}/post-nav-link/${metric}`] = ratio;
+    // The blog pagination fills with the same colors on hover, focus, press
+    // and on the current page.
+    if (name === "solid-primary" && state !== "normal") {
+      for (const link of ["pagination-number", "pagination-arrow"]) inherited[`${state}/${link}/${metric}`] = ratio;
+    }
+    if (name === "solid-primary") inherited[`${state}/pagination-current/${metric}`] = ratio;
     // The tag cloud buttons are solid primary buttons.
     if (name === "solid-primary") inherited[`${state}/cloud-button/${metric}`] = ratio;
     if (name === "footer-attribution") {
@@ -194,6 +200,12 @@ const archiveTargets = {
   "archive-collection": (page) => page.locator(".chulapa-simplelist .badge").first(),
   "archive-top": (page) => page.getByRole("link", { name: "Back to the years" }).first(),
 };
+// The blog pagination, on a page with every kind of link.
+const paginationTargets = {
+  "pagination-number": (page) => page.getByRole("navigation", { name: "Blog pages" }).getByRole("link", { name: "Page 3" }),
+  "pagination-current": (page) => page.getByRole("navigation", { name: "Blog pages" }).getByRole("link", { name: "Page 2" }),
+  "pagination-arrow": (page) => page.getByRole("navigation", { name: "Blog pages" }).getByRole("link", { name: "Next page" }),
+};
 
 // The fixture pages audited in every skin, by their path under the skin preview.
 export const componentPages = [
@@ -203,4 +215,5 @@ export const componentPages = [
   { label: "landing page", path: "test/article/landing/", targets: landingTargets },
   { label: "index cards", path: "test/snippets/indexcards/", targets: cardTargets },
   { label: "archive", path: "test/archive/", targets: archiveTargets },
+  { label: "blog pagination", path: "test/blog/page2/", targets: paginationTargets },
 ];
