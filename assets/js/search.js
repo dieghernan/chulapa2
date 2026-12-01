@@ -53,8 +53,22 @@ function keepFuseRange(text, [start, end], words) {
     && fragment.includes(word.slice(0, 2)));
 }
 
-async function fuseEngine(url, documents) {
-  const { default: Fuse } = await import(url);
+// Fuse.js ships only as an ES module. A failed import() stays failed for the
+// page, so the module is fetched with its integrity checked, then imported
+// from a blob: each retry makes a new request.
+async function importChecked(url, integrity) {
+  const response = await fetch(url, { integrity, mode: "cors" });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const source = URL.createObjectURL(new Blob([await response.text()], { type: "text/javascript" }));
+  try {
+    return await import(source);
+  } finally {
+    URL.revokeObjectURL(source);
+  }
+}
+
+async function fuseEngine(url, integrity, documents) {
+  const { default: Fuse } = await importChecked(url, integrity);
   const fuse = new Fuse(documents, {
     keys: fields.map(([name, weight]) => ({ name, weight })),
     useTokenSearch: true,
@@ -150,7 +164,7 @@ function loadEngine(box) {
     const documents = await response.json();
     return box.dataset.chulapaSearch === "minisearch"
       ? miniSearchEngine(box.dataset.engine, box.dataset.integrity, documents)
-      : fuseEngine(box.dataset.engine, documents);
+      : fuseEngine(box.dataset.engine, box.dataset.integrity, documents);
   })().catch((error) => {
     engine = null;
     throw error;
