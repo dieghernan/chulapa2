@@ -8,7 +8,7 @@
 {%- assign footer_icons = site.footer.links | map: 'icon' | join: ' ' -%}
 {%- comment -%} Menu titles accept HTML, including icons. {%- endcomment -%}
 {%- capture nav_titles -%}{{ site.navbar.brand.title }}{% for item in site.navbar.nav %} {{ item.title }}{% for child in item.child %} {{ child.title }}{% endfor %}{% endfor %}{%- endcapture -%}
-{%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or nav_titles contains 'class="bi ' or content contains 'chulapa-heading-anchor' or content contains 'class="bi ' -%}
+{%- if show_color_mode_selector or page.show_date or page.show_sociallinks or page.show_author or page.project_links.size > 0 or footer_icons contains 'bi-' or nav_titles contains 'class="bi ' or content contains 'chulapa-heading-anchor' or content contains 'class="bi ' or content contains '<pre' -%}
   {%- assign load_icons = true -%}
 {%- endif -%}
 {%- comment -%} chulapa's public hooks and custom stylesheet, written directly or compiled from custom.scss. {%- endcomment -%}

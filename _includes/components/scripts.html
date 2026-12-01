@@ -7,6 +7,9 @@
     {%- if content contains 'data-bs-ends="stop"' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains '<pre' %}
+    <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="bootstrap-kitchen-sink"' %}
     <script type="module" src="{{ '/assets/js/kitchen-sink.js' | absolute_url }}"></script>
     {%- endif -%}
