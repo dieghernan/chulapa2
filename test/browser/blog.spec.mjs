@@ -54,6 +54,16 @@ test("draws the pagination as chulapa did, in both color modes", async ({ page }
     expect(fill).not.toBe("rgba(0, 0, 0, 0)");
     await number.hover();
     await expect(number).toHaveCSS("background-color", fill);
+    // A compact group in the middle, with the skin's control radius on every link.
+    const radius = await nav.locator(".pagination").evaluate((list) => getComputedStyle(list).getPropertyValue("--bs-pagination-border-radius"));
+    const corner = await current.evaluate((element) => getComputedStyle(element).borderTopLeftRadius);
+    expect(corner).not.toBe("0px");
+    expect(radius.trim()).not.toBe("");
+    const [previous, first] = await Promise.all([
+      nav.getByRole("link", { name: "Previous page" }).boundingBox(),
+      nav.getByRole("link", { name: "Page 1" }).boundingBox(),
+    ]);
+    expect(first.x - (previous.x + previous.width)).toBeLessThan(24);
     for (const target of [number, current, nav.getByRole("link", { name: "Next page" })]) {
       expect((await readContrast(target)).text, mode).toBeGreaterThanOrEqual(4.5);
     }

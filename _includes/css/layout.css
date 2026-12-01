@@ -561,6 +561,24 @@ body {
   --bs-pagination-active-border-color: var(--_pagination-fill);
 }
 
+/* A compact group in the middle instead of chulapa's row spread across the
+   column, and the skin's control radius on every link, overriding the
+   justify-content-around, flex-grow-1 and rounded-0 of chulapa's markup. */
+.chulapa-pagination .pagination,
+.chulapa-pagination .pagination ul {
+  justify-content: center;
+  gap: var(--bs-spacer-2);
+}
+
+.chulapa-pagination .pagination > li,
+.chulapa-pagination .pagination ul {
+  flex-grow: 0;
+}
+
+.chulapa-pagination .page-link {
+  border-radius: var(--bs-pagination-border-radius);
+}
+
 /* Chulapa's cloud entries keep their titles in the text color until hovered. */
 .chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
   color: inherit;
