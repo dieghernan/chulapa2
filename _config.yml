@@ -44,8 +44,10 @@ series:
 
 # chulapa's blog pagination. Sites with a paginated blog index also set
 # paginate, paginate_path and optionally paginator_maxnum (default 3).
+# jekyll-sitemap writes sitemap.xml, which the 404 page's suggestion reads.
 plugins:
   - jekyll-paginate
+  - jekyll-sitemap
 
 exclude:
   - .Rproj.user

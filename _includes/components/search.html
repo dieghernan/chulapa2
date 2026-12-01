@@ -2,8 +2,9 @@
   The site search box and results (issue #55), shared by the navbar dialog
   and the search layout:
     {% include components/search.html mode='dialog' %}
-  - mode: dialog lists the first results and links to the search page;
-    page lists them all and reads the query from ?q=.
+  - mode: dialog, for the navbar dialog, and inline, for a box inside a
+    page such as the 404 page, list the first results and link to the search
+    page; page lists them all and reads the query from ?q=.
   Without JavaScript the form opens the search page. assets/js/search.js
   loads the index and the engine on first use. The index, the form and the
   results use site-relative URLs, so previews on another host search their
@@ -31,7 +32,7 @@
   </form>
   <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
   <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
-  {%- if search_mode == 'dialog' %}
+  {%- if search_mode != 'page' %}
   <p class="chulapa-search-all mb-0" hidden><a href="{{ search_url | relative_url | escape }}">See all results</a></p>
   {%- endif %}
   {%- unless site.search.show_attrib == false %}

@@ -45,7 +45,9 @@ These settings and front matter keys behave as in chulapa:
 - Blog indexes paginated with `paginate`, `paginate_path` and
   `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
   that load `assets/js/better404/better404.js` to suggest the closest page
-  from `sitemap.xml`. chulapa2 depends on jekyll-paginate. The markup that
+  from `sitemap.xml`. chulapa2 depends on jekyll-paginate and
+  jekyll-sitemap, as chulapa did, and writes chulapa's `/sitemap.txt`. The
+  markup that
   these pages copied from chulapa needs the changes in
   [Blog index and 404 pages](#blog-index-and-404-pages).
 - The copy button on code blocks, from
@@ -200,11 +202,12 @@ markup:
 | `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
 | `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
+| The `search/lunr.html`, `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include components/search.html mode='inline' %}`, which lists the first results and links to the search page. The theme loads its script. |
 
 The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
 and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
-show the result. better404.js needs a `sitemap.xml`; without one it suggests
-the home page.
+show the result. better404.js reads the `sitemap.xml` that jekyll-sitemap
+writes; without one it suggests the home page.
 Unlike chulapa's row spread across the column, the pagination is a compact
 centered group, and its links take the skin's control radius. The theme's
 CSS does this, so the copied `justify-content-around`, `flex-grow-1` and

@@ -71,6 +71,21 @@ test("draws the pagination as chulapa did, in both color modes", async ({ page }
   }
 });
 
+test("writes sitemap.xml and chulapa's sitemap.txt", async ({ request }) => {
+  const xml = await (await request.get("sitemap.xml")).text();
+  const text = (await (await request.get("sitemap.txt")).text()).trim().split(/\r?\n/);
+  // One absolute URL per line, posts and pages alike, as jekyll-sitemap lists them.
+  expect(text.every((line) => /^http:\/\/127\.0\.0\.1:\d+\/chulapa2\//.test(line))).toBe(true);
+  for (const path of ["/chulapa2/test/posts/tapas/", "/chulapa2/test/article/toc/"]) {
+    expect(text.some((line) => line.endsWith(path)), path).toBe(true);
+    expect(xml, path).toContain(path);
+  }
+  // sitemap: false leaves the 404 page out of both.
+  expect(text.some((line) => line.endsWith("/404.html"))).toBe(false);
+  expect(xml).not.toContain("/404.html");
+  expect(text).toHaveLength(xml.match(/<loc>/g).length);
+});
+
 test("suggests the closest page on chulapa's 404 page", async ({ page }) => {
   const response = await page.goto("test/posts/opening-hour/");
   expect(response.status()).toBe(404);

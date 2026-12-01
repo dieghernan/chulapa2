@@ -11,8 +11,8 @@ published: false
 ---
 {%- comment -%}
   chulapa's 404 page, as sites build it from theme files: better404.js links
-  the closest address in the sitemap. The search box waits for the search
-  layout.
+  the closest address in the sitemap and, with search.provider set, a search
+  box lists the first results and links to the search page.
 {%- endcomment -%}
 <main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">
   <h1 class="fs-6xl fw-bold">4<i class="bi bi-x-circle mx-1" aria-hidden="true"></i><span class="visually-hidden">0</span>4</h1>
@@ -25,5 +25,13 @@ published: false
       </div>
     </div>
   </div>
+  {%- if site.search.provider %}
+  <div class="row justify-content-center mt-5 text-start">
+    <div class="col-12 md:col-8">
+      <h2 class="fs-lg"><i class="bi bi-search me-2" aria-hidden="true"></i>{{ site.search.label | default: 'Search' }}</h2>
+      {% include components/search.html mode='inline' %}
+    </div>
+  </div>
+  {%- endif %}
 </main>
 <script src="{{ '/assets/js/better404/better404.js' | absolute_url }}"></script>

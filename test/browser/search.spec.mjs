@@ -135,6 +135,20 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
   });
 }
 
+test("searches from the 404 page", async ({ page }) => {
+  await page.goto(`${minisearch}404.html`);
+  // As in chulapa, the search sits under the closest-page suggestion.
+  await expect(page.getByRole("heading", { level: 2, name: "Search the market" })).toBeVisible();
+  const box = page.getByRole("searchbox", { name: "Search the market" });
+  await box.fill("market");
+  const results = page.getByRole("list", { name: "Search results" });
+  await expect(results.getByRole("listitem")).toHaveCount(8);
+  await expect(page.getByRole("link", { name: "See all results" })).toHaveAttribute("href", /\/test\/search\/\?q=market$/);
+  // The inline box leaves the page's address alone.
+  await expect(page).toHaveURL(/\/404\.html$/);
+  await expect(page.locator("#chulapa-search-inline-input")).toHaveCount(1);
+});
+
 test("opens the search page without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
