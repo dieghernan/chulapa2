@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- comment -%}
+  chulapa's search page (issue #55): the page content, then the search box
+  with every result. It reads the query from ?q=, so the navbar dialog and
+  the form without JavaScript can link to it. Set search.landing_page to its
+  permalink.
+{%- endcomment -%}
+{{ content }}
+{% include components/search.html mode='page' %}

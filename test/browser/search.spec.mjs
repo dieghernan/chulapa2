@@ -1,0 +1,182 @@
+import { expect, test } from "@playwright/test";
+import { colorMode } from "./color-mode-control.mjs";
+import { readContrast } from "./contrast.mjs";
+
+// The site search (issue #55), built with Fuse.js in dual mode and with MiniSearch.
+const fuse = "test/search-fuse/";
+const minisearch = "test/search-minisearch/";
+const post = (site) => `${site}test/posts/tapas/`;
+
+// Links animate their color on hover; read the final one.
+test.use({ reducedMotion: "reduce" });
+
+for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
+  test(`searches the site from the navbar dialog with ${engine}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(post(site));
+    const toggle = page.getByRole("link", { name: "Search the market" });
+    await toggle.click();
+    const dialog = page.getByRole("dialog", { name: "Search the market" });
+    await expect(dialog).toBeVisible();
+    const box = dialog.getByRole("searchbox", { name: "Search the market" });
+    await expect(box).toBeFocused();
+
+    await box.fill("tapas");
+    const results = dialog.getByRole("list", { name: "Search results" });
+    await expect(results.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+    // include_on_search: false leaves a page out.
+    await expect(results.getByRole("link", { name: /hidden tapas stall/i })).toHaveCount(0);
+    await expect(dialog.getByRole("status")).toHaveText(/^\d+ results?$/);
+    await expect(results.locator("mark").first()).toHaveText(/tapas/i);
+    await expect(dialog.getByText(`Powered by ${engine}`)).toBeVisible();
+
+    await box.fill("zzzzqqq");
+    await expect(dialog.getByRole("status")).toHaveText("No results for “zzzzqqq”");
+    await expect(results.getByRole("listitem")).toHaveCount(0);
+
+    // In a search field, Escape first clears the text, then closes the dialog.
+    await page.keyboard.press("Escape");
+    await expect(box).toHaveValue("");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test(`links the dialog to every result on the search page with ${engine}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(post(site));
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "Search the market" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("searchbox").fill("market");
+    // The dialog lists eight results and links to the rest.
+    await expect(dialog.getByRole("list", { name: "Search results" }).getByRole("listitem")).toHaveCount(8);
+    const all = dialog.getByRole("link", { name: "See all results" });
+    await expect(all).toHaveAttribute("href", /\/test\/search\/\?q=market$/);
+    const total = Number((await dialog.getByRole("status").textContent()).split(" ")[0]);
+    expect(total).toBeGreaterThan(8);
+    await all.click();
+
+    // The search page reads ?q= and lists them all; it has no dialog of its own.
+    await expect(page).toHaveURL(/\/test\/search\/\?q=market$/);
+    const box = page.getByRole("searchbox", { name: "Search the market" });
+    await expect(box).toHaveValue("market");
+    await expect(page.getByRole("list", { name: "Search results" }).getByRole("listitem")).toHaveCount(total);
+    await expect(page.locator("#chulapa-search")).toHaveCount(0);
+    // Typing updates the address, so the results can be shared.
+    await box.fill("taxis");
+    await expect(page).toHaveURL(/\?q=taxis$/);
+    await expect(page.getByRole("link", { name: "Taxis after dinner" })).toBeVisible();
+  });
+}
+
+test("shows each result on the search page as chulapa did", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${fuse}test/search/?q=lunch`);
+  const result = page.getByRole("list", { name: "Search results" }).getByRole("article")
+    .filter({ has: page.getByRole("heading", { level: 2, name: "Lunch at San Miguel" }) });
+  // A heading for each result, the text set off by a border and the og_image, which wins over header_img.
+  await expect(result).toHaveCount(1);
+  await expect(result.locator("p")).toHaveCSS("border-left-style", "solid");
+  await expect(result.locator("img")).toHaveAttribute("src", /juan-gomez-XO3v5IAeAR4/);
+  await expect(result.locator("img")).toHaveAttribute("alt", "");
+
+  // The dialog keeps a plain list, without headings or images.
+  await page.goto(post(fuse));
+  await page.getByRole("link", { name: "Search the market" }).click();
+  const dialog = page.getByRole("dialog", { name: "Search the market" });
+  await dialog.getByRole("searchbox").fill("lunch");
+  await expect(dialog.getByRole("link", { name: "Lunch at San Miguel" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { level: 2 })).toHaveCount(1);
+  await expect(dialog.locator(".chulapa-search-results img")).toHaveCount(0);
+});
+
+test("finds approximate and multi-word matches with Fuse.js", async ({ page }) => {
+  await page.goto(`${fuse}test/search/?q=mercat`);
+  await expect(page.getByRole("status")).toHaveText(/^\d+ results?$/);
+  await page.goto(`${fuse}test/search/?q=market%20stalls`);
+  const results = page.getByRole("list", { name: "Search results" });
+  await expect(results.getByRole("link", { name: "A guide to the market" })).toBeVisible();
+  expect(await results.getByRole("listitem").count()).toBeGreaterThan(1);
+});
+
+test("matches prefixes and typos with MiniSearch", async ({ page }) => {
+  const results = page.getByRole("list", { name: "Search results" });
+  // The word being typed matches as a prefix, and every word must match.
+  await page.goto(`${minisearch}test/search/?q=covered%20mark`);
+  await expect(results.getByRole("link", { name: "A guide to Madrid’s covered markets" })).toBeVisible();
+  await expect(results.locator("mark").first()).toHaveText(/^(covered|markets)$/i);
+  // A typo in a longer word still matches.
+  await page.goto(`${minisearch}test/search/?q=covred`);
+  await expect(results.getByRole("link", { name: "A guide to Madrid’s covered markets" })).toBeVisible();
+});
+
+for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
+  test(`ignores accents and marks the accented word with ${engine}`, async ({ page }) => {
+    await page.goto(`${site}test/search/?q=lavapies`);
+    const title = page.getByRole("list", { name: "Search results" }).getByRole("link", { name: "Walking around Lavapiés" });
+    await expect(title).toBeVisible();
+    await expect(title.locator("mark")).toHaveText("Lavapiés");
+  });
+}
+
+test("opens the search page without JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(post(fuse));
+  await page.getByRole("link", { name: "Search the market" }).click();
+  await expect(page).toHaveURL(/\/test\/search\/$/);
+  await expect(page.getByRole("searchbox", { name: "Search the market" })).toBeVisible();
+  await context.close();
+});
+
+test("keeps the search icon beside the menu button on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(post(fuse));
+  const toggle = await page.getByRole("link", { name: "Search the market" }).boundingBox();
+  const menu = await page.getByRole("button", { name: "Toggle navigation" }).boundingBox();
+  expect(Math.abs(toggle.y - menu.y)).toBeLessThanOrEqual(2);
+  expect(toggle.x + toggle.width).toBeLessThanOrEqual(menu.x);
+  await page.getByRole("link", { name: "Search the market" }).click();
+  // The dialog fills a phone screen.
+  const dialog = await page.getByRole("dialog", { name: "Search the market" }).boundingBox();
+  expect(Math.round(dialog.width)).toBe(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("keeps the search readable in both color modes", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`${fuse}test/search/?q=tapas`);
+  for (const mode of ["light", "dark"]) {
+    await colorMode(page).choose(mode);
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+    const results = page.getByRole("list", { name: "Search results" });
+    for (const [label, target] of [
+      ["count", page.getByRole("status")],
+      ["title", results.getByRole("link").first()],
+      ["snippet", results.locator("p").first()],
+      ["mark", results.locator("mark").first()],
+      ["attribution", page.getByText("Powered by Fuse.js")],
+    ]) {
+      expect((await readContrast(target)).text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
+test("indexes only the pages search should list", async ({ page, request }) => {
+  const documents = await (await request.get(`${fuse}assets/search.json`)).json();
+  const urls = documents.map(({ url }) => url);
+  expect(urls).toContain("/chulapa2/test/search-fuse/test/posts/tapas/");
+  // include_on_search: false, a noindex page, the search page and paginated copies stay out.
+  for (const left of ["/test/search-hidden/", "/404.html", "/test/search/", "/test/blog/page2/"]) {
+    expect(urls.some((url) => url.endsWith(left)), left).toBe(false);
+  }
+  expect(urls.filter((url) => url.endsWith("/test/blog/"))).toHaveLength(1);
+  // No Liquid tag survives in the text.
+  expect(documents.some(({ content }) => /\{%|\{\{/.test(content))).toBe(false);
+
+  // Without search.provider, the site has no search and an empty index.
+  await page.goto("test/posts/tapas/");
+  await expect(page.locator(".chulapa-search-toggle")).toHaveCount(0);
+  expect(await (await request.get("assets/search.json")).json()).toEqual([]);
+});

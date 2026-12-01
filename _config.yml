@@ -31,6 +31,10 @@ navbar:
 footer:
   copyright: '&copy; 2026 dieghernan'
 
+# The site search, with a dialog from the navbar and the page in _pages/search.md.
+search:
+  provider: minisearch
+
 # Reading series for snippets/series-chapters.html: the public demo pages.
 series:
   demos:

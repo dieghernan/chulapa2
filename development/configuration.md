@@ -65,6 +65,25 @@ its front matter, with an integer `order` unique in the series. Add
 navigation should show; `series_page` shows another document's series and
 `series_id` only one of them. A series shows once it has two members.
 
+### Search
+
+The site search uses MiniSearch or Fuse.js, loaded from jsDelivr at a fixed
+version only when a visitor opens it. A search icon in the navbar opens a
+dialog, also with Ctrl+K or ⌘+K; without JavaScript it links to the search
+page. Create a page with `layout: search` at `search.landing_page`. It reads
+`?q=`, so results can be linked.
+
+| Key | Default | Effect | Status |
+| --- | --- | --- | --- |
+| `search.provider` | | `minisearch` or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. chulapa's `lunr` is retired, and `algolia`, `google` and `simplesearch` are not available yet. | Extended |
+| `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. | chulapa |
+| `search.landing_page` | `/search` | Path of the search page. | chulapa |
+| `search.maxwords` | `30` | Words of each page's text in the index. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
+| `search.show_attrib` | `true` | `false` hides "Powered by MiniSearch" or "Powered by Fuse.js". | chulapa |
+
+A page with `include_on_search: false` or `robots: noindex` stays out of the
+index.
+
 ### Navbar
 
 | Key | Default | Effect | Status |
@@ -128,7 +147,7 @@ Set these per page, or for many pages with Jekyll's
 
 | Key | Values | Effect | Status |
 | --- | --- | --- | --- |
-| `layout` | `default`, `landingpage`, `minimal`, `archive`, `indexcategory`, `cloudtag`, `cloudcategory` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `archive`, `indexcategory`, `cloudtag` and `cloudcategory` add the documents by date, as index cards or as a tag or category cloud after the content of a `default` page. | chulapa |
+| `layout` | `default`, `landingpage`, `minimal`, `archive`, `indexcategory`, `cloudtag`, `cloudcategory`, `search` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `archive`, `indexcategory`, `cloudtag` and `cloudcategory` add the documents by date, as index cards or as a tag or category cloud after the content of a `default` page. `search` adds the search box and every result after the content. | chulapa |
 | `include_collection` | Comma-separated collection names | Limits an archive, index or cloud to those collections. Without it, the listing covers every collection and shows each entry's collection. | chulapa |
 | `include_missdates` | `true` | `archive` also lists documents without a date, in an "Undated" group at the `#NA` anchor. | chulapa |
 | `index_sort`, `index_sort_asc`, `index_items` | Field name, `true`, number | `indexcategory` sorts by the field (default `name`), descending unless `index_sort_asc`, and shows up to `index_items` cards (default 10). | chulapa |
