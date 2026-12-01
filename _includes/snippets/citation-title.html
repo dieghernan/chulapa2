@@ -1,0 +1,11 @@
+{%- comment -%}
+  Plain text from a title that may hold Markdown or HTML, with the common
+  entities decoded, so BibTeX and meta tags can escape it once.
+{%- endcomment -%}
+{{- include.value | markdownify | strip_html | normalize_whitespace
+  | replace: '&quot;', '"' | replace: '&#34;', '"'
+  | replace: '&apos;', "'" | replace: '&#39;', "'"
+  | replace: '&lt;', '<' | replace: '&gt;', '>'
+  | replace: '&nbsp;', ' ' | replace: '&#160;', ' '
+  | replace: '&amp;', '&' | replace: '&#38;', '&'
+  | normalize_whitespace -}}

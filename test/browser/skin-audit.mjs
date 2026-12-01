@@ -133,6 +133,10 @@ const sinkTargets = {
   "blockquote-text": (page) => page.locator("article blockquote p"),
   "table-header": (page) => page.locator("article .table thead th").first(),
   "table-striped-cell": (page) => page.locator("article .table tbody td").first(),
+  // The citation block's muted lead-in, link and BibTeX disclosure.
+  "citation-intro": (page) => page.locator(".chulapa-citation p").first(),
+  "citation-link": (page) => page.locator(".chulapa-citation-text a"),
+  "citation-summary": (page) => page.locator(".chulapa-citation summary"),
   // The copy button takes the code's color on the highlighter's surface.
   "copy-code": (page) => page.getByRole("button", { name: "Copy code to clipboard" }).first(),
   "footnote-ref": (page) => page.locator("a.footnote"),

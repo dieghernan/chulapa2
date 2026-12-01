@@ -1,0 +1,162 @@
+{%- comment -%}
+  The fields of chulapa's citation, from page.citation (true or a map with
+  CSL-style fields), shared by the visible block and the Google Scholar tags.
+  Sets citation_enabled and the citation_* variables below.
+{%- endcomment -%}
+{%- assign citation_kind = page.citation | jsonify | slice: 0 -%}
+{%- assign citation_enabled = false -%}
+{%- if page.citation == true or citation_kind == '{' -%}{%- assign citation_enabled = true -%}{%- endif -%}
+{%- if citation_enabled -%}
+
+{%- comment -%} The page's address: canonical_url when it is absolute or root-relative. {%- endcomment -%}
+{%- assign citation_page_url = page.url | absolute_url -%}
+{%- assign citation_canonical = page.canonical_url | strip | split: '#' | first | strip -%}
+{%- assign citation_canonical_start = citation_canonical | slice: 0, 8 | downcase -%}
+{%- if citation_canonical_start == 'https://' or citation_canonical_start contains 'http://' -%}
+  {%- assign citation_page_url = citation_canonical -%}
+{%- elsif citation_canonical_start != empty -%}
+  {%- assign citation_canonical_root = citation_canonical | slice: 0, 2 -%}
+  {%- assign citation_canonical_first = citation_canonical | slice: 0 -%}
+  {%- if citation_canonical_first == '/' and citation_canonical_root != '//' -%}
+    {%- assign citation_page_url = citation_canonical | absolute_url -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- capture citation_title -%}{%- include snippets/citation-title.html value=page.citation.title -%}{%- endcapture -%}
+{%- if citation_title == empty -%}
+  {%- capture citation_title -%}{%- include snippets/citation-title.html value=page.title -%}{%- endcapture -%}
+{%- endif -%}
+
+{%- comment -%} BibTeX's entry type, and the visible reference's type. {%- endcomment -%}
+{%- assign citation_container_source = page.citation['container-title'] -%}
+{%- capture citation_container -%}{%- include snippets/citation-title.html value=citation_container_source -%}{%- endcapture -%}
+{%- assign citation_type = 'misc' -%}
+{%- if page.citation.type == 'article-journal' -%}
+  {%- assign citation_type = 'article' -%}
+{%- elsif citation_container == empty -%}
+  {%- capture citation_container -%}{%- include snippets/citation-title.html value=site.title -%}{%- endcapture -%}
+{%- endif -%}
+{%- assign citation_apa_type = page.citation.type | strip -%}
+{%- if citation_apa_type == empty and page.collection == 'posts' -%}{%- assign citation_apa_type = 'post-weblog' -%}{%- endif -%}
+
+{%- assign citation_volume = page.citation.volume | normalize_whitespace -%}
+{%- assign citation_issue = page.citation.issue | normalize_whitespace -%}
+{%- assign citation_pages = page.citation.page | normalize_whitespace -%}
+{%- assign citation_bib_pages = citation_pages | replace: '–', '--' | replace: '—', '--' -%}
+
+{%- comment -%} The cited work's address and DOI; the visible reference prefers the DOI. {%- endcomment -%}
+{%- assign citation_url = page.citation.url | strip -%}
+{%- assign citation_url_start = citation_url | slice: 0, 8 | downcase -%}
+{%- unless citation_url_start == 'https://' or citation_url_start contains 'http://' -%}
+  {%- assign citation_url = citation_page_url -%}
+{%- endunless -%}
+{%- assign citation_doi = page.citation.doi | strip -%}
+{%- assign citation_doi_start = citation_doi | slice: 0, 16 | downcase -%}
+{%- if citation_doi_start == 'https://doi.org/' -%}{%- assign citation_doi = citation_doi | slice: 16, citation_doi.size | strip -%}{%- endif -%}
+{%- assign citation_link = citation_url -%}
+{%- if citation_doi != empty -%}{%- assign citation_link = citation_doi | prepend: 'https://doi.org/' -%}{%- endif -%}
+
+{%- comment -%}
+  issued, as a year, year and month or full date, or else the page's date.
+  Jekyll dates an undated document with the build time, which counts as none.
+{%- endcomment -%}
+{%- assign citation_date = page.citation.issued | strip | replace: '/', '-' -%}
+{%- if citation_date == empty and page.date and page.date != site.time -%}
+  {%- assign citation_date = page.date | date: '%Y-%m-%d' -%}
+{%- endif -%}
+{%- assign citation_date_parts = citation_date | split: '-' -%}
+{%- assign citation_year = citation_date_parts[0] | default: '' -%}
+{%- assign citation_year_digits = citation_year | plus: 0 | append: '' -%}
+{%- if citation_year.size != 4 or citation_year != citation_year_digits -%}{%- assign citation_year = '' -%}{%- endif -%}
+{%- assign citation_month_index = citation_date_parts[1] | plus: 0 | minus: 1 -%}
+{%- assign citation_month = '' -%}
+{%- if citation_year != empty and citation_month_index >= 0 and citation_month_index < 12 -%}
+  {%- assign citation_months = 'January February March April May June July August September October November December' | split: ' ' -%}
+  {%- assign citation_month = citation_months[citation_month_index] -%}
+{%- endif -%}
+{%- assign citation_day = citation_date_parts[2] | plus: 0 -%}
+
+{%- comment -%} The BibTeX key: id with only safe characters, or post<date>-<slug>. {%- endcomment -%}
+{%- assign citation_key = page.citation.id | strip -%}
+{%- if citation_key != empty -%}
+  {%- assign citation_key_plain = citation_key | remove: ':' | remove: '-' | remove: '_' | remove: '.' | downcase -%}
+  {%- assign citation_key_ascii = citation_key_plain | slugify: 'ascii' -%}
+  {%- if citation_key_plain == empty -%}
+    {%- assign citation_key = '' -%}
+  {%- elsif citation_key_ascii != citation_key_plain -%}
+    {%- assign citation_key = citation_key | slugify: 'ascii' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if citation_key == empty -%}
+  {%- assign citation_slug = page.slug | default: page.name | default: citation_title | default: 'entry' | slugify: 'ascii' | default: 'entry' -%}
+  {%- assign citation_key_date = '' -%}
+  {%- if page.date and page.date != site.time -%}{%- assign citation_key_date = page.date | date: '%Y%m%d' -%}{%- endif -%}
+  {%- assign citation_key = 'post' | append: citation_key_date | append: '-' | append: citation_slug -%}
+{%- endif -%}
+
+{%- comment -%}
+  Authors from citation.author, else the page author, else the site author.
+  Each is a name string, or a map whose name is a string or has given,
+  family, literal and particles. APA uses "Family, G.", BibTeX "Family,
+  Given", Google Scholar "Given Family"; a literal name stays as written.
+{%- endcomment -%}
+{%- assign citation_apa_names = '' | split: ',' -%}
+{%- assign citation_bib_names = citation_apa_names -%}
+{%- assign citation_full_names = citation_apa_names -%}
+{%- assign citation_author_sources = citation_apa_names | push: page.citation.author | push: page.author | push: site.author -%}
+{%- for citation_source in citation_author_sources -%}
+  {%- assign citation_source_kind = citation_source | jsonify | slice: 0 -%}
+  {%- assign citation_authors = citation_source -%}
+  {%- unless citation_source_kind == '[' -%}{%- assign citation_authors = '' | split: ',' | push: citation_source -%}{%- endunless -%}
+  {%- for citation_author in citation_authors -%}
+    {%- assign citation_name = citation_author.name | default: citation_author -%}
+    {%- assign citation_given = citation_name.given | normalize_whitespace -%}
+    {%- assign citation_family = citation_name.family | normalize_whitespace -%}
+    {%- assign citation_literal = citation_name.literal | normalize_whitespace -%}
+    {%- assign citation_corporate = false -%}
+    {%- assign citation_apa_name = '' -%}
+    {%- if citation_literal != empty -%}
+      {%- assign citation_apa_name = citation_literal -%}
+      {%- assign citation_bib_name = citation_literal -%}
+      {%- assign citation_full_name = citation_literal -%}
+      {%- assign citation_corporate = true -%}
+    {%- elsif citation_family != empty or citation_given != empty -%}
+      {%- assign citation_particle = citation_name['non-dropping-particle'] | normalize_whitespace -%}
+      {%- assign citation_dropping = citation_name['dropping-particle'] | normalize_whitespace -%}
+      {%- assign citation_family = citation_particle | append: ' ' | append: citation_family | strip -%}
+      {%- assign citation_apa_name = citation_family | default: citation_given -%}
+      {%- assign citation_bib_name = citation_apa_name -%}
+      {%- assign citation_full_name = citation_apa_name -%}
+      {%- if citation_family != empty and citation_given != empty -%}
+        {%- assign citation_initials = '' -%}
+        {%- assign citation_given_words = citation_given | split: ' ' -%}
+        {%- for citation_word in citation_given_words -%}
+          {%- unless forloop.first -%}{%- assign citation_initials = citation_initials | append: ' ' -%}{%- endunless -%}
+          {%- assign citation_word_parts = citation_word | split: '-' -%}
+          {%- for citation_part in citation_word_parts -%}
+            {%- unless forloop.first -%}{%- assign citation_initials = citation_initials | append: '-' -%}{%- endunless -%}
+            {%- assign citation_initial = citation_part | slice: 0 | upcase -%}
+            {%- assign citation_initials = citation_initials | append: citation_initial | append: '.' -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- assign citation_given_full = citation_given | append: ' ' | append: citation_dropping | strip -%}
+        {%- assign citation_apa_name = citation_initials | append: ' ' | append: citation_dropping | strip | prepend: ', ' | prepend: citation_family -%}
+        {%- assign citation_bib_name = citation_given_full | prepend: ', ' | prepend: citation_family -%}
+        {%- assign citation_full_name = citation_family | prepend: ' ' | prepend: citation_given_full -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign citation_name_kind = citation_name | jsonify | slice: 0 -%}
+      {%- if citation_name_kind == '"' -%}{%- assign citation_apa_name = citation_name | normalize_whitespace -%}{%- endif -%}
+      {%- assign citation_bib_name = citation_apa_name -%}
+      {%- assign citation_full_name = citation_apa_name -%}
+    {%- endif -%}
+    {%- if citation_apa_name != empty -%}
+      {%- assign citation_apa_names = citation_apa_names | push: citation_apa_name -%}
+      {%- assign citation_full_names = citation_full_names | push: citation_full_name -%}
+      {%- capture citation_bib_name_html -%}{%- if citation_corporate -%}&#123;{%- endif -%}{%- include snippets/citation-bibtex-value.html value=citation_bib_name -%}{%- if citation_corporate -%}&#125;{%- endif -%}{%- endcapture -%}
+      {%- assign citation_bib_names = citation_bib_names | push: citation_bib_name_html -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if citation_apa_names != empty -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- endif -%}

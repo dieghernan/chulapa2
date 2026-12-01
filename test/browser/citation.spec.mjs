@@ -1,0 +1,111 @@
+import { expect, test } from "@playwright/test";
+import { colorMode } from "./color-mode-control.mjs";
+import { readContrast } from "./contrast.mjs";
+
+test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+
+const reference = (page) => page.locator(".chulapa-citation-text");
+const normalized = (locator) => locator.evaluate((element) => element.textContent.replace(/\s+/g, " ").trim());
+// Windows hands the clipboard back with CRLF line endings.
+const clipboard = async (page) => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
+const scholar = (page) => page.locator('meta[name^="citation_"]').evaluateAll((tags) => tags.map((tag) => [tag.name, tag.content]));
+
+test("cites a journal article in APA and BibTeX, with Google Scholar tags", async ({ page }) => {
+  await page.goto("test/article/citation/");
+  const block = page.getByRole("region", { name: "How to cite this post" });
+  await expect(block).toHaveAttribute("lang", "en");
+  expect(await normalized(reference(page))).toBe(
+    "García López, A. M., van Gogh, J.-L., & Terrain Research Group. (2022). R & Python: 100% {terrain}_maps. Terrain Studies, 4(2), 15–21. https://doi.org/10.1234/hills",
+  );
+  // APA italicizes the journal and volume, and links the DOI.
+  await expect(reference(page).locator("cite")).toHaveText("Terrain Studies");
+  await expect(reference(page).locator("em")).toHaveText("4");
+  await expect(reference(page).getByRole("link")).toHaveAttribute("href", "https://doi.org/10.1234/hills");
+
+  // The BibTeX entry opens from the keyboard and copies with the code button.
+  const code = block.locator("pre code");
+  await expect(code).toBeHidden();
+  await block.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(code).toBeVisible();
+  const bibtex = [
+    "@article{hillshade-2022,",
+    "  author = {García López, Ana María and van Gogh, Jean-Luc and {Terrain Research Group}},",
+    String.raw`  title = {R \& Python: 100\% \{terrain\}\_maps},`,
+    "  year = {2022},",
+    "  month = mar,",
+    "  journal = {Terrain Studies},",
+    "  volume = {4},",
+    "  number = {2},",
+    "  pages = {15--21},",
+    "  doi = {10.1234/hills},",
+    "  url = {https://example.org/articles/hills/},",
+    "}",
+  ].join("\n");
+  await expect(code).toHaveText(bibtex);
+  await page.keyboard.press("Tab");
+  await expect(block.getByRole("button", { name: "Copy code to clipboard" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  expect(await clipboard(page)).toBe(bibtex);
+
+  expect(await scholar(page)).toEqual([
+    ["citation_title", "R & Python: 100% {terrain}_maps"],
+    ["citation_author", "Ana María García López"],
+    ["citation_author", "Jean-Luc van Gogh"],
+    ["citation_author", "Terrain Research Group"],
+    ["citation_publication_date", "2022/03/15"],
+    ["citation_fulltext_html_url", "https://example.org/articles/hills/"],
+    ["citation_pdf_url", "https://example.org/articles/hills.pdf"],
+    ["citation_keywords", "terrain; hillshade"],
+    ["citation_journal_title", "Terrain Studies"],
+    ["citation_volume", "4"],
+    ["citation_issue", "2"],
+    ["citation_doi", "10.1234/hills"],
+    ["citation_firstpage", "15"],
+    ["citation_lastpage", "21"],
+  ]);
+});
+
+test("cites a post from its date, title and the site author", async ({ page }) => {
+  await page.goto("test/posts/tapas/");
+  const url = page.url();
+  // A blog post: plain title, italic blog name, the Markdown stripped from the title.
+  expect(await normalized(reference(page))).toBe(`Fixture Author. (2026, March 20). Tapas near the markets. chulapa2. ${url}`);
+  await expect(reference(page).locator("cite")).toHaveText("chulapa2");
+  await expect(page.locator(".chulapa-citation pre code")).toContainText("@misc{post20260320-tapas,");
+  expect(await scholar(page)).toEqual([
+    ["citation_title", "Tapas near the markets"],
+    ["citation_author", "Fixture Author"],
+    ["citation_publication_date", "2026/03/20"],
+    ["citation_fulltext_html_url", url],
+  ]);
+});
+
+test("cites a page without a date, and stays off with citation: false", async ({ page }) => {
+  await page.goto("test/article/citation-webpage/");
+  const url = page.url();
+  // A webpage: italic title, plain site name, n.d. for the missing date.
+  expect(await normalized(reference(page))).toBe(`City Council, & Market Board. (n.d.). Opening hours of the city markets. chulapa2. ${url}`);
+  await expect(reference(page).locator("cite")).toHaveText("Opening hours of the city markets");
+  const code = page.locator(".chulapa-citation pre code");
+  await expect(code).toContainText("@misc{a-b,");
+  await expect(code).not.toContainText("year");
+  // Without google-scholar, no Scholar tags.
+  expect(await scholar(page)).toEqual([]);
+
+  await page.goto("test/article/citation-off/");
+  await expect(page.locator(".chulapa-citation")).toHaveCount(0);
+  expect(await scholar(page)).toEqual([]);
+});
+
+test("keeps the citation readable in both color modes", async ({ page }) => {
+  await page.goto("test/dual/test/article/citation/");
+  const block = page.locator(".chulapa-citation");
+  for (const mode of ["light", "dark"]) {
+    await colorMode(page).choose(mode);
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+    for (const target of [block.locator("h2"), block.locator("p").first(), reference(page), reference(page).getByRole("link"), block.locator("summary")]) {
+      expect((await readContrast(target)).text, mode).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});

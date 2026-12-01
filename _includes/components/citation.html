@@ -1,0 +1,72 @@
+{%- comment -%}
+  chulapa's "How to cite this post": a simplified English APA reference and
+  a BibTeX entry, from page.citation (see snippets/citation-data.html). The
+  default layout adds it after the content; citation: false turns it off.
+{%- endcomment -%}
+{%- include snippets/citation-data.html -%}
+{%- if citation_enabled -%}
+{%- capture citation_apa_authors -%}
+  {%- for name in citation_apa_names -%}
+    {%- unless forloop.first -%}
+      {%- comment -%} APA puts a comma before the ampersand for two or more authors. {%- endcomment -%}
+      {%- if forloop.last -%}, &amp; {% else %}, {% endif -%}
+    {%- endunless -%}
+    {{- name | escape -}}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture citation_apa_title -%}
+  {%- if citation_title != empty -%}
+    {%- if citation_type == 'article' or citation_apa_type == 'post-weblog' -%}{{ citation_title | escape }}{%- else -%}<cite>{{ citation_title | escape }}</cite>{%- endif -%}
+    {%- assign citation_title_end = citation_title | slice: -1 -%}
+    {%- unless citation_title_end == '.' or citation_title_end == '?' or citation_title_end == '!' -%}.{%- endunless -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture citation_apa_date -%}
+  ({{ citation_year | default: 'n.d.' | escape }}
+  {%- if citation_type != 'article' and citation_month != empty %}, {{ citation_month }}{% if citation_day > 0 %} {{ citation_day }}{% endif %}{% endif -%}
+  ).
+{%- endcapture -%}
+{%- capture citation_apa_source -%}
+  {%- if citation_type == 'article' -%}
+    {%- capture citation_journal -%}
+      {%- if citation_container != empty -%}<cite>{{ citation_container | escape }}</cite>{%- endif -%}
+      {%- if citation_volume != empty -%}{%- if citation_container != empty -%}, {% endif -%}<em>{{ citation_volume | escape }}</em>{%- endif -%}
+      {%- if citation_issue != empty -%}({{ citation_issue | escape }}){%- endif -%}
+      {%- if citation_pages != empty -%}{%- if citation_container != empty or citation_volume != empty or citation_issue != empty -%}, {% endif -%}{{ citation_pages | escape }}{%- endif -%}
+    {%- endcapture -%}
+    {%- if citation_journal != empty -%}{{ citation_journal }}.{%- endif -%}
+  {%- elsif citation_container != empty -%}
+    {%- if citation_apa_type == 'post-weblog' -%}<cite>{{ citation_container | escape }}</cite>{%- else -%}{{ citation_container | escape }}{%- endif -%}.
+  {%- endif -%}
+{%- endcapture -%}
+<section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
+  <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
+  <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
+  <p class="chulapa-citation-text ps-5 mb-0">
+    {%- if citation_apa_authors != empty %}
+    {{ citation_apa_authors }}{% assign citation_last = citation_apa_authors | slice: -1 %}{% unless citation_last == '.' %}.{% endunless %} {{ citation_apa_date }} {{ citation_apa_title }}
+    {%- else %}
+    {{ citation_apa_title }} {{ citation_apa_date }}
+    {%- endif %}
+    {%- if citation_apa_source != empty %} {{ citation_apa_source }}{% endif %}
+    {%- if citation_link != empty %} <a class="text-break" href="{{ citation_link | escape }}">{{ citation_link | escape }}</a>{% endif %}
+  </p>
+  <details class="mt-3">
+    <summary>BibTeX</summary>
+    {%- assign citation_bib_container = 'howpublished' -%}
+    {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}
+    <div class="language-bibtex highlighter-rouge mt-3"><div class="highlight"><pre class="highlight"><code><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,
+{% if citation_bib_names != empty %}  <span class="na">author</span> = <span class="s">{ {{- citation_bib_names | join: ' and ' -}} }</span>,
+{% endif %}{% if citation_title != empty %}  <span class="na">title</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_title -%} }</span>,
+{% endif %}{% if citation_year != empty %}  <span class="na">year</span> = <span class="s">{ {{- citation_year -}} }</span>,
+{% endif %}{% if citation_month != empty %}  <span class="na">month</span> = <span class="s">{{ citation_month | slice: 0, 3 | downcase }}</span>,
+{% endif %}{% if citation_container != empty %}  <span class="na">{{ citation_bib_container }}</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_container -%} }</span>,
+{% endif %}{% if citation_type == 'article' %}{% if citation_volume != empty %}  <span class="na">volume</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_volume -%} }</span>,
+{% endif %}{% if citation_issue != empty %}  <span class="na">number</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_issue -%} }</span>,
+{% endif %}{% if citation_bib_pages != empty %}  <span class="na">pages</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_bib_pages -%} }</span>,
+{% endif %}{% endif %}{% if citation_doi != empty %}  <span class="na">doi</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_doi -%} }</span>,
+{% endif %}{% if citation_url != empty %}  <span class="na">url</span> = <span class="s">{ {{- citation_url | escape -}} }</span>,
+{% endif %}}</code></pre></div></div>
+  </details>
+</section>
+{%- endif -%}

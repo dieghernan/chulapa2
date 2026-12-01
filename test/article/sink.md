@@ -18,6 +18,7 @@ breadcrumb_list:
 show_date: true
 show_sociallinks: true
 show_author: true
+citation: true
 author:
   name: Guest Author
   url: https://example.com/guest/
