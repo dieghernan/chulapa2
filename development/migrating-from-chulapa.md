@@ -58,6 +58,12 @@ These settings and front matter keys behave as in chulapa:
   chulapa left out. BibTeX values keep balanced braces, such as `{R}` to
   protect capitalization, which chulapa escaped; unbalanced braces are still
   escaped.
+- Series navigation: the `series` configuration, the `series` front matter
+  and the `snippets/series-chapters.html` include with `series_page` and
+  `series_id`. With `--unpublished`, unpublished chapters now count, since
+  Jekyll builds them; chulapa left them out. The series JSON-LD waits for
+  the metadata audit, and the Bootstrap demo's series example is not
+  rebuilt.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.

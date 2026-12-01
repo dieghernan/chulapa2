@@ -213,6 +213,16 @@ const paginationTargets = {
   "pagination-arrow": (page) => page.getByRole("navigation", { name: "Blog pages" }).getByRole("link", { name: "Next page" }),
 };
 
+// Two reading series on one page: labels, position, links and index.
+const seriesTargets = {
+  "series-label": (page) => page.locator(".chulapa-series p.fw-bold").first(),
+  "series-position": (page) => page.locator(".chulapa-series p").nth(1),
+  "series-next": (page) => page.getByRole("link", { name: /^Next/ }).first(),
+  "series-previous": (page) => page.getByRole("link", { name: /^Previous/ }).first(),
+  "series-summary": (page) => page.locator(".chulapa-series-index summary").first(),
+  "series-index-link": (page) => page.locator(".chulapa-series-index a").first(),
+};
+
 // The fixture pages audited in every skin, by their path under the skin preview.
 export const componentPages = [
   { label: "Chulapa components sink", path: "test/article/sink/", targets: sinkTargets },
@@ -222,4 +232,5 @@ export const componentPages = [
   { label: "index cards", path: "test/snippets/indexcards/", targets: cardTargets },
   { label: "archive", path: "test/archive/", targets: archiveTargets },
   { label: "blog pagination", path: "test/blog/page2/", targets: paginationTargets },
+  { label: "series navigation", path: "test/series/walk-start/", targets: seriesTargets },
 ];

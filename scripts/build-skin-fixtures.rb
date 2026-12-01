@@ -9,7 +9,7 @@ url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # chulapa2 is in development. The browser tests use the defaults.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|

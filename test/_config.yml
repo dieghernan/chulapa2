@@ -101,3 +101,16 @@ defaults:
 paginate: 2
 paginate_path: /test/blog/page:num/
 paginator_maxnum: 3
+
+# Reading series for snippets/series-chapters.html, under test/series/.
+series:
+  market-walk:
+    label: A walk through the *markets*
+  tapas-tour:
+    label: Tapas tour
+    part_label: Stop
+    index_label: Stops
+  solo:
+    label: A series with one page
+  blank:
+    label: "  "

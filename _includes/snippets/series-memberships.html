@@ -1,0 +1,19 @@
+{%- comment -%}
+  The valid memberships in a document's series list, include.memberships:
+  entries with an id and an integer order, the first one per id. Sets
+  series_memberships. A JSON comparison tells integers from strings and
+  floats.
+{%- endcomment -%}
+{%- assign series_memberships = '' | split: ',' -%}
+{%- assign series_member_ids = '' | split: ',' -%}
+{%- for series_entry in include.memberships -%}
+  {%- assign series_entry_id = series_entry.id -%}
+  {%- unless series_entry_id -%}{%- continue -%}{%- endunless -%}
+  {%- if series_member_ids contains series_entry_id -%}{%- continue -%}{%- endif -%}
+  {%- assign series_order_json = series_entry.order | jsonify -%}
+  {%- assign series_integer_json = series_entry.order | plus: 0 | floor | jsonify -%}
+  {%- if series_order_json == series_integer_json -%}
+    {%- assign series_memberships = series_memberships | push: series_entry -%}
+    {%- assign series_member_ids = series_member_ids | push: series_entry_id -%}
+  {%- endif -%}
+{%- endfor -%}
