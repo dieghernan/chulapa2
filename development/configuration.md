@@ -36,6 +36,18 @@ Set these in `_config.yml`.
 When `author.name` is unset, the author card and footer use the GitHub owner
 name, and the footer then falls back to `title`.
 
+### Blog pagination
+
+chulapa2 depends on [jekyll-paginate](https://jekyllrb.com/docs/pagination/).
+A site's blog index, such as `blog/index.html`, writes chulapa's pagination
+markup in a `<nav class="chulapa-pagination">`, which the theme styles.
+
+| Key | Default | Effect | Status |
+| --- | --- | --- | --- |
+| `paginate` | | Documents on each page of the blog index. | chulapa |
+| `paginate_path` | | Path of the later pages, such as `/blog/page:num/`. | chulapa |
+| `paginator_maxnum` | `3` | Most page numbers in chulapa's pagination, at least 2. Read by the page's markup. | chulapa |
+
 ### Navbar
 
 | Key | Default | Effect | Status |
@@ -106,6 +118,7 @@ Set these per page, or for many pages with Jekyll's
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
+| `robots` | Robots directive, such as `noindex` | Adds `<meta name="robots">`, as chulapa's 404 page uses. | chulapa |
 
 ### Header
 

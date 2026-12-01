@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /sitemap.xml
+published: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} A sitemap for the 404 page's suggestion, as jekyll-sitemap writes one. {%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- for doc in site.html_pages %}{% unless doc.sitemap == false %}
+  <url><loc>{{ doc.url | absolute_url | xml_escape }}</loc></url>
+  {%- endunless %}{% endfor %}
+  {%- for doc in site.posts %}
+  <url><loc>{{ doc.url | absolute_url | xml_escape }}</loc></url>
+  {%- endfor %}
+</urlset>

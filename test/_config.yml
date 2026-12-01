@@ -91,3 +91,8 @@ defaults:
       path: test/_fixtures
     values:
       image_col: madrid
+
+# The paginated blog fixture, test/blog/index.html, as chulapa's sites set it.
+paginate: 2
+paginate_path: /test/blog/page:num/
+paginator_maxnum: 3

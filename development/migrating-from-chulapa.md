@@ -39,6 +39,12 @@ These settings and front matter keys behave as in chulapa:
   background, and the badges link to the clouds only when the document
   sets `cloudtag_url` or `cloudcategory_url`. Cards of undated documents
   leave out the build-time date that chulapa showed.
+- Blog indexes paginated with `paginate`, `paginate_path` and
+  `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
+  that load `assets/js/better404/better404.js` to suggest the closest page
+  from `sitemap.xml`. chulapa2 depends on jekyll-paginate. The markup that
+  these pages copied from chulapa needs the changes in
+  [Blog index and 404 pages](#blog-index-and-404-pages).
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
@@ -133,6 +139,26 @@ Common changes in chulapa content:
 
 Spacing utilities also changed scale. For example, `.p-3` was 1rem and is
 now 0.5rem; use `.p-5` for 1rem.
+
+### Blog index and 404 pages
+
+chulapa's blog index and 404 page are written in the site's pages. Keep
+`.chulapa-pagination` on the pagination's `<nav>`, and update the copied
+markup:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `fa fa-step-backward`, `fa-chevron-left`, `fa-chevron-right`, `fa-step-forward` | `bi bi-skip-start-fill`, `bi-chevron-left`, `bi-chevron-right`, `bi-skip-end-fill` |
+| `sr-only` | `visually-hidden` |
+| `col-md-8 offset-md-2` | `md:col-8 md:offset-2` |
+| `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
+| `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
+| `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
+
+The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
+and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
+show the result. better404.js needs a `sitemap.xml`; without one it suggests
+the home page.
 
 ### Alerts in Markdown
 

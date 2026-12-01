@@ -31,6 +31,11 @@ navbar:
 footer:
   copyright: '&copy; 2026 dieghernan'
 
+# chulapa's blog pagination. Sites with a paginated blog index also set
+# paginate, paginate_path and optionally paginator_maxnum (default 3).
+plugins:
+  - jekyll-paginate
+
 exclude:
   - .Rproj.user
   - "*.Rproj"
