@@ -49,8 +49,8 @@ These settings and front matter keys behave as in chulapa:
   these pages copied from chulapa needs the changes in
   [Blog index and 404 pages](#blog-index-and-404-pages).
 - The copy button on code blocks, from
-  `assets/js/clipboard/chulapa_clipboard.js`. It needs no tooltip library:
-  the icon shows the result and screen readers hear it. Code with line
+  `assets/js/clipboard/chulapa_clipboard.js`. Bootstrap 6's tooltip shows
+  the result instead of jQuery's, and screen readers hear it. Code with line
   numbers copies without them.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.

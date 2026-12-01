@@ -15,9 +15,10 @@ test("copies each code block with a keyboard-operable button", async ({ page }) 
   await buttons.first().focus();
   await page.keyboard.press("Enter");
   expect(await clipboard(page)).toMatch(/^def market_hours\(stall\)\n/);
-  await expect(buttons.first().locator(".bi-check2")).toBeVisible();
+  // Bootstrap's tooltip shows the result, and a live region announces it.
+  await expect(page.getByRole("tooltip")).toHaveText("Copied!");
   await expect(page.getByText("Code copied to clipboard")).toBeAttached();
-  await expect(buttons.first().locator(".bi-copy")).toBeVisible({ timeout: 4000 });
+  await expect(page.getByRole("tooltip")).toHaveCount(0, { timeout: 4000 });
 
   await buttons.nth(1).click();
   expect(await clipboard(page)).toBe("plain text block\n");

@@ -1,17 +1,20 @@
 // chulapa's copy button on code blocks: a button at the top end of every
-// <pre> whose first child is <code>, inside the page's main content. A live
-// region announces the result, and the icon shows it for two seconds.
+// <pre> whose first child is <code>, inside the page's main content. After a
+// copy, a Bootstrap tooltip shows the result for two seconds and a live
+// region announces it.
+const bundle = document.querySelector("script[data-bootstrap-bundle]");
+// The page already loads Bootstrap's bundle, so importing it reuses that module.
+const { Tooltip } = bundle ? await import(bundle.src) : {};
+
 const status = document.createElement("div");
 status.className = "visually-hidden";
 status.setAttribute("aria-live", "polite");
 document.body.append(status);
 
-const icons = { ready: "bi-copy", done: "bi-check2", failed: "bi-x-lg" };
-
-function setIcon(icon, name) {
-  icon.classList.remove(...Object.values(icons));
-  icon.classList.add(icons[name]);
-}
+const messages = {
+  done: { tip: "Copied!", spoken: "Code copied to clipboard" },
+  failed: { tip: "Unable to copy", spoken: "Unable to copy code" },
+};
 
 for (const pre of document.querySelectorAll("main pre")) {
   const code = pre.querySelector(":scope > code");
@@ -21,13 +24,14 @@ for (const pre of document.querySelectorAll("main pre")) {
   button.className = "chulapa-copy-code";
   button.setAttribute("aria-label", "Copy code to clipboard");
   const icon = document.createElement("i");
-  icon.className = `bi ${icons.ready}`;
+  icon.className = "bi bi-copy";
   icon.setAttribute("aria-hidden", "true");
   button.append(icon);
   pre.classList.add("chulapa-copy-pre");
   pre.prepend(button);
 
-  let reset;
+  const tooltip = Tooltip ? new Tooltip(button, { trigger: "manual", placement: "left", title: "" }) : null;
+  let hide;
   button.addEventListener("click", async () => {
     // Rouge's line numbers sit in their own cells; copy only the code.
     const source = code.querySelector(".rouge-code, td.code") ?? code;
@@ -37,11 +41,14 @@ for (const pre of document.querySelectorAll("main pre")) {
     } catch {
       result = "failed";
     }
-    setIcon(icon, result);
-    status.textContent = result === "done" ? "Code copied to clipboard" : "Unable to copy code";
-    clearTimeout(reset);
-    reset = setTimeout(() => {
-      setIcon(icon, "ready");
+    status.textContent = messages[result].spoken;
+    clearTimeout(hide);
+    if (tooltip) {
+      tooltip.setContent({ ".tooltip-inner": messages[result].tip });
+      tooltip.show();
+    }
+    hide = setTimeout(() => {
+      tooltip?.hide();
       status.textContent = "";
     }, 2000);
   });
