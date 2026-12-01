@@ -95,6 +95,12 @@ These settings and front matter keys behave as in chulapa:
   the `snippets/datetranslate.html` include.
 - The table of contents options `show_toc`, `show_sidetoc`, `h_min` and
   `h_max`, the `components/toc.html` include and Kramdown's `{:toc}` index.
+  `show_sidetoc` keeps its option and changes its look. From `lg`, the list
+  shows in a column to the right of the article and stays in view while the
+  page scrolls, with long titles cut at two lines. Below `lg`, a floating
+  "On this page" pill opens it as a bottom drawer, in place of chulapa's
+  translucent tab at the left edge. Both use the page colors instead of the
+  navbar colors, and mark the current section with a bar on a guide line.
 - Permalinks on content headings, now generated at build time.
 - The article footer options `show_bottomnavs`, `show_categories`,
   `show_tags`, `show_related` and `show_random`, with `related_label`,

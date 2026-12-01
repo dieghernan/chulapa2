@@ -164,7 +164,7 @@ Set these per page, or for many pages with Jekyll's
 | Key | Default | Effect | Status |
 | --- | --- | --- | --- |
 | `show_toc` | | Adds a table of contents at the start of the article. | chulapa |
-| `show_sidetoc` | | Adds a side drawer with the table of contents and section highlighting. | chulapa |
+| `show_sidetoc` | | Adds a side table of contents with section highlighting: a column to the right of the article from `lg`, and an "On this page" bottom drawer below. | chulapa |
 | `h_min` | `2` | Highest heading level in both tables. | chulapa |
 | `h_max` | `4` | Lowest heading level in both tables. | chulapa |
 

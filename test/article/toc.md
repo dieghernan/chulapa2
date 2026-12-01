@@ -40,6 +40,10 @@ The market stalls open early, and the shared tables fill before noon. Visitors w
 
 The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. 
 
+### From the city centre by metro, bus, commuter train or a long walk along the river
+
+The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. The market stalls open early, and the shared tables fill before noon. Visitors walk between counters, compare prices and stay for a second round. 
+
 ## Not in the index
 {: .no_toc}
 
