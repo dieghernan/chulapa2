@@ -36,14 +36,6 @@
   font-style: normal;
 }
 
-& blockquote {
-  padding: 0.25rem 0.5rem;
-  background-color: var(--bs-bg-body);
-  color: var(--bs-fg-body);
-  border-radius: 0;
-  border-inline-start: medium solid var(--bs-link-color);
-}
-
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--gitdev-navbar-bg);
   --bs-navbar-color: #ffffff;

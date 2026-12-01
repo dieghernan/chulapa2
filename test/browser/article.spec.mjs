@@ -402,6 +402,15 @@ test("styles blockquotes without a class like Bootstrap's .blockquote", async ({
   expect((await readContrast(footer)).text).toBeGreaterThanOrEqual(4.5);
 });
 
+test("keeps nested quotes without a second border in GitDev", async ({ page }) => {
+  // GitDev's own quote border no longer overrides the shared nested-quote rule.
+  await page.goto("test/gitdev/test/article/reboot/");
+  const nested = page.locator("article blockquote:not([class]) blockquote");
+  await expect(nested).toHaveCount(1);
+  await expect(nested).toHaveCSS("border-inline-start-style", "none");
+  await expect(nested.locator("xpath=..")).toHaveCSS("border-inline-start-width", "4px");
+});
+
 test("leaves the quote inside Bootstrap's figure.blockquote without a second border", async ({ page }) => {
   await page.goto("test/auto-themer/kitchen-sink/");
   const figure = page.locator("figure.blockquote").first();
