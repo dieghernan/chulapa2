@@ -45,7 +45,9 @@ These settings and front matter keys behave as in chulapa:
 - Blog indexes paginated with `paginate`, `paginate_path` and
   `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
   that load `assets/js/better404/better404.js` to suggest the closest page
-  from `sitemap.xml`. chulapa2 depends on jekyll-paginate. The markup that
+  from `sitemap.xml`. chulapa2 depends on jekyll-paginate and
+  jekyll-sitemap, as chulapa did, and writes chulapa's `/sitemap.txt`. The
+  markup that
   these pages copied from chulapa needs the changes in
   [Blog index and 404 pages](#blog-index-and-404-pages).
 - The copy button on code blocks, from
@@ -204,8 +206,8 @@ markup:
 
 The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
 and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
-show the result. better404.js needs a `sitemap.xml`; without one it suggests
-the home page.
+show the result. better404.js reads the `sitemap.xml` that jekyll-sitemap
+writes; without one it suggests the home page.
 Unlike chulapa's row spread across the column, the pagination is a compact
 centered group, and its links take the skin's control radius. The theme's
 CSS does this, so the copied `justify-content-around`, `flex-grow-1` and

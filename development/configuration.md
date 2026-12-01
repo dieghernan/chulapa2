@@ -38,7 +38,12 @@ name, and the footer then falls back to `title`.
 
 ### Blog pagination
 
-chulapa2 depends on [jekyll-paginate](https://jekyllrb.com/docs/pagination/).
+chulapa2 depends on [jekyll-paginate](https://jekyllrb.com/docs/pagination/)
+and, for `sitemap.xml`, [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap),
+as chulapa did. List both under `plugins`. The theme also writes chulapa's
+`/sitemap.txt`, one absolute URL per line, using a page's `canonical_url` when
+it is absolute or root-relative. A page with `sitemap: false` stays out of
+both sitemaps.
 A site's blog index, such as `blog/index.html`, writes chulapa's pagination
 markup in a `<nav class="chulapa-pagination">`, which the theme styles.
 
