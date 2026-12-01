@@ -981,6 +981,41 @@ body {
   --bs-btn-active-color: var(--_post-nav-hover-color);
 }
 
+/* Chulapa's blog pagination, on Bootstrap's: borderless links in the text
+   color, filled with the primary on hover and on the current page. It shares
+   the previous and next links' colors, as in chulapa, including skin overrides. */
+.chulapa-pagination .pagination {
+  --_pagination-fill: var(--chulapa-post-nav-hover-bg, var(--bs-primary-bg));
+  --_pagination-fill-color: var(--chulapa-post-nav-hover-color, var(--bs-primary-contrast));
+  --bs-pagination-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-color: transparent;
+  --bs-pagination-hover-color: var(--_pagination-fill-color);
+  --bs-pagination-hover-bg: var(--_pagination-fill);
+  --bs-pagination-hover-border-color: var(--_pagination-fill);
+  --bs-pagination-active-color: var(--_pagination-fill-color);
+  --bs-pagination-active-bg: var(--_pagination-fill);
+  --bs-pagination-active-border-color: var(--_pagination-fill);
+}
+
+/* A compact group in the middle instead of chulapa's row spread across the
+   column, and the skin's control radius on every link, overriding the
+   justify-content-around, flex-grow-1 and rounded-0 of chulapa's markup. */
+.chulapa-pagination .pagination,
+.chulapa-pagination .pagination ul {
+  justify-content: center;
+  gap: var(--bs-spacer-2);
+}
+
+.chulapa-pagination .pagination > li,
+.chulapa-pagination .pagination ul {
+  flex-grow: 0;
+}
+
+.chulapa-pagination .page-link {
+  border-radius: var(--bs-pagination-border-radius);
+}
+
 /* Chulapa's cloud entries keep their titles in the text color until hovered. */
 .chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
   color: inherit;
