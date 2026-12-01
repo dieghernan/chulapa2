@@ -75,14 +75,14 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 
 | Key | Default | Effect | Status |
 | --- | --- | --- | --- |
-| `search.provider` | | `minisearch` or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. chulapa's `lunr` is retired, and `algolia`, `google` and `simplesearch` are not available yet. | Extended |
+| `search.provider` | | `minisearch` (recommended) or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. chulapa's `lunr` is retired, and `algolia`, `google` and `simplesearch` are not available yet. | Extended |
 | `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. | chulapa |
 | `search.landing_page` | `/search` | Path of the search page. | chulapa |
 | `search.maxwords` | `30` | Words of each page's text in the index. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
 | `search.show_attrib` | `true` | `false` hides "Powered by MiniSearch" or "Powered by Fuse.js". | chulapa |
 
-A page with `include_on_search: false` or `robots: noindex` stays out of the
-index.
+A page without a title, or with `include_on_search: false` or `robots:
+noindex`, stays out of the index.
 
 ### Navbar
 

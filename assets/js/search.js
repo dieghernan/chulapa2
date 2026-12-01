@@ -43,7 +43,16 @@ const fields = [["title", 2], ["tags", 1.5], ["categories", 1.5], ["subtitle", 1
 
 // Fuse.js token search matches each word on its own, allowing typos, and
 // requires every word. Rarer words weigh more. Fuse.js reports each match as
-// inclusive [start, end] indices per field.
+// inclusive [start, end] indices per field. Its typo-tolerant matches can
+// cover stray pieces of other words, such as "als" in "also" for "stalls",
+// so a mark needs three quarters of a query word that shares its first two
+// letters with it, or the whole word when it has three letters or fewer.
+function keepFuseRange(text, [start, end], words) {
+  const fragment = fold(text.slice(start, end)).folded;
+  return words.some((word) => end - start >= (word.length <= 3 ? word.length : Math.ceil(word.length * 0.75))
+    && fragment.includes(word.slice(0, 2)));
+}
+
 async function fuseEngine(url, documents) {
   const { default: Fuse } = await import(url);
   const fuse = new Fuse(documents, {
@@ -56,13 +65,17 @@ async function fuseEngine(url, documents) {
     minMatchCharLength: 2,
     threshold: 0.35,
   });
-  return (query) => fuse.search(query).map(({ item, matches = [] }) => {
-    const ranges = {};
-    for (const { key, indices } of matches) {
-      ranges[key] = (ranges[key] ?? []).concat(indices.map(([start, end]) => [start, end + 1]));
-    }
-    return { item, ranges };
-  });
+  return (query) => {
+    const words = fold(query).folded.split(/\s+/).filter(Boolean);
+    return fuse.search(query).map(({ item, matches = [] }) => {
+      const ranges = {};
+      for (const { key, value, indices } of matches) {
+        const kept = indices.map(([start, end]) => [start, end + 1]).filter((range) => keepFuseRange(value, range, words));
+        ranges[key] = (ranges[key] ?? []).concat(kept);
+      }
+      return { item, ranges };
+    });
+  };
 }
 
 // Folds case and diacritics, so "Lavapies" finds "Lavapiés". Each folded
@@ -127,6 +140,8 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
+// The index and the engine load once; a failed load is forgotten, so the
+// next keystroke tries again.
 let engine = null;
 function loadEngine(box) {
   engine ??= (async () => {
@@ -136,20 +151,11 @@ function loadEngine(box) {
     return box.dataset.chulapaSearch === "minisearch"
       ? miniSearchEngine(box.dataset.engine, box.dataset.integrity, documents)
       : fuseEngine(box.dataset.engine, documents);
-  })();
+  })().catch((error) => {
+    engine = null;
+    throw error;
+  });
   return engine;
-}
-
-// Fuse's typo-tolerant matches can mark stray pieces of other words, such as
-// "als" in "also" for "stalls". A mark needs three quarters of the query's
-// shortest word, and the whole word when it has three letters or fewer.
-function keepRanges(results, query) {
-  const shortest = Math.min(...query.split(/\s+/).filter(Boolean).map((word) => word.length));
-  const least = shortest <= 3 ? shortest : Math.ceil(shortest * 0.75);
-  for (const { ranges } of results) {
-    for (const name of Object.keys(ranges)) ranges[name] = ranges[name].filter(([start, end]) => end - start >= least);
-  }
-  return results;
 }
 
 function render(box, query, results) {
@@ -207,7 +213,8 @@ for (const box of boxes) {
     }
     try {
       const search = await loadEngine(box);
-      if (input.value.trim() === query) render(box, query, keepRanges(search(query), query));
+      // The engine gets the text as typed: a trailing space ends the last word.
+      if (input.value.trim() === query) render(box, query, search(input.value));
     } catch (error) {
       status.textContent = "Search is not available right now.";
       console.error(error);

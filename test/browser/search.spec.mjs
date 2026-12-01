@@ -106,9 +106,24 @@ test("matches prefixes and typos with MiniSearch", async ({ page }) => {
   await page.goto(`${minisearch}test/search/?q=covered%20mark`);
   await expect(results.getByRole("link", { name: "A guide to Madrid’s covered markets" })).toBeVisible();
   await expect(results.locator("mark").first()).toHaveText(/^(covered|markets)$/i);
+  // A trailing space ends the word, so it no longer matches as a prefix.
+  const box = page.getByRole("searchbox", { name: "Search the market" });
+  await box.fill("covered mark ");
+  await expect(page.getByRole("status")).toHaveText("No results for “covered mark”");
   // A typo in a longer word still matches.
   await page.goto(`${minisearch}test/search/?q=covred`);
   await expect(results.getByRole("link", { name: "A guide to Madrid’s covered markets" })).toBeVisible();
+});
+
+test("tries the search again after the index fails to load", async ({ page }) => {
+  // The preload on focus and the first search both fail.
+  await page.route("**/assets/search.json", (route) => route.abort(), { times: 2 });
+  await page.goto(`${minisearch}test/search/`);
+  const box = page.getByRole("searchbox", { name: "Search the market" });
+  await box.fill("tapas");
+  await expect(page.getByRole("status")).toHaveText("Search is not available right now.");
+  await box.fill("tapas near");
+  await expect(page.getByRole("list", { name: "Search results" }).getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
 });
 
 for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {

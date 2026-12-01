@@ -119,8 +119,9 @@ These settings and front matter keys behave as in chulapa:
   `lunr`: sites that set `provider: lunr` change it to `minisearch`. Both
   read one index, and the libraries load from jsDelivr at a fixed version.
   The search now opens in a dialog from a navbar icon on every page; the
-  search page reads `?q=`. Every word must match. Pages with `robots:
-  noindex` stay out of the index, and dates are no longer indexed.
+  search page reads `?q=`. Every word must match. Pages without a title or
+  with `robots: noindex` stay out of the index, and dates are no longer
+  indexed.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
