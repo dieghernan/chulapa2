@@ -524,6 +524,7 @@ body {
   border-inline-start-color: currentcolor;
 }
 
+/* 1024px is Bootstrap 6's lg breakpoint, where lg:drawer shows in place. */
 @media (width >= 1024px) {
   .chulapa-sidetoc {
     position: sticky;
