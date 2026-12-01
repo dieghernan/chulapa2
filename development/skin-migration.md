@@ -62,12 +62,14 @@ uses Bootstrap's `avatar-xl` (4rem) instead of Chulapa's `8vmax`, and
 Both tables of contents use the vendored jekyll-toc 1.2.0 include, unchanged
 from Chulapa, so they work without JavaScript. `show_toc` renders a shaded
 box above the article with bold sections and smaller subsections, and
-Kramdown's `{:toc}` index shares that look. `show_sidetoc` opens a Bootstrap 6
-drawer from a translucent tab at the left edge, inside `.chulapa-navbar` so it
-takes the skin's navbar colors. Bootstrap's ScrollSpy replaces Chulapa's
-script to mark the current section, and following an entry closes the drawer.
-The navigation landmarks are named "Table of contents" and "Side table of
-contents", and the tab keeps Chulapa's plus icon.
+Kramdown's `{:toc}` index shares that look. `show_sidetoc` uses Bootstrap 6's
+responsive drawer (`lg:drawer drawer-bottom`) in the page colors. From `lg` it
+shows in place in a sticky column to the right of the article; below `lg` a
+floating "On this page" pill opens it as a bottom drawer. Bootstrap's
+ScrollSpy replaces Chulapa's script to mark the current section with a bar on
+the list's guide line, and following an entry closes the drawer. The
+navigation landmarks are named "Table of contents" and "Side table of
+contents".
 
 Content headings get a permalink, as Chulapa's script added. chulapa2 uses
 the vendored jekyll-anchor-headings 1.0.13 include in `_includes/vendor/`,

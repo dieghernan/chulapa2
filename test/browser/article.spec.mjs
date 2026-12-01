@@ -90,7 +90,8 @@ test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) =
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
 
-const tocEntries = ["Opening hours", "Weekdays", "Weekends", "Food stalls", "Tapas", "Getting there"];
+const longEntry = "From the city centre by metro, bus, commuter train or a long walk along the river";
+const tocEntries = ["Opening hours", "Weekdays", "Weekends", "Food stalls", "Tapas", "Getting there", longEntry];
 
 test("renders the in-page table of contents and highlights the visible section", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -135,39 +136,94 @@ test("renders the in-page table of contents and highlights the visible section",
   expect(await look(weekdays(kramdown), entry)).toEqual(hovered);
 });
 
-for (const width of [390, 1280]) {
-  test(`opens the side table of contents in a drawer at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("test/article/toc/");
-    const toggle = page.getByRole("button", { name: "Open the table of contents" });
-    await expect(toggle).toBeVisible();
-    const box = await toggle.boundingBox();
-    expect(box.x).toBe(0);
-    expect(box.width).toBeGreaterThanOrEqual(44);
+test("opens the side table of contents from a floating pill below lg", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("test/article/toc/");
+  const pill = page.getByRole("button", { name: "On this page" });
+  await expect(pill).toBeVisible();
+  // Centered at the bottom of the viewport, with a comfortable target.
+  const box = await pill.boundingBox();
+  expect(Math.abs(box.x + box.width / 2 - 195)).toBeLessThanOrEqual(1);
+  expect(box.y + box.height).toBeLessThan(800);
+  expect(box.y + box.height).toBeGreaterThan(700);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await page.mouse.wheel(0, 1500);
+  await expect(pill).toBeInViewport();
 
-    await toggle.click();
-    const drawer = page.getByRole("dialog", { name: "A guide to the market" });
-    await expect(drawer).toBeVisible();
-    await expect(drawer.getByRole("link")).toHaveText(tocEntries);
+  await pill.click();
+  const drawer = page.getByRole("dialog", { name: "On this page" });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByRole("link")).toHaveText(tocEntries);
+  // The bottom drawer shows long titles in full.
+  const long = drawer.getByRole("link", { name: longEntry });
+  expect(await long.evaluate((link) => link.scrollHeight <= link.clientHeight + 1)).toBe(true);
 
-    // A link closes the drawer and moves to its section.
-    await drawer.getByRole("link", { name: "Tapas" }).click();
-    await expect(drawer).toBeHidden();
-    await expect(page).toHaveURL(/#tapas$/);
-    await expect(page.locator("#sidetoc .nav-link.active")).toHaveText("Tapas");
+  // A link closes the drawer and moves to its section.
+  await drawer.getByRole("link", { name: "Tapas" }).click();
+  await expect(drawer).toBeHidden();
+  await expect(page).toHaveURL(/#tapas$/);
+  await expect(page.locator("#sidetoc .nav-link.active").last()).toHaveText("Tapas");
 
-    await toggle.click();
-    await expect(drawer).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(drawer).toBeHidden();
-    await expect(toggle).toBeFocused();
-  });
-}
+  await pill.click();
+  await expect(drawer).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(drawer).toBeHidden();
+  await expect(pill).toBeFocused();
+});
+
+test("shows the side table of contents next to the article from lg", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/article/toc/");
+  await expect(page.getByRole("button", { name: "On this page" })).toBeHidden();
+  const column = page.locator(".chulapa-sidetoc");
+  const index = page.getByRole("navigation", { name: "Side table of contents" });
+  await expect(index.getByRole("link")).toHaveText(tocEntries);
+  await expect(column.getByRole("heading", { name: "On this page" })).toBeVisible();
+  await expect(column.getByRole("button", { name: "Close the table of contents" })).toBeHidden();
+  // The title sits above a single column of entries that fits the column without scrolling sideways.
+  const title = await column.getByRole("heading", { name: "On this page" }).boundingBox();
+  const entries = await index.getByRole("link").evaluateAll((links) => links.map((link) => link.getBoundingClientRect().left));
+  expect((await index.boundingBox()).y).toBeGreaterThanOrEqual(title.y + title.height);
+  expect(new Set(entries.map(Math.round)).size).toBeLessThanOrEqual(3);
+  expect(await column.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+
+  // The column sits to the right of the article, which stays centered without an author column.
+  const [article, side, row] = await Promise.all([
+    page.locator("main article").boundingBox(), column.boundingBox(), page.locator("main article").locator("xpath=..").boundingBox(),
+  ]);
+  expect(side.x).toBeGreaterThanOrEqual(article.x + article.width);
+  expect(Math.abs(article.x + article.width / 2 - (row.x + row.width / 2))).toBeLessThanOrEqual(1);
+
+  // A long title stops at two lines, with its full text as a tooltip.
+  const long = index.getByRole("link", { name: longEntry });
+  await expect(long).toHaveAttribute("title", longEntry);
+  const lines = await long.evaluate((link) => link.clientHeight / parseFloat(getComputedStyle(link).lineHeight));
+  expect(Math.round(lines)).toBe(2);
+  await expect(index.getByRole("link", { name: "Tapas" })).not.toHaveAttribute("title");
+
+  // It stays in view below the navbar while the page scrolls, and marks the current section.
+  await index.getByRole("link", { name: "Tapas" }).click();
+  await expect(page).toHaveURL(/#tapas$/);
+  await expect(column).toBeInViewport();
+  const navbar = await page.locator("#site-header").boundingBox();
+  expect((await column.boundingBox()).y).toBeGreaterThanOrEqual(navbar.y + navbar.height);
+  // ScrollSpy marks the section and its subsection; the bar sits on the subsection only.
+  await page.mouse.move(0, 0);
+  await expect(index.locator(".nav-link.active")).toHaveText(["Food stalls", "Tapas"]);
+  const active = index.getByRole("link", { name: "Tapas" });
+  await expect(active).toHaveCSS("border-left-width", "2px");
+  // Bootstrap animates the link colors, so wait for the bar to settle on the text color.
+  await expect.poll(() => active.evaluate((link) => {
+    const style = getComputedStyle(link);
+    return style.borderLeftColor === style.color;
+  })).toBe(true);
+  await expect(index.getByRole("link", { name: "Food stalls" })).toHaveCSS("border-left-color", "rgba(0, 0, 0, 0)");
+});
 
 test("omits the tables of contents when the options are off", async ({ page }) => {
   await page.goto("test/article/full/");
   await expect(page.getByRole("navigation", { name: "Table of contents", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Open the table of contents" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "On this page" })).toHaveCount(0);
 });
 
 test("adds a permalink to each content heading, shown on hover and focus", async ({ page }) => {
@@ -222,16 +278,12 @@ for (const [label, path, dark] of [["dark mode", "test/dual/test/article/toc/", 
       expect((await readContrast(page.locator("#markdown-toc a").first())).text).toBeGreaterThanOrEqual(4.5);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-      await page.getByRole("button", { name: "Open the table of contents" }).click();
-      const drawer = page.getByRole("dialog", { name: "A guide to the market" });
-      await expect(drawer).toBeVisible();
-      const side = drawer.getByRole("navigation", { name: "Side table of contents" });
-      expect((await readContrast(side.getByRole("link", { name: "Food stalls" }))).text).toBeGreaterThanOrEqual(4.5);
-      if (!dark) {
-        // The drawer takes the skin's navbar surface, as Chulapa's side panel did.
-        const navbar = await page.getByRole("navigation", { name: "Primary", exact: true })
-          .evaluate((nav) => getComputedStyle(nav).backgroundColor);
-        await expect(drawer).toHaveCSS("background-color", navbar);
+      // The side table of contents opens from the pill below lg and shows in place from lg.
+      if (width < 1024) await page.getByRole("button", { name: "On this page" }).click();
+      const side = page.getByRole("navigation", { name: "Side table of contents" });
+      await expect(side).toBeVisible();
+      for (const name of ["Food stalls", "Weekdays"]) {
+        expect((await readContrast(side.getByRole("link", { name, exact: true }))).text, name).toBeGreaterThanOrEqual(4.5);
       }
     });
   }
@@ -247,9 +299,10 @@ test("loads Bootstrap Icons when permalinks are the only icons on the page", asy
 });
 
 test("names the side table of contents when the page has no title", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("test/article/untitled/");
-  await page.getByRole("button", { name: "Open the table of contents" }).click();
-  const drawer = page.getByRole("dialog", { name: "Table of contents" });
+  await page.getByRole("button", { name: "On this page" }).click();
+  const drawer = page.getByRole("dialog", { name: "On this page" });
   await expect(drawer).toBeVisible();
   await expect(drawer.getByRole("link")).toHaveText(["First section", "Second section"]);
 });

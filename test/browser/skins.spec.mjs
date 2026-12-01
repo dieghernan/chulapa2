@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
 import { readContrast } from "./contrast.mjs";
 import {
-  audit, componentExceptions, componentPages, markTargets, recordedExceptions, topHatContrast,
+  audit, componentExceptions, componentPages, markTargets, recordedExceptions,
 } from "./skin-audit.mjs";
 
 const authored = JSON.parse(readFileSync(new URL("./skin-identity.json", import.meta.url)));
@@ -98,19 +98,31 @@ for (const [skin] of audited) {
     });
   }
 
-  test(`${skin} gives the side table of contents its navbar surface`, async ({ page }) => {
+  test(`${skin} keeps the side table of contents readable on the page colors`, async ({ page }) => {
     await offline(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const bodyBackground = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
+    // Below lg: the floating pill and the bottom drawer.
+    await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(`test/skins/${skin}/test/article/sink/`);
-    await page.getByRole("button", { name: "Open the table of contents" }).click();
-    const drawer = page.getByRole("dialog", { name: "Chulapa components sink" });
+    const pill = page.getByRole("button", { name: "On this page" });
+    expect((await readContrast(pill)).text, `${skin} pill`).toBeGreaterThanOrEqual(4.5);
+    await pill.click();
+    const drawer = page.getByRole("dialog", { name: "On this page" });
     await expect(drawer).toBeVisible();
-    const navbar = await page.getByRole("navigation", { name: "Primary", exact: true })
-      .evaluate((nav) => getComputedStyle(nav).backgroundColor);
-    await expect(drawer, skin).toHaveCSS("background-color", navbar);
-    const entry = drawer.getByRole("link", { name: "The market", exact: true });
-    // The drawer uses the navbar colors, so it shares any recorded navbar link exception.
-    const minimum = (topHatContrast[skin]?.["normal/navigation-link/text"] ?? 4.505) - 0.005;
-    expect((await readContrast(entry)).text, `${skin} drawer entry`).toBeGreaterThanOrEqual(minimum);
+    await expect(drawer, skin).toHaveCSS("background-color", await bodyBackground());
+    for (const name of ["The market", "The tables"]) {
+      expect((await readContrast(drawer.getByRole("link", { name, exact: true }))).text, `${skin} drawer ${name}`).toBeGreaterThanOrEqual(4.5);
+    }
+    await page.keyboard.press("Escape");
+    // From lg: the column next to the article, with its title and current section.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const index = page.getByRole("navigation", { name: "Side table of contents" });
+    await expect(index).toBeVisible();
+    expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`).toBeGreaterThanOrEqual(4.5);
+    for (const name of ["The market", "The tables"]) {
+      expect((await readContrast(index.getByRole("link", { name, exact: true }))).text, `${skin} column ${name}`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 }
 
