@@ -1399,6 +1399,55 @@ article figcaption:is(:not([class]), .caption, .figcaption) {
   border-radius: var(--bs-radius-5);
 }
 
+/* chulapa's copy button, at the top end of a code block in the code's own
+   color. The code scrolls sideways inside the block, so the button stays put,
+   and the block leaves room for it beside the first line. */
+.chulapa-copy-pre {
+  position: relative;
+  padding-inline-end: calc(var(--bs-spacer-5) + 2.25rem);
+  overflow: visible;
+}
+
+.chulapa-copy-pre > code {
+  display: block;
+  overflow-x: auto;
+}
+
+.chulapa-copy-pre > code:focus-visible {
+  outline: var(--bs-focus-ring-width) solid currentcolor;
+  outline-offset: var(--bs-spacer-1);
+}
+
+.chulapa-copy-code {
+  position: absolute;
+  inset-block-start: var(--bs-spacer-3);
+  inset-inline-end: var(--bs-spacer-3);
+  padding: var(--bs-spacer-1) var(--bs-spacer-2);
+  font-size: var(--bs-font-size-sm);
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--bs-radius-3);
+}
+
+.chulapa-copy-code:hover {
+  background: color-mix(in oklch, currentcolor 12%, transparent);
+}
+
+/* The ring takes the code's color: the skin's focus color is meant for the
+   page surface, and a light code block on a dark skin would hide it. */
+.chulapa-copy-code:focus-visible {
+  outline: var(--bs-focus-ring-width) solid currentcolor;
+  outline-offset: 0;
+}
+
+@media print {
+  .chulapa-copy-code {
+    display: none;
+  }
+}
+
 /* Table headers on a soft surface, underlined in the primary color. Chulapa
    filled them with the primary color, which fails text contrast with
    Bootstrap 6's default primary. */
