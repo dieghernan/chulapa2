@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Index cards of notes
-subtitle: A dated and an undated note
+subtitle: Dated and undated notes
 header_type: base
 permalink: /test/snippets/indexcards-notes/
 published: false

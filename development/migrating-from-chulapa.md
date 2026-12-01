@@ -29,16 +29,19 @@ These settings and front matter keys behave as in chulapa:
   `include_missdates`, `index_sort`, `index_sort_asc` and `index_items`, and
   the `components/simplelist.html` include. The archive keeps chulapa's
   `#years` and per-year anchors, and the undated group keeps its `#NA`
-  anchor, now titled "Undated". Jekyll dates an undated collection document
-  with the build time; the archive treats that date as none, so undated
-  documents appear only with `include_missdates`, as chulapa documented.
+  anchor, now titled "Undated". Undated documents appear only with
+  `include_missdates`, as chulapa documented.
   The JSON-LD lists of these pages wait for the metadata audit.
 - The `components/indexcards.html` include, with `cacheddocs` and
   `cachedlimit`, through `include` or jekyll-include-cache's
   `include_cached`. The card image is an image element instead of a CSS
   background, and the badges link to the clouds only when the document
-  sets `cloudtag_url` or `cloudcategory_url`. Cards of undated documents
-  leave out the build-time date that chulapa showed.
+  sets `cloudtag_url` or `cloudcategory_url`.
+- Collection documents without a `date`. Jekyll dates them with the build
+  time, which chulapa showed as their date and sorted as the newest.
+  chulapa2 treats that date as none: article headers, index cards, simple
+  lists, cloud entries and recommendations leave it out, and the archive,
+  clouds and recommendations list those documents last.
 - Blog indexes paginated with `paginate`, `paginate_path` and
   `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
   that load `assets/js/better404/better404.js` to suggest the closest page

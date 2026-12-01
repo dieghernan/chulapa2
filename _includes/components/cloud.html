@@ -15,7 +15,10 @@
   {%- assign cloud_kind = 'tag' -%}
   {%- assign cloud_name = 'Tags' -%}
 {%- endif -%}
-{%- assign cloud_docs = alldocs | sort: 'date' | reverse -%}
+{%- comment -%} Newest first. Jekyll dates an undated document with the build time, so those go last. {%- endcomment -%}
+{%- assign cloud_dated = alldocs | where_exp: 'item', 'item.date != site.time' | sort: 'date' | reverse -%}
+{%- assign cloud_undated = alldocs | where_exp: 'item', 'item.date == site.time' -%}
+{%- assign cloud_docs = cloud_dated | concat: cloud_undated -%}
 {%- assign cloud_groups = cloud_docs | map: include.field | compact | where_exp: 'label', 'label != empty' | group_by_exp: 'label', 'label' -%}
 {%- assign cloud_sizes = cloud_groups | map: 'size' | uniq | sort | reverse -%}
 {%- assign cloud_labels = '' | split: ',' -%}

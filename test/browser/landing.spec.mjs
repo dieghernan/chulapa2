@@ -91,9 +91,10 @@ test("leaves out the date of undated documents in index cards", async ({ page })
   // Jekyll dates an undated document with the build time; the card shows none.
   await page.goto("test/archive-notes/test/snippets/indexcards-notes/");
   const cards = page.locator(".chulapa-indexcard");
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(3);
   await expect(cards.filter({ hasText: "A map of the market stalls" }).locator("time")).toHaveText("20/05/2026");
   const undated = cards.filter({ hasText: "The full list of stalls" });
   await expect(undated.locator("time")).toHaveCount(0);
-  await expect(undated.locator(".card-footer")).toHaveCount(0);
+  // Its tags still fill the card footer.
+  await expect(undated.locator(".card-footer .badge")).toHaveCount(2);
 });
