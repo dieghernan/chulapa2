@@ -69,8 +69,15 @@ These settings and front matter keys behave as in chulapa:
   with its own Kramdown class keeps only that class.
 - Content images without a class are centered, rounded blocks at up to 95%
   of the column, as in chulapa. Captions, including the `{: .caption}`
-  class, are small secondary text in the same centered 95% box, aligned to
-  the left as in chulapa.
+  class, are small secondary text aligned to the left, as in chulapa.
+- An image alone in its paragraph, optionally linked, followed by a
+  `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
+  the image and `<figcaption class="caption">`. The caption then takes the
+  image's width and starts at its left edge at any image size; chulapa
+  misaligned it when the image was narrower than 95% of the column. Custom
+  CSS for `p.caption` or for the image's paragraph must target
+  `.chulapa-figure` and `figcaption.caption` instead. Other patterns, such as
+  a caption before its image or an image with a class, stay as written.
 - Blockquotes without a class look like Bootstrap's `.blockquote`: a
   border at the start and body-size text instead of chulapa's shaded box
   with larger text. Skins that style blockquotes keep their own rules.
