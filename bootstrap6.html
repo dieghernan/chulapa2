@@ -25,6 +25,11 @@
       
       <span><span class="chulapa">chulapa2</span></span>
     </a>
+    <a class="btn-icon chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+       aria-label="Search" title="Search"
+       data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+    </a>
     
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -110,6 +115,27 @@
     
   </div>
 </nav>
+<dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+  </div>
+  <div class="dialog-body">
+    <div class="chulapa-search" data-chulapa-search="minisearch" data-mode="dialog"
+     data-index="/chulapa2/assets/search.json"
+     data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+  <form role="search" action="/chulapa2/search" method="get">
+    <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+    <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+           autocomplete="off" spellcheck="false" autofocus>
+  </form>
+  <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+  <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
+  <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+  <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+</div>
+  </div>
+</dialog>
 
 
     </header>
@@ -1725,6 +1751,7 @@
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/search.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/kitchen-sink.js"></script>
   </body>

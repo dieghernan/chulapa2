@@ -1,0 +1,253 @@
+// The site search (issue #55): the navbar dialog and the search layout share
+// one index (assets/search.json) and one interface. The first use loads the
+// index and the engine named by search.provider, Fuse.js or MiniSearch. Each engine
+// adapter returns the documents and, when the engine reports them, where the
+// query matched, which the results mark. Ctrl+K or Cmd+K opens the dialog.
+
+const boxes = [...document.querySelectorAll("[data-chulapa-search]")];
+const dialog = document.getElementById("chulapa-search");
+
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+
+// Wraps the [start, end) ranges of text in <mark>, merging overlaps.
+function mark(text, ranges = []) {
+  const sorted = ranges.filter(([start, end]) => end > start).sort((a, b) => a[0] - b[0]);
+  let html = "";
+  let at = 0;
+  for (const [start, end] of sorted) {
+    if (end <= at) continue;
+    const from = Math.max(start, at);
+    html += `${escapeHtml(text.slice(at, from))}<mark>${escapeHtml(text.slice(from, end))}</mark>`;
+    at = end;
+  }
+  return html + escapeHtml(text.slice(at));
+}
+
+// A stretch of text around the first match, cut at word boundaries.
+function snippet(text, ranges = [], size = 180) {
+  if (text.length <= size) return mark(text, ranges);
+  const first = ranges.length > 0 ? Math.min(...ranges.map(([start]) => start)) : 0;
+  let start = Math.max(0, first - Math.round(size / 3));
+  if (start > 0) start = text.indexOf(" ", start) + 1 || start;
+  let end = Math.min(text.length, start + size);
+  if (end < text.length) end = text.lastIndexOf(" ", end) > start ? text.lastIndexOf(" ", end) : end;
+  const shifted = ranges
+    .filter(([from, to]) => to > start && from < end)
+    .map(([from, to]) => [Math.max(from, start) - start, Math.min(to, end) - start]);
+  return `${start > 0 ? "… " : ""}${mark(text.slice(start, end), shifted)}${end < text.length ? " …" : ""}`;
+}
+
+// Both engines weigh the fields alike: the title first, then tags and
+// categories, then the subtitle and excerpt, then the text.
+const fields = [["title", 2], ["tags", 1.5], ["categories", 1.5], ["subtitle", 1.2], ["excerpt", 1.2], ["content", 1]];
+
+// Fuse.js token search matches each word on its own, allowing typos, and
+// requires every word. Rarer words weigh more. Fuse.js reports each match as
+// inclusive [start, end] indices per field. Its typo-tolerant matches can
+// cover stray pieces of other words, such as "als" in "also" for "stalls",
+// so a mark needs three quarters of a query word that shares its first two
+// letters with it, or the whole word when it has three letters or fewer.
+function keepFuseRange(text, [start, end], words) {
+  const fragment = fold(text.slice(start, end)).folded;
+  return words.some((word) => end - start >= (word.length <= 3 ? word.length : Math.ceil(word.length * 0.75))
+    && fragment.includes(word.slice(0, 2)));
+}
+
+async function fuseEngine(url, documents) {
+  const { default: Fuse } = await import(url);
+  const fuse = new Fuse(documents, {
+    keys: fields.map(([name, weight]) => ({ name, weight })),
+    useTokenSearch: true,
+    tokenMatch: "all",
+    includeMatches: true,
+    ignoreLocation: true,
+    ignoreDiacritics: true,
+    minMatchCharLength: 2,
+    threshold: 0.35,
+  });
+  return (query) => {
+    const words = fold(query).folded.split(/\s+/).filter(Boolean);
+    return fuse.search(query).map(({ item, matches = [] }) => {
+      const ranges = {};
+      for (const { key, value, indices } of matches) {
+        const kept = indices.map(([start, end]) => [start, end + 1]).filter((range) => keepFuseRange(value, range, words));
+        ranges[key] = (ranges[key] ?? []).concat(kept);
+      }
+      return { item, ranges };
+    });
+  };
+}
+
+// Folds case and diacritics, so "Lavapies" finds "Lavapiés". Each folded
+// character keeps the position of its original, to mark the original text.
+function fold(text) {
+  let folded = "";
+  const at = [];
+  for (let index = 0; index < text.length; index += 1) {
+    for (const character of text[index].normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()) {
+      folded += character;
+      at.push(index);
+    }
+  }
+  at.push(text.length);
+  return { folded, at };
+}
+
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// MiniSearch requires every word and ranks with BM25+. The word being typed
+// matches as a prefix, and words of five letters or more allow a typo. It
+// reports which indexed words matched, which are marked wherever they appear
+// as whole words. MiniSearch is a classic script, so it loads with a script
+// element that checks its integrity.
+async function miniSearchEngine(url, integrity, documents) {
+  if (!window.MiniSearch) {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      Object.assign(script, { src: url, integrity, crossOrigin: "anonymous", onload: resolve, onerror: reject });
+      document.head.append(script);
+    });
+  }
+  const { MiniSearch } = window;
+  const byUrl = new Map(documents.map((item) => [item.url, item]));
+  const index = new MiniSearch({
+    idField: "url",
+    fields: fields.map(([name]) => name),
+    extractField: (item, name) => [].concat(item[name] ?? "").join(" "),
+    processTerm: (term) => fold(term).folded,
+    searchOptions: {
+      boost: Object.fromEntries(fields),
+      combineWith: "AND",
+      fuzzy: (term) => (term.length >= 5 ? 0.2 : false),
+    },
+  });
+  index.addAll(documents);
+  return (query) => {
+    const typing = !/\s$/.test(query);
+    const results = index.search(query, { prefix: (term, position, terms) => typing && position === terms.length - 1 });
+    return results.map(({ id, terms }) => {
+      const item = byUrl.get(id);
+      const words = terms.map((term) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(term)}(?![\\p{L}\\p{N}])`, "gu"));
+      const ranges = {};
+      for (const [name] of fields) {
+        if (typeof item[name] !== "string" || !item[name]) continue;
+        const { folded, at } = fold(item[name]);
+        ranges[name] = words.flatMap((word) => [...folded.matchAll(word)]
+          .map((found) => [at[found.index], at[found.index + found[0].length - 1] + 1]));
+      }
+      return { item, ranges };
+    });
+  };
+}
+
+// The index and the engine load once; a failed load is forgotten, so the
+// next keystroke tries again.
+let engine = null;
+function loadEngine(box) {
+  engine ??= (async () => {
+    const response = await fetch(box.dataset.index);
+    if (!response.ok) throw new Error(`Search index: ${response.status}`);
+    const documents = await response.json();
+    return box.dataset.chulapaSearch === "minisearch"
+      ? miniSearchEngine(box.dataset.engine, box.dataset.integrity, documents)
+      : fuseEngine(box.dataset.engine, documents);
+  })().catch((error) => {
+    engine = null;
+    throw error;
+  });
+  return engine;
+}
+
+function render(box, query, results) {
+  const list = box.querySelector(".chulapa-search-results");
+  const status = box.querySelector("[role=status]");
+  const all = box.querySelector(".chulapa-search-all");
+  const limit = box.dataset.mode === "dialog" ? 8 : 50;
+  list.replaceChildren(...results.slice(0, limit).map(({ item, ranges }) => {
+    const entry = document.createElement("li");
+    // The text where the query matched, or the subtitle or excerpt.
+    const field = ["content", "subtitle", "excerpt"].find((name) => ranges[name]?.length && item[name])
+      ?? ["subtitle", "excerpt", "content"].find((name) => item[name]);
+    const text = field ? snippet(item[field], ranges[field]) : "";
+    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${mark(item.title, ranges.title)}</a>`;
+    if (box.dataset.mode === "dialog") {
+      entry.innerHTML = title + (text ? `<p class="small fg-2 mb-0 mt-1">${text}</p>` : "");
+      return entry;
+    }
+    // The search page, as in chulapa: each result is an article with its
+    // title as a heading, the text set off by a border and the page's image.
+    entry.innerHTML = `<article class="d-flex gap-4 align-items-start"><div class="flex-grow-1">` +
+      `<h2 class="fs-lg mb-2">${title}</h2>` +
+      (text ? `<p class="small border-start ps-3 mb-0">${text}</p>` : "") +
+      `</div>${item.img ? `<img class="chulapa-search-img rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">` : ""}</article>`;
+    return entry;
+  }));
+  if (!query) status.textContent = "";
+  else if (results.length === 0) status.textContent = `No results for “${query}”`;
+  else status.textContent = results.length === 1 ? "1 result" : `${results.length} results`;
+  if (all) {
+    const link = all.querySelector("a");
+    const target = new URL(link.href);
+    target.search = new URLSearchParams({ q: query }).toString();
+    link.href = target.href;
+    all.hidden = results.length <= limit;
+  }
+}
+
+for (const box of boxes) {
+  const input = box.querySelector("input[type=search]");
+  const status = box.querySelector("[role=status]");
+  let timer = 0;
+  const run = async () => {
+    const query = input.value.trim();
+    if (box.dataset.mode === "page") {
+      const address = new URL(window.location.href);
+      if (query) address.searchParams.set("q", query);
+      else address.searchParams.delete("q");
+      window.history.replaceState(null, "", address);
+    }
+    // A single letter would match most of the site.
+    if (query.length < 2) {
+      render(box, "", []);
+      return;
+    }
+    try {
+      const search = await loadEngine(box);
+      // The engine gets the text as typed: a trailing space ends the last word.
+      if (input.value.trim() === query) render(box, query, search(input.value));
+    } catch (error) {
+      status.textContent = "Search is not available right now.";
+      console.error(error);
+    }
+  };
+  input.addEventListener("focus", () => loadEngine(box).catch(() => {}), { once: true });
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(run, 150);
+  });
+  // The page shows its results as you type; the dialog's Enter opens the search page.
+  if (box.dataset.mode === "page") {
+    box.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      run();
+    });
+    const query = new URLSearchParams(window.location.search).get("q");
+    if (query) {
+      input.value = query;
+      run();
+    }
+  }
+}
+
+// Ctrl+K or Cmd+K opens the dialog, or focuses the search page's box.
+const bundle = document.querySelector("script[data-bootstrap-bundle]");
+document.addEventListener("keydown", async (event) => {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== "k") return;
+  event.preventDefault();
+  if (dialog && bundle) {
+    const { Dialog } = await import(bundle.src);
+    if (!dialog.open) Dialog.getOrCreateInstance(dialog).show(document.querySelector(".chulapa-search-toggle"));
+  } else {
+    document.querySelector("[data-chulapa-search] input[type=search]")?.focus();
+  }
+});

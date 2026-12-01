@@ -1260,6 +1260,49 @@ body {
   }
 }
 
+/* The site search (components/search.html): the navbar icon in the navbar
+   link colors, and the box with its count and results in one column. */
+.chulapa-search-toggle {
+  color: var(--bs-navbar-color);
+}
+
+.chulapa-search-toggle:hover {
+  color: var(--bs-navbar-hover-color);
+}
+
+.chulapa-search,
+.chulapa-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-spacer-4);
+}
+
+.chulapa-search-status:empty,
+.chulapa-search-results:empty {
+  display: none;
+}
+
+.chulapa-search-title {
+  font-weight: var(--bs-font-weight-bold);
+}
+
+/* A marked match keeps Bootstrap's highlight without moving or overlapping words around it. */
+.chulapa-search mark {
+  margin-inline: calc(var(--bs-mark-padding) * -1);
+  padding-top: 0;
+}
+
+.chulapa-search-attribution {
+  text-align: end;
+}
+
+/* The search page's thumbnail, beside the result, as in chulapa. */
+.chulapa-search-img {
+  flex-shrink: 0;
+  inline-size: clamp(5rem, 25%, 10rem);
+  aspect-ratio: 3 / 2;
+}
+
 /* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */
 .chulapa-heading-anchor {
   margin-inline-start: 0.25em;
