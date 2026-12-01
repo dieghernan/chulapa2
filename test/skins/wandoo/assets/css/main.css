@@ -1052,7 +1052,12 @@ body {
   font-size: 0.9em;
 }
 
+/* Kramdown's entries take the vertical spacing of the show_toc links:
+   Bootstrap's nav gap and link border, with the 0.25rem link padding. */
 #markdown-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
   padding: 1rem 1.5rem;
   border-radius: var(--bs-radius-5);
   background-color: var(--bs-bg-1);
@@ -1060,13 +1065,19 @@ body {
 }
 
 #markdown-toc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
   padding-inline-start: 1.5rem;
   list-style: none;
 }
 
 #markdown-toc a {
+  display: block;
+  padding-block: 0.25rem;
   color: var(--bs-fg-body);
   text-decoration: none;
+  border-block: var(--bs-border-width) solid transparent;
 }
 
 #markdown-toc a:hover {
@@ -1584,6 +1595,10 @@ body {
   }
   :where(blockquote:not([class], .blockquote *)) > * {
     margin-bottom: 0;
+  }
+  /* A quote inside a quote indents without drawing a second border. */
+  :where(blockquote:not([class], .blockquote *) blockquote:not([class])) {
+    border-inline-start: 0;
   }
 }
 
