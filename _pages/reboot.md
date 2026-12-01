@@ -4,7 +4,12 @@ title: Reboot elements
 subtitle: The Markdown elements that chulapa's reboot styled, from its kitchen sink
 header_type: base
 permalink: /reboot
+series:
+  - id: demos
+    order: 1
 ---
+
+{% include snippets/series-chapters.html %}
 
 Each section repeats an example from chulapa's
 [Kitchen Sink](https://dieghernan.github.io/chulapa/demo/15-kitchen-sink)

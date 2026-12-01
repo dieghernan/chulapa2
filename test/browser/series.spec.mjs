@@ -21,6 +21,15 @@ test("shows a page's position in each of its series", async ({ page }) => {
   await expect(walk.locator("progress")).toHaveAttribute("aria-label", "A walk through the markets progress, Part 1 of 4");
   await expect(walk.getByRole("button", { name: "Previous" })).toBeDisabled();
   await expect(walk.getByRole("link", { name: /^Next\W+walk middle$/ })).toHaveAttribute("href", /\/test\/series\/walk-middle\/$/);
+  // Previous and next share one width; the step that does not apply looks disabled.
+  const [previous, next] = await walk.locator(".chulapa-series-link").evaluateAll((links) =>
+    links.map((link) => {
+      const style = getComputedStyle(link);
+      return { width: link.getBoundingClientRect().width, color: style.color, cursor: style.cursor };
+    }));
+  expect(previous.width).toBeCloseTo(next.width, 0);
+  expect(previous.color).not.toBe(next.color);
+  expect(previous.cursor).toBe("not-allowed");
 
   // The index opens from the keyboard: integer orders, URL order for ties, and
   // a filename for the untitled chapter. A string order leaves a page out.
@@ -28,6 +37,8 @@ test("shows a page's position in each of its series", async ({ page }) => {
   await expect(index).toBeHidden();
   await walk.locator("summary").focus();
   await page.keyboard.press("Enter");
+  // The chevron turns to point down at the open index.
+  await expect(walk.locator(".chulapa-disclosure-marker")).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)");
   await expect(index.locator("li")).toHaveText(["Start at the Plaza Mayor", "walk middle", "A detour through La Latina", "End at San Miguel"]);
   await expect(index.locator('[aria-current="page"]')).toHaveText("Start at the Plaza Mayor");
 

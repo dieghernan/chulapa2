@@ -634,12 +634,28 @@ body {
   }
 }
 
+/* Previous and next share the progress bar's width in two equal halves. */
+.chulapa-series-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--bs-spacer-1);
+}
+
 /* Previous and next: outlined in the text color, as in chulapa. */
 .chulapa-series-link {
   --bs-theme-fg: var(--bs-fg-body);
   --bs-theme-border: var(--bs-fg-body);
   --bs-theme-bg: var(--bs-fg-body);
   --bs-theme-contrast: var(--bs-bg-body);
+  justify-content: center;
+}
+
+/* The step that does not apply on the first or last chapter. */
+.chulapa-series-link:disabled {
+  --bs-theme-fg: var(--bs-fg-3);
+  --bs-theme-border: var(--bs-border-color);
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 .chulapa-series-item {
@@ -659,10 +675,38 @@ body {
   color: color-mix(in oklch, var(--bs-link-hover-color) 70%, var(--bs-fg-body));
 }
 
-.chulapa-series-index > summary {
+/* Disclosures (series index, BibTeX) mark their state with a chevron that
+   points down once open, in place of the browser's triangle. */
+.chulapa-disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--bs-spacer-1);
   inline-size: fit-content;
   min-block-size: 24px;
   cursor: pointer;
+  list-style: none;
+}
+
+.chulapa-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chulapa-disclosure-marker {
+  display: inline-block;
+}
+
+.chulapa-disclosure-marker:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.chulapa-disclosure[open] > summary > .chulapa-disclosure-marker {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chulapa-disclosure-marker {
+    transition: transform 0.15s ease-in-out;
+  }
 }
 
 /* Chulapa's cloud entries keep their titles in the text color until hovered. */

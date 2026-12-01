@@ -31,6 +31,13 @@ navbar:
 footer:
   copyright: '&copy; 2026 dieghernan'
 
+# Reading series for snippets/series-chapters.html: the public demo pages.
+series:
+  demos:
+    label: '<span class="chulapa">chulapa2</span> demos'
+    part_label: Demo
+    index_label: All demos
+
 # chulapa's blog pagination. Sites with a paginated blog index also set
 # paginate, paginate_path and optionally paginator_maxnum (default 3).
 plugins:

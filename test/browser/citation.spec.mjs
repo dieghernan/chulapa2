@@ -28,6 +28,8 @@ test("cites a journal article in APA and BibTeX, with Google Scholar tags", asyn
   await block.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(code).toBeVisible();
+  // The same chevron as the series index turns to point down.
+  await expect(block.locator(".chulapa-disclosure-marker")).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)");
   const bibtex = [
     "@article{hillshade-2022,",
     "  author = {García López, Ana María and van Gogh, Jean-Luc and {Terrain Research Group}},",
