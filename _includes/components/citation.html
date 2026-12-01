@@ -6,12 +6,12 @@
 {%- include snippets/citation-data.html -%}
 {%- if citation_enabled -%}
 {%- capture citation_apa_authors -%}
-  {%- for name in citation_apa_names -%}
+  {%- for citation_apa_item in citation_apa_names -%}
     {%- unless forloop.first -%}
       {%- comment -%} APA puts a comma before the ampersand for two or more authors. {%- endcomment -%}
       {%- if forloop.last -%}, &amp; {% else %}, {% endif -%}
     {%- endunless -%}
-    {{- name | escape -}}
+    {{- citation_apa_item | escape -}}
   {%- endfor -%}
 {%- endcapture -%}
 {%- capture citation_apa_title -%}

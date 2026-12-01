@@ -111,3 +111,17 @@ test("keeps the citation readable in both color modes", async ({ page }) => {
     }
   }
 });
+
+test("adds Scholar tags wherever the block shows, and keeps the block out of the contents", async ({ page }) => {
+  // landingpage builds on default, so it gets the block and the tags.
+  await page.goto("test/article/citation-landing/");
+  await expect(page.locator(".chulapa-citation")).toHaveCount(1);
+  expect(await scholar(page)).toContainEqual(["citation_title", "A citable landing page"]);
+
+  // The block follows the content, so the table of contents and the heading
+  // permalinks leave its heading out.
+  await page.goto("test/article/sink/");
+  await expect(page.locator(".chulapa-citation")).toHaveCount(1);
+  await expect(page.locator("#chulapa-toc")).not.toContainText("How to cite this post");
+  await expect(page.locator("#chulapa-citation-label .chulapa-heading-anchor")).toHaveCount(0);
+});

@@ -1,6 +1,9 @@
 ---
 layout: minimal
 header_in_content: true
+# The citation block renders here, so head.html adds the Google Scholar tags
+# on this layout and the layouts built on it.
+chulapa_citable: true
 ---
 {% capture page_header %}
   {% unless page.show_header == false %}

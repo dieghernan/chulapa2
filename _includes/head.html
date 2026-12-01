@@ -26,7 +26,7 @@
     {%- if page.robots %}
     <meta name="robots" content="{{ page.robots | strip | escape }}">
     {%- endif %}
-    {%- if page['google-scholar'] == true and page.layout == 'default' and page.citation %}
+    {%- if page['google-scholar'] == true and layout.chulapa_citable and page.citation %}
     {%- include snippets/citation-scholar.html %}
     {%- endif %}
     <title>{% if document_page_title != empty and document_page_title != document_site_title %}{{ document_page_title | escape_once }} · {% endif %}{{ document_site_title | escape_once }}</title>

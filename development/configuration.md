@@ -175,8 +175,8 @@ point and the same collection one more. Documents need 3 points.
 
 | Key | Effect | Status |
 | --- | --- | --- |
-| `citation` | `true` or a map adds "How to cite this post" after the article in `default`: a simplified English APA reference and a BibTeX entry with a copy button. `false` turns it off, also when front matter defaults set it. | chulapa |
-| `google-scholar` | `true` adds Google Scholar's `citation_*` meta tags to a citable page in `default`. | chulapa |
+| `citation` | `true` or a map adds "How to cite this post" after the article in `default`: a simplified English APA reference and a BibTeX entry with a copy button. `false` turns it off, also when front matter defaults set it. Other values are ignored. | chulapa |
+| `google-scholar` | `true` adds Google Scholar's `citation_*` meta tags to a citable page in `default` or a layout built on it. | chulapa |
 
 The map takes CSL-style fields: `type` (`post-weblog` by default for posts,
 `webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
