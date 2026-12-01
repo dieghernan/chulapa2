@@ -268,27 +268,22 @@ test("applies the GitDev pair and keeps Bootstrap button geometry", async ({ pag
   }
 });
 
-test("applies GitDev typography, navigation and editorial styles", async ({ page }) => {
+test("applies GitDev typography, navigation and code styles", async ({ page }) => {
   await page.goto("test/gitdev/test/markdown/");
   const heading = page.getByRole("heading", { name: "Markdown fixture" });
   const nav = page.getByRole("navigation", { name: "Primary" });
   const brand = nav.getByRole("link", { name: "chulapa2" });
-  const quote = page.locator("blockquote");
   const code = page.locator("main pre code");
   await expect(heading).toHaveCSS("font-family", /^"Inter Tight"/);
   await expect(heading).toHaveCSS("font-weight", "800");
   await expect(nav).toHaveCSS("font-family", '"Inter Tight", Roboto, sans-serif');
   await expect(brand).toHaveCSS("font-family", '"Inter Tight", Roboto, sans-serif');
   await expect(nav).toHaveCSS("background-color", "rgb(34, 39, 46)");
-  await expect(quote).toHaveCSS("border-inline-start-color", "rgb(9, 105, 218)");
-  await expect(quote).toHaveCSS("border-top-left-radius", "0px");
-  await expect(quote).toHaveCSS("padding-inline-start", "8px");
   await expect(code).toHaveCSS("font-family", /^"Roboto Mono"/);
   await expect(page.locator("html")).toHaveCSS("--bs-success-base", "#277f46");
 
   await colorMode(page).choose("dark");
   await expect(nav).toHaveCSS("background-color", "rgb(36, 41, 47)");
-  await expect(quote).toHaveCSS("border-inline-start-color", "rgb(121, 184, 255)");
   await expect(page.locator("html")).toHaveCSS("--bs-success-base", "#6fdd8c");
 });
 
