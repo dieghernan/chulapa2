@@ -74,5 +74,10 @@ generated variants, including system mode. Record original stock contrast
 exceptions with measured ratios. Custom tokens and user content need their
 own contrast review.
 
+[`browser/skin-audit.mjs`](browser/skin-audit.mjs) holds the contrast audit
+and the component pages audited in every skin, each with its targets. To audit
+a new component, add its fixture page and targets to `componentPages`; the
+skin suite then runs one test per skin and page.
+
 The regular GitHub Pages build publishes `_site/`. The preview output,
 Playwright reports and this guide are excluded from that build.
