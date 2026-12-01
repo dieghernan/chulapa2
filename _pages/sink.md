@@ -57,6 +57,12 @@ Visitors compare prices and stay for a second round.
   <figcaption class="blockquote-footer">A local vendor</figcaption>
 </figure>
 
+> Ask for the market's own bread.
+>
+> > A nested quote keeps its indent without a second border.
+>
+> Then find a table outside.
+
 <figure class="figure">
   <img class="figure-img img-fluid rounded" src="https://picsum.photos/id/289/800/500" width="800" height="500" alt="A test photograph">
   <figcaption class="figure-caption">Stalls at opening time</figcaption>
