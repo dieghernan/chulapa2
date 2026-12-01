@@ -1243,13 +1243,46 @@ body {
 }
 
 /* Related and random documents scroll in a carousel: a peek of the next card
-   on narrow columns, three cards on wide ones (issue #33). */
+   on narrow columns, three cards on wide ones (issue #33). Cards that all fit
+   sit centered at their usual width (issue #50). */
 .chulapa-recommendations {
   --bs-carousel-items-gap: var(--bs-spacer-3);
 }
 
 .chulapa-recommendations .carousel-inner {
   --bs-carousel-items: 1.25;
+  justify-content: safe center;
+}
+
+/* Touch screens swipe through the cards, so the previous and next buttons
+   only show with a mouse or trackpad, and only while some card does not fit
+   (carousel.js sets data-chulapa-overflow). Hidden buttons take no focus,
+   and with a mouse they keep their place so the heading row does not shift. */
+.chulapa-recommendations-controls {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chulapa-recommendations-controls {
+    display: flex;
+    visibility: hidden;
+  }
+
+  .chulapa-recommendations[data-chulapa-overflow] .chulapa-recommendations-controls {
+    visibility: visible;
+  }
+}
+
+/* Without a label, the heading row holds only the buttons, so it leaves no
+   gap above the cards while they are hidden. */
+.chulapa-recommendations:not([data-chulapa-overflow]) > .chulapa-recommendations-bare {
+  display: none;
+}
+
+@media not ((hover: hover) and (pointer: fine)) {
+  .chulapa-recommendations > .chulapa-recommendations-bare {
+    display: none;
+  }
 }
 
 @container (width >= 540px) {
