@@ -133,6 +133,8 @@ const sinkTargets = {
   "blockquote-text": (page) => page.locator("article blockquote p"),
   "table-header": (page) => page.locator("article .table thead th").first(),
   "table-striped-cell": (page) => page.locator("article .table tbody td").first(),
+  // The copy button takes the code's color on the highlighter's surface.
+  "copy-code": (page) => page.getByRole("button", { name: "Copy code to clipboard" }).first(),
   "footnote-ref": (page) => page.locator("a.footnote"),
   "footnote-text": (page) => page.locator(".footnotes li p"),
   "footnote-backlink": (page) => page.locator(".reversefootnote"),

@@ -96,6 +96,12 @@ The market opens on Sundays and public holidays.[^hours]
 | Fruit | 08:00 | 14:00 |
 | Bakery | 07:30 | 13:30 |
 
+## Code
+
+```ruby
+puts "The market opens at 08:00"
+```
+
 ## Media
 
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
