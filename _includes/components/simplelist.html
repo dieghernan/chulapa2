@@ -1,0 +1,49 @@
+{%- comment -%}
+  Public include kept from chulapa: a compact list of documents, one row each
+  with the title, the date, the collection and a thumbnail from og_image or
+  header_img. It works with include and with jekyll-include-cache:
+  {% include components/simplelist.html cacheddocs=site.posts cachedlimit=5 %}
+  - cacheddocs: the documents. cachedlimit: the most rows (default all).
+  The archive layout also passes date_format (default "%A, %d, %B %Y"),
+  showcol (default true), divider (default true) and heading_level
+  (default 2).
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign list_docs = include.cacheddocs -%}
+{%- assign list_limit = include.cachedlimit | default: list_docs.size -%}
+{%- assign list_format = include.date_format | default: '%A, %d, %B %Y' -%}
+{%- assign list_showcol = true -%}
+{%- if include.showcol == false -%}{%- assign list_showcol = false -%}{%- endif -%}
+{%- assign list_heading = include.heading_level | default: 2 -%}
+{%- assign list_divider = true -%}
+{%- if include.divider == false -%}{%- assign list_divider = false -%}{%- endif -%}
+{%- if list_docs.size > 0 -%}
+<ul class="list-unstyled chulapa-simplelist">
+  {%- for post in list_docs limit: list_limit %}
+  {%- assign row_image = post.og_image | default: post.header_img | strip %}
+  <li class="chulapa-simplelist-item{% if list_divider %} chulapa-simplelist-divided{% endif %}">
+    <article class="row g-3 align-items-center h-entry">
+      <div class="col">
+        <h{{ list_heading }} class="fs-md fw-medium my-1 p-name no_toc"><a class="u-url" href="{{ post.url | absolute_url | escape }}">{{ post.title | default: '---' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></h{{ list_heading }}>
+        <p class="small d-flex flex-wrap align-items-center gap-2 mb-1">
+          {%- comment -%} Jekyll dates an undated document with the build time. {%- endcomment -%}
+          {%- if post.date and post.date != site.time %}
+          {%- assign row_date = post.date | date: list_format %}
+          <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=row_date lang=page_language %}</time>
+          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span>{% endif %}
+          {%- endif %}
+          {%- if list_showcol and post.collection %}
+          <span class="badge border p-category">{{ post.collection }}</span>
+          {%- endif %}
+        </p>
+      </div>
+      {%- unless row_image == empty %}
+      <a class="col-auto chulapa-simplelist-thumb" href="{{ post.url | absolute_url | escape }}" tabindex="-1" aria-hidden="true">
+        <img class="chulapa-simplelist-img" src="{{ row_image | absolute_url | escape }}" alt="" loading="lazy">
+      </a>
+      {%- endunless %}
+    </article>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

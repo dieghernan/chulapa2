@@ -193,6 +193,15 @@ const cardTargets = {
   "indexcard-category": (page) => page.locator(".chulapa-indexcard a.badge.theme-secondary").first(),
   "indexcard-tag": (page) => page.locator(".chulapa-indexcard a.badge.theme-primary").first(),
 };
+// The archive's year links, rows and back links.
+const archiveTargets = {
+  "archive-year": (page) => page.getByRole("navigation", { name: "Years" }).getByRole("link").first(),
+  "archive-year-count": (page) => page.locator("#years .badge").first(),
+  "archive-title": (page) => page.locator(".chulapa-simplelist .u-url").first(),
+  "archive-date": (page) => page.locator(".chulapa-simplelist time").first(),
+  "archive-collection": (page) => page.locator(".chulapa-simplelist .badge").first(),
+  "archive-top": (page) => page.getByRole("link", { name: "Back to the years" }).first(),
+};
 const callouts = ["note", "tip", "important", "warning", "caution"];
 // The tag cloud's buttons, section headings and entries.
 const cloudTargets = {
@@ -236,7 +245,7 @@ function sinkExceptions(skin) {
 
 for (const [skin] of catalog) {
   test(`${skin} renders the Chulapa components sink accessibly`, async ({ page }) => {
-    // Five pages at two widths, each audited in four interaction states.
+    // Six pages at two widths, each audited in four interaction states.
     test.slow();
     // The sink embeds YouTube and Spotify players and map tiles; keep the audit offline.
     await page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
@@ -270,6 +279,7 @@ for (const [skin] of catalog) {
       for (const [path, targets, label] of [
         ["test/article/landing/", landingTargets, "landing page"],
         ["test/snippets/indexcards/", cardTargets, "index cards"],
+        ["test/archive/", archiveTargets, "archive"],
       ]) {
         await page.goto(`test/skins/${skin}/${path}`);
         for (const [name, locate] of Object.entries(targets)) {

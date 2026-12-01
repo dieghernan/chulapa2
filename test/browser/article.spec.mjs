@@ -409,3 +409,12 @@ test("keeps the case of untranslated dates and capitalizes German names", async 
     "Montag, Mär 02, 2026",
   ]);
 });
+
+test("underlines links in callouts, a cue besides their color", async ({ page }) => {
+  await page.goto("test/article/sink/");
+  const links = page.locator(":is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) a");
+  await expect(links).toHaveCount(5);
+  for (const link of await links.all()) {
+    await expect(link).toHaveCSS("text-decoration-line", "underline");
+  }
+});

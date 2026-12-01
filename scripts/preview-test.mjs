@@ -24,6 +24,7 @@ const builds = [
   [["test/_gitdev-alternate.yml"], "/test/gitdev-alternate", []],
   [["test/_tokens.yml"], "/test/tokens", ["--unpublished"]],
   [["test/_navbar-overflow.yml"], "/test/navbar-overflow", ["--unpublished"]],
+  [["test/_archive.yml"], "/test/archive-notes", ["--unpublished"]],
 ];
 
 const shell = process.platform === "win32";

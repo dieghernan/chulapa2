@@ -25,6 +25,14 @@ These settings and front matter keys behave as in chulapa:
   secondary text, borders, inline code and callout titles now mix the text
   color into that surface, so they stay readable on dark colors. Code
   blocks, alerts and badges keep the page's color mode, as they did.
+- The `archive` and `indexcategory` layouts, with `include_collection`,
+  `include_missdates`, `index_sort`, `index_sort_asc` and `index_items`, and
+  the `components/simplelist.html` include. The archive keeps chulapa's
+  `#years` and per-year anchors, and the undated group keeps its `#NA`
+  anchor, now titled "Undated". Jekyll dates an undated collection document
+  with the build time; the archive treats that date as none, so undated
+  documents appear only with `include_missdates`, as chulapa documented.
+  The JSON-LD lists of these pages wait for the metadata audit.
 - The `components/indexcards.html` include, with `cacheddocs` and
   `cachedlimit`, through `include` or jekyll-include-cache's
   `include_cached`. The card image is an image element instead of a CSS
@@ -181,7 +189,7 @@ no longer finds it. `custom.css` still loads after `main.css`.
 
 ## Not available yet
 
-- The other chulapa layouts, such as `archive`, `indexcategory` and `search`.
+- The other chulapa layouts, such as `search`.
 - The `citation` block, "How to cite this post".
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its

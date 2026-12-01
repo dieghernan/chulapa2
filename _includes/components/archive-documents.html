@@ -1,0 +1,48 @@
+{%- comment -%}
+  Renderer for the archive layout, as in chulapa: alldocs, from
+  components/collection-documents.html, newest first, grouped by year and
+  month. Documents without a date join only with page.include_missdates, in
+  an "Undated" group at the #NA anchor, as chulapa named it. Jekyll dates
+  such a document with the build time, so that date counts as none. The year and
+  anchor ids (#years, #2026) match chulapa's, so existing links keep working.
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign archive_dated = alldocs | where_exp: 'item', 'item.date != nil and item.date != site.time' | sort: 'date' | reverse -%}
+{%- assign archive_years = archive_dated | group_by_exp: 'item', 'item.date | date: "%Y"' -%}
+{%- assign archive_undated = '' | split: ',' -%}
+{%- if page.include_missdates -%}
+  {%- assign archive_undated = alldocs | where_exp: 'item', 'item.date == nil or item.date == site.time' -%}
+{%- endif -%}
+{%- if archive_years.size > 0 or archive_undated.size > 0 %}
+<nav class="chulapa-archive-years row g-3 pt-5" id="years" aria-label="Years">
+  {%- for year in archive_years %}
+  <div class="col-12 sm:col-6">
+    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#{{ year.name }}">{{ year.name }} <span class="badge theme-primary rounded-pill">{{ year.items.size }}<span class="visually-hidden"> documents</span></span></a>
+  </div>
+  {%- endfor %}
+  {%- if archive_undated.size > 0 %}
+  <div class="col-12 sm:col-6">
+    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#NA">Undated <span class="badge theme-primary rounded-pill">{{ archive_undated.size }}<span class="visually-hidden"> documents</span></span></a>
+  </div>
+  {%- endif %}
+</nav>
+{%- for year in archive_years %}
+<section class="chulapa-archive mt-5" id="{{ year.name }}" aria-labelledby="{{ year.name }}-title">
+  <h2 class="border-bottom" id="{{ year.name }}-title">{{ year.name }}</h2>
+  {%- assign archive_months = year.items | group_by_exp: 'item', 'item.date | date: "%B"' %}
+  {%- for month in archive_months %}
+  <h3 class="fs-lg fw-light mt-4 no_toc">{% include snippets/datetranslate.html date=month.name lang=page_language %}</h3>
+  {% include components/simplelist.html cacheddocs=month.items date_format='%A, %d' showcol=showcol divider=false heading_level=4 %}
+  <hr class="w-50 mx-auto">
+  {%- endfor %}
+  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">Back to the years</span></a></p>
+</section>
+{%- endfor %}
+{%- if archive_undated.size > 0 %}
+<section class="chulapa-archive mt-5" id="NA" aria-labelledby="NA-title">
+  <h2 class="border-bottom" id="NA-title">Undated</h2>
+  {% include components/simplelist.html cacheddocs=archive_undated showcol=showcol divider=false heading_level=3 %}
+  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">Back to the years</span></a></p>
+</section>
+{%- endif %}
+{%- endif -%}
