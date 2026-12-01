@@ -82,7 +82,9 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 | `search.show_attrib` | `true` | `false` hides "Powered by MiniSearch" or "Powered by Fuse.js". | chulapa |
 
 A page without a title, or with `include_on_search: false` or `robots:
-noindex`, stays out of the index.
+noindex`, stays out of the index. `{% include components/search.html
+mode='inline' %}` adds a search box to any page, such as the 404 page: it
+lists the first results and links to the search page.
 
 ### Navbar
 

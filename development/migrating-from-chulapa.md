@@ -200,6 +200,7 @@ markup:
 | `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
 | `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
+| The `search/lunr.html`, `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include components/search.html mode='inline' %}`, which lists the first results and links to the search page. The theme loads its script. |
 
 The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
 and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
