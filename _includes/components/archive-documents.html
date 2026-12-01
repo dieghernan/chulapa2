@@ -14,7 +14,7 @@
   {%- assign archive_undated = alldocs | where_exp: 'item', 'item.date == nil or item.date == site.time' -%}
 {%- endif -%}
 {%- if archive_years.size > 0 or archive_undated.size > 0 %}
-<nav class="chulapa-archive-years row g-3 pt-5" id="years" aria-label="Years">
+<nav class="chulapa-archive-years row g-3 gx-8 pt-5" id="years" aria-label="Years">
   {%- for year in archive_years %}
   <div class="col-12 sm:col-6">
     <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#{{ year.name }}">{{ year.name }} <span class="badge theme-primary rounded-pill">{{ year.items.size }}<span class="visually-hidden"> documents</span></span></a>
