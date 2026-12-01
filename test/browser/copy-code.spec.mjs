@@ -50,3 +50,21 @@ test("keeps the button in the block's corner, readable in both color modes", asy
     expect((await readContrast(icon)).focus, `${mode} focus`).toBeGreaterThanOrEqual(3);
   }
 });
+
+test("reports a failed copy and lets keyboard users scroll long lines", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("Denied"));
+  });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("test/snippets/code/");
+  await page.getByRole("button", { name: "Copy code to clipboard" }).first().click();
+  await expect(page.getByRole("tooltip")).toHaveText("Unable to copy");
+  await expect(page.getByText("Unable to copy code")).toBeAttached();
+  // Only code wider than its block takes a tab stop.
+  const codes = page.locator("pre.chulapa-copy-pre > code");
+  await expect(codes.first()).toHaveAttribute("tabindex", "0");
+  await expect(codes.nth(1)).not.toHaveAttribute("tabindex", /.*/);
+  // Printed pages leave the button out.
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("button", { name: "Copy code to clipboard" }).first()).toBeHidden();
+});

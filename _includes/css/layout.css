@@ -870,6 +870,11 @@ article figcaption:is(:not([class]), .caption, .figcaption) {
   overflow-x: auto;
 }
 
+.chulapa-copy-pre > code:focus-visible {
+  outline: var(--bs-focus-ring-width) solid currentcolor;
+  outline-offset: var(--bs-spacer-1);
+}
+
 .chulapa-copy-code {
   position: absolute;
   inset-block-start: var(--bs-spacer-3);
@@ -892,6 +897,12 @@ article figcaption:is(:not([class]), .caption, .figcaption) {
 .chulapa-copy-code:focus-visible {
   outline: var(--bs-focus-ring-width) solid currentcolor;
   outline-offset: 0;
+}
+
+@media print {
+  .chulapa-copy-code {
+    display: none;
+  }
 }
 
 /* Table headers on a soft surface, underlined in the primary color. Chulapa

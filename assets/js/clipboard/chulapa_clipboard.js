@@ -4,7 +4,8 @@
 // region announces it.
 const bundle = document.querySelector("script[data-bootstrap-bundle]");
 // The page already loads Bootstrap's bundle, so importing it reuses that module.
-const { Tooltip } = bundle ? await import(bundle.src) : {};
+// Without it, copying still works and only the tooltip is missing.
+const { Tooltip } = bundle ? await import(bundle.src).catch(() => ({})) : {};
 
 const status = document.createElement("div");
 status.className = "visually-hidden";
@@ -29,6 +30,12 @@ for (const pre of document.querySelectorAll("main pre")) {
   button.append(icon);
   pre.classList.add("chulapa-copy-pre");
   pre.prepend(button);
+  // A line wider than the block scrolls inside the code, so keyboard users
+  // can reach it while it overflows.
+  new ResizeObserver(() => {
+    if (code.scrollWidth > code.clientWidth) code.tabIndex = 0;
+    else code.removeAttribute("tabindex");
+  }).observe(code);
 
   const tooltip = Tooltip ? new Tooltip(button, { trigger: "manual", placement: "left", title: "" }) : null;
   let hide;
