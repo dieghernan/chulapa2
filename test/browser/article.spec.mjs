@@ -363,7 +363,7 @@ test("centers content images within the column with small captions", async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 
   // A figcaption and Chulapa's documented {: .caption} paragraph.
-  for (const caption of [page.locator("article figcaption").first(), page.locator("article p.caption")]) {
+  for (const caption of [page.locator("article figcaption:not([class])").first(), page.locator("article figcaption.caption")]) {
     await expect(caption).toHaveCSS("font-size", "14px");
     // As in Chulapa, the caption shares the image's centered 95% box and
     // starts at its left edge.
@@ -390,7 +390,7 @@ test("leaves the images of a Leaflet map square", async ({ page }) => {
   }
   await expect(map.locator(".leaflet-marker-icon")).toHaveCSS("border-radius", "0px");
   // A content image outside the map is rounded.
-  await expect(page.locator("article p > img:not([class])")).toHaveCSS("border-radius", "8px");
+  await expect(page.locator("article .chulapa-figure > img")).toHaveCSS("border-radius", "8px");
 });
 
 test("keeps code away from the edges of highlighted blocks", async ({ page }) => {

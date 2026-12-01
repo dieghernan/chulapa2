@@ -91,6 +91,11 @@ defaults:
       path: test/_fixtures
     values:
       image_col: madrid
+  # Image caption fixtures, kept out of the Madrid gallery.
+  - scope:
+      path: test/_fixtures/figures
+    values:
+      image_col: figures
 
 # The paginated blog fixture, test/blog/index.html, as chulapa's sites set it.
 paginate: 2

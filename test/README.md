@@ -49,6 +49,7 @@ changing sources or configuration.
 | [Article footer](http://127.0.0.1:4173/chulapa2/test/posts/opening-hours/) and [cloud link encoding](http://127.0.0.1:4173/chulapa2/test/posts/plaza-mayor/) | Previous and next posts, categories, tags, related and random articles from `test/_posts`. |
 | [Tag cloud](http://127.0.0.1:4173/chulapa2/test/tags/) and [category cloud](http://127.0.0.1:4173/chulapa2/test/categories/) | Buttons sized by use, sections per label, and encoded and legacy fragments. |
 | [Journal citation](http://127.0.0.1:4173/chulapa2/test/article/citation/), [webpage citation](http://127.0.0.1:4173/chulapa2/test/article/citation-webpage/) and [post citation](http://127.0.0.1:4173/chulapa2/test/posts/tapas/) | APA and BibTeX from every citation field, plain author names, the post defaults, and the Google Scholar tags in the page source. |
+| [Image captions](http://127.0.0.1:4173/chulapa2/test/snippets/figures/) | Captions wrapped in figures for 600px, linked, narrow and wide images, and the patterns that stay as written. |
 | [Code blocks](http://127.0.0.1:4173/chulapa2/test/snippets/code/) | The copy button on highlighted, plain and line-numbered code, and a long line that scrolls inside its block. |
 | [Media snippets](http://127.0.0.1:4173/chulapa2/test/snippets/media/) | Video players for each provider and file, Spotify players and incomplete embeds. |
 | [Date snippets](http://127.0.0.1:4173/chulapa2/test/snippets/dates/) | `datetranslate` keeping the case of English and untranslated dates, and German capitals. |
