@@ -108,7 +108,9 @@ These settings and front matter keys behave as in chulapa:
   `snippets/cloud-fragment.html` include. The footer now sits inside
   `<main>`, aligned with the article. Related and random articles are now
   carousels of up to six cards with each document's `og_image` or
-  `header_img`, instead of three cards without images. Random articles are
+  `header_img`, instead of three cards without images. Cards that all fit
+  sit centered. Touch screens swipe through them; with a mouse, previous and
+  next buttons show while some card does not fit. Random articles are
   still picked when the site is built. Without `cloudtag_url` or
   `cloudcategory_url`, tags and categories show as badges without links.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,

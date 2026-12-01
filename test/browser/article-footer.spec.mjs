@@ -182,3 +182,64 @@ test("shows related documents in a carousel of image cards (#33)", async ({ page
   expect(narrowInner / narrow).toBeGreaterThan(1.1);
   expect(narrowInner / narrow).toBeLessThan(1.5);
 });
+
+// Issue #50: the buttons show with a mouse only while some card does not fit,
+// and cards that all fit sit centered.
+const twoCards = "test/archive-notes/test/notes/stall-hours/";
+const center = (box) => box.x + box.width / 2;
+
+test("centers related cards that all fit and hides their buttons", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(twoCards);
+  const related = page.getByRole("navigation", { name: "Related articles" });
+  const items = related.locator(".carousel-item");
+  await expect(items).toHaveCount(2);
+  const [first, last, inner] = await Promise.all([items.first().boundingBox(), items.last().boundingBox(), related.locator(".carousel-inner").boundingBox()]);
+  // The two cards keep a third of the row each and sit in its middle.
+  expect(Math.round(inner.width / first.width)).toBe(3);
+  expect(Math.abs((first.x + last.x + last.width) / 2 - center(inner))).toBeLessThanOrEqual(1);
+  // Hidden buttons take no focus, and without a label their row leaves no gap above the cards.
+  const next = related.getByRole("button", { name: "Next related articles", includeHidden: true });
+  await expect(next).toBeHidden();
+  await expect(related.locator(".chulapa-recommendations-bare")).toBeHidden();
+  await page.keyboard.press("Tab");
+  for (let step = 0; step < 40; step += 1) {
+    expect(await next.evaluate((button) => button === document.activeElement)).toBe(false);
+    await page.keyboard.press("Tab");
+  }
+
+  // A narrower column no longer fits both cards: the buttons appear without a reload.
+  await page.reload();
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(next).toBeVisible();
+  const previous = related.getByRole("button", { name: "Previous related articles" });
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(previous).toBeEnabled();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(next).toBeHidden();
+});
+
+test("shows the related buttons with a mouse while cards overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(post("opening-hours"));
+  for (const name of ["Related articles", "Random articles"]) {
+    const section = page.getByRole("navigation", { name });
+    await expect(section.getByRole("button", { name: `Next ${name.toLowerCase()}` })).toBeVisible();
+    await expect(section.getByRole("button", { name: `Previous ${name.toLowerCase()}` })).toBeDisabled();
+  }
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 900 }, hasTouch: true, isMobile: true });
+
+  test("swipes through related cards without buttons", async ({ page }) => {
+    await page.goto(post("opening-hours"));
+    for (const name of ["Related articles", "Random articles"]) {
+      const section = page.getByRole("navigation", { name });
+      // The cards overflow, yet no button shows.
+      expect(await section.locator(".carousel-inner").evaluate((inner) => inner.scrollWidth > inner.clientWidth)).toBe(true);
+      await expect(section.locator(".chulapa-recommendations-controls")).toBeHidden();
+    }
+  });
+});
