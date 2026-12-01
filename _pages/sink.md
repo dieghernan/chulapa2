@@ -18,9 +18,11 @@ breadcrumb_list:
 show_date: true
 show_sociallinks: true
 show_author: true
+citation: true
 author:
   name: Guest Author
   url: https://example.com/guest/
+  avatar: "https://github.com/dieghernan.png"
   location: Madrid
   links:
     - url: https://github.com/example
@@ -64,19 +66,19 @@ Stalls at closing time, after the last round of the day.
 
 ## Callouts
 
-Review the opening hours before you go.
+Review the [opening hours](#task-list-and-footnotes) before you go.
 {: .callout-note role="note" aria-label="Note"}
 
-Arrive early to find a table.
+Arrive early to [find a table](#task-list-and-footnotes).
 {: .callout-tip role="note" aria-label="Tip"}
 
-Some stalls close on Mondays.
+Some stalls [close on Mondays](#task-list-and-footnotes).
 {: .callout-important role="note" aria-label="Important"}
 
-Card payments may need a minimum amount.
+Card payments may need a [minimum amount](#task-list-and-footnotes).
 {: .callout-warning role="note" aria-label="Warning"}
 
-Do not leave bags unattended.
+Do not leave [bags](#task-list-and-footnotes) unattended.
 {: .callout-caution role="note" aria-label="Caution"}
 
 ## Task list and footnotes
@@ -95,6 +97,12 @@ The market opens on Sundays and public holidays.[^hours]
 | Fruit | 08:00 | 14:00 |
 | Bakery | 07:30 | 13:30 |
 
+## Code
+
+```ruby
+puts "The market opens at 08:00"
+```
+
 ## Media
 
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
@@ -103,7 +111,7 @@ The market opens on Sundays and public holidays.[^hours]
 
 ## Galleries
 
-{% assign externalgallery = "https://picsum.photos/seed/10/600/1200,https://picsum.photos/seed/20/800/500,https://picsum.photos/seed/30/900/1200,https://picsum.photos/seed/33/900/1500" %}
+{% assign externalgallery = "https://picsum.photos/seed/10/600/1200,https://picsum.photos/seed/20/800/500,https://picsum.photos/seed/30/900/1200,https://picsum.photos/seed/33/900/500,https://picsum.photos/seed/98/500/900" %}
 
 {% include snippets/masonry.html external=externalgallery %}
 
