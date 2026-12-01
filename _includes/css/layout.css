@@ -398,10 +398,13 @@ body {
   --bs-breadcrumb-link-hover-bg: transparent;
 }
 
-/* Chulapa's tables of contents: show_toc, show_sidetoc and Kramdown's {:toc}. */
-.chulapa-toc {
+/* Chulapa's tables of contents: show_toc, show_sidetoc and Kramdown's {:toc}.
+   Bootstrap's .nav sets its link tokens on itself, so they go on the .nav
+   for show_toc's links to share Kramdown's colors. */
+.chulapa-toc .nav {
   --bs-nav-link-color: var(--bs-fg-body);
   --bs-nav-link-hover-color: var(--bs-link-hover-color);
+  --bs-nav-link-hover-bg: transparent;
 }
 
 .chulapa-toc > .nav > .nav-item > .nav-link,
@@ -414,14 +417,15 @@ body {
   font-size: 0.9em;
 }
 
-/* Kramdown's entries take the vertical spacing of the show_toc links:
-   Bootstrap's nav gap and link border, with the 0.25rem link padding. */
+/* Kramdown's index looks like the show_toc box (.bg-1 .rounded-5 .py-3
+   .px-5), and its entries take the show_toc links' spacing: Bootstrap's
+   nav gap and link border, the 0.25rem link padding and the .ms-5 indent. */
 #markdown-toc {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  padding: 1rem 1.5rem;
-  border-radius: var(--bs-radius-5);
+  padding: var(--bs-spacer-3) var(--bs-spacer-5);
+  border-radius: 0.5rem;
   background-color: var(--bs-bg-1);
   list-style: none;
 }
@@ -430,7 +434,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
-  padding-inline-start: 1.5rem;
+  padding-inline-start: var(--bs-spacer-5);
   list-style: none;
 }
 
@@ -439,7 +443,7 @@ body {
   padding-block: 0.25rem;
   color: var(--bs-fg-body);
   text-decoration: none;
-  border-block: var(--bs-border-width) solid transparent;
+  border: var(--bs-border-width) solid transparent;
 }
 
 #markdown-toc a:hover {

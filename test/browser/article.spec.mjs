@@ -114,6 +114,25 @@ test("renders the in-page table of contents and highlights the visible section",
   const spacing = (links) => links.evaluateAll((items) => items.slice(0, 4).map((item, index) =>
     Math.round((items[index + 1] ?? item).getBoundingClientRect().top - item.getBoundingClientRect().top)));
   expect(await spacing(kramdown.locator("a"))).toEqual(await spacing(toc.locator("a")));
+  // And share the box and the colors of an entry that is not the current section.
+  const look = (element, names) => element.evaluate((node, list) => list.map((name) => getComputedStyle(node).getPropertyValue(name)), names);
+  const box = ["background-color", "padding-top", "padding-left", "border-top-left-radius"];
+  expect(await look(kramdown, box)).toEqual(await look(toc, box));
+  const entry = ["color", "background-color", "font-weight", "font-size"];
+  const weekdays = (index) => index.getByRole("link", { name: "Weekdays" });
+  // Links animate their color on hover; read the final one.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await look(weekdays(kramdown), entry)).toEqual(await look(weekdays(toc), entry));
+  // Entries start at the same distance from their box at every level.
+  const indent = async (index, name) => {
+    const [boxLeft, link] = await Promise.all([index.boundingBox(), index.getByRole("link", { name }).boundingBox()]);
+    return Math.round(link.x - boxLeft.x);
+  };
+  for (const name of ["Opening hours", "Weekdays"]) expect(await indent(kramdown, name)).toBe(await indent(toc, name));
+  await weekdays(toc).hover();
+  const hovered = await look(weekdays(toc), entry);
+  await weekdays(kramdown).hover();
+  expect(await look(weekdays(kramdown), entry)).toEqual(hovered);
 });
 
 for (const width of [390, 1280]) {
