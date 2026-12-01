@@ -62,6 +62,12 @@ The paragraph below the rule.
   <footer class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></footer>
 </blockquote>
 
+> A quote can hold another quote.
+>
+> > Nested quotes indent without a second border.
+>
+> And the outer quote continues.
+
 ## Code
 
 ```yaml

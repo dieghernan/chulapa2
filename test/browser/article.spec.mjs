@@ -110,6 +110,10 @@ test("renders the in-page table of contents and highlights the visible section",
   const kramdown = page.locator("#markdown-toc");
   await expect(kramdown).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(kramdown).toHaveCSS("list-style-type", "none");
+  // Both indexes space their entries alike.
+  const spacing = (links) => links.evaluateAll((items) => items.slice(0, 4).map((item, index) =>
+    Math.round((items[index + 1] ?? item).getBoundingClientRect().top - item.getBoundingClientRect().top)));
+  expect(await spacing(kramdown.locator("a"))).toEqual(await spacing(toc.locator("a")));
 });
 
 for (const width of [390, 1280]) {
@@ -310,8 +314,13 @@ test("styles blockquotes without a class like Bootstrap's .blockquote", async ({
   expect(reference["border-inline-start-width"]).toBe("4px");
 
   const quotes = page.locator("article blockquote:not([class])");
-  await expect(quotes).toHaveCount(2);
-  for (const quote of await quotes.all()) {
+  await expect(quotes).toHaveCount(4);
+  // A nested quote keeps the indent but draws no second border.
+  const nested = page.locator("article blockquote:not([class]) blockquote");
+  await expect(nested).toHaveCount(1);
+  await expect(nested).toHaveCSS("border-inline-start-style", "none");
+  await expect(nested).toHaveCSS("padding-inline-start", reference["padding-inline-start"]);
+  for (const quote of await page.locator("article blockquote:not([class]):not(blockquote *)").all()) {
     expect(await read(quote)).toEqual(reference);
     await expect(quote.locator(":scope > *").first()).toHaveCSS("margin-bottom", "0px");
     expect((await readContrast(quote.locator("p").first())).text).toBeGreaterThanOrEqual(4.5);
