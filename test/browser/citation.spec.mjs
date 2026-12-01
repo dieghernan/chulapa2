@@ -31,7 +31,7 @@ test("cites a journal article in APA and BibTeX, with Google Scholar tags", asyn
   const bibtex = [
     "@article{hillshade-2022,",
     "  author = {García López, Ana María and van Gogh, Jean-Luc and {Terrain Research Group}},",
-    String.raw`  title = {R \& Python: 100\% \{terrain\}\_maps},`,
+    String.raw`  title = {R \& Python: 100\% {terrain}\_maps},`,
     "  year = {2022},",
     "  month = mar,",
     "  journal = {Terrain Studies},",
@@ -85,11 +85,13 @@ test("cites a page without a date, and stays off with citation: false", async ({
   await page.goto("test/article/citation-webpage/");
   const url = page.url();
   // A webpage: italic title, plain site name, n.d. for the missing date.
-  expect(await normalized(reference(page))).toBe(`City Council, & Market Board. (n.d.). Opening hours of the city markets. chulapa2. ${url}`);
+  expect(await normalized(reference(page))).toBe(`City Council, & Market Board. (n.d.). Opening hours of the city markets. Market {Board. ${url}`);
   await expect(reference(page).locator("cite")).toHaveText("Opening hours of the city markets");
   const code = page.locator(".chulapa-citation pre code");
   await expect(code).toContainText("@misc{a-b,");
   await expect(code).not.toContainText("year");
+  // Balanced braces stay for BibTeX, as in the journal title; an unbalanced one is escaped.
+  await expect(code).toContainText(String.raw`howpublished = {Market \{Board},`);
   // Without google-scholar, no Scholar tags.
   expect(await scholar(page)).toEqual([]);
 

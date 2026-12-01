@@ -55,7 +55,9 @@ These settings and front matter keys behave as in chulapa:
 - The `citation` and `google-scholar` front matter, with the same fields,
   APA reference, BibTeX entry and Google Scholar tags. The APA reference
   puts a comma before the ampersand with two authors, as APA 7 does, which
-  chulapa left out.
+  chulapa left out. BibTeX values keep balanced braces, such as `{R}` to
+  protect capitalization, which chulapa escaped; unbalanced braces are still
+  escaped.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
