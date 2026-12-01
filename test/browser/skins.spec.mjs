@@ -15,6 +15,13 @@ const identity = {
 };
 const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", import.meta.url), "utf8")
   .trim().split(/\r?\n/).map((row) => row.split("|"));
+// Local runs audit a sample that covers each kind of skin: authored light and
+// dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
+// CI and `npm run test:skins` audit every skin.
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media"];
+const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
+  ? catalog
+  : catalog.filter(([name]) => sampleSkins.includes(name));
 const footerBackgrounds = {
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
@@ -28,6 +35,7 @@ test.describe.configure({ mode: "parallel" });
 test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
+  expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
 });
 
 test("lets reviewers move between the skins and pages of the previews", async ({ page }) => {
@@ -47,7 +55,7 @@ test("lets reviewers move between the skins and pages of the previews", async ({
   await expect(page).toHaveURL(/\/test\/skins\/$/);
 });
 
-for (const [skin, scheme] of catalog) {
+for (const [skin, scheme] of audited) {
   test(`${skin} keeps its primary and accessible states at mobile and desktop widths`, async ({ page }) => {
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
@@ -76,7 +84,7 @@ for (const [skin, scheme] of catalog) {
   });
 }
 
-for (const [skin] of catalog) {
+for (const [skin] of audited) {
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
@@ -182,7 +190,7 @@ test("maps Deeply's dark component values and uses native surfaces in the genera
   await expect(input).not.toHaveCSS("background-color", "rgb(204, 204, 204)");
 });
 
-for (const [skin, primaryScheme] of catalog.filter(([, , alternate]) => !alternate)) {
+for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alternate)) {
   const alternateScheme = primaryScheme === "dark" ? "light" : "dark";
   test(`${skin} generates a ${alternateScheme} variant with the original typography`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: alternateScheme });

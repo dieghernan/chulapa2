@@ -17,6 +17,11 @@ browsers at a time, because more stalled page loads on Windows; pass
 `--workers` to change it. To run just the skin and Kitchen Sink tests, use
 `npm test -- test/browser/skins.spec.mjs test/browser/kitchen-sink.spec.mjs`.
 
+`npm test` audits a sample of skins that covers each kind of palette. CI and
+`npm run test:skins` audit every skin; run the full matrix locally after
+changing skins or shared component colors. It takes the same Playwright
+arguments as `npm test`.
+
 ## Preview the fixtures
 
 Run `npm run preview:test` to build drafts and unpublished fixtures in
@@ -77,7 +82,8 @@ own contrast review.
 [`browser/skin-audit.mjs`](browser/skin-audit.mjs) holds the contrast audit
 and the component pages audited in every skin, each with its targets. To audit
 a new component, add its fixture page and targets to `componentPages`; the
-skin suite then runs one test per skin and page.
+skin suite then runs one test per skin and page. Keep `sampleSkins` in
+`browser/skins.spec.mjs` covering every kind of skin when the catalog grows.
 
 The regular GitHub Pages build publishes `_site/`. The preview output,
 Playwright reports and this guide are excluded from that build.
