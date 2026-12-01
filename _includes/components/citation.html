@@ -51,8 +51,8 @@
     {%- if citation_apa_source != empty %} {{ citation_apa_source }}{% endif %}
     {%- if citation_link != empty %} <a class="text-break" href="{{ citation_link | escape }}">{{ citation_link | escape }}</a>{% endif %}
   </p>
-  <details class="mt-3">
-    <summary>BibTeX</summary>
+  <details class="chulapa-disclosure mt-3">
+    <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>BibTeX</summary>
     {%- assign citation_bib_container = 'howpublished' -%}
     {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}
     <div class="language-bibtex highlighter-rouge mt-3"><div class="highlight"><pre class="highlight"><code><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,

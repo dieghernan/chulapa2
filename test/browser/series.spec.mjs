@@ -1,0 +1,101 @@
+import { expect, test } from "@playwright/test";
+import { colorMode } from "./color-mode-control.mjs";
+import { readContrast } from "./contrast.mjs";
+
+// Buttons animate their color when the color mode changes; read the final one.
+test.use({ reducedMotion: "reduce" });
+
+// The index nav sits in a closed <details>, so match its label rather than its role.
+const series = (page, name) => page.locator(".chulapa-series").filter({ has: page.locator(`nav[aria-label="${name}"]`) });
+
+test("shows a page's position in each of its series", async ({ page }) => {
+  await page.goto("test/series/walk-start/");
+  // Two series side by side; the blank-labelled one stays hidden.
+  await expect(page.locator(".chulapa-series-indices")).toHaveClass(/chulapa-series-columns-2/);
+  await expect(page.locator(".chulapa-series")).toHaveCount(2);
+
+  const walk = series(page, "A walk through the markets");
+  // The label renders Markdown; accessible names use its text.
+  await expect(walk.locator("p em")).toHaveText("markets");
+  await expect(walk.getByText("Part 1 of 4")).toBeVisible();
+  await expect(walk.locator("progress")).toHaveAttribute("aria-label", "A walk through the markets progress, Part 1 of 4");
+  await expect(walk.getByRole("button", { name: "Previous" })).toBeDisabled();
+  await expect(walk.getByRole("link", { name: /^Next\W+walk middle$/ })).toHaveAttribute("href", /\/test\/series\/walk-middle\/$/);
+  // Previous and next share one width; the step that does not apply looks disabled.
+  const [previous, next] = await walk.locator(".chulapa-series-link").evaluateAll((links) =>
+    links.map((link) => {
+      const style = getComputedStyle(link);
+      return { width: link.getBoundingClientRect().width, color: style.color, cursor: style.cursor };
+    }));
+  expect(previous.width).toBeCloseTo(next.width, 0);
+  expect(previous.color).not.toBe(next.color);
+  expect(previous.cursor).toBe("not-allowed");
+
+  // The index opens from the keyboard: integer orders, URL order for ties, and
+  // a filename for the untitled chapter. A string order leaves a page out.
+  const index = walk.getByRole("navigation", { name: "A walk through the markets", exact: true });
+  await expect(index).toBeHidden();
+  await walk.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  // The chevron turns to point down at the open index.
+  await expect(walk.locator(".chulapa-disclosure-marker")).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)");
+  await expect(index.locator("li")).toHaveText(["Start at the Plaza Mayor", "walk middle", "A detour through La Latina", "End at San Miguel"]);
+  await expect(index.locator('[aria-current="page"]')).toHaveText("Start at the Plaza Mayor");
+
+  // The tapas tour's own counter and index labels.
+  const tapas = series(page, "Tapas tour");
+  await expect(tapas.getByText("Stop 2 of 2")).toBeVisible();
+  await expect(tapas.locator("summary")).toHaveText("Stops: Tapas tour");
+  await expect(tapas.getByRole("link", { name: /^Previous\W+Tapas at the market bars$/ })).toBeVisible();
+  await expect(tapas.getByRole("button", { name: "Next" })).toBeDisabled();
+});
+
+test("moves through a series and reports duplicate orders", async ({ page }) => {
+  await page.goto("test/series/walk-middle/");
+  const walk = series(page, "A walk through the markets");
+  // A repeated series ID keeps its first entry.
+  await expect(walk.getByText("Part 2 of 4")).toBeVisible();
+  await walk.getByRole("link", { name: /^Next/ }).click();
+  await expect(page).toHaveURL(/\/test\/series\/walk-detour\/$/);
+  await series(page, "A walk through the markets").getByRole("link", { name: /^Next/ }).click();
+  await expect(page).toHaveURL(/\/test\/series\/walk-end\/$/);
+  // The one-page series stays hidden, and the tie leaves an HTML comment.
+  await expect(page.locator(".chulapa-series")).toHaveCount(1);
+  expect(await page.content()).toContain('<!-- Series "market-walk" has duplicate order 30 in test/series/walk-detour.md, test/series/walk-end.md. -->');
+
+  await page.goto("test/series/walk-unordered/");
+  await expect(page.locator(".chulapa-series")).toHaveCount(0);
+});
+
+test("shows one series of another page with series_page and series_id", async ({ page }) => {
+  await page.goto("test/series/filtered/");
+  await expect(page.locator(".chulapa-series")).toHaveCount(1);
+  await expect(page.getByText("Stop 2 of 2")).toBeVisible();
+  await expect(page.locator('[aria-current="page"]')).toHaveText("Start at the Plaza Mayor");
+});
+
+test("keeps the series readable in both color modes at every width", async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/dual/test/series/walk-start/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width < 992) {
+      await expect(page.locator(".chulapa-series-indices")).toHaveCSS("grid-template-columns", /^\d+(\.\d+)?px$/);
+      continue;
+    }
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+      const walk = series(page, "A walk through the markets");
+      for (const [label, target] of [["label", walk.locator("p").first()], ["position", walk.getByText("Part 1 of 4")], ["next", walk.getByRole("link", { name: /^Next/ })], ["summary", walk.locator("summary")]]) {
+        expect((await readContrast(target)).text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
+      }
+      // The progress fill stands out from its track.
+      const [fill, track] = await walk.locator("progress").evaluate((bar) => {
+        const style = getComputedStyle(bar);
+        return [style.color, style.backgroundColor];
+      });
+      expect(fill, mode).not.toBe(track);
+    }
+  }
+});

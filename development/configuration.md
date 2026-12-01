@@ -48,6 +48,23 @@ markup in a `<nav class="chulapa-pagination">`, which the theme styles.
 | `paginate_path` | | Path of the later pages, such as `/blog/page:num/`. | chulapa |
 | `paginator_maxnum` | `3` | Most page numbers in chulapa's pagination, at least 2. Read by the page's markup. | chulapa |
 
+### Series
+
+Reading series for the `snippets/series-chapters.html` include. Each key
+under `series` is a series ID.
+
+| Key | Default | Effect | Status |
+| --- | --- | --- | --- |
+| `series.<id>.label` | | Visible name, with Markdown and HTML. A label without text hides the series. Accessible names use its text. | chulapa |
+| `series.<id>.part_label` | `Part` | Counter prefix, as in "Part 2 of 4". | chulapa |
+| `series.<id>.index_label` | `Series index` | Label of the collapsed index. | chulapa |
+
+A page, post or collection document joins with `series: [{id, order}]` in
+its front matter, with an integer `order` unique in the series. Add
+`{% include snippets/series-chapters.html %}` where the
+navigation should show; `series_page` shows another document's series and
+`series_id` only one of them. A series shows once it has two members.
+
 ### Navbar
 
 | Key | Default | Effect | Status |

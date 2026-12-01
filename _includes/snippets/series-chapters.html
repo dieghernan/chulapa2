@@ -1,0 +1,137 @@
+{%- comment -%}
+  Public include kept from chulapa: the reading series a page belongs to,
+  each with its position, progress, previous and next links and an index.
+    {% include snippets/series-chapters.html %}
+  - series_page: the document to show (default page).
+  - series_id: show only that series.
+  _config.yml names each series under series: <id>: label, with optional
+  part_label (default Part) and index_label (default Series index). A
+  document joins with series: [{id, order}], an integer order unique in the
+  series; the part number follows the sorted order. A series shows once it
+  has two published members; duplicate orders keep the URL order and leave
+  an HTML comment.
+{%- endcomment -%}
+{%- assign series_page = include.series_page | default: page -%}
+{%- if series_page.series and site.series -%}
+  {%- comment -%}
+    The site's pages and output collection documents that join a series, by
+    URL. Jekyll reads unpublished documents only with --unpublished, so the
+    series counts exactly the pages the build writes.
+  {%- endcomment -%}
+  {%- assign series_docs = site.pages -%}
+  {%- assign series_collections = site.collections | where: 'output', true -%}
+  {%- for series_collection in series_collections -%}
+    {%- assign series_docs = series_docs | concat: series_collection.docs -%}
+  {%- endfor -%}
+  {%- assign series_docs = series_docs | where_exp: 'doc', 'doc.series' | sort: 'url' -%}
+  {%- assign series_now = site.time | date: '%s' | plus: 0 -%}
+
+  {%- include snippets/series-memberships.html memberships=series_page.series -%}
+  {%- assign series_page_memberships = series_memberships -%}
+  {%- assign series_shown = 0 -%}
+  {%- capture series_blocks -%}
+  {%- for series_membership in series_page_memberships -%}
+    {%- if include.series_id and series_membership.id != include.series_id -%}{%- continue -%}{%- endif -%}
+    {%- assign series_config = site.series[series_membership.id] -%}
+    {%- assign series_label = series_config.label | default: '' | strip -%}
+    {%- assign series_label_html = series_label | markdownify | strip -%}
+    {%- assign series_label_html_start = series_label_html | slice: 0, 3 -%}
+    {%- assign series_label_html_end = series_label_html | slice: -4, 4 -%}
+    {%- assign series_label_start = series_label | slice: 0, 3 -%}
+    {%- if series_label_html_start == '<p>' and series_label_html_end == '</p>' and series_label_start != '<p>' -%}
+      {%- assign series_label_size = series_label_html.size | minus: 7 -%}
+      {%- assign series_label_inner = series_label_html | slice: 3, series_label_size -%}
+      {%- unless series_label_inner contains '</p>' -%}{%- assign series_label_html = series_label_inner -%}{%- endunless -%}
+    {%- endif -%}
+    {%- assign series_label_text = series_label_html | strip_html | strip -%}
+    {%- assign series_label_check = series_label_text | replace: '&nbsp;', ' ' | strip -%}
+    {%- if series_label_check == empty -%}{%- continue -%}{%- endif -%}
+    {%- assign series_name = series_label_text | escape_once -%}
+    {%- assign series_part_label = series_config.part_label | default: '' | strip | default: 'Part' -%}
+    {%- assign series_index_label = series_config.index_label | default: '' | strip | default: 'Series index' -%}
+
+    {%- comment -%} The series' chapters: [order, document] pairs, future posts left out unless site.future. {%- endcomment -%}
+    {%- assign series_entries = '' | split: ',' -%}
+    {%- for series_doc in series_docs -%}
+      {%- if series_doc.collection and series_doc.date and site.future != true -%}
+        {%- assign series_doc_time = series_doc.date | date: '%s' | plus: 0 -%}
+        {%- if series_doc_time > series_now -%}{%- continue -%}{%- endif -%}
+      {%- endif -%}
+      {%- include snippets/series-memberships.html memberships=series_doc.series -%}
+      {%- assign series_doc_membership = series_memberships | where: 'id', series_membership.id | first -%}
+      {%- unless series_doc_membership -%}{%- continue -%}{%- endunless -%}
+      {%- assign series_entry = '' | split: ',' | push: series_doc_membership.order | push: series_doc -%}
+      {%- assign series_entries = series_entries | push: series_entry -%}
+    {%- endfor -%}
+    {%- assign series_groups = series_entries | group_by_exp: 'entry', 'entry[0]' | sort: 'name' -%}
+    {%- assign series_chapters = '' | split: ',' -%}
+    {%- capture series_warnings -%}
+      {%- for series_group in series_groups -%}
+        {%- if series_group.size > 1 -%}
+          {%- capture series_paths -%}{%- for series_item in series_group.items -%}{%- unless forloop.first %}, {% endunless -%}{{- series_item[1].path -}}{%- endfor -%}{%- endcapture -%}
+          <!-- Series "{{ series_membership.id | escape | replace: '--', '&#45;&#45;' }}" has duplicate order {{ series_group.name }} in {{ series_paths | escape | replace: '--', '&#45;&#45;' }}. -->
+        {%- endif -%}
+        {%- for series_item in series_group.items -%}{%- assign series_chapters = series_chapters | push: series_item[1] -%}{%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if series_chapters.size < 2 -%}{%- continue -%}{%- endif -%}
+
+    {%- assign series_part = 0 -%}
+    {%- assign series_previous = nil -%}
+    {%- assign series_next = nil -%}
+    {%- assign series_before = nil -%}
+    {%- capture series_items -%}
+      {%- for series_chapter in series_chapters -%}
+        {%- if series_chapter.url == series_page.url -%}
+          {%- assign series_part = forloop.index -%}
+          {%- assign series_previous = series_before %}
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">{% include snippets/series-chapter-title.html chapter=series_chapter %} <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        {%- else -%}
+          {%- if series_part > 0 and series_next == nil -%}{%- assign series_next = series_chapter -%}{%- endif %}
+        <li><a class="chulapa-series-item" href="{{ series_chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=series_chapter %}</a></li>
+        {%- endif -%}
+        {%- assign series_before = series_chapter -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if series_part == 0 -%}{%- continue -%}{%- endif -%}
+    {%- assign series_shown = series_shown | plus: 1 -%}
+    {%- capture series_position -%}{{ series_part_label }} {{ series_part }} of {{ series_chapters.size }}{%- endcapture %}
+  <div class="chulapa-series">
+    {{ series_warnings | strip }}
+    <p class="fw-bold mb-0">{{ series_label_html }}</p>
+    <p class="mb-0">{{ series_position | escape }}</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="{{ series_part }}" max="{{ series_chapters.size }}" aria-label="{{ series_name }} progress, {{ series_position | escape }}">{{ series_part }} of {{ series_chapters.size }}</progress>
+      <nav class="chulapa-series-nav" aria-label="{{ series_name }} previous and next">
+        {%- if series_previous %}
+        {%- capture series_previous_title %}{% include snippets/series-chapter-title.html chapter=series_previous %}{% endcapture %}
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: {{ series_previous_title }}</span></a>
+        {%- else %}
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        {%- endif %}
+        {%- if series_next %}
+        {%- capture series_next_title %}{% include snippets/series-chapter-title.html chapter=series_next %}{% endcapture %}
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {{ series_next_title }}</span></a>
+        {%- else %}
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        {%- endif %}
+      </nav>
+    </div>
+    <details class="chulapa-series-index chulapa-disclosure mt-2">
+      <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>{{ series_index_label | escape }}<span class="visually-hidden">: {{ series_name }}</span></summary>
+      <nav aria-label="{{ series_name }}">
+        <ol class="mb-0 ps-6">
+        {{- series_items }}
+        </ol>
+      </nav>
+    </details>
+  </div>
+  {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign series_blocks = series_blocks | strip -%}
+  {%- unless series_blocks == empty %}
+<div class="chulapa-series-indices chulapa-series-columns-{{ series_shown | at_most: 3 }} bg-1 rounded-5 p-4 small mb-5">
+  {{ series_blocks }}
+</div>
+  {%- endunless -%}
+{%- endif -%}

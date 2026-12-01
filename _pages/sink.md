@@ -34,6 +34,9 @@ author:
 show_toc: true
 show_sidetoc: true
 permalink: /sink
+series:
+  - id: demos
+    order: 2
 ---
 
 * Kramdown index
@@ -102,6 +105,10 @@ The market opens on Sundays and public holidays.[^hours]
 ```ruby
 puts "The market opens at 08:00"
 ```
+
+## Series navigation
+
+{% include snippets/series-chapters.html %}
 
 ## Media
 

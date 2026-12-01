@@ -6,6 +6,11 @@ header_type: base
 permalink: /bootstrap6
 show_sidetoc: true
 h_max: 3
+series:
+  - id: demos
+    order: 3
 ---
+
+{% include snippets/series-chapters.html %}
 
 {% include snippets/bootstrapdemo.html %}
