@@ -24,6 +24,8 @@ export default defineConfig({
   use: { baseURL },
   webServer: {
     command: "npm run preview:test",
+    // A folder of its own, so a running preview in _site_test keeps working.
+    env: { CHULAPA2_TEST_SITE: "_site_playwright" },
     url: baseURL,
     timeout: 180_000,
   },

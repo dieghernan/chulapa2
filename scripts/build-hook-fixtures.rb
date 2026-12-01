@@ -8,7 +8,7 @@ hooks = File.join(root, "test", "_hooks")
 config = Jekyll.configuration(
   "config" => %w[_config.yml test/_config.yml].map { |file| File.join(root, file) },
   "source" => root,
-  "destination" => File.join(root, "_site_test", "test", "hooks"),
+  "destination" => File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "hooks"),
   "baseurl" => "/chulapa2/test/hooks",
   # scripts/preview-test.mjs passes the URL for the configured test port.
   "url" => ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173"),
