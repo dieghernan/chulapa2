@@ -770,6 +770,55 @@ body {
   text-decoration: none;
 }
 
+/* ==========================================================================
+   Archive and simple list
+   ========================================================================== */
+
+/* chulapa's archive: a grid of years with their document counts, then each
+   year by month. Links keep the text color until hovered, as in chulapa. */
+.chulapa-archive-years a,
+.chulapa-archive-top,
+.chulapa-simplelist .u-url {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chulapa-archive-years a:is(:hover, :focus-visible),
+.chulapa-archive-top:is(:hover, :focus-visible),
+.chulapa-simplelist .u-url:is(:hover, :focus-visible) {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+.chulapa-simplelist-item {
+  padding-inline-start: var(--bs-spacer-3);
+  margin-block: var(--bs-spacer-1);
+}
+
+/* In simplelist, a short line separates the rows, as in chulapa. */
+.chulapa-simplelist-divided:not(:last-child)::after {
+  content: "";
+  display: block;
+  inline-size: 25%;
+  margin-block-start: var(--bs-spacer-2);
+  border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* The thumbnail is a mouse shortcut; the title is the row's link. */
+.chulapa-simplelist-thumb {
+  display: block;
+  flex: 0 0 auto;
+  inline-size: 7.5rem;
+  block-size: 4rem;
+}
+
+.chulapa-simplelist-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: var(--bs-radius-3);
+}
+
 /* Chulapa's author card and share links keep links in the text color until hovered. */
 .chulapa-author a:not(:hover, :focus-visible),
 .chulapa-share-links a:not(:hover, :focus-visible) {
