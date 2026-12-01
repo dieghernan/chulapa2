@@ -1389,6 +1389,31 @@ article figcaption:is(:not([class]), .caption, .figcaption) {
   margin-block-start: var(--bs-spacer-3);
 }
 
+/* A Markdown image and its .caption, wrapped in a figure at build time
+   (snippets/figure-captions.html). As a table, the figure takes the image's
+   width, up to the 95% box, and the caption, as its table caption, wraps to
+   that width instead of widening it. Narrow images keep a readable caption
+   width, with the image at its start. The caption sits a paragraph's margin
+   below the image, as in chulapa. */
+article .chulapa-figure {
+  display: table;
+  max-inline-size: 95%;
+  min-inline-size: min(20em, 95%);
+  margin: 0 auto var(--bs-spacer-5);
+}
+
+article .chulapa-figure img:not([class]) {
+  max-inline-size: 100%;
+  margin-inline: 0;
+}
+
+article .chulapa-figure > figcaption.caption {
+  display: table-caption;
+  caption-side: bottom;
+  max-inline-size: none;
+  margin: var(--bs-spacer-5) 0 0;
+}
+
 /* Highlighted code blocks: Bootstrap 6 leaves pre without padding, so the
    code would touch the edge of the highlighter background. The padding and
    corners match the callouts. */
