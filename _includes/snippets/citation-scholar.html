@@ -1,0 +1,58 @@
+{%- comment -%}
+  chulapa's Google Scholar tags, for a page with google-scholar: true and a
+  citation, from the same fields as the citation block.
+{%- endcomment -%}
+{%- include snippets/citation-data.html -%}
+{%- if citation_enabled -%}
+  {%- if citation_title != empty %}
+    <meta name="citation_title" content="{{ citation_title | escape }}">
+  {%- endif -%}
+  {%- for scholar_author in citation_full_names %}
+    <meta name="citation_author" content="{{ scholar_author | escape }}">
+  {%- endfor -%}
+  {%- if citation_year != empty -%}
+    {%- assign scholar_date = citation_year -%}
+    {%- if citation_month != empty and citation_day > 0 and citation_day <= 31 -%}
+      {%- assign scholar_month = citation_month_index | plus: 1 | prepend: '0' | slice: -2, 2 -%}
+      {%- assign scholar_day = citation_day | prepend: '0' | slice: -2, 2 -%}
+      {%- assign scholar_date = citation_year | append: '/' | append: scholar_month | append: '/' | append: scholar_day -%}
+    {%- endif %}
+    <meta name="citation_publication_date" content="{{ scholar_date }}">
+  {%- endif -%}
+  {%- if citation_url != empty %}
+    <meta name="citation_fulltext_html_url" content="{{ citation_url | escape }}">
+  {%- endif -%}
+  {%- comment -%} Fields passed through as entered: citation key, then tag name. {%- endcomment -%}
+  {%- assign scholar_fields = 'pdf-url:pdf_url,available-date:online_date,abstract-url:abstract_html_url,abstract:abstract,keyword:keywords,language:language,isbn:isbn,issn:issn,eissn:eissn,pmid:pmid,container-title-short:journal_abbrev,collection-title:series_title' | split: ',' -%}
+  {%- for scholar_field in scholar_fields -%}
+    {%- assign scholar_field_names = scholar_field | split: ':' -%}
+    {%- assign scholar_field_key = scholar_field_names[0] -%}
+    {%- assign scholar_field_value = page.citation[scholar_field_key] | strip -%}
+    {%- if scholar_field_value != empty %}
+    <meta name="citation_{{ scholar_field_names[1] }}" content="{{ scholar_field_value | escape }}">
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if citation_type == 'article' -%}
+    {%- if citation_container != empty %}
+    <meta name="citation_journal_title" content="{{ citation_container | escape }}">
+    {%- endif -%}
+    {%- if citation_volume != empty %}
+    <meta name="citation_volume" content="{{ citation_volume | escape }}">
+    {%- endif -%}
+    {%- if citation_issue != empty %}
+    <meta name="citation_issue" content="{{ citation_issue | escape }}">
+    {%- endif -%}
+    {%- if citation_doi != empty %}
+    <meta name="citation_doi" content="{{ citation_doi | escape }}">
+    {%- endif -%}
+    {%- assign scholar_range = citation_bib_pages | replace: '--', '-' | split: ',' | first | split: '-' -%}
+    {%- assign scholar_first = page.citation['page-first'] | strip | default: scholar_range[0] | strip -%}
+    {%- assign scholar_last = page.citation['page-last'] | strip | default: scholar_range[1] | strip -%}
+    {%- if scholar_first != empty %}
+    <meta name="citation_firstpage" content="{{ scholar_first | escape }}">
+    {%- endif -%}
+    {%- if scholar_last != empty %}
+    <meta name="citation_lastpage" content="{{ scholar_last | escape }}">
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

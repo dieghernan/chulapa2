@@ -171,6 +171,24 @@ permalinks without any setting.
 A related document shares tags with the page. Each shared tag scores one
 point and the same collection one more. Documents need 3 points.
 
+### Citation
+
+| Key | Effect | Status |
+| --- | --- | --- |
+| `citation` | `true` or a map adds "How to cite this post" after the article in `default`: a simplified English APA reference and a BibTeX entry with a copy button. `false` turns it off, also when front matter defaults set it. Other values are ignored. | chulapa |
+| `google-scholar` | `true` adds Google Scholar's `citation_*` meta tags to a citable page in `default` or a layout built on it. | chulapa |
+
+The map takes CSL-style fields: `type` (`post-weblog` by default for posts,
+`webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
+`issued`, `container-title`, `volume`, `issue`, `page`, `url` and `doi`.
+`author` falls back to the page author and then the site author; a name is a
+string or a map with `given`, `family`, `literal` and the CSL particles.
+`title`, `issued` and `url` fall back to the page title, date and address,
+and `container-title` to the site title for web entries. Google Scholar also
+reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
+`language`, `isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
+`collection-title`, `page-first` and `page-last`.
+
 ### Icons
 
 `icon` values in `project_links`, `author.links` and `footer.links` take a
