@@ -3,8 +3,8 @@
   {% include components/recommendations.html mode='related' %}
   A document scores one point for each tag it shares with the page and one
   more when it belongs to the same collection. Documents scoring 3 or more
-  are listed by score, then newest first. Jekyll dates every document, but
-  a missing date would sort last. The random mode shuffles the same documents
+  are listed by score, then newest first. Jekyll dates an undated document
+  with the build time, which counts as no date, so it sorts last. The random mode shuffles the same documents
   when the site is built. Each card shows the document's og_image or
   header_img, or an icon without either.
 {%- endcomment -%}
@@ -19,7 +19,7 @@
       {%- if document.tags contains tag -%}{%- assign score = score | plus: 1 -%}{%- endif -%}
     {%- endfor -%}
     {%- if score > 2 -%}
-      {%- capture recommendation_key -%}{{ score | prepend: '000' | slice: -3, 3 }}{{ document.date | date: '%Y%m%d%H%M%S' | default: '00000000000000' }}|{{ forloop.index0 }}{%- endcapture -%}
+      {%- capture recommendation_key -%}{{ score | prepend: '000' | slice: -3, 3 }}{% if document.date and document.date != site.time %}{{ document.date | date: '%Y%m%d%H%M%S' }}{% else %}00000000000000{% endif %}|{{ forloop.index0 }}{%- endcapture -%}
       {%- assign recommendation_keys = recommendation_keys | push: recommendation_key -%}
     {%- endif -%}
   {%- endfor -%}
@@ -63,7 +63,7 @@
                     <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
                     {%- endif %}
                   </div>
-                  {%- if document.date and document.show_date != false %}
+                  {%- if document.date and document.date != site.time and document.show_date != false %}
                   {%- assign recommendation_date = document.date | date: '%B %d, %Y' %}
                   <div class="card-footer bg-transparent small">
                     <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>

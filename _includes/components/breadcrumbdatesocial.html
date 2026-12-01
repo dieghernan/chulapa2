@@ -15,7 +15,8 @@
 {%- if page.show_breadcrumb and page.url != '/' -%}{%- assign show_crumbs = true -%}{%- endif -%}
 {%- if page.show_breadcrumb and crumb_items.size > 0 -%}{%- assign show_crumbs = true -%}{%- endif -%}
 {%- assign show_dates = false -%}
-{%- if page.show_date and page.date -%}{%- assign show_dates = true -%}{%- endif -%}
+{%- comment -%} Jekyll dates an undated document with the build time, which counts as no date. {%- endcomment -%}
+{%- if page.show_date and page.date and page.date != site.time -%}{%- assign show_dates = true -%}{%- endif -%}
 <div class="row my-1 small">
       <div class="col{% if page.show_sociallinks %} lg:col-5{% else %} lg:col-8{% endif %} lg:offset-2">
         {%- if show_crumbs %}

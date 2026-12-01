@@ -17,7 +17,8 @@
       <p class="mb-1">{{ entry.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       {%- endif %}
       <p class="small d-flex flex-wrap align-items-center gap-2 mb-0">
-        {%- if entry.date and entry.show_date != false %}
+        {%- comment -%} The build time on an undated document counts as no date. {%- endcomment -%}
+        {%- if entry.date and entry.date != site.time and entry.show_date != false %}
         {%- assign entry_date = entry.date | date: '%B %d, %Y' %}
         <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=entry_date lang=page_language %}</time></span>
         {%- endif %}
