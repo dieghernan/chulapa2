@@ -954,6 +954,11 @@ body {
   --bs-nav-link-hover-bg: transparent;
 }
 
+/* Long section titles wrap instead of overflowing the box. */
+.chulapa-toc .nav-link {
+  white-space: normal;
+}
+
 .chulapa-toc > .nav > .nav-item > .nav-link,
 #markdown-toc > li > a {
   font-weight: var(--bs-font-weight-bold);
@@ -997,21 +1002,115 @@ body {
   color: var(--bs-link-hover-color);
 }
 
-/* As in Chulapa, the side table of contents opens from a translucent tab at the left edge. */
+/* The side table of contents (components/sidetoc.html). Below lg, a pill
+   fixed at the bottom center opens the list as a bottom drawer that grows
+   with its content. From lg, the drawer shows in place in the column to the
+   right of the article, which stays below the sticky navbar while the page
+   scrolls. Both use the page colors. */
 .chulapa-sidetoc-toggle {
-  inset-block-end: 3rem;
-  min-inline-size: 2.75rem;
+  position: fixed;
+  inset-block-end: var(--bs-spacer-5);
+  inset-inline: 0;
+  z-index: var(--bs-z-fixed);
+  pointer-events: none;
+}
+
+.chulapa-sidetoc-toggle > .btn-solid {
   min-block-size: 2.75rem;
+  pointer-events: auto;
+  box-shadow: var(--bs-box-shadow);
 }
 
-.chulapa-sidetoc-toggle:is(:hover, :focus-visible) {
-  opacity: 1;
+#chulapa-sidetoc {
+  --bs-drawer-height: auto;
 }
 
-#sidetoc .nav-link.active {
-  text-decoration: underline;
-  text-decoration-thickness: 0.125em;
-  text-underline-offset: 0.2em;
+#chulapa-sidetoc .drawer-title {
+  font-size: var(--bs-font-size-md);
+  font-weight: var(--bs-font-weight-bold);
+}
+
+/* A guide line runs along the list, and the current section draws a bar
+   over it in the text color. Subsections indent inside the line. */
+#sidetoc .nav {
+  --bs-nav-gap: 0;
+  --bs-nav-link-padding-x: var(--bs-spacer-4);
+  --bs-nav-link-padding-y: 0.25rem;
+  --bs-nav-link-color: var(--bs-fg-2);
+  --bs-nav-link-hover-color: var(--bs-link-hover-color);
+  --bs-nav-link-hover-bg: transparent;
+  --bs-nav-link-active-color: var(--bs-fg-body);
+  --bs-nav-link-active-bg: transparent;
+}
+
+#sidetoc > .nav {
+  border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+#sidetoc .nav-link {
+  justify-content: flex-start;
+  margin-inline-start: calc(var(--bs-border-width) * -1);
+  white-space: normal;
+  border: 0;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+}
+
+#sidetoc .nav .nav .nav-link {
+  padding-inline-start: calc(var(--bs-nav-link-padding-x) + 0.75rem);
+  font-size: 0.9em;
+}
+
+#sidetoc .nav .nav .nav .nav-link {
+  padding-inline-start: calc(var(--bs-nav-link-padding-x) + 1.5rem);
+}
+
+/* Bootstrap's ScrollSpy also marks the parent of the current subsection;
+   the bar stays on the deepest entry. */
+#sidetoc .nav-link.active:not(:has(~ .nav .nav-link.active)) {
+  border-inline-start-color: currentcolor;
+}
+
+/* 1024px is Bootstrap 6's lg breakpoint, where lg:drawer shows in place. */
+@media (width >= 1024px) {
+  .chulapa-sidetoc {
+    position: sticky;
+    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + var(--bs-spacer-5));
+    align-self: flex-start;
+    max-block-size: calc(100dvh - var(--chulapa-navbar-height, 4rem) - var(--bs-spacer-5) * 2);
+    padding-block: var(--bs-spacer-5);
+    overflow-y: auto;
+    font-size: var(--bs-font-size-sm);
+  }
+
+  /* Bootstrap lays an inline drawer out in a row, for navbars; the column
+     stacks its title above the list. */
+  #chulapa-sidetoc,
+  #chulapa-sidetoc .drawer-body {
+    flex-direction: column;
+  }
+
+  /* The drawer's title heads the column; the close button only serves the drawer. */
+  #chulapa-sidetoc > .drawer-header {
+    display: block;
+    padding: 0 0 var(--bs-spacer-3);
+  }
+
+  #chulapa-sidetoc .drawer-title {
+    font-size: inherit;
+  }
+
+  #chulapa-sidetoc .btn-close {
+    display: none;
+  }
+
+  /* Long titles stop at two lines; sidetoc.js gives the cut ones a tooltip. */
+  #sidetoc .nav-link {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 }
 
 /* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */

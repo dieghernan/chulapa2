@@ -7,7 +7,8 @@ if (header) {
 
 // Close a drawer before following a link to a section of the same page, such
 // as a menu item or a side table of contents entry.
-for (const drawer of document.querySelectorAll("dialog.drawer")) {
+// Responsive drawers, such as lg:drawer, count too.
+for (const drawer of document.querySelectorAll('dialog.drawer, dialog[class*=":drawer"]')) {
   const closeButton = drawer.querySelector('[data-bs-dismiss="drawer"]');
   if (!closeButton) continue;
 

@@ -385,6 +385,25 @@ Leaflet’s square corners.</p>
   </details>
 </section>
       </article>
+      <div class="chulapa-sidetoc lg:col-2 print:d-none">
+        <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+          <button class="btn-solid theme-inverse rounded-pill" type="button"
+                  data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+            <i class="bi bi-list-nested" aria-hidden="true"></i>On this page
+          </button>
+        </div>
+        <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+          <div class="drawer-header">
+            <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+          </div>
+          <div class="drawer-body">
+            <nav id="sidetoc" aria-label="Side table of contents">
+              <ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-market" class="nav-link">The market</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-tables" class="nav-link">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li></ul>
+            </nav>
+          </div>
+        </dialog>
+      </div>
     </div>
     <div class="row justify-content-center">
       <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
@@ -398,24 +417,6 @@ Leaflet’s square corners.</p>
         </div>
       </div>
     </div>
-  </div>
-  <div class="chulapa-navbar chulapa-sidetoc">
-    <button class="btn-solid theme-primary chulapa-sidetoc-toggle position-fixed start-0 z-fixed rounded-start-0 rounded-end opacity-50" type="button"
-            data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc"
-            aria-label="Open the table of contents" title="Table of contents">
-      <i class="bi bi-plus-lg" aria-hidden="true"></i>
-    </button>
-    <dialog class="drawer drawer-start" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
-      <div class="drawer-header">
-        <h2 class="drawer-title fs-lg" id="chulapa-sidetoc-title">Chulapa components sink</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
-      </div>
-      <div class="drawer-body">
-        <nav id="sidetoc" aria-label="Side table of contents">
-          <ul class="navbar-nav"><li class="nav-item d-block"><a href="#the-market" class="nav-link">The market</a><ul class="navbar-nav ms-5"><li class="nav-item d-block"><a href="#the-tables" class="nav-link">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li></ul>
-        </nav>
-      </div>
-    </dialog>
   </div>
 </main>
 
@@ -439,6 +440,7 @@ Leaflet’s square corners.</p>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/test/skins/hootstrap/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/test/skins/hootstrap/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/test/skins/hootstrap/assets/js/clipboard/chulapa_clipboard.js"></script>
   </body>
 </html>
