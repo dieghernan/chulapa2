@@ -116,10 +116,19 @@ These settings and front matter keys behave as in chulapa:
   still picked when the site is built. Without `cloudtag_url` or
   `cloudcategory_url`, tags and categories show as badges without links.
 - The `search` layout and the `search` options `provider`, `label`,
-  `landing_page`, `maxwords` and `show_attrib`, with `include_on_search`, for
-  the `fusejs` provider and the new `minisearch` provider, which replaces
-  `lunr`: sites that set `provider: lunr` change it to `minisearch`. Both
-  read one index, and the libraries load from jsDelivr at a fixed version.
+  `landing_page`, `maxwords` and `show_attrib`, the legacy `fusejs_maxwords`
+  and `minisearch_maxwords`, and `include_on_search`, for the `fusejs` and
+  `minisearch` providers. MiniSearch replaces `lunr`: sites that set
+  `provider: lunr` change it to `minisearch`. Both read one index at
+  `assets/search.json`, built by the `search/documents.json` include, and
+  the libraries load from jsDelivr at a fixed version. The
+  `search/local.html` include and its `mode`, `provider` and `index`
+  parameters work as in chulapa, and `search/fusejs.html` and
+  `search/lunr.html` call it; `search/lunr.html` searches with MiniSearch.
+  The theme loads `assets/js/chulapa_search.js`. chulapa's legacy
+  `lunr-store.js`, `fusejs-store.js`, `lunr-search.js`, `fusejs-search.js`,
+  `search-lunr.css` and `search-fusejs.css` are not included: a copied
+  search page that loads them uses the `search` layout instead.
   The search now opens in a dialog from a navbar icon on every page; the
   search page reads `?q=`. Every word must match. Pages without a title or
   with `robots: noindex` stay out of the index, and dates are no longer
@@ -202,7 +211,7 @@ markup:
 | `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
 | `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
-| The `search/lunr.html`, `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include components/search.html mode='inline' %}`, which lists the first results and links to the search page. The theme loads its script. |
+| The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
 
 The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
 and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)

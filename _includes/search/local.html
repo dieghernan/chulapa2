@@ -1,18 +1,25 @@
 {%- comment -%}
-  The site search box and results (issue #55), shared by the navbar dialog
-  and the search layout:
-    {% include components/search.html mode='dialog' %}
-  - mode: dialog, for the navbar dialog, and inline, for a box inside a
-    page such as the 404 page, list the first results and link to the search
-    page; page lists them all and reads the query from ?q=.
-  Without JavaScript the form opens the search page. assets/js/search.js
-  loads the index and the engine on first use. The index, the form and the
-  results use site-relative URLs, so previews on another host search their
-  own build.
+  The site search box and results (issue #55), at chulapa's path, shared by
+  the navbar dialog, the search layout and pages such as the 404 page:
+    {% include search/local.html mode="page" provider="minisearch" index="/assets/search.json" %}
+  - mode: inline, the default, for a box inside a page such as the 404 page,
+    lists the first results and links to the search page, which Enter opens.
+    page, for the search layout, lists them all and reads and writes ?q=.
+    dialog, for the navbar dialog, works like inline.
+  - provider: minisearch or fusejs, by default search.provider.
+  - index: the JSON index, by default /assets/search.json.
+  Without JavaScript the form opens the search page.
+  assets/js/chulapa_search.js loads the index and the engine on first use.
+  The index, the form and the results use site-relative URLs, so previews on
+  another host search their own build.
 {%- endcomment -%}
 {%- include snippets/search-options.html -%}
+{%- if include.provider -%}
+  {%- assign search_provider = include.provider | strip | downcase -%}
+  {%- unless search_provider == 'fusejs' or search_provider == 'minisearch' -%}{%- assign search_provider = '' -%}{%- endunless -%}
+{%- endif -%}
 {%- if search_provider != '' -%}
-{%- assign search_mode = include.mode | default: 'page' -%}
+{%- assign search_mode = include.mode | default: 'inline' -%}
 {%- assign search_id = 'chulapa-search-' | append: search_mode -%}
 {%- if search_provider == 'minisearch' -%}
   {%- assign search_engine_name = 'MiniSearch' -%}
@@ -22,7 +29,7 @@
   {%- assign search_engine_url = 'https://www.fusejs.io/' -%}
 {%- endif -%}
 <div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
-     data-index="{{ '/assets/search.json' | relative_url }}"{% if search_provider == 'minisearch' %}
+     data-index="{{ include.index | default: '/assets/search.json' | relative_url }}"{% if search_provider == 'minisearch' %}
      data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
      data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}>
   <form role="search" action="{{ search_url | relative_url | escape }}" method="get">
