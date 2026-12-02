@@ -21,3 +21,8 @@ color-scheme: dark;
 --chulapa-post-nav-hover-color: var(--bs-primary-base);
 
 {% include skins/gitdev-common.css %}
+
+/* The series bar keeps GitDev Dark's lavender fill. */
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: var(--bs-info-base);
+}

@@ -352,11 +352,11 @@ apply to markup that chulapa2's components do not use.
 
 ## Series progress bar
 
-Series bars in the bundled skins use Chulapa's original fill against the
-chulapa2 track (`--bs-bg-3`). Butterfly and Wandoo's light fills and some
-generated alternate fills adjust the original OKLCH lightness to reach
-3:1. GitDev Dark keeps its original lavender. Auto Themer palettes and
-sites with primary or surface overrides use the semantic foreground fallback.
+The series bar blends 30% of the primary base with the primary foreground
+in OKLCH. The blend brings the fill closer to the skin's primary color
+against the `--bs-bg-3` track. GitDev Dark sets the bar's
+`--bs-progress-bar-bg` to its lavender info base. Check fill and track
+contrast when changing a site's palette.
 
 ## Cards and breadcrumbs
 

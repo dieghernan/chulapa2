@@ -803,8 +803,11 @@ body {
   max-inline-size: 100%;
 }
 
-/* Bundled skins can supply a series fill. Other palettes use the
-   primary foreground against the track. */
+/* Low specificity lets a skin override the fill on the series bar. */
+:where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+}
+
 .chulapa-series-progress {
   display: block;
   inline-size: 100%;
@@ -812,7 +815,7 @@ body {
   margin-block: var(--bs-spacer-2);
   appearance: none;
   overflow: hidden;
-  color: var(--chulapa-series-progress-fill, var(--bs-primary-fg));
+  color: var(--bs-progress-bar-bg);
   background-color: var(--bs-bg-3);
   border: 0;
   border-radius: var(--bs-radius-pill);
@@ -823,11 +826,11 @@ body {
 }
 
 .chulapa-series-progress::-webkit-progress-value {
-  background-color: var(--chulapa-series-progress-fill, var(--bs-primary-fg));
+  background-color: var(--bs-progress-bar-bg);
 }
 
 .chulapa-series-progress::-moz-progress-bar {
-  background-color: var(--chulapa-series-progress-fill, var(--bs-primary-fg));
+  background-color: var(--bs-progress-bar-bg);
 }
 
 @media (forced-colors: active) {
