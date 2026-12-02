@@ -3,15 +3,12 @@ layout: null
 sitemap: false
 ---
 {%- comment -%}
-  The site search index (issue #55), from search/documents.json. As in
-  chulapa, the legacy <provider>_maxwords setting, such as fusejs_maxwords,
-  takes precedence over search.maxwords. Without search, the index is empty.
+  The site search index (issue #55), from search/documents.json.
+  Both providers use search.maxwords. Without search, the index is empty.
 {%- endcomment -%}
 {%- include snippets/search-options.html -%}
 {%- if search_provider != '' -%}
-{%- assign search_words_key = search_provider | append: '_maxwords' -%}
-{%- assign search_maxwords = site.search[search_words_key] | default: site.search.maxwords | default: 30 -%}
-{%- include search/documents.json maxwords=search_maxwords -%}
+{%- include search/documents.json maxwords=site.search.maxwords -%}
 {%- else -%}
 []
 {%- endif -%}

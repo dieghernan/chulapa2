@@ -116,9 +116,10 @@ These settings and front matter keys behave as in chulapa:
   still picked when the site is built. Without `cloudtag_url` or
   `cloudcategory_url`, tags and categories show as badges without links.
 - The `search` layout and the `search` options `provider`, `label`,
-  `landing_page`, `maxwords` and `show_attrib`, the legacy `fusejs_maxwords`
-  and `minisearch_maxwords`, and `include_on_search`, for the `fusejs` and
-  `minisearch` providers. MiniSearch replaces `lunr`: sites that set
+  `landing_page`, `maxwords` and `show_attrib`, and `include_on_search`,
+  for the `fusejs` and `minisearch` providers. Move any per-provider word
+  limit such as `search.fusejs_maxwords` to `search.maxwords`. MiniSearch
+  replaces `lunr`: sites that set
   `provider: lunr` change it to `minisearch`. Both read one index at
   `assets/search.json`, built by the `search/documents.json` include, and
   the libraries load from jsDelivr at a fixed version. The
