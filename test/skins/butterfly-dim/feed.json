@@ -1,0 +1,30 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "chulapa2",
+  "home_page_url": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/",
+  "feed_url": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/feed.json",
+  "language": "en",
+  "description": "A Jekyll theme built on Bootstrap 6.",
+  
+  
+  "authors": [{
+    "name": "Fixture Author",
+    "url": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/test/article/"
+  }],
+  "items": [
+    {
+      "id": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/test/posts/tapas/",
+      "url": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/test/posts/tapas/",
+      "title": "Tapas near the markets",
+      "content_html": "<p>A Markdown title, and no related label: the related cards have no heading.\nIt is citable with the defaults: the post’s date and the site author.</p>\n",
+      "date_published": "2026-03-20T00:00:00+00:00",
+      "summary": "A Markdown title, and no related label: the related cards have no heading. It is citable with the defaults: the post’s date and the site author.",
+      "tags": ["food","madrid"],
+      "authors": [{
+        "name": "Fixture Author",
+        "url": "https://dieghernan.github.io/chulapa2/test/skins/butterfly-dim/test/article/"
+      }]
+    }
+    
+  ]
+}

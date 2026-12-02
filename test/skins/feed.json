@@ -1,0 +1,17 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "chulapa2",
+  "home_page_url": "https://dieghernan.github.io/chulapa2/test/skins/",
+  "feed_url": "https://dieghernan.github.io/chulapa2/test/skins/feed.json",
+  "language": "en",
+  "description": "A Jekyll theme built on Bootstrap 6.",
+  
+  
+  "authors": [{
+    "name": "Fixture Author",
+    "url": "https://dieghernan.github.io/chulapa2/test/skins/test/article/"
+  }],
+  "items": [
+    
+  ]
+}

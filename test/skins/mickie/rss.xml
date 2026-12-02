@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>chulapa2</title>
+    <generator>chulapa2</generator>
+    <link>https://dieghernan.github.io/chulapa2/test/skins/mickie/</link>
+    <description>A Jekyll theme built on Bootstrap 6.</description>
+    <language>en</language>
+    <copyright>(c) 2026, Fixture Author</copyright>
+    
+    <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Wed, 02 Dec 2026 19:52:17 +0000</lastBuildDate>
+    <category>blog</category>
+    <ttl>60</ttl>
+    <atom:link href="https://dieghernan.github.io/chulapa2/test/skins/mickie/rss.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <dc:creator>Fixture Author</dc:creator>
+      <title>Tapas near the markets</title>
+      <description>&lt;p&gt;A Markdown title, and no related label: the related cards have no heading.
+It is citable with the defaults: the post’s date and the site author.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;A Markdown title, and no related label: the related cards have no heading.
+It is citable with the defaults: the post’s date and the site author.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/test/skins/mickie/test/posts/tapas/</link>
+      <category>posts</category>
+      <category>food</category>
+      <category>madrid</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/test/skins/mickie/test/posts/tapas/</guid>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 +0000</pubDate>
+      
+    </item>
+  </channel>
+</rss>
