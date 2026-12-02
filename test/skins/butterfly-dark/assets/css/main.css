@@ -838,6 +838,12 @@ body {
   border-radius: var(--bs-radius-3);
 }
 
+/* The author's avatar keeps Bootstrap 6's avatar at chulapa's size, which
+   grew with the screen (8vmax): from 4rem on phones to 6rem on wide screens. */
+.chulapa-author .avatar {
+  --bs-avatar-size: clamp(4rem, 8vmax, 6rem);
+}
+
 /* Chulapa's author card and share links keep links in the text color until hovered. */
 .chulapa-author a:not(:hover, :focus-visible),
 .chulapa-share-links a:not(:hover, :focus-visible) {
