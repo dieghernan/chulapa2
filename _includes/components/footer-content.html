@@ -1,7 +1,7 @@
 <div class="container text-center">
         {%- if site.footer.links.size > 0 %}
         <nav aria-label="Footer links">
-          <ul class="list-unstyled d-flex flex-wrap justify-content-center gap-3 mb-2">
+          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-3 mb-2">
             {%- for link in site.footer.links %}
             {%- assign target = link.url | strip %}
             {%- unless target == empty or link.label == nil %}
@@ -11,7 +11,7 @@
                 {%- endunless %}
               {%- endif %}
             {%- if link.icon %}
-            <li><a href="{{ target | absolute_url | escape }}" title="{{ link.label | escape }}" aria-label="{{ link.label | escape }}">{% include snippets/icon.html icon=link.icon label=link.label class="fs-xl" %}</a></li>
+            <li><a class="d-flex" href="{{ target | absolute_url | escape }}" title="{{ link.label | escape }}" aria-label="{{ link.label | escape }}">{% include snippets/icon.html icon=link.icon label=link.label class="fs-xl" %}</a></li>
             {%- else %}
             <li><a href="{{ target | absolute_url | escape }}">{{ link.label | escape }}</a></li>
             {%- endif %}

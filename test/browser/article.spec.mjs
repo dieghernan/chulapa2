@@ -105,6 +105,27 @@ test("loads Font Awesome only when enabled and renders configured icons", async 
     expect(style.content).not.toBe("none");
   }
   await expect(author.getByRole("link", { name: "GitHub" }).locator(".bi-github")).toBeVisible();
+  const bootstrapIcon = footer.getByRole("link", { name: "Repository" }).locator(".bi-github");
+  const fontAwesomeIcon = footer.getByRole("link", { name: "RSS feed" }).locator(".fa-rss");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [bootstrap, awesome] = await Promise.all([bootstrapIcon.boundingBox(), fontAwesomeIcon.boundingBox()]);
+    expect(bootstrap.y).toBeCloseTo(awesome.y, 0);
+    expect(bootstrap.height).toBeCloseTo(awesome.height, 0);
+  }
+
+  for (const iconLink of [
+    footer.getByRole("link", { name: "Repository" }),
+    footer.getByRole("link", { name: "RSS feed" }),
+  ]) {
+    await expect(iconLink).toHaveCSS("text-decoration-line", "none");
+    await iconLink.hover();
+    await expect(iconLink).toHaveCSS("text-decoration-line", "none");
+    await page.keyboard.press("Tab");
+    await iconLink.focus();
+    await expect(iconLink).toHaveCSS("outline-style", "solid");
+  }
+  await expect(footer.getByRole("link", { name: "Subscribe" })).toHaveCSS("text-decoration-line", "underline");
 });
 
 test("loads a Font Awesome Kit instead of Free and renders Pro and custom icon classes", async ({ page }) => {

@@ -352,6 +352,7 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   await expect(footer.getByRole("link", { name: "Fixture home" }).locator(".bi-house-door")).toBeVisible();
   await expect(footer.getByRole("link", { name: "Email" }).locator("[data-chulapa-missing-icon]"))
     .toHaveText("Email");
+  await expect(footer.getByRole("link", { name: "Email" })).toHaveCSS("text-decoration-line", "underline");
   const navbarBackground = () => navbar.evaluate((nav) => getComputedStyle(nav).backgroundColor);
   await expect(footer).toHaveCSS("background-color", "rgb(13, 17, 23)");
   await colorMode(page).choose("dark");

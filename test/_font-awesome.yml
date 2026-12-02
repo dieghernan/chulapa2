@@ -1,6 +1,11 @@
 fa_version: 7
 footer:
   links:
+    - label: Repository
+      url: https://github.com/dieghernan/chulapa2
+      icon: bi bi-github
     - label: RSS feed
       url: /rss.xml
       icon: fa fa-rss
+    - label: Subscribe
+      url: /subscribe/
