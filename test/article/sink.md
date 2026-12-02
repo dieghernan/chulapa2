@@ -111,14 +111,26 @@ puts "The market opens at 08:00"
 
 ## Galleries
 
-{% assign externalgallery = "https://picsum.photos/seed/10/600/1200,https://picsum.photos/seed/20/800/500,https://picsum.photos/seed/30/900/1200,https://picsum.photos/seed/33/900/1500" %}
+### External
+
+{% assign externalgallery = "https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/1200,https://picsum.photos/id/1018/1200/800,https://picsum.photos/id/1019/800/1000,https://picsum.photos/id/1036/1200/800,https://picsum.photos/id/1039/800/1200" %}
+
 
 {% include snippets/masonry.html external=externalgallery %}
 
+### Internal
 
-{% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
+{% include snippets/masonry.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true %}
 
-{% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true indicators=true %}
+## Masonry
+
+### Carousel
+
+{% include snippets/carousel.html external=externalgallery interval=4000 controls=true indicators=true %}
+
+### Internal
+
+{% include snippets/carousel.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true %}
 
 ## Map
 
