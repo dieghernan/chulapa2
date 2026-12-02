@@ -1,0 +1,106 @@
+---
+layout: null
+permalink: /rss.xml
+sitemap: false
+---
+{%- assign og_image = site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
+{%- include snippets/feed-entries.html -%}
+{%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
+{%- include snippets/feed-plain-text.html html=feed_title_html -%}
+{%- assign feed_title = feed_plain_text -%}
+{%- assign feed_subtitle_html = site.subtitle | markdownify -%}
+{%- include snippets/feed-plain-text.html html=feed_subtitle_html -%}
+{%- assign feed_subtitle = feed_plain_text -%}
+{%- if feed_subtitle != empty -%}
+  {%- assign feed_title = feed_title | append: " | " | append: feed_subtitle -%}
+{%- endif -%}
+{%- assign image_description_html = site.description | default: site.github.project_tagline | markdownify -%}
+{%- include snippets/feed-plain-text.html html=image_description_html -%}
+{%- assign image_description = feed_plain_text -%}
+{%- assign channel_description_html = site.description | default: site.github.project_tagline | default: site.subtitle | default: site.title | default: "Recent entries" | markdownify -%}
+{%- include snippets/feed-plain-text.html html=channel_description_html -%}
+{%- include snippets/author-identity.html -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ feed_title | xml_escape }}</title>
+    <generator>chulapa2</generator>
+    <link>{{ '/' | absolute_url | xml_escape }}</link>
+    <description>{{ feed_plain_text | xml_escape }}</description>
+    <language>{{ feed_language | xml_escape }}</language>
+    {%- if identity_name != empty %}
+    <copyright>(c) {{ site.time | date: '%Y' }}, {{ identity_name | xml_escape }}</copyright>
+    {%- endif %}
+    {% if alldocs.first -%}
+    {%- assign channel_date = alldocs.first.date -%}
+    {%- if channel_date == site.time -%}{%- assign channel_date = alldocs.first.last_modified_at -%}{%- endif %}
+    <pubDate>{{ channel_date | date_to_rfc822 }}</pubDate>
+    {% endif -%}
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <category>blog</category>
+    <ttl>60</ttl>
+    <atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml" />
+    {% if og_image -%}
+    <image>
+      <title>{{ feed_title | xml_escape }}</title>
+      <url>{{ og_image | absolute_url | xml_escape }}</url>
+      <link>{{ '/' | absolute_url | xml_escape }}</link>
+      <description>{{ image_description | xml_escape }}</description>
+    </image>
+    {% endif -%}
+    {% for document in alldocs %}
+    {%- include snippets/canonical-url.html url=document.url canonical=document.canonical_url -%}
+    {%- include snippets/author-identity.html author=document.author -%}
+    {%- include snippets/feed-reading-time.html html=document.content -%}
+    {%- assign title_html = document.title | markdownify -%}
+    {%- include snippets/feed-plain-text.html html=title_html -%}
+    {%- assign entry_image = document.og_image | default: document.header_img | default: site.og_image -%}
+    {%- assign entry_tags = document.tags | sort -%}
+    {%- assign entry_excerpt = document.excerpt | strip -%}
+    {%- capture item_html -%}
+      {%- if document.subtitle -%}
+        {{ document.subtitle | markdownify | strip }}
+      {%- endif -%}
+      <p>{{ feed_reading_minutes }} min.</p>
+      <div>{{ document.content | markdownify }}</div>
+    {%- endcapture %}
+    <item>
+      {% if identity_name != empty -%}
+      <dc:creator>{{ identity_name | xml_escape }}</dc:creator>
+      {% endif -%}
+      <title>{{ feed_plain_text | xml_escape }}</title>
+      {% if entry_excerpt != empty -%}
+      <description>{{ entry_excerpt | xml_escape }}</description>
+      <content:encoded>{{ item_html | xml_escape }}</content:encoded>
+      {% else -%}
+      <description>{{ item_html | xml_escape }}</description>
+      {% endif -%}
+      <link>{{ canonical_url | xml_escape }}</link>
+      <category>{{ document.collection | xml_escape }}</category>
+      {% for tag in entry_tags -%}
+      {% if tag != document.layout -%}
+      <category>{{ tag | xml_escape }}</category>
+      {% endif -%}
+      {% endfor -%}
+      {% if entry_image -%}
+      {%- assign entry_image_url = entry_image | absolute_url | xml_escape -%}
+      <media:title type="plain">{{ feed_plain_text | xml_escape }}</media:title>
+      <media:content url="{{ entry_image_url }}" medium="image" />
+      <media:thumbnail url="{{ entry_image_url }}" />
+      {% endif -%}
+      <guid isPermaLink="true">{{ document.url | absolute_url | xml_escape }}</guid>
+      {%- assign entry_date = document.date -%}
+      {%- if entry_date == site.time -%}{%- assign entry_date = document.last_modified_at -%}{%- endif %}
+      <pubDate>{{ entry_date | date_to_rfc822 }}</pubDate>
+      {% if document.last_modified_at -%}
+      <dcterms:modified>{{ document.last_modified_at | date_to_xmlschema }}</dcterms:modified>
+      {%- endif %}
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

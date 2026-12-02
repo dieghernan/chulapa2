@@ -1,0 +1,24 @@
+{%- assign identity_author = include.author -%}
+{%- unless identity_author -%}
+  {%- assign identity_author = site.author -%}
+{%- endunless -%}
+{%- assign identity_name = identity_author.name -%}
+{%- assign identity_author_kind = identity_author | jsonify | slice: 0, 1 -%}
+{%- if identity_author_kind == '"' -%}
+  {%- assign identity_name = identity_author -%}
+{%- endif -%}
+{%- unless include.author -%}
+  {%- assign identity_name = identity_name | default: site.github.owner_name -%}
+{%- endunless -%}
+{%- assign identity_name = identity_name | strip_html | normalize_whitespace | strip -%}
+{%- assign identity_url = identity_author.url | strip -%}
+{%- if identity_url == empty -%}
+  {%- for identity_link in identity_author.links -%}
+    {%- assign identity_http = identity_link.url | slice: 0, 7 | downcase -%}
+    {%- assign identity_https = identity_link.url | slice: 0, 8 | downcase -%}
+    {%- if identity_http == 'http://' or identity_https == 'https://' -%}
+      {%- assign identity_url = identity_link.url | strip -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

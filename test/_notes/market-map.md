@@ -2,6 +2,8 @@
 layout: default
 title: A map of the market stalls
 date: 2026-05-20
+include_on_feed: true
+canonical_url: /test/notes/market-map/?label=a%26b&view=full
 og_image: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
 header_type: post
 tags: [stalls, prices]

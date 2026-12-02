@@ -1,6 +1,7 @@
 ---
 layout: default
 title: The full list of stalls
+include_on_feed: true
 header_type: post
 tags: [stalls, prices]
 show_date: true

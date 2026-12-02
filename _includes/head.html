@@ -31,6 +31,9 @@
     {%- include snippets/citation-scholar.html %}
     {%- endif %}
     {%- include snippets/head-metadata.html %}
+    <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="{{ '/feed.json' | absolute_url | escape }}" title="JSON Feed">
     {%- include snippets/head-jsonld.html %}
     {%- if show_color_mode_selector %}
     <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>
