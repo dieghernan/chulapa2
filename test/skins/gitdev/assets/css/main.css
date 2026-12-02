@@ -536,6 +536,16 @@ SOFTWARE.
   outline-offset: 0.15em;
 }
 
+.chulapa-footer nav a:has(> :is(i, svg)) {
+  text-decoration: none;
+}
+
+/* Center the icon glyphs without relying on either font's inline baseline. */
+.chulapa-footer nav a > i {
+  display: inline-flex;
+  line-height: 1;
+}
+
 .chulapa-footer-brand {
   font-size: calc(var(--bs-body-font-size) * 0.8);
 }
