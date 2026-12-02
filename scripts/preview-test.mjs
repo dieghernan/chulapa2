@@ -25,6 +25,8 @@ const builds = [
   [["test/_gitdev-dual.yml"], "/test/gitdev-dual", []],
   [["test/_gitdev-alternate.yml"], "/test/gitdev-alternate", []],
   [["test/_tokens.yml"], "/test/tokens", ["--unpublished"]],
+  [["test/_font-awesome.yml"], "/test/font-awesome", ["--unpublished"]],
+  [["test/_font-awesome.yml", "test/_font-awesome-kit.yml"], "/test/font-awesome-kit", ["--unpublished"]],
   [["test/_navbar-overflow.yml"], "/test/navbar-overflow", ["--unpublished"]],
   [["test/_archive.yml"], "/test/archive-notes", ["--unpublished"]],
   [["test/_primary.yml", "test/_dual.yml", "test/_search.yml"], "/test/search-fuse", ["--unpublished"]],

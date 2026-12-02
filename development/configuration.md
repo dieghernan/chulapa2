@@ -345,9 +345,16 @@ reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 ### Icons
 
 `icon` values in `project_links`, `author.links` and `footer.links` take a
-Bootstrap Icons class, such as `bi bi-github`. Chulapa's Font Awesome
-classes render the label instead until the opt-in Font Awesome integration
-lands.
+Bootstrap Icons class, such as `bi bi-github`. Set `fa_version: 6` or
+`fa_version: 7` in `_config.yml` to also render Font Awesome Free classes
+such as `fab fa-github` and `fa-solid fa-envelope`. Each major version uses
+a fixed stylesheet release with an integrity check. When Font Awesome is
+disabled, the link shows its label.
+
+Set `fa_kit_code` to the quoted identifier of a hosted Font Awesome Kit to use its
+Free, Pro or custom icons in the same links. The theme loads the Kit's
+JavaScript embed and gives it precedence over `fa_version`. Choose the
+Font Awesome version and included icons in the Kit settings.
 
 ### Callouts
 
@@ -363,5 +370,6 @@ the reason and any replacement, and record the change in the
 
 | Key | Reason | Replacement |
 | --- | --- | --- |
+| `fa5_kit_code` | Chulapa's deprecated name for a hosted Font Awesome Kit. | Move the Kit identifier to `fa_kit_code` and select Font Awesome 6 or later in the Kit settings. |
 | `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
 | `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |

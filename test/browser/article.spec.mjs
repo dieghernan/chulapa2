@@ -76,6 +76,64 @@ test("translates the date and falls back to the site author", async ({ page }) =
   await expect(page.getByRole("link", { name: /^Share on/ })).toHaveCount(0);
 });
 
+test("loads Font Awesome only when enabled and renders configured icons", async ({ page }) => {
+  const stylesheet = page.locator('head link[href*="fontawesome-free"]');
+  await page.goto("test/article/full/");
+  await expect(stylesheet).toHaveCount(0);
+  const project = page.getByRole("link", { name: "Project source" });
+  await expect(project.locator("[data-chulapa-missing-icon]")).toHaveCount(1);
+  await expect(project).toBeVisible();
+
+  await page.goto("test/font-awesome/test/article/full/");
+  await expect(stylesheet).toHaveAttribute("href", /fontawesome-free@7\.\d+\.\d+\/css\/all\.min\.css$/);
+  await expect(stylesheet).toHaveAttribute("integrity", /^sha384-/);
+  const author = page.getByRole("complementary", { name: "Author" });
+  const footer = page.getByRole("contentinfo");
+  for (const [link, icon] of [
+    [project, ".fa-github"],
+    [author.getByRole("link", { name: "Twitter" }), ".fa-twitter"],
+    [footer.getByRole("link", { name: "RSS feed" }), ".fa-rss"],
+  ]) {
+    const glyph = link.locator(icon);
+    await expect(glyph).toBeVisible();
+    await expect(glyph).toHaveAttribute("aria-hidden", "true");
+    const style = await glyph.evaluate((element) => {
+      const { content, fontFamily } = getComputedStyle(element, "::before");
+      return { content, fontFamily };
+    });
+    expect(style.fontFamily).toContain("Font Awesome");
+    expect(style.content).not.toBe("none");
+  }
+  await expect(author.getByRole("link", { name: "GitHub" }).locator(".bi-github")).toBeVisible();
+});
+
+test("loads a Font Awesome Kit instead of Free and renders Pro and custom icon classes", async ({ page }) => {
+  const kitURL = "https://kit.fontawesome.com/0a1b2c3d4e.js";
+  await page.route(kitURL, (route) => route.fulfill({
+    contentType: "application/javascript",
+    headers: { "access-control-allow-origin": "*" },
+    body: 'document.documentElement.dataset.fixtureKitLoaded = "true";',
+  }));
+  const response = await page.goto("test/font-awesome-kit/test/article/full/");
+  await expect(page.locator("html")).toHaveAttribute("data-fixture-kit-loaded", "true");
+  await expect(page.locator('head script[src^="https://kit.fontawesome.com/"]')).toHaveAttribute("src", kitURL);
+  await expect(page.locator('head link[href*="fontawesome-free"]')).toHaveCount(0);
+  const head = (await response.text()).split("<head>")[1].split("</head>")[0];
+  expect(head).toContain(`\n    <script defer src="${kitURL}" crossorigin="anonymous"></script>\n`);
+
+  const author = page.getByRole("complementary", { name: "Author" });
+  const footer = page.getByRole("contentinfo");
+  for (const [link, icon] of [
+    [page.getByRole("link", { name: "Project source" }), ".fa-brands.fa-github"],
+    [author.getByRole("link", { name: "Twitter" }), ".fab.fa-twitter"],
+    [footer.getByRole("link", { name: "Pro bell" }), ".fa-sharp.fa-light.fa-bell"],
+    [footer.getByRole("link", { name: "Custom mark" }), ".fa-kit.fa-site-mark"],
+  ]) {
+    await expect(link.locator(icon)).toHaveAttribute("aria-hidden", "true");
+    await expect(link.locator("[data-chulapa-missing-icon]")).toHaveCount(0);
+  }
+});
+
 test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("test/article/long/");
