@@ -21,7 +21,8 @@
 {%- if metadata_description == empty -%}
   {%- assign metadata_description = page.excerpt | markdownify | strip_html | normalize_whitespace | default: metadata_subtitle -%}
 {%- endif -%}
-{%- assign metadata_page_image = page.social_image | default: page.og_image | default: page.header_img | strip -%}
+{%- include snippets/document-images.html document=page -%}
+{%- assign metadata_page_image = resolved_document_image -%}
 {%- assign metadata_site_image = site.social_image | default: site.og_image | strip -%}
 {%- assign metadata_image = metadata_page_image | default: metadata_site_image | default: site.author.avatar | default: site.github.owner_gravatar_url | strip -%}
 {%- assign metadata_card = 'summary' -%}
@@ -90,6 +91,9 @@
     {%- assign image_value = page[image_key] | default: page[legacy_image_key] | strip -%}
     {%- if image_value == empty and metadata_page_image == empty and metadata_site_image != empty -%}
       {%- assign image_value = site[image_key] | default: site[legacy_image_key] | strip -%}
+    {%- endif -%}
+    {%- if field == 'alt' and image_value == empty and resolved_sharing_image == empty and resolved_header_image != empty -%}
+      {%- assign image_value = resolved_header_image_alt | strip -%}
     {%- endif -%}
     {%- if image_value != empty %}
     <meta property="og:image:{{ field }}" content="{{ image_value | normalize_whitespace | escape_once }}">

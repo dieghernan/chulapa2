@@ -1,14 +1,15 @@
 {%- comment -%}
   One document in a cloud section, as in chulapa: title, subtitle, date,
   reading time, collection and an optional thumbnail from social_image, og_image or
-  header_img.
+  header_image.
   {% include components/cloud-entry.html document=document showcol=true words_per_minute=200 %}
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
 {%- assign entry = include.document -%}
 {%- assign entry_words = entry.content | strip_html | number_of_words -%}
 {%- assign entry_minutes = entry_words | divided_by: include.words_per_minute -%}
-{%- assign entry_image = entry.social_image | default: entry.og_image | default: entry.header_img | strip -%}
+{%- include snippets/document-images.html document=entry -%}
+{%- assign entry_image = resolved_document_image -%}
 {%- assign entry_title = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
 <article class="chulapa-cloud-entry row g-3 mb-4">
     <div class="col">

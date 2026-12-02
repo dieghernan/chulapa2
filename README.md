@@ -72,11 +72,11 @@ component-level overrides and migration aliases.
 
 ## Load fonts
 
-Declare Google Fonts stylesheet URLs in the top-level `googlefonts` list.
+Declare Google Fonts stylesheet URLs in the top-level `google_fonts` list (see [renamed YAML keys](development/configuration.md#renamed-yaml-keys)).
 Use the family tokens under `vars` to apply the loaded fonts.
 
 ```yaml
-googlefonts:
+google_fonts:
   - url: "https://fonts.googleapis.com/css2?family=Raleway&family=Rubik&display=swap"
 
 chulapa-skin:

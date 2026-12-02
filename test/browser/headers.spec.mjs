@@ -36,6 +36,10 @@ for (const width of [390, 1280]) {
     await expect(heading).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(banner).toHaveAttribute("src", /\/chulapa2\/test\/dual\/test\/_fixtures\/juan-gomez-XO3v5IAeAR4-unsplash\.jpg$/);
+    await expect(page.locator('head meta[property="og:image"]'))
+      .toHaveAttribute("content", await banner.getAttribute("src"));
+    await expect(page.locator('head meta[property="og:image:alt"]'))
+      .toHaveAttribute("content", "Red and beige buildings on Plaza Mayor in Madrid");
     await expect.poll(() => banner.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
     await expect(banner).toHaveCSS("object-fit", "cover");
     await expect(banner).toHaveCSS("height", "180px");

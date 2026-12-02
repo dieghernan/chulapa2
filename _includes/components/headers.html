@@ -3,7 +3,8 @@
 {%- if page.title and supported_headers contains header_type %}
   {%- assign is_hero = false %}
   {%- if header_type == 'hero' or header_type == 'splash' %}{% assign is_hero = true %}{% endif %}
-  {%- assign header_image = include.imghero | default: page.header_img | strip %}
+  {%- include snippets/document-images.html document=page %}
+  {%- assign header_image = include.imghero | default: resolved_header_image | strip %}
   {%- assign header_projects = include.projects | default: page.project_links %}
   {%- capture page_header_markup -%}
 <header class="chulapa-header {% if header_type == 'post' %}text-start{% else %}text-center{% endif %}{% if is_hero %} chulapa-hero{% if header_type == 'splash' %} chulapa-splash{% endif %} d-flex align-items-center position-relative z-0{% unless header_image == empty %} chulapa-hero-photo{% endunless %}{% endif %}">
@@ -11,14 +12,14 @@
   {%- if header_type == 'image' %}
   <div class="container">
     <img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}"
-         alt="{{ page.header_img_alt | escape }}">
+         alt="{{ resolved_header_image_alt | escape }}">
   </div>
   {%- elsif is_hero %}
   <img class="position-absolute top-0 start-0 z-n1 d-block w-100 h-100 object-fit-cover" src="{{ header_image | absolute_url | escape_once }}"
-       alt="{{ page.header_img_alt | escape }}">
+       alt="{{ resolved_header_image_alt | escape }}">
   {%- else %}
   <img class="chulapa-header-banner d-block w-100 object-fit-cover" src="{{ header_image | absolute_url | escape_once }}"
-       alt="{{ page.header_img_alt | escape }}">
+       alt="{{ resolved_header_image_alt | escape }}">
   {%- endif %}
   {%- endunless %}
   <div class="container {% if is_hero %}py-7{% else %}pt-7{% endif %}">

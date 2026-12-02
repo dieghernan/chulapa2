@@ -11,12 +11,35 @@ chulapa:
 - **chulapa**: works as in chulapa.
 - **Extended**: works as in chulapa and accepts more values.
 - **New**: added in chulapa2.
+- **Renamed**: prefer the new spelling. See [renamed YAML keys](#renamed-yaml-keys).
 
 [Retired chulapa options](#retired-chulapa-options) lists the keys that
 chulapa2 drops on purpose. Keys that chulapa2 does not implement yet are
 listed in the [migration guide](migrating-from-chulapa.md#not-available-yet)
 and tracked in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 Update this reference whenever a change adds, extends or retires a key.
+
+## Renamed YAML keys
+
+Use the preferred spelling in new configuration. The Chulapa names in the
+right column remain supported as fallbacks. For the archive flag, an explicit
+`false` takes precedence over the old key. An empty Google Fonts list clears the
+old list, and an empty header image or alt text clears its old value.
+
+| Scope | Preferred in chulapa2 | Chulapa fallback |
+| --- | --- | --- |
+| Site | `google_fonts` | `googlefonts` |
+| Site | `x_handle` | `twitter_site` |
+| Site or page | `lang` | `locale` |
+| Page | `header_image` | `header_img` |
+| Page | `header_image_alt` | `header_img_alt` |
+| Archive page | `include_undated` | `include_missdates` |
+| Page | `social_title` | `og_title` |
+| Site or page | `social_image` | `og_image` |
+| Site or page | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | `og_image_alt`, `og_image_width`, `og_image_height`, `og_image_type` |
+| Site or page | `social_locale`, `social_locale_alternates` | `og_locale`, `og_locale_alternate` |
+| Page | `social_type` | `og_type` |
+| Page | `social_article_author`, `social_article_section` | `og_article_author`, `og_article_section` |
 
 ## Site settings
 
@@ -129,7 +152,7 @@ bar.
 | `chulapa-skin.vars` | Explicit tokens. Also accepts Bootstrap 6 token names, custom properties starting with `--`, tokens scoped to one component class and shared `light-dark()` values. chulapa's Sass names work as aliases. | Extended |
 | `chulapa-skin.use-dual-mode` | Adds the alternate appearance, named or generated from the skin, and the color mode control in the navbar. | New |
 | `chulapa-skin-dark` | Alternate appearance: `skin`, `autothemer`, `highlight` and `vars`. Takes precedence over a generated one. | chulapa |
-| `googlefonts` | List of Google Fonts stylesheets, each with a `url` starting with `https://fonts.googleapis.com/`. | chulapa |
+| `google_fonts` | List of Google Fonts stylesheets, each with a `url` starting with `https://fonts.googleapis.com/`. | Renamed |
 
 These custom properties can be set in `vars` or in CSS:
 
@@ -165,7 +188,7 @@ Set these per page, or for many pages with Jekyll's
 | --- | --- | --- | --- |
 | `layout` | `default`, `landingpage`, `minimal`, `archive`, `indexcategory`, `cloudtag`, `cloudcategory`, `search` | `default` renders the header, the article and its options. `landingpage` is `default` on the hero's colors, from the header to the footer. `minimal` renders only the navbar, the content and the footer. `archive`, `indexcategory`, `cloudtag` and `cloudcategory` add the documents by date, as index cards or as a tag or category cloud after the content of a `default` page. `search` adds the search box and every result after the content. | chulapa |
 | `include_collection` | Comma-separated collection names | Limits an archive, index or cloud to those collections. Without it, the listing covers every collection and shows each entry's collection. | chulapa |
-| `include_missdates` | `true` | `archive` also lists documents without a date, in an "Undated" group at the `#NA` anchor. | chulapa |
+| `include_undated` | `true`, `false` | With `true`, the archive also lists documents without a date in an "Undated" group at the `#NA` anchor. | Renamed |
 | `index_sort`, `index_sort_asc`, `index_items` | Field name, `true`, number | `indexcategory` sorts by the field (default `name`), descending unless `index_sort_asc`, and shows up to `index_items` cards (default 10). | chulapa |
 | `show_header` | `true`, `false` | `false` hides the header in `default`. `true` adds the header to `minimal`. | chulapa |
 | `header_in_content` | `true` | Layout front matter, not page front matter. A layout built on `minimal` that renders its own header sets it, so `minimal` does not add a second one when a page sets `show_header: true`. `default` sets it. | chulapa |
@@ -180,7 +203,7 @@ Set these per page, or for many pages with Jekyll's
 | `seo_title` | Replaces the browser title without changing the visible heading. | chulapa |
 | `description` | Sets a plain-text metadata description. The home page falls back to the site description first. The next fallbacks are the page excerpt and subtitle. | chulapa |
 | `social_title` | Overrides the browser title for sharing. | Extended |
-| `social_image` | Sharing image and thumbnail for cards, lists and local search. Sharing metadata falls back to `header_img`, the site sharing image or the site author's avatar. | Extended |
+| `social_image` | Sharing image and thumbnail for cards, lists and local search. Sharing metadata falls back to `header_image`, the site sharing image or the site author's avatar. | Extended |
 | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | Describe the selected image. Site-level values apply to the site's default image. | Extended |
 | `social_type` | Overrides the Open Graph type. Defaults to `article` for posts and `website` for other pages. | Extended |
 | `social_article_author`, `social_article_section` | Overrides the article author URL and section. Defaults to the author URL and first category when available. | Extended |
@@ -209,7 +232,7 @@ Pages with `robots: noindex` or `robots: none` skip the graph.
 
 | Key | Effect |
 | --- | --- |
-| `schema_image` | Representative post image URL or list of URLs. Falls back to the post's `social_image`, `og_image` or `header_img` when no schema image is available. The first valid image is also the page's `primaryImageOfPage`. |
+| `schema_image` | Representative post image URL or list of URLs. Falls back to the post's `social_image`, `og_image` or `header_image` when no schema image is available. The first valid image is also the page's `primaryImageOfPage`. |
 | `author` | Post author, with `name` and optional `url`, `avatar`, `location` and profile `links`. Use HTTP(S) profile URLs to identify the author in `sameAs`. A post without a page author uses the site author. |
 | `tags`, `categories` | Add `keywords` and `articleSection`, respectively, to a post's structured data. |
 | `last_modified_at` | Adds the post's modification date when set. The publication date comes from Jekyll's post date. |
@@ -257,8 +280,8 @@ to check Google's eligibility rules for a representative page.
 | `header_type` | none | `base`, `post`, `image`, `hero` or `splash`. Without a supported value, `default` prints the title as a plain `<h1>`. | chulapa |
 | `title` | | Header title. Accepts inline Markdown. | chulapa |
 | `subtitle` | | Text below the title. Accepts inline Markdown. | chulapa |
-| `header_img` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. | chulapa |
-| `header_img_alt` | empty | Alternative text for `header_img`. An empty value marks the image as decorative. | chulapa |
+| `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. | Renamed |
+| `header_image_alt` | empty | Alternative text for `header_image`. An empty value marks the image as decorative. | Renamed |
 | `project_links` | | Buttons with `label`, `url` and an optional `icon`. Shown in every header type. | chulapa |
 
 ### Article header options
@@ -293,7 +316,7 @@ permalinks without any setting.
 | `show_tags` | Shows `tags` as badges. | chulapa |
 | `cloudcategory_url` | Category cloud page the category badges link to. Without it, they are not links. | chulapa |
 | `cloudtag_url` | Tag cloud page the tag badges link to. Without it, they are not links. | chulapa |
-| `show_related` | Shows up to six related documents as cards in a carousel. Each card uses the document's `social_image`, `og_image`, `header_img` or an icon. Cards that all fit are centered; with a mouse, previous and next buttons show while some card does not fit. | Extended |
+| `show_related` | Shows up to six related documents as cards in a carousel. Each card uses the document's `social_image`, `og_image`, `header_image` or an icon. Cards that all fit are centered; with a mouse, previous and next buttons show while some card does not fit. | Extended |
 | `related_label` | HTML shown above the related documents, such as `<h2>Related</h2>`. | chulapa |
 | `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. | Extended |
 | `random_label` | HTML shown above the random documents. | chulapa |
