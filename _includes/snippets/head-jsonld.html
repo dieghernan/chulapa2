@@ -1,0 +1,165 @@
+{%- assign jsonld_directives = page.robots | downcase | replace: ' ', '' | split: ',' -%}
+{%- capture jsonld_home -%}{%- include snippets/jsonld-url.html value='/' -%}{%- endcapture -%}
+{%- if jsonld_home != empty and metadata_canonical != empty -%}
+{%- unless jsonld_directives contains 'noindex' or jsonld_directives contains 'none' -%}
+  {%- assign jsonld_website_id = jsonld_home | append: '#website' -%}
+  {%- assign jsonld_page_id = metadata_canonical | append: '#webpage' -%}
+  {%- assign jsonld_page_type = 'WebPage' -%}
+  {%- assign jsonld_collection = '' -%}
+  {%- if layout.chulapa_collection_list -%}
+    {%- assign jsonld_page_type = 'CollectionPage' -%}
+    {%- capture jsonld_collection -%}{%- include snippets/collection-jsonld.html -%}{%- endcapture -%}
+  {%- endif -%}
+  {%- assign jsonld_page_name = metadata_page_title | default: metadata_site_title -%}
+  {%- assign jsonld_homepage = false -%}
+  {%- if metadata_page_path == '/' and metadata_site_title != empty -%}
+    {%- assign jsonld_homepage = true -%}
+  {%- endif -%}
+  {%- assign jsonld_breadcrumb = false -%}
+  {%- if page.breadcrumb_list or page.show_breadcrumb -%}
+    {%- include snippets/breadcrumb-names.html -%}
+    {%- if crumb_items.size > 0 -%}
+      {%- assign jsonld_breadcrumb = true -%}
+    {%- elsif page.show_breadcrumb and metadata_page_path != '/' -%}
+      {%- assign jsonld_breadcrumb = true -%}
+    {%- endif -%}
+    {%- assign jsonld_breadcrumb_id = metadata_canonical | append: '#breadcrumb' -%}
+    {%- assign jsonld_crumb_urls = '' | split: ',' -%}
+    {%- for item in crumb_items -%}
+      {%- capture item_url -%}{%- include snippets/jsonld-url.html value=item.url -%}{%- endcapture -%}
+      {%- if item_url == empty -%}
+        {%- assign jsonld_breadcrumb = false -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- assign jsonld_crumb_urls = jsonld_crumb_urls | push: item_url -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign jsonld_article = false -%}
+  {%- if page.collection == 'posts' and metadata_page_title != empty -%}
+    {%- assign jsonld_article = true -%}
+    {%- assign jsonld_article_id = metadata_canonical | append: '#article' -%}
+    {%- assign jsonld_author = page.author | default: site.author -%}
+    {%- assign jsonld_author_name = jsonld_author.name | strip_html | normalize_whitespace -%}
+    {%- assign jsonld_author_kind = jsonld_author | jsonify | slice: 0, 1 -%}
+    {%- if jsonld_author_kind == '"' -%}
+      {%- assign jsonld_author_name = jsonld_author | strip_html | normalize_whitespace -%}
+    {%- endif -%}
+    {%- assign jsonld_published_date = '' -%}
+    {%- if page.date and page.date != site.time -%}
+      {%- assign jsonld_published_date = page.date | date_to_xmlschema -%}
+    {%- endif -%}
+    {%- assign jsonld_modified_date = page.last_modified_at | strip -%}
+    {%- unless jsonld_modified_date == empty -%}
+      {%- assign jsonld_modified_date = page.last_modified_at | date_to_xmlschema -%}
+    {%- endunless -%}
+    {%- include snippets/article-images.html -%}
+  {%- endif -%}
+  {%- assign jsonld_primary_image = '' -%}
+  {%- if jsonld_article -%}{%- assign jsonld_primary_image = jsonld_images.first -%}{%- endif -%}
+  {%- unless jsonld_primary_image and jsonld_primary_image != empty -%}
+    {%- capture jsonld_primary_image -%}{%- include snippets/jsonld-url.html value=metadata_page_image -%}{%- endcapture -%}
+  {%- endunless -%}
+  {%- assign jsonld_publisher = false -%}
+  {%- if jsonld_homepage or jsonld_article -%}
+    {%- assign jsonld_publisher_name = site.publisher.name | strip_html | normalize_whitespace -%}
+    {%- assign jsonld_publisher_type = site.publisher.type | default: 'Organization' -%}
+    {%- if jsonld_publisher_name != empty -%}
+      {%- if jsonld_publisher_type == 'Organization' or jsonld_publisher_type == 'Person' -%}
+        {%- assign jsonld_publisher = true -%}
+        {%- assign jsonld_publisher_id = jsonld_home | append: '#publisher' -%}
+        {%- capture jsonld_publisher_url -%}{%- include snippets/jsonld-url.html value=site.publisher.url -%}{%- endcapture -%}
+        {%- assign jsonld_publisher_image_key = 'logo' -%}
+        {%- if jsonld_publisher_type == 'Person' -%}{%- assign jsonld_publisher_image_key = 'image' -%}{%- endif -%}
+        {%- assign jsonld_publisher_asset = site.publisher[jsonld_publisher_image_key] -%}
+        {%- capture jsonld_publisher_image -%}{%- include snippets/jsonld-url.html value=jsonld_publisher_asset -%}{%- endcapture -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": {{ jsonld_page_type | jsonify }},
+            "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %},
+            "url": {% include snippets/jsonld-string.html value=metadata_canonical decode_html=false %},
+            "isPartOf": { "@id": {% include snippets/jsonld-string.html value=jsonld_website_id decode_html=false %} },
+            "inLanguage": {% include snippets/jsonld-string.html value=page_language %}{%- unless jsonld_page_name == empty %},
+            "name": {% include snippets/jsonld-string.html value=jsonld_page_name %}{%- endunless %}{%- unless metadata_description == empty %},
+            "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_primary_image == empty %},
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": {% include snippets/jsonld-string.html value=jsonld_primary_image decode_html=false %}
+            }{%- endunless %}{%- if jsonld_breadcrumb %},
+            "breadcrumb": { "@id": {% include snippets/jsonld-string.html value=jsonld_breadcrumb_id decode_html=false %} }{%- endif %}{%- if jsonld_article %},
+            "mainEntity": { "@id": {% include snippets/jsonld-string.html value=jsonld_article_id decode_html=false %} }{%- elsif jsonld_collection != empty %},
+            "mainEntity": { "@id": {% include snippets/jsonld-string.html value=jsonld_list_id decode_html=false %} }{%- endif %}
+          }{%- unless jsonld_collection == empty %},{{ jsonld_collection }}{%- endunless %}{%- if jsonld_homepage %},
+          {
+            "@type": "WebSite",
+            "@id": {% include snippets/jsonld-string.html value=jsonld_website_id decode_html=false %},
+            "url": {% include snippets/jsonld-string.html value=jsonld_home decode_html=false %},
+            "name": {% include snippets/jsonld-string.html value=metadata_site_title %}{%- if jsonld_publisher %},
+            "publisher": { "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %} }{%- endif %}
+          }{%- endif %}{%- if jsonld_article %},
+          {
+            "@type": "BlogPosting",
+            "@id": {% include snippets/jsonld-string.html value=jsonld_article_id decode_html=false %},
+            "mainEntityOfPage": { "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %} },
+            "headline": {% include snippets/jsonld-string.html value=metadata_page_title %}{%- unless jsonld_published_date == empty %},
+            "datePublished": {{ jsonld_published_date | jsonify }}{%- endunless %}{%- unless jsonld_modified_date == empty %},
+            "dateModified": {{ jsonld_modified_date | jsonify }}{%- endunless %}{%- unless jsonld_author_name == empty %},
+            "author": {% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name %}{%- endunless -%}
+            {%- include snippets/article-taxonomy.html %}{%- unless jsonld_images == empty %},
+            "image": [
+              {%- for image in jsonld_images %}
+              {% include snippets/jsonld-string.html value=image decode_html=false %}{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ]{%- endunless %}{%- if jsonld_publisher %},
+            "publisher": { "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %} }{%- endif %}
+          }{%- endif %}{%- if jsonld_publisher %},
+          {
+            "@type": {{ jsonld_publisher_type | jsonify }},
+            "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %},
+            "name": {% include snippets/jsonld-string.html value=jsonld_publisher_name %}{%- unless jsonld_publisher_url == empty %},
+            "url": {% include snippets/jsonld-string.html value=jsonld_publisher_url decode_html=false %}{%- endunless %}{%- unless jsonld_publisher_image == empty %},
+            "{{ jsonld_publisher_image_key }}": {% include snippets/jsonld-string.html value=jsonld_publisher_image decode_html=false %}{%- endunless %}
+          }{%- endif %}{%- if jsonld_breadcrumb %},
+          {
+            "@type": "BreadcrumbList",
+            "@id": {% include snippets/jsonld-string.html value=jsonld_breadcrumb_id decode_html=false %},
+            "itemListElement": [
+              {%- if crumb_items == empty %}
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": {% include snippets/jsonld-string.html value=crumb_home %},
+                "item": {% include snippets/jsonld-string.html value=jsonld_home decode_html=false %}
+              },
+              {%- assign jsonld_crumb_position = 2 -%}
+              {%- else -%}
+              {%- assign jsonld_crumb_position = crumb_items.size | plus: 1 -%}
+              {%- for item in crumb_items -%}
+                {%- assign item_label = item.label | strip_html | strip | default: item.url -%}
+                {%- assign item_url = jsonld_crumb_urls[forloop.index0] %}
+              {
+                "@type": "ListItem",
+                "position": {{ forloop.index }},
+                "name": {% include snippets/jsonld-string.html value=item_label %},
+                "item": {% include snippets/jsonld-string.html value=item_url decode_html=false %}
+              },
+              {%- endfor -%}
+              {%- endif %}
+              {
+                "@type": "ListItem",
+                "position": {{ jsonld_crumb_position }},
+                "name": {% include snippets/jsonld-string.html value=crumb_page %}
+              }
+            ]
+          }{%- endif -%}
+          {%- include snippets/ispartof-jsonld.html %}
+        ]
+      }
+    </script>
+{%- endunless -%}
+{%- endif -%}

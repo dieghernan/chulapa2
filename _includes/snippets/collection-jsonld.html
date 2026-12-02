@@ -1,0 +1,38 @@
+{%- include snippets/collection-documents-data.html -%}
+{%- case layout.chulapa_collection_list -%}
+  {%- when 'archive' -%}
+    {%- include snippets/archive-data.html -%}
+    {%- assign jsonld_list_docs = archive_dated | concat: archive_undated -%}
+  {%- when 'index' -%}
+    {%- include snippets/indexcategory-data.html -%}
+    {%- assign jsonld_list_docs = index_visible_docs -%}
+  {%- when 'tags', 'categories' -%}
+    {%- assign cloud_field = layout.chulapa_collection_list -%}
+    {%- include snippets/cloud-data.html field=cloud_field -%}
+    {%- assign jsonld_list_docs = '' | split: ',' -%}
+    {%- for cloud_entries in cloud_sections -%}
+      {%- assign jsonld_list_docs = jsonld_list_docs | concat: cloud_entries -%}
+    {%- endfor -%}
+    {%- assign jsonld_list_docs = jsonld_list_docs | uniq: 'url' -%}
+{%- endcase -%}
+{%- if jsonld_list_docs.size > 0 -%}
+  {%- assign jsonld_list_id = metadata_canonical | append: '#itemlist' %}
+          {
+            "@type": "ItemList",
+            "@id": {% include snippets/jsonld-string.html value=jsonld_list_id decode_html=false %},
+            "numberOfItems": {{ jsonld_list_docs.size }},
+            "itemListElement": [
+              {%- for document in jsonld_list_docs -%}
+                {%- assign list_item_title = document.title | markdownify | strip_html | normalize_whitespace -%}
+                {%- if list_item_title == empty and cloud_field == nil -%}{%- assign list_item_title = '---' -%}{%- endif -%}
+                {%- assign list_item_url = document.url | absolute_url %}
+              {
+                "@type": "ListItem",
+                "position": {{ forloop.index }},
+                "item": { "@id": {% include snippets/jsonld-string.html value=list_item_url decode_html=false %} }{%- unless list_item_title == empty %},
+                "name": {% include snippets/jsonld-string.html value=list_item_title %}{%- endunless %}
+              }{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ]
+          }
+{%- endif -%}

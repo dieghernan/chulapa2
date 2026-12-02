@@ -4,8 +4,5 @@
   name), descending unless page.index_sort_asc, as up to page.index_items
   (default 10) index cards.
 {%- endcomment -%}
-{%- assign index_sort = page.index_sort | default: 'name' -%}
-{%- assign index_docs = alldocs | sort: index_sort -%}
-{%- unless page.index_sort_asc -%}{%- assign index_docs = index_docs | reverse -%}{%- endunless -%}
-{%- assign index_items = page.index_items | default: 10 -%}
-{% include components/indexcards.html cacheddocs=index_docs cachedlimit=index_items %}
+{%- include snippets/indexcategory-data.html -%}
+{% include components/indexcards.html cacheddocs=index_visible_docs %}

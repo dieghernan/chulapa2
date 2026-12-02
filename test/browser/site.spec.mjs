@@ -141,9 +141,120 @@ test("accepts legacy sharing metadata and uses available image defaults", async 
   await expect(markup.locator('meta[property="article:published_time"]')).toHaveCount(1);
 });
 
+test("emits structured data for the site and configured breadcrumb trails", async ({ page }) => {
+  const script = page.locator('head script[type="application/ld+json"]');
+  await page.goto("./");
+  await expect(script).toHaveCount(1);
+  const home = page.url();
+  const homeData = JSON.parse(await script.textContent());
+  expect(homeData["@context"]).toBe("https://schema.org");
+  expect(homeData["@graph"]).toEqual([
+    expect.objectContaining({ "@type": "WebPage", isPartOf: { "@id": `${home}#website` } }),
+    { "@type": "WebSite", "@id": `${home}#website`, url: home, name: "chulapa2" },
+  ]);
+  await page.goto("test/archive/");
+  expect(JSON.parse(await script.textContent())["@graph"][0]).toMatchObject({
+    "@type": "CollectionPage", url: page.url(),
+  });
+  await page.goto("test/article/full/");
+  const [webpage, breadcrumbs] = JSON.parse(await script.textContent())["@graph"];
+  expect(webpage.breadcrumb["@id"]).toBe(breadcrumbs["@id"]);
+  expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
+  expect(breadcrumbs.itemListElement).toEqual([
+    { "@type": "ListItem", position: 1, name: "Articles", item: `${home}test/article/` },
+    { "@type": "ListItem", position: 2, name: "A full article header" },
+  ]);
+  const visibleCrumbs = page.getByRole("navigation", { name: "breadcrumb" }).getByRole("link");
+  expect(breadcrumbs.itemListElement.map(({ name }) => name)).toEqual(await visibleCrumbs.allTextContents());
+  await page.goto("test/minimal-header/");
+  await expect(page.getByRole("navigation", { name: "breadcrumb" })).toHaveCount(0);
+  const [minimalPage, minimalBreadcrumbs] = JSON.parse(await script.textContent())["@graph"];
+  expect(minimalPage.breadcrumb).toEqual({ "@id": minimalBreadcrumbs["@id"] });
+  expect(minimalBreadcrumbs.itemListElement).toEqual([
+    { "@type": "ListItem", position: 1, name: "Articles", item: `${home}test/article/` },
+    { "@type": "ListItem", position: 2, name: "Minimal page with a header" },
+  ]);
+  await page.goto("404.html");
+  await expect(script).toHaveCount(0);
+});
+
+test("emits structured data for posts with their own author and images", async ({ page }) => {
+  const script = page.locator('head script[type="application/ld+json"]');
+  await page.goto("test/tokens/test/posts/san-miguel/");
+  const base = `${new URL(page.url()).origin}/chulapa2/test/tokens`;
+  const [webpage, article, publisher] = JSON.parse(await script.textContent())["@graph"];
+  expect(webpage.description).toBe('Read about </script> & "markets".');
+  expect(webpage.primaryImageOfPage).toEqual({ "@type": "ImageObject", url: article.image[0] });
+  expect(webpage.mainEntity["@id"]).toBe(article["@id"]);
+  expect(article).toEqual({
+    "@type": "BlogPosting",
+    "@id": `${page.url()}#article`,
+    mainEntityOfPage: { "@id": webpage["@id"] },
+    headline: "Lunch at San Miguel",
+    datePublished: expect.stringMatching(/^2026-06-05T/),
+    dateModified: expect.stringMatching(/^2026-11-20T/),
+    author: {
+      "@type": "Person", name: "Guest Author",
+      image: `${base}/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg`,
+      sameAs: ["https://example.com/guest-profile"],
+    },
+    keywords: ["madrid", "markets"],
+    articleSection: expect.arrayContaining(["food"]),
+    image: [
+      `${base}/test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg`,
+      "https://example.com/market.jpg",
+    ],
+    publisher: { "@id": `${base}/#publisher` },
+  });
+  expect(publisher).toEqual({
+    "@type": "Organization", "@id": article.publisher["@id"],
+    name: "Fixture Publisher", url: `${base}/`, logo: `${base}/assets/img/kitchen-sink/harbor.webp`,
+  });
+  await page.goto("test/tokens/test/posts/tapas/");
+  const [, plainPost] = JSON.parse(await script.textContent())["@graph"];
+  expect(plainPost.author).toMatchObject({
+    "@type": "Person", name: "Fixture Author", url: `${base}/test/article/`,
+    homeLocation: { "@type": "Place", name: "Madrid" },
+    sameAs: ["https://github.com/dieghernan"],
+  });
+  expect(plainPost).not.toHaveProperty("image");
+  expect(plainPost).not.toHaveProperty("dateModified");
+  await page.goto("test/tokens/test/metadata/preferred/");
+  const canonical = `${base}/test/metadata/original/?label=a%26b%2Bc&filter=one+two`;
+  expect(JSON.parse(await script.textContent())["@graph"]).toEqual([
+    expect.objectContaining({ "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: "Visible heading" }),
+  ]);
+});
+
+test("keeps structured collection lists in the order of the visible entries", async ({ page }) => {
+  for (const [path, selector] of [
+    ["test/archive-notes/test/archive/", ".chulapa-archive .u-url"],
+    ["test/archive-notes/test/archive-undated/", ".chulapa-archive .u-url"],
+    ["test/indexcategory/", ".chulapa-indexcard .u-url"],
+    ["test/categories/", ".chulapa-cloud-entry h3 a"],
+    ["test/tags/", ".chulapa-cloud-entry h3 a"],
+  ]) {
+    await page.goto(path);
+    const script = page.locator('head script[type="application/ld+json"]');
+    await expect(script).toHaveCount(1);
+    const [collection, list] = JSON.parse(await script.textContent())["@graph"];
+    const visible = await page.locator(selector).evaluateAll((links) =>
+      [...new Map(links.map((link) => [link.href, link.textContent.trim()])).entries()]);
+    expect(visible.length, path).toBeGreaterThan(0);
+    expect(collection.mainEntity).toEqual({ "@id": list["@id"] });
+    expect(list).toMatchObject({
+      "@type": "ItemList",
+      numberOfItems: visible.length,
+      itemListElement: visible.map(([url, name], index) => ({
+        "@type": "ListItem", position: index + 1, name, item: { "@id": url },
+      })),
+    });
+  }
+});
+
 test("emits a readable head and footer", async ({ request }) => {
   // The html-style rule: one element per line, indented by nesting, no blank lines.
-  for (const path of ["", "test/markdown/", "test/tokens/", "test/dual/test/headers/hero-photo/", "test/tokens/test/metadata/preferred/"]) {
+  for (const path of ["", "test/markdown/", "test/article/full/", "test/minimal-header/", "test/tokens/", "test/dual/test/headers/hero-photo/", "test/tokens/test/metadata/preferred/", "test/tokens/test/posts/san-miguel/", "test/series/tapas-first/", "test/indexcategory/"]) {
     const html = await (await request.get(path)).text();
     for (const [open, close, indent] of [["<head>", "</head>", 2], ["<footer", "</footer>", 4]]) {
       const start = html.lastIndexOf("\n", html.indexOf(open)) + 1;

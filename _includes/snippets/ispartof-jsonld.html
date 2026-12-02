@@ -1,0 +1,33 @@
+{%- if page.series and site.series -%}
+  {%- include snippets/series-documents.html -%}
+  {%- include snippets/series-memberships.html memberships=page.series -%}
+  {%- assign jsonld_series_memberships = series_memberships -%}
+  {%- for membership in jsonld_series_memberships -%}
+    {%- include snippets/series-data.html id=membership.id -%}
+    {%- if series_label_check == empty -%}{%- continue -%}{%- endif -%}
+    {%- include snippets/series-ordered-chapters.html id=membership.id -%}
+    {%- if series_chapters.size < 2 -%}{%- continue -%}{%- endif -%}
+    {%- assign series_chapter_urls = series_chapters | map: 'url' -%}
+    {%- unless series_chapter_urls contains page.url -%}{%- continue -%}{%- endunless -%}
+    {%- assign series_fragment = membership.id | url_encode | replace: '+', '%20' | prepend: '#series-' -%}
+    {%- assign series_entity_id = jsonld_home | append: series_fragment -%}
+,
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": {% include snippets/jsonld-string.html value=series_entity_id decode_html=false %},
+            "name": {% include snippets/jsonld-string.html value=series_label_text %},
+            "hasPart": [
+              {%- for chapter in series_chapters -%}
+                {%- capture chapter_canonical -%}{%- include snippets/resolve-canonical-url.html url=chapter.url canonical=chapter.canonical_url -%}{%- endcapture -%}
+                {%- assign chapter_title = chapter.title | markdownify | strip_html | normalize_whitespace -%}
+                {%- assign chapter_fragment = '#webpage' -%}
+                {%- if chapter.collection == 'posts' and chapter_title != empty -%}
+                  {%- assign chapter_fragment = '#article' -%}
+                {%- endif -%}
+                {%- assign chapter_id = chapter_canonical | append: chapter_fragment %}
+              { "@id": {% include snippets/jsonld-string.html value=chapter_id decode_html=false %} }{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ]
+          }
+  {%- endfor -%}
+{%- endif -%}

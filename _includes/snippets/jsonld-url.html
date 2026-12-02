@@ -1,0 +1,15 @@
+{%- assign jsonld_url_kind = include.value | jsonify | slice: 0, 1 -%}
+{%- if jsonld_url_kind == '"' -%}
+  {%- assign jsonld_url = include.value | strip -%}
+  {%- if jsonld_url != empty -%}
+    {%- assign jsonld_url = jsonld_url | absolute_url -%}
+    {%- assign jsonld_url_parts = jsonld_url | split: '://' -%}
+    {%- assign jsonld_url_scheme = jsonld_url_parts[0] | downcase -%}
+    {%- assign jsonld_url_host = jsonld_url_parts[1] | split: '/' | first | split: '?' | first | split: '#' | first -%}
+    {%- if jsonld_url_host and jsonld_url_host != empty -%}
+      {%- if jsonld_url_scheme == 'https' or jsonld_url_scheme == 'http' -%}
+        {{- jsonld_url -}}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

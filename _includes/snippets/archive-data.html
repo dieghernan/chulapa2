@@ -1,0 +1,6 @@
+{%- assign archive_dated = alldocs | where_exp: 'item', 'item.date != nil and item.date != site.time' | sort: 'date' | reverse -%}
+{%- assign archive_years = archive_dated | group_by_exp: 'item', 'item.date | date: "%Y"' -%}
+{%- assign archive_undated = '' | split: ',' -%}
+{%- if page.include_missdates -%}
+  {%- assign archive_undated = alldocs | where_exp: 'item', 'item.date == nil or item.date == site.time' -%}
+{%- endif -%}

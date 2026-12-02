@@ -1,0 +1,11 @@
+{%- assign crumb_site = site.title | strip_html | strip | default: 'Home' -%}
+{%- assign crumb_home = site.navbar.brand.title | strip_html | strip | default: crumb_site -%}
+{%- assign crumb_page = page.title | markdownify | strip_html | strip | default: crumb_site -%}
+{%- assign crumb_items = '' | split: ',' -%}
+{%- for item in page.breadcrumb_list -%}
+  {%- assign crumb_url = item.url | strip -%}
+  {%- unless crumb_url == empty -%}{%- assign crumb_items = crumb_items | push: item -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign show_crumbs = false -%}
+{%- if page.show_breadcrumb and page.url != '/' -%}{%- assign show_crumbs = true -%}{%- endif -%}
+{%- if page.show_breadcrumb and crumb_items.size > 0 -%}{%- assign show_crumbs = true -%}{%- endif -%}

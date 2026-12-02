@@ -1,0 +1,20 @@
+{%- comment -%} Order the published chapters by their series position. {%- endcomment -%}
+{%- assign series_entries = '' | split: ',' -%}
+{%- for series_doc in series_docs -%}
+  {%- if series_doc.collection and series_doc.date and site.future != true -%}
+    {%- assign series_doc_time = series_doc.date | date: '%s' | plus: 0 -%}
+    {%- if series_doc_time > series_now -%}{%- continue -%}{%- endif -%}
+  {%- endif -%}
+  {%- include snippets/series-memberships.html memberships=series_doc.series -%}
+  {%- assign series_doc_membership = series_memberships | where: 'id', include.id | first -%}
+  {%- unless series_doc_membership -%}{%- continue -%}{%- endunless -%}
+  {%- assign series_entry = '' | split: ',' | push: series_doc_membership.order | push: series_doc -%}
+  {%- assign series_entries = series_entries | push: series_entry -%}
+{%- endfor -%}
+{%- assign series_groups = series_entries | group_by_exp: 'entry', 'entry[0]' | sort: 'name' -%}
+{%- assign series_chapters = '' | split: ',' -%}
+{%- for series_group in series_groups -%}
+  {%- for series_item in series_group.items -%}
+    {%- assign series_chapters = series_chapters | push: series_item[1] -%}
+  {%- endfor -%}
+{%- endfor -%}

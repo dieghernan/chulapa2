@@ -1,0 +1,16 @@
+{%- assign jsonld_images = '' | split: ',' -%}
+{%- assign jsonld_image_kind = page.schema_image | jsonify | slice: 0, 1 -%}
+{%- assign jsonld_image_candidates = page.schema_image -%}
+{%- unless jsonld_image_kind == '[' -%}
+  {%- assign jsonld_image_candidates = jsonld_images | push: page.schema_image -%}
+{%- endunless -%}
+{%- for candidate in jsonld_image_candidates -%}
+  {%- capture image_url -%}{%- include snippets/jsonld-url.html value=candidate -%}{%- endcapture -%}
+  {%- unless image_url == empty or jsonld_images contains image_url -%}
+    {%- assign jsonld_images = jsonld_images | push: image_url -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- if jsonld_images == empty -%}
+  {%- capture image_url -%}{%- include snippets/jsonld-url.html value=metadata_page_image -%}{%- endcapture -%}
+  {%- unless image_url == empty -%}{%- assign jsonld_images = jsonld_images | push: image_url -%}{%- endunless -%}
+{%- endif -%}

@@ -1,0 +1,18 @@
+{%- assign article_taxonomies = 'tags:keywords,categories:articleSection' | split: ',' -%}
+{%- for taxonomy in article_taxonomies -%}
+  {%- assign taxonomy_fields = taxonomy | split: ':' -%}
+  {%- assign taxonomy_source = taxonomy_fields | first -%}
+  {%- assign taxonomy_terms = '' | split: ',' -%}
+  {%- for term in page[taxonomy_source] -%}
+    {%- assign taxonomy_term = term | strip_html | normalize_whitespace -%}
+    {%- unless taxonomy_term == empty -%}{%- assign taxonomy_terms = taxonomy_terms | push: taxonomy_term -%}{%- endunless -%}
+  {%- endfor -%}
+  {%- unless taxonomy_terms == empty -%}
+,
+            "{{ taxonomy_fields[1] }}": [
+              {%- for term in taxonomy_terms %}
+              {% include snippets/jsonld-string.html value=term %}{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ]
+  {%- endunless -%}
+{%- endfor -%}

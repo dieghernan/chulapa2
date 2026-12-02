@@ -1,0 +1,13 @@
+{%- comment -%}
+  Use JSON escapes to decode common HTML entities in text after serialization
+  and keep literal script delimiters out of all values, including URLs.
+{%- endcomment -%}
+{%- assign jsonld_string = include.value | jsonify -%}
+{%- unless include.decode_html == false -%}
+  {%- assign jsonld_string = jsonld_string
+    | replace: '&amp;', '\u0026'
+    | replace: '&quot;', '\u0022'
+    | replace: '&#39;', '\u0027' | replace: '&apos;', '\u0027'
+    | replace: '&lt;', '\u003c' | replace: '&gt;', '\u003e' -%}
+{%- endunless -%}
+{{- jsonld_string | replace: '<', '\u003c' | replace: '>', '\u003e' -}}

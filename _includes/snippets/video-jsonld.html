@@ -1,0 +1,41 @@
+{%- assign video_robots = page.robots | downcase | replace: ' ', '' | split: ',' -%}
+{%- unless video_robots contains 'noindex' or video_robots contains 'none' -%}
+  {%- assign video_schema_name = include.name | strip_html | normalize_whitespace -%}
+  {%- assign video_upload = include.upload_date | strip -%}
+  {%- assign video_day = video_upload | slice: 0, 10 -%}
+  {%- assign video_day_digits = video_day | remove: '-' -%}
+  {%- assign video_parsed_day = video_upload | date: '%Y%m%d' -%}
+  {%- if video_schema_name != empty and video_day.size == 10 and video_day_digits.size == 8 and video_parsed_day == video_day_digits -%}
+    {%- if video_upload.size > 10 -%}
+      {%- assign video_upload = video_upload | date_to_xmlschema -%}
+    {%- endif -%}
+    {%- capture video_thumbnail -%}{%- include snippets/jsonld-url.html value=include.thumbnail_url -%}{%- endcapture -%}
+    {%- if include.youtube_id and video_thumbnail == empty -%}
+      {%- assign video_thumbnail = 'https://i.ytimg.com/vi/' | append: include.youtube_id | append: '/hqdefault.jpg' -%}
+    {%- endif -%}
+    {%- assign video_canonical_scheme = include.url | split: '://' | first | downcase -%}
+    {%- if video_thumbnail != empty -%}
+      {%- if video_canonical_scheme == 'https' or video_canonical_scheme == 'http' -%}
+        {%- capture video_page_url -%}{%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
+        {%- assign video_page_id = video_page_url | append: '#webpage' -%}
+        {%- assign video_schema_id = include.url | split: '#' | first | append: '#video' -%}
+        {%- assign video_description = include.description | strip_html | normalize_whitespace -%}
+        {%- assign video_duration = include.duration | strip %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": {% include snippets/jsonld-string.html value=video_schema_id decode_html=false %},
+    "isPartOf": { "@id": {% include snippets/jsonld-string.html value=video_page_id decode_html=false %} },
+    "name": {% include snippets/jsonld-string.html value=video_schema_name %},
+    "thumbnailUrl": {% include snippets/jsonld-string.html value=video_thumbnail decode_html=false %},
+    "uploadDate": {{ video_upload | jsonify }},
+    "{{ include.url_property }}": {% include snippets/jsonld-string.html value=include.url decode_html=false %}{%- unless video_description == empty %},
+    "description": {% include snippets/jsonld-string.html value=video_description %}{%- endunless %}{%- unless video_duration == empty %},
+    "duration": {% include snippets/jsonld-string.html value=video_duration decode_html=false %}{%- endunless %}
+  }
+</script>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
