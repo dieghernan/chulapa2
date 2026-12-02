@@ -8,6 +8,11 @@ This draft lists the changes that an existing chulapa site needs in
 chulapa2. It covers only implemented features. chulapa2 is pre-release, so
 the theme reference and the official guide come later.
 
+## Renamed YAML keys
+
+The [configuration reference](configuration.md#renamed-yaml-keys) maps each
+preferred key to its Chulapa fallback.
+
 ## What keeps working
 
 These settings and front matter keys behave as in chulapa:
@@ -17,7 +22,7 @@ These settings and front matter keys behave as in chulapa:
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
-- `googlefonts`, `navbar` and `footer`. When the expanded navbar runs out of
+- Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and
   `header_in_content: true` for custom layouts that render their own header.
@@ -26,11 +31,11 @@ These settings and front matter keys behave as in chulapa:
   color into that surface, so they stay readable on dark colors. Code
   blocks, alerts and badges keep the page's color mode, as they did.
 - The `archive` and `indexcategory` layouts, with `include_collection`,
-  `include_missdates`, `index_sort`, `index_sort_asc` and `index_items`, and
+  `include_undated`, `index_sort`, `index_sort_asc` and `index_items`, and
   the `components/simplelist.html` include. The archive keeps chulapa's
   `#years` and per-year anchors, and the undated group keeps its `#NA`
   anchor, now titled "Undated". Undated documents appear only with
-  `include_missdates`, as chulapa documented.
+  `include_undated`, as chulapa documented.
   Their JSON-LD lists use the same entries and order as the page.
 - The `components/indexcards.html` include, with `cacheddocs` and
   `cachedlimit`, through `include` or jekyll-include-cache's
@@ -70,7 +75,7 @@ These settings and front matter keys behave as in chulapa:
   membership also emits JSON-LD on chapter pages. The public demo pages
   form a series in place of the Bootstrap demo's series example.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
-  `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
+  `title`, `subtitle`, `header_image`, `header_image_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
 - Markdown tables, task lists and footnotes. Wide tables now scroll inside
   Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
@@ -110,7 +115,7 @@ These settings and front matter keys behave as in chulapa:
   `snippets/cloud-fragment.html` include. The footer now sits inside
   `<main>`, aligned with the article. Related and random articles are now
   carousels of up to six cards with each document's `social_image`, `og_image` or
-  `header_img`, instead of three cards without images. Cards that all fit
+  `header_image`, instead of three cards without images. Cards that all fit
   sit centered. Touch screens swipe through them; with a mouse, previous and
   next buttons show while some card does not fit. Random articles are
   still picked when the site is built. Without `cloudtag_url` or

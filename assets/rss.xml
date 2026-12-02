@@ -3,7 +3,7 @@ layout: null
 permalink: /rss.xml
 sitemap: false
 ---
-{%- assign og_image = site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
+{%- assign og_image = site.social_image | default: site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
 {%- include snippets/feed-entries.html -%}
 {%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
 {%- include snippets/feed-plain-text.html html=feed_title_html -%}
@@ -59,7 +59,8 @@ sitemap: false
     {%- include snippets/feed-reading-time.html html=document.content -%}
     {%- assign title_html = document.title | markdownify -%}
     {%- include snippets/feed-plain-text.html html=title_html -%}
-    {%- assign entry_image = document.og_image | default: document.header_img | default: site.og_image -%}
+    {%- include snippets/document-images.html document=document -%}
+    {%- assign entry_image = resolved_document_image | default: site.social_image | default: site.og_image -%}
     {%- assign entry_tags = document.tags | sort -%}
     {%- assign entry_excerpt = document.excerpt | strip -%}
     {%- capture item_html -%}
@@ -87,7 +88,7 @@ sitemap: false
       <category>{{ tag | xml_escape }}</category>
       {% endif -%}
       {% endfor -%}
-      {% if entry_image -%}
+      {% if entry_image and entry_image != empty -%}
       {%- assign entry_image_url = entry_image | absolute_url | xml_escape -%}
       <media:title type="plain">{{ feed_plain_text | xml_escape }}</media:title>
       <media:content url="{{ entry_image_url }}" medium="image" />

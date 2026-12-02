@@ -4,7 +4,7 @@
   {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
   - cacheddocs: the documents, such as site.posts or paginator.posts.
   - cachedlimit: the most cards to show (default all).
-  Each card shows the document's social_image, og_image or header_img at its
+  Each card shows the document's social_image, og_image or header_image at its
   start, the title, subtitle and excerpt, the date and up to three tags
   after its categories, as in chulapa. Badges link to the clouds set by
   cloudcategory_url and cloudtag_url.
@@ -14,7 +14,8 @@
 {%- if card_docs.size > 0 -%}
 <ul class="list-unstyled d-flex flex-column gap-3 chulapa-indexcards">
   {%- for post in card_docs limit: card_limit %}
-  {%- assign card_image = post.social_image | default: post.og_image | default: post.header_img | strip %}
+  {%- include snippets/document-images.html document=post %}
+  {%- assign card_image = resolved_document_image %}
   {%- assign card_excerpt = post.excerpt | default: post.content | strip_html | strip | truncatewords: 50 %}
   <li class="card chulapa-indexcard h-entry">
     {%- if card_image != empty %}

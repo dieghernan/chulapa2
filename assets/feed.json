@@ -5,7 +5,7 @@ sitemap: false
 ---
 {%- include snippets/feed-entries.html -%}
 {%- include snippets/author-identity.html -%}
-{%- assign feed_image = site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
+{%- assign feed_image = site.social_image | default: site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
 {%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
 {%- include snippets/feed-plain-text.html html=feed_title_html -%}
 {
@@ -25,7 +25,8 @@ sitemap: false
     {% for document in alldocs %}
     {%- include snippets/canonical-url.html url=document.url canonical=document.canonical_url -%}
     {%- include snippets/author-identity.html author=document.author -%}
-    {%- assign entry_image = document.og_image | default: document.header_img -%}
+    {%- include snippets/document-images.html document=document -%}
+    {%- assign entry_image = resolved_document_image -%}
     {%- assign title_html = document.title | markdownify -%}
     {%- include snippets/feed-plain-text.html html=title_html -%}
     {%- assign entry_title = feed_plain_text -%}
@@ -38,7 +39,7 @@ sitemap: false
       "title": {{ entry_title | jsonify }},
       "content_html": {{ document.content | markdownify | jsonify }}{% if document.date != site.time %},
       "date_published": {{ document.date | date_to_xmlschema | jsonify }}{% endif %}{% if document.last_modified_at %},
-      "date_modified": {{ document.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if entry_image %},
+      "date_modified": {{ document.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if entry_image and entry_image != empty %},
       "image": {{ entry_image | absolute_url | jsonify }}{% endif %}{% if document.excerpt %},
       "summary": {{ feed_plain_text | jsonify }}{% endif %}{% if document.tags.size > 0 %},
       "tags": {{ document.tags | jsonify }}{% endif %}{% if entry_language != empty %},

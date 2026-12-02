@@ -22,7 +22,7 @@ test("groups every dated document by year and month, as chulapa's archive", asyn
     await expect(first.locator("time")).toHaveText("Saturday, 20");
     // Several collections, so each row names its collection.
     await expect(section.locator(".badge", { hasText: "notes" })).toHaveCount(1);
-    // A document without a date stays out unless include_missdates is set.
+    // The preferred false value overrides the legacy true value.
     await expect(page.getByText("The full list of stalls")).toHaveCount(0);
     await expect(page.locator("#NA")).toHaveCount(0);
     // The thumbnail is a mouse shortcut: the title is the row's only keyboard link.

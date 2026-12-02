@@ -1,0 +1,11 @@
+{%- assign resolved_header_image = include.document.header_image -%}
+{%- if resolved_header_image == nil -%}
+  {%- assign resolved_header_image = include.document.header_img -%}
+{%- endif -%}
+{%- assign resolved_header_image_alt = include.document.header_image_alt -%}
+{%- if resolved_header_image_alt == nil -%}
+  {%- assign resolved_header_image_alt = include.document.header_img_alt -%}
+{%- endif -%}
+{%- assign resolved_header_image = resolved_header_image | strip -%}
+{%- assign resolved_sharing_image = include.document.social_image | default: include.document.og_image | strip -%}
+{%- assign resolved_document_image = resolved_sharing_image | default: resolved_header_image -%}
