@@ -130,8 +130,11 @@
   {%- endcapture -%}
   {%- assign series_blocks = series_blocks | strip -%}
   {%- unless series_blocks == empty %}
+{%- comment %} The markers keep the panel out of the search index (#81). {% endcomment %}
+<!-- chulapa-search-skip -->
 <div class="chulapa-series-indices chulapa-series-columns-{{ series_shown | at_most: 3 }} bg-1 rounded-5 p-4 small mb-5">
   {{ series_blocks }}
 </div>
+<!-- /chulapa-search-skip -->
   {%- endunless -%}
 {%- endif -%}

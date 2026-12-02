@@ -135,6 +135,27 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
   });
 }
 
+test("tries Fuse.js again after it fails to load", async ({ page }) => {
+  // The preload on focus and the first search both fail; Fuse.js loads on the next try.
+  let blocked = 0;
+  await page.route("**/fuse.js@*/dist/fuse.min.mjs", (route) => (blocked++ < 2 ? route.abort() : route.continue()));
+  await page.goto(`${fuse}test/search/`);
+  const box = page.getByRole("searchbox", { name: "Search the market" });
+  await box.fill("tapas");
+  await expect(page.getByRole("status")).toHaveText("Search is not available right now.");
+  await box.fill("tapas near");
+  await expect(page.getByRole("list", { name: "Search results" }).getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+});
+
+test("keeps the series navigation out of the index", async ({ request }) => {
+  const documents = await (await request.get(`${fuse}assets/search.json`)).json();
+  const start = documents.find(({ url }) => url.endsWith("/test/series/walk-start/"));
+  // The page's own text, without the panel's labels, counters and links.
+  expect(start.content).toContain("The first stop of the market walk");
+  expect(start.content).not.toContain("Part 1 of 4");
+  expect(start.content).not.toContain("Series index");
+});
+
 test("searches from the 404 page", async ({ page }) => {
   await page.goto(`${minisearch}404.html`);
   // As in chulapa, the search sits under the closest-page suggestion.

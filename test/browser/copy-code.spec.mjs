@@ -32,6 +32,8 @@ test("keeps the button in the block's corner, readable in both color modes", asy
   await page.goto("test/snippets/code/");
   const pre = page.locator("pre:has(> .chulapa-copy-code)").first();
   const button = pre.getByRole("button", { name: "Copy code to clipboard" });
+  // The icon font changes the button's size when it arrives, so measure after it loads.
+  await expect.poll(() => page.evaluate(() => document.fonts.check("16px bootstrap-icons"))).toBe(true);
   // The long line scrolls inside the code, not the page, and the button stays put.
   const before = await button.boundingBox();
   await pre.locator("code").evaluate((code) => { code.scrollLeft = code.scrollWidth; });

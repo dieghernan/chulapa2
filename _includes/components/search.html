@@ -24,7 +24,7 @@
 <div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
      data-index="{{ '/assets/search.json' | relative_url }}"{% if search_provider == 'minisearch' %}
      data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
-     data-engine="{{ search_fuse_url }}"{% endif %}>
+     data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}>
   <form role="search" action="{{ search_url | relative_url | escape }}" method="get">
     <label class="visually-hidden" for="{{ search_id }}-input">{{ search_label | escape }}</label>
     <input class="form-control" type="search" name="q" id="{{ search_id }}-input" placeholder="{{ search_label | escape }}…"
