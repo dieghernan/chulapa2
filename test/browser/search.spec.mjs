@@ -15,6 +15,9 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(post(site));
     const toggle = page.getByRole("link", { name: "Search the market" });
+    // Like the navbar links, the icon gains no background on hover.
+    await toggle.hover();
+    await expect(toggle).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await toggle.click();
     const dialog = page.getByRole("dialog", { name: "Search the market" });
     await expect(dialog).toBeVisible();

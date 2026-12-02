@@ -98,6 +98,18 @@ for (const [skin] of audited) {
     });
   }
 
+  test(`${skin} keeps the series progress and steps consistent`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/series/walk-start/`);
+    // A <progress> reads its fill as color and its track as background.
+    const bar = page.locator(".chulapa-series-progress").first();
+    expect((await readContrast(bar)).text, `${skin} progress`).toBeGreaterThanOrEqual(3);
+    // The disabled step is a button, yet it keeps the links' type.
+    const font = (control) => control.evaluate((element) => getComputedStyle(element).fontFamily);
+    const walk = page.locator(".chulapa-series").first();
+    expect(await font(walk.locator("button.chulapa-series-link")), skin).toBe(await font(walk.locator("a.chulapa-series-link")));
+  });
+
   test(`${skin} keeps the side table of contents readable on the page colors`, async ({ page }) => {
     await offline(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
