@@ -805,7 +805,7 @@ body {
 
 /* Low specificity lets a skin override the fill on the series bar. */
 :where(.chulapa-series-progress) {
-  --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  --bs-progress-bar-bg: var(--bs-primary-fg);
 }
 
 .chulapa-series-progress {

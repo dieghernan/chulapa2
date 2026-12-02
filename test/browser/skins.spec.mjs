@@ -114,6 +114,10 @@ for (const [skin] of audited) {
         }
       }
     }
+    if (skin === "navi") {
+      const fill = await bar.evaluate((bar) => getComputedStyle(bar).getPropertyValue("--bs-progress-bar-bg"));
+      expect(fill).toContain("color-mix(in oklch");
+    }
     // The disabled step is a button, yet it keeps the links' type.
     const font = (control) => control.evaluate((element) => getComputedStyle(element).fontFamily);
     const walk = page.locator(".chulapa-series").first();

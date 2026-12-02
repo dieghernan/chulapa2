@@ -99,3 +99,14 @@ test("keeps the series readable in both color modes at every width", async ({ pa
     }
   }
 });
+
+test("keeps the series readable with a customized Auto Themer palette", async ({ page }) => {
+  await page.goto("test/dual/test/series/walk-start/");
+  await colorMode(page).choose("dark");
+  await page.locator("html").evaluate((root) => {
+    root.style.setProperty("--bs-primary-base", "#000000");
+    root.style.setProperty("--bs-bg-3", "oklch(40% 0 0)");
+  });
+  const bar = series(page, "A walk through the markets").getByRole("progressbar");
+  expect((await readContrast(bar)).text).toBeGreaterThanOrEqual(3);
+});
