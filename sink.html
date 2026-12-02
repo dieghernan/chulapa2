@@ -18,207 +18,156 @@
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
     <header class="sticky-top" id="site-header">
-      
-<nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
-  <div class="container">
-    <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
-      
-      <span><span class="chulapa">chulapa2</span></span>
-    </a>
-    <a class="btn-icon btn-text chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
-       aria-label="Search" title="Search"
-       data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
-      <i class="bi bi-search" aria-hidden="true"></i>
-    </a>
-    
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
-    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
-      <div class="drawer-header">
-        <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
-      </div>
-      <div class="drawer-body">
-        <ul class="navbar-nav text-start md:ms-auto">
-          
-          
-          
-          <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
-          </li>
-          
-          
-          
-          
-          
-          <li class="nav-item position-relative">
-            <button class="nav-link active fw-bold" type="button" data-bs-toggle="menu"
-                    data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-2"
-                    aria-controls="primary-submenu-2-items">
-              <span>Demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-            </button>
-            <div class="menu" id="primary-submenu-2-items" aria-labelledby="primary-submenu-2">
-              
-              
-              <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
-              
-              
-              <a class="menu-item active" href="https://dieghernan.github.io/chulapa2/sink" aria-current="page"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
-              
-              
-              <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
-              
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon btn-text chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
             </div>
-          </li>
-          
-          
-          
-          
-          <li class="nav-item">
-            <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
-          </li>
-          
-          
-          
-
-
-
-
-
-
-
-<li class="nav-item position-relative" id="site-color-mode-control" hidden>
-  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
-          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-          aria-label="Color mode">
-    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
-    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-  </button>
-  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
-    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
-      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
-    </button>
-    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
-      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
-    </button>
-    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
-      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
-    </button>
-  </div>
-</li>
-
-
-        </ul>
-      </div>
-    </dialog>
-    
-  </div>
-</nav>
-<dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
-  <div class="dialog-header">
-    <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
-  </div>
-  <div class="dialog-body">
-    <div class="chulapa-search" data-chulapa-search="minisearch" data-mode="dialog"
-     data-index="/chulapa2/assets/search.json"
-     data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
-  <form role="search" action="/chulapa2/search" method="get">
-    <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
-    <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
-           autocomplete="off" spellcheck="false" autofocus>
-  </form>
-  <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
-  <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
-  <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
-  <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
-</div>
-  </div>
-</dialog>
-
-
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link active fw-bold" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-2"
+                          aria-controls="primary-submenu-2-items">
+                    <span>Demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-2-items" aria-labelledby="primary-submenu-2">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item active" href="https://dieghernan.github.io/chulapa2/sink" aria-current="page"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
     </header>
     <div id="chulapa-content" tabindex="-1"></div>
-    
-<main data-bs-spy="scroll" data-bs-target="#sidetoc">
-  <header class="chulapa-header text-start">
-    
-    <div class="container pt-7">
-      <div class="row justify-content-center">
-        <div class="col-12 lg:col-8">
-          <h1 class="fs-4xl">Chulapa components sink</h1>
-          
-          
-          <p class="chulapa-subtitle fs-lg">Every Chulapa feature rebuilt so far</p>
-          
-          
-          <ul class="list-unstyled d-flex flex-wrap gap-3 my-3">
-            
-            
-            <li>
-              <a class="btn btn-solid theme-primary btn-sm" href="https://dieghernan.github.io/chulapa2/sink#the-market">
-                <i class="bi bi-book me-1" aria-hidden="true"></i>
-                Read the guide
-              </a>
-            </li>
-            
-            
-          </ul>
-          
-          
-          <hr class="mb-0">
-          
-        </div>
-      </div>
-    </div>
-  </header>
-  <div class="container">
-    <div class="row my-1 small">
-      <div class="col lg:col-5 lg:offset-2">
-        <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
-          <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/">Demos</a></li>
-            <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
-            <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/sink">Chulapa components sink</a></li>
-          </ol>
-        </nav>
-        <p class="chulapa-page-date mb-0">
-          <time datetime="2026-11-20T00:00:00+00:00">20 Nov 2026</time>
-          <i class="bi bi-arrow-repeat" aria-hidden="true"></i><br>
-          <s class="fw-light"><time datetime="2026-03-05T00:00:00+00:00">05 Mar 2026</time></s>
-        </p>
-      </div>
-      <div class="col-auto lg:col-3 d-flex flex-wrap justify-content-end align-self-start gap-3 fs-lg chulapa-share-links">
-        <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink&amp;text=Chulapa+components+sink&amp;hashtags=madrid" title="Share on X" aria-label="Share on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
-        <a href="https://bsky.app/intent/compose?text=Chulapa+components+sink+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink+%23madrid" title="Share on Bluesky" aria-label="Share on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
-        <a class="d-none sm:d-inline" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink" title="Share on Facebook" aria-label="Share on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-        <a class="d-none sm:d-inline" href="https://api.whatsapp.com/send?text=Chulapa+components+sink+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink" title="Share on WhatsApp" aria-label="Share on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
-        <a class="d-none sm:d-inline" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink&amp;title=Chulapa+components+sink" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-      </div>
-    </div>
-    <div class="row">
-      <aside class="col-12 lg:col-2 pt-5" aria-label="Author">
-        <div class="chulapa-author d-flex flex-column gap-2 lg:text-center small">
-          <div class="d-flex lg:flex-column align-items-center gap-2">
-            <span class="avatar avatar-xl"><img class="avatar-img" src="https://github.com/dieghernan.png" alt=""></span>
-            <a class="fw-bold" href="https://example.com/guest/">Guest Author</a>
-          </div>
-          <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Madrid"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Madrid</a>
-            <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
-              <li><a href="https://github.com/example" rel="me" title="GitHub" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
-              <li><a href="https://twitter.com/example" rel="me" title="Twitter" aria-label="Twitter"><!-- Icon "fab fa-twitter" needs Font Awesome, which is not enabled. --><span data-chulapa-missing-icon="fab fa-twitter">Twitter</span></a></li>
-            </ul>
+    <main data-bs-spy="scroll" data-bs-target="#sidetoc">
+      <header class="chulapa-header text-start">
+        <div class="container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="fs-4xl">Chulapa components sink</h1>
+              <p class="chulapa-subtitle fs-lg">Every Chulapa feature rebuilt so far</p>
+              <ul class="list-unstyled d-flex flex-wrap gap-3 my-3">
+                <li>
+                  <a class="btn btn-solid theme-primary btn-sm" href="https://dieghernan.github.io/chulapa2/sink#the-market">
+                    <i class="bi bi-book me-1" aria-hidden="true"></i>
+                    Read the guide
+                  </a>
+                </li>
+              </ul>
+              <hr class="mb-0">
+            </div>
           </div>
         </div>
-      </aside>
-      <article class="col-12 lg:col-8 py-5" data-bs-spy="scroll" data-bs-target="#chulapa-toc">
-        
-        <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
-          <ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-market" class="nav-link justify-content-start px-0 py-1">The market</a><ul class="nav flex-column ms-5"><li class="nav-item d-block"><a href="#the-tables" class="nav-link justify-content-start px-0 py-1">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link justify-content-start px-0 py-1">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link justify-content-start px-0 py-1">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link justify-content-start px-0 py-1">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link justify-content-start px-0 py-1">Code</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link justify-content-start px-0 py-1">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link justify-content-start px-0 py-1">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link justify-content-start px-0 py-1">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link justify-content-start px-0 py-1">Map</a></li></ul>
-        </nav>
-        <ul id="markdown-toc">
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-5 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/">Demos</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/sink">Chulapa components sink</a></li>
+              </ol>
+            </nav>
+            <p class="chulapa-page-date mb-0">
+              <time datetime="2026-11-20T00:00:00+00:00">20 Nov 2026</time>
+              <i class="bi bi-arrow-repeat" aria-hidden="true"></i><br>
+              <s class="fw-light"><time datetime="2026-03-05T00:00:00+00:00">05 Mar 2026</time></s>
+            </p>
+          </div>
+          <div class="col-auto lg:col-3 d-flex flex-wrap justify-content-end align-self-start gap-3 fs-lg chulapa-share-links">
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink&amp;text=Chulapa+components+sink&amp;hashtags=madrid" title="Share on X" aria-label="Share on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a href="https://bsky.app/intent/compose?text=Chulapa+components+sink+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink+%23madrid" title="Share on Bluesky" aria-label="Share on Bluesky"><i class="bi bi-bluesky" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink" title="Share on Facebook" aria-label="Share on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://api.whatsapp.com/send?text=Chulapa+components+sink+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink" title="Share on WhatsApp" aria-label="Share on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+            <a class="d-none sm:d-inline" href="https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fsink&amp;title=Chulapa+components+sink" title="Share on LinkedIn" aria-label="Share on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="row">
+          <aside class="col-12 lg:col-2 pt-5" aria-label="Author">
+            <div class="chulapa-author d-flex flex-column gap-2 lg:text-center small">
+              <div class="d-flex lg:flex-column align-items-center gap-2">
+                <span class="avatar avatar-xl"><img class="avatar-img" src="https://github.com/dieghernan.png" alt=""></span>
+                <a class="fw-bold" href="https://example.com/guest/">Guest Author</a>
+              </div>
+              <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Madrid"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>Madrid</a>
+                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
+                  <li><a href="https://github.com/example" rel="me" title="GitHub" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+                  <li><a href="https://twitter.com/example" rel="me" title="Twitter" aria-label="Twitter"><!-- Icon "fab fa-twitter" needs Font Awesome, which is not enabled. --><span data-chulapa-missing-icon="fab fa-twitter">Twitter</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+          <article class="col-12 lg:col-8 py-5" data-bs-spy="scroll" data-bs-target="#chulapa-toc">
+            <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
+              <ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-market" class="nav-link justify-content-start px-0 py-1">The market</a><ul class="nav flex-column ms-5"><li class="nav-item d-block"><a href="#the-tables" class="nav-link justify-content-start px-0 py-1">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link justify-content-start px-0 py-1">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link justify-content-start px-0 py-1">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link justify-content-start px-0 py-1">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link justify-content-start px-0 py-1">Code</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link justify-content-start px-0 py-1">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link justify-content-start px-0 py-1">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link justify-content-start px-0 py-1">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link justify-content-start px-0 py-1">Map</a></li></ul>
+            </nav>
+            <ul id="markdown-toc">
   <li><a href="#the-market" id="markdown-toc-the-market">The market</a>    <ul>
       <li><a href="#the-tables" id="markdown-toc-the-tables">The tables</a></li>
     </ul>
@@ -410,59 +359,63 @@ Leaflet’s square corners.</p>
   </ol>
 </div>
 
-        <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
-  <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
-  <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
-  <p class="chulapa-citation-text ps-5 mb-0">
-    Guest Author. (2026, March 5). <cite>Chulapa components sink</cite>. chulapa2. <a class="text-break" href="https://dieghernan.github.io/chulapa2/sink">https://dieghernan.github.io/chulapa2/sink</a>
-  </p>
-  <details class="chulapa-disclosure mt-3">
-    <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>BibTeX</summary>
-    <div class="language-bibtex highlighter-rouge mt-3"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span>{<span class="nl">post20260305-sink-md</span>,
+            <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
+              <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
+              <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
+              <p class="chulapa-citation-text ps-5 mb-0">
+                Guest Author. (2026, March 5). <cite>Chulapa components sink</cite>. chulapa2. <a class="text-break" href="https://dieghernan.github.io/chulapa2/sink">https://dieghernan.github.io/chulapa2/sink</a>
+              </p>
+              <details class="chulapa-disclosure mt-3">
+                <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>BibTeX</summary>
+                <div class="language-bibtex highlighter-rouge mt-3">
+                  <div class="highlight">
+                    <pre class="highlight"><code><span class="nc">@misc</span>{<span class="nl">post20260305-sink-md</span>,
   <span class="na">author</span> = <span class="s">{Guest Author}</span>,
   <span class="na">title</span> = <span class="s">{Chulapa components sink}</span>,
   <span class="na">year</span> = <span class="s">{2026}</span>,
   <span class="na">month</span> = <span class="s">mar</span>,
   <span class="na">howpublished</span> = <span class="s">{chulapa2}</span>,
   <span class="na">url</span> = <span class="s">{https://dieghernan.github.io/chulapa2/sink}</span>,
-}</code></pre></div></div>
-  </details>
-</section>
-      </article>
-      <div class="chulapa-sidetoc lg:col-2 print:d-none">
-        <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
-          <button class="btn-solid theme-inverse rounded-pill" type="button"
-                  data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
-            <i class="bi bi-list" aria-hidden="true"></i>On this page
-          </button>
+}</code></pre>
+                  </div>
+                </div>
+              </details>
+            </section>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-market" class="nav-link">The market</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-tables" class="nav-link">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
         </div>
-        <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
-          <div class="drawer-header">
-            <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
-          </div>
-          <div class="drawer-body">
-            <nav id="sidetoc" aria-label="Side table of contents">
-              <ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-market" class="nav-link">The market</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#the-tables" class="nav-link">The tables</a></li></ul></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#task-list-and-footnotes" class="nav-link">Task list and footnotes</a></li><li class="nav-item d-block"><a href="#table" class="nav-link">Table</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li></ul>
-            </nav>
-          </div>
-        </dialog>
-      </div>
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
-        <div class="d-flex flex-column gap-2">
-          <div class="d-flex align-items-baseline gap-2">
+        <div class="row justify-content-center">
+          <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex align-items-baseline gap-2">
             <i class="bi bi-tag small" aria-hidden="true"></i>
             <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tags">
               <li><span class="badge theme-primary p-category">madrid</span></li>
             </ul>
           </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</main>
+    </main>
 
     <footer class="chulapa-footer mt-auto py-3">
       <div class="container text-center">
