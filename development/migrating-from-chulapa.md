@@ -293,16 +293,19 @@ published separately at `assets/css/highlighter.css`. A custom layout or
 script that links or replaces `highlighter.css`, or uses its `csshigh` id,
 no longer finds it. `custom.css` still loads after `main.css`.
 
+## Font Awesome
+
+Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
+in `project_links`, `author.links` and `footer.links`. An omitted or
+unsupported version leaves Bootstrap Icons enabled and displays labels for
+Font Awesome links. Move any kit used in custom markup to your
+`custom_head` hook. Update older icon classes to Font Awesome 6 or 7 syntax
+where needed.
+
 ## Not available yet
 
 - The `algolia`, `google` and `simplesearch` search providers, decided in
   the integrations audit.
-- Font Awesome, which becomes opt-in. Until then, an `icon` in
-  `project_links`, `author.links` or `footer.links` renders as its
-  label, or nothing on a button that already shows one. Use a Bootstrap
-  Icons class such as `bi bi-github` to show an icon now. The page
-  source marks each missing icon with a comment and a
-  `data-chulapa-missing-icon` attribute.
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.
 - The legacy `navbar-chulapa-*` options in `vars`.

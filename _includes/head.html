@@ -1,5 +1,6 @@
 {%- include snippets/bootstrap-cdn.html -%}
 {%- include snippets/search-options.html -%}
+{%- include snippets/font-awesome-options.html -%}
 {%- if show_color_mode_selector == nil -%}
   {%- include snippets/theme-options.html -%}
 {%- endif -%}
@@ -47,6 +48,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
           integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
     {%- endif %}
+    {%- unless fa_release == empty %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{ fa_release }}/css/all.min.css"
+          integrity="{{ fa_integrity }}" crossorigin="anonymous">
+    {%- endunless %}
     {%- include snippets/font-styles.html %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | absolute_url }}">
     {%- if custom_stylesheet %}

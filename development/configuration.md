@@ -322,9 +322,11 @@ reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 ### Icons
 
 `icon` values in `project_links`, `author.links` and `footer.links` take a
-Bootstrap Icons class, such as `bi bi-github`. Chulapa's Font Awesome
-classes render the label instead until the opt-in Font Awesome integration
-lands.
+Bootstrap Icons class, such as `bi bi-github`. Set `fa_version: 6` or
+`fa_version: 7` in `_config.yml` to also render Font Awesome Free classes
+such as `fab fa-github` and `fa-solid fa-envelope`. Each major version uses
+a fixed stylesheet release with an integrity check. When Font Awesome is
+disabled, the link shows its label.
 
 ### Callouts
 

@@ -1,5 +1,9 @@
 ---
 layout: default
+project_links:
+  - label: Project source
+    url: https://github.com/example/project
+    icon: fa-brands fa-github
 title: A full article header
 subtitle: Breadcrumb, dates, sharing and a guest author
 header_type: post

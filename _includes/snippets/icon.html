@@ -1,15 +1,25 @@
 {%- comment -%}
-  Renders a Bootstrap Icons class such as "bi bi-github". Other icon classes,
-  such as Chulapa's Font Awesome values, need Font Awesome, which is not
-  available yet: they render the label instead, or nothing when the caller
-  already shows it (label_shown=true), plus a source comment and a
-  data-chulapa-missing-icon attribute for the site author.
+  Bootstrap Icons work by default. Font Awesome 6 and 7 are opt-in.
+  Missing icons show their label when the caller does not already show it.
 {%- endcomment -%}
 {%- assign icon_class = include.icon | strip -%}
 {%- assign icon_tokens = icon_class | split: ' ' -%}
+{%- assign icon_font_awesome = false -%}
+{%- unless icon_class == empty or icon_tokens contains 'bi' -%}
+  {%- include snippets/font-awesome-options.html -%}
+  {%- unless fa_release == empty -%}
+    {%- assign icon_families = 'fa,fas,far,fab,fa-solid,fa-regular,fa-brands,fa-classic' | split: ',' -%}
+    {%- for family in icon_families -%}
+      {%- if icon_tokens contains family -%}
+        {%- assign icon_font_awesome = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endunless -%}
 {%- if icon_class == empty -%}
   {%- unless include.label_shown -%}{{ include.label | escape }}{%- endunless -%}
-{%- elsif icon_tokens contains 'bi' -%}
+{%- elsif icon_tokens contains 'bi' or icon_font_awesome -%}
   <i class="{{ icon_class | escape }}{% if include.class %} {{ include.class | escape }}{% endif %}" aria-hidden="true"></i>
 {%- else -%}
   <!-- Icon "{{ icon_class | escape }}" needs Font Awesome, which is not enabled. -->

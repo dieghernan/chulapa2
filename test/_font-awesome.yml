@@ -1,0 +1,6 @@
+fa_version: 7
+footer:
+  links:
+    - label: RSS feed
+      url: /rss.xml
+      icon: fa fa-rss

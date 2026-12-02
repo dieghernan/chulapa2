@@ -76,6 +76,37 @@ test("translates the date and falls back to the site author", async ({ page }) =
   await expect(page.getByRole("link", { name: /^Share on/ })).toHaveCount(0);
 });
 
+test("loads Font Awesome only when enabled and renders configured icons", async ({ page }) => {
+  const stylesheet = page.locator('head link[href*="fontawesome-free"]');
+  await page.goto("test/article/full/");
+  await expect(stylesheet).toHaveCount(0);
+  const project = page.getByRole("link", { name: "Project source" });
+  await expect(project.locator("[data-chulapa-missing-icon]")).toHaveCount(1);
+  await expect(project).toBeVisible();
+
+  await page.goto("test/font-awesome/test/article/full/");
+  await expect(stylesheet).toHaveAttribute("href", /fontawesome-free@7\.\d+\.\d+\/css\/all\.min\.css$/);
+  await expect(stylesheet).toHaveAttribute("integrity", /^sha384-/);
+  const author = page.getByRole("complementary", { name: "Author" });
+  const footer = page.getByRole("contentinfo");
+  for (const [link, icon] of [
+    [project, ".fa-github"],
+    [author.getByRole("link", { name: "Twitter" }), ".fa-twitter"],
+    [footer.getByRole("link", { name: "RSS feed" }), ".fa-rss"],
+  ]) {
+    const glyph = link.locator(icon);
+    await expect(glyph).toBeVisible();
+    await expect(glyph).toHaveAttribute("aria-hidden", "true");
+    const style = await glyph.evaluate((element) => {
+      const { content, fontFamily } = getComputedStyle(element, "::before");
+      return { content, fontFamily };
+    });
+    expect(style.fontFamily).toContain("Font Awesome");
+    expect(style.content).not.toBe("none");
+  }
+  await expect(author.getByRole("link", { name: "GitHub" }).locator(".bi-github")).toBeVisible();
+});
+
 test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("test/article/long/");

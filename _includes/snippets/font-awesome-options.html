@@ -1,0 +1,10 @@
+{%- assign fa_release = '' -%}
+{%- assign fa_version = site.fa_version | append: '' | strip -%}
+{%- case fa_version -%}
+  {%- when '6' -%}
+    {%- assign fa_release = '6.7.2' -%}
+    {%- assign fa_integrity = 'sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a' -%}
+  {%- when '7' -%}
+    {%- assign fa_release = '7.3.1' -%}
+    {%- assign fa_integrity = 'sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS' -%}
+{%- endcase -%}
