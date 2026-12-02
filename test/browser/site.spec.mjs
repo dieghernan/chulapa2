@@ -84,9 +84,66 @@ test("renders one header when a layout sets header_in_content", async ({ page })
   await expect(page.locator("#chulapa-content")).toHaveCount(1);
 });
 
+test("uses the preferred metadata fields and shares the canonical URL", async ({ page, request }) => {
+  await page.goto("test/tokens/test/metadata/preferred/");
+  const origin = new URL(page.url()).origin;
+  const base = `${origin}/chulapa2/test/tokens`;
+  const canonical = `${base}/test/metadata/original/?label=a%26b%2Bc&filter=one+two`;
+  const markup = page.locator("head");
+  await expect(page).toHaveTitle("Browser & “search” title");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Visible heading");
+  await expect(markup.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+  for (const [field, content] of [
+    ["og:url", canonical], ["og:title", "Sharing the market"], ["og:type", "article"],
+    ["og:image", `${base}/assets/img/kitchen-sink/harbor.webp`], ["og:image:alt", 'An evening at the "market"'],
+    ["og:image:width", "1200"], ["og:image:height", "630"], ["og:image:type", "image/webp"],
+    ["og:locale", "es_MX"], ["og:locale:alternate", "en_GB"],
+    ["article:section", "Markets"], ["article:tag", "featured"],
+  ]) {
+    await expect(markup.locator(`meta[property="${field}"]`)).toHaveAttribute("content", content);
+  }
+  await expect(markup.locator('meta[name="description"]')).toHaveAttribute("content", "An explicit description with “quotes” & links.");
+  await expect(markup.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expect(markup.locator('meta[name="twitter:site"]')).toHaveAttribute("content", "@theme_fixture");
+  await expect(markup.locator('meta[name="citation_fulltext_html_url"]')).toHaveAttribute("content", canonical);
+  const share = new URL(await page.getByRole("link", { name: "Share on X" }).getAttribute("href"));
+  expect(share.searchParams.get("via")).toBe("theme_fixture");
+  expect(share.searchParams.get("url")).toBe(canonical);
+  const sitemap = await (await request.get("test/tokens/sitemap.txt")).text();
+  expect(sitemap.split(/\r?\n/)).toContain(canonical);
+});
+
+test("accepts legacy sharing metadata and uses available image defaults", async ({ page, request }) => {
+  await page.goto("test/metadata/legacy/");
+  const markup = page.locator("head");
+  await expect(markup.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://example.com/original/?q=one%2Btwo");
+  await expect(markup.locator('meta[property="og:title"]')).toHaveAttribute("content", "Legacy social title");
+  await expect(markup.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", "Legacy image description");
+  await expect(markup.locator('meta[property="og:locale:alternate"]')).toHaveAttribute("content", "es_ES");
+  await expect(markup.locator('meta[name="description"]')).toHaveAttribute("content", "The original description.");
+  await expect(markup.locator('meta[name="twitter:site"]')).toHaveAttribute("content", "@legacy_fixture");
+  const legacyIncludes = page.locator("#legacy-metadata-includes");
+  await expect(legacyIncludes).toHaveAttribute("data-path", "/test/metadata/legacy/");
+  await expect(legacyIncludes).toHaveAttribute("data-url", "https://example.com/original/?q=one%2Btwo");
+  await expect(legacyIncludes).toHaveAttribute("data-locale", "en_GB");
+  for (const sitemap of ["sitemap.xml", "sitemap.txt"]) {
+    const source = await (await request.get(sitemap)).text();
+    expect(source).not.toContain("/test/metadata/legacy/");
+  }
+
+  await page.goto("test/tokens/test/markdown/");
+  await expect(markup.locator('link[rel="canonical"]')).toHaveAttribute("href", page.url());
+  await expect(markup.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", "The default sharing image");
+  await page.goto("test/posts/tapas/");
+  await expect(markup.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary");
+  await expect(markup.locator('meta[property="og:image"]')).toHaveCount(0);
+  await expect(markup.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
+  await expect(markup.locator('meta[property="article:published_time"]')).toHaveCount(1);
+});
+
 test("emits a readable head and footer", async ({ request }) => {
   // The html-style rule: one element per line, indented by nesting, no blank lines.
-  for (const path of ["", "test/markdown/", "test/tokens/", "test/dual/test/headers/hero-photo/"]) {
+  for (const path of ["", "test/markdown/", "test/tokens/", "test/dual/test/headers/hero-photo/", "test/tokens/test/metadata/preferred/"]) {
     const html = await (await request.get(path)).text();
     for (const [open, close, indent] of [["<head>", "</head>", 2], ["<footer", "</footer>", 4]]) {
       const start = html.lastIndexOf("\n", html.indexOf(open)) + 1;
@@ -99,6 +156,9 @@ test("emits a readable head and footer", async ({ request }) => {
       for (const line of inner) {
         const depth = line.length - line.trimStart().length;
         expect(depth > indent && depth % 2 === 0, `${path} ${open}: ${line.trim()}`).toBe(true);
+        if (open === "<head>") {
+          expect((line.match(/<(?:meta|link|title|script|style)\b/g) ?? []).length, `${path}: ${line.trim()}`).toBeLessThanOrEqual(1);
+        }
       }
     }
   }

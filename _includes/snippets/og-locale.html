@@ -1,0 +1,10 @@
+{%- comment -%}
+  Kept for compatibility with Chulapa templates. Sets normalized_og_locale
+  from the locale parameter without emitting markup.
+{%- endcomment -%}
+{%- capture normalized_og_locale -%}
+  {%- include snippets/social-locale.html value=include.locale -%}
+{%- endcapture -%}
+{%- if normalized_og_locale == empty -%}
+  {%- assign normalized_og_locale = nil -%}
+{%- endif -%}

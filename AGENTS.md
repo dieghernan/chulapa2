@@ -315,6 +315,18 @@ Use modern browser features consistent with the supported Bootstrap 6 browser re
 
 Do not introduce additional browser compatibility workarounds without a documented requirement.
 
+### Generated HTML formatting
+
+Format theme-owned HTML in the Liquid templates that emit it. Use two spaces
+per nesting level and keep output readable with deliberate line breaks and
+whitespace control. Preserve the whitespace inside `{{ content }}`,
+user-supplied hooks and preformatted blocks.
+
+Formatting the generated `<head>` is mandatory. Put each theme-owned element
+on its own line at the correct indentation, with no blank lines or
+elements joined on the same line. Indent wrapped attributes as continuations.
+Inspect or test the raw generated HTML after any change that affects the head.
+
 ## 12. Development roadmap
 
 Track implementation progress in [issue #3](https://github.com/dieghernan/chulapa2/issues/3).

@@ -1,0 +1,18 @@
+{%- assign social_locale_parts = include.value | strip | replace: '-', '_' | split: '_' -%}
+{%- assign social_language_length = social_locale_parts[0] | size -%}
+{%- assign social_territory_length = social_locale_parts[1] | size -%}
+{%- if social_locale_parts.size == 2 and social_territory_length == 2 -%}
+  {%- if social_language_length == 2 or social_language_length == 3 -%}
+    {%- assign social_locale_letters = social_locale_parts | join: '' | downcase | split: '' -%}
+    {%- assign social_locale_valid = true -%}
+    {%- for social_locale_letter in social_locale_letters -%}
+      {%- unless 'abcdefghijklmnopqrstuvwxyz' contains social_locale_letter -%}
+        {%- assign social_locale_valid = false -%}
+        {%- break -%}
+      {%- endunless -%}
+    {%- endfor -%}
+    {%- if social_locale_valid -%}
+      {{- social_locale_parts[0] | downcase -}}_{{- social_locale_parts[1] | upcase -}}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

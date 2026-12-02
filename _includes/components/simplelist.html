@@ -1,6 +1,6 @@
 {%- comment -%}
   Public include kept from chulapa: a compact list of documents, one row each
-  with the title, the date, the collection and a thumbnail from og_image or
+  with the title, the date, the collection and a thumbnail from social_image, og_image or
   header_img. It works with include and with jekyll-include-cache:
   {% include components/simplelist.html cacheddocs=site.posts cachedlimit=5 %}
   - cacheddocs: the documents. cachedlimit: the most rows (default all).
@@ -20,7 +20,7 @@
 {%- if list_docs.size > 0 -%}
 <ul class="list-unstyled chulapa-simplelist">
   {%- for post in list_docs limit: list_limit %}
-  {%- assign row_image = post.og_image | default: post.header_img | strip %}
+  {%- assign row_image = post.social_image | default: post.og_image | default: post.header_img | strip %}
   <li class="chulapa-simplelist-item{% if list_divider %} chulapa-simplelist-divided{% endif %}">
     <article class="row g-3 align-items-center h-entry">
       <div class="col">

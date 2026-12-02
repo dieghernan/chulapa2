@@ -1,0 +1,8 @@
+{%- comment -%}
+  Kept for compatibility with Chulapa templates. Sets canonical_path and
+  canonical_url without emitting markup.
+{%- endcomment -%}
+{%- assign canonical_path = include.url | strip_index -%}
+{%- capture canonical_url -%}
+  {%- include snippets/resolve-canonical-url.html url=include.url canonical=include.canonical -%}
+{%- endcapture -%}

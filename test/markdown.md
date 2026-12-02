@@ -2,6 +2,7 @@
 layout: default
 title: Markdown fixture
 permalink: /test/markdown/
+canonical_url: //example.com/invalid-override/
 published: false
 categories: [demo]
 tags: [layout-default, header-base]

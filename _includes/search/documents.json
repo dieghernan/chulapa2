@@ -7,7 +7,7 @@
   value, paginated copies after the first, and the search page itself. Each
   document lists its title, subtitle, excerpt (or description), tags,
   categories and the first maxwords words of its text (default 30), without
-  the date, and its og_image or header_img as a thumbnail.
+  the date, and its social_image, og_image or header_img as a thumbnail.
   Liquid tags that a page has not rendered yet are left out, and so is HTML
   between <!-- chulapa-search-skip --> and <!-- /chulapa-search-skip -->.
 {%- endcomment -%}
@@ -58,7 +58,7 @@
   {%- assign search_excerpt = doc.excerpt | default: doc.description | markdownify | strip_html | normalize_whitespace -%}
   {%- unless search_first %},{% endunless %}{%- assign search_first = false -%}
   {"url":{{ doc.url | relative_url | jsonify }},"title":{{ doc.title | markdownify | strip_html | normalize_whitespace | jsonify }},"subtitle":{{ search_subtitle | jsonify }},"excerpt":{{ search_excerpt | jsonify }},"tags":{{ doc.tags | default: '' | jsonify }},"categories":{{ doc.categories | default: '' | jsonify }},"content":{{ search_text | jsonify }}
-  {%- assign search_image = doc.og_image | default: doc.header_img | strip -%}
+  {%- assign search_image = doc.social_image | default: doc.og_image | default: doc.header_img | strip -%}
   {%- if search_image != empty %},"img":{{ search_image | absolute_url | jsonify }}{% endif -%}
   }
 {%- endfor %}

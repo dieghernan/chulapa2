@@ -68,6 +68,7 @@ auto-themer-preview:
       link-color: "#ffd9a8"
 
 # Site author for the article header fixtures.
+twitter_site: legacy_fixture
 author:
   name: Fixture Author
   url: /test/article/

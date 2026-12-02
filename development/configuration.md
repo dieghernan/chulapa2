@@ -30,7 +30,10 @@ Set these in `_config.yml`.
 | `url` and `baseurl` | | Public origin and path. Layouts build asset and link URLs with `absolute_url`. | chulapa |
 | `lang` | `en-US` | Site language for `<html lang>` and translated dates. `locale` is read when `lang` is unset. | chulapa |
 | `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | chulapa |
-| `twitter_site` | | Adds `via` to the "Share on X" link. | chulapa |
+| `x_handle` | | Account used by the X Card and the "Share on X" link. `twitter_site` is accepted as a fallback. | Extended |
+| `description` | | Default metadata description for the home page. | chulapa |
+| `social_image` | | Default sharing image. `og_image` is accepted as a fallback. The associated `social_image_*` fields describe this image. | Extended |
+| `social_locale`, `social_locale_alternates` | | Default Open Graph locale and alternate locales. Accepts Chulapa's `og_locale` and `og_locale_alternate` as fallbacks. | Extended |
 | `words_per_minute` | `200` | Reading speed for the reading time in the tag and category clouds. | chulapa |
 
 When `author.name` is unset, the author card and footer use the GitHub owner
@@ -169,6 +172,26 @@ Set these per page, or for many pages with Jekyll's
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
 | `robots` | Robots directive, such as `noindex` | Adds `<meta name="robots">`, as chulapa's 404 page uses. | chulapa |
 
+### Search and social metadata
+
+| Key | Effect | Status |
+| --- | --- | --- |
+| `canonical_url` | Overrides the page URL in the canonical link, sharing metadata, share links and citations. Accepts an absolute HTTP(S) URL or a path starting with `/` relative to the site. URL fragments are removed. | chulapa |
+| `seo_title` | Replaces the browser title without changing the visible heading. | chulapa |
+| `description` | Sets a plain-text metadata description derived from this value. Falls back to the excerpt, the site description on the home page, then the subtitle. | chulapa |
+| `social_title` | Overrides the browser title for sharing. | Extended |
+| `social_image` | Sharing image and thumbnail for cards, lists and local search. Sharing metadata falls back to `header_img`, the site sharing image or the site author's avatar. | Extended |
+| `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | Describe the selected image. Site-level values apply to the site's default image. | Extended |
+| `social_type` | Overrides the Open Graph type. Defaults to `article` for posts and `website` for other pages. | Extended |
+| `social_article_author`, `social_article_section` | Overrides the article author URL and section. Defaults to the author URL and first category when available. | Extended |
+| `social_locale`, `social_locale_alternates` | Locale and alternate locales in `language_TERRITORY` form. Hyphens are accepted. An empty alternate list clears the site default. | Extended |
+
+Chulapa's `og_*` names remain fallbacks for the corresponding `social_*`
+names. `og_locale_alternate` maps to `social_locale_alternates`. X cards use
+`summary_large_image` when a sharing image is available and `summary` otherwise.
+For republished content with a canonical override, set `sitemap: false` to
+exclude the copy. `jekyll-sitemap` lists actual published paths in `sitemap.xml`.
+
 ### Header
 
 | Key | Default | Effect | Status |
@@ -212,7 +235,7 @@ permalinks without any setting.
 | `show_tags` | Shows `tags` as badges. | chulapa |
 | `cloudcategory_url` | Category cloud page the category badges link to. Without it, they are not links. | chulapa |
 | `cloudtag_url` | Tag cloud page the tag badges link to. Without it, they are not links. | chulapa |
-| `show_related` | Shows up to six related documents as cards in a carousel. Each card uses the document's `og_image` or `header_img`, or an icon. Cards that all fit are centered; with a mouse, previous and next buttons show while some card does not fit. | Extended |
+| `show_related` | Shows up to six related documents as cards in a carousel. Each card uses the document's `social_image`, `og_image`, `header_img` or an icon. Cards that all fit are centered; with a mouse, previous and next buttons show while some card does not fit. | Extended |
 | `related_label` | HTML shown above the related documents, such as `<h2>Related</h2>`. | chulapa |
 | `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. | Extended |
 | `random_label` | HTML shown above the random documents. | chulapa |

@@ -109,7 +109,7 @@ These settings and front matter keys behave as in chulapa:
   `random_label`, `cloudtag_url`, `cloudcategory_url` and the
   `snippets/cloud-fragment.html` include. The footer now sits inside
   `<main>`, aligned with the article. Related and random articles are now
-  carousels of up to six cards with each document's `og_image` or
+  carousels of up to six cards with each document's `social_image`, `og_image` or
   `header_img`, instead of three cards without images. Cards that all fit
   sit centered. Touch screens swipe through them; with a mouse, previous and
   next buttons show while some card does not fit. Random articles are
@@ -158,6 +158,14 @@ These settings and front matter keys behave as in chulapa:
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
+
+## Search and sharing metadata
+
+Use the `social_*` fields for sharing metadata and `x_handle` for the site's
+account on X. Chulapa's `og_*` fields and `twitter_site` still work as
+fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
+See the [metadata reference](configuration.md#search-and-social-metadata)
+for the fields and their defaults.
 
 ## Build with GitHub Actions
 
