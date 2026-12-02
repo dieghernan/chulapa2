@@ -1,0 +1,121 @@
+{%- capture metadata_canonical -%}{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
+{%- assign metadata_canonical_scheme = metadata_canonical | split: '://' | first | downcase -%}
+{%- assign metadata_site_title = site.title | strip_html | normalize_whitespace -%}
+{%- assign metadata_page_title = page.title | markdownify | strip_html | normalize_whitespace -%}
+{%- assign metadata_title = page.seo_title | markdownify | strip_html | normalize_whitespace -%}
+{%- if metadata_title == empty -%}
+  {%- assign metadata_title = metadata_page_title | default: metadata_site_title -%}
+  {%- if metadata_page_title != empty and metadata_site_title != empty and metadata_page_title != metadata_site_title -%}
+    {%- assign metadata_title = metadata_page_title | append: ' · ' | append: metadata_site_title -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign metadata_social_title = page.social_title | default: page.og_title | markdownify | strip_html | normalize_whitespace | default: metadata_title -%}
+{%- assign metadata_description = page.description | markdownify | strip_html | normalize_whitespace -%}
+{%- if metadata_description == empty -%}
+  {%- assign metadata_description = page.excerpt | markdownify | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- assign metadata_page_path = page.url | strip_index -%}
+{%- if metadata_description == empty and metadata_page_path == '/' -%}
+  {%- assign metadata_description = site.description | markdownify | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- if metadata_description == empty -%}
+  {%- assign metadata_description = page.subtitle | markdownify | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- assign metadata_page_image = page.social_image | default: page.og_image | default: page.header_img | strip -%}
+{%- assign metadata_site_image = site.social_image | default: site.og_image | strip -%}
+{%- assign metadata_image = metadata_page_image | default: metadata_site_image | default: site.author.avatar | default: site.github.owner_gravatar_url | strip -%}
+{%- assign metadata_card = 'summary' -%}
+{%- if metadata_image != empty -%}
+  {%- assign metadata_image = metadata_image | absolute_url -%}
+  {%- assign metadata_image_scheme = metadata_image | split: '://' | first | downcase -%}
+  {%- if metadata_image_scheme == 'https' or metadata_image_scheme == 'http' -%}
+    {%- assign metadata_card = 'summary_large_image' -%}
+  {%- else -%}
+    {%- assign metadata_image = '' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign metadata_type = page.social_type | default: page.og_type | strip -%}
+{%- if metadata_type == empty -%}
+  {%- assign metadata_type = 'website' -%}
+  {%- if page.collection == 'posts' -%}{%- assign metadata_type = 'article' -%}{%- endif -%}
+{%- endif -%}
+{%- assign metadata_locale_source = page.social_locale | default: page.og_locale | default: page.lang | default: page.locale | default: site.social_locale | default: site.og_locale | default: page_language -%}
+{%- capture metadata_locale -%}{%- include snippets/social-locale.html value=metadata_locale_source -%}{%- endcapture -%}
+{%- assign metadata_alternates = page.social_locale_alternates | default: page.og_locale_alternate -%}
+{%- if page.social_locale_alternates != nil -%}
+  {%- assign metadata_alternates = page.social_locale_alternates -%}
+{%- elsif page.og_locale_alternate == nil -%}
+  {%- assign metadata_alternates = site.social_locale_alternates -%}
+  {%- if metadata_alternates == nil -%}{%- assign metadata_alternates = site.og_locale_alternate -%}{%- endif -%}
+{%- endif -%}
+{%- assign emitted_metadata_locales = ',' | append: metadata_locale | append: ',' -%}
+{%- assign metadata_x_handle = site.x_handle | default: site.twitter_site | strip | remove_first: '@' -%}
+{%- if metadata_title != empty %}
+    <title>{{ metadata_title | escape_once }}</title>
+{%- endif %}
+{%- if metadata_canonical_scheme == 'https' or metadata_canonical_scheme == 'http' %}
+    <link rel="canonical" href="{{ metadata_canonical | escape }}">
+    <meta property="og:url" content="{{ metadata_canonical | escape }}">
+{%- endif %}
+{%- if metadata_description != empty %}
+    <meta name="description" content="{{ metadata_description | escape_once }}">
+    <meta property="og:description" content="{{ metadata_description | escape_once }}">
+{%- endif %}
+{%- if metadata_social_title != empty %}
+    <meta property="og:title" content="{{ metadata_social_title | escape_once }}">
+{%- endif %}
+{%- if metadata_site_title != empty %}
+    <meta property="og:site_name" content="{{ metadata_site_title | escape_once }}">
+{%- endif %}
+    <meta property="og:type" content="{{ metadata_type | escape }}">
+{%- if metadata_locale != empty %}
+    <meta property="og:locale" content="{{ metadata_locale }}">
+{%- endif %}
+{%- for alternate in metadata_alternates %}
+  {%- capture alternate_locale -%}{%- include snippets/social-locale.html value=alternate -%}{%- endcapture -%}
+  {%- assign alternate_token = ',' | append: alternate_locale | append: ',' -%}
+  {%- if alternate_locale != empty %}
+    {%- unless emitted_metadata_locales contains alternate_token %}
+    <meta property="og:locale:alternate" content="{{ alternate_locale }}">
+      {%- assign emitted_metadata_locales = emitted_metadata_locales | append: alternate_locale | append: ',' -%}
+    {%- endunless %}
+  {%- endif %}
+{%- endfor %}
+{%- if metadata_image != empty %}
+    <meta property="og:image" content="{{ metadata_image | escape }}">
+  {%- assign image_fields = 'alt,width,height,type' | split: ',' -%}
+  {%- for field in image_fields %}
+    {%- assign image_key = 'social_image_' | append: field -%}
+    {%- assign legacy_image_key = 'og_image_' | append: field -%}
+    {%- assign image_value = page[image_key] | default: page[legacy_image_key] | strip -%}
+    {%- if image_value == empty and metadata_page_image == empty and metadata_site_image != empty -%}
+      {%- assign image_value = site[image_key] | default: site[legacy_image_key] | strip -%}
+    {%- endif -%}
+    {%- if image_value != empty %}
+    <meta property="og:image:{{ field }}" content="{{ image_value | normalize_whitespace | escape_once }}">
+    {%- endif %}
+  {%- endfor %}
+{%- endif %}
+{%- if metadata_type == 'article' %}
+  {%- if page.date and page.date != site.time %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema | escape }}">
+  {%- endif %}
+  {%- if page.last_modified_at %}
+    <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema | escape }}">
+  {%- endif %}
+  {%- assign article_author = page.social_article_author | default: page.og_article_author | default: page.author.url | default: site.author.url | strip -%}
+  {%- if article_author != empty %}
+    <meta property="article:author" content="{{ article_author | absolute_url | escape }}">
+  {%- endif %}
+  {%- assign article_section = page.social_article_section | default: page.og_article_section | default: page.categories.first | strip -%}
+  {%- if article_section != empty %}
+    <meta property="article:section" content="{{ article_section | normalize_whitespace | escape_once }}">
+  {%- endif %}
+  {%- for article_tag in page.tags %}
+    <meta property="article:tag" content="{{ article_tag | normalize_whitespace | escape_once }}">
+  {%- endfor %}
+{%- endif %}
+    <meta name="twitter:card" content="{{ metadata_card }}">
+{%- if metadata_x_handle != empty %}
+    <meta name="twitter:site" content="@{{ metadata_x_handle | escape }}">
+{%- endif -%}

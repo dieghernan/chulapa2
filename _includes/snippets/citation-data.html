@@ -8,19 +8,7 @@
 {%- if page.citation == true or citation_kind == '{' -%}{%- assign citation_enabled = true -%}{%- endif -%}
 {%- if citation_enabled -%}
 
-{%- comment -%} The page's address: canonical_url when it is absolute or root-relative. {%- endcomment -%}
-{%- assign citation_page_url = page.url | absolute_url -%}
-{%- assign citation_canonical = page.canonical_url | strip | split: '#' | first | strip -%}
-{%- assign citation_canonical_start = citation_canonical | slice: 0, 8 | downcase -%}
-{%- if citation_canonical_start == 'https://' or citation_canonical_start contains 'http://' -%}
-  {%- assign citation_page_url = citation_canonical -%}
-{%- elsif citation_canonical_start != empty -%}
-  {%- assign citation_canonical_root = citation_canonical | slice: 0, 2 -%}
-  {%- assign citation_canonical_first = citation_canonical | slice: 0 -%}
-  {%- if citation_canonical_first == '/' and citation_canonical_root != '//' -%}
-    {%- assign citation_page_url = citation_canonical | absolute_url -%}
-  {%- endif -%}
-{%- endif -%}
+{%- capture citation_page_url -%}{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
 
 {%- capture citation_title -%}{%- include snippets/citation-title.html value=page.citation.title -%}{%- endcapture -%}
 {%- if citation_title == empty -%}

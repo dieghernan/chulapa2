@@ -5,7 +5,7 @@
   more when it belongs to the same collection. Documents scoring 3 or more
   are listed by score, then newest first. Jekyll dates an undated document
   with the build time, which counts as no date, so it sorts last. The random mode shuffles the same documents
-  when the site is built. Each card shows the document's og_image or
+  when the site is built. Each card shows the document's social_image, og_image or
   header_img, or an icon without either.
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
@@ -49,7 +49,7 @@
               {%- for recommendation_key in recommendation_keys limit: 6 %}
               {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
               {%- assign document = recommendation_docs[recommendation_index] %}
-              {%- assign recommendation_image = document.og_image | default: document.header_img | strip %}
+              {%- assign recommendation_image = document.social_image | default: document.og_image | default: document.header_img | strip %}
               <li class="carousel-item">
                 <div class="card chulapa-related h-100 overflow-hidden">
                   {%- if recommendation_image != empty %}

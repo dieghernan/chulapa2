@@ -17,18 +17,5 @@ sitemap: false
 {%- endfor -%}
 {%- assign sitemap_docs = sitemap_docs | concat: site.html_pages | where_exp: 'doc', 'doc.sitemap != false' -%}
 {%- for doc in sitemap_docs -%}
-  {%- assign sitemap_url = doc.url -%}
-  {%- assign sitemap_end = sitemap_url | slice: -11, 11 -%}
-  {%- if sitemap_end == '/index.html' -%}{%- assign sitemap_url = sitemap_url | remove_last: 'index.html' -%}{%- endif -%}
-  {%- assign sitemap_url = sitemap_url | absolute_url -%}
-  {%- assign sitemap_canonical = doc.canonical_url | strip | split: '#' | first | strip -%}
-  {%- assign sitemap_scheme = sitemap_canonical | slice: 0, 8 | downcase -%}
-  {%- assign sitemap_start = sitemap_canonical | slice: 0, 2 -%}
-  {%- if sitemap_scheme == 'https://' or sitemap_scheme contains 'http://' -%}
-    {%- assign sitemap_url = sitemap_canonical -%}
-  {%- elsif sitemap_start != '//' and sitemap_canonical != '' -%}
-    {%- assign sitemap_first = sitemap_canonical | slice: 0, 1 -%}
-    {%- if sitemap_first == '/' -%}{%- assign sitemap_url = sitemap_canonical | absolute_url -%}{%- endif -%}
-  {%- endif -%}
-{{ sitemap_url }}
+{% include snippets/canonical-url.html url=doc.url canonical=doc.canonical_url %}
 {% endfor -%}
