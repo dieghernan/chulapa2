@@ -30,3 +30,8 @@ color-scheme: light;
   font-family: var(--bs-heading-font-family);
   font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
+
+/* Chulapa's own skin drew the series panel with square corners. */
+& :where(.chulapa-series-indices) {
+  border-radius: 0;
+}

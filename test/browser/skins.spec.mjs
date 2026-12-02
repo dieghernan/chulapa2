@@ -138,6 +138,28 @@ for (const [skin] of audited) {
   });
 }
 
+test("keeps the component styles of the maintainer skins", async ({ page }) => {
+  await offline(page);
+  const primary = () => page.locator("html").evaluate(() => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--bs-primary-fg)";
+    document.body.append(probe);
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  // Academia and Media: the icons of links that keep the text color take the primary.
+  for (const skin of ["academia", "media"]) {
+    await page.goto(`test/skins/${skin}/test/article/sink/`);
+    await expect(page.locator(".chulapa-share-links .bi").first(), skin).toHaveCSS("color", await primary());
+    await expect(page.locator(".chulapa-author .bi").first(), skin).toHaveCSS("color", await primary());
+  }
+  await expect(page.locator(".chulapa-page-date .bi").first()).toHaveCSS("color", await primary());
+  // Chulapa's own skin draws the series panel with square corners.
+  await page.goto("test/skins/chulapa/test/series/walk-start/");
+  await expect(page.locator(".chulapa-series-indices")).toHaveCSS("border-top-left-radius", "0px");
+});
+
 test("keeps Chulapa's navbar typography in the skins that customize it", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   // Chulapa's brand is 1.25rem and bold, and the active link is bold. Media

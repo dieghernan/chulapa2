@@ -30,3 +30,9 @@ color-scheme: light;
 & h2 { font-size: 1.5rem; }
 & h3 { font-size: 1.25rem; }
 & :where(h4, h5, h6) { font-size: 1rem; }
+
+/* Chulapa's Academia set the icons of links that keep the text color in the
+   primary color. The primary's foreground keeps them readable. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+  color: var(--bs-primary-fg);
+}
