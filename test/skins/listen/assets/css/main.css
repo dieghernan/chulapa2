@@ -14,7 +14,9 @@
 
 /* Bootstrap's root defaults are unlayered. Keep these rules at :root specificity. */
 :root:where([data-bs-theme="dark"]) {
-  --bs-control-checked-bg: var(--bs-primary-bg);
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -186,7 +188,9 @@
 }
     
 :root:where([data-bs-theme="light"]) {
-  --bs-control-checked-bg: var(--bs-primary-bg);
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -1346,10 +1350,11 @@ body {
   max-inline-size: 100%;
 }
 
-/* The progress bar fills with the primary on a darker track. The fill takes
-   the primary's foreground, tuned to read on the page, so it stands at
-   3:1 or more from the track in every skin; the primary's background color
-   fell to 1.23:1 in the Chulapa skin. */
+/* Low specificity lets a skin override the fill on the series bar. */
+:where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: var(--bs-primary-fg);
+}
+
 .chulapa-series-progress {
   display: block;
   inline-size: 100%;
@@ -1357,7 +1362,7 @@ body {
   margin-block: var(--bs-spacer-2);
   appearance: none;
   overflow: hidden;
-  color: var(--bs-primary-fg);
+  color: var(--bs-progress-bar-bg);
   background-color: var(--bs-bg-3);
   border: 0;
   border-radius: var(--bs-radius-pill);
@@ -1368,11 +1373,11 @@ body {
 }
 
 .chulapa-series-progress::-webkit-progress-value {
-  background-color: var(--bs-primary-fg);
+  background-color: var(--bs-progress-bar-bg);
 }
 
 .chulapa-series-progress::-moz-progress-bar {
-  background-color: var(--bs-primary-fg);
+  background-color: var(--bs-progress-bar-bg);
 }
 
 @media (forced-colors: active) {
