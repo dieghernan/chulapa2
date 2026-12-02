@@ -80,7 +80,7 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 
 | Key | Default | Effect | Status |
 | --- | --- | --- | --- |
-| `search.provider` | | `minisearch` (recommended) or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. chulapa's `lunr` is retired, and `algolia`, `google` and `simplesearch` are not available yet. | Extended |
+| `search.provider` | | `minisearch` (recommended) or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. `algolia`, `google` and `simplesearch` are not available yet. | Extended |
 | `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. | chulapa |
 | `search.landing_page` | `/search` | Path of the search page. | chulapa |
 | `search.maxwords` | `30` | Words of each page's text in the index. Titles, subtitles, excerpts, tags and categories are always indexed. As in chulapa, `fusejs_maxwords` or `minisearch_maxwords` take precedence for their provider. | chulapa |
@@ -91,8 +91,10 @@ imports from a `blob:` URL, so a site with a strict Content Security Policy
 adds `blob:` to `script-src` for Fuse.js.
 
 A page without a title, or with `include_on_search: false` or `robots:
-noindex`, stays out of the index. `{% include search/local.html %}` adds a search box to any page, such as the 404 page: it
-lists the first results and links to the search page.
+noindex`, stays out of the index. `{% include search/local.html %}` adds a
+search box to any page, such as the 404 page: it lists the first results and
+links to the search page. Its `provider` parameter switches the engine while
+`search.provider` turns the search on.
 
 ### Navbar
 

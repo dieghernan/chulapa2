@@ -123,12 +123,10 @@ These settings and front matter keys behave as in chulapa:
   `assets/search.json`, built by the `search/documents.json` include, and
   the libraries load from jsDelivr at a fixed version. The
   `search/local.html` include and its `mode`, `provider` and `index`
-  parameters work as in chulapa, and `search/fusejs.html` and
-  `search/lunr.html` call it; `search/lunr.html` searches with MiniSearch.
-  The theme loads `assets/js/chulapa_search.js`. chulapa's legacy
-  `lunr-store.js`, `fusejs-store.js`, `lunr-search.js`, `fusejs-search.js`,
-  `search-lunr.css` and `search-fusejs.css` are not included: a copied
-  search page that loads them uses the `search` layout instead.
+  parameters work as in chulapa, and `search/fusejs.html` calls it. The
+  theme loads `assets/js/chulapa_search.js`. chulapa's per-engine store,
+  script and stylesheet files are not included: a copied search page that
+  loads them uses the `search` layout instead.
   The search now opens in a dialog from a navbar icon on every page; the
   search page reads `?q=`. Every word must match. Pages without a title or
   with `robots: noindex` stay out of the index, and dates are no longer
@@ -279,7 +277,7 @@ no longer finds it. `custom.css` still loads after `main.css`.
 ## Not available yet
 
 - The `algolia`, `google` and `simplesearch` search providers, decided in
-  the integrations audit. The `lunr` provider is retired: use `minisearch`.
+  the integrations audit.
 - Font Awesome, which becomes opt-in. Until then, an `icon` in
   `project_links`, `author.links` or `footer.links` renders as its
   label, or nothing on a button that already shows one. Use a Bootstrap

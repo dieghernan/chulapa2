@@ -6,7 +6,8 @@
     lists the first results and links to the search page, which Enter opens.
     page, for the search layout, lists them all and reads and writes ?q=.
     dialog, for the navbar dialog, works like inline.
-  - provider: minisearch or fusejs, by default search.provider.
+  - provider: minisearch or fusejs, by default search.provider. It applies
+    only while search.provider turns the search on.
   - index: the JSON index, by default /assets/search.json.
   Without JavaScript the form opens the search page.
   assets/js/chulapa_search.js loads the index and the engine on first use.
@@ -14,9 +15,10 @@
   another host search their own build.
 {%- endcomment -%}
 {%- include snippets/search-options.html -%}
-{%- if include.provider -%}
-  {%- assign search_provider = include.provider | strip | downcase -%}
-  {%- unless search_provider == 'fusejs' or search_provider == 'minisearch' -%}{%- assign search_provider = '' -%}{%- endunless -%}
+{%- comment -%} provider switches the engine of a site whose search is on, as the index exists only then. {%- endcomment -%}
+{%- if include.provider and search_provider != '' -%}
+  {%- assign search_include_provider = include.provider | strip | downcase -%}
+  {%- if search_include_provider == 'fusejs' or search_include_provider == 'minisearch' -%}{%- assign search_provider = search_include_provider -%}{%- endif -%}
 {%- endif -%}
 {%- if search_provider != '' -%}
 {%- assign search_mode = include.mode | default: 'inline' -%}

@@ -8,8 +8,7 @@
       show_attrib: true     # "Powered by" under the results
   Sets search_provider (empty when search is off or the provider is not
   available), search_label and search_url. MiniSearch and Fuse.js load from
-  jsDelivr at a fixed version, checked with SRI. chulapa's lunr provider is
-  retired in favor of MiniSearch.
+  jsDelivr at a fixed version, checked with SRI.
 {%- endcomment -%}
 {%- assign search_provider = site.search.provider | default: '' | strip | downcase -%}
 {%- unless search_provider == 'fusejs' or search_provider == 'minisearch' -%}{%- assign search_provider = '' -%}{%- endunless -%}

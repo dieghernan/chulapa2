@@ -1,6 +1,0 @@
-{%- comment -%}
-  Kept from chulapa for pages that include it directly; see search/local.html.
-  chulapa's lunr provider is retired, so it searches with MiniSearch.
-{%- endcomment -%}
-{%- assign search_include_mode = include.mode | default: 'page' -%}
-{%- include search/local.html mode=search_include_mode provider='minisearch' index=include.index -%}

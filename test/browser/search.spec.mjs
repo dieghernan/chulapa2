@@ -173,6 +173,21 @@ test("searches from the 404 page", async ({ page }) => {
   await expect(page.locator("#chulapa-search-inline-input")).toHaveCount(1);
 });
 
+test("keeps chulapa's search includes", async ({ page }) => {
+  // search/fusejs.html switches a MiniSearch site to Fuse.js in page mode; search/local.html defaults to inline.
+  await page.goto(`${minisearch}test/search-includes/`);
+  const fuseBox = page.locator('[data-chulapa-search="fusejs"]');
+  await expect(fuseBox).toHaveAttribute("data-mode", "page");
+  await expect(fuseBox.getByText("Powered by Fuse.js")).toBeVisible();
+  const localBox = page.locator('main [data-chulapa-search="minisearch"]');
+  await expect(localBox).toHaveAttribute("data-mode", "inline");
+  await localBox.getByRole("searchbox").fill("tapas");
+  await expect(localBox.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+  // Without search.provider the includes add no search box.
+  await page.goto("test/search-includes/");
+  await expect(page.locator("[data-chulapa-search]")).toHaveCount(0);
+});
+
 test("opens the search page without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
