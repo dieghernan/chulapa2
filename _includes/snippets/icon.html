@@ -1,5 +1,5 @@
 {%- comment -%}
-  Bootstrap Icons work by default. Font Awesome 6 and 7 are opt-in.
+  Bootstrap Icons work by default. Font Awesome Free and hosted Kits are opt-in.
   Missing icons show their label when the caller does not already show it.
 {%- endcomment -%}
 {%- assign icon_class = include.icon | strip -%}
@@ -7,15 +7,22 @@
 {%- assign icon_font_awesome = false -%}
 {%- unless icon_class == empty or icon_tokens contains 'bi' -%}
   {%- include snippets/font-awesome-options.html -%}
-  {%- unless fa_release == empty -%}
+  {%- if fa_release != empty or fa_kit_code != empty -%}
     {%- assign icon_families = 'fa,fas,far,fab,fa-solid,fa-regular,fa-brands,fa-classic' | split: ',' -%}
-    {%- for family in icon_families -%}
-      {%- if icon_tokens contains family -%}
+    {%- assign kit_icon_families = 'fal,fat,fad,fak' | split: ',' -%}
+    {%- for token in icon_tokens -%}
+      {%- assign icon_prefix = token | slice: 0, 3 -%}
+      {%- if icon_families contains token -%}
         {%- assign icon_font_awesome = true -%}
         {%- break -%}
+      {%- elsif fa_kit_code != empty -%}
+        {%- if icon_prefix == 'fa-' or kit_icon_families contains token -%}
+          {%- assign icon_font_awesome = true -%}
+          {%- break -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
-  {%- endunless -%}
+  {%- endif -%}
 {%- endunless -%}
 {%- if icon_class == empty -%}
   {%- unless include.label_shown -%}{{ include.label | escape }}{%- endunless -%}

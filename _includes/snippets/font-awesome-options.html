@@ -1,10 +1,21 @@
+{%- assign fa_kit_code = site.fa_kit_code | default: '' | strip -%}
+{%- assign fa_kit_characters = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz' -%}
+{%- assign fa_kit_tokens = fa_kit_code | split: '' -%}
+{%- for character in fa_kit_tokens -%}
+  {%- unless fa_kit_characters contains character -%}
+    {%- assign fa_kit_code = '' -%}
+    {%- break -%}
+  {%- endunless -%}
+{%- endfor -%}
 {%- assign fa_release = '' -%}
-{%- assign fa_version = site.fa_version | append: '' | strip -%}
-{%- case fa_version -%}
-  {%- when '6' -%}
-    {%- assign fa_release = '6.7.2' -%}
-    {%- assign fa_integrity = 'sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a' -%}
-  {%- when '7' -%}
-    {%- assign fa_release = '7.3.1' -%}
-    {%- assign fa_integrity = 'sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS' -%}
-{%- endcase -%}
+{%- if fa_kit_code == empty -%}
+  {%- assign fa_version = site.fa_version | append: '' | strip -%}
+  {%- case fa_version -%}
+    {%- when '6' -%}
+      {%- assign fa_release = '6.7.2' -%}
+      {%- assign fa_integrity = 'sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a' -%}
+    {%- when '7' -%}
+      {%- assign fa_release = '7.3.1' -%}
+      {%- assign fa_integrity = 'sha384-qrALq7+6jBOZIQsNnT6xGkMDru64qD6uTlDra39xrt2SoXl4pO3FX6Roz/RpR/BS' -%}
+  {%- endcase -%}
+{%- endif -%}

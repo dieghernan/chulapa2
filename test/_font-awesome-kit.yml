@@ -1,0 +1,10 @@
+fa_kit_code: "0a1b2c3d4e"
+fa5_kit_code: "0000000000"
+footer:
+  links:
+    - label: Custom mark
+      url: /
+      icon: fa-kit fa-site-mark
+    - label: Pro bell
+      url: /subscribe/
+      icon: fa-sharp fa-light fa-bell

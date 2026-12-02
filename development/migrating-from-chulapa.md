@@ -298,8 +298,10 @@ no longer finds it. `custom.css` still loads after `main.css`.
 Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
 in `project_links`, `author.links` and `footer.links`. An omitted or
 unsupported version leaves Bootstrap Icons enabled and displays labels for
-Font Awesome links. Move any kit used in custom markup to your
-`custom_head` hook. Update older icon classes to Font Awesome 6 or 7 syntax
+Font Awesome links. Keep `fa_kit_code` if you use a hosted Kit. It takes
+precedence over `fa_version`, and the Kit settings determine the version
+and icons. Move a Kit identifier from the old `fa5_kit_code` key to
+`fa_kit_code`. Update older icon classes to Font Awesome 6 or 7 syntax
 where needed.
 
 ## Not available yet
