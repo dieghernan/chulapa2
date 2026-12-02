@@ -6,8 +6,9 @@
     lists the first results and links to the search page, which Enter opens.
     page, for the search layout, lists them all and reads and writes ?q=.
     dialog, for the navbar dialog, works like inline.
-  - provider: minisearch or fusejs, by default search.provider. It applies
-    only while search.provider turns the search on.
+  - provider: minisearch or fusejs, by default search.provider. Pass both
+    provider and index to add a box with its own index on a site without
+    search.provider.
   - index: the JSON index, by default /assets/search.json.
   Without JavaScript the form opens the search page.
   assets/js/chulapa_search.js loads the index and the engine on first use.
@@ -15,9 +16,9 @@
   another host search their own build.
 {%- endcomment -%}
 {%- include snippets/search-options.html -%}
-{%- comment -%} provider switches the engine of a site whose search is on, as the index exists only then. {%- endcomment -%}
-{%- if include.provider and search_provider != '' -%}
-  {%- assign search_include_provider = include.provider | strip | downcase -%}
+{%- assign search_include_provider = include.provider | default: '' | strip | downcase -%}
+{%- assign search_include_index = include.index | default: '' | strip -%}
+{%- if search_provider != '' or search_include_index != '' -%}
   {%- if search_include_provider == 'fusejs' or search_include_provider == 'minisearch' -%}{%- assign search_provider = search_include_provider -%}{%- endif -%}
 {%- endif -%}
 {%- if search_provider != '' -%}
@@ -38,7 +39,7 @@
   {%- assign search_engine_url = 'https://www.fusejs.io/' -%}
 {%- endif -%}
 <div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
-     data-index="{{ include.index | default: '/assets/search.json' | relative_url }}"{% if search_provider == 'minisearch' %}
+     data-index="{{ search_include_index | default: '/assets/search.json' | relative_url | escape }}"{% if search_provider == 'minisearch' %}
      data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
      data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}>
   <form role="search" action="{{ search_url | relative_url | escape }}" method="get">

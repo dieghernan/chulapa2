@@ -93,8 +93,9 @@ adds `blob:` to `script-src` for Fuse.js.
 A page without a title, or with `include_on_search: false` or `robots:
 noindex`, stays out of the index. `{% include search/local.html %}` adds a
 search box to any page, such as the 404 page: it lists the first results and
-links to the search page. Its `provider` parameter switches the engine while
-`search.provider` turns the search on.
+links to the search page. The `provider` parameter selects the engine, and
+`index` selects the JSON index. To add a standalone search page without
+`search.provider`, pass both parameters and use `mode="page"`.
 
 ### Navbar
 
