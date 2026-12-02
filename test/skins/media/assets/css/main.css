@@ -194,6 +194,13 @@
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+/* Chulapa's Media set the icons of links that keep the text color, and of
+   the date and share row, in the primary color. The primary's foreground
+   keeps them readable. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
+  color: var(--bs-primary-fg);
+}
 }
     
 :root:where([data-bs-theme="dark"]) {
@@ -376,6 +383,13 @@
 
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
+}
+
+/* Chulapa's Media set the icons of links that keep the text color, and of
+   the date and share row, in the primary color. The primary's foreground
+   keeps them readable. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
+  color: var(--bs-primary-fg);
 }
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
