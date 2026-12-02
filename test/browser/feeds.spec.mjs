@@ -22,6 +22,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
       return {
         root: doc.documentElement.localName,
         self: doc.querySelector('link[rel="self"]')?.getAttribute("href"),
+        guidPermalinks: Array.from(doc.querySelectorAll("item > guid"), (guid) => guid.getAttribute("isPermaLink")),
         entries: Array.from(doc.querySelectorAll("entry, item"), (entry) => ({
           title: entry.querySelector("title").textContent,
           id: entry.querySelector("id, guid").textContent,
@@ -31,6 +32,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
     }, await response.text());
     expect(xml.root).toBe(root);
     expect(xml.self).toBe(home + file);
+    if (root === "rss") expect(xml.guidPermalinks).toEqual(["true", "true"]);
     expect(xml.entries).toEqual([
       { title: titles[0], id: root === "rss" ? note : canonical, url: canonical },
       { title: titles[1], id: tapas, url: tapas },
