@@ -1,6 +1,13 @@
 {%- case include.stage -%}
   {%- when 'skin' -%}
     {%- if include.skin %}
+      {%- unless include.generate -%}
+        {%- if include.vars == nil or include.vars == empty %}
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }
+        {%- endif -%}
+      {%- endunless -%}
       {% include skins/controls.css %}
       {% include {{ include.skin }} variant_scheme=include.variant_scheme vars=include.vars %}
       {%- if include.variant_scheme -%}

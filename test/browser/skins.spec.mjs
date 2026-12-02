@@ -103,7 +103,21 @@ for (const [skin] of audited) {
     await page.goto(`test/skins/${skin}/test/series/walk-start/`);
     // A <progress> reads its fill as color and its track as background.
     const bar = page.locator(".chulapa-series-progress").first();
-    expect((await readContrast(bar)).text, `${skin} progress`).toBeGreaterThanOrEqual(3);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        const label = `${skin} progress in ${mode} mode at ${width}px`;
+        expect((await readContrast(bar)).text, label).toBeGreaterThanOrEqual(3);
+        if ((skin === "gitdev" || skin === "gitdev-dark") && mode === "dark") {
+          await expect(bar, label).toHaveCSS("color", "rgb(184, 167, 230)");
+        }
+      }
+    }
+    if (skin === "navi") {
+      const fill = await bar.evaluate((bar) => getComputedStyle(bar).getPropertyValue("--bs-progress-bar-bg"));
+      expect(fill).toContain("color-mix(in oklch");
+    }
     // The disabled step is a button, yet it keeps the links' type.
     const font = (control) => control.evaluate((element) => getComputedStyle(element).fontFamily);
     const walk = page.locator(".chulapa-series").first();

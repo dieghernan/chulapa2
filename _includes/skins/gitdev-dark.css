@@ -22,9 +22,7 @@ color-scheme: dark;
 
 {% include skins/gitdev-common.css %}
 
-/* Without the Auto Themer, GitDev Dark's primary is a gray close to its dark
-   surface, so the series progress bar fills with a mix of the info color,
-   as the maintainer chose, instead of the primary's foreground. */
+/* The series bar keeps GitDev Dark's lavender fill. */
 & :where(.chulapa-series-progress) {
-  --bs-primary-fg: color-mix(in oklab, var(--bs-bg-body) 30%, var(--bs-info-bg));
+  --bs-progress-bar-bg: var(--bs-info-base);
 }

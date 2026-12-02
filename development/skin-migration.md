@@ -350,6 +350,14 @@ underlines and the heading fonts of Focal, Media and Towards were already
 migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
 apply to markup that chulapa2's components do not use.
 
+## Series progress bar
+
+The series bar uses the primary foreground on the `--bs-bg-3` track.
+Bundled skins with their stock palettes blend 30% of the primary base into
+that foreground in OKLCH. Auto Themer palettes and skins with configured
+`vars` use the semantic foreground. GitDev Dark sets the bar's
+`--bs-progress-bar-bg` to its lavender info base.
+
 ## Cards and breadcrumbs
 
 - Bootstrap 4 uses `.card.bg-primary` for an explicitly filled card. In
