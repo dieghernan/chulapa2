@@ -11,8 +11,8 @@
     <script type="module" src="{{ '/assets/js/sidetoc.js' | absolute_url }}"></script>
     {%- endif %}
     {%- include snippets/search-options.html %}
-    {%- if search_provider != '' %}
-    <script type="module" src="{{ '/assets/js/search.js' | absolute_url }}"></script>
+    {%- if search_provider != '' or content contains 'data-chulapa-search="' %}
+    <script type="module" src="{{ '/assets/js/chulapa_search.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains '<pre' %}
     <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}"></script>

@@ -1,0 +1,59 @@
+{%- comment -%}
+  The site search box and results (issue #55), at chulapa's path, shared by
+  the navbar dialog, the search layout and pages such as the 404 page:
+    {% include search/local.html mode="page" provider="minisearch" index="/assets/search.json" %}
+  - mode: inline, the default, for a box inside a page such as the 404 page,
+    lists the first results and links to the search page, which Enter opens.
+    page, for the search layout, lists them all and reads and writes ?q=.
+    dialog, for the navbar dialog, works like inline.
+  - provider: minisearch or fusejs, by default search.provider. Pass both
+    provider and index to add a box with its own index on a site without
+    search.provider.
+  - index: the JSON index, by default /assets/search.json.
+  Without JavaScript the form opens the search page.
+  assets/js/chulapa_search.js loads the index and the engine on first use.
+  The index, the form and the results use site-relative URLs, so previews on
+  another host search their own build.
+{%- endcomment -%}
+{%- include snippets/search-options.html -%}
+{%- assign search_include_provider = include.provider | default: '' | strip | downcase -%}
+{%- assign search_include_index = include.index | default: '' | strip -%}
+{%- if search_provider != '' or search_include_index != '' -%}
+  {%- if search_include_provider == 'fusejs' or search_include_provider == 'minisearch' -%}{%- assign search_provider = search_include_provider -%}{%- endif -%}
+{%- endif -%}
+{%- if search_provider != '' -%}
+{%- assign search_mode = include.mode | default: 'inline' -%}
+{%- comment -%}
+  A page can hold several boxes; the first keeps the plain id and the next
+  ones get a number. assign counts within one page, unlike increment, which
+  counts across the whole build.
+{%- endcomment -%}
+{%- assign chulapa_search_boxes = chulapa_search_boxes | plus: 1 -%}
+{%- assign search_id = 'chulapa-search-' | append: search_mode -%}
+{%- if chulapa_search_boxes > 1 -%}{%- assign search_id = search_id | append: '-' | append: chulapa_search_boxes -%}{%- endif -%}
+{%- if search_provider == 'minisearch' -%}
+  {%- assign search_engine_name = 'MiniSearch' -%}
+  {%- assign search_engine_url = 'https://lucaong.github.io/minisearch/' -%}
+{%- else -%}
+  {%- assign search_engine_name = 'Fuse.js' -%}
+  {%- assign search_engine_url = 'https://www.fusejs.io/' -%}
+{%- endif -%}
+<div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
+     data-index="{{ search_include_index | default: '/assets/search.json' | relative_url | escape }}"{% if search_provider == 'minisearch' %}
+     data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
+     data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}>
+  <form role="search" action="{{ search_url | relative_url | escape }}" method="get">
+    <label class="visually-hidden" for="{{ search_id }}-input">{{ search_label | escape }}</label>
+    <input class="form-control" type="search" name="q" id="{{ search_id }}-input" placeholder="{{ search_label | escape }}…"
+           autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
+  </form>
+  <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
+  <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
+  {%- if search_mode != 'page' %}
+  <p class="chulapa-search-all mb-0" hidden><a href="{{ search_url | relative_url | escape }}">See all results</a></p>
+  {%- endif %}
+  {%- unless site.search.show_attrib == false %}
+  <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="{{ search_engine_url }}">{{ search_engine_name }}</a></p>
+  {%- endunless %}
+</div>
+{%- endif -%}

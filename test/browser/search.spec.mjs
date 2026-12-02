@@ -173,6 +173,46 @@ test("searches from the 404 page", async ({ page }) => {
   await expect(page.locator("#chulapa-search-inline-input")).toHaveCount(1);
 });
 
+for (const firstProvider of ["fusejs", "minisearch"]) {
+  test(`keeps each search include's engine and index when ${firstProvider} loads first`, async ({ page }) => {
+    const libraries = new Set();
+    page.on("request", (request) => {
+      const library = new URL(request.url()).pathname.match(/\/npm\/(fuse\.js|minisearch)@/);
+      if (library) libraries.add(library[1]);
+    });
+    await page.goto(`${minisearch}test/search-includes/`);
+    const fuseBox = page.locator('main [data-chulapa-search="fusejs"]');
+    await expect(fuseBox).toHaveAttribute("data-mode", "page");
+    await expect(fuseBox.getByText("Powered by Fuse.js")).toBeVisible();
+    const localBoxes = page.locator('main [data-chulapa-search="minisearch"]');
+    const localBox = localBoxes.first();
+    await expect(localBox).toHaveAttribute("data-mode", "inline");
+
+    const boxesWithCustomIndex = [fuseBox, localBoxes.nth(1)];
+    if (firstProvider === "minisearch") boxesWithCustomIndex.reverse();
+    for (const box of boxesWithCustomIndex) {
+      await box.getByRole("searchbox", { name: "Search the market" }).fill("tapas");
+      await expect(box.getByRole("link", { name: "Tapas from the custom index" })).toBeVisible();
+    }
+    expect(libraries).toEqual(new Set(["fuse.js", "minisearch"]));
+    await localBox.getByRole("searchbox", { name: "Search the market" }).fill("tapas");
+    await expect(localBox.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+
+    const ids = await page.locator("main [data-chulapa-search] [id]").evaluateAll((elements) => elements.map((element) => element.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+}
+
+test("runs a standalone include without site-wide search", async ({ page }) => {
+  await page.goto("test/search-includes/");
+  const box = page.locator('[data-chulapa-search="fusejs"]');
+  await expect(page.locator("[data-chulapa-search]")).toHaveCount(1);
+  await expect(page.locator(".chulapa-search-toggle")).toHaveCount(0);
+  await expect(page.locator('script[src$="/chulapa_search.js"]')).toHaveCount(1);
+  await box.getByRole("searchbox", { name: "Search" }).fill("tapas");
+  await expect(box.getByRole("link", { name: "Tapas from the custom index" })).toBeVisible();
+});
+
 test("opens the search page without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

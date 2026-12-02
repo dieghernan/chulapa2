@@ -1,0 +1,10 @@
+---
+published: false
+sitemap: false
+---
+[
+  {
+    "url": {{ '/test/search-includes/' | relative_url | jsonify }},
+    "title": "Tapas from the custom index"
+  }
+]
