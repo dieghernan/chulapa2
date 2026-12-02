@@ -350,6 +350,14 @@ underlines and the heading fonts of Focal, Media and Towards were already
 migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
 apply to markup that chulapa2's components do not use.
 
+## Series progress bar
+
+Series bars in the bundled skins use Chulapa's original fill against the
+chulapa2 track (`--bs-bg-3`). Butterfly and Wandoo's light fills and some
+generated alternate fills adjust the original OKLCH lightness to reach
+3:1. GitDev Dark keeps its original lavender. Auto Themer palettes and
+sites with primary or surface overrides use the semantic foreground fallback.
+
 ## Cards and breadcrumbs
 
 - Bootstrap 4 uses `.card.bg-primary` for an explicitly filled card. In

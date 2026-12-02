@@ -6,6 +6,9 @@
       {%- if include.variant_scheme -%}
         {% include skins/adapt-scheme.css scheme=include.variant_scheme %}
       {%- endif -%}
+      {%- unless include.generate -%}
+        {% include skins/series-progress.css skin=include.skin vars=include.vars %}
+      {%- endunless -%}
     {% endif -%}
   {%- when 'base' -%}
     {%- include auto-themer/tokens.css vars=include.vars stage='base' -%}

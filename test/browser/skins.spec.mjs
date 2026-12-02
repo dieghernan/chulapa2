@@ -26,6 +26,11 @@ const footerBackgrounds = {
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
 };
+const seriesFills = {
+  "gitdev-dark": { dark: "rgb(184, 167, 230)" },
+  mickie: { light: "rgb(59, 120, 186)" },
+  navi: { light: "rgb(69, 122, 255)", dark: "rgb(69, 122, 255)" },
+};
 // The previews embed YouTube and Spotify players and map tiles; keep the audits offline.
 const offline = (page) => page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());
 
@@ -103,7 +108,16 @@ for (const [skin] of audited) {
     await page.goto(`test/skins/${skin}/test/series/walk-start/`);
     // A <progress> reads its fill as color and its track as background.
     const bar = page.locator(".chulapa-series-progress").first();
-    expect((await readContrast(bar)).text, `${skin} progress`).toBeGreaterThanOrEqual(3);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        const label = `${skin} progress in ${mode} mode at ${width}px`;
+        expect((await readContrast(bar)).text, label).toBeGreaterThanOrEqual(3);
+        const fill = seriesFills[skin]?.[mode];
+        if (fill) await expect(bar, label).toHaveCSS("color", fill);
+      }
+    }
     // The disabled step is a button, yet it keeps the links' type.
     const font = (control) => control.evaluate((element) => getComputedStyle(element).fontFamily);
     const walk = page.locator(".chulapa-series").first();
