@@ -38,7 +38,7 @@
         {%- if show_dates %}
         {%- assign published = page.date | date_to_string %}
         {%- assign modified = page.last_modified_at | default: '' | strip %}
-        <p class="mb-0">
+        <p class="chulapa-page-date mb-0">
           {%- if modified != empty %}
           {%- assign modified = page.last_modified_at | date_to_string %}
           <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include snippets/datetranslate.html date=modified lang=page_language %}</time>

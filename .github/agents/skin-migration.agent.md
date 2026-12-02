@@ -8,8 +8,10 @@ Follow [AGENTS.md](../../AGENTS.md) and read the
 Use the local Chulapa checkout as the source for rendered appearance and
 configuration. Update it with a fast-forward pull before reading it.
 
-1. Confirm ownership in Chulapa's skin catalog and check the approved scope.
-   Keep vendor files read-only and leave uncertain third-party mappings pending.
+1. Confirm ownership in Chulapa's skin catalog (`skin_author`). Maintainer
+   skins need no approval; third-party skins need the maintainer's approval
+   for the skin in scope. Keep vendor files read-only and leave uncertain
+   third-party mappings pending.
 2. Compare the effective styles from the original skin, shared Sass rules,
    and any upstream wrapper. Include fonts, spacing, borders, and states.
 3. Inspect the pinned Bootstrap 6 CSS for each component. Keep existing

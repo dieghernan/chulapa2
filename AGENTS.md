@@ -67,11 +67,12 @@ Custom CSS, Sass and JavaScript must address a concrete requirement that cannot 
 - Skins can override Bootstrap 6 colors, typography, spacing, component
   styling, borders, and corner radii. Apply these overrides through the
   theming APIs and project-owned CSS.
-- Adapt or edit only maintainer-authored skins, with explicit maintainer
-  approval for the skin in scope. Preserve the original palette and carry
-  over authored typography, margins, spacing, and component styling. Use
-  Bootstrap defaults for properties the original skin leaves unspecified.
-- Migrate third-party skins only with maintainer approval. The TopHat
+- Adapt and edit maintainer-authored skins without asking. Preserve the
+  original palette and carry over authored typography, margins, spacing,
+  and component styling. Use Bootstrap defaults for properties the original
+  skin leaves unspecified.
+- Migrate or edit third-party skins only with explicit maintainer approval
+  for the skin in scope. The TopHat
   migration may translate reliably mapped Bootstrap 4 variable names and
   component hooks to Bootstrap 6 while retaining their original values.
   Leave complex or uncertain skins pending and keep vendor sources read-only.

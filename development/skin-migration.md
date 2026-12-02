@@ -330,10 +330,25 @@ to apply the Chulapa typeface and its ligatures to selected text, including
 when the skin disables ligatures on body copy.
 
 Footer links use visible text in Chulapa2. Email links open a new message
-without a preset subject. The original Font Awesome icon stacks, comment
-providers and the automatic top border when the footer matches the body
-still need migration.
+without a preset subject. Footer icons show the symbol alone, in the footer
+link color. Chulapa's Font Awesome icon stacks, which showed a circle under
+the symbol on hover, are not migrated: the circle's mid tone fell below 3:1,
+and the hover detail did not justify its own settings. Academia's primary
+footer icons belonged to that circle design and are not migrated either.
+Comment providers and the automatic top border when the footer matches the
+body still need migration.
 [Original footer markup][legacy-footer]
+
+## Component styles of maintainer skins
+
+Academia and Media set the icons of links that keep the text color in the
+primary color: the author card, share links, cloud entries and index cards,
+and, in Media, the page's date. Chulapa2 uses the primary's foreground, so
+the icons stay readable. Chulapa's own skin drew the series panel with
+square corners. GitDev's code font for dates, the Focal and Towards link
+underlines and the heading fonts of Focal, Media and Towards were already
+migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
+apply to markup that chulapa2's components do not use.
 
 ## Cards and breadcrumbs
 
