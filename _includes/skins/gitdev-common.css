@@ -58,8 +58,3 @@
   --bs-btn-hover-color: var(--gitdev-navbar-hover);
   --bs-btn-close-color: #ffffff;
 }
-
-/* The series progress bar needs a special treatment too */
-& :where(.chulapa-series-progress) {
-  --bs-primary-bg: color-mix(in oklab, var(--bs-bg-body) 30%, var(--bs-info-bg));
-}
