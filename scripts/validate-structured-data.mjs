@@ -58,7 +58,7 @@ for (const entry of files.filter((file) => file.isFile() && file.name.endsWith("
   const filePath = join(entry.parentPath, entry.name);
   const file = relative(site, filePath);
   const html = await readFile(filePath, "utf8");
-  for (const [, attributes, json] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const [, attributes, json] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     if (!/\stype\s*=\s*["']application\/ld\+json["']/i.test(attributes)) continue;
     let data;
     try {
