@@ -38,6 +38,65 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
 });
 
+for (const [label, path, mode] of [
+  ["Navi", "test/skins/navi/", "light"],
+  ["Auto Themer light", "test/search-fuse/test/posts/tapas/", "light"],
+  ["Auto Themer dark", "test/search-fuse/test/posts/tapas/", "dark"],
+]) {
+  test(`keeps navbar icon controls legible in ${label}`, async ({ page }) => {
+    await offline(page);
+    await page.goto(path);
+    if (label !== "Navi") await colorMode(page).choose(mode);
+    await expect(page.locator("html")).toHaveAttribute("data-bs-theme", mode);
+    const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+    const menu = navigation.getByRole("button", { name: "Toggle navigation", includeHidden: true });
+    const search = navigation.getByRole("link", { name: "Search the market" });
+    if (label !== "Navi") {
+      // Simulate a custom hover color that matches the actual navbar surface.
+      await navigation.evaluate((nav) => nav.style.setProperty("--bs-navbar-hover-color", "var(--bs-bg-1)"));
+    }
+
+    const session = await page.context().newCDPSession(page);
+    try {
+      await session.send("DOM.enable");
+      await session.send("CSS.enable");
+      const { root } = await session.send("DOM.getDocument");
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        if (width === 390) {
+          await expect(menu).toBeVisible();
+        } else {
+          await expect(menu).toBeHidden();
+        }
+        for (const [control, selector, icon, metric] of [
+          [menu, ".navbar-toggler", menu.locator(".navbar-toggler-icon"), "fill"],
+          [search, ".chulapa-search-toggle", search.locator(".bi-search"), "text"],
+        ]) {
+          if ((control === menu && width !== 390) || (control === search && label === "Navi")) continue;
+          await expect(control).toBeVisible();
+          const { nodeId } = await session.send("DOM.querySelector", {
+            nodeId: root.nodeId, selector: `nav[aria-label="Primary"] ${selector}`,
+          });
+          for (const pseudoClasses of [[], ["hover"], ["focus", "focus-visible"], ["hover", "active"]]) {
+            await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: pseudoClasses });
+            const state = `${selector} at ${width}px, ${pseudoClasses.join("+") || "rest"}`;
+            await expect(control, state).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+            expect((await readContrast(icon))[metric], state).toBeGreaterThanOrEqual(3);
+            const reading = await readContrast(control);
+            if (pseudoClasses.includes("hover")) expect(reading.border, state).toBeGreaterThanOrEqual(3);
+            if (pseudoClasses.includes("focus-visible")) {
+              expect(reading.showsFocus ? reading.focus : 0, state).toBeGreaterThanOrEqual(3);
+            }
+          }
+          await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: [] });
+        }
+      }
+    } finally {
+      await session.detach();
+    }
+  });
+}
+
 test("lets reviewers move between the skins and pages of the previews", async ({ page }) => {
   await offline(page);
   await page.goto("test/skins/");

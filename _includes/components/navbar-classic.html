@@ -46,14 +46,14 @@
       the expanded navbar it follows the menu. Without JavaScript it opens the
       search page. The search page itself has no dialog.
     {%- endcomment %}
-    <a class="btn-icon btn-text chulapa-search-toggle ms-auto{{ search_order }}" href="{{ search_url | absolute_url | escape }}"
+    <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto{{ search_order }}" href="{{ search_url | absolute_url | escape }}"
        aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
        data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endunless %}>
       <i class="bi bi-search" aria-hidden="true"></i>
     </a>
     {%- endif %}
     {%- if nav_items.size > 0 or show_color_mode_selector %}
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+    <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
     </button>
     <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
