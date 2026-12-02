@@ -40,22 +40,24 @@
   {%- endif -%}
 {%- endcapture -%}
 <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
-  <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
-  <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
-  <p class="chulapa-citation-text ps-5 mb-0">
-    {%- if citation_apa_authors != empty %}
-    {{ citation_apa_authors }}{% assign citation_last = citation_apa_authors | slice: -1 %}{% unless citation_last == '.' %}.{% endunless %} {{ citation_apa_date }} {{ citation_apa_title }}
-    {%- else %}
-    {{ citation_apa_title }} {{ citation_apa_date }}
-    {%- endif %}
-    {%- if citation_apa_source != empty %} {{ citation_apa_source }}{% endif %}
-    {%- if citation_link != empty %} <a class="text-break" href="{{ citation_link | escape }}">{{ citation_link | escape }}</a>{% endif %}
-  </p>
-  <details class="chulapa-disclosure mt-3">
-    <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>BibTeX</summary>
-    {%- assign citation_bib_container = 'howpublished' -%}
-    {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}
-    <div class="language-bibtex highlighter-rouge mt-3"><div class="highlight"><pre class="highlight"><code><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,
+              <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
+              <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
+              <p class="chulapa-citation-text ps-5 mb-0">
+                {%- if citation_apa_authors != empty %}
+                {{ citation_apa_authors }}{% assign citation_last = citation_apa_authors | slice: -1 %}{% unless citation_last == '.' %}.{% endunless %} {{ citation_apa_date }} {{ citation_apa_title }}
+                {%- else %}
+                {{ citation_apa_title }} {{ citation_apa_date }}
+                {%- endif %}
+                {%- if citation_apa_source != empty %} {{ citation_apa_source }}{% endif %}
+                {%- if citation_link != empty %} <a class="text-break" href="{{ citation_link | escape }}">{{ citation_link | escape }}</a>{% endif %}
+              </p>
+              <details class="chulapa-disclosure mt-3">
+                <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>BibTeX</summary>
+                {%- assign citation_bib_container = 'howpublished' -%}
+                {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}
+                <div class="language-bibtex highlighter-rouge mt-3">
+                  <div class="highlight">
+                    <pre class="highlight"><code><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,
 {% if citation_bib_names != empty %}  <span class="na">author</span> = <span class="s">{ {{- citation_bib_names | join: ' and ' -}} }</span>,
 {% endif %}{% if citation_title != empty %}  <span class="na">title</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_title -%} }</span>,
 {% endif %}{% if citation_year != empty %}  <span class="na">year</span> = <span class="s">{ {{- citation_year -}} }</span>,
@@ -66,7 +68,9 @@
 {% endif %}{% if citation_bib_pages != empty %}  <span class="na">pages</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_bib_pages -%} }</span>,
 {% endif %}{% endif %}{% if citation_doi != empty %}  <span class="na">doi</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_doi -%} }</span>,
 {% endif %}{% if citation_url != empty %}  <span class="na">url</span> = <span class="s">{ {{- citation_url | escape -}} }</span>,
-{% endif %}}</code></pre></div></div>
-  </details>
-</section>
+{% endif %}}</code></pre>
+                  </div>
+                </div>
+              </details>
+            </section>
 {%- endif -%}

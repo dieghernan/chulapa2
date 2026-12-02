@@ -7,21 +7,21 @@
   article's row.
 {%- endcomment -%}
 <div class="chulapa-sidetoc lg:col-2 print:d-none">
-        <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
-          <button class="btn-solid theme-inverse rounded-pill" type="button"
-                  data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
-            <i class="bi bi-list" aria-hidden="true"></i>On this page
-          </button>
-        </div>
-        <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
-          <div class="drawer-header">
-            <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
-          </div>
-          <div class="drawer-body">
-            <nav id="sidetoc" aria-label="Side table of contents">
-              {{ include.toc }}
-            </nav>
-          </div>
-        </dialog>
-      </div>{%- comment -%} The caller indents the first line and ends the last one. {%- endcomment -%}
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  {{ include.toc }}
+                </nav>
+              </div>
+            </dialog>
+          </div>{%- comment -%} The caller indents the first line and ends the last one. {%- endcomment -%}
