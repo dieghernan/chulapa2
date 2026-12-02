@@ -38,6 +38,7 @@
   {%- assign search_engine_name = 'Fuse.js' -%}
   {%- assign search_engine_url = 'https://www.fusejs.io/' -%}
 {%- endif -%}
+{%- capture search_markup -%}
 <div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
      data-index="{{ search_include_index | default: '/assets/search.json' | relative_url | escape }}"{% if search_provider == 'minisearch' %}
      data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
@@ -56,4 +57,10 @@
   <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="{{ search_engine_url }}">{{ search_engine_name }}</a></p>
   {%- endunless %}
 </div>
+{%- endcapture -%}
+{%- if include.indent -%}
+  {%- include snippets/indent-markup.html html=search_markup prefix=include.indent -%}
+{%- else -%}
+  {{- search_markup -}}
+{%- endif -%}
 {%- endif -%}

@@ -6,11 +6,12 @@
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
     <header class="sticky-top" id="site-header">
-      {% include navbar.html %}
+{%- capture site_navbar -%}{% include navbar.html %}{%- endcapture %}
+{% include snippets/indent-markup.html html=site_navbar prefix='      ' %}
     </header>
     {%- comment -%} As in Chulapa, layouts that render their own header set header_in_content. {%- endcomment %}
     {%- if page.show_header == true and layout.header_in_content != true %}
-      {% include components/headers.html %}
+{% include components/headers.html indent='    ' %}
     {%- endif %}
     <div id="chulapa-content" tabindex="-1"></div>
     {%- comment %}

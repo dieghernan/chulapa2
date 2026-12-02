@@ -35,9 +35,9 @@
 <nav class="chulapa-navbar navbar{{ nav_expand }} bg-1 border-bottom" aria-label="Primary">
   <div class="container">
     <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="{{ brand_url | absolute_url | escape }}">
-      {% if site.navbar.brand.img %}
+      {%- if site.navbar.brand.img %}
       <img src="{{ site.navbar.brand.img | absolute_url | escape }}" width="30" height="30" alt="">
-      {% endif %}
+      {%- endif %}
       <span>{{ brand_title }}</span>
     </a>
     {%- if search_provider != '' %}
@@ -45,14 +45,14 @@
       The search icon stays out of the drawer, so it shows at every width; in
       the expanded navbar it follows the menu. Without JavaScript it opens the
       search page. The search page itself has no dialog.
-    {% endcomment %}
+    {%- endcomment %}
     <a class="btn-icon btn-text chulapa-search-toggle ms-auto{{ search_order }}" href="{{ search_url | absolute_url | escape }}"
        aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
        data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endunless %}>
       <i class="bi bi-search" aria-hidden="true"></i>
     </a>
     {%- endif %}
-    {% if nav_items.size > 0 or show_color_mode_selector %}
+    {%- if nav_items.size > 0 or show_color_mode_selector %}
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
     </button>
@@ -63,13 +63,13 @@
       </div>
       <div class="drawer-body">
         <ul class="navbar-nav text-start{{ menu_expand }}">
-          {% for item in nav_items %}
-          {% if item.child.size > 0 %}
-          {% assign child_active = false %}
-          {% for child in item.child %}
-            {% assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
-            {% if child_path == page_path %}{% assign child_active = true %}{% endif %}
-          {% endfor %}
+          {%- for item in nav_items %}
+          {%- if item.child.size > 0 %}
+          {%- assign child_active = false %}
+          {%- for child in item.child %}
+            {%- assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+            {%- if child_path == page_path %}{% assign child_active = true %}{% endif %}
+          {%- endfor %}
           <li class="nav-item position-relative">
             <button class="nav-link{% if child_active %} active fw-bold{% endif %}" type="button" data-bs-toggle="menu"
                     data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-{{ forloop.index }}"
@@ -77,34 +77,39 @@
               <span>{{ item.title }}</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
             </button>
             <div class="menu" id="primary-submenu-{{ forloop.index }}-items" aria-labelledby="primary-submenu-{{ forloop.index }}">
-              {% for child in item.child %}
-              {% assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+              {%- for child in item.child %}
+              {%- assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
               <a class="menu-item{% if child_path == page_path %} active{% endif %}" href="{{ child.url | absolute_url | escape }}"{% if child_path == page_path %} aria-current="page"{% endif %}><span>{{ child.title }}</span></a>
-              {% endfor %}
+              {%- endfor %}
             </div>
           </li>
-          {% elsif item.url %}
-          {% assign item_path = item.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+          {%- elsif item.url %}
+          {%- assign item_path = item.url | remove: '.html' | append: '/' | replace: '//', '/' %}
           <li class="nav-item">
             <a class="nav-link{% if item_path == page_path %} active fw-bold{% endif %}" href="{{ item.url | absolute_url | escape }}"{% if item_path == page_path %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a>
           </li>
-          {% endif %}
-          {% endfor %}
-          {% include components/theme-selector.html %}
+          {%- endif %}
+          {%- endfor %}
+          {%- if show_color_mode_selector %}
+          {%- capture navbar_theme_selector -%}{% include components/theme-selector.html %}{%- endcapture %}
+{% include snippets/indent-markup.html html=navbar_theme_selector prefix='          ' %}
+          {%- endif %}
         </ul>
       </div>
     </dialog>
-    {% endif %}
+    {%- endif %}
   </div>
 </nav>
-{%- if search_provider != '' %}{% unless page.layout == 'search' %}
+{%- if search_provider != '' %}
+{%- unless page.layout == 'search' %}
 <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
   <div class="dialog-header">
     <h2 class="dialog-title fs-md" id="chulapa-search-title">{{ search_label | escape }}</h2>
     <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
   </div>
   <div class="dialog-body">
-    {% include search/local.html mode='dialog' %}
+{% include search/local.html mode='dialog' indent='    ' %}
   </div>
 </dialog>
-{%- endunless %}{% endif %}
+{%- endunless %}
+{%- endif %}

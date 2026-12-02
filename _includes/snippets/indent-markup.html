@@ -1,0 +1,11 @@
+{%- comment -%}
+  Indent a complete theme fragment at its insertion point. Keep raw page
+  content and preformatted blocks out of this include.
+{%- endcomment -%}
+{%- assign markup_fragment = include.html | strip -%}
+{%- if markup_fragment != '' -%}
+  {%- capture markup_newline %}
+{% endcapture -%}
+  {%- assign markup_indented_newline = markup_newline | append: include.prefix -%}
+  {{- include.prefix -}}{{- markup_fragment | replace: markup_newline, markup_indented_newline -}}
+{%- endif -%}
