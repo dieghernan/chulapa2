@@ -1061,7 +1061,12 @@ body {
 
 /* The site search (components/search.html): the navbar icon in the navbar
    link colors, and the box with its count and results in one column. */
+/* Like the navbar links, the icon only changes color on hover and press:
+   .btn-text's tinted hover background would sit under the navbar's light
+   hover color on dark navbars. */
 .chulapa-search-toggle {
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
   color: var(--bs-navbar-color);
 }
 
@@ -1285,7 +1290,10 @@ body {
   max-inline-size: 100%;
 }
 
-/* The progress bar fills with the primary on a darker track. */
+/* The progress bar fills with the primary on a darker track. The fill takes
+   the primary's foreground, tuned to read on the page, so it stands at
+   3:1 or more from the track in every skin; the primary's background color
+   fell to 1.23:1 in the Chulapa skin. */
 .chulapa-series-progress {
   display: block;
   inline-size: 100%;
@@ -1293,7 +1301,7 @@ body {
   margin-block: var(--bs-spacer-2);
   appearance: none;
   overflow: hidden;
-  color: var(--bs-primary-bg);
+  color: var(--bs-primary-fg);
   background-color: var(--bs-bg-3);
   border: 0;
   border-radius: var(--bs-radius-pill);
@@ -1304,11 +1312,11 @@ body {
 }
 
 .chulapa-series-progress::-webkit-progress-value {
-  background-color: var(--bs-primary-bg);
+  background-color: var(--bs-primary-fg);
 }
 
 .chulapa-series-progress::-moz-progress-bar {
-  background-color: var(--bs-primary-bg);
+  background-color: var(--bs-primary-fg);
 }
 
 @media (forced-colors: active) {
@@ -1333,8 +1341,11 @@ body {
   justify-content: center;
 }
 
-/* The step that does not apply on the first or last chapter. */
+/* The step that does not apply on the first or last chapter. It is a button,
+   so it keeps the links' type where a skin styles buttons, as Chulapa's does. */
 .chulapa-series-link:disabled {
+  font-family: inherit;
+  font-variant-ligatures: inherit;
   --bs-theme-fg: var(--bs-fg-3);
   --bs-theme-border: var(--bs-border-color);
   cursor: not-allowed;
