@@ -179,10 +179,16 @@ test("keeps chulapa's search includes", async ({ page }) => {
   const fuseBox = page.locator('[data-chulapa-search="fusejs"]');
   await expect(fuseBox).toHaveAttribute("data-mode", "page");
   await expect(fuseBox.getByText("Powered by Fuse.js")).toBeVisible();
-  const localBox = page.locator('main [data-chulapa-search="minisearch"]');
+  const localBox = page.locator('main [data-chulapa-search="minisearch"]').first();
   await expect(localBox).toHaveAttribute("data-mode", "inline");
   await localBox.getByRole("searchbox").fill("tapas");
   await expect(localBox.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+  // Each box keeps its own label and status, even with two inline boxes.
+  const ids = await page.locator("main [data-chulapa-search] [id]").evaluateAll((elements) => elements.map((element) => element.id));
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const box of await page.locator("main [data-chulapa-search]").all()) {
+    await expect(box.getByRole("searchbox", { name: "Search the market" })).toHaveCount(1);
+  }
   // Without search.provider the includes add no search box.
   await page.goto("test/search-includes/");
   await expect(page.locator("[data-chulapa-search]")).toHaveCount(0);

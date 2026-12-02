@@ -22,7 +22,14 @@
 {%- endif -%}
 {%- if search_provider != '' -%}
 {%- assign search_mode = include.mode | default: 'inline' -%}
+{%- comment -%}
+  A page can hold several boxes; the first keeps the plain id and the next
+  ones get a number. assign counts within one page, unlike increment, which
+  counts across the whole build.
+{%- endcomment -%}
+{%- assign chulapa_search_boxes = chulapa_search_boxes | plus: 1 -%}
 {%- assign search_id = 'chulapa-search-' | append: search_mode -%}
+{%- if chulapa_search_boxes > 1 -%}{%- assign search_id = search_id | append: '-' | append: chulapa_search_boxes -%}{%- endif -%}
 {%- if search_provider == 'minisearch' -%}
   {%- assign search_engine_name = 'MiniSearch' -%}
   {%- assign search_engine_url = 'https://lucaong.github.io/minisearch/' -%}

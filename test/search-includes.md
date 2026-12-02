@@ -13,3 +13,7 @@ chulapa's `search/fusejs.html` wrapper, in its default page mode:
 `search/local.html` without parameters, inline:
 
 {% include search/local.html %}
+
+A second inline box on the same page:
+
+{% include search/local.html %}
