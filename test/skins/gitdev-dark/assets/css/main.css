@@ -437,6 +437,29 @@ SOFTWARE.
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
 
+/* Use the navbar surface for search and menu controls in every state.
+   The border gives hover feedback even when the icon color stays the same. */
+.chulapa-navbar .chulapa-navbar-action {
+  --bs-btn-color: var(--bs-navbar-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: currentColor;
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: transparent;
+}
+
+.chulapa-navbar .chulapa-navbar-action:focus-visible {
+  color: var(--bs-btn-hover-color);
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  .chulapa-navbar .chulapa-navbar-action {
+    --bs-btn-hover-color: contrast-color(var(--bs-bg-1));
+  }
+}
+
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
   --bs-menu-color: var(--bs-navbar-color);
@@ -1003,21 +1026,7 @@ body {
   }
 }
 
-/* The site search (search/local.html): the navbar icon in the navbar
-   link colors, and the box with its count and results in one column. */
-/* Like the navbar links, the icon only changes color on hover and press:
-   .btn-text's tinted hover background would sit under the navbar's light
-   hover color on dark navbars. */
-.chulapa-search-toggle {
-  --bs-btn-hover-bg: transparent;
-  --bs-btn-active-bg: transparent;
-  color: var(--bs-navbar-color);
-}
-
-.chulapa-search-toggle:hover {
-  color: var(--bs-navbar-hover-color);
-}
-
+/* The site search (search/local.html) groups the search box and results. */
 .chulapa-search,
 .chulapa-search-results {
   display: flex;
