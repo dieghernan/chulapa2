@@ -5,12 +5,16 @@
   fileurl takes precedence over provider, which accepts youtube, vimeo,
   dailymotion, google-drive and bilibili. Players load lazily; nolazy and
   video_res are accepted for compatibility and have no effect. Video metadata
-  parameters wait for the metadata audit. An incomplete embed renders nothing.
+  uses name, thumbnail_url, upload_date, description and duration.
+  An incomplete embed renders nothing.
 {%- endcomment -%}
 {%- assign video_file = include.fileurl | strip -%}
 {%- assign video_id = include.id | strip -%}
 {%- assign video_url = nil -%}
+{%- assign video_url_property = 'embedUrl' -%}
+{%- assign video_youtube_id = nil -%}
 {%- if include.fileurl -%}
+  {%- assign video_url_property = 'contentUrl' -%}
   {%- unless video_file == empty -%}{%- assign video_url = video_file | absolute_url -%}{%- endunless -%}
 {%- elsif video_id != empty -%}
   {%- assign video_key = video_id | url_encode -%}
@@ -18,6 +22,7 @@
     {%- when 'youtube' -%}
       {%- assign video_url = 'https://www.youtube-nocookie.com/embed/' | append: video_key -%}
       {%- assign video_provider = 'YouTube' -%}
+      {%- assign video_youtube_id = video_key -%}
     {%- when 'vimeo' -%}
       {%- assign video_url = 'https://player.vimeo.com/video/' | append: video_key | append: '?dnt=true' -%}
       {%- assign video_provider = 'Vimeo' -%}
@@ -43,5 +48,8 @@
     {%- assign video_name = include.name | strip | default: video_default_name -%}
 <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0 my-5" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+  {%- endif -%}
+  {%- if include.name and include.upload_date -%}
+    {%- include snippets/video-jsonld.html url=video_url url_property=video_url_property youtube_id=video_youtube_id name=include.name thumbnail_url=include.thumbnail_url upload_date=include.upload_date description=include.description duration=include.duration -%}
   {%- endif -%}
 {%- endif -%}

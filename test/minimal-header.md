@@ -3,6 +3,10 @@ layout: minimal
 title: Minimal page with a header
 header_type: base
 show_header: true
+show_breadcrumb: false
+breadcrumb_list:
+  - label: Articles
+    url: /test/article/
 permalink: /test/minimal-header/
 published: false
 ---

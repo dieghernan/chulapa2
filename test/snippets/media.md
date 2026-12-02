@@ -13,7 +13,7 @@ published: false
 
 The `youtube.html` include gives the same player.
 
-{% include snippets/youtube.html id="1hXYuWTWVww" %}
+{% include snippets/youtube.html id="1hXYuWTWVww" name="Menorca video" upload_date="2020-05-01T10:00:00Z" description="A visit to &lt;/script&gt; Menorca." duration="PT3M" %}
 
 ## Other providers
 
@@ -21,7 +21,7 @@ The `youtube.html` include gives the same player.
 
 ## Video file
 
-{% include snippets/video.html fileurl="https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4" name="Betty Boop and Grampy" %}
+{% include snippets/video.html fileurl="https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4" name="Betty Boop and Grampy" thumbnail_url="/assets/img/kitchen-sink/harbor.webp" upload_date="2020-05-01" %}
 
 ## Spotify
 

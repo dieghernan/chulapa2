@@ -31,7 +31,7 @@ These settings and front matter keys behave as in chulapa:
   `#years` and per-year anchors, and the undated group keeps its `#NA`
   anchor, now titled "Undated". Undated documents appear only with
   `include_missdates`, as chulapa documented.
-  The JSON-LD lists of these pages wait for the metadata audit.
+  Their JSON-LD lists use the same entries and order as the page.
 - The `components/indexcards.html` include, with `cacheddocs` and
   `cachedlimit`, through `include` or jekyll-include-cache's
   `include_cached`. The card image is an image element instead of a CSS
@@ -66,9 +66,9 @@ These settings and front matter keys behave as in chulapa:
   `series_id`. With `--unpublished`, unpublished chapters now count, since
   Jekyll builds them; chulapa left them out. Previous and next share one
   width, the step that does not apply shows as a disabled button, and the
-  index uses a turning chevron instead of the browser's triangle. The series
-  JSON-LD waits for the metadata audit. The public demo pages form a series
-  in place of the Bootstrap demo's series example.
+  index uses a turning chevron instead of the browser's triangle. Series
+  membership also emits JSON-LD on chapter pages. The public demo pages
+  form a series in place of the Bootstrap demo's series example.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_img`, `header_img_alt` and `project_links`.
 - The Kramdown callout classes, such as `{: .callout-note}`.
@@ -135,9 +135,8 @@ These settings and front matter keys behave as in chulapa:
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
-  hyphenated ones where they are unique. The cloud no longer emits
-  Schema.org JSON-LD or Microformats2, which the metadata audit will
-  decide.
+  hyphenated ones where they are unique. The cloud emits `CollectionPage`
+  and `ItemList` JSON-LD. Microformats2 is still under review.
 - The `custom_head_before_css`, `custom_head` and `custom_bottomscripts`
   hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
   with Dart Sass. Dart Sass deprecates `@import` and the global color
@@ -146,8 +145,8 @@ These settings and front matter keys behave as in chulapa:
 - The `snippets/video.html`, `snippets/youtube.html` and
   `snippets/spotify.html` includes. Video players now load as lazy iframes
   instead of a preview that loads YouTube on activation, so `nolazy` and
-  `video_res` have no effect. The video metadata parameters wait for the
-  metadata audit.
+  `video_res` have no effect. `name`, `thumbnail_url`, `upload_date`,
+  `description` and `duration` are still used for structured data.
 - The `snippets/masonry.html` and `snippets/carousel.html` includes, with
   `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
   `index_items` and, for the carousel, `interval`, `controls` and
@@ -166,6 +165,16 @@ account on X. Chulapa's `og_*` fields and `twitter_site` still work as
 fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
 See the [metadata reference](configuration.md#search-and-social-metadata)
 for the fields and their defaults.
+
+### Structured data
+
+Keep `schema_image` for post images and the `publisher` map when you have an
+explicit publisher. The [structured data reference](configuration.md#structured-data)
+describes the graph generated in the head and the inputs it uses. Use
+`breadcrumb_list` to declare a trail even when the layout hides breadcrumbs.
+
+Video includes with complete metadata emit `VideoObject`. Use the video's
+own thumbnail and publication date. See the [video metadata reference](configuration.md#embedded-video).
 
 ## Build with GitHub Actions
 

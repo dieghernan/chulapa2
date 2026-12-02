@@ -1,0 +1,12 @@
+{%- comment -%}
+  The site's pages and output collection documents that join a series, by
+  URL. Jekyll reads unpublished documents only with --unpublished, so the
+  series counts exactly the pages the build writes.
+{%- endcomment -%}
+{%- assign series_docs = site.pages -%}
+{%- assign series_collections = site.collections | where: 'output', true -%}
+{%- for series_collection in series_collections -%}
+  {%- assign series_docs = series_docs | concat: series_collection.docs -%}
+{%- endfor -%}
+{%- assign series_docs = series_docs | where_exp: 'doc', 'doc.series' | sort: 'url' -%}
+{%- assign series_now = site.time | date: '%s' | plus: 0 -%}

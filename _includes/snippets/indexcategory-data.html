@@ -1,0 +1,5 @@
+{%- assign index_sort = page.index_sort | default: 'name' -%}
+{%- assign index_docs = alldocs | sort: index_sort -%}
+{%- unless page.index_sort_asc -%}{%- assign index_docs = index_docs | reverse -%}{%- endunless -%}
+{%- assign index_items = page.index_items | default: 10 -%}
+{%- assign index_visible_docs = index_docs | slice: 0, index_items -%}

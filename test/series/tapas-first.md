@@ -9,4 +9,4 @@ series:
     order: 1
 ---
 
-{% include snippets/series-chapters.html %}
+This chapter introduces the tapas tour.

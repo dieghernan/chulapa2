@@ -1,0 +1,13 @@
+{%- assign series_config = site.series[include.id] -%}
+{%- assign series_label = series_config.label | default: '' | strip -%}
+{%- assign series_label_html = series_label | markdownify | strip -%}
+{%- assign series_label_html_start = series_label_html | slice: 0, 3 -%}
+{%- assign series_label_html_end = series_label_html | slice: -4, 4 -%}
+{%- assign series_label_start = series_label | slice: 0, 3 -%}
+{%- if series_label_html_start == '<p>' and series_label_html_end == '</p>' and series_label_start != '<p>' -%}
+  {%- assign series_label_size = series_label_html.size | minus: 7 -%}
+  {%- assign series_label_inner = series_label_html | slice: 3, series_label_size -%}
+  {%- unless series_label_inner contains '</p>' -%}{%- assign series_label_html = series_label_inner -%}{%- endunless -%}
+{%- endif -%}
+{%- assign series_label_text = series_label_html | strip_html | strip -%}
+{%- assign series_label_check = series_label_text | replace: '&nbsp;', ' ' | strip -%}

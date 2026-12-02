@@ -192,6 +192,62 @@ names. `og_locale_alternate` maps to `social_locale_alternates`. X cards use
 For republished content with a canonical override, set `sitemap: false` to
 exclude the copy. `jekyll-sitemap` lists actual published paths in `sitemap.xml`.
 
+### Structured data
+
+The theme emits one Schema.org JSON-LD graph in the head. It describes the
+canonical page, the site on its home page, and the archive, category index
+and cloud layouts as `CollectionPage`. Their `ItemList` follows the visible
+entries and lists each cloud document at its first appearance. Posts get
+`BlogPosting`. A chapter's `series` memberships add `CreativeWorkSeries`
+nodes for named series with at least two chapters in the build. A configured
+`breadcrumb_list` adds a `BreadcrumbList`. On other pages,
+`show_breadcrumb: true` uses the home-to-page trail. The series panel and
+breadcrumb navigation can be hidden independently of their structured data.
+Pages with `robots: noindex` or `robots: none` skip the graph.
+
+| Key | Effect |
+| --- | --- |
+| `schema_image` | Representative post image URL or list of URLs. Falls back to the post's `social_image`, `og_image` or `header_img` when no schema image is available. The first valid image is also the page's `primaryImageOfPage`. |
+| `author` | Post author, with `name` and optional `url`, `avatar`, `location` and profile `links`. Use HTTP(S) profile URLs to identify the author in `sameAs`. A post without a page author uses the site author. |
+| `tags`, `categories` | Add `keywords` and `articleSection`, respectively, to a post's structured data. |
+| `last_modified_at` | Adds the post's modification date when set. The publication date comes from Jekyll's post date. |
+| `publisher` | Optional site map with `name`, `type` (`Organization` by default, or `Person`), `url` and `logo` for an organization or `image` for a person. Used on the home page and posts. |
+
+Use the [Rich Results Test](https://search.google.com/test/rich-results)
+to check a published page for Google-supported types. The lists and series
+describe editorial content using Schema.org. Google requires supported
+content types for its [host carousel](https://developers.google.com/search/docs/appearance/structured-data/carousel).
+Google's site-name feature applies to domains and subdomains, so a GitHub Pages project under
+a path such as `/chulapa2/` cannot have a separate Google site name.
+[Google site name documentation](https://developers.google.com/search/docs/appearance/site-names)
+
+#### Embedded video
+
+`snippets/video.html` and `snippets/youtube.html` emit `VideoObject`
+beside the player when it has a `name`, an ISO 8601 `upload_date` and a
+valid `thumbnail_url`. YouTube can supply its standard thumbnail if no
+thumbnail URL is set. Use the video's actual publication timestamp with its
+time zone when available. `description` and `duration` are optional.
+Express the duration in ISO 8601, such as `PT3M`.
+
+The object links to the page's graph and uses the player URL for embeds or
+the media URL for `fileurl`. For Google video results, the video should be
+the main content on a dedicated watch page.
+[Google video guidance](https://developers.google.com/search/docs/appearance/structured-data/video)
+
+#### Validate structured data
+
+Run `npm run build` and then `npm run validate:structured-data`. Pass a
+different build directory with `npm run validate:structured-data -- path`.
+The check also runs in CI. It checks JSON syntax and tests each Schema.org
+type and property's applicable types against a versioned vocabulary
+download. The browser fixtures check the metadata the theme is expected to
+emit, including the fields used for breadcrumbs and videos.
+
+Use the [Schema Markup Validator](https://validator.schema.org/) for a
+broader Schema.org review and the [Rich Results Test](https://search.google.com/test/rich-results)
+to check Google's eligibility rules for a representative page.
+
 ### Header
 
 | Key | Default | Effect | Status |

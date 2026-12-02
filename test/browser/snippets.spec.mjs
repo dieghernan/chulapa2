@@ -15,8 +15,8 @@ test("embeds lazy, named and responsive video players", async ({ page }) => {
   const box = await youtube.boundingBox();
   expect(Math.abs(box.width / box.height - 16 / 9)).toBeLessThan(0.02);
 
-  // youtube.html and a missing name fall back to the provider's name.
-  await expect(page.locator('iframe[title="Video from YouTube"]')).toHaveAttribute("src", /1hXYuWTWVww$/);
+  // youtube.html passes the video name through to the player.
+  await expect(page.locator('iframe[title="Menorca video"]')).toHaveAttribute("src", /1hXYuWTWVww$/);
   await expect(page.locator('iframe[title="Video from Vimeo"]')).toHaveAttribute("src", "https://player.vimeo.com/video/76979871?dnt=true");
 
   const file = page.locator("video");
@@ -25,6 +25,32 @@ test("embeds lazy, named and responsive video players", async ({ page }) => {
 
   // Incomplete embeds render nothing.
   await expect(page.locator("main iframe, main video")).toHaveCount(6);
+});
+
+test("emits structured video data for embeds with complete metadata", async ({ page }) => {
+  await page.goto("test/snippets/media/");
+  const pageGraph = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent());
+  const playerData = page.locator('main script[type="application/ld+json"]');
+  await expect(playerData).toHaveCount(2);
+  const [youtube, file] = (await playerData.allTextContents()).map((value) => JSON.parse(value));
+  const webpage = { "@id": pageGraph["@graph"][0]["@id"] };
+  expect(youtube).toMatchObject({
+    "@type": "VideoObject",
+    isPartOf: webpage,
+    embedUrl: "https://www.youtube-nocookie.com/embed/1hXYuWTWVww",
+    thumbnailUrl: "https://i.ytimg.com/vi/1hXYuWTWVww/hqdefault.jpg",
+    name: "Menorca video",
+    description: "A visit to </script> Menorca.",
+    duration: "PT3M",
+  });
+  expect(new Date(youtube.uploadDate).toISOString()).toBe("2020-05-01T10:00:00.000Z");
+  expect(file).toMatchObject({
+    "@type": "VideoObject",
+    isPartOf: webpage,
+    contentUrl: "https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4",
+    thumbnailUrl: new URL("../../../assets/img/kitchen-sink/harbor.webp", page.url()).href,
+    uploadDate: "2020-05-01",
+  });
 });
 
 test("embeds Spotify with a direct link and light frame corners", async ({ page }) => {

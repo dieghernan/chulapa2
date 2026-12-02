@@ -74,7 +74,7 @@ author:
   url: /test/article/
   location: Madrid
   links:
-    - url: https://github.com/dieghernan/chulapa2
+    - url: https://github.com/dieghernan
       icon: bi bi-github
       label: GitHub
 

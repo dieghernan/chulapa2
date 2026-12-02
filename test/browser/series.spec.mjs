@@ -8,6 +8,32 @@ test.use({ reducedMotion: "reduce" });
 // The index nav sits in a closed <details>, so match its label rather than its role.
 const series = (page, name) => page.locator(".chulapa-series").filter({ has: page.locator(`nav[aria-label="${name}"]`) });
 
+test("emits structured series data from chapter membership", async ({ page }) => {
+  const seriesNodes = async () => {
+    const script = page.locator('head script[type="application/ld+json"]');
+    const data = JSON.parse(await script.textContent());
+    return data["@graph"].filter((node) => node["@type"] === "CreativeWorkSeries");
+  };
+  await page.goto("test/series/walk-start/");
+  const start = page.url();
+  const nodes = await seriesNodes();
+  expect(nodes.map(({ name }) => name)).toEqual(["A walk through the markets", "Tapas tour"]);
+  for (const node of nodes) {
+    const chapters = await series(page, node.name).locator(".chulapa-series-item").evaluateAll((items) =>
+      items.map((item) => item.href ?? location.href));
+    expect(node.hasPart).toEqual(chapters.map((url) => ({ "@id": `${url}#webpage` })));
+  }
+  await page.goto(new URL("../walk-middle/", start).href);
+  expect((await seriesNodes())[0]).toEqual(nodes[0]);
+  await page.goto(new URL("../tapas-first/", start).href);
+  await expect(page.locator(".chulapa-series")).toHaveCount(0);
+  expect(await seriesNodes()).toEqual([nodes[1]]);
+  for (const path of ["walk-unordered", "filtered"]) {
+    await page.goto(new URL(`../${path}/`, start).href);
+    expect(await seriesNodes()).toEqual([]);
+  }
+});
+
 test("shows a page's position in each of its series", async ({ page }) => {
   await page.goto("test/series/walk-start/");
   // Two series side by side; the blank-labelled one stays hidden.

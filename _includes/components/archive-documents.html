@@ -7,12 +7,7 @@
   anchor ids (#years, #2026) match chulapa's, so existing links keep working.
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
-{%- assign archive_dated = alldocs | where_exp: 'item', 'item.date != nil and item.date != site.time' | sort: 'date' | reverse -%}
-{%- assign archive_years = archive_dated | group_by_exp: 'item', 'item.date | date: "%Y"' -%}
-{%- assign archive_undated = '' | split: ',' -%}
-{%- if page.include_missdates -%}
-  {%- assign archive_undated = alldocs | where_exp: 'item', 'item.date == nil or item.date == site.time' -%}
-{%- endif -%}
+{%- include snippets/archive-data.html -%}
 {%- if archive_years.size > 0 or archive_undated.size > 0 %}
 <nav class="chulapa-archive-years row g-3 gx-8 pt-5" id="years" aria-label="Years">
   {%- for year in archive_years %}

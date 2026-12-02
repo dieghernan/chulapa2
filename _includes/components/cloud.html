@@ -15,22 +15,7 @@
   {%- assign cloud_kind = 'tag' -%}
   {%- assign cloud_name = 'Tags' -%}
 {%- endif -%}
-{%- comment -%} Newest first. Jekyll dates an undated document with the build time, so those go last. {%- endcomment -%}
-{%- assign cloud_dated = alldocs | where_exp: 'item', 'item.date != site.time' | sort: 'date' | reverse -%}
-{%- assign cloud_undated = alldocs | where_exp: 'item', 'item.date == site.time' -%}
-{%- assign cloud_docs = cloud_dated | concat: cloud_undated -%}
-{%- assign cloud_groups = cloud_docs | map: include.field | compact | where_exp: 'label', 'label != empty' | group_by_exp: 'label', 'label' -%}
-{%- assign cloud_sizes = cloud_groups | map: 'size' | uniq | sort | reverse -%}
-{%- assign cloud_labels = '' | split: ',' -%}
-{%- assign cloud_counts = '' | split: ',' -%}
-{%- for size in cloud_sizes -%}
-  {%- for group in cloud_groups -%}
-    {%- if group.size == size -%}
-      {%- assign cloud_labels = cloud_labels | push: group.name -%}
-      {%- assign cloud_counts = cloud_counts | push: size -%}
-    {%- endif -%}
-  {%- endfor -%}
-{%- endfor -%}
+{%- include snippets/cloud-data.html field=include.field -%}
 {%- assign cloud_mid = cloud_counts.first | plus: cloud_counts.last | divided_by: 2 -%}
 {%- assign cloud_fragment_ids = '' | split: ',' -%}
 {%- for label in cloud_labels -%}
@@ -52,6 +37,7 @@
 {%- for label in cloud_labels %}
 {%- assign cloud_fragment_id = cloud_fragment_ids[forloop.index0] %}
 {%- assign cloud_count = cloud_counts[forloop.index0] %}
+{%- assign cloud_entries = cloud_sections[forloop.index0] %}
 <section class="chulapa-cloud{{ cloud_kind }} pt-12" id="{{ cloud_fragment_id | escape }}">
   {%- comment -%} chulapa used hyphens for spaces in older fragments; keep them where they are unique. {%- endcomment %}
   {%- assign cloud_legacy_id = label | replace: ' ', '-' %}
@@ -63,10 +49,8 @@
     <h2 class="fs-lg my-0"><i class="bi {{ cloud_icon }} me-2" aria-hidden="true"></i>{{ label | escape }}</h2>
     <span class="badge theme-{{ cloud_theme }}">{{ cloud_count }}</span>
   </div>
-  {%- for document in cloud_docs %}
-  {%- if document[include.field] contains label %}
+  {%- for document in cloud_entries %}
   {% include components/cloud-entry.html document=document showcol=showcol words_per_minute=words_per_minute %}
-  {%- endif %}
   {%- endfor %}
   <div class="text-end">
     <a class="btn-icon" href="#{{ include.field }}" aria-label="Back to the {{ cloud_name | downcase }}"><i class="bi bi-chevron-up" aria-hidden="true"></i></a>
