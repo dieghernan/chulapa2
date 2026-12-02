@@ -49,6 +49,8 @@ for (const width of [390, 1280]) {
       expect(article.x - (aside.x + aside.width)).toBeCloseTo(gutter, 0);
       const column = await page.locator(".breadcrumb").boundingBox();
       expect(column.x).toBeCloseTo(article.x, 0);
+      // Bootstrap's avatar at chulapa's size: 8vmax, at most 6rem on wide screens.
+      expect((await author.locator(".avatar").boundingBox()).width).toBeCloseTo(96, 0);
     } else {
       expect(aside.y + aside.height).toBeLessThanOrEqual(article.y + 1);
       // As in Chulapa: avatar and name on one line, location and links on the next.
