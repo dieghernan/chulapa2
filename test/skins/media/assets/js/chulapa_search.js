@@ -198,7 +198,7 @@ function render(box, query, results) {
     // title as a heading, the text set off by a border and the page's image.
     entry.innerHTML = `<article class="d-flex gap-4 align-items-start"><div class="flex-grow-1">` +
       `<h2 class="fs-lg mb-2">${title}</h2>` +
-      (text ? `<p class="small border-start ps-3 mb-0">${text}</p>` : "") +
+      (text ? `<p class="small border-start ps-3 mt-5 mb-0">${text}</p>` : "") +
       `</div>${item.img ? `<img class="chulapa-search-img rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">` : ""}</article>`;
     return entry;
   }));
