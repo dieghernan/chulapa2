@@ -2,6 +2,8 @@
 # The browser tests' home page, apart from the public site's index.md.
 layout: minimal
 title: chulapa2
+subtitle: A theme for Jekyll
+excerpt: An excerpt for the home page.
 permalink: /
 ---
 

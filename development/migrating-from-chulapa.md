@@ -170,8 +170,9 @@ for the fields and their defaults.
 
 Keep `schema_image` for post images and the `publisher` map when you have an
 explicit publisher. The [structured data reference](configuration.md#structured-data)
-describes the graph generated in the head and the inputs it uses. Use
-`breadcrumb_list` to declare a trail even when the layout hides breadcrumbs.
+describes the graph generated in the head and the inputs it uses. The
+default trail runs from home to the current page. Use `breadcrumb_list` to
+declare a more specific trail, even when the layout hides breadcrumbs.
 
 Video includes with complete metadata emit `VideoObject`. Use the video's
 own thumbnail and publication date. See the [video metadata reference](configuration.md#embedded-video).

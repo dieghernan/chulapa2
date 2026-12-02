@@ -46,7 +46,9 @@ test("loads Bootstrap from the CDN and renders Markdown with the Chulapa font", 
 
   await page.getByRole("link", { name: "link to the home page" }).click();
   await expect(page).toHaveURL(/\/chulapa2\/$/);
-  await expect(page).toHaveTitle("chulapa2");
+  await expect(page).toHaveTitle("chulapa2 · A theme for Jekyll");
+  await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute("content", "chulapa2 · A theme for Jekyll");
+  await expect(page.locator('head meta[name="description"]')).toHaveAttribute("content", "A Jekyll theme built on Bootstrap 6.");
   await expect(page.getByRole("main").getByRole("heading", { level: 1 }).locator(".chulapa"))
     .toHaveText("chulapa2");
   // As in Chulapa, the site sets its wordmark through footer.copyright.
@@ -152,6 +154,14 @@ test("emits structured data for the site and configured breadcrumb trails", asyn
     expect.objectContaining({ "@type": "WebPage", isPartOf: { "@id": `${home}#website` } }),
     { "@type": "WebSite", "@id": `${home}#website`, url: home, name: "chulapa2" },
   ]);
+  await page.goto("test/markdown/");
+  await expect(page.getByRole("navigation", { name: "breadcrumb" })).toHaveCount(0);
+  const [unconfiguredPage, fallbackTrail] = JSON.parse(await script.textContent())["@graph"];
+  expect(unconfiguredPage.breadcrumb).toEqual({ "@id": fallbackTrail["@id"] });
+  expect(fallbackTrail.itemListElement).toEqual([
+    { "@type": "ListItem", position: 1, name: "chulapa2", item: home },
+    { "@type": "ListItem", position: 2, name: "Markdown fixture" },
+  ]);
   await page.goto("test/archive/");
   expect(JSON.parse(await script.textContent())["@graph"][0]).toMatchObject({
     "@type": "CollectionPage", url: page.url(),
@@ -207,10 +217,12 @@ test("emits structured data for posts with their own author and images", async (
     publisher: { "@id": `${base}/#publisher` },
   });
   expect(publisher).toEqual({
-    "@type": "Organization", "@id": article.publisher["@id"],
-    name: "Fixture Publisher", url: `${base}/`, logo: `${base}/assets/img/kitchen-sink/harbor.webp`,
+    "@type": "Person", "@id": article.publisher["@id"],
+    name: "Fixture Author", url: `${base}/`, image: `${base}/assets/img/kitchen-sink/harbor.webp`,
   });
+  await expect(page.locator('head meta[property="article:author"]')).toHaveCount(0);
   await page.goto("test/tokens/test/posts/tapas/");
+  await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", `${base}/test/article/`);
   const [, plainPost] = JSON.parse(await script.textContent())["@graph"];
   expect(plainPost.author).toMatchObject({
     "@type": "Person", name: "Fixture Author", url: `${base}/test/article/`,
@@ -223,6 +235,7 @@ test("emits structured data for posts with their own author and images", async (
   const canonical = `${base}/test/metadata/original/?label=a%26b%2Bc&filter=one+two`;
   expect(JSON.parse(await script.textContent())["@graph"]).toEqual([
     expect.objectContaining({ "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: "Visible heading" }),
+    expect.objectContaining({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb` }),
   ]);
 });
 

@@ -2,10 +2,10 @@ x_handle: "@theme_fixture"
 social_image: /assets/img/kitchen-sink/harbor.webp
 social_image_alt: The default sharing image
 publisher:
-  type: Organization
-  name: Fixture Publisher
-  url: /
-  logo: /assets/img/kitchen-sink/harbor.webp
+  type: Person
+  name:
+author:
+  avatar: /assets/img/kitchen-sink/harbor.webp
 
 googlefonts:
   - url: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Raleway:wght@400..800&family=Rubik:wght@400..700&display=swap"

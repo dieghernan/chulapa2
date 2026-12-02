@@ -16,11 +16,9 @@
     {%- assign jsonld_homepage = true -%}
   {%- endif -%}
   {%- assign jsonld_breadcrumb = false -%}
-  {%- if page.breadcrumb_list or page.show_breadcrumb -%}
+  {%- if page.breadcrumb_list or metadata_page_path != '/' -%}
     {%- include snippets/breadcrumb-names.html -%}
-    {%- if crumb_items.size > 0 -%}
-      {%- assign jsonld_breadcrumb = true -%}
-    {%- elsif page.show_breadcrumb and metadata_page_path != '/' -%}
+    {%- if crumb_items.size > 0 or metadata_page_path != '/' -%}
       {%- assign jsonld_breadcrumb = true -%}
     {%- endif -%}
     {%- assign jsonld_breadcrumb_id = metadata_canonical | append: '#breadcrumb' -%}
@@ -61,18 +59,22 @@
   {%- endunless -%}
   {%- assign jsonld_publisher = false -%}
   {%- if jsonld_homepage or jsonld_article -%}
-    {%- assign jsonld_publisher_name = site.publisher.name | strip_html | normalize_whitespace -%}
-    {%- assign jsonld_publisher_type = site.publisher.type | default: 'Organization' -%}
-    {%- if jsonld_publisher_name != empty -%}
-      {%- if jsonld_publisher_type == 'Organization' or jsonld_publisher_type == 'Person' -%}
-        {%- assign jsonld_publisher = true -%}
-        {%- assign jsonld_publisher_id = jsonld_home | append: '#publisher' -%}
-        {%- capture jsonld_publisher_url -%}{%- include snippets/jsonld-url.html value=site.publisher.url -%}{%- endcapture -%}
-        {%- assign jsonld_publisher_image_key = 'logo' -%}
-        {%- if jsonld_publisher_type == 'Person' -%}{%- assign jsonld_publisher_image_key = 'image' -%}{%- endif -%}
-        {%- assign jsonld_publisher_asset = site.publisher[jsonld_publisher_image_key] -%}
-        {%- capture jsonld_publisher_image -%}{%- include snippets/jsonld-url.html value=jsonld_publisher_asset -%}{%- endcapture -%}
+    {%- assign jsonld_publisher_name = site.publisher.name | default: site.author.name | default: site.github.owner_name | strip_html | normalize_whitespace -%}
+    {%- if site.publisher and jsonld_publisher_name != empty -%}
+      {%- assign jsonld_publisher = true -%}
+      {%- assign jsonld_publisher_type = 'Organization' -%}
+      {%- assign jsonld_publisher_id = jsonld_home | append: '#publisher' -%}
+      {%- assign jsonld_publisher_website = site.publisher.url | default: '/' -%}
+      {%- capture jsonld_publisher_url -%}{%- include snippets/jsonld-url.html value=jsonld_publisher_website -%}{%- endcapture -%}
+      {%- assign jsonld_publisher_avatar = site.author.avatar | default: site.github.owner_gravatar_url -%}
+      {%- assign jsonld_publisher_image_key = 'logo' -%}
+      {%- assign jsonld_publisher_asset = site.publisher.logo | default: metadata_site_image | default: jsonld_publisher_avatar -%}
+      {%- if site.publisher.type == 'Person' -%}
+        {%- assign jsonld_publisher_type = 'Person' -%}
+        {%- assign jsonld_publisher_image_key = 'image' -%}
+        {%- assign jsonld_publisher_asset = site.publisher.image | default: jsonld_publisher_avatar -%}
       {%- endif -%}
+      {%- capture jsonld_publisher_image -%}{%- include snippets/jsonld-url.html value=jsonld_publisher_asset -%}{%- endcapture -%}
     {%- endif -%}
   {%- endif %}
     <script type="application/ld+json">
