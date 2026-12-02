@@ -154,22 +154,27 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
-// The index and the engine load once; a failed load is forgotten, so the
-// next keystroke tries again.
-let engine = null;
+// Boxes using the same provider and index share a load. A failed load is
+// forgotten, so the next keystroke tries again.
+const engines = new Map();
 function loadEngine(box) {
-  engine ??= (async () => {
-    const response = await fetch(box.dataset.index);
+  const { chulapaSearch: provider, index, engine, integrity } = box.dataset;
+  const key = JSON.stringify([provider, index]);
+  if (engines.has(key)) return engines.get(key);
+
+  const loading = (async () => {
+    const response = await fetch(index);
     if (!response.ok) throw new Error(`Search index: ${response.status}`);
     const documents = await response.json();
-    return box.dataset.chulapaSearch === "minisearch"
-      ? miniSearchEngine(box.dataset.engine, box.dataset.integrity, documents)
-      : fuseEngine(box.dataset.engine, box.dataset.integrity, documents);
+    return provider === "minisearch"
+      ? miniSearchEngine(engine, integrity, documents)
+      : fuseEngine(engine, integrity, documents);
   })().catch((error) => {
-    engine = null;
+    engines.delete(key);
     throw error;
   });
-  return engine;
+  engines.set(key, loading);
+  return loading;
 }
 
 function render(box, query, results) {
