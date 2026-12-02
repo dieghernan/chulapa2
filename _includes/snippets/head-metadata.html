@@ -2,24 +2,24 @@
 {%- assign metadata_canonical_scheme = metadata_canonical | split: '://' | first | downcase -%}
 {%- assign metadata_site_title = site.title | strip_html | normalize_whitespace -%}
 {%- assign metadata_page_title = page.title | markdownify | strip_html | normalize_whitespace -%}
+{%- assign metadata_page_path = page.url | strip_index -%}
+{%- assign metadata_subtitle = page.subtitle | markdownify | strip_html | normalize_whitespace -%}
 {%- assign metadata_title = page.seo_title | markdownify | strip_html | normalize_whitespace -%}
 {%- if metadata_title == empty -%}
   {%- assign metadata_title = metadata_page_title | default: metadata_site_title -%}
-  {%- if metadata_page_title != empty and metadata_site_title != empty and metadata_page_title != metadata_site_title -%}
+  {%- if metadata_page_path == '/' and metadata_title != empty and metadata_subtitle != empty and metadata_title != metadata_subtitle -%}
+    {%- assign metadata_title = metadata_title | append: ' · ' | append: metadata_subtitle -%}
+  {%- elsif metadata_page_title != empty and metadata_site_title != empty and metadata_page_title != metadata_site_title -%}
     {%- assign metadata_title = metadata_page_title | append: ' · ' | append: metadata_site_title -%}
   {%- endif -%}
 {%- endif -%}
 {%- assign metadata_social_title = page.social_title | default: page.og_title | markdownify | strip_html | normalize_whitespace | default: metadata_title -%}
 {%- assign metadata_description = page.description | markdownify | strip_html | normalize_whitespace -%}
-{%- if metadata_description == empty -%}
-  {%- assign metadata_description = page.excerpt | markdownify | strip_html | normalize_whitespace -%}
-{%- endif -%}
-{%- assign metadata_page_path = page.url | strip_index -%}
 {%- if metadata_description == empty and metadata_page_path == '/' -%}
   {%- assign metadata_description = site.description | markdownify | strip_html | normalize_whitespace -%}
 {%- endif -%}
 {%- if metadata_description == empty -%}
-  {%- assign metadata_description = page.subtitle | markdownify | strip_html | normalize_whitespace -%}
+  {%- assign metadata_description = page.excerpt | markdownify | strip_html | normalize_whitespace | default: metadata_subtitle -%}
 {%- endif -%}
 {%- assign metadata_page_image = page.social_image | default: page.og_image | default: page.header_img | strip -%}
 {%- assign metadata_site_image = site.social_image | default: site.og_image | strip -%}
@@ -103,7 +103,8 @@
   {%- if page.last_modified_at %}
     <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema | escape }}">
   {%- endif %}
-  {%- assign article_author = page.social_article_author | default: page.og_article_author | default: page.author.url | default: site.author.url | strip -%}
+  {%- assign article_author_source = page.author | default: site.author -%}
+  {%- assign article_author = page.social_article_author | default: page.og_article_author | default: article_author_source.url | strip -%}
   {%- if article_author != empty %}
     <meta property="article:author" content="{{ article_author | absolute_url | escape }}">
   {%- endif %}

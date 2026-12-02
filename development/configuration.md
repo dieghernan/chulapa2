@@ -178,7 +178,7 @@ Set these per page, or for many pages with Jekyll's
 | --- | --- | --- |
 | `canonical_url` | Overrides the page URL in the canonical link, sharing metadata, share links and citations. Accepts an absolute HTTP(S) URL or a path starting with `/` relative to the site. URL fragments are removed. | chulapa |
 | `seo_title` | Replaces the browser title without changing the visible heading. | chulapa |
-| `description` | Sets a plain-text metadata description derived from this value. Falls back to the excerpt, the site description on the home page, then the subtitle. | chulapa |
+| `description` | Sets a plain-text metadata description. The home page falls back to the site description first. The next fallbacks are the page excerpt and subtitle. | chulapa |
 | `social_title` | Overrides the browser title for sharing. | Extended |
 | `social_image` | Sharing image and thumbnail for cards, lists and local search. Sharing metadata falls back to `header_img`, the site sharing image or the site author's avatar. | Extended |
 | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | Describe the selected image. Site-level values apply to the site's default image. | Extended |
@@ -186,8 +186,10 @@ Set these per page, or for many pages with Jekyll's
 | `social_article_author`, `social_article_section` | Overrides the article author URL and section. Defaults to the author URL and first category when available. | Extended |
 | `social_locale`, `social_locale_alternates` | Locale and alternate locales in `language_TERRITORY` form. Hyphens are accepted. An empty alternate list clears the site default. | Extended |
 
-Chulapa's `og_*` names remain fallbacks for the corresponding `social_*`
-names. `og_locale_alternate` maps to `social_locale_alternates`. X cards use
+The home-page title includes its subtitle when set, unless `seo_title`
+overrides the title. Chulapa's `og_*` names remain fallbacks for the
+corresponding `social_*` names. `og_locale_alternate` maps to
+`social_locale_alternates`. X cards use
 `summary_large_image` when a sharing image is available and `summary` otherwise.
 For republished content with a canonical override, set `sitemap: false` to
 exclude the copy. `jekyll-sitemap` lists actual published paths in `sitemap.xml`.
@@ -200,9 +202,9 @@ and cloud layouts as `CollectionPage`. Their `ItemList` follows the visible
 entries and lists each cloud document at its first appearance. Posts get
 `BlogPosting`. A chapter's `series` memberships add `CreativeWorkSeries`
 nodes for named series with at least two chapters in the build. A configured
-`breadcrumb_list` adds a `BreadcrumbList`. On other pages,
-`show_breadcrumb: true` uses the home-to-page trail. The series panel and
-breadcrumb navigation can be hidden independently of their structured data.
+`breadcrumb_list` supplies the intermediate steps in a `BreadcrumbList`.
+Internal pages without a list use the home-to-page trail. The series panel and breadcrumb
+navigation can be hidden independently of their structured data.
 Pages with `robots: noindex` or `robots: none` skip the graph.
 
 | Key | Effect |
@@ -211,7 +213,7 @@ Pages with `robots: noindex` or `robots: none` skip the graph.
 | `author` | Post author, with `name` and optional `url`, `avatar`, `location` and profile `links`. Use HTTP(S) profile URLs to identify the author in `sameAs`. A post without a page author uses the site author. |
 | `tags`, `categories` | Add `keywords` and `articleSection`, respectively, to a post's structured data. |
 | `last_modified_at` | Adds the post's modification date when set. The publication date comes from Jekyll's post date. |
-| `publisher` | Optional site map with `name`, `type` (`Organization` by default, or `Person`), `url` and `logo` for an organization or `image` for a person. Used on the home page and posts. |
+| `publisher` | Optional site map used on the home page and posts. Set `type` to `Person` for an individual. It defaults to `Organization`. When omitted, `name` uses the site author or GitHub owner, and `url` uses the home page. An organization logo falls back to the site's sharing image or author avatar. A person's image falls back to the author avatar. |
 
 Use the [Rich Results Test](https://search.google.com/test/rich-results)
 to check a published page for Google-supported types. The lists and series
