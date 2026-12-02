@@ -15,3 +15,7 @@ permalink: /test/metadata/legacy/
 ---
 
 The visible page exercises Chulapa's sharing fields.
+
+{% include snippets/canonical-url.html url='/test/metadata/legacy/index.html' canonical=page.canonical_url %}
+{% include snippets/og-locale.html locale=page.og_locale %}
+<p id="legacy-metadata-includes" data-path="{{ canonical_path | escape }}" data-url="{{ canonical_url | escape }}" data-locale="{{ normalized_og_locale | escape }}">Legacy metadata includes</p>

@@ -1,4 +1,4 @@
-{%- capture metadata_canonical -%}{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
+{%- capture metadata_canonical -%}{%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
 {%- assign metadata_canonical_scheme = metadata_canonical | split: '://' | first | downcase -%}
 {%- assign metadata_site_title = site.title | strip_html | normalize_whitespace -%}
 {%- assign metadata_page_title = page.title | markdownify | strip_html | normalize_whitespace -%}

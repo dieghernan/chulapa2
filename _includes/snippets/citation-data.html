@@ -8,7 +8,7 @@
 {%- if page.citation == true or citation_kind == '{' -%}{%- assign citation_enabled = true -%}{%- endif -%}
 {%- if citation_enabled -%}
 
-{%- capture citation_page_url -%}{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
+{%- capture citation_page_url -%}{%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
 
 {%- capture citation_title -%}{%- include snippets/citation-title.html value=page.citation.title -%}{%- endcapture -%}
 {%- if citation_title == empty -%}

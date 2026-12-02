@@ -1,18 +1,8 @@
+{%- comment -%}
+  Kept for compatibility with Chulapa templates. Sets canonical_path and
+  canonical_url without emitting markup.
+{%- endcomment -%}
 {%- assign canonical_path = include.url | strip_index -%}
-{%- assign canonical_override = include.canonical | split: '#' | first | strip -%}
-{%- assign canonical_prefix = canonical_override | slice: 0, 2 -%}
-{%- assign canonical_first = canonical_prefix | slice: 0, 1 -%}
-{%- assign canonical_parts = canonical_override | split: '://' -%}
-{%- assign canonical_scheme = canonical_parts[0] | downcase -%}
-{%- assign canonical_host = canonical_parts[1] | split: '/' | first | split: '?' | first -%}
-{%- if canonical_first == '/' and canonical_prefix != '//' -%}
-  {%- assign canonical_path = canonical_override -%}
-{%- elsif canonical_host != empty and canonical_host != nil -%}
-  {%- if canonical_scheme == 'https' or canonical_scheme == 'http' -%}
-    {%- assign canonical_path = canonical_override -%}
-  {%- endif -%}
-{%- endif -%}
-{%- comment -%} Resolve the path separately to preserve encoded query delimiters. {%- endcomment -%}
-{%- assign canonical_address = canonical_path | split: '?' | first -%}
-{%- assign canonical_query = canonical_path | remove_first: canonical_address -%}
-{{- canonical_address | absolute_url | append: canonical_query | replace: '%', '%25' | uri_escape | replace: '%25', '%' -}}
+{%- capture canonical_url -%}
+  {%- include snippets/resolve-canonical-url.html url=include.url canonical=include.canonical -%}
+{%- endcapture -%}

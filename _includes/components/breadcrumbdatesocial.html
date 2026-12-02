@@ -52,7 +52,7 @@
           </div>
           {%- if page.show_sociallinks %}
           {%- assign share_title = page.social_title | default: page.og_title | default: page.title | default: site.title | markdownify | strip_html | normalize_whitespace %}
-          {%- capture share_url -%}{%- include snippets/canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture %}
+          {%- capture share_url -%}{%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture %}
           {%- assign share_x_handle = site.x_handle | default: site.twitter_site | strip | remove_first: '@' %}
           {%- assign share_text = share_title | append: ' ' | append: share_url %}
           {%- assign share_tags = page.tags | join: ',' | remove: ' ' | remove: '-' %}

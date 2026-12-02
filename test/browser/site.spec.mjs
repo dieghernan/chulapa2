@@ -122,6 +122,10 @@ test("accepts legacy sharing metadata and uses available image defaults", async 
   await expect(markup.locator('meta[property="og:locale:alternate"]')).toHaveAttribute("content", "es_ES");
   await expect(markup.locator('meta[name="description"]')).toHaveAttribute("content", "The original description.");
   await expect(markup.locator('meta[name="twitter:site"]')).toHaveAttribute("content", "@legacy_fixture");
+  const legacyIncludes = page.locator("#legacy-metadata-includes");
+  await expect(legacyIncludes).toHaveAttribute("data-path", "/test/metadata/legacy/");
+  await expect(legacyIncludes).toHaveAttribute("data-url", "https://example.com/original/?q=one%2Btwo");
+  await expect(legacyIncludes).toHaveAttribute("data-locale", "en_GB");
   for (const sitemap of ["sitemap.xml", "sitemap.txt"]) {
     const source = await (await request.get(sitemap)).text();
     expect(source).not.toContain("/test/metadata/legacy/");

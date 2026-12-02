@@ -17,5 +17,5 @@ sitemap: false
 {%- endfor -%}
 {%- assign sitemap_docs = sitemap_docs | concat: site.html_pages | where_exp: 'doc', 'doc.sitemap != false' -%}
 {%- for doc in sitemap_docs -%}
-{% include snippets/canonical-url.html url=doc.url canonical=doc.canonical_url %}
+{% include snippets/resolve-canonical-url.html url=doc.url canonical=doc.canonical_url %}
 {% endfor -%}
