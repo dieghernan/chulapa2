@@ -56,6 +56,18 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await expect(results.locator("img")).toHaveAttribute("src", /\/test\/search-algolia\/assets\/img\/kitchen-sink\/harbor\.webp$/);
   await expect(results).not.toContainText("unexpected()");
   expect(searchRequests[1]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
+
+  const article = results.locator("article");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [frame, heading, excerpt, thumbnail] = await Promise.all([
+      article.boundingBox(), article.locator("h2").boundingBox(),
+      article.locator("p").boundingBox(), article.locator("img").boundingBox(),
+    ]);
+    expect(heading.width).toBeCloseTo(frame.width, 0);
+    expect(thumbnail.y).toBeCloseTo(excerpt.y, 0);
+    expect(thumbnail.x).toBeGreaterThan(excerpt.x + excerpt.width);
+  }
 });
 
 for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
