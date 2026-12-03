@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // Keep the tests offline: the players' own pages are not under test.
 test.beforeEach(async ({ page }) => {
-  await page.route(/(youtube-nocookie|vimeo|spotify|archive)\.(com|org)/, (route) => route.abort());
+  await page.route(/(youtube-nocookie|vimeo|spotify|archive|dailymotion|bilibili|drive\.google)\.(com|org)/, (route) => route.abort());
 });
 
 test("embeds lazy, named and responsive video players", async ({ page }) => {
@@ -23,8 +23,17 @@ test("embeds lazy, named and responsive video players", async ({ page }) => {
   await expect(file).toHaveAttribute("aria-label", "Betty Boop and Grampy");
   await expect(file).toHaveAttribute("controls", "");
 
+  const videoObjects = page.locator('[itemscope][itemtype="https://schema.org/VideoObject"]');
+  await expect(videoObjects).toHaveCount(7);
+  await expect(videoObjects.locator('iframe[itemprop="embedUrl"]')).toHaveCount(6);
+  await expect(videoObjects.locator('video[itemprop="contentUrl"]')).toHaveCount(1);
+  await expect(videoObjects.filter({ has: youtube }).locator('meta[itemprop="name"]'))
+    .toHaveAttribute("content", "Menorca - Isla Bonita");
+  await expect(videoObjects.filter({ has: page.locator('iframe[title="Video from Vimeo"]') }).locator('meta[itemprop="name"]'))
+    .toHaveCount(0);
+
   // Incomplete embeds render nothing.
-  await expect(page.locator("main iframe, main video")).toHaveCount(6);
+  await expect(page.locator("main iframe, main video")).toHaveCount(9);
 });
 
 test("emits structured video data for embeds with complete metadata", async ({ page }) => {
@@ -33,6 +42,13 @@ test("emits structured video data for embeds with complete metadata", async ({ p
   const playerData = page.locator('main script[type="application/ld+json"]');
   await expect(playerData).toHaveCount(2);
   const [youtube, file] = (await playerData.allTextContents()).map((value) => JSON.parse(value));
+  const videoIds = await page.locator('[itemtype="https://schema.org/VideoObject"]')
+    .evaluateAll((objects) => objects.map((object) => object.getAttribute("itemid")));
+  expect(videoIds).toContain(youtube["@id"]);
+  expect(videoIds).toContain(file["@id"]);
+  const fileMetadata = page.locator('[itemtype="https://schema.org/VideoObject"]').filter({ has: page.locator("video") });
+  await expect(fileMetadata.locator('[itemprop="uploadDate"]')).toHaveAttribute("content", "2020-05-01");
+  await expect(fileMetadata.locator('[itemprop="thumbnailUrl"]')).toHaveAttribute("href", file.thumbnailUrl);
   const webpage = { "@id": pageGraph["@graph"][0]["@id"] };
   expect(youtube).toMatchObject({
     "@type": "VideoObject",

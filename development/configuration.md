@@ -290,9 +290,10 @@ a path such as `/chulapa2/` cannot have a separate Google site name.
 
 #### Embedded video
 
-`snippets/video.html` and `snippets/youtube.html` emit `VideoObject`
-beside the player when it has a `name`, an ISO 8601 `upload_date` and a
-valid `thumbnail_url`. YouTube can supply its standard thumbnail if no
+`snippets/video.html` and `snippets/youtube.html` mark each rendered player
+as a Schema.org `VideoObject` with its media or embed URL. A player also
+gets JSON-LD when it has a `name`, an ISO 8601 `upload_date` and a valid
+`thumbnail_url`. YouTube can supply its standard thumbnail if no
 thumbnail URL is set. Use the video's actual publication timestamp with its
 time zone when available. `description` and `duration` are optional.
 Express the duration in ISO 8601, such as `PT3M`.

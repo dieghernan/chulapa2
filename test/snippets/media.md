@@ -19,6 +19,12 @@ The `youtube.html` include gives the same player.
 
 {% include snippets/video.html provider="vimeo" id="76979871" %}
 
+{% include snippets/video.html provider="dailymotion" id="xfixture" %}
+
+{% include snippets/video.html provider="google-drive" id="fixture" %}
+
+{% include snippets/video.html provider="bilibili" id="BVfixture" %}
+
 ## Video file
 
 {% include snippets/video.html fileurl="https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4" name="Betty Boop and Grampy" thumbnail_url="/assets/img/kitchen-sink/harbor.webp" upload_date="2020-05-01" %}
