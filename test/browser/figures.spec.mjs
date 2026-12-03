@@ -5,7 +5,7 @@ test("sizes Markdown image captions to their image at every width (#71)", async 
   for (const width of [390, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/snippets/figures/");
-    const column = await page.locator("article > p").first().evaluate((element) => element.getBoundingClientRect().width);
+    const column = await page.locator("article .e-content > p").first().evaluate((element) => element.getBoundingClientRect().width);
     const figures = page.locator("article .chulapa-figure");
     // The 600px image, the linked one, the narrow one and the photograph.
     await expect(figures).toHaveCount(4);

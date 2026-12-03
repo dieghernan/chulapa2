@@ -11,27 +11,27 @@
 {%- include snippets/document-images.html document=entry -%}
 {%- assign entry_image = resolved_document_image -%}
 {%- assign entry_title = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
-<article class="chulapa-cloud-entry row g-3 mb-4">
+<article class="chulapa-cloud-entry h-entry row g-3 mb-4">
     <div class="col">
-      <h3 class="fs-md mb-1"><a href="{{ entry.url | absolute_url | escape }}">{{ entry_title }}</a></h3>
+      <h3 class="fs-md mb-1 p-name"><a class="u-url" href="{{ entry.url | absolute_url | escape }}">{{ entry_title }}</a></h3>
       {%- if entry.subtitle %}
-      <p class="mb-1">{{ entry.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      <p class="mb-1 p-summary">{{ entry.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
       {%- endif %}
       <p class="small d-flex flex-wrap align-items-center gap-2 mb-0">
         {%- comment -%} The build time on an undated document counts as no date. {%- endcomment -%}
         {%- if entry.date and entry.date != site.time and entry.show_date != false %}
         {%- assign entry_date = entry.date | date: '%B %d, %Y' %}
-        <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=entry_date lang=page_language %}</time></span>
+        <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time class="dt-published" datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=entry_date lang=page_language %}</time></span>
         {%- endif %}
         <span><i class="bi bi-clock me-1" aria-hidden="true"></i>{% if entry_minutes < 1 %}&lt; 1’{% else %}{{ entry_minutes }}’{% endif %}<span class="visually-hidden"> reading time</span></span>
         {%- if include.showcol %}
-        <span class="badge border">{{ entry.collection }}</span>
+        <span class="badge border p-category">{{ entry.collection }}</span>
         {%- endif %}
       </p>
     </div>
     {%- unless entry_image == empty %}
     <a class="col-2 position-relative" href="{{ entry.url | absolute_url | escape }}" tabindex="-1" aria-hidden="true">
-      <img class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-3" src="{{ entry_image | absolute_url | escape }}" alt="" loading="lazy">
+      <img class="u-photo position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-3" src="{{ entry_image | absolute_url | escape }}" alt="" loading="lazy">
     </a>
     {%- endunless %}
   </article>

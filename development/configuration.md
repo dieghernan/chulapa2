@@ -195,6 +195,20 @@ Set these per page, or for many pages with Jekyll's
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
 | `robots` | Robots directive, such as `noindex` | Adds `<meta name="robots">`, as chulapa's 404 page uses. | chulapa |
 
+### IndieWeb and Microformats2
+
+Default and landing pages expose their title, canonical URL, article body,
+available dates, photo and author as an `h-entry`. The archive, index and
+tag or category clouds use `h-feed` with the listed documents as entries.
+Custom list layouts can set `chulapa_microformats_feed: true` in layout front
+matter. A paginated blog built with the minimal layout can keep its own
+`h-feed` wrapper and the `snippets/microformats-url.html` include as in Chulapa.
+
+Visible author cards and hidden author metadata use `h-card`. The homepage
+advertises HTTP and HTTPS profiles from `author.url` and `author.links` with
+`rel="me"`. To enable Webmentions on an individual site, advertise its
+endpoint in the site's `custom_head` hook.
+
 ### Search and social metadata
 
 | Key | Effect | Status |

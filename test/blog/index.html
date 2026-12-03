@@ -10,6 +10,9 @@ published: false
   paginator.posts and chulapa's pagination, written in the page. test/_config.yml
   sets paginate, paginate_path and paginator_maxnum.
 {%- endcomment -%}
+<div class="h-feed d-contents">
+{% include snippets/microformats-url.html %}
+{% include snippets/author-microformats.html %}
 {% include components/headers.html %}
 <main class="container pb-5 flex-fill">
   <div class="row pt-3 mt-5">
@@ -18,6 +21,7 @@ published: false
     </section>
   </div>
 </main>
+</div>
 {%- comment -%}
   Up to paginator_maxnum page numbers (default 3, at least 2) around the
   current page. First and last appear once the previous and next links no

@@ -33,7 +33,20 @@ chulapa_citable: true
 {%- assign footer_random = footer_random | strip -%}
 {%- capture page_content -%}{% include vendor/anchor_headings.html html=content anchorClass="chulapa-heading-anchor" anchorTitle="Permalink to %heading%" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to %heading%</span>' %}{%- endcapture -%}
 {%- comment -%} The landingpage layout sets chulapa_landing; Jekyll merges a child layout's front matter into this one's. {%- endcomment -%}
-<main{% if layout.chulapa_landing %} class="chulapa-landing"{% endif %}{% if page_sidetoc contains '<li' %} data-bs-spy="scroll" data-bs-target="#sidetoc"{% endif %}>
+{%- assign microformats_feed = false -%}
+{%- if layout.chulapa_collection_list or layout.chulapa_microformats_feed == true -%}
+  {%- assign microformats_feed = true -%}
+{%- endif -%}
+<main{% if layout.chulapa_microformats != false %} class="{% if layout.chulapa_landing %}chulapa-landing {% endif %}{% if microformats_feed %}h-feed{% else %}h-entry{% endif %}"{% elsif layout.chulapa_landing %} class="chulapa-landing"{% endif %}{% if page_sidetoc contains '<li' %} data-bs-spy="scroll" data-bs-target="#sidetoc"{% endif %}>
+      {%- unless layout.chulapa_microformats == false %}
+      {% include snippets/microformats-url.html %}
+      {%- unless microformats_feed %}
+      {% include snippets/entry-microformats.html %}
+      {%- endunless %}
+      {%- unless page.show_author %}
+      {% include snippets/author-microformats.html author=page.author %}
+      {%- endunless %}
+      {%- endunless %}
       {%- if page_header != empty %}
       {{ page_header }}
       {%- endif %}
@@ -50,14 +63,20 @@ chulapa_citable: true
           {%- comment %} Without the author column, the offset keeps the article centered next to the side table of contents. {% endcomment %}
           <article class="col-12 lg:col-8{% if page_sidetoc contains '<li' %}{% unless page.show_author %} lg:offset-2{% endunless %}{% endif %} py-5"{% if page_toc contains '<li' %} data-bs-spy="scroll" data-bs-target="#chulapa-toc"{% endif %}>
             {%- if page_header == empty and page.title %}
-            <h1>{{ page.title | escape }}</h1>
+            <h1 class="p-name">{{ page.title | escape }}</h1>
             {%- endif %}
             {%- if page_toc contains '<li' %}
             <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
               {{ page_toc }}
             </nav>
             {%- endif %}
+            {%- if microformats_feed or layout.chulapa_microformats == false %}
             {{ page_content }}
+            {%- else %}
+            <div class="e-content">
+              {{ page_content }}
+            </div>
+            {%- endif %}
             {%- if page.citation %}
             {% include components/citation.html %}
             {%- endif %}
