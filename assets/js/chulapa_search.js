@@ -280,8 +280,38 @@ async function searchAlgolia(box, query, limit) {
   return { results, total: nbHits };
 }
 
-// Boxes using the same local provider and index share a load. A failed load is
-// forgotten, so the next keystroke tries again.
+const suggestionLimit = 4;
+
+// Reuse the initial Algolia results when reopening the dialog or clearing a query.
+const suggestions = new Map();
+function algoliaSuggestions(box) {
+  const { app, index, searchKey, siteRoot } = box.dataset;
+  const key = JSON.stringify([app, index, searchKey, siteRoot]);
+  if (!suggestions.has(key)) {
+    suggestions.set(key, searchAlgolia(box, "", suggestionLimit).catch((error) => {
+      suggestions.delete(key);
+      throw error;
+    }));
+  }
+  return suggestions.get(key);
+}
+
+// Local suggestions only need the JSON. Load the search engine when the user types.
+const searchDocuments = new Map();
+function loadDocuments(index) {
+  if (!searchDocuments.has(index)) {
+    const loading = fetch(index).then((response) => {
+      if (!response.ok) throw new Error(`Search index: ${response.status}`);
+      return response.json();
+    }).catch((error) => {
+      searchDocuments.delete(index);
+      throw error;
+    });
+    searchDocuments.set(index, loading);
+  }
+  return searchDocuments.get(index);
+}
+
 const engines = new Map();
 function loadEngine(box) {
   const { chulapaSearch: provider, index, engine, integrity } = box.dataset;
@@ -289,9 +319,7 @@ function loadEngine(box) {
   if (engines.has(key)) return engines.get(key);
 
   const loading = (async () => {
-    const response = await fetch(index);
-    if (!response.ok) throw new Error(`Search index: ${response.status}`);
-    const documents = await response.json();
+    const documents = await loadDocuments(index);
     return provider === "minisearch"
       ? miniSearchEngine(engine, integrity, documents)
       : fuseEngine(engine, integrity, documents);
@@ -333,7 +361,7 @@ function render(box, query, results, total = results.length) {
     entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
-  if (!query) status.textContent = "";
+  if (!query) status.textContent = results.length ? "Suggested results" : "";
   else if (results.length === 0) status.textContent = `No results for “${query}”`;
   else status.textContent = total === 1 ? "1 result" : `${total} results`;
   if (all) {
@@ -341,7 +369,7 @@ function render(box, query, results, total = results.length) {
     const target = new URL(link.href);
     target.search = new URLSearchParams({ q: query }).toString();
     link.href = target.href;
-    all.hidden = total <= limit;
+    all.hidden = !query || total <= limit;
   }
 }
 
@@ -363,12 +391,16 @@ for (const box of boxes) {
       window.history.replaceState(null, "", address);
     }
     // A single letter would match most of the site.
-    if (query.length < 2) {
+    if (query.length === 1) {
       render(box, "", []);
       return;
     }
     try {
-      if (isAlgolia) {
+      if (!query) {
+        const results = isAlgolia ? (await algoliaSuggestions(box)).results
+          : (await loadDocuments(box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
+        if (isCurrent()) render(box, "", results);
+      } else if (isAlgolia) {
         const { results, total } = await searchAlgolia(box, query, resultLimit(box));
         if (isCurrent()) render(box, query, results, total);
       } else {
@@ -378,14 +410,12 @@ for (const box of boxes) {
       }
     } catch (error) {
       if (isCurrent()) {
-        status.textContent = "Search is not available right now.";
+        if (!query) render(box, "", []);
+        else status.textContent = "Search is not available right now.";
       }
       console.error(error);
     }
   };
-  if (!isAlgolia) {
-    input.addEventListener("focus", () => loadEngine(box).catch(() => {}), { once: true });
-  }
   input.addEventListener("input", () => {
     clearTimeout(timer);
     timer = setTimeout(run, 150);
@@ -397,10 +427,14 @@ for (const box of boxes) {
       run();
     });
     const query = new URLSearchParams(window.location.search).get("q");
-    if (query) {
-      input.value = query;
-      run();
-    }
+    if (query) input.value = query;
+    run();
+  } else if (box.dataset.mode === "dialog") {
+    box.closest("dialog")?.addEventListener("show.bs.dialog", () => {
+      if (!input.value.trim()) run();
+    });
+  } else {
+    run();
   }
 }
 

@@ -109,7 +109,7 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 | `search.provider` | | `minisearch` (recommended), `fusejs` or `algolia` turns the search on. MiniSearch and Fuse.js require every word, match the word being typed as a prefix or allow typos, and ignore accents. Algolia queries an existing hosted index. | Extended |
 | `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. | chulapa |
 | `search.landing_page` | `/search` | Path of the search page. | chulapa |
-| `search.maxwords` | `30` | Words of each page's text in the index, for either provider. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
+| `search.maxwords` | `30` | Words of each page's text in the local index used by Fuse.js and MiniSearch. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
 | `search.show_attrib` | `true` | `false` hides the search provider attribution. | chulapa |
 | `search.algolia_logo` | `true` | `false` hides Algolia's logo. Check your plan's attribution requirements before hiding it. | chulapa |
 
@@ -118,14 +118,22 @@ With `search.provider: algolia`, set `algolia.application_id`,
 reads the existing Chulapa records, including their titles, HTML snippets
 and images. Keep `files_to_exclude`, `extensions_to_index`,
 `nodes_to_index` and `settings` in the indexing project's configuration if
-it uses them. chulapa2 makes search requests to the configured index.
+it uses them. For an Algolia index with one record per section, set
+`attributeForDistinct: url` and `distinct: true` under `algolia.settings`
+to show only the most relevant section of each page.
+
+The search dialog, search page, and inline search show up to four suggestions
+while the search box is empty. Fuse.js and MiniSearch use the first entries
+in the JSON index. Algolia uses the results of an empty query.
 
 Fuse.js is an ES module that the theme fetches with its integrity checked and
 imports from a `blob:` URL, so a site with a strict Content Security Policy
 adds `blob:` to `script-src` for Fuse.js.
 
 A page without a title, or with `include_on_search: false` or `robots:
-noindex`, stays out of the index. `{% include search/local.html %}` adds a
+noindex`, stays out of the local index. This site's Algolia indexing hook
+applies the same rules, and its `files_to_exclude` skips the search page.
+`{% include search/local.html %}` adds a
 search box to any page, such as the 404 page: it lists the first results and
 links to the search page. The `provider` parameter selects the engine, and
 `index` selects the JSON index. To add a standalone search page without

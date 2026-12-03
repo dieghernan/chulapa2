@@ -47,6 +47,7 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await page.getByRole("link", { name: "Search the market" }).click();
   const dialog = page.getByRole("dialog", { name: "Search the market" });
   const input = dialog.getByRole("searchbox");
+  await expect(dialog.getByRole("status")).toHaveText("Suggested results");
   await input.fill("t");
   await expect(dialog.getByRole("list", { name: "Search results" })).toBeHidden();
   await input.fill("tapas");
@@ -54,7 +55,7 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await expect(dialog.getByRole("link", { name: "Search by Algolia" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
   await expect(dialog.getByRole("link", { name: "Unsafe URL" })).toHaveCount(0);
-  expect(searchRequests[0]).toMatchObject({ query: "tapas", hitsPerPage: 8, analytics: false, clickAnalytics: false });
+  expect(searchRequests[1]).toMatchObject({ query: "tapas", hitsPerPage: 8, analytics: false, clickAnalytics: false });
   await dialog.getByRole("link", { name: "See all results" }).click();
   await expect(page).toHaveURL(/\/test\/search\/\?q=tapas$/);
   const results = page.getByRole("list", { name: "Search results" });
@@ -70,7 +71,7 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await expect(results.locator("p a")).toHaveCount(0);
   await expect(results.locator("img")).toHaveAttribute("src", /\/test\/search-algolia\/assets\/img\/kitchen-sink\/harbor\.webp$/);
   await expect(results).not.toContainText("unexpected()");
-  expect(searchRequests[1]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
+  expect(searchRequests[2]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
 
   const article = results.locator("article");
   for (const width of [390, 1280]) {
@@ -85,6 +86,61 @@ test("queries an existing Algolia index through the shared dialog and results pa
     expect(thumbnail.width).toBeLessThanOrEqual(120);
     expect(thumbnail.x - (excerpt.x + excerpt.width)).toBeCloseTo(width === 390 ? 16 : 20, 0);
   }
+});
+
+for (const [site, library] of [[algolia, null], [fuse, "fuse.js"], [minisearch, "minisearch"]]) {
+  test(`shows suggestions before typing with ${site.split("/")[1]}`, async ({ page }) => {
+    const libraries = new Set();
+    const emptyRequests = [];
+    page.on("request", (request) => {
+      const name = new URL(request.url()).pathname.match(/\/npm\/(fuse\.js|minisearch)@/)?.[1];
+      if (name) libraries.add(name);
+    });
+    await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", async (route) => {
+      const data = route.request().postDataJSON();
+      if (!data.query) emptyRequests.push(data);
+      const hits = Array.from({ length: data.query ? 1 : 4 }, (_, index) => ({
+        title: data.query || `Suggestion ${index + 1}`,
+        url: `/test/posts/tapas/#${index}`,
+      }));
+      await route.fulfill({ json: { hits, nbHits: data.query ? 1 : 400 } });
+    });
+    await page.goto(post(site));
+    expect(emptyRequests).toHaveLength(0);
+    await page.getByRole("link", { name: "Search the market" }).click();
+    const dialog = page.getByRole("dialog", { name: "Search the market" });
+    await expect(dialog.getByRole("listitem")).toHaveCount(4);
+    await expect(dialog.getByRole("link", { name: "See all results" })).toHaveCount(0);
+    expect(libraries.size).toBe(0);
+    if (!library) expect(emptyRequests[0]).toMatchObject({ query: "", hitsPerPage: 4, analytics: false });
+    const input = dialog.getByRole("searchbox");
+    await input.fill("tapas");
+    await expect(dialog.getByRole("status")).toHaveText(/^\d+ results?$/);
+    expect([...libraries]).toEqual(library ? [library] : []);
+    await input.clear();
+    await expect(dialog.getByRole("status")).toHaveText("Suggested results");
+    if (!library) expect(emptyRequests).toHaveLength(1);
+
+    await page.goto(`${site}test/search/`);
+    await expect(page.getByRole("list", { name: "Search results" }).getByRole("article")).toHaveCount(4);
+    await expect(page).toHaveURL(/\/test\/search\/$/);
+    await page.goto(`${site}404.html`);
+    const inline = page.locator('[data-mode="inline"]');
+    await expect(inline.getByRole("listitem")).toHaveCount(4);
+  });
+}
+
+test("uses Algolia's official logo colors in light and dark modes", async ({ page }) => {
+  await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", (route) =>
+    route.fulfill({ json: { hits: [], nbHits: 0 } }));
+  await page.goto(`${algolia}test/search/`);
+  const paths = page.getByRole("link", { name: "Search by Algolia" }).locator("path");
+  await page.locator("html").evaluate((root) => { root.dataset.bsTheme = "light"; });
+  await expect(paths.nth(0)).toHaveCSS("fill", "rgb(54, 57, 90)");
+  await expect(paths.nth(1)).toHaveCSS("fill", "rgb(0, 61, 255)");
+  await page.locator("html").evaluate((root) => { root.dataset.bsTheme = "dark"; });
+  await expect(paths.nth(0)).toHaveCSS("fill", "rgb(255, 255, 255)");
+  await expect(paths.nth(1)).toHaveCSS("fill", "rgb(255, 255, 255)");
 });
 
 for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
@@ -197,11 +253,9 @@ test("matches prefixes and typos with MiniSearch", async ({ page }) => {
 });
 
 test("tries the search again after the index fails to load", async ({ page }) => {
-  // The preload on focus and the first search both fail.
-  await page.route("**/assets/search.json", (route) => route.abort(), { times: 2 });
-  await page.goto(`${minisearch}test/search/`);
+  await page.route("**/assets/search.json", (route) => route.abort(), { times: 1 });
+  await page.goto(`${minisearch}test/search/?q=tapas`);
   const box = page.getByRole("searchbox", { name: "Search the market" });
-  await box.fill("tapas");
   await expect(page.getByRole("status")).toHaveText("Search is not available right now.");
   await box.fill("tapas near");
   await expect(page.getByRole("list", { name: "Search results" }).getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
@@ -217,12 +271,9 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
 }
 
 test("tries Fuse.js again after it fails to load", async ({ page }) => {
-  // The preload on focus and the first search both fail; Fuse.js loads on the next try.
-  let blocked = 0;
-  await page.route("**/fuse.js@*/dist/fuse.min.mjs", (route) => (blocked++ < 2 ? route.abort() : route.continue()));
-  await page.goto(`${fuse}test/search/`);
+  await page.route("**/fuse.js@*/dist/fuse.min.mjs", (route) => route.abort(), { times: 1 });
+  await page.goto(`${fuse}test/search/?q=tapas`);
   const box = page.getByRole("searchbox", { name: "Search the market" });
-  await box.fill("tapas");
   await expect(page.getByRole("status")).toHaveText("Search is not available right now.");
   await box.fill("tapas near");
   await expect(page.getByRole("list", { name: "Search results" }).getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
@@ -270,10 +321,12 @@ for (const firstProvider of ["fusejs", "minisearch"]) {
     if (firstProvider === "minisearch") boxesWithCustomIndex.reverse();
     for (const box of boxesWithCustomIndex) {
       await box.getByRole("searchbox", { name: "Search the market" }).fill("tapas");
+      await expect(box.getByRole("status")).toHaveText("1 result");
       await expect(box.getByRole("link", { name: "Tapas from the custom index" })).toBeVisible();
     }
     expect(libraries).toEqual(new Set(["fuse.js", "minisearch"]));
     await localBox.getByRole("searchbox", { name: "Search the market" }).fill("tapas");
+    await expect(localBox.getByRole("status")).toHaveText(/^\d+ results?$/);
     await expect(localBox.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
 
     const ids = await page.locator("main [data-chulapa-search] [id]").evaluateAll((elements) => elements.map((element) => element.id));
