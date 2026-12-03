@@ -1,0 +1,17 @@
+{%- assign ga4_id = site.gtag_id | strip -%}
+{%- assign ga4_prefix = ga4_id | slice: 0, 2 -%}
+{%- if ga4_prefix == 'G-' and ga4_id.size > 2 %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_id | url_encode }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", {{ ga4_id | jsonify | replace: '<', '\u003c' }});
+    </script>
+{%- endif %}
+{%- assign goatcounter_endpoint = site.goatcounter | strip -%}
+{%- assign goatcounter_scheme = goatcounter_endpoint | slice: 0, 8 -%}
+{%- assign goatcounter_host = goatcounter_endpoint | split: '/' | slice: 2 | first -%}
+{%- if jekyll.environment == 'production' and goatcounter_scheme == 'https://' and goatcounter_host and goatcounter_host != empty %}
+    <script async src="https://gc.zgo.at/count.js" data-goatcounter="{{ goatcounter_endpoint | escape }}"></script>
+{%- endif -%}

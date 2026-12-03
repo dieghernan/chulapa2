@@ -190,6 +190,13 @@ declare a more specific trail, even when the layout hides breadcrumbs.
 Video includes with complete metadata emit `VideoObject`. Use the video's
 own thumbnail and publication date. See the [video metadata reference](configuration.md#embedded-video).
 
+## Analytics
+
+Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
+Replace any Universal Analytics `analytics_id` with a GA4 measurement ID
+under `gtag_id` if you still need Google Analytics. See the
+[analytics settings](configuration.md#analytics).
+
 ## Build with GitHub Actions
 
 chulapa2 needs Jekyll 4 and does not build in the legacy GitHub Pages

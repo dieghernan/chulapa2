@@ -13,7 +13,7 @@ const url = `http://127.0.0.1:${port}`;
 const urlConfig = join(mkdtempSync(join(tmpdir(), "chulapa2-test-")), "url.yml");
 writeFileSync(urlConfig, `url: "${url}"\n`);
 
-// [extra config files, baseurl suffix, extra flags]
+// [extra config files, baseurl suffix, extra flags, Jekyll environment]
 const builds = [
   [[], "", ["--drafts", "--unpublished"]],
   [["test/_themed.yml"], "/test/themed", ["--unpublished"]],
@@ -32,6 +32,8 @@ const builds = [
   [["test/_primary.yml", "test/_dual.yml", "test/_search.yml"], "/test/search-fuse", ["--unpublished"]],
   [["test/_search.yml", "test/_minisearch.yml"], "/test/search-minisearch", ["--unpublished"]],
   [["test/_search.yml", "test/_algolia.yml"], "/test/search-algolia", ["--unpublished"]],
+  [["test/_analytics-ga4.yml"], "/test/analytics-ga4", ["--unpublished"], "development"],
+  [["test/_analytics-goatcounter.yml"], "/test/analytics-goatcounter", ["--unpublished"], "production"],
 ];
 
 const shell = process.platform === "win32";
@@ -39,10 +41,11 @@ const run = (args, env = process.env) => execFileSync("bundle", args, { stdio: "
 
 // Each build uses a different configuration, which clears Jekyll's disk cache
 // anyway, so skip it.
-for (const [configs, path, flags] of builds) {
+for (const [configs, path, flags, environment] of builds) {
   const config = ["_config.yml", "test/_config.yml", ...configs, urlConfig].join(",");
+  const env = environment ? { ...process.env, JEKYLL_ENV: environment } : process.env;
   run(["exec", "jekyll", "build", "--config", config, ...flags, "--disable-disk-cache",
-    "--baseurl", `/chulapa2${path}`, "--destination", `${site}${path}`]);
+    "--baseurl", `/chulapa2${path}`, "--destination", `${site}${path}`], env);
 }
 run(["exec", "ruby", "scripts/build-skin-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });
 run(["exec", "ruby", "scripts/build-hook-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });

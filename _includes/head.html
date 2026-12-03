@@ -59,6 +59,7 @@
     {%- if custom_head_before_css != '' %}
     {{ custom_head_before_css }}
     {%- endif %}
+    {%- include snippets/head-analytics.html %}
     <link rel="stylesheet" href="{{ bootstrap_dist }}/css/bootstrap.min.css"
           integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     {%- if load_icons %}
