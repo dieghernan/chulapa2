@@ -28,8 +28,14 @@ test("queries an existing Algolia index through the shared dialog and results pa
             title: "Tapas near the markets", url: "/test/posts/tapas/",
             html: "<p>Small dishes by the market.</p>", og_image: "./assets/img/kitchen-sink/harbor.webp",
             _highlightResult: {
-              title: { value: "<mark>Tapas</mark> near the markets" },
-              html: { value: "<p><mark>Tapas</mark> &amp; small dishes.</p><script>unexpected()</script>" },
+              title: {
+                value: '<mark>Tapas</mark> <em>near</em> the <code onclick="unexpected()">markets</code>',
+              },
+              html: {
+                value: '<p><strong><mark>Tapas</mark></strong> &amp; <em>small dishes</em> from ' +
+                  '<span class="chulapa unwanted">Chulapa</span>. <a href="/elsewhere/">Local recipes</a>. ' +
+                  "A longer description of the market. ".repeat(6) + "</p><script>unexpected()</script>",
+              },
             },
           },
           { title: "Unsafe URL", url: "javascript:alert(1)" },
@@ -53,6 +59,15 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await expect(page).toHaveURL(/\/test\/search\/\?q=tapas$/);
   const results = page.getByRole("list", { name: "Search results" });
   await expect(results.locator("mark")).toHaveText(["Tapas", "Tapas"]);
+  await expect(results.locator("h2 code")).toHaveText("markets");
+  await expect(results.locator("h2 code[onclick]")).toHaveCount(0);
+  await expect(results.locator("h2 em")).toHaveText("near");
+  await expect(results.locator("p strong mark")).toHaveText("Tapas");
+  await expect(results.locator("p em")).toHaveText("small dishes");
+  await expect(results.locator("p span.chulapa")).toHaveClass("chulapa");
+  await expect(results.locator("p")).toContainText("Local recipes");
+  await expect(results.locator("p")).toHaveText(/…$/);
+  await expect(results.locator("p a")).toHaveCount(0);
   await expect(results.locator("img")).toHaveAttribute("src", /\/test\/search-algolia\/assets\/img\/kitchen-sink\/harbor\.webp$/);
   await expect(results).not.toContainText("unexpected()");
   expect(searchRequests[1]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
@@ -68,7 +83,7 @@ test("queries an existing Algolia index through the shared dialog and results pa
     expect(thumbnail.y).toBeCloseTo(excerpt.y, 0);
     expect(thumbnail.width / thumbnail.height).toBeCloseTo(1.5, 1);
     expect(thumbnail.width).toBeLessThanOrEqual(120);
-    expect(thumbnail.x).toBeGreaterThan(excerpt.x + excerpt.width);
+    expect(thumbnail.x - (excerpt.x + excerpt.width)).toBeCloseTo(width === 390 ? 16 : 20, 0);
   }
 });
 

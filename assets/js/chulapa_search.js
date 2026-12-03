@@ -23,18 +23,34 @@ function mark(text, ranges = []) {
   return html + escapeHtml(text.slice(at));
 }
 
+// Render a slice using the original text offsets for highlights and inline tags.
+function resultText(text, ranges = [], formats = [], start = 0, end = text.length) {
+  const segment = (from, to) => mark(text.slice(from, to), ranges
+    .filter(([left, right]) => right > from && left < to)
+    .map(([left, right]) => [Math.max(left, from) - from, Math.min(right, to) - from]));
+  let html = "";
+  let cursor = start;
+  for (const { from, to, tags } of formats) {
+    if (to <= start || from >= end) continue;
+    const first = Math.max(start, from);
+    const last = Math.min(end, to);
+    html += segment(cursor, first);
+    html += tags.reduceRight((value, [open, close]) => open + value + close, segment(first, last));
+    cursor = last;
+  }
+  return html + segment(cursor, end);
+}
+
 // A stretch of text around the first match, cut at word boundaries.
-function snippet(text, ranges = [], size = 180) {
-  if (text.length <= size) return mark(text, ranges);
+function snippet(text, ranges = [], formats = []) {
+  const size = 180;
+  if (text.length <= size) return resultText(text, ranges, formats);
   const first = ranges.length > 0 ? Math.min(...ranges.map(([start]) => start)) : 0;
   let start = Math.max(0, first - Math.round(size / 3));
   if (start > 0) start = text.indexOf(" ", start) + 1 || start;
   let end = Math.min(text.length, start + size);
   if (end < text.length) end = text.lastIndexOf(" ", end) > start ? text.lastIndexOf(" ", end) : end;
-  const shifted = ranges
-    .filter(([from, to]) => to > start && from < end)
-    .map(([from, to]) => [Math.max(from, start) - start, Math.min(to, end) - start]);
-  return `${start > 0 ? "… " : ""}${mark(text.slice(start, end), shifted)}${end < text.length ? " …" : ""}`;
+  return `${start > 0 ? "… " : ""}${resultText(text, ranges, formats, start, end)}${end < text.length ? " …" : ""}`;
 }
 
 // Both engines weigh the fields alike: the title first, then tags and
@@ -154,7 +170,10 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
+const algoliaInlineTags = new Set(["code", "em", "strong"]);
+
 function algoliaText(html) {
+  // Read HTML in an inert template. The renderer emits only the allowed tags.
   const fragment = document.createElement("template");
   fragment.innerHTML = typeof html === "string" ? html : "";
   fragment.content.querySelectorAll("script, style").forEach((node) => node.remove());
@@ -164,11 +183,23 @@ function algoliaText(html) {
   const textNodes = document.createTreeWalker(fragment.content, NodeFilter.SHOW_TEXT);
   let text = "";
   const ranges = [];
+  const formats = [];
   for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
-    if (node.parentElement?.closest("mark")) ranges.push([text.length, text.length + node.length]);
+    const from = text.length;
+    const to = from + node.length;
+    if (node.parentElement?.closest("mark")) ranges.push([from, to]);
+    const tags = [];
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      const tag = parent.localName;
+      if (algoliaInlineTags.has(tag)) tags.unshift([`<${tag}>`, `</${tag}>`]);
+      else if (tag === "span" && parent.classList.contains("chulapa")) {
+        tags.unshift(['<span class="chulapa">', "</span>"]);
+      }
+    }
+    if (tags.length > 0) formats.push({ from, to, tags });
     text += node.data;
   }
-  return { text, ranges };
+  return { text, ranges, formats };
 }
 
 function algoliaUrl(value, root) {
@@ -213,15 +244,16 @@ async function searchAlgolia(box, query, limit) {
     if (!url) return [];
     const item = { url, img: algoliaUrl(hit.social_image || hit.og_image || hit.header_image || hit.header_img, root) };
     const ranges = {};
+    const formats = {};
     for (const field of ["title", "subtitle", "excerpt", "content"]) {
       const source = field === "content" && hit.html ? "html"
         : field === "excerpt" && !hit.excerpt ? (hit.excerpt_text ? "excerpt_text" : "excerpt_html")
         : field;
       const highlighted = hit._highlightResult?.[source]?.value ?? hit[source];
-      ({ text: item[field], ranges: ranges[field] } = algoliaText(highlighted));
+      ({ text: item[field], ranges: ranges[field], formats: formats[field] } = algoliaText(highlighted));
     }
     if (!item.title.trim()) item.title = url;
-    return [{ item, ranges }];
+    return [{ item, ranges, formats }];
   });
   return { results, total: nbHits };
 }
@@ -257,13 +289,13 @@ function render(box, query, results, total = results.length) {
   const all = box.querySelector(".chulapa-search-all");
   // The dialog and inline boxes show the first results; the search page shows them all.
   const limit = resultLimit(box);
-  list.replaceChildren(...results.slice(0, limit).map(({ item, ranges }) => {
+  list.replaceChildren(...results.slice(0, limit).map(({ item, ranges, formats = {} }) => {
     const entry = document.createElement("li");
     // The text where the query matched, or the subtitle or excerpt.
     const field = ["content", "subtitle", "excerpt"].find((name) => ranges[name]?.length && item[name])
       ?? ["subtitle", "excerpt", "content"].find((name) => item[name]);
-    const text = field ? snippet(item[field], ranges[field]) : "";
-    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${mark(item.title, ranges.title)}</a>`;
+    const text = field ? snippet(item[field], ranges[field], formats[field]) : "";
+    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${resultText(item.title, ranges.title, formats.title)}</a>`;
     if (box.dataset.mode !== "page") {
       entry.innerHTML = title + (text ? `<p class="small fg-2 mb-0 mt-1">${text}</p>` : "");
       return entry;
@@ -272,7 +304,7 @@ function render(box, query, results, total = results.length) {
     const image = item.img
       ? `<img class="chulapa-search-img flex-shrink-0 ms-auto rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">`
       : "";
-    const details = excerpt || image ? `<div class="d-flex gap-4 align-items-start mt-5">${excerpt}${image}</div>` : "";
+    const details = excerpt || image ? `<div class="d-flex gap-5 md:gap-6 align-items-start mt-5">${excerpt}${image}</div>` : "";
     entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
