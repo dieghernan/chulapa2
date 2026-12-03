@@ -2,14 +2,40 @@
   Public include kept from chulapa: a masonry gallery in CSS columns.
   {% include snippets/masonry.html internal="gallery" %}
   {% include snippets/masonry.html external="https://…/a.jpg, https://…/b.jpg" %}
-  See snippets/gallery-images.html for the parameters. photoswipe waits for
-  the optional behaviors audit and has no effect yet.
+  Pass photoswipe=true to open linked images in an opt-in PhotoSwipe gallery.
+  See snippets/gallery-images.html for the image parameters.
 {%- endcomment -%}
 {%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
 {%- if gallery_images -%}
-<div class="chulapa-masonry my-5">
+<div
+  class="chulapa-masonry my-5"
+{%- if include.photoswipe == true %}
+  data-photoswipe-gallery="masonry"
+{%- endif %}
+>
   {%- for image in gallery_images %}
-  <img class="d-block w-100 rounded-5" src="{{ image | absolute_url | escape }}" alt="{{ include.image_alts[image] | escape }}" loading="lazy">
+  {%- assign image_alt = include.image_alts[image] | default: '' -%}
+  {%- if include.photoswipe == true %}
+  <a
+    class="chulapa-photoswipe-item d-block"
+    href="{{ image | absolute_url | escape }}"
+    aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
+  >
+    <img
+      class="d-block w-100 rounded-5"
+      src="{{ image | absolute_url | escape }}"
+      alt="{{ image_alt | escape }}"
+      loading="lazy"
+    >
+  </a>
+  {%- else %}
+  <img
+    class="d-block w-100 rounded-5"
+    src="{{ image | absolute_url | escape }}"
+    alt="{{ include.image_alts[image] | escape }}"
+    loading="lazy"
+  >
+  {%- endif %}
   {%- endfor %}
 </div>
 {%- endif -%}

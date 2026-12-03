@@ -5,18 +5,56 @@
   {% include snippets/carousel.html internal="gallery" controls=true indicators=true %}
   It plays every interval milliseconds (default 5000) and always shows a
   play and pause button; controls adds previous and next, and indicators a
-  button per image. See snippets/gallery-images.html for the image
-  parameters. photoswipe waits for the optional behaviors audit.
+  button per image. Pass photoswipe=true to open linked images in an opt-in
+  PhotoSwipe gallery. See snippets/gallery-images.html for the image
+  parameters.
 {%- endcomment -%}
 {%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
 {%- if gallery_images -%}
   {%- assign carousel_interval = include.interval | default: 5000 -%}
   {%- assign carousel_id = gallery_images | join: '' | size | prepend: 'chulapa-carousel-' -%}
-<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="{{ carousel_id }}" role="region" aria-roledescription="carousel" aria-label="{{ include.label | default: 'Images' | escape }}" data-bs-autoplay="true" data-bs-interval="{{ carousel_interval }}">
+<div
+  class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5"
+  id="{{ carousel_id }}"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="{{ include.label | default: 'Images' | escape }}"
+  data-bs-autoplay="true"
+  data-bs-interval="{{ carousel_interval }}"
+{%- if include.photoswipe == true %}
+  data-photoswipe-gallery="carousel"
+{%- endif %}
+>
   <div class="carousel-inner">
     {%- for image in gallery_images %}
-    <div class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="Image {{ forloop.index }} of {{ forloop.length }}">
-      <img class="d-block object-fit-cover rounded-5" src="{{ image | absolute_url | escape }}" alt="{{ include.image_alts[image] | escape }}" loading="lazy">
+    {%- assign image_alt = include.image_alts[image] | default: '' -%}
+    <div
+      class="carousel-item{% if forloop.first %} active{% endif %}"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="Image {{ forloop.index }} of {{ forloop.length }}"
+    >
+      {%- if include.photoswipe == true %}
+      <a
+        class="chulapa-photoswipe-item d-block"
+        href="{{ image | absolute_url | escape }}"
+        aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
+      >
+        <img
+          class="d-block object-fit-cover rounded-5"
+          src="{{ image | absolute_url | escape }}"
+          alt="{{ image_alt | escape }}"
+          loading="lazy"
+        >
+      </a>
+      {%- else %}
+      <img
+        class="d-block object-fit-cover rounded-5"
+        src="{{ image | absolute_url | escape }}"
+        alt="{{ include.image_alts[image] | escape }}"
+        loading="lazy"
+      >
+      {%- endif %}
     </div>
     {%- endfor %}
   </div>

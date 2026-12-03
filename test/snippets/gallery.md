@@ -6,12 +6,14 @@ header_type: base
 permalink: /test/snippets/gallery/
 published: false
 gallery_alts:
+  /test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg: A nighttime view of Madrid
   /test/_fixtures/gallery/pelayo-arbues-JtvlCing_GU-unsplash.jpg: A view of Madrid
 ---
 
 Photos from the [chulapa2 collection on Unsplash](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2).
 The external images load from the Unsplash CDN, and the internal ones are
-the fixtures under `test/_fixtures`.
+the fixtures under `test/_fixtures`. The internal galleries opt into
+PhotoSwipe; the external galleries remain ordinary images.
 
 ## Masonry, external
 
@@ -19,7 +21,7 @@ the fixtures under `test/_fixtures`.
 
 ## Masonry, internal
 
-{% include snippets/masonry.html internal="madrid" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true %}
+{% include snippets/masonry.html internal="madrid" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
 
 ## Carousel, external
 
@@ -27,4 +29,4 @@ the fixtures under `test/_fixtures`.
 
 ## Carousel, internal
 
-{% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Madrid gallery" index_sort="basename" index_sort_asc=true controls=true interval=4000 %}
+{% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Madrid gallery" index_sort="basename" index_sort_asc=true controls=true indicators=true interval=60000 photoswipe=true %}

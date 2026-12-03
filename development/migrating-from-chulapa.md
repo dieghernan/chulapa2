@@ -165,8 +165,11 @@ These settings and front matter keys behave as in chulapa:
   empty alternative for decorative images. Give each carousel a distinct
   accessible name with `label`. The carousel uses Bootstrap's own, with images at a shared
   height and their own width, the active one centered. It plays on load and always
-  shows a play and pause button below the images. `photoswipe` has no
-  effect until the optional behaviors audit.
+  shows a play and pause button below the images. Pass `photoswipe=true` to
+  either include to make its images open in a grouped PhotoSwipe viewer.
+  Images remain linked to their original files without JavaScript. PhotoSwipe
+  and its stylesheet load from jsDelivr only after an opted-in image is opened;
+  sites with a Content Security Policy must allow that CDN.
 
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.

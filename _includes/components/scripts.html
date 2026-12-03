@@ -7,6 +7,9 @@
     {%- if content contains 'data-bs-ends="stop"' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains 'data-photoswipe-gallery="' %}
+    <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="chulapa-sidetoc"' %}
     <script type="module" src="{{ '/assets/js/sidetoc.js' | absolute_url }}"></script>
     {%- endif %}

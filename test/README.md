@@ -54,13 +54,13 @@ changing sources or configuration.
 | [Code blocks](http://127.0.0.1:4173/chulapa2/test/snippets/code/) | The copy button on highlighted, plain and line-numbered code, and a long line that scrolls inside its block. |
 | [Media snippets](http://127.0.0.1:4173/chulapa2/test/snippets/media/) | Video players for each provider and file, Spotify players and incomplete embeds. |
 | [Date snippets](http://127.0.0.1:4173/chulapa2/test/snippets/dates/) | `datetranslate` keeping the case of English and untranslated dates, and German capitals. |
-| [Gallery snippets](http://127.0.0.1:4173/chulapa2/test/snippets/gallery/) | Masonry and carousel from external Unsplash photos and internal fixtures, with light and dark images. |
+| [Gallery snippets](http://127.0.0.1:4173/chulapa2/test/snippets/gallery/) | Masonry and carousel from external Unsplash photos and internal fixtures, with opt-in PhotoSwipe and keyboard/focus behavior. |
 | [Custom hooks](http://127.0.0.1:4173/chulapa2/test/hooks/test/markdown/) | The three HTML hooks and a Dart Sass `custom.scss` from `test/_hooks`. |
 | [Long navbar menu](http://127.0.0.1:4173/chulapa2/test/navbar-overflow/test/article/toc/) | Trailing items move into the More menu on the expanded navbar. |
 | [Archive](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/archive/), [undated notes](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/archive-undated/) and [note tags](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/notes-tags/) | A second collection from `test/_notes`, and an undated note that Jekyll dates with the build time: no date shown, and listed last. |
 | [Search with Fuse.js](http://127.0.0.1:4173/chulapa2/test/search-fuse/test/search/?q=tapas) and [with MiniSearch](http://127.0.0.1:4173/chulapa2/test/search-minisearch/test/search/?q=tapas) | The navbar dialog and the search page from `test/_search.yml` and `test/_minisearch.yml`, with a page left out by `include_on_search: false`. |
 | [Blog index](http://127.0.0.1:4173/chulapa2/test/blog/) and [404 page](http://127.0.0.1:4173/chulapa2/test/missing/) | chulapa's pagination with `paginator_maxnum`, and the closest-page suggestion from the `sitemap.xml` that jekyll-sitemap writes. |
-| [Chulapa components sink](http://127.0.0.1:4173/chulapa2/test/skins/focal/test/article/sink/) | Every rebuilt Chulapa component in each skin, audited for contrast in all states. |
+| [Chulapa components sink](http://127.0.0.1:4173/chulapa2/test/skins/focal/test/article/sink/) | Every rebuilt Chulapa component, including opt-in PhotoSwipe galleries, in each skin, audited for contrast in all states. |
 
 Use the [Unsplash Madrid collection](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2)
 or the [Pexels Madrid collection](https://www.pexels.com/es-es/collections/chulapa2-56djped/)
