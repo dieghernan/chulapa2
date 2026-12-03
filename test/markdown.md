@@ -24,6 +24,10 @@ This callout contains more than one block.
 - Second item
 </div>
 
+The `jekyll-algolia` plugin is deprecated and no longer maintained by Algolia.
+Its archived documentation remains available upstream.
+{: .alert .theme-warning .d-block .p-3}
+
 | Format | Output |
 | --- | --- |
 | Markdown | HTML |

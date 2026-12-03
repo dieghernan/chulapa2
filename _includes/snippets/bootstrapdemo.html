@@ -240,7 +240,7 @@ end
       {% for role in roles %}
       <section class="col-12 md:col-6" aria-labelledby="sample-{{ role }}">
         <h{{ kitchen_sample_level }} class="fs-md no_toc" id="sample-{{ role }}">{{ role | capitalize }}</h{{ kitchen_sample_level }}>
-        <p class="alert theme-{{ role }}">{{ role | capitalize }} alert</p>
+        <p class="alert theme-{{ role }} d-block">{{ role | capitalize }} alert</p>
         <div class="d-flex flex-wrap gap-2">
           <button type="button" class="btn-solid theme-{{ role }}">{{ role | capitalize }} button</button>
           <button type="button" class="btn-outline theme-{{ role }}">{{ role | capitalize }} outline</button>
