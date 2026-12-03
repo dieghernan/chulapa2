@@ -30,7 +30,6 @@ main {
 
 /* Giscus renders in a separate document, so map its roles to the skin tokens. */
 main {
-  color-scheme: light;
   font-family: var(--bs-body-font-family, system-ui), sans-serif;
   --bs-bg-body: Canvas;
   --bs-fg-body: CanvasText;
@@ -40,7 +39,10 @@ main {
   --bs-primary-bg: Highlight;
   --bs-primary-contrast: HighlightText;
   --bs-link-color: LinkText;
+}
 
+html main {
+  color-scheme: light;
   --color-fg-default: var(--bs-fg-body);
   --color-fg-muted: var(--bs-fg-2, color-mix(in srgb, var(--bs-fg-body) 75%, var(--bs-bg-body)));
   --color-fg-subtle: var(--color-fg-muted);
@@ -69,7 +71,7 @@ main {
 }
 
 @media (prefers-color-scheme: dark) {
-  main {
+  html main {
     color-scheme: dark;
   }
 }
