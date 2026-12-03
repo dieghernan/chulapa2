@@ -1,0 +1,6 @@
+search:
+  provider: algolia
+algolia:
+  application_id: fixture
+  index_name: test records
+  search_only_api_key: search-only-fixture-key

@@ -1,6 +1,6 @@
 // The site search (issue #55): the navbar dialog and the search layout share
-// one index (assets/search.json) and one interface. The first use loads the
-// index and the engine named by search.provider, Fuse.js or MiniSearch. Each engine
+// one interface. Fuse.js and MiniSearch load the local index on first use.
+// Algolia queries the site's existing index. Each engine
 // adapter returns the documents and, when the engine reports them, where the
 // query matched, which the results mark. Ctrl+K or Cmd+K opens the dialog.
 
@@ -154,7 +154,79 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
-// Boxes using the same provider and index share a load. A failed load is
+function algoliaText(html) {
+  const fragment = document.createElement("template");
+  fragment.innerHTML = typeof html === "string" ? html : "";
+  fragment.content.querySelectorAll("script, style").forEach((node) => node.remove());
+  fragment.content.querySelectorAll("br, p, li, pre, div, h2, h3, h4").forEach((node) => {
+    node.after(" ");
+  });
+  const textNodes = document.createTreeWalker(fragment.content, NodeFilter.SHOW_TEXT);
+  let text = "";
+  const ranges = [];
+  for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
+    if (node.parentElement?.closest("mark")) ranges.push([text.length, text.length + node.length]);
+    text += node.data;
+  }
+  return { text, ranges };
+}
+
+function algoliaUrl(value, root) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const path = value.trim();
+  try {
+    const alreadyBased = root.pathname !== "/" && path.startsWith(root.pathname);
+    const reference = alreadyBased || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path)
+      ? path
+      : path.replace(/^\.?\/+/, "");
+    const url = new URL(reference, root);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+async function searchAlgolia(box, query, limit) {
+  const { app: algoliaApp, index: algoliaIndex, searchKey: algoliaKey, siteRoot } = box.dataset;
+  if (!algoliaApp || !/^[a-z\d]+$/i.test(algoliaApp)) throw new Error("Invalid Algolia application ID");
+  const response = await fetch(`https://${algoliaApp}-dsn.algolia.net/1/indexes/${encodeURIComponent(algoliaIndex)}/query`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Algolia-Application-Id": algoliaApp,
+      "X-Algolia-API-Key": algoliaKey,
+    },
+    body: JSON.stringify({
+      query,
+      hitsPerPage: limit,
+      analytics: false,
+      clickAnalytics: false,
+      highlightPreTag: "<mark>",
+      highlightPostTag: "</mark>",
+    }),
+  });
+  if (!response.ok) throw new Error(`Algolia search: ${response.status}`);
+  const { hits, nbHits } = await response.json();
+  const root = new URL(siteRoot, window.location.href);
+  const results = hits.flatMap((hit) => {
+    const url = algoliaUrl(hit.url, root);
+    if (!url) return [];
+    const item = { url, img: algoliaUrl(hit.social_image || hit.og_image || hit.header_image || hit.header_img, root) };
+    const ranges = {};
+    for (const field of ["title", "subtitle", "excerpt", "content"]) {
+      const source = field === "content" && hit.html ? "html"
+        : field === "excerpt" && !hit.excerpt ? (hit.excerpt_text ? "excerpt_text" : "excerpt_html")
+        : field;
+      const highlighted = hit._highlightResult?.[source]?.value ?? hit[source];
+      ({ text: item[field], ranges: ranges[field] } = algoliaText(highlighted));
+    }
+    if (!item.title.trim()) item.title = url;
+    return [{ item, ranges }];
+  });
+  return { results, total: nbHits };
+}
+
+// Boxes using the same local provider and index share a load. A failed load is
 // forgotten, so the next keystroke tries again.
 const engines = new Map();
 function loadEngine(box) {
@@ -177,12 +249,14 @@ function loadEngine(box) {
   return loading;
 }
 
-function render(box, query, results) {
+const resultLimit = (box) => box.dataset.mode === "page" ? 50 : 8;
+
+function render(box, query, results, total = results.length) {
   const list = box.querySelector(".chulapa-search-results");
   const status = box.querySelector("[role=status]");
   const all = box.querySelector(".chulapa-search-all");
   // The dialog and inline boxes show the first results; the search page shows them all.
-  const limit = box.dataset.mode === "page" ? 50 : 8;
+  const limit = resultLimit(box);
   list.replaceChildren(...results.slice(0, limit).map(({ item, ranges }) => {
     const entry = document.createElement("li");
     // The text where the query matched, or the subtitle or excerpt.
@@ -204,22 +278,27 @@ function render(box, query, results) {
   }));
   if (!query) status.textContent = "";
   else if (results.length === 0) status.textContent = `No results for “${query}”`;
-  else status.textContent = results.length === 1 ? "1 result" : `${results.length} results`;
+  else status.textContent = total === 1 ? "1 result" : `${total} results`;
   if (all) {
     const link = all.querySelector("a");
     const target = new URL(link.href);
     target.search = new URLSearchParams({ q: query }).toString();
     link.href = target.href;
-    all.hidden = results.length <= limit;
+    all.hidden = total <= limit;
   }
 }
 
 for (const box of boxes) {
   const input = box.querySelector("input[type=search]");
   const status = box.querySelector("[role=status]");
+  const isAlgolia = box.dataset.chulapaSearch === "algolia";
   let timer = 0;
+  let latestRun = 0;
   const run = async () => {
-    const query = input.value.trim();
+    const runId = ++latestRun;
+    const typed = input.value;
+    const query = typed.trim();
+    const isCurrent = () => runId === latestRun && typed === input.value;
     if (box.dataset.mode === "page") {
       const address = new URL(window.location.href);
       if (query) address.searchParams.set("q", query);
@@ -232,15 +311,24 @@ for (const box of boxes) {
       return;
     }
     try {
-      const search = await loadEngine(box);
-      // The engine gets the text as typed: a trailing space ends the last word.
-      if (input.value.trim() === query) render(box, query, search(input.value));
+      if (isAlgolia) {
+        const { results, total } = await searchAlgolia(box, query, resultLimit(box));
+        if (isCurrent()) render(box, query, results, total);
+      } else {
+        const search = await loadEngine(box);
+        // A trailing space ends the last word for local search.
+        if (isCurrent()) render(box, query, search(typed));
+      }
     } catch (error) {
-      status.textContent = "Search is not available right now.";
+      if (isCurrent()) {
+        status.textContent = "Search is not available right now.";
+      }
       console.error(error);
     }
   };
-  input.addEventListener("focus", () => loadEngine(box).catch(() => {}), { once: true });
+  if (!isAlgolia) {
+    input.addEventListener("focus", () => loadEngine(box).catch(() => {}), { once: true });
+  }
   input.addEventListener("input", () => {
     clearTimeout(timer);
     timer = setTimeout(run, 150);

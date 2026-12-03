@@ -1,0 +1,6 @@
+{%- comment -%} Public include kept at Chulapa's path. {%- endcomment -%}
+{%- include snippets/search-options.html -%}
+{%- if search_algolia_ready -%}
+{%- assign search_include_mode = include.mode | default: 'page' -%}
+{%- include search/local.html mode=search_include_mode provider='algolia' -%}
+{%- endif -%}

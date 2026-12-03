@@ -5,10 +5,58 @@ import { readContrast } from "./contrast.mjs";
 // The site search (issue #55), built with Fuse.js in dual mode and with MiniSearch.
 const fuse = "test/search-fuse/";
 const minisearch = "test/search-minisearch/";
+const algolia = "test/search-algolia/";
 const post = (site) => `${site}test/posts/tapas/`;
 
 // Links animate their color on hover; read the final one.
 test.use({ reducedMotion: "reduce" });
+
+test("queries an existing Algolia index through the shared dialog and results page", async ({ page }) => {
+  const searchRequests = [];
+  await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", async (route) => {
+    const request = route.request();
+    expect(request.method()).toBe("POST");
+    expect(request.headers()["x-algolia-api-key"]).toBe("search-only-fixture-key");
+    const data = request.postDataJSON();
+    searchRequests.push(data);
+    await route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        nbHits: 9,
+        hits: [
+          {
+            title: "Tapas near the markets", url: "/test/posts/tapas/",
+            html: "<p>Small dishes by the market.</p>", og_image: "./assets/img/kitchen-sink/harbor.webp",
+            _highlightResult: {
+              title: { value: "<mark>Tapas</mark> near the markets" },
+              html: { value: "<p><mark>Tapas</mark> &amp; small dishes.</p><script>unexpected()</script>" },
+            },
+          },
+          { title: "Unsafe URL", url: "javascript:alert(1)" },
+        ],
+      },
+    });
+  });
+  await page.goto(post(algolia));
+  await page.getByRole("link", { name: "Search the market" }).click();
+  const dialog = page.getByRole("dialog", { name: "Search the market" });
+  const input = dialog.getByRole("searchbox");
+  await input.fill("t");
+  await expect(dialog.getByRole("list", { name: "Search results" })).toBeHidden();
+  await input.fill("tapas");
+  await expect(dialog.getByRole("status")).toHaveText("9 results");
+  await expect(dialog.getByRole("link", { name: "Search by Algolia" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Unsafe URL" })).toHaveCount(0);
+  expect(searchRequests[0]).toMatchObject({ query: "tapas", hitsPerPage: 8, analytics: false, clickAnalytics: false });
+  await dialog.getByRole("link", { name: "See all results" }).click();
+  await expect(page).toHaveURL(/\/test\/search\/\?q=tapas$/);
+  const results = page.getByRole("list", { name: "Search results" });
+  await expect(results.locator("mark")).toHaveText(["Tapas", "Tapas"]);
+  await expect(results.locator("img")).toHaveAttribute("src", /\/test\/search-algolia\/assets\/img\/kitchen-sink\/harbor\.webp$/);
+  await expect(results).not.toContainText("unexpected()");
+  expect(searchRequests[1]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
+});
 
 for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
   test(`searches the site from the navbar dialog with ${engine}`, async ({ page }) => {

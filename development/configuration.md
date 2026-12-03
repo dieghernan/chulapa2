@@ -106,11 +106,19 @@ page. Create a page with `layout: search` at `search.landing_page`. It reads
 
 | Key | Default | Effect | Status |
 | --- | --- | --- | --- |
-| `search.provider` | | `minisearch` (recommended) or `fusejs` turns the search on. Both require every word, match the word being typed as a prefix or allow typos, and ignore accents. MiniSearch uses an index that suits larger sites; Fuse.js compares every page and tolerates typos more. `algolia`, `google` and `simplesearch` are not available yet. | Extended |
+| `search.provider` | | `minisearch` (recommended), `fusejs` or `algolia` turns the search on. MiniSearch and Fuse.js require every word, match the word being typed as a prefix or allow typos, and ignore accents. Algolia queries an existing hosted index. | Extended |
 | `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. | chulapa |
 | `search.landing_page` | `/search` | Path of the search page. | chulapa |
 | `search.maxwords` | `30` | Words of each page's text in the index, for either provider. Titles, subtitles, excerpts, tags and categories are always indexed. | chulapa |
-| `search.show_attrib` | `true` | `false` hides "Powered by MiniSearch" or "Powered by Fuse.js". | chulapa |
+| `search.show_attrib` | `true` | `false` hides the search provider attribution. | chulapa |
+| `search.algolia_logo` | `true` | `false` hides Algolia's logo. Check your plan's attribution requirements before hiding it. | chulapa |
+
+With `search.provider: algolia`, set `algolia.application_id`,
+`algolia.index_name` and `algolia.search_only_api_key`. The user interface
+reads the existing Chulapa records, including their titles, HTML snippets
+and images. Keep `files_to_exclude`, `extensions_to_index`,
+`nodes_to_index` and `settings` in the indexing project's configuration if
+it uses them. chulapa2 makes search requests to the configured index.
 
 Fuse.js is an ES module that the theme fetches with its integrity checked and
 imports from a `blob:` URL, so a site with a strict Content Security Policy

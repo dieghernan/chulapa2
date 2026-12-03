@@ -7,7 +7,7 @@ sitemap: false
   Both providers use search.maxwords. Without search, the index is empty.
 {%- endcomment -%}
 {%- include snippets/search-options.html -%}
-{%- if search_provider != '' -%}
+{%- if search_provider == 'fusejs' or search_provider == 'minisearch' -%}
 {%- include search/documents.json maxwords=site.search.maxwords -%}
 {%- else -%}
 []

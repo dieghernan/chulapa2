@@ -1,7 +1,7 @@
 {%- comment -%}
   The site search (issue #55), from chulapa's search options:
     search:
-      provider: minisearch  # or fusejs
+      provider: minisearch  # or fusejs or algolia
       label: Search         # the navbar icon's name and the field's placeholder
       landing_page: /search
       maxwords: 30          # words of each document's text in the index
@@ -11,7 +11,16 @@
   jsDelivr at a fixed version, checked with SRI.
 {%- endcomment -%}
 {%- assign search_provider = site.search.provider | default: '' | strip | downcase -%}
-{%- unless search_provider == 'fusejs' or search_provider == 'minisearch' -%}{%- assign search_provider = '' -%}{%- endunless -%}
+{%- assign search_algolia_app = site.algolia.application_id | strip -%}
+{%- assign search_algolia_index = site.algolia.index_name | strip -%}
+{%- assign search_algolia_key = site.algolia.search_only_api_key | strip -%}
+{%- assign search_algolia_ready = false -%}
+{%- if search_algolia_app != empty and search_algolia_index != empty and search_algolia_key != empty -%}
+  {%- assign search_algolia_ready = true -%}
+{%- endif -%}
+{%- unless search_provider == 'fusejs' or search_provider == 'minisearch' or search_provider == 'algolia' and search_algolia_ready -%}
+  {%- assign search_provider = '' -%}
+{%- endunless -%}
 {%- assign search_label = site.search.label | default: 'Search' | strip -%}
 {%- assign search_url = site.search.landing_page | default: '/search' | strip -%}
 {%- assign search_fuse_url = 'https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs' -%}
