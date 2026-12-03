@@ -142,6 +142,15 @@ The local index stores titles and excerpts as text for search. An optional
 `title_html` field preserves code, emphasis and the Chulapa wordmark when
 displaying titles.
 
+### Analytics
+
+Analytics is opt-in. Set `gtag_id` to a Google Analytics 4 measurement ID
+such as `G-XXXXXXXXXX`. Set `goatcounter` to the complete HTTPS counting
+endpoint, such as `https://example.goatcounter.com/count`. Each setting
+enables its own tracker, and both can be used together. The Google tag
+also loads in local previews with an ID configured. GoatCounter loads
+only in Jekyll's production environment.
+
 ### Navbar
 
 | Key | Default | Effect | Status |
