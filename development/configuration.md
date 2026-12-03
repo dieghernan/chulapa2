@@ -130,6 +130,9 @@ search box to any page, such as the 404 page: it lists the first results and
 links to the search page. The `provider` parameter selects the engine, and
 `index` selects the JSON index. To add a standalone search page without
 `search.provider`, pass both parameters and use `mode="page"`.
+The local index stores titles and excerpts as text for search. An optional
+`title_html` field preserves code, emphasis and the Chulapa wordmark when
+displaying titles.
 
 ### Navbar
 

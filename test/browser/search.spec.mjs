@@ -104,6 +104,7 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
     await box.fill("tapas");
     const results = dialog.getByRole("list", { name: "Search results" });
     await expect(results.getByRole("link", { name: "Tapas near the markets" })).toBeVisible();
+    await expect(results.getByRole("link", { name: "Tapas near the markets" }).locator("em mark")).toHaveText("Tapas");
     // include_on_search: false leaves a page out.
     await expect(results.getByRole("link", { name: /hidden tapas stall/i })).toHaveCount(0);
     await expect(dialog.getByRole("status")).toHaveText(/^\d+ results?$/);
@@ -333,10 +334,31 @@ test("keeps the search readable in both color modes", async ({ page }) => {
   }
 });
 
+test("keeps local title formatting and highlight positions across HTML entities", async ({ page }) => {
+  await page.route(/\/assets\/search\.json$/, (route) => route.fulfill({
+    json: [
+      {
+        url: "/test/posts/tapas/",
+        title: "Tools &amp; group_by",
+        title_html: '<p>Tools &amp; <code data-fixture="remove">group_by</code></p>',
+      },
+    ],
+  }));
+  await page.goto(`${minisearch}test/search/?q=group`);
+  const heading = page.getByRole("link", { name: "Tools & group_by" });
+  await expect(heading.locator("code mark")).toHaveText("group");
+  await expect(heading.locator("code[data-fixture]")).toHaveCount(0);
+});
+
 test("indexes only the pages search should list", async ({ page, request }) => {
   const documents = await (await request.get(`${fuse}assets/search.json`)).json();
   const urls = documents.map(({ url }) => url);
   expect(urls).toContain("/chulapa2/test/search-fuse/test/posts/tapas/");
+  expect(documents.find(({ url }) => url.endsWith("/test/posts/tapas/"))).toMatchObject({
+    title: "Tapas near the markets",
+    title_html: expect.stringContaining("<em>Tapas</em>"),
+  });
+  expect(documents.find(({ url }) => url.endsWith("/test/posts/opening-hours/"))).not.toHaveProperty("title_html");
   // include_on_search: false, a noindex page, the search page and paginated copies stay out.
   for (const left of ["/test/search-hidden/", "/404.html", "/test/search/", "/test/blog/page2/"]) {
     expect(urls.some((url) => url.endsWith(left)), left).toBe(false);

@@ -170,9 +170,9 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
-const algoliaInlineTags = new Set(["code", "em", "strong"]);
+const resultInlineTags = new Set(["code", "em", "strong"]);
 
-function algoliaText(html) {
+function readResultHtml(html) {
   // Read HTML in an inert template. The renderer emits only the allowed tags.
   const fragment = document.createElement("template");
   fragment.innerHTML = typeof html === "string" ? html : "";
@@ -191,7 +191,7 @@ function algoliaText(html) {
     const tags = [];
     for (let parent = node.parentElement; parent; parent = parent.parentElement) {
       const tag = parent.localName;
-      if (algoliaInlineTags.has(tag)) tags.unshift([`<${tag}>`, `</${tag}>`]);
+      if (resultInlineTags.has(tag)) tags.unshift([`<${tag}>`, `</${tag}>`]);
       else if (tag === "span" && parent.classList.contains("chulapa")) {
         tags.unshift(['<span class="chulapa">', "</span>"]);
       }
@@ -200,6 +200,28 @@ function algoliaText(html) {
     text += node.data;
   }
   return { text, ranges, formats };
+}
+
+function localResultTitle(item, ranges = []) {
+  const { title, title_html } = item;
+  const { text, formats } = readResultHtml(title_html);
+  const display = text.trim();
+  const start = text.length - text.trimStart().length;
+  const decoder = document.createElement("textarea");
+  decoder.innerHTML = title;
+  if (decoder.value !== display || formats.length === 0) return resultText(title, ranges);
+
+  // The index can contain HTML entities. Map matches to their display offsets.
+  const entities = title === display ? [] : [...title.matchAll(/&(?:#[xX][\da-fA-F]+|#\d+|[a-zA-Z][a-zA-Z\d]*);/g)];
+  function displayOffset(index, end) {
+    if (entities.length === 0) return start + index;
+    const entity = entities.find((match) => index > match.index && index < match.index + match[0].length);
+    if (entity) index = entity.index + (end ? entity[0].length : 0);
+    decoder.innerHTML = title.slice(0, index);
+    return start + decoder.value.length;
+  }
+  const visibleRanges = ranges.map(([left, right]) => [displayOffset(left, false), displayOffset(right, true)]);
+  return resultText(text, visibleRanges, formats, start, start + display.length);
 }
 
 function algoliaUrl(value, root) {
@@ -250,7 +272,7 @@ async function searchAlgolia(box, query, limit) {
         : field === "excerpt" && !hit.excerpt ? (hit.excerpt_text ? "excerpt_text" : "excerpt_html")
         : field;
       const highlighted = hit._highlightResult?.[source]?.value ?? hit[source];
-      ({ text: item[field], ranges: ranges[field], formats: formats[field] } = algoliaText(highlighted));
+      ({ text: item[field], ranges: ranges[field], formats: formats[field] } = readResultHtml(highlighted));
     }
     if (!item.title.trim()) item.title = url;
     return [{ item, ranges, formats }];
@@ -295,7 +317,10 @@ function render(box, query, results, total = results.length) {
     const field = ["content", "subtitle", "excerpt"].find((name) => ranges[name]?.length && item[name])
       ?? ["subtitle", "excerpt", "content"].find((name) => item[name]);
     const text = field ? snippet(item[field], ranges[field], formats[field]) : "";
-    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${resultText(item.title, ranges.title, formats.title)}</a>`;
+    const heading = item.title_html
+      ? localResultTitle(item, ranges.title)
+      : resultText(item.title, ranges.title, formats.title);
+    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${heading}</a>`;
     if (box.dataset.mode !== "page") {
       entry.innerHTML = title + (text ? `<p class="small fg-2 mb-0 mt-1">${text}</p>` : "");
       return entry;
