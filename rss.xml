@@ -11,10 +11,384 @@
     <link>https://dieghernan.github.io/chulapa2/</link>
     <description>A Jekyll theme built on Bootstrap 6.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 19:22:41 +0000</lastBuildDate>
+    <copyright>(c) 2026, dieghernan</copyright>
+    
+    <pubDate>Wed, 27 Nov 2019 00:00:00 +0000</pubDate>
+    <lastBuildDate>Thu, 03 Dec 2026 19:31:19 +0000</lastBuildDate>
     <category>blog</category>
     <ttl>60</ttl>
     <atom:link href="https://dieghernan.github.io/chulapa2/rss.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <title>chulapa2</title>
+      <url>https://github.com/dieghernan.png</url>
+      <link>https://dieghernan.github.io/chulapa2/</link>
+      <description>A Jekyll theme built on Bootstrap 6.</description>
+    </image>
     
+    <item>
+      <title>The Aqueduct of Segovia</title>
+      <description>&lt;p&gt;The &lt;strong&gt;Aqueduct of Segovia&lt;/strong&gt; (Spanish: &lt;em&gt;Acueducto de Segovia&lt;/em&gt;; more accurately, the aqueduct bridge) is a Roman aqueduct in Segovia, Spain. It is one of the best-preserved elevated Roman aqueducts and the foremost symbol of Segovia, as evidenced by its presence on the city’s coat of arms.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;20 centuries ago&lt;/p&gt;&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;The &lt;strong&gt;Aqueduct of Segovia&lt;/strong&gt; (Spanish: &lt;em&gt;Acueducto de Segovia&lt;/em&gt;; more accurately, the aqueduct bridge) is a Roman aqueduct in Segovia, Spain. It is one of the best-preserved elevated Roman aqueducts and the foremost symbol of Segovia, as evidenced by its presence on the city’s coat of arms.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2019/11/27/acueduct-of-segovia.html</link>
+      <category>posts</category>
+      <category>downtown</category>
+      <category>image</category>
+      <category>landscape</category>
+      <category>project-links</category>
+      <category>trips</category>
+      <category>wikipedia</category>
+      <media:title type="plain">The Aqueduct of Segovia</media:title>
+      <media:content url="https://picsum.photos/id/1040/1024/768" medium="image" />
+      <media:thumbnail url="https://picsum.photos/id/1040/1024/768" />
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2019/11/27/acueduct-of-segovia.html</guid>
+      <pubDate>Wed, 27 Nov 2019 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>Octocat</dc:creator>
+      <title>A landing page</title>
+      <description>&lt;p&gt;A simple landing page with an image on top.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;With image header&lt;/p&gt;&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;A simple landing page with an image on top.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html</link>
+      <category>posts</category>
+      <category>demo</category>
+      <category>example</category>
+      <category>guest-author</category>
+      <category>image</category>
+      <category>layout</category>
+      <media:title type="plain">A landing page</media:title>
+      <media:content url="https://picsum.photos/id/1015/1200/400" medium="image" />
+      <media:thumbnail url="https://picsum.photos/id/1015/1200/400" />
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html</guid>
+      <pubDate>Sat, 03 Aug 2019 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <title>Dean Village</title>
+      <description>&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Dean Village&lt;/strong&gt; (from &lt;em&gt;dene&lt;/em&gt;, meaning ‘&lt;em&gt;deep valley&lt;/em&gt;’) is a former village immediately northwest of the city centre of Edinburgh, Scotland. It was known as the “Water of Leith Village” and was the centre of a successful grain milling area for more than 800 years. At one time there were no fewer than eleven working mills there, driven by the strong currents of the Water of Leith.&lt;/p&gt;
+
+  &lt;p class=&quot;blockquote-footer&quot;&gt;From &lt;a href=&quot;https://en.wikipedia.org/wiki/Dean_Village&quot;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <content:encoded>&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;blockquote&gt;
+  &lt;p&gt;&lt;strong&gt;Dean Village&lt;/strong&gt; (from &lt;em&gt;dene&lt;/em&gt;, meaning ‘&lt;em&gt;deep valley&lt;/em&gt;’) is a former village immediately northwest of the city centre of Edinburgh, Scotland. It was known as the “Water of Leith Village” and was the centre of a successful grain milling area for more than 800 years. At one time there were no fewer than eleven working mills there, driven by the strong currents of the Water of Leith.&lt;/p&gt;
+
+  &lt;p class=&quot;blockquote-footer&quot;&gt;From &lt;a href=&quot;https://en.wikipedia.org/wiki/Dean_Village&quot;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;That was a blockquote with a footer added via kramdown. See &lt;a href=&quot;https://getbootstrap.com/docs/6.0/content/typography/#sources&quot;&gt;Bootstrap Typography&lt;/a&gt;
+to learn about the &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;.blockquote-footer&lt;/code&gt; class.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://picsum.photos/id/1031/800/600&quot; alt=&quot;Sample photo from Lorem Picsum&quot; /&gt;&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2019/05/02/dean-village.html</link>
+      <category>posts</category>
+      <category>bootstrap</category>
+      <category>demo</category>
+      <category>downtown</category>
+      <category>edinburgh</category>
+      <category>image</category>
+      <category>kramdown</category>
+      <category>landscape</category>
+      <category>trips</category>
+      <category>wikipedia</category>
+      <media:title type="plain">Dean Village</media:title>
+      <media:content url="https://picsum.photos/id/1031/800/600" medium="image" />
+      <media:thumbnail url="https://picsum.photos/id/1031/800/600" />
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2019/05/02/dean-village.html</guid>
+      <pubDate>Thu, 02 May 2019 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <title>Urban art</title>
+      <description>&lt;p&gt;Urban artists can use anything as a canvas to express their art.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;Creativity is everywhere&lt;/p&gt;&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;Urban artists can use anything as a canvas to express their art.&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://picsum.photos/id/1067/800/600&quot; alt=&quot;Sample photo from Lorem Picsum&quot; /&gt;&lt;/p&gt;
+
+&lt;p class=&quot;caption&quot;&gt;Photo from &lt;a href=&quot;https://picsum.photos/&quot;&gt;Lorem Picsum&lt;/a&gt;.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2018/11/09/urban_art.html</link>
+      <category>posts</category>
+      <category>downtown</category>
+      <category>image</category>
+      <category>street</category>
+      <category>urban art</category>
+      <media:title type="plain">Urban art</media:title>
+      <media:content url="https://picsum.photos/id/1067/800/600" medium="image" />
+      <media:thumbnail url="https://picsum.photos/id/1067/800/600" />
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2018/11/09/urban_art.html</guid>
+      <pubDate>Fri, 09 Nov 2018 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>Flake it till you make it</title>
+      <description>&lt;p&gt;Under what circumstances should we step off a path? When is it essential that we finish what we start? If I bought a bag of peanuts and had an allergic reaction, no one would fault me if I threw it out. If I ended a relationship with a woman who hit me, no one would say that I had a commitment problem. But if I walk away from a seemingly secure route because my soul has other ideas, I am a flake?&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;Excerpt from Soulshaping by Jeff Brown&lt;/p&gt;&lt;p&gt;3 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;Under what circumstances should we step off a path? When is it essential that we finish what we start? If I bought a bag of peanuts and had an allergic reaction, no one would fault me if I threw it out. If I ended a relationship with a woman who hit me, no one would say that I had a commitment problem. But if I walk away from a seemingly secure route because my soul has other ideas, I am a flake?&lt;/p&gt;
+
+&lt;p&gt;The truth is that no one else can definitively know the path we are here to walk. It’s tempting to listen—many of us long for the omnipotent other—but unless they are genuine psychic intuitives, they can’t know. All others can know is their own truth, and if they’ve actually done the work to excavate it, they will have the good sense to know that they cannot genuinely know anyone else’s. Only soul knows the path it is here to walk. Since you are the only one living in your temple, only you can know its scriptures and interpretive structure.&lt;/p&gt;
+
+&lt;p&gt;At the heart of the struggle are two very different ideas of success—survival-driven and soul-driven. For survivalists, success is security, pragmatism, power over others. Success is the absence of material suffering, the nourishing of the soul be damned. It is an odd and ironic thing that most of the material power in our world often resides in the hands of younger souls. Still working in the egoic and material realms, they love the sensations of power and focus most of their energy on accumulation. Older souls tend not to be as materially driven. They have already played the worldly game in previous lives and they search for more subtle shades of meaning in this one—authentication rather than accumulation. They are often ignored by the culture at large, although they really are the truest warriors.&lt;/p&gt;
+
+&lt;p&gt;A soulful notion of success rests on the actualization of our innate image. Success is simply the completion of a soul step, however unsightly it may be. We have finished what we started when the lesson is learned. What a fear-based culture calls a wonderful opportunity may be fruitless and misguided for the soul. Staying in a passionless relationship may satisfy our need for comfort, but it may stifle the soul. Becoming a famous lawyer is only worthwhile if the soul demands it. It is an essential failure if you are called to be a monastic this time around. If you need to explore and abandon ten careers in order to stretch your soul toward its innate image, then so be it. Flake it till you make it.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/02/26/flake-it-till-you-make-it.html</link>
+      <category>posts</category>
+      <category>manuscript</category>
+      <category>random</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/26/flake-it-till-you-make-it.html</guid>
+      <pubDate>Thu, 26 Feb 2015 00:00:00 +0000</pubDate>
+      <dcterms:modified>2018-09-21T00:00:00+00:00</dcterms:modified>
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>Test markdown</title>
+      <description>&lt;p&gt;You can write regular &lt;a href=&quot;https://www.markdowntutorial.com/&quot;&gt;Markdown&lt;/a&gt; here and Jekyll will automatically convert it to a nice webpage.  I strongly encourage you to &lt;a href=&quot;https://www.markdowntutorial.com/&quot;&gt;take 5 minutes to learn how to write in Markdown&lt;/a&gt; — it’ll teach you how to transform regular text into bold/italics/headings/tables/etc.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;Each post also has a subtitle&lt;/p&gt;&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;You can write regular &lt;a href=&quot;https://www.markdowntutorial.com/&quot;&gt;Markdown&lt;/a&gt; here and Jekyll will automatically convert it to a nice webpage.  I strongly encourage you to &lt;a href=&quot;https://www.markdowntutorial.com/&quot;&gt;take 5 minutes to learn how to write in Markdown&lt;/a&gt; — it’ll teach you how to transform regular text into bold/italics/headings/tables/etc.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Here is some bold text&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;here-is-a-secondary-heading&quot;&gt;Here is a secondary heading&lt;/h2&gt;
+
+&lt;p&gt;Here’s a useless table:&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: left&quot;&gt;Number&lt;/th&gt;
+      &lt;th style=&quot;text-align: left&quot;&gt;Next number&lt;/th&gt;
+      &lt;th style=&quot;text-align: left&quot;&gt;Previous number&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Five&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Six&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Four&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Ten&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Eleven&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Nine&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Seven&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Eight&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Six&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Two&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Three&lt;/td&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;One&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;How about a yummy crepe?&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://picsum.photos/id/292/348/232&quot; alt=&quot;Sample photo from Lorem Picsum&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;Here’s a code chunk:&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;var foo = function(x) {
+  return(x + 5);
+}
+foo(3)
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;And here is the same code with syntax highlighting:&lt;/p&gt;
+
+&lt;div class=&quot;language-javascript highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;kd&quot;&gt;var&lt;/span&gt; &lt;span class=&quot;nx&quot;&gt;foo&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;kd&quot;&gt;function&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;x&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
+  &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;nx&quot;&gt;x&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;5&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;);&lt;/span&gt;
+&lt;span class=&quot;p&quot;&gt;}&lt;/span&gt;
+&lt;span class=&quot;nf&quot;&gt;foo&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;3&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/02/20/test-markdown.html</link>
+      <category>posts</category>
+      <category>exciting-stuff</category>
+      <category>markdown</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/20/test-markdown.html</guid>
+      <pubDate>Fri, 20 Feb 2015 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>To be</title>
+      <description>&lt;p&gt;To be, or not to be—that is the question:
+Whether ‘tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune
+Or to take arms against a sea of troubles
+And by opposing end them. To die, to sleep—
+No more—and by a sleep to say we end
+The heartache, and the thousand natural shocks
+That flesh is heir to. ‘Tis a consummation
+Devoutly to be wished. To die, to sleep—
+To sleep—perchance to dream: ay, there’s the rub,
+For in that sleep of death what dreams may come
+When we have shuffled off this mortal coil,
+Must give us pause. There’s the respect
+That makes calamity of so long life.
+For who would bear the whips and scorns of time,
+Th’ oppressor’s wrong, the proud man’s contumely
+The pangs of despised love, the law’s delay,
+The insolence of office, and the spurns
+That patient merit of th’ unworthy takes,
+When he himself might his quietus make
+With a bare bodkin? Who would fardels bear,
+To grunt and sweat under a weary life,
+But that the dread of something after death,
+The undiscovered country, from whose bourn
+No traveller returns, puzzles the will,
+And makes us rather bear those ills we have
+Than fly to others that we know not of?
+Thus conscience does make cowards of us all,
+And thus the native hue of resolution
+Is sicklied o’er with the pale cast of thought,
+And enterprise of great pitch and moment
+With this regard their currents turn awry
+And lose the name of action. — Soft you now,
+The fair Ophelia! — Nymph, in thy orisons
+Be all my sins remembered.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;… or not to be?&lt;/p&gt;&lt;p&gt;2 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;To be, or not to be—that is the question:
+Whether ‘tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune
+Or to take arms against a sea of troubles
+And by opposing end them. To die, to sleep—
+No more—and by a sleep to say we end
+The heartache, and the thousand natural shocks
+That flesh is heir to. ‘Tis a consummation
+Devoutly to be wished. To die, to sleep—
+To sleep—perchance to dream: ay, there’s the rub,
+For in that sleep of death what dreams may come
+When we have shuffled off this mortal coil,
+Must give us pause. There’s the respect
+That makes calamity of so long life.
+For who would bear the whips and scorns of time,
+Th’ oppressor’s wrong, the proud man’s contumely
+The pangs of despised love, the law’s delay,
+The insolence of office, and the spurns
+That patient merit of th’ unworthy takes,
+When he himself might his quietus make
+With a bare bodkin? Who would fardels bear,
+To grunt and sweat under a weary life,
+But that the dread of something after death,
+The undiscovered country, from whose bourn
+No traveller returns, puzzles the will,
+And makes us rather bear those ills we have
+Than fly to others that we know not of?
+Thus conscience does make cowards of us all,
+And thus the native hue of resolution
+Is sicklied o’er with the pale cast of thought,
+And enterprise of great pitch and moment
+With this regard their currents turn awry
+And lose the name of action. — Soft you now,
+The fair Ophelia! — Nymph, in thy orisons
+Be all my sins remembered.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/02/13/hamlet-monologue.html</link>
+      <category>posts</category>
+      <category>manuscript</category>
+      <category>wikipedia</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/13/hamlet-monologue.html</guid>
+      <pubDate>Fri, 13 Feb 2015 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>Dear diary</title>
+      <description>&lt;p&gt;What is it with that Mary girl?  Dragging me to school every day. As if I had a choice.  What you don’t hear in those nursery rhymes is that she starves me if I don’t go to school with her; it’s the only way I can stay alive!  I’m thinking about being adopted by Little Bo Peep, sure I may get lost, but anything is better than being with Mary and those little brats at school (shudder, shudder).&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;What is it with that Mary girl?  Dragging me to school every day. As if I had a choice.  What you don’t hear in those nursery rhymes is that she starves me if I don’t go to school with her; it’s the only way I can stay alive!  I’m thinking about being adopted by Little Bo Peep, sure I may get lost, but anything is better than being with Mary and those little brats at school (shudder, shudder).&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/01/27/dear-diary.html</link>
+      <category>posts</category>
+      <category>diary</category>
+      <category>manuscript</category>
+      <category>random</category>
+      <category>school</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/27/dear-diary.html</guid>
+      <pubDate>Tue, 27 Jan 2015 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>Soccer</title>
+      <description>&lt;blockquote&gt;
+  &lt;p&gt;Association football, more commonly known as football or soccer, is a sport played between two teams of eleven players with a spherical ball. It is played by 250 million players in over 200 countries, making it the world’s most popular sport. The game is played on a rectangular field with a goal at each end. The object of the game is to score by getting the ball into the opposing goal.&lt;/p&gt;
+
+  &lt;p&gt;The goalkeepers are the only players allowed to touch the ball with their hands or arms while it is in play and then only in their penalty area. Outfield players mostly use their feet to strike or pass the ball, but may use their head or torso to strike the ball instead. The team that scores the most goals by the end of the match wins. If the score is level at the end of the game, either a draw is declared or the game goes into extra time and/or a penalty shootout depending on the format of the competition. The Laws of the Game were originally codified in England by The Football Association in 1863. Association football is governed internationally by the International Federation of Association Football (FIFA; French: Fédération Internationale de Football Association) which organises a World Cup every four years.&lt;/p&gt;
+
+  &lt;p class=&quot;blockquote-footer&quot;&gt;From &lt;a href=&quot;https://en.wikipedia.org/wiki/Association_football&quot;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+      <content:encoded>&lt;p&gt;Best sport ever!&lt;/p&gt;&lt;p&gt;2 min.&lt;/p&gt;
+      &lt;div&gt;&lt;blockquote&gt;
+  &lt;p&gt;Association football, more commonly known as football or soccer, is a sport played between two teams of eleven players with a spherical ball. It is played by 250 million players in over 200 countries, making it the world’s most popular sport. The game is played on a rectangular field with a goal at each end. The object of the game is to score by getting the ball into the opposing goal.&lt;/p&gt;
+
+  &lt;p&gt;The goalkeepers are the only players allowed to touch the ball with their hands or arms while it is in play and then only in their penalty area. Outfield players mostly use their feet to strike or pass the ball, but may use their head or torso to strike the ball instead. The team that scores the most goals by the end of the match wins. If the score is level at the end of the game, either a draw is declared or the game goes into extra time and/or a penalty shootout depending on the format of the competition. The Laws of the Game were originally codified in England by The Football Association in 1863. Association football is governed internationally by the International Federation of Association Football (FIFA; French: Fédération Internationale de Football Association) which organises a World Cup every four years.&lt;/p&gt;
+
+  &lt;p class=&quot;blockquote-footer&quot;&gt;From &lt;a href=&quot;https://en.wikipedia.org/wiki/Association_football&quot;&gt;Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/01/19/soccer.html</link>
+      <category>posts</category>
+      <category>exciting-stuff</category>
+      <category>random</category>
+      <category>wikipedia</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/19/soccer.html</guid>
+      <pubDate>Mon, 19 Jan 2015 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>Pirates arrrr</title>
+      <description>&lt;p&gt;Piracy is typically an act of robbery or criminal violence at sea. The term can
+include acts committed on land, in the air, or in other major bodies of water or
+on a shore. It does not normally include crimes committed against persons
+traveling on the same vessel as the perpetrator (e.g. one passenger stealing
+from others on the same vessel). The term has been used throughout history to
+refer to raids across land borders by non-state agents.&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;Piracy is typically an act of robbery or criminal violence at sea. The term can
+include acts committed on land, in the air, or in other major bodies of water or
+on a shore. It does not normally include crimes committed against persons
+traveling on the same vessel as the perpetrator (e.g. one passenger stealing
+from others on the same vessel). The term has been used throughout history to
+refer to raids across land borders by non-state agents.&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/01/15/pirates.html</link>
+      <category>posts</category>
+      <category>pirates</category>
+      <category>random</category>
+      <category>wikipedia</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/15/pirates.html</guid>
+      <pubDate>Thu, 15 Jan 2015 00:00:00 +0000</pubDate>
+      
+    </item>
+    <item>
+      <dc:creator>dieghernan</dc:creator>
+      <title>First post!</title>
+      <description>&lt;p&gt;This is my first post, how exciting!&lt;/p&gt;</description>
+      <content:encoded>&lt;p&gt;1 min.&lt;/p&gt;
+      &lt;div&gt;&lt;p&gt;This is my first post, how exciting!&lt;/p&gt;
+&lt;/div&gt;</content:encoded>
+      <link>https://dieghernan.github.io/chulapa2/blog/2015/01/04/first-post.html</link>
+      <category>posts</category>
+      <category>exciting-stuff</category>
+      <category>random</category>
+      <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/04/first-post.html</guid>
+      <pubDate>Sun, 04 Jan 2015 00:00:00 +0000</pubDate>
+      
+    </item>
   </channel>
 </rss>

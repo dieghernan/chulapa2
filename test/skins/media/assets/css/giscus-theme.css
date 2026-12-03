@@ -1,0 +1,558 @@
+@import url("https://giscus.app/themes/preferred_color_scheme.css");
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+
+/*!
+  * Bootstrap  v6.0.0-alpha.2 (https://getbootstrap.com/)
+  * Copyright 2011-2026 The Bootstrap Authors
+  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+  */
+/* Generated from https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css by scripts/update-giscus-bootstrap-tokens.mjs. */
+main {
+  --bs-primary-base: var(--bs-blue-500);
+  --bs-white: #fff;
+  --bs-gray-025: color-mix(in oklch, var(--bs-white) 94%, oklch(60% 0.02 245deg));
+  --bs-gray-050: color-mix(in oklch, var(--bs-white) 90%, oklch(60% 0.02 245deg));
+  --bs-gray-100: color-mix(in oklch, var(--bs-white) 80%, oklch(60% 0.02 245deg));
+  --bs-gray-200: color-mix(in oklch, var(--bs-white) 60%, oklch(60% 0.02 245deg));
+  --bs-gray-700: color-mix(in oklch, var(--bs-black) 32%, oklch(60% 0.02 245deg));
+  --bs-gray-800: color-mix(in oklch, var(--bs-black) 48%, oklch(60% 0.02 245deg));
+  --bs-gray-900: color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.02 245deg));
+  --bs-gray-950: color-mix(in oklch, var(--bs-black) 70%, oklch(60% 0.02 245deg));
+  --bs-gray-975: color-mix(in oklch, var(--bs-black) 76%, oklch(60% 0.02 245deg));
+  --bs-cyan-500: oklch(69% 0.22 220deg);
+  --bs-green-500: oklch(64% 0.22 160deg);
+  --bs-red-500: oklch(60% 0.22 20deg);
+  --bs-yellow-500: oklch(88% 0.24 88deg);
+  --bs-blue-500: oklch(60% 0.24 240deg);
+  --bs-black: #000;
+}
+
+
+/* Giscus renders in a separate document, so map its roles to the skin tokens. */
+main {
+  color-scheme: light;
+  font-family: var(--bs-body-font-family, system-ui), sans-serif;
+  --bs-bg-body: Canvas;
+  --bs-fg-body: CanvasText;
+  --bs-bg-1: color-mix(in srgb, var(--bs-bg-body) 94%, var(--bs-fg-body));
+  --bs-bg-2: color-mix(in srgb, var(--bs-bg-body) 88%, var(--bs-fg-body));
+  --bs-border-color: color-mix(in srgb, var(--bs-bg-body) 75%, var(--bs-fg-body));
+  --bs-primary-bg: Highlight;
+  --bs-primary-contrast: HighlightText;
+  --bs-link-color: LinkText;
+
+  --color-fg-default: var(--bs-fg-body);
+  --color-fg-muted: var(--bs-fg-2, color-mix(in srgb, var(--bs-fg-body) 75%, var(--bs-bg-body)));
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-canvas-default: var(--bs-bg-body);
+  --color-canvas-overlay: var(--bs-bg-body);
+  --color-canvas-inset: var(--bs-bg-1);
+  --color-canvas-subtle: var(--bs-bg-1);
+  --color-border-default: var(--bs-border-color);
+  --color-border-muted: var(--bs-border-subtle, var(--bs-border-color));
+  --color-accent-fg: var(--bs-link-color);
+  --color-accent-emphasis: var(--bs-link-hover-color, var(--bs-link-color));
+  --color-accent-muted: var(--bs-primary-border, var(--bs-border-color));
+  --color-accent-subtle: var(--bs-primary-bg-subtle, var(--bs-bg-2));
+  --color-btn-text: var(--color-fg-default);
+  --color-btn-bg: var(--bs-bg-1);
+  --color-btn-border: var(--color-border-default);
+  --color-btn-hover-bg: var(--bs-bg-2);
+  --color-btn-hover-border: var(--color-border-default);
+  --color-btn-primary-text: var(--bs-primary-contrast);
+  --color-btn-primary-bg: var(--bs-primary-bg);
+  --color-btn-primary-border: var(--color-border-default);
+  --color-btn-primary-hover-bg: color-mix(in oklab, var(--bs-primary-bg) 85%, var(--bs-bg-body));
+  --color-btn-primary-hover-border: var(--color-btn-primary-border);
+  --color-social-reaction-bg-hover: var(--bs-bg-2);
+  --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
+}
+
+@media (prefers-color-scheme: dark) {
+  main {
+    color-scheme: dark;
+  }
+}
+
+/* Apply the new palette immediately when the host switches color mode. */
+main .btn-primary {
+  transition: none;
+}
+
+main :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bs-heading-font-family, inherit);
+}
+
+main :is(code, pre) {
+  font-family: var(--bs-font-mono, monospace);
+}
+
+/* Bootstrap's root defaults are unlayered. Keep these rules at :root specificity. */
+@media (prefers-color-scheme: light) {
+  main {
+    & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      color-scheme: light;
+--chulapa-footer-bg: #242424;
+--chulapa-footer-color: #fff;
+--chulapa-footer-link-color: #ffffff8a;
+--chulapa-footer-link-hover-color: hsl(0 0% 73.860239887% / 0.6806588235);
+--bs-fg-3: #757575;
+--bs-body-font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
+--bs-heading-font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+--bs-heading-font-weight: 900;
+--bs-font-mono: Inconsolata, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+--bs-link-color: rgba(0, 0, 0, 0.5411764706);
+--bs-primary-base: #242424;
+--bs-secondary-base: #555555;
+--bs-success-base: #1a8917;
+--bs-warning-base: #ffc017;
+--bs-danger-base: #c35050;
+--bs-info-base: rgba(0, 0, 0, 0.54);
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: white;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: white;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+--chulapa-skin-nav-bg: #ffffff;
+--chulapa-hero-color: #242424;
+--chulapa-skin-nav-fg: #757575;
+--chulapa-skin-nav-hover: #656565;
+--chulapa-skin-nav-active: #000000;
+--chulapa-skin-nav-brand-hover: #000000;
+--chulapa-skin-nav-disabled: #d3d3d3;
+--chulapa-skin-nav-hover-bg: #f2f2f2;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+& :where(.chulapa-navbar .nav-link:is(:hover, :focus-visible)) {
+  background-color: var(--chulapa-skin-nav-hover-bg);
+}
+
+
+
+& :where(.table thead) {
+  --bs-table-bg: #ffffff;
+  --bs-table-color: black;
+}
+
+/* Chulapa sets these interface elements in the heading face as well. */
+& :where(nav, footer, header, aside, form, button, input, label, legend, table, #markdown-toc,
+  .chulapa-navbar, .nav, .card-header, .badge, .pagination, .breadcrumb, .footnotes, .navbar-brand) {
+  font-family: var(--bs-heading-font-family);
+}
+
+& :where(label, .navbar-brand) {
+  font-weight: var(--bs-heading-font-weight);
+}
+
+& :where(a:not([class])) {
+  text-decoration-thickness: 2px;
+}
+
+& :where(:not(.chulapa)) {
+  font-variant-ligatures: none;
+}
+
+/* Chulapa's Media set the icons of links that keep the text color, and of
+   the date and share row, in the primary color. The primary's foreground
+   keeps them readable. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
+  color: var(--bs-primary-fg);
+}
+  }
+}
+    
+@media (prefers-color-scheme: dark) {
+  main {
+    & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      color-scheme: light;
+--chulapa-footer-bg: #242424;
+--chulapa-footer-color: #fff;
+--chulapa-footer-link-color: #ffffff8a;
+--chulapa-footer-link-hover-color: hsl(0 0% 73.860239887% / 0.6806588235);
+--bs-fg-3: #757575;
+--bs-body-font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
+--bs-heading-font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+--bs-heading-font-weight: 900;
+--bs-font-mono: Inconsolata, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+--bs-link-color: rgba(0, 0, 0, 0.5411764706);
+--bs-primary-base: #242424;
+--bs-secondary-base: #555555;
+--bs-success-base: #1a8917;
+--bs-warning-base: #ffc017;
+--bs-danger-base: #c35050;
+--bs-info-base: rgba(0, 0, 0, 0.54);
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: white;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: white;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+--chulapa-skin-nav-bg: #ffffff;
+--chulapa-hero-color: #242424;
+--chulapa-skin-nav-fg: #757575;
+--chulapa-skin-nav-hover: #656565;
+--chulapa-skin-nav-active: #000000;
+--chulapa-skin-nav-brand-hover: #000000;
+--chulapa-skin-nav-disabled: #d3d3d3;
+--chulapa-skin-nav-hover-bg: #f2f2f2;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+& :where(.chulapa-navbar .nav-link:is(:hover, :focus-visible)) {
+  background-color: var(--chulapa-skin-nav-hover-bg);
+}
+
+
+
+& :where(.table thead) {
+  --bs-table-bg: #ffffff;
+  --bs-table-color: black;
+}
+
+/* Chulapa sets these interface elements in the heading face as well. */
+& :where(nav, footer, header, aside, form, button, input, label, legend, table, #markdown-toc,
+  .chulapa-navbar, .nav, .card-header, .badge, .pagination, .breadcrumb, .footnotes, .navbar-brand) {
+  font-family: var(--bs-heading-font-family);
+}
+
+& :where(label, .navbar-brand) {
+  font-weight: var(--bs-heading-font-weight);
+}
+
+& :where(a:not([class])) {
+  text-decoration-thickness: 2px;
+}
+
+& :where(:not(.chulapa)) {
+  font-variant-ligatures: none;
+}
+
+/* Chulapa's Media set the icons of links that keep the text color, and of
+   the date and share row, in the primary color. The primary's foreground
+   keeps them readable. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
+  color: var(--bs-primary-fg);
+}
+color-scheme: dark;
+/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
+--bs-bg-body: light-dark(
+  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
+);
+
+
+
+  
+--bs-bg-1: light-dark(
+  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-2: light-dark(
+  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-3: light-dark(
+  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-4: light-dark(
+  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
+);
+
+--bs-fg-body: light-dark(
+  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
+);
+
+--bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
+/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
+--bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-secondary-fg: oklch(from var(--bs-secondary-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-success-fg: oklch(from var(--bs-success-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-success-fg-emphasis: oklch(from var(--bs-success-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-warning-fg: oklch(from var(--bs-warning-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-danger-fg: oklch(from var(--bs-danger-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
+--bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
+--bs-link-color: var(--bs-primary-fg);
+/* Bootstrap underlines links in every state, so hover needs its own color. */
+--bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-body);
+--chulapa-skin-nav-brand: initial;
+--chulapa-skin-nav-brand-hover: initial;
+--chulapa-skin-nav-disabled: initial;
+--chulapa-skin-nav-hover: var(--bs-link-hover-color);
+--chulapa-skin-nav-active: var(--bs-link-color);
+--chulapa-skin-nav-hover-bg: var(--bs-bg-2);
+--chulapa-footer-bg: initial;
+--chulapa-footer-color: initial;
+--chulapa-footer-link-color: initial;
+--chulapa-footer-link-hover-color: initial;
+--chulapa-footer-blend: initial;
+--chulapa-hero-bg: initial;
+--chulapa-hero-color: initial;
+
+& :where(.table thead) {
+  --bs-table-bg: var(--bs-bg-2);
+  --bs-table-color: var(--bs-fg-body);
+}
+  }
+}
+    
+
