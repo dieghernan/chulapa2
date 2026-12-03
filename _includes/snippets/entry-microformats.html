@@ -1,0 +1,11 @@
+{%- include snippets/document-images.html document=page -%}
+{%- assign entry_photo = resolved_document_image | default: site.social_image | default: site.og_image | strip -%}
+{%- if entry_photo != empty -%}
+<img class="u-photo u-featured" src="{{ entry_photo | absolute_url | escape }}" alt="" hidden>
+{%- endif %}
+{%- if page.date and page.date != site.time %}
+<data class="dt-published" value="{{ page.date | date_to_xmlschema }}" hidden></data>
+{%- endif %}
+{%- if page.last_modified_at %}
+<data class="dt-updated" value="{{ page.last_modified_at | date_to_xmlschema }}" hidden></data>
+{%- endif -%}

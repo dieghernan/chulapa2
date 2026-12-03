@@ -14,6 +14,9 @@
 {% include components/headers.html indent='    ' %}
     {%- endif %}
     <div id="chulapa-content" tabindex="-1"></div>
+    {%- if metadata_page_path == '/' and layout.header_in_content != true %}
+    {% include snippets/author-microformats.html %}
+    {%- endif %}
     {%- comment %}
       Markdown tables scroll sideways on narrow screens inside Bootstrap's
       responsive wrapper, added here so that authors write plain Markdown.

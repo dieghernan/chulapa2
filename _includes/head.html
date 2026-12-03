@@ -41,6 +41,17 @@
     <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="Atom feed">
     <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="RSS feed">
     <link rel="alternate" type="application/feed+json" href="{{ '/feed.json' | absolute_url | escape }}" title="JSON Feed">
+    {%- if metadata_page_path == '/' %}
+      {%- assign profile_links = site.author.links | map: 'url' | push: site.author.url | compact | uniq %}
+      {%- for profile in profile_links %}
+        {%- assign profile_url = profile | strip %}
+        {%- assign profile_http = profile_url | slice: 0, 7 | downcase %}
+        {%- assign profile_https = profile_url | slice: 0, 8 | downcase %}
+        {%- if profile_http == 'http://' or profile_https == 'https://' %}
+    <link rel="me" href="{{ profile_url | escape }}">
+        {%- endif %}
+      {%- endfor %}
+    {%- endif %}
     {%- include snippets/head-jsonld.html %}
     {%- if show_color_mode_selector %}
     <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>

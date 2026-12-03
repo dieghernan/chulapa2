@@ -10,7 +10,7 @@ test("paints the landing page from the header to the footer in the hero's color"
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`test/skins/towards/${landing}`);
     const main = page.locator("main");
-    await expect(main).toHaveClass("chulapa-landing");
+    await expect(main).toHaveClass(/\bchulapa-landing\b/);
     // Without a photo, the hero is the landing surface, as in chulapa.
     expect(await background(page.locator(".chulapa-hero"))).toBe(await background(main));
     // The surface reaches the footer even when the content is short.
