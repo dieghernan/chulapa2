@@ -66,7 +66,8 @@ test("queries an existing Algolia index through the shared dialog and results pa
     ]);
     expect(heading.width).toBeCloseTo(frame.width, 0);
     expect(thumbnail.y).toBeCloseTo(excerpt.y, 0);
-    expect(thumbnail.height).toBeCloseTo(excerpt.height, 0);
+    expect(thumbnail.width / thumbnail.height).toBeCloseTo(1.5, 1);
+    expect(thumbnail.width).toBeLessThanOrEqual(120);
     expect(thumbnail.x).toBeGreaterThan(excerpt.x + excerpt.width);
   }
 });

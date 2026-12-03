@@ -632,12 +632,8 @@ body {
   text-align: end;
 }
 
-/* Let the excerpt set the row height when it accompanies a thumbnail. */
-.chulapa-search-thumbnail {
-  inline-size: clamp(5rem, 25%, 10rem);
-}
-
-.chulapa-search-thumbnail:only-child {
+.chulapa-search-img {
+  inline-size: clamp(4rem, 20%, 7.5rem);
   aspect-ratio: 3 / 2;
 }
 
