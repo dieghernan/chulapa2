@@ -1,6 +1,6 @@
 // The site search (issue #55): the navbar dialog and the search layout share
-// one index (assets/search.json) and one interface. The first use loads the
-// index and the engine named by search.provider, Fuse.js or MiniSearch. Each engine
+// one interface. Fuse.js and MiniSearch load the local index on first use.
+// Algolia queries the site's existing index. Each engine
 // adapter returns the documents and, when the engine reports them, where the
 // query matched, which the results mark. Ctrl+K or Cmd+K opens the dialog.
 
@@ -23,18 +23,34 @@ function mark(text, ranges = []) {
   return html + escapeHtml(text.slice(at));
 }
 
+// Render a slice using the original text offsets for highlights and inline tags.
+function resultText(text, ranges = [], formats = [], start = 0, end = text.length) {
+  const segment = (from, to) => mark(text.slice(from, to), ranges
+    .filter(([left, right]) => right > from && left < to)
+    .map(([left, right]) => [Math.max(left, from) - from, Math.min(right, to) - from]));
+  let html = "";
+  let cursor = start;
+  for (const { from, to, tags } of formats) {
+    if (to <= start || from >= end) continue;
+    const first = Math.max(start, from);
+    const last = Math.min(end, to);
+    html += segment(cursor, first);
+    html += tags.reduceRight((value, [open, close]) => open + value + close, segment(first, last));
+    cursor = last;
+  }
+  return html + segment(cursor, end);
+}
+
 // A stretch of text around the first match, cut at word boundaries.
-function snippet(text, ranges = [], size = 180) {
-  if (text.length <= size) return mark(text, ranges);
+function snippet(text, ranges = [], formats = []) {
+  const size = 180;
+  if (text.length <= size) return resultText(text, ranges, formats);
   const first = ranges.length > 0 ? Math.min(...ranges.map(([start]) => start)) : 0;
   let start = Math.max(0, first - Math.round(size / 3));
   if (start > 0) start = text.indexOf(" ", start) + 1 || start;
   let end = Math.min(text.length, start + size);
   if (end < text.length) end = text.lastIndexOf(" ", end) > start ? text.lastIndexOf(" ", end) : end;
-  const shifted = ranges
-    .filter(([from, to]) => to > start && from < end)
-    .map(([from, to]) => [Math.max(from, start) - start, Math.min(to, end) - start]);
-  return `${start > 0 ? "… " : ""}${mark(text.slice(start, end), shifted)}${end < text.length ? " …" : ""}`;
+  return `${start > 0 ? "… " : ""}${resultText(text, ranges, formats, start, end)}${end < text.length ? " …" : ""}`;
 }
 
 // Both engines weigh the fields alike: the title first, then tags and
@@ -154,8 +170,154 @@ async function miniSearchEngine(url, integrity, documents) {
   };
 }
 
-// Boxes using the same provider and index share a load. A failed load is
-// forgotten, so the next keystroke tries again.
+const resultInlineTags = new Set(["code", "em", "strong"]);
+
+function readResultHtml(html) {
+  // Read HTML in an inert template. The renderer emits only the allowed tags.
+  const fragment = document.createElement("template");
+  fragment.innerHTML = typeof html === "string" ? html : "";
+  fragment.content.querySelectorAll("script, style").forEach((node) => node.remove());
+  fragment.content.querySelectorAll("br, p, li, pre, div, h2, h3, h4").forEach((node) => {
+    node.after(" ");
+  });
+  const textNodes = document.createTreeWalker(fragment.content, NodeFilter.SHOW_TEXT);
+  let text = "";
+  const ranges = [];
+  const formats = [];
+  for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
+    const from = text.length;
+    const to = from + node.length;
+    if (node.parentElement?.closest("mark")) ranges.push([from, to]);
+    const tags = [];
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+      const tag = parent.localName;
+      if (resultInlineTags.has(tag)) tags.unshift([`<${tag}>`, `</${tag}>`]);
+      else if (tag === "span" && parent.classList.contains("chulapa")) {
+        tags.unshift(['<span class="chulapa">', "</span>"]);
+      }
+    }
+    if (tags.length > 0) formats.push({ from, to, tags });
+    text += node.data;
+  }
+  return { text, ranges, formats };
+}
+
+function localResultTitle(item, ranges = []) {
+  const { title, title_html } = item;
+  const { text, formats } = readResultHtml(title_html);
+  const display = text.trim();
+  const start = text.length - text.trimStart().length;
+  const decoder = document.createElement("textarea");
+  decoder.innerHTML = title;
+  if (decoder.value !== display || formats.length === 0) return resultText(title, ranges);
+
+  // The index can contain HTML entities. Map matches to their display offsets.
+  const entities = title === display ? [] : [...title.matchAll(/&(?:#[xX][\da-fA-F]+|#\d+|[a-zA-Z][a-zA-Z\d]*);/g)];
+  function displayOffset(index, end) {
+    if (entities.length === 0) return start + index;
+    const entity = entities.find((match) => index > match.index && index < match.index + match[0].length);
+    if (entity) index = entity.index + (end ? entity[0].length : 0);
+    decoder.innerHTML = title.slice(0, index);
+    return start + decoder.value.length;
+  }
+  const visibleRanges = ranges.map(([left, right]) => [displayOffset(left, false), displayOffset(right, true)]);
+  return resultText(text, visibleRanges, formats, start, start + display.length);
+}
+
+function algoliaUrl(value, root) {
+  if (typeof value !== "string" || !value.trim()) return "";
+  const path = value.trim();
+  try {
+    const alreadyBased = root.pathname !== "/" && path.startsWith(root.pathname);
+    const reference = alreadyBased || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(path)
+      ? path
+      : path.replace(/^\.?\/+/, "");
+    const url = new URL(reference, root);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+async function searchAlgolia(box, query, limit) {
+  const { app: algoliaApp, index: algoliaIndex, searchKey: algoliaKey, siteRoot } = box.dataset;
+  if (!algoliaApp || !/^[a-z\d]+$/i.test(algoliaApp)) throw new Error("Invalid Algolia application ID");
+  const response = await fetch(`https://${algoliaApp}-dsn.algolia.net/1/indexes/${encodeURIComponent(algoliaIndex)}/query`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Algolia-Application-Id": algoliaApp,
+      "X-Algolia-API-Key": algoliaKey,
+    },
+    body: JSON.stringify({
+      query,
+      hitsPerPage: limit,
+      analytics: false,
+      clickAnalytics: false,
+      highlightPreTag: "<mark>",
+      highlightPostTag: "</mark>",
+    }),
+  });
+  if (!response.ok) throw new Error(`Algolia search: ${response.status}`);
+  const { hits, nbHits } = await response.json();
+  const root = new URL(siteRoot, window.location.href);
+  const results = hits.flatMap((hit) => {
+    const url = algoliaUrl(hit.url, root);
+    if (!url) return [];
+    const item = { url, img: algoliaUrl(hit.social_image || hit.og_image || hit.header_image || hit.header_img, root) };
+    const ranges = {};
+    const formats = {};
+    const highlights = hit._highlightResult;
+    const htmlHighlight = highlights?.html;
+    const contentHighlight = highlights?.content;
+    // The index can make content searchable while keeping html for display.
+    const useContentHighlight = contentHighlight?.value && contentHighlight.matchLevel !== "none"
+      && (!htmlHighlight?.value || htmlHighlight.matchLevel === "none");
+    for (const field of ["title", "subtitle", "excerpt", "content"]) {
+      const source = field === "content" && hit.html && !useContentHighlight ? "html"
+        : field === "excerpt" && !hit.excerpt ? (hit.excerpt_text ? "excerpt_text" : "excerpt_html")
+        : field;
+      const highlighted = highlights?.[source]?.value ?? hit[source];
+      ({ text: item[field], ranges: ranges[field], formats: formats[field] } = readResultHtml(highlighted));
+    }
+    if (!item.title.trim()) item.title = url;
+    return [{ item, ranges, formats }];
+  });
+  return { results, total: nbHits };
+}
+
+const suggestionLimit = 4;
+
+// Reuse the initial Algolia results when reopening the dialog or clearing a query.
+const suggestions = new Map();
+function algoliaSuggestions(box) {
+  const { app, index, searchKey, siteRoot } = box.dataset;
+  const key = JSON.stringify([app, index, searchKey, siteRoot]);
+  if (!suggestions.has(key)) {
+    suggestions.set(key, searchAlgolia(box, "", suggestionLimit).catch((error) => {
+      suggestions.delete(key);
+      throw error;
+    }));
+  }
+  return suggestions.get(key);
+}
+
+// Local suggestions only need the JSON. Load the search engine when the user types.
+const searchDocuments = new Map();
+function loadDocuments(index) {
+  if (!searchDocuments.has(index)) {
+    const loading = fetch(index).then((response) => {
+      if (!response.ok) throw new Error(`Search index: ${response.status}`);
+      return response.json();
+    }).catch((error) => {
+      searchDocuments.delete(index);
+      throw error;
+    });
+    searchDocuments.set(index, loading);
+  }
+  return searchDocuments.get(index);
+}
+
 const engines = new Map();
 function loadEngine(box) {
   const { chulapaSearch: provider, index, engine, integrity } = box.dataset;
@@ -163,9 +325,7 @@ function loadEngine(box) {
   if (engines.has(key)) return engines.get(key);
 
   const loading = (async () => {
-    const response = await fetch(index);
-    if (!response.ok) throw new Error(`Search index: ${response.status}`);
-    const documents = await response.json();
+    const documents = await loadDocuments(index);
     return provider === "minisearch"
       ? miniSearchEngine(engine, integrity, documents)
       : fuseEngine(engine, integrity, documents);
@@ -177,49 +337,59 @@ function loadEngine(box) {
   return loading;
 }
 
-function render(box, query, results) {
+const resultLimit = (box) => box.dataset.mode === "page" ? 50 : 8;
+
+function render(box, query, results, total = results.length) {
   const list = box.querySelector(".chulapa-search-results");
   const status = box.querySelector("[role=status]");
   const all = box.querySelector(".chulapa-search-all");
   // The dialog and inline boxes show the first results; the search page shows them all.
-  const limit = box.dataset.mode === "page" ? 50 : 8;
-  list.replaceChildren(...results.slice(0, limit).map(({ item, ranges }) => {
+  const limit = resultLimit(box);
+  list.replaceChildren(...results.slice(0, limit).map(({ item, ranges, formats = {} }) => {
     const entry = document.createElement("li");
     // The text where the query matched, or the subtitle or excerpt.
     const field = ["content", "subtitle", "excerpt"].find((name) => ranges[name]?.length && item[name])
       ?? ["subtitle", "excerpt", "content"].find((name) => item[name]);
-    const text = field ? snippet(item[field], ranges[field]) : "";
-    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${mark(item.title, ranges.title)}</a>`;
+    const text = field ? snippet(item[field], ranges[field], formats[field]) : "";
+    const heading = item.title_html
+      ? localResultTitle(item, ranges.title)
+      : resultText(item.title, ranges.title, formats.title);
+    const title = `<a class="chulapa-search-title" href="${escapeHtml(item.url)}">${heading}</a>`;
     if (box.dataset.mode !== "page") {
       entry.innerHTML = title + (text ? `<p class="small fg-2 mb-0 mt-1">${text}</p>` : "");
       return entry;
     }
-    // The search page, as in chulapa: each result is an article with its
-    // title as a heading, the text set off by a border and the page's image.
-    entry.innerHTML = `<article class="d-flex gap-4 align-items-start"><div class="flex-grow-1">` +
-      `<h2 class="fs-lg mb-2">${title}</h2>` +
-      (text ? `<p class="small border-start ps-3 mt-5 mb-0">${text}</p>` : "") +
-      `</div>${item.img ? `<img class="chulapa-search-img rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">` : ""}</article>`;
+    const excerpt = text ? `<p class="flex-grow-1 small border-start ps-3 mb-0">${text}</p>` : "";
+    const image = item.img
+      ? `<img class="chulapa-search-img flex-shrink-0 ms-auto rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">`
+      : "";
+    const details = excerpt || image ? `<div class="d-flex gap-5 md:gap-6 align-items-start mt-5">${excerpt}${image}</div>` : "";
+    entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
-  if (!query) status.textContent = "";
+  if (!query) status.textContent = results.length ? "Suggested results" : "";
   else if (results.length === 0) status.textContent = `No results for “${query}”`;
-  else status.textContent = results.length === 1 ? "1 result" : `${results.length} results`;
+  else status.textContent = total === 1 ? "1 result" : `${total} results`;
   if (all) {
     const link = all.querySelector("a");
     const target = new URL(link.href);
     target.search = new URLSearchParams({ q: query }).toString();
     link.href = target.href;
-    all.hidden = results.length <= limit;
+    all.hidden = !query || total <= limit;
   }
 }
 
 for (const box of boxes) {
   const input = box.querySelector("input[type=search]");
   const status = box.querySelector("[role=status]");
+  const isAlgolia = box.dataset.chulapaSearch === "algolia";
   let timer = 0;
+  let latestRun = 0;
   const run = async () => {
-    const query = input.value.trim();
+    const runId = ++latestRun;
+    const typed = input.value;
+    const query = typed.trim();
+    const isCurrent = () => runId === latestRun && typed === input.value;
     if (box.dataset.mode === "page") {
       const address = new URL(window.location.href);
       if (query) address.searchParams.set("q", query);
@@ -227,20 +397,31 @@ for (const box of boxes) {
       window.history.replaceState(null, "", address);
     }
     // A single letter would match most of the site.
-    if (query.length < 2) {
+    if (query.length === 1) {
       render(box, "", []);
       return;
     }
     try {
-      const search = await loadEngine(box);
-      // The engine gets the text as typed: a trailing space ends the last word.
-      if (input.value.trim() === query) render(box, query, search(input.value));
+      if (!query) {
+        const results = isAlgolia ? (await algoliaSuggestions(box)).results
+          : (await loadDocuments(box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
+        if (isCurrent()) render(box, "", results);
+      } else if (isAlgolia) {
+        const { results, total } = await searchAlgolia(box, query, resultLimit(box));
+        if (isCurrent()) render(box, query, results, total);
+      } else {
+        const search = await loadEngine(box);
+        // A trailing space ends the last word for local search.
+        if (isCurrent()) render(box, query, search(typed));
+      }
     } catch (error) {
-      status.textContent = "Search is not available right now.";
+      if (isCurrent()) {
+        if (!query) render(box, "", []);
+        else status.textContent = "Search is not available right now.";
+      }
       console.error(error);
     }
   };
-  input.addEventListener("focus", () => loadEngine(box).catch(() => {}), { once: true });
   input.addEventListener("input", () => {
     clearTimeout(timer);
     timer = setTimeout(run, 150);
@@ -252,10 +433,14 @@ for (const box of boxes) {
       run();
     });
     const query = new URLSearchParams(window.location.search).get("q");
-    if (query) {
-      input.value = query;
-      run();
-    }
+    if (query) input.value = query;
+    run();
+  } else if (box.dataset.mode === "dialog") {
+    box.closest("dialog")?.addEventListener("show.bs.dialog", () => {
+      if (!input.value.trim()) run();
+    });
+  } else {
+    run();
   }
 }
 

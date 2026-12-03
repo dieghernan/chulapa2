@@ -1120,10 +1120,21 @@ body {
   text-align: end;
 }
 
-/* The search page's thumbnail, beside the result, as in chulapa. */
+/* Use the official InstantSearch logo colors for each color mode. */
+.chulapa-algolia-logo {
+  fill: #003dff;
+}
+
+.chulapa-algolia-logo path:first-child {
+  fill: #36395a;
+}
+
+[data-bs-theme="dark"] .chulapa-algolia-logo path {
+  fill: #fff;
+}
+
 .chulapa-search-img {
-  flex-shrink: 0;
-  inline-size: clamp(5rem, 25%, 10rem);
+  inline-size: clamp(4rem, 20%, 7.5rem);
   aspect-ratio: 3 / 2;
 }
 
