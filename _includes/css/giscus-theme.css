@@ -2,9 +2,11 @@
 @import url("https://giscus.app/themes/preferred_color_scheme.css");
 {%- include snippets/font-styles.html as_css=true %}
 
+{% include css/giscus-bootstrap-tokens.css %}
+
 /* Giscus renders in a separate document, so map its roles to the skin tokens. */
 main {
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: var(--bs-body-font-family, system-ui), sans-serif;
   --bs-bg-body: Canvas;
   --bs-fg-body: CanvasText;
@@ -40,6 +42,17 @@ main {
   --color-btn-primary-hover-border: var(--color-btn-primary-border);
   --color-social-reaction-bg-hover: var(--bs-bg-2);
   --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
+}
+
+@media (prefers-color-scheme: dark) {
+  main {
+    color-scheme: dark;
+  }
+}
+
+/* Apply the new palette immediately when the host switches color mode. */
+main .btn-primary {
+  transition: none;
 }
 
 main :is(button, input, select, textarea) {
