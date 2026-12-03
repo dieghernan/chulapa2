@@ -386,6 +386,13 @@ issues. Fix chulapa2's own code, but leave the other project's code unchanged:
 - Implement the documentation chatbot.
 - Remove inherited documentation from the published website.
 
+### Phase 5.5 — Pre-release triage
+
+- Review open issues and findings from development after the documentation and chatbot are ready. Capture differences between chulapa and chulapa2 uncovered by writing the docs or testing the migration guide.
+- Implement shared localization for theme interface strings and audit asset delivery against the documented site and representative pages. Apply optimizations supported by the measurements.
+- Keep regressions in supported features, migration blockers and accessibility issues in the release scope. Record optional enhancements and internal improvements without release impact as candidates for after the first stable release.
+- Complete this phase when each finding has a recorded decision in the roadmap or its linked issue.
+
 ### Phase 6 — First stable release
 
 Release chulapa2 when:
@@ -452,6 +459,11 @@ new functionality, and Task for concrete maintenance, validation, or
 documentation work. Leave broad trackers and ambiguous issues untyped.
 Type applies to issues only. Labels remain required for issues and pull
 requests.
+
+Use GitHub's `Blocked by` relationship for a prerequisite the dependent
+issue needs. Link related or parallel work in the issue body. Documentation
+can start alongside stabilization. The documentation chatbot and the final
+asset audit depend on the documentation.
 
 Use the [chulapa label catalog](https://github.com/dieghernan/chulapa/labels)
 as the baseline and preserve chulapa2-specific labels. Choose labels from the

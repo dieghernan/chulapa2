@@ -34,6 +34,7 @@ author:
 show_toc: true
 show_sidetoc: true
 mathjax: true
+mermaid: true
 permalink: /sink
 gallery_alts:
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
@@ -126,6 +127,16 @@ The area under the line $$y = x$$ on the unit interval is
 $$
 \int_0^1 x\,dx = \frac{1}{2}.
 $$
+
+## Diagrams
+
+```mermaid
+flowchart LR
+  accTitle: Planning a market visit
+  accDescr: Check the opening hours, then browse the stalls and find a table.
+  A[Check the hours] -->|Market is open| B[Browse the stalls]
+  B --> C[Find a table]
+```
 
 ## Series navigation
 

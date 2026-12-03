@@ -234,6 +234,16 @@ To manage your own MathJax loader, add it to
 `_includes/custom/custom_head.html` and omit the `mathjax` setting on
 those pages.
 
+### Mermaid diagrams
+
+Set `mermaid: true` in the page’s front matter and use a fenced
+`mermaid` block in Markdown. Add `accTitle` and `accDescr` to describe
+the diagram. See the [components sink](../_pages/sink.md) for a flowchart.
+The theme loads Mermaid from jsDelivr when the page contains a diagram
+and uses Mermaid’s light or dark palette according to the active color
+mode. Diagram source remains visible if JavaScript is unavailable or
+rendering fails.
+
 ### IndieWeb and Microformats2
 
 Default and landing pages expose their title, canonical URL, article body,
