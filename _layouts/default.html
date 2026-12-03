@@ -31,7 +31,7 @@ chulapa_citable: true
 {%- assign footer_tags = footer_tags | strip -%}
 {%- assign footer_related = footer_related | strip -%}
 {%- assign footer_random = footer_random | strip -%}
-{%- capture page_content -%}{% include vendor/anchor_headings.html html=content anchorClass="chulapa-heading-anchor" anchorTitle="Permalink to %heading%" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to %heading%</span>' %}{%- endcapture -%}
+{%- capture page_content -%}{% include vendor/anchor_headings.html html=content headerAttrs='aria-label="%heading%"' anchorClass="chulapa-heading-anchor" anchorTitle="Permalink to %heading%" anchorBody='<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to %heading%</span>' %}{%- endcapture -%}
 {%- comment -%} The landingpage layout sets chulapa_landing; Jekyll merges a child layout's front matter into this one's. {%- endcomment -%}
 {%- assign microformats_feed = false -%}
 {%- if layout.chulapa_collection_list or layout.chulapa_microformats_feed == true -%}

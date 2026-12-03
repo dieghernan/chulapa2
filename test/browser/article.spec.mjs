@@ -310,7 +310,7 @@ test("omits the tables of contents when the options are off", async ({ page }) =
 test("adds a permalink to each content heading, shown on hover and focus", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("test/article/toc/");
-  const heading = page.getByRole("heading", { level: 2, name: /Opening hours/ });
+  const heading = page.getByRole("heading", { level: 2, name: "Opening hours", exact: true });
   // The link names its section, for screen readers and as a tooltip.
   const anchor = heading.getByRole("link", { name: "Permalink to Opening hours" });
   await expect(anchor).toHaveAttribute("href", "#opening-hours");

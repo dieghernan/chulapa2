@@ -160,7 +160,10 @@ These settings and front matter keys behave as in chulapa:
 - The `snippets/masonry.html` and `snippets/carousel.html` includes, with
   `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
   `index_items` and, for the carousel, `interval`, `controls` and
-  `indicators`. The carousel uses Bootstrap's own, with images at a shared
+  `indicators`. Pass `image_alts=page.gallery_alts` with a front matter map
+  keyed by each external URL or internal site-relative image path. Use an
+  empty alternative for decorative images. Give each carousel a distinct
+  accessible name with `label`. The carousel uses Bootstrap's own, with images at a shared
   height and their own width, the active one centered. It plays on load and always
   shows a play and pause button below the images. `photoswipe` has no
   effect until the optional behaviors audit.
