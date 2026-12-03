@@ -171,6 +171,24 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
 
+## Search provider migration
+
+Chulapa's `google` and `simplesearch` providers are retired. To use the shared
+chulapa2 interface, keep the existing search URL in `search.landing_page`
+and set the page's `layout: search` with a matching `permalink`. Remove any
+copied provider includes and scripts. See the
+[search configuration reference](configuration.md#search).
+
+- **Simple-Jekyll-Search.** Change `search.provider: simplesearch` to
+  `minisearch` (recommended) or `fusejs`. Both build a local index; use
+  `search.maxwords` to limit indexed page text.
+- **Google Custom Search.** Change `search.provider: google` to `minisearch`
+  or `fusejs` for a local index, or `algolia` to query an existing hosted
+  index. Remove `google_cse_id`. Local search covers content in the generated
+  index, not Google's index; the theme does not build or publish the Algolia
+  index. If you need Google Custom Search specifically, keep a site-owned
+  integration; there is no built-in Google provider.
+
 ## Search and sharing metadata
 
 Use the `social_*` fields for sharing metadata and `x_handle` for the site's
@@ -326,8 +344,6 @@ where needed.
 
 ## Not available yet
 
-- The `google` and `simplesearch` search providers, decided in
-  the integrations audit.
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.
 - The legacy `navbar-chulapa-*` options in `vars`.
