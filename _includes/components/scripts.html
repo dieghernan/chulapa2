@@ -20,6 +20,9 @@
     {%- if content contains '<pre' %}
     <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if page.mermaid == true and content contains 'mermaid' %}
+    <script type="module" src="{{ '/assets/js/chulapa_mermaid.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="bootstrap-kitchen-sink"' %}
     <script type="module" src="{{ '/assets/js/kitchen-sink.js' | absolute_url }}"></script>
     {%- endif -%}
