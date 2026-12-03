@@ -208,8 +208,9 @@ describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
 
-Video includes with complete metadata emit `VideoObject`. Use the video's
-own thumbnail and publication date. See the [video metadata reference](configuration.md#embedded-video).
+Video includes mark each player as a `VideoObject`. Supply the video's
+own title, thumbnail, and publication date to also emit JSON-LD.
+See the [video metadata reference](configuration.md#embedded-video).
 
 ## Analytics
 

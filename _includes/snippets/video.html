@@ -38,18 +38,52 @@
   {%- endcase -%}
 {%- endif -%}
 {%- if video_url -%}
-  {%- if include.fileurl -%}
-    {%- assign video_name = include.name | strip | default: 'Video' -%}
-<video class="d-block w-100 ratio-16x9 rounded-5 my-5" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
-  <a href="{{ video_url | escape }}">{{ video_name | escape }}</a>
-</video>
-  {%- else -%}
-    {%- assign video_default_name = 'Video from ' | append: video_provider -%}
-    {%- assign video_name = include.name | strip | default: video_default_name -%}
-<iframe class="d-block w-100 ratio-16x9 rounded-5 border-0 my-5" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+  {%- assign video_schema_id = video_url | split: '#' | first | append: '#video' -%}
+  {%- assign video_schema_name = include.name | strip_html | normalize_whitespace -%}
+  {%- assign video_description = include.description | strip_html | normalize_whitespace -%}
+  {%- assign video_duration = include.duration | strip -%}
+  {%- assign video_upload = include.upload_date | strip -%}
+  {%- assign video_day = video_upload | slice: 0, 10 -%}
+  {%- assign video_day_digits = video_day | remove: '-' -%}
+  {%- assign video_parsed_day = video_upload | date: '%Y%m%d' -%}
+  {%- if video_day.size != 10 or video_day_digits.size != 8 or video_parsed_day != video_day_digits -%}
+    {%- assign video_upload = '' -%}
+  {%- elsif video_upload.size > 10 -%}
+    {%- assign video_upload = video_upload | date_to_xmlschema -%}
   {%- endif -%}
-  {%- if include.name and include.upload_date -%}
-    {%- include snippets/video-jsonld.html url=video_url url_property=video_url_property youtube_id=video_youtube_id name=include.name thumbnail_url=include.thumbnail_url upload_date=include.upload_date description=include.description duration=include.duration -%}
+  {%- capture video_thumbnail -%}{%- include snippets/jsonld-url.html value=include.thumbnail_url -%}{%- endcapture -%}
+  {%- if video_youtube_id and video_thumbnail == empty -%}
+    {%- assign video_thumbnail = 'https://i.ytimg.com/vi/' | append: video_youtube_id | append: '/hqdefault.jpg' -%}
   {%- endif -%}
+<div class="my-5" itemscope itemtype="https://schema.org/VideoObject" itemid="{{ video_schema_id | escape }}">
+  {%- unless video_schema_name == empty %}
+  <meta itemprop="name" content="{{ video_schema_name | escape_once }}">
+  {%- endunless %}
+  {%- unless video_thumbnail == empty %}
+  <link itemprop="thumbnailUrl" href="{{ video_thumbnail | escape_once }}">
+  {%- endunless %}
+  {%- unless video_upload == empty %}
+  <meta itemprop="uploadDate" content="{{ video_upload | escape }}">
+  {%- endunless %}
+  {%- unless video_description == empty %}
+  <meta itemprop="description" content="{{ video_description | escape_once }}">
+  {%- endunless %}
+  {%- unless video_duration == empty %}
+  <meta itemprop="duration" content="{{ video_duration | escape }}">
+  {%- endunless %}
+  {%- if include.fileurl %}
+    {%- assign video_name = include.name | strip | default: 'Video' %}
+  <video class="d-block w-100 ratio-16x9 rounded-5" itemprop="contentUrl" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
+    <a href="{{ video_url | escape }}">{{ video_name | escape }}</a>
+  </video>
+  {%- else %}
+    {%- assign video_default_name = 'Video from ' | append: video_provider %}
+    {%- assign video_name = include.name | strip | default: video_default_name %}
+  <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+  {%- endif %}
+</div>
+  {%- if video_schema_name != empty and video_upload != empty and video_thumbnail != empty %}
+    {%- include snippets/video-jsonld.html url=video_url url_property=video_url_property video_id=video_schema_id name=video_schema_name thumbnail_url=video_thumbnail upload_date=video_upload description=video_description duration=video_duration %}
+  {%- endif %}
 {%- endif -%}
