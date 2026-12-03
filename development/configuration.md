@@ -193,6 +193,36 @@ These custom properties can be set in `vars` or in CSS:
 The [theming reference](theming.md#skin-settings) describes each skin
 setting, the tokens accepted in `vars` and the legacy `vars` names.
 
+### Giscus appearance
+
+Configure Giscus with its [embed generator](https://giscus.app/), put the
+generated script in `_includes/custom/giscus.html` and set
+`comments.provider: giscus` in `_config.yml`. Set `show_comments: true` on
+the pages or posts that should display it. The site supplies the repository,
+category, page mapping, language and all other Giscus settings.
+
+To opt into the site’s colors and fonts, replace only the embed’s
+`data-theme` attribute:
+
+```liquid
+data-theme="{{ '/assets/css/giscus-theme.css' | absolute_url }}"
+```
+
+Jekyll generates this stylesheet from the site’s skin settings. The
+`absolute_url` filter includes the site’s `url` and `baseurl`, so Giscus
+loads it from the correct path. The stylesheet follows the page’s active
+color mode and supports sites with a single light or dark skin. The
+[Giscus iframe requests the stylesheet](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)
+across origins, so serve it over HTTPS with CORS enabled.
+
+### Disqus
+
+Set `comments.provider: disqus` and `comments.disqus_shortname` to the
+shortname from your Disqus embed hostname. Set `show_comments: true` on
+the pages or posts that should display it. Disqus receives the page’s
+absolute URL and its Jekyll document ID when available. It chooses the
+color scheme when the widget loads, using the site’s colors in Auto mode.
+
 ### Custom files
 
 Add these files to the site to extend every page built on `minimal`, such as

@@ -41,9 +41,17 @@
     {%- unless declarations == empty -%}
       {%- assign mode = main_mode -%}
       {%- if slot == 'alternate' -%}{%- assign mode = alternate_mode -%}{%- endif %}
+      {%- if include.media_modes %}
+@media (prefers-color-scheme: {{ mode }}) {
+  main {
+    {{ declarations }}
+  }
+}
+      {%- else %}
 :root:where([data-bs-theme="{{ mode }}"]) {
   {{ declarations }}
 }
+      {%- endif %}
     {% endunless -%}
   {%- endfor -%}
 {%- endfor -%}

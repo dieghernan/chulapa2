@@ -7,7 +7,7 @@ chulapa-skin: false
 chulapa-skin-dark: false
 googlefonts: []
 
-# The public site's exclusions, plus its home page. Jekyll replaces exclude
+# The public site's exclusions, plus its home page and blog. Jekyll replaces exclude
 # instead of merging it, so keep this list in step with _config.yml.
 exclude:
   - .Rproj.user
@@ -31,6 +31,8 @@ exclude:
   - test/README.md
   # The public site's home page; test/index.md replaces it.
   - index.md
+  - _posts
+  - blog
   - test-results
   - _site_test
   - _site_playwright
@@ -44,6 +46,9 @@ footer:
 # The public site turns the search on; most test sites keep it off, and
 # test/_search.yml turns it back on for /test/search-fuse and /test/search-minisearch.
 search:
+  provider: ""
+
+comments:
   provider: ""
 
 navbar:
