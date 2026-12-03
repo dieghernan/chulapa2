@@ -5,6 +5,19 @@ test.beforeEach(async ({ page }) => {
   await page.route(/(youtube-nocookie|vimeo|spotify|archive|dailymotion|bilibili|drive\.google)\.(com|org)/, (route) => route.abort());
 });
 
+test("loads MathJax only on pages that opt in and keeps the formula source", async ({ request }) => {
+  const enabled = await request.get("test/snippets/mathjax/");
+  expect(enabled.ok()).toBe(true);
+  const source = await enabled.text();
+  expect(source).toMatch(/<script defer id="MathJax-script" src="https:\/\/cdn\.jsdelivr\.net\/npm\/mathjax@[^"]+"\s+integrity="sha384-[^"]+" crossorigin="anonymous"><\/script>/);
+  expect(source).toContain(String.raw`\(a^2 + b^2\)`);
+  expect(source).toContain(String.raw`\[\int_0^1 x\,dx = \frac{1}{2}\]`);
+
+  const disabled = await request.get("test/snippets/media/");
+  expect(disabled.ok()).toBe(true);
+  expect(await disabled.text()).not.toContain('id="MathJax-script"');
+});
+
 test("embeds lazy, named and responsive video players", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("test/snippets/media/");

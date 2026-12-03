@@ -223,6 +223,17 @@ Set these per page, or for many pages with Jekyll's
 | `lang` or `locale` | Language tag | Overrides the site language for the page. | chulapa |
 | `robots` | Robots directive, such as `noindex` | Adds `<meta name="robots">`, as chulapa's 404 page uses. | chulapa |
 
+### Mathematical notation
+
+Set `mathjax: true` in a page’s front matter to render formulas with
+MathJax. In Markdown, use Kramdown’s `$$...$$` delimiters for math, as in
+Chulapa. Put the expression on its own line for display math. The theme
+loads MathJax only on pages that opt in.
+
+To manage your own MathJax loader, add it to
+`_includes/custom/custom_head.html` and omit the `mathjax` setting on
+those pages.
+
 ### IndieWeb and Microformats2
 
 Default and landing pages expose their title, canonical URL, article body,
