@@ -34,6 +34,10 @@ show_toc: true
 show_sidetoc: true
 permalink: /test/article/sink/
 published: false
+gallery_alts:
+  /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
+  /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
+  /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 ---
 
 * Kramdown index
@@ -120,7 +124,7 @@ puts "The market opens at 08:00"
 
 ### Internal
 
-{% include snippets/masonry.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true %}
+{% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
 
 ## Masonry
 
@@ -130,7 +134,7 @@ puts "The market opens at 08:00"
 
 ### Internal
 
-{% include snippets/carousel.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true %}
+{% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
 
 ## Map
 

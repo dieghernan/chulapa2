@@ -171,3 +171,12 @@ test("keeps opted-in images linked without JavaScript and omits the viewer on ot
   await expect(noScriptPage).toHaveURL(imageUrl);
   await context.close();
 });
+
+test("enables PhotoSwipe in the Chulapa skin sink", async ({ page }) => {
+  await page.goto("test/article/sink/");
+  await expect(page.locator('.chulapa-masonry[data-photoswipe-gallery="masonry"]')).toHaveCount(1);
+  await expect(page.locator('.chulapa-carousel[data-photoswipe-gallery="carousel"]')).toHaveCount(1);
+  await expect(page.locator('script[src$="/assets/js/chulapa_photoswipe.js"]')).toHaveCount(1);
+  await expect(page.locator('.chulapa-masonry[data-photoswipe-gallery="masonry"] img[alt="Illustrated dunes"]')).toHaveCount(1);
+  await expect(page.locator('.chulapa-carousel[data-photoswipe-gallery="carousel"] img[alt="Illustrated dunes"]')).toHaveCount(1);
+});

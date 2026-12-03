@@ -92,6 +92,11 @@ defaults:
       cloudtag_url: /test/tags/
       cloudcategory_url: /test/categories/
       permalink: /test/posts/:title/
+  # The public component sinks use the site's kitchen-sink images.
+  - scope:
+      path: assets/img/kitchen-sink
+    values:
+      image_col: kitchen-sink
   # Photos for the internal gallery snippets.
   - scope:
       path: test/_fixtures
