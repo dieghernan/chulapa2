@@ -54,7 +54,7 @@ changing sources or configuration.
 | [Code blocks](http://127.0.0.1:4173/chulapa2/test/snippets/code/) | The copy button on highlighted, plain and line-numbered code, and a long line that scrolls inside its block. |
 | [Media snippets](http://127.0.0.1:4173/chulapa2/test/snippets/media/) | Video players for each provider and file, Spotify players and incomplete embeds. |
 | [Date snippets](http://127.0.0.1:4173/chulapa2/test/snippets/dates/) | `datetranslate` keeping the case of English and untranslated dates, and German capitals. |
-| [Gallery snippets](http://127.0.0.1:4173/chulapa2/test/snippets/gallery/) | Masonry and carousel from external Unsplash photos and internal fixtures, with light and dark images. |
+| [Gallery snippets](http://127.0.0.1:4173/chulapa2/test/snippets/gallery/) | Masonry and carousel from external Unsplash photos and internal fixtures, with opt-in PhotoSwipe and keyboard/focus behavior. |
 | [Custom hooks](http://127.0.0.1:4173/chulapa2/test/hooks/test/markdown/) | The three HTML hooks and a Dart Sass `custom.scss` from `test/_hooks`. |
 | [Long navbar menu](http://127.0.0.1:4173/chulapa2/test/navbar-overflow/test/article/toc/) | Trailing items move into the More menu on the expanded navbar. |
 | [Archive](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/archive/), [undated notes](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/archive-undated/) and [note tags](http://127.0.0.1:4173/chulapa2/test/archive-notes/test/notes-tags/) | A second collection from `test/_notes`, and an undated note that Jekyll dates with the build time: no date shown, and listed last. |

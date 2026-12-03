@@ -4,6 +4,31 @@ import { expect, test } from "@playwright/test";
 // External photos come from the Unsplash CDN. Serve a local fixture instead,
 // so the tests run offline and the auto-width slides still have a size.
 const photo = readFileSync(new URL("../_fixtures/gallery/javygo-mnItwT1ogBM-unsplash.jpg", import.meta.url));
+const photoSwipeVersion = "5.4.4";
+const photoSwipeCdn = `https://cdn.jsdelivr.net/npm/photoswipe@${photoSwipeVersion}/dist/`;
+const photoSwipeAssets = new Map([
+  [`${photoSwipeCdn}photoswipe.esm.min.js`, {
+    body: readFileSync(new URL("../../node_modules/photoswipe/dist/photoswipe.esm.min.js", import.meta.url)),
+    contentType: "text/javascript",
+  }],
+  [`${photoSwipeCdn}photoswipe.css`, {
+    body: readFileSync(new URL("../../node_modules/photoswipe/dist/photoswipe.css", import.meta.url)),
+    contentType: "text/css",
+  }],
+]);
+
+async function stubPhotoSwipe(page) {
+  await page.route(`${photoSwipeCdn}**`, (route) => {
+    const asset = photoSwipeAssets.get(route.request().url());
+    if (!asset) return route.abort();
+    return route.fulfill({
+      body: asset.body,
+      contentType: asset.contentType,
+      headers: { "access-control-allow-origin": "*" },
+    });
+  });
+}
+
 test.beforeEach(async ({ page }) => {
   await page.route(/images\.unsplash\.com/, (route) => route.fulfill({ body: photo, contentType: "image/jpeg" }));
 });
@@ -39,14 +64,14 @@ test("builds carousels with Bootstrap's autoplay and a pause button", async ({ p
   await expect(internal).toHaveAccessibleName("Madrid gallery");
   await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveAttribute("data-bs-interval", "5000");
-  await expect(internal).toHaveAttribute("data-bs-interval", "4000");
+  await expect(internal).toHaveAttribute("data-bs-interval", "60000");
   await expect(external.locator(".carousel-item")).toHaveCount(5);
   await expect(external.locator(".carousel-item").first()).toHaveAttribute("aria-label", "Image 1 of 5");
 
   // Controls and indicators follow the include parameters.
   await expect(external.getByRole("button", { name: "Previous image" })).toBeVisible();
   await expect(external.getByRole("button", { name: /^Show image/ })).toHaveCount(5);
-  await expect(internal.getByRole("button", { name: /^Show image/ })).toHaveCount(0);
+  await expect(internal.getByRole("button", { name: /^Show image/ })).toHaveCount(6);
 
   // The slideshow plays on load and pauses from its button, as WCAG 2.2.2 requires.
   const toggle = external.locator(".carousel-control-play-pause");
@@ -57,4 +82,92 @@ test("builds carousels with Bootstrap's autoplay and a pause button", async ({ p
 
   await external.getByRole("button", { name: "Show image 3" }).click();
   await expect(external.getByRole("button", { name: "Show image 3" })).toHaveClass(/\bactive\b/);
+});
+
+test("opens opt-in masonry images with keyboard and restores focus", async ({ page }) => {
+  await stubPhotoSwipe(page);
+  const photoSwipeRequests = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith(photoSwipeCdn)) photoSwipeRequests.push(request.url());
+  });
+
+  await page.goto("test/snippets/gallery/");
+  await expect(page.locator('script[src$="/assets/js/chulapa_photoswipe.js"]')).toHaveCount(1);
+  const [external, internal] = await page.locator(".chulapa-masonry").all();
+  await expect(external).not.toHaveAttribute("data-photoswipe-gallery", "masonry");
+  await expect(external.locator("a.chulapa-photoswipe-item")).toHaveCount(0);
+  await expect(internal).toHaveAttribute("data-photoswipe-gallery", "masonry");
+  await expect(internal.locator("a.chulapa-photoswipe-item")).toHaveCount(6);
+  expect(photoSwipeRequests).toEqual([]);
+
+  const trigger = internal.locator('a.chulapa-photoswipe-item:has(img[src*="pelayo-arbues"])');
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+
+  const viewer = page.getByRole("dialog", { name: "Image gallery" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer).toHaveClass(/pswp--open/);
+  await expect(viewer).toHaveAttribute("aria-modal", "true");
+  await expect(viewer.locator('.pswp__item[aria-hidden="false"] img.pswp__img:not(.pswp__img--placeholder)')).toHaveAttribute("alt", "A view of Madrid");
+  await expect.poll(() => viewer.locator('.pswp__item[aria-hidden="false"] img.pswp__img:not(.pswp__img--placeholder)').evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
+  await expect(viewer.locator(".pswp__counter")).toHaveText("6 / 6");
+  await expect.poll(() => photoSwipeRequests.length).toBe(2);
+  expect(photoSwipeRequests).toContain(`${photoSwipeCdn}photoswipe.esm.min.js`);
+  expect(photoSwipeRequests).toContain(`${photoSwipeCdn}photoswipe.css`);
+
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer.locator(".pswp__counter")).toHaveText("5 / 6");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test("opens opt-in carousel images without changing its active slide", async ({ page }) => {
+  await stubPhotoSwipe(page);
+  await page.goto("test/snippets/gallery/");
+  const [external, internal] = await page.locator(".chulapa-carousel").all();
+  await expect(external).not.toHaveAttribute("data-photoswipe-gallery", "carousel");
+  await expect(external.locator("a.chulapa-photoswipe-item")).toHaveCount(0);
+  await expect(internal).toHaveAttribute("data-photoswipe-gallery", "carousel");
+
+  const trigger = internal.locator(".carousel-item.active a.chulapa-photoswipe-item");
+  const triggerSlide = trigger.locator("xpath=..");
+  const toggle = internal.locator(".carousel-control-play-pause");
+  const activeSlide = internal.locator(".carousel-item.active");
+  const activeLabel = await activeSlide.getAttribute("aria-label");
+  await expect(toggle).toHaveAttribute("aria-label", "Pause slideshow");
+  await expect(trigger.locator("img")).toHaveAttribute("alt", "A nighttime view of Madrid");
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const viewer = page.getByRole("dialog", { name: "Image gallery" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer).toHaveClass(/pswp--open/);
+  await expect(viewer.locator('.pswp__item[aria-hidden="false"] img.pswp__img:not(.pswp__img--placeholder)')).toHaveAttribute("alt", "A nighttime view of Madrid");
+
+  await internal.getByRole("button", { name: "Show image 2" }).click({ force: true });
+  await expect(activeSlide).toHaveAttribute("aria-label", activeLabel);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(triggerSlide).toHaveClass(/\bactive\b/);
+  await expect(toggle).toHaveAttribute("aria-label", "Pause slideshow");
+});
+
+test("keeps opted-in images linked without JavaScript and omits the viewer on other pages", async ({ browser, page }) => {
+  await page.goto("test/article/es/");
+  await expect(page.locator('script[src$="/assets/js/chulapa_photoswipe.js"]')).toHaveCount(0);
+
+  const currentUrl = new URL(page.url());
+  const basePath = currentUrl.pathname.slice(0, currentUrl.pathname.indexOf("/test/") + 1);
+  const baseURL = new URL(basePath || "/", currentUrl.origin);
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const noScriptPage = await context.newPage();
+  await noScriptPage.goto(new URL("test/snippets/gallery/", baseURL).toString());
+  const imageLink = noScriptPage.locator(".chulapa-masonry").nth(1).locator("a.chulapa-photoswipe-item").first();
+  const imageUrl = await imageLink.getAttribute("href");
+  await expect(imageUrl).toMatch(/^https?:\/\//);
+  await imageLink.click();
+  await expect(noScriptPage).toHaveURL(imageUrl);
+  await context.close();
 });
