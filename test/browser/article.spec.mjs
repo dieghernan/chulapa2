@@ -332,6 +332,14 @@ test("adds a permalink to each content heading, shown on hover and focus", async
   await expect(page.locator("#chulapa-toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
 });
 
+test("escapes quotes in heading permalink names and preserves authored labels", async ({ page }) => {
+  await page.goto("test/article/permalink-quotes/");
+  const heading = page.getByRole("heading", { name: 'Using "strict" & quotes', exact: true });
+  const link = heading.getByRole("link", { name: 'Permalink to Using "strict" & quotes', exact: true });
+  await expect(link).toHaveAttribute("title", 'Permalink to Using "strict" & quotes');
+  await expect(page.getByRole("heading", { name: "Custom label", exact: true })).toBeVisible();
+});
+
 test("leaves headings without an id unchanged", async ({ page }) => {
   await page.goto("test/article/toc/");
   // An HTML heading without an id after one with an id gets no permalink (#30).

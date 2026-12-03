@@ -634,15 +634,11 @@ body {
 
 /* Use the official InstantSearch logo colors for each color mode. */
 .chulapa-algolia-logo {
-  fill: #003dff;
+  fill: light-dark(#003dff, #fff);
 }
 
 .chulapa-algolia-logo path:first-child {
-  fill: #36395a;
-}
-
-[data-bs-theme="dark"] .chulapa-algolia-logo path {
-  fill: #fff;
+  fill: light-dark(#36395a, #fff);
 }
 
 .chulapa-search-img {
