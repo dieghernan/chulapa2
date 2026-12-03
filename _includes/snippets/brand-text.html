@@ -1,0 +1,6 @@
+{%- comment -%} Apply the demo site's wordmark to an escaped display label. {%- endcomment -%}
+{%- if site.title == 'chulapa2' -%}
+  {{- include.text | replace: 'chulapa2', '<span class="chulapa">chulapa2</span>' -}}
+{%- else -%}
+  {{- include.text -}}
+{%- endif -%}

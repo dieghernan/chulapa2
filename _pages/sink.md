@@ -1,7 +1,7 @@
 ---
 layout: default
-title: Chulapa components sink
-subtitle: Every Chulapa feature rebuilt so far
+title: <span class="chulapa">chulapa2</span> components sink
+subtitle: Every <span class="chulapa">chulapa2</span> feature rebuilt so far
 header_type: post
 project_links:
   - label: Read the guide

@@ -5,6 +5,10 @@
 {%- endcomment -%}
 {%- include snippets/citation-data.html -%}
 {%- if citation_enabled -%}
+{%- assign citation_title_escaped = citation_title | escape -%}
+{%- assign citation_container_escaped = citation_container | escape -%}
+{%- capture citation_display_title -%}{%- include snippets/brand-text.html text=citation_title_escaped -%}{%- endcapture -%}
+{%- capture citation_display_container -%}{%- include snippets/brand-text.html text=citation_container_escaped -%}{%- endcapture -%}
 {%- capture citation_apa_authors -%}
   {%- for citation_apa_item in citation_apa_names -%}
     {%- unless forloop.first -%}
@@ -16,7 +20,7 @@
 {%- endcapture -%}
 {%- capture citation_apa_title -%}
   {%- if citation_title != empty -%}
-    {%- if citation_type == 'article' or citation_apa_type == 'post-weblog' -%}{{ citation_title | escape }}{%- else -%}<cite>{{ citation_title | escape }}</cite>{%- endif -%}
+    {%- if citation_type == 'article' or citation_apa_type == 'post-weblog' -%}{{ citation_display_title }}{%- else -%}<cite>{{ citation_display_title }}</cite>{%- endif -%}
     {%- assign citation_title_end = citation_title | slice: -1 -%}
     {%- unless citation_title_end == '.' or citation_title_end == '?' or citation_title_end == '!' -%}.{%- endunless -%}
   {%- endif -%}
@@ -29,14 +33,14 @@
 {%- capture citation_apa_source -%}
   {%- if citation_type == 'article' -%}
     {%- capture citation_journal -%}
-      {%- if citation_container != empty -%}<cite>{{ citation_container | escape }}</cite>{%- endif -%}
+      {%- if citation_container != empty -%}<cite>{{ citation_display_container }}</cite>{%- endif -%}
       {%- if citation_volume != empty -%}{%- if citation_container != empty -%}, {% endif -%}<em>{{ citation_volume | escape }}</em>{%- endif -%}
       {%- if citation_issue != empty -%}({{ citation_issue | escape }}){%- endif -%}
       {%- if citation_pages != empty -%}{%- if citation_container != empty or citation_volume != empty or citation_issue != empty -%}, {% endif -%}{{ citation_pages | escape }}{%- endif -%}
     {%- endcapture -%}
     {%- if citation_journal != empty -%}{{ citation_journal }}.{%- endif -%}
   {%- elsif citation_container != empty -%}
-    {%- if citation_apa_type == 'post-weblog' -%}<cite>{{ citation_container | escape }}</cite>{%- else -%}{{ citation_container | escape }}{%- endif -%}.
+    {%- if citation_apa_type == 'post-weblog' -%}<cite>{{ citation_display_container }}</cite>{%- else -%}{{ citation_display_container }}{%- endif -%}.
   {%- endif -%}
 {%- endcapture -%}
 <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">

@@ -137,6 +137,11 @@ These settings and front matter keys behave as in chulapa:
   search page reads `?q=`. Every word must match. Pages without a title or
   with `robots: noindex` stay out of the index, and dates are no longer
   indexed.
+- Algolia also uses the shared search interface. Keep `search.provider: algolia`,
+  `algolia.application_id`, `algolia.index_name`, `algolia.search_only_api_key`
+  and any `search.algolia_logo` override. The existing Algolia index can serve
+  the new interface. Continue building and publishing that index from your
+  indexing workflow.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
@@ -311,7 +316,7 @@ where needed.
 
 ## Not available yet
 
-- The `algolia`, `google` and `simplesearch` search providers, decided in
+- The `google` and `simplesearch` search providers, decided in
   the integrations audit.
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.

@@ -31,6 +31,7 @@ const builds = [
   [["test/_archive.yml"], "/test/archive-notes", ["--unpublished"]],
   [["test/_primary.yml", "test/_dual.yml", "test/_search.yml"], "/test/search-fuse", ["--unpublished"]],
   [["test/_search.yml", "test/_minisearch.yml"], "/test/search-minisearch", ["--unpublished"]],
+  [["test/_search.yml", "test/_algolia.yml"], "/test/search-algolia", ["--unpublished"]],
 ];
 
 const shell = process.platform === "win32";

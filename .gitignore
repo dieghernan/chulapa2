@@ -6,7 +6,6 @@
 .quarto
 *.Rproj
 .posit/assistant
-
 # Site build and browser tests
 /.bundle/
 /.jekyll-cache/
@@ -17,3 +16,4 @@
 /playwright-report/
 /test-results/
 Gemfile.lock
+_algolia_api_key

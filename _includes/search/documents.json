@@ -8,6 +8,7 @@
   document lists its title, subtitle, excerpt (or description), tags,
   categories and the first maxwords words of its text (default 30), without
   the date, and its social_image, og_image or header_image as a thumbnail.
+  Formatted titles also include title_html for display. Engines search title.
   Liquid tags that a page has not rendered yet are left out, and so is HTML
   between <!-- chulapa-search-skip --> and <!-- /chulapa-search-skip -->.
 {%- endcomment -%}
@@ -56,8 +57,11 @@
   {%- assign search_text = search_text | strip_html | normalize_whitespace | truncatewords: search_words, '' -%}
   {%- assign search_subtitle = doc.subtitle | markdownify | strip_html | normalize_whitespace -%}
   {%- assign search_excerpt = doc.excerpt | default: doc.description | markdownify | strip_html | normalize_whitespace -%}
+  {%- assign search_title_html = doc.title | markdownify -%}
+  {%- assign search_title = search_title_html | strip_html | normalize_whitespace -%}
   {%- unless search_first %},{% endunless %}{%- assign search_first = false -%}
-  {"url":{{ doc.url | relative_url | jsonify }},"title":{{ doc.title | markdownify | strip_html | normalize_whitespace | jsonify }},"subtitle":{{ search_subtitle | jsonify }},"excerpt":{{ search_excerpt | jsonify }},"tags":{{ doc.tags | default: '' | jsonify }},"categories":{{ doc.categories | default: '' | jsonify }},"content":{{ search_text | jsonify }}
+  {"url":{{ doc.url | relative_url | jsonify }},"title":{{ search_title | jsonify }},"subtitle":{{ search_subtitle | jsonify }},"excerpt":{{ search_excerpt | jsonify }},"tags":{{ doc.tags | default: '' | jsonify }},"categories":{{ doc.categories | default: '' | jsonify }},"content":{{ search_text | jsonify }}
+  {%- if search_title_html contains '<code' or search_title_html contains '<em' or search_title_html contains '<strong' or search_title_html contains '<span' %},"title_html":{{ search_title_html | normalize_whitespace | jsonify }}{% endif -%}
   {%- include snippets/document-images.html document=doc -%}
   {%- assign search_image = resolved_document_image -%}
   {%- if search_image != empty %},"img":{{ search_image | absolute_url | jsonify }}{% endif -%}
