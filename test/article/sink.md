@@ -130,11 +130,11 @@ puts "The market opens at 08:00"
 
 ### Carousel
 
-{% include snippets/carousel.html external=externalgallery interval=4000 controls=true indicators=true %}
+{% include snippets/carousel.html external=externalgallery label="External gallery" interval=4000 controls=true indicators=true %}
 
 ### Internal
 
-{% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
+{% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts label="Landscape illustrations" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
 
 ## Map
 
