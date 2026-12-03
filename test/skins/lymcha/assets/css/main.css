@@ -1653,6 +1653,7 @@ body {
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
   --bs-link-color: var(--chulapa-callout-title-color);
   --bs-link-hover-color: color-mix(in oklch, var(--chulapa-callout-title-color), var(--bs-fg-body) 40%);
+  display: block;
   position: relative;
   padding: var(--bs-spacer-5);
   padding-inline-start: var(--bs-spacer-8);
