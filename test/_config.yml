@@ -77,6 +77,7 @@ twitter_site: legacy_fixture
 author:
   name: Fixture Author
   url: /test/article/
+  avatar: ""
   location: Madrid
   links:
     - url: https://github.com/dieghernan
