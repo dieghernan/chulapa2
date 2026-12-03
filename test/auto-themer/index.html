@@ -57,7 +57,7 @@ published: false
                data-bs-theme="{{ mode }}" aria-labelledby="{{ mode }}-title"{% if generate == true %} data-generate-palette{% endif %}{% if color_overrides != empty %}
                style="{{ color_overrides | escape }}"{% endif %}>
         <h2 class="h4 mb-3" id="{{ mode }}-title">{{ mode | capitalize }} mode</h2>
-        <p class="alert theme-primary">This is a tinted surface with theme-colored text.</p>
+        <p class="alert theme-primary d-block">This is a tinted surface with theme-colored text.</p>
         <div class="d-flex flex-wrap gap-2">
           <button class="btn-solid theme-primary" type="button">Solid button</button>
           <button class="btn-outline theme-primary" type="button">Outline button</button>

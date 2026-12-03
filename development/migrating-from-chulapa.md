@@ -280,32 +280,38 @@ centered group, and its links take the skin's control radius. The theme's
 CSS does this, so the copied `justify-content-around`, `flex-grow-1` and
 `rounded-0` classes can stay.
 
-### Alerts in Markdown
+### Alerts and callouts in Markdown
 
-chulapa documented alerts written with Bootstrap 4 classes in a Kramdown
-attribute list. Bootstrap 6 has no `.alert-info` or `.alert-warning`, so
-these alerts lose their color. Replace the color class with a theme class
-and update the spacing:
+For editorial notices in Markdown, use chulapa2's `.callout-*` classes instead
+of Bootstrap `.alert`. They preserve Chulapa's Kramdown syntax and provide a
+named, styled callout:
 
 ```markdown
-<!-- chulapa -->
-{: .alert .alert-info .p-3 .mx-2 .mb-3}
-
-<!-- chulapa2 -->
-{: .alert .theme-info .p-5 .mx-3 .mb-5}
+This is an important note.
+{: .callout-important}
 ```
 
-Use `.theme-warning` in place of `.alert-warning`. The callout classes,
-such as `.callout-note`, need no changes. Their colors follow GitHub's
-alerts, as in chulapa's development version: note info, tip success,
-important primary, warning warning and caution danger. Up to chulapa
-v2.3.0, important used the danger color and caution the primary color.
-Callouts now use
-the body text size, a surface and border tinted from the skin's role
-color, an inner accent band as in Bootstrap 6's documentation instead of
-the title bar, links in the title color, and Bootstrap Icons instead of
-Font Awesome. Screen readers announce the title, so `role` and `aria-label`
-become optional.
+Bootstrap alerts remain available for UI feedback when you need the native
+component. Bootstrap 6 uses a flex layout for `.alert`; when Kramdown attaches
+that class to a paragraph, inline text and elements such as `<code>` become
+separate flex items. Add `.d-block` to keep the paragraph's normal text flow.
+Bootstrap 6 also has no `.alert-info` or `.alert-warning`, so replace legacy
+color classes with theme classes:
+
+```markdown
+The `jekyll-algolia` plugin is deprecated and no longer maintained.
+{: .alert .theme-warning .d-block .p-5 .mx-3 .mb-5}
+```
+
+The callout classes, such as `.callout-note`, need no renaming. Their colors
+follow GitHub's alerts, as in chulapa's development version: note info, tip
+success, important primary, warning warning and caution danger. Up to
+chulapa v2.3.0, important used the danger color and caution the primary color.
+Callouts use the body text size, a surface and border tinted from the skin's
+role color, an inner accent band as in Bootstrap 6's documentation instead of
+the title bar, links in the title color, and Bootstrap Icons instead of Font
+Awesome. Screen readers announce the title, so `role` and `aria-label` become
+optional.
 
 ## Update custom CSS
 

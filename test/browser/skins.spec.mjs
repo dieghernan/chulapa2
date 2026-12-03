@@ -280,7 +280,7 @@ test("maps Deeply's dark component values and uses native surfaces in the genera
       <table class="table table-hover">
         <tbody><tr class="theme-primary"><td data-deeply="table-cell">Primary row</td></tr></tbody>
       </table>
-      <div class="theme-warning"><p class="alert" data-deeply="alert">Warning alert</p></div>
+      <div class="theme-warning"><p class="alert d-block" data-deeply="alert">Warning alert</p></div>
       <div class="card theme-primary" data-deeply="card"><div class="card-body">Primary card</div></div>
       <label for="deeply-disabled">Disabled sample</label>
       <input id="deeply-disabled" class="form-control" value="Unavailable" disabled>

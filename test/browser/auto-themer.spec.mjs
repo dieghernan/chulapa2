@@ -526,6 +526,15 @@ test("renders multiple Markdown blocks inside a legacy callout", async ({ page }
   await expect(note).toHaveCSS("border-inline-start-width", "1px");
 });
 
+test("keeps Markdown alert paragraphs in block flow", async ({ page }) => {
+  await page.goto("test/markdown/");
+  const alert = page.locator("main p.alert");
+  await expect(alert).toHaveCount(1);
+  await expect(alert).toHaveCSS("display", "block");
+  await expect(alert.locator("code")).toHaveText("jekyll-algolia");
+  await expect(alert).toContainText("Its archived documentation remains available upstream.");
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

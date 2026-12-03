@@ -148,9 +148,11 @@ const sinkTargets = {
   "footer-icon-fallback": (page) => page.getByRole("contentinfo").getByRole("link", { name: "Email" }),
   // The Spotify direct link shows on keyboard focus.
   "spotify-link": (page) => page.getByRole("link", { name: "Open Belief by John Mayer on Spotify" }),
-  "carousel-control": (page) => page.getByRole("button", { name: "Next image" }),
-  "carousel-play-pause": (page) => page.locator(".chulapa-carousel .carousel-control-play-pause"),
-  "carousel-dot": (page) => page.getByRole("button", { name: "Show image 2" }),
+  ...Object.fromEntries([["external", "External gallery"], ["internal", "Landscape illustrations"]].flatMap(([kind, name]) => [
+    [`${kind}-carousel-control`, (page) => page.getByRole("region", { name }).getByRole("button", { name: "Next image" })],
+    [`${kind}-carousel-play-pause`, (page) => page.getByRole("region", { name }).locator(".carousel-control-play-pause")],
+    [`${kind}-carousel-dot`, (page) => page.getByRole("region", { name }).getByRole("button", { name: "Show image 2" })],
+  ])),
   // Each callout's surface and title, and its link.
   ...Object.fromEntries(["note", "tip", "important", "warning", "caution"].flatMap((kind) => [
     [`callout-${kind}`, (page) => page.locator(`.callout-${kind}`)],
