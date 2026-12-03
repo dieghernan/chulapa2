@@ -9,7 +9,7 @@
 {%- if gallery_images -%}
 <div class="chulapa-masonry my-5">
   {%- for image in gallery_images %}
-  <img class="d-block w-100 rounded-5" src="{{ image | absolute_url | escape }}" alt="Gallery image {{ forloop.index }}" loading="lazy">
+  <img class="d-block w-100 rounded-5" src="{{ image | absolute_url | escape }}" alt="{{ include.image_alts[image] | escape }}" loading="lazy">
   {%- endfor %}
 </div>
 {%- endif -%}

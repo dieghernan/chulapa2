@@ -310,7 +310,7 @@ test("omits the tables of contents when the options are off", async ({ page }) =
 test("adds a permalink to each content heading, shown on hover and focus", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("test/article/toc/");
-  const heading = page.getByRole("heading", { level: 2, name: /Opening hours/ });
+  const heading = page.getByRole("heading", { level: 2, name: "Opening hours", exact: true });
   // The link names its section, for screen readers and as a tooltip.
   const anchor = heading.getByRole("link", { name: "Permalink to Opening hours" });
   await expect(anchor).toHaveAttribute("href", "#opening-hours");
@@ -330,6 +330,14 @@ test("adds a permalink to each content heading, shown on hover and focus", async
   // The indexes read the headings before the permalinks are added.
   await expect(page.locator("#chulapa-toc .chulapa-heading-anchor, #sidetoc .chulapa-heading-anchor")).toHaveCount(0);
   await expect(page.locator("#chulapa-toc").getByRole("link", { name: "Opening hours", exact: true })).toHaveCount(1);
+});
+
+test("escapes quotes in heading permalink names and preserves authored labels", async ({ page }) => {
+  await page.goto("test/article/permalink-quotes/");
+  const heading = page.getByRole("heading", { name: 'Using "strict" & quotes', exact: true });
+  const link = heading.getByRole("link", { name: 'Permalink to Using "strict" & quotes', exact: true });
+  await expect(link).toHaveAttribute("title", 'Permalink to Using "strict" & quotes');
+  await expect(page.getByRole("heading", { name: "Custom label", exact: true })).toBeVisible();
 });
 
 test("leaves headings without an id unchanged", async ({ page }) => {

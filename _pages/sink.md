@@ -34,6 +34,10 @@ author:
 show_toc: true
 show_sidetoc: true
 permalink: /sink
+gallery_alts:
+  /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
+  /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
+  /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 series:
   - id: demos
     order: 2
@@ -133,17 +137,17 @@ puts "The market opens at 08:00"
 
 ### Internal
 
-{% include snippets/masonry.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true %}
+{% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true %}
 
 ## Masonry
 
 ### Carousel
 
-{% include snippets/carousel.html external=externalgallery interval=4000 controls=true indicators=true %}
+{% include snippets/carousel.html external=externalgallery label="External gallery" interval=4000 controls=true indicators=true %}
 
 ### Internal
 
-{% include snippets/carousel.html internal="kitchen-sink" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true %}
+{% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts label="Landscape illustrations" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true %}
 
 ## Map
 

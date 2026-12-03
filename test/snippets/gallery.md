@@ -5,6 +5,8 @@ subtitle: Masonry and carousel with light and dark photos of Madrid
 header_type: base
 permalink: /test/snippets/gallery/
 published: false
+gallery_alts:
+  /test/_fixtures/gallery/pelayo-arbues-JtvlCing_GU-unsplash.jpg: A view of Madrid
 ---
 
 Photos from the [chulapa2 collection on Unsplash](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2).
@@ -17,7 +19,7 @@ the fixtures under `test/_fixtures`.
 
 ## Masonry, internal
 
-{% include snippets/masonry.html internal="madrid" index_sort="basename" index_sort_asc=true %}
+{% include snippets/masonry.html internal="madrid" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true %}
 
 ## Carousel, external
 
@@ -25,4 +27,4 @@ the fixtures under `test/_fixtures`.
 
 ## Carousel, internal
 
-{% include snippets/carousel.html internal="madrid" index_sort="basename" index_sort_asc=true controls=true interval=4000 %}
+{% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Madrid gallery" index_sort="basename" index_sort_asc=true controls=true interval=4000 %}

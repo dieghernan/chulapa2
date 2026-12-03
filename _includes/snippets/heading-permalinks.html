@@ -1,0 +1,22 @@
+{%- comment -%}
+  The vendor include can substitute heading text into HTML, but does not
+  escape it for attributes. Read its link text and escape it here.
+{%- endcomment -%}
+{%- assign anchor_label_prefix = '<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to ' -%}
+{%- assign anchor_body = anchor_label_prefix | append: '%heading%</span>' -%}
+{%- capture anchored_html -%}
+  {%- include vendor/anchor_headings.html html=include.html headerAttrs='data-chulapa-heading-label' anchorClass='chulapa-heading-anchor' anchorBody=anchor_body -%}
+{%- endcapture -%}
+{%- assign heading_parts = anchored_html | split: ' data-chulapa-heading-label>' -%}
+{{- heading_parts.first -}}
+{%- assign anchor_start = 'class="chulapa-heading-anchor">' -%}
+{%- for heading_part in heading_parts offset: 1 -%}
+  {%- assign anchor_html = heading_part | split: anchor_start -%}
+  {%- assign heading_label = anchor_html[1] | split: '</a>' | first | remove_first: anchor_label_prefix | remove_first: '</span>' | escape_once -%}
+  {%- assign link_label = heading_label | prepend: 'Permalink to ' -%}
+  {%- capture anchor_title -%}class="chulapa-heading-anchor" title="{{ link_label }}">{%- endcapture -%}
+  {%- assign preceding_index = forloop.index0 -%}
+  {%- assign heading_open = heading_parts[preceding_index] | split: '<h' | last -%}
+  {%- unless heading_open contains ' aria-label=' or heading_open contains ' aria-labelledby=' %} aria-label="{{ heading_label }}"{% endunless -%}
+  >{{- heading_part | replace_first: anchor_start, anchor_title -}}
+{%- endfor -%}

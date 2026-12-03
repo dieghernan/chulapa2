@@ -75,9 +75,18 @@ test("supports desktop keyboard navigation and skips to the main content", async
 
 test("keeps the header on minimal pages that supply their own main element", async ({ page }) => {
   await page.goto("test/minimal-header/");
-  await expect(page.locator(".chulapa-header").getByRole("heading", { level: 1 }))
+  const main = page.getByRole("main");
+  await expect(page.getByRole("banner")).toHaveCount(1);
+  await expect(main).toHaveCount(1);
+  await expect(main).toHaveClass("container py-5");
+  await expect(main).toHaveAttribute("id", "minimal-main");
+  await expect(main.getByRole("heading", { level: 1 }))
     .toHaveText("Minimal page with a header");
-  await expect(page.locator("#chulapa-content")).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(main).toBeFocused();
+  await expect(page).toHaveURL(/#minimal-main$/);
 });
 
 test("renders one header when a layout sets header_in_content", async ({ page }) => {

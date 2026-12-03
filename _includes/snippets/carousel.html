@@ -12,11 +12,11 @@
 {%- if gallery_images -%}
   {%- assign carousel_interval = include.interval | default: 5000 -%}
   {%- assign carousel_id = gallery_images | join: '' | size | prepend: 'chulapa-carousel-' -%}
-<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="{{ carousel_id }}" role="region" aria-roledescription="carousel" aria-label="Images" data-bs-autoplay="true" data-bs-interval="{{ carousel_interval }}">
+<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="{{ carousel_id }}" role="region" aria-roledescription="carousel" aria-label="{{ include.label | default: 'Images' | escape }}" data-bs-autoplay="true" data-bs-interval="{{ carousel_interval }}">
   <div class="carousel-inner">
     {%- for image in gallery_images %}
     <div class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="Image {{ forloop.index }} of {{ forloop.length }}">
-      <img class="d-block object-fit-cover rounded-5" src="{{ image | absolute_url | escape }}" alt="" loading="lazy">
+      <img class="d-block object-fit-cover rounded-5" src="{{ image | absolute_url | escape }}" alt="{{ include.image_alts[image] | escape }}" loading="lazy">
     </div>
     {%- endfor %}
   </div>

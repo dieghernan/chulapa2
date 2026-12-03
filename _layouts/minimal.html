@@ -1,22 +1,43 @@
 {%- include snippets/page-language.html -%}
 {%- include snippets/theme-options.html -%}
+{%- comment -%} Keep an authored main landmark and its ID as the skip target. {%- endcomment -%}
+{%- assign main_parts = content | split: '<main' -%}
+{%- assign main_start = main_parts[1] | slice: 0 -%}
+{%- assign main_start_trimmed = main_start | strip -%}
+{%- assign skip_target = 'chulapa-content' -%}
+{%- assign has_main = false -%}
+{%- if main_parts.size > 1 and main_start == '>' or main_start_trimmed == '' -%}
+  {%- assign has_main = true -%}
+  {%- assign main_attrs = main_parts[1] | split: '>' | first -%}
+  {%- assign main_attrs_normalized = main_attrs | normalize_whitespace | prepend: ' ' -%}
+  {%- assign main_id = main_attrs_normalized | split: ' id="' -%}
+  {%- if main_id.size > 1 -%}
+    {%- assign skip_target = main_id[1] | split: '"' | first -%}
+  {%- else -%}
+    {%- assign main_id = main_attrs_normalized | split: " id='" -%}
+    {%- if main_id.size > 1 -%}
+      {%- assign skip_target = main_id[1] | split: "'" | first -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 <!doctype html>
 <html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   {% include head.html %}
   <body class="d-flex flex-column min-vh-100">
-    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">Skip to content</a>
     <header class="sticky-top" id="site-header">
 {%- capture site_navbar -%}{% include navbar.html %}{%- endcapture %}
 {% include snippets/indent-markup.html html=site_navbar prefix='      ' %}
     </header>
-    {%- comment -%} As in Chulapa, layouts that render their own header set header_in_content. {%- endcomment %}
+    {%- capture main_intro -%}
+    {%- comment -%} Layouts that render their own header set header_in_content. {%- endcomment %}
     {%- if page.show_header == true and layout.header_in_content != true %}
-{% include components/headers.html indent='    ' %}
+{% include components/headers.html indent='      ' %}
     {%- endif %}
-    <div id="chulapa-content" tabindex="-1"></div>
     {%- if metadata_page_path == '/' and layout.header_in_content != true %}
-    {% include snippets/author-microformats.html %}
+      {% include snippets/author-microformats.html %}
     {%- endif %}
+    {%- endcapture %}
     {%- comment %}
       Markdown tables scroll sideways on narrow screens inside Bootstrap's
       responsive wrapper, added here so that authors write plain Markdown.
@@ -26,7 +47,17 @@
       keep their own. Task list boxes take Bootstrap's check.
     {% endcomment %}
     {%- comment %} Markdown image captions become figures, so a caption takes its image's width. {% endcomment %}
-    {%- capture page_body %}{% include snippets/figure-captions.html html=content %}{% endcapture %}
+    {%- capture main_open -%}
+      <main{% if has_main %}{{ main_attrs }}{% endif %}{% unless main_id.size > 1 %} id="chulapa-content"{% endunless %}{% unless main_attrs_normalized contains ' tabindex=' %} tabindex="-1"{% endunless %}>
+      {{- main_intro -}}
+    {%- endcapture %}
+    {%- if has_main %}
+      {%- capture old_main_open %}<main{{ main_attrs }}>{% endcapture %}
+      {%- assign main_content = content | replace_first: old_main_open, main_open %}
+    {%- else %}
+      {%- capture main_content %}{{ main_open }}{{ content }}</main>{% endcapture %}
+    {%- endif %}
+    {%- capture page_body %}{% include snippets/figure-captions.html html=main_content %}{% endcapture %}
     {{ page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' }}
     {% include footer.html %}
     {% include components/scripts.html theme=true %}

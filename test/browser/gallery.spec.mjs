@@ -15,6 +15,8 @@ test("builds masonry galleries from external URLs and internal images", async ({
   await expect(external.locator("img")).toHaveCount(6);
   await expect(external.locator("img").first()).toHaveAttribute("src", /^https:\/\/images\.unsplash\.com\/photo-1458909760068/);
   await expect(external.locator("img").first()).toHaveAttribute("loading", "lazy");
+  await expect(external.locator("img").first()).toHaveAttribute("alt", "");
+  await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveCSS("column-count", "3");
 
   // image_col groups the fixtures; index_sort and index_sort_asc order them by file name.
@@ -33,6 +35,9 @@ test("builds carousels with Bootstrap's autoplay and a pause button", async ({ p
   const [external, internal] = await page.locator(".chulapa-carousel").all();
   await expect(external).toHaveAttribute("role", "region");
   await expect(external).toHaveAttribute("aria-roledescription", "carousel");
+  await expect(external).toHaveAccessibleName("Images");
+  await expect(internal).toHaveAccessibleName("Madrid gallery");
+  await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveAttribute("data-bs-interval", "5000");
   await expect(internal).toHaveAttribute("data-bs-interval", "4000");
   await expect(external.locator(".carousel-item")).toHaveCount(5);
