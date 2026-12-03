@@ -1,6 +1,6 @@
 ---
 layout: minimal
-title: chulapa2
+title: <span class="chulapa">chulapa2</span>
 ---
 
 <main class="container py-5" markdown="1">

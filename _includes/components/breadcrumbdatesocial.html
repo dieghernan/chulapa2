@@ -10,6 +10,8 @@
 <div class="row my-1 small">
           <div class="col{% if page.show_sociallinks %} lg:col-5{% else %} lg:col-8{% endif %} lg:offset-2">
             {%- if show_crumbs %}
+            {%- assign crumb_home_escaped = crumb_home | escape_once %}
+            {%- assign crumb_page_escaped = crumb_page | escape_once %}
             <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
               <ol class="breadcrumb">
                 {%- if crumb_items.size > 0 %}
@@ -18,10 +20,10 @@
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
                 {%- endfor %}
                 {%- else %}
-                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="{{ '/' | absolute_url | escape }}">{{ crumb_home | escape_once }}</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="{{ '/' | absolute_url | escape }}">{% include snippets/brand-text.html text=crumb_home_escaped %}</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
                 {%- endif %}
-                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="{{ page.url | absolute_url | escape }}">{{ crumb_page | escape_once }}</a></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="{{ page.url | absolute_url | escape }}">{% include snippets/brand-text.html text=crumb_page_escaped %}</a></li>
               </ol>
             </nav>
             {%- endif %}

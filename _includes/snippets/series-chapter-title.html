@@ -5,4 +5,9 @@
   {%- if series_file contains '.' -%}{%- assign series_file = series_file | split: '.' | pop | join: '.' -%}{%- endif -%}
   {%- assign series_title = series_file | replace: '-', ' ' | replace: '_', ' ' | strip | default: include.chapter.url -%}
 {%- endif -%}
-{{- series_title | escape_once -}}
+{%- assign series_title_escaped = series_title | escape_once -%}
+{%- if include.branded -%}
+  {%- include snippets/brand-text.html text=series_title_escaped -%}
+{%- else -%}
+  {{- series_title_escaped -}}
+{%- endif -%}

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Bootstrap 6 kitchen sink
-subtitle: Bootstrap 6 components, surfaces and states in the chulapa2 theme
+subtitle: Bootstrap 6 components, surfaces and states in the <span class="chulapa">chulapa2</span> theme
 header_type: base
 permalink: /bootstrap6
 show_sidetoc: true
