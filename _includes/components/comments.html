@@ -1,0 +1,19 @@
+{%- capture comments_widget -%}
+  {%- case site.comments.provider -%}
+    {%- when 'giscus' -%}
+      {%- assign giscus_include = site.comments.giscus_include | default: 'custom/giscus.html' -%}
+      {%- include {{ giscus_include }} -%}
+    {%- when 'disqus' -%}
+      {%- include components/disqus.html pageid=page.id pageurl=page.url -%}
+  {%- endcase -%}
+{%- endcapture -%}
+{%- assign comments_widget = comments_widget | strip -%}
+{%- if comments_widget != '' %}
+      <section id="chulapa-comments" class="container my-4" aria-label="Comments">
+        <div class="row justify-content-center">
+          <div class="col-12 lg:col-8">
+            {{ comments_widget }}
+          </div>
+        </div>
+      </section>
+{% endif -%}

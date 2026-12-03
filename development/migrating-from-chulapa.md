@@ -212,6 +212,18 @@ Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
 See the [video metadata reference](configuration.md#embedded-video).
 
+## Comments
+
+Chulapa2 can optionally generate a Giscus stylesheet that matches the
+site’s skin, fonts and active color mode. Keep the site-owned Giscus embed
+and its existing discussion mapping. To opt in, set its `data-theme` to
+the generated stylesheet URL, including the site’s base path. See
+[Giscus appearance](configuration.md#giscus-appearance).
+
+For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
+preserve existing threads. The integration converts the site’s color
+values to RGB for the Disqus embed. See [Disqus](configuration.md#disqus).
+
 ## Analytics
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.

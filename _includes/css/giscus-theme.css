@@ -1,0 +1,70 @@
+{%- include snippets/theme-options.html -%}
+@import url("https://giscus.app/themes/preferred_color_scheme.css");
+{%- include snippets/font-styles.html as_css=true %}
+
+{% include css/giscus-bootstrap-tokens.css %}
+
+/* Giscus renders in a separate document, so map its roles to the skin tokens. */
+main {
+  color-scheme: light;
+  font-family: var(--bs-body-font-family, system-ui), sans-serif;
+  --bs-bg-body: Canvas;
+  --bs-fg-body: CanvasText;
+  --bs-bg-1: color-mix(in srgb, var(--bs-bg-body) 94%, var(--bs-fg-body));
+  --bs-bg-2: color-mix(in srgb, var(--bs-bg-body) 88%, var(--bs-fg-body));
+  --bs-border-color: color-mix(in srgb, var(--bs-bg-body) 75%, var(--bs-fg-body));
+  --bs-primary-bg: Highlight;
+  --bs-primary-contrast: HighlightText;
+  --bs-link-color: LinkText;
+
+  --color-fg-default: var(--bs-fg-body);
+  --color-fg-muted: var(--bs-fg-2, color-mix(in srgb, var(--bs-fg-body) 75%, var(--bs-bg-body)));
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-canvas-default: var(--bs-bg-body);
+  --color-canvas-overlay: var(--bs-bg-body);
+  --color-canvas-inset: var(--bs-bg-1);
+  --color-canvas-subtle: var(--bs-bg-1);
+  --color-border-default: var(--bs-border-color);
+  --color-border-muted: var(--bs-border-subtle, var(--bs-border-color));
+  --color-accent-fg: var(--bs-link-color);
+  --color-accent-emphasis: var(--bs-link-hover-color, var(--bs-link-color));
+  --color-accent-muted: var(--bs-primary-border, var(--bs-border-color));
+  --color-accent-subtle: var(--bs-primary-bg-subtle, var(--bs-bg-2));
+  --color-btn-text: var(--color-fg-default);
+  --color-btn-bg: var(--bs-bg-1);
+  --color-btn-border: var(--color-border-default);
+  --color-btn-hover-bg: var(--bs-bg-2);
+  --color-btn-hover-border: var(--color-border-default);
+  --color-btn-primary-text: var(--bs-primary-contrast);
+  --color-btn-primary-bg: var(--bs-primary-bg);
+  --color-btn-primary-border: var(--color-border-default);
+  --color-btn-primary-hover-bg: color-mix(in oklab, var(--bs-primary-bg) 85%, var(--bs-bg-body));
+  --color-btn-primary-hover-border: var(--color-btn-primary-border);
+  --color-social-reaction-bg-hover: var(--bs-bg-2);
+  --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
+}
+
+@media (prefers-color-scheme: dark) {
+  main {
+    color-scheme: dark;
+  }
+}
+
+/* Apply the new palette immediately when the host switches color mode. */
+main .btn-primary {
+  transition: none;
+}
+
+main :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+main :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bs-heading-font-family, inherit);
+}
+
+main :is(code, pre) {
+  font-family: var(--bs-font-mono, monospace);
+}
+
+{% include css/auto-themer.css media_modes=true %}

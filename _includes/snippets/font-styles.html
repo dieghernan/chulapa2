@@ -3,20 +3,34 @@
   {%- assign google_fonts = site.googlefonts -%}
 {%- endif -%}
 {%- assign google_fonts_count = google_fonts | size -%}
+{%- if include.as_css != true %}
 {%- if main_skin_fonts or dark_skin_fonts or google_fonts_count > 0 %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {%- endif %}
+{%- endif %}
 {%- if main_skin_fonts %}
+  {%- if include.as_css %}
+@import url({{ main_skin_fonts | jsonify }});
+  {%- else %}
     <link rel="stylesheet" href="{{ main_skin_fonts | escape }}">
+  {%- endif %}
 {%- endif %}
 {%- if dark_skin_fonts and dark_skin_fonts != main_skin_fonts %}
+  {%- if include.as_css %}
+@import url({{ dark_skin_fonts | jsonify }});
+  {%- else %}
     <link rel="stylesheet" href="{{ dark_skin_fonts | escape }}">
+  {%- endif %}
 {%- endif %}
 {%- for font in google_fonts %}
   {%- assign font_url = font.url | strip %}
   {%- assign font_origin = font_url | slice: 0, 29 %}
   {%- if font_origin == 'https://fonts.googleapis.com/' %}
+    {%- if include.as_css %}
+@import url({{ font_url | jsonify }});
+    {%- else %}
     <link rel="stylesheet" href="{{ font_url | escape }}">
+    {%- endif %}
   {%- endif %}
 {%- endfor -%}

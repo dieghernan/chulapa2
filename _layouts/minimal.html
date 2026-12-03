@@ -58,7 +58,15 @@
       {%- capture main_content %}{{ main_open }}{{ content }}</main>{% endcapture %}
     {%- endif %}
     {%- capture page_body %}{% include snippets/figure-captions.html html=main_content %}{% endcapture %}
-    {{ page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' }}
+    {%- assign page_body = page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' %}
+    {%- if page.show_comments %}
+      {%- capture comments_section %}{% include components/comments.html %}{% endcapture %}
+      {%- if comments_section != '' %}
+        {%- assign comments_and_main_end = comments_section | append: '    </main>' %}
+        {%- assign page_body = page_body | replace_first: '</main>', comments_and_main_end %}
+      {%- endif %}
+    {%- endif %}
+    {{ page_body }}
     {% include footer.html %}
     {% include components/scripts.html theme=true %}
     {%- capture custom_bottomscripts -%}{% include custom/custom_bottomscripts.html %}{%- endcapture %}

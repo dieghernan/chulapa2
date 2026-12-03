@@ -1,12 +1,13 @@
 {%- include snippets/author-identity.html author=include.author -%}
+{%- assign identity_avatar = identity_author.avatar | strip -%}
 {%- if identity_name != empty -%}
 <span class="p-author h-card" hidden>
   <span class="p-name">{{ identity_name | escape }}</span>
   {%- if identity_url != empty %}
   <a class="u-url" href="{{ identity_url | absolute_url | escape }}">{{ identity_name | escape }}</a>
   {%- endif %}
-  {%- if identity_author.avatar %}
-  <img class="u-photo" src="{{ identity_author.avatar | absolute_url | escape }}" alt="">
+  {%- if identity_avatar != empty %}
+  <img class="u-photo" src="{{ identity_avatar | absolute_url | escape }}" alt="">
   {%- endif %}
   {%- if identity_author.location %}
   <span class="p-region">{{ identity_author.location | escape }}</span>

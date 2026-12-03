@@ -4,6 +4,11 @@ lang: en
 url: "https://dieghernan.github.io"
 baseurl: "/chulapa2"
 
+author:
+  name: dieghernan
+  url: https://github.com/dieghernan
+  avatar: https://github.com/dieghernan.png
+
 # Keep the demo default under the legacy name so a consumer's google_fonts can override it.
 googlefonts:
 - url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
@@ -20,7 +25,9 @@ navbar:
   nav:
     - title: Home
       url: /
-    - title: Demos
+    - title: Demo blog
+      url: /blog/
+    - title: Other demos
       child:
         - title: '<span class="chulapa">chulapa2</span> Reboot'
           url: "/reboot"
@@ -103,6 +110,10 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
+paginate: 4
+paginate_path: "/blog/page:num/"
+paginator_maxnum: 3
+
 exclude:
   - .Rproj.user
   - "*.Rproj"
@@ -131,14 +142,41 @@ exclude:
 include:
 - _pages
 
+comments:
+  provider: giscus
+  giscus_include: demos/giscus.html
+
 # The public demos' internal galleries use the kitchen sink images.
 defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      include_on_feed: true
   - scope:
       path: assets/img/kitchen-sink
     values:
       image_col: kitchen-sink
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+      permalink: /blog/:year/:month/:day/:title.html
+      header_type: post
+      include_on_search: true
+      include_on_feed: true
+      show_date: true
+      show_related: true
+      related_label: <h2 class="fs-xl">Related posts</h2>
+      show_random: true
+      random_label: <h2 class="fs-xl">More posts</h2>
+      show_bottomnavs: true
+      show_sociallinks: true
+      show_comments: true
+      show_tags: true
+      show_categories: true
+      show_author: true
+      # "How to cite this post" after every post, and Google Scholar's meta tags.
+      citation:
+        type: post-weblog
+      google-scholar: true
+      show_breadcrumb: true
+      breadcrumb_list:
+        - label: Blog
+          url: /blog/
