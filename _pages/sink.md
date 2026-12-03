@@ -122,7 +122,10 @@ puts "The market opens at 08:00"
 
 ## Media
 
-{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww"
+   name="Menorca - Isla Bonita"
+   thumbnail_url="https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg"
+   upload_date="2019-07-27T12:44:00-07:00" %}
 
 {% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" %}
 
