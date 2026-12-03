@@ -116,9 +116,12 @@ test("lets reviewers move between the skins and pages of the previews", async ({
 
 for (const [skin, scheme] of audited) {
   test(`${skin} keeps its primary and accessible states at mobile and desktop widths`, async ({ page }) => {
+    await offline(page);
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`test/skins/${skin}/`);
+      // Start the audit once the document has loaded its CSS and modules.
+      // Unrelated images and embeds can still be loading.
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
       const html = page.locator("html");
       await expect(html).toHaveCSS("--bs-primary-base", identity[skin]);
       await expect(html).toHaveCSS("color-scheme", scheme);
@@ -149,7 +152,7 @@ for (const [skin] of audited) {
       await offline(page);
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
-        await page.goto(`test/skins/${skin}/${path}`);
+        await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
         await markTargets(page, targets);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} ${label} overflow`).toBe(true);
         await audit(page, `${skin} ${label} at ${width}px`, componentExceptions(skin));
