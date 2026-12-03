@@ -2,14 +2,15 @@
   Author card beside the article, as in Chulapa. Uses the page author or the
   site author. Link icons follow snippets/icon.html.
 {%- endcomment -%}
+{%- assign author = site.author -%}
+{%- assign author_avatar = author.avatar | strip | default: site.github.owner_gravatar_url | strip -%}
+{%- assign author_url = author.url | strip | default: site.github.owner_url | strip -%}
 {%- if page.author.name -%}
   {%- assign author = page.author -%}
-{%- else -%}
-  {%- assign author = site.author -%}
+  {%- assign author_avatar = author.avatar | strip -%}
+  {%- assign author_url = author.url | strip -%}
 {%- endif -%}
 {%- assign author_name = author.name | default: site.github.owner_name | strip -%}
-{%- assign author_avatar = author.avatar | strip -%}
-{%- assign author_url = author.url | strip -%}
 <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
                 {%- if author_avatar != empty %}

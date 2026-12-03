@@ -16,6 +16,7 @@ writeFileSync(urlConfig, `url: "${url}"\n`);
 // [extra config files, baseurl suffix, extra flags, Jekyll environment]
 const builds = [
   [[], "", ["--drafts", "--unpublished"]],
+  [["test/_author-github-fallback.yml"], "/test/author-github-fallback", ["--unpublished"]],
   [["test/_themed.yml"], "/test/themed", ["--unpublished"]],
   [["test/_primary.yml"], "/test/primary", []],
   [["test/_primary.yml", "test/_explicit-primary.yml"], "/test/explicit-primary", []],
