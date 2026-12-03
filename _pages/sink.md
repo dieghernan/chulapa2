@@ -135,8 +135,10 @@ $$
 
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww"
    name="Menorca - Isla Bonita"
+   description="Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone."
    thumbnail_url="https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg"
-   upload_date="2019-07-27T12:44:00-07:00" %}
+   upload_date="2019-07-27T12:44:00-07:00"
+   duration="PT2M52S" %}
 
 {% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" %}
 
