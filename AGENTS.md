@@ -446,6 +446,13 @@ items you open as part of creating them, and label incoming items at first
 triage. Before closing an issue or merging a pull request, verify that it is
 labeled.
 
+Set an issue's GitHub Type at first triage when the category is clear and
+helps distinguish the work. Use Bug for unexpected behavior, Feature for
+new functionality, and Task for concrete maintenance, validation, or
+documentation work. Leave broad trackers and ambiguous issues untyped.
+Type applies to issues only. Labels remain required for issues and pull
+requests.
+
 Use the [chulapa label catalog](https://github.com/dieghernan/chulapa/labels)
 as the baseline and preserve chulapa2-specific labels. Choose labels from the
 issue or pull request's purpose, discussion, and changed files. Add
