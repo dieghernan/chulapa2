@@ -267,11 +267,17 @@ async function searchAlgolia(box, query, limit) {
     const item = { url, img: algoliaUrl(hit.social_image || hit.og_image || hit.header_image || hit.header_img, root) };
     const ranges = {};
     const formats = {};
+    const highlights = hit._highlightResult;
+    const htmlHighlight = highlights?.html;
+    const contentHighlight = highlights?.content;
+    // The index can make content searchable while keeping html for display.
+    const useContentHighlight = contentHighlight?.value && contentHighlight.matchLevel !== "none"
+      && (!htmlHighlight?.value || htmlHighlight.matchLevel === "none");
     for (const field of ["title", "subtitle", "excerpt", "content"]) {
-      const source = field === "content" && hit.html ? "html"
+      const source = field === "content" && hit.html && !useContentHighlight ? "html"
         : field === "excerpt" && !hit.excerpt ? (hit.excerpt_text ? "excerpt_text" : "excerpt_html")
         : field;
-      const highlighted = hit._highlightResult?.[source]?.value ?? hit[source];
+      const highlighted = highlights?.[source]?.value ?? hit[source];
       ({ text: item[field], ranges: ranges[field], formats: formats[field] } = readResultHtml(highlighted));
     }
     if (!item.title.trim()) item.title = url;

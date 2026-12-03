@@ -32,10 +32,12 @@ test("queries an existing Algolia index through the shared dialog and results pa
                 value: '<mark>Tapas</mark> <em>near</em> the <code onclick="unexpected()">markets</code>',
               },
               html: {
+                matchLevel: "full",
                 value: '<p><strong><mark>Tapas</mark></strong> &amp; <em>small dishes</em> from ' +
                   '<span class="chulapa unwanted">Chulapa</span>. <a href="/elsewhere/">Local recipes</a>. ' +
                   "A longer description of the market. ".repeat(6) + "</p><script>unexpected()</script>",
               },
+              content: { matchLevel: "full", value: "<mark>Tapas</mark> in plain text" },
             },
           },
           { title: "Unsafe URL", url: "javascript:alert(1)" },
@@ -86,6 +88,29 @@ test("queries an existing Algolia index through the shared dialog and results pa
     expect(thumbnail.width).toBeLessThanOrEqual(120);
     expect(thumbnail.x - (excerpt.x + excerpt.width)).toBeCloseTo(width === 390 ? 16 : 20, 0);
   }
+});
+
+test("keeps an Algolia content match beyond the start of the snippet", async ({ page }) => {
+  const beforeMatch = "A description of the neighborhood. ".repeat(8);
+  const content = beforeMatch + "The market serves tapas.";
+  const html = `<p>${content}</p>`;
+  const highlight = { value: beforeMatch + "The market serves <mark>tapas</mark>.", matchLevel: "full" };
+  await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", (route) =>
+    route.fulfill({
+      json: {
+        nbHits: 2,
+        hits: [
+          { title: "Market guide", url: "/guide/", content, html, _highlightResult: { content: highlight } },
+          {
+            title: "Menu", url: "/menu/", content, html,
+            _highlightResult: { content: highlight, html: { value: html, matchLevel: "none" } },
+          },
+        ],
+      },
+    }));
+  await page.goto(`${algolia}test/search/?q=tapas`);
+  const results = page.getByRole("list", { name: "Search results" });
+  await expect(results.locator("p mark")).toHaveText(["tapas", "tapas"]);
 });
 
 for (const [site, library] of [[algolia, null], [fuse, "fuse.js"], [minisearch, "minisearch"]]) {
