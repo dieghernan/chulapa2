@@ -632,10 +632,12 @@ body {
   text-align: end;
 }
 
-/* The search page's thumbnail, beside the result, as in chulapa. */
-.chulapa-search-img {
-  flex-shrink: 0;
+/* Let the excerpt set the row height when it accompanies a thumbnail. */
+.chulapa-search-thumbnail {
   inline-size: clamp(5rem, 25%, 10rem);
+}
+
+.chulapa-search-thumbnail:only-child {
   aspect-ratio: 3 / 2;
 }
 

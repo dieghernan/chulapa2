@@ -270,9 +270,9 @@ function render(box, query, results, total = results.length) {
     }
     const excerpt = text ? `<p class="flex-grow-1 small border-start ps-3 mb-0">${text}</p>` : "";
     const image = item.img
-      ? `<img class="chulapa-search-img ms-auto rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy">`
+      ? `<div class="chulapa-search-thumbnail position-relative flex-shrink-0 ms-auto"><img class="chulapa-search-img position-absolute top-0 start-0 w-100 h-100 rounded-5 object-fit-cover" src="${escapeHtml(item.img)}" alt="" loading="lazy"></div>`
       : "";
-    const details = excerpt || image ? `<div class="d-flex gap-4 align-items-start mt-5">${excerpt}${image}</div>` : "";
+    const details = excerpt || image ? `<div class="d-flex gap-4 mt-5">${excerpt}${image}</div>` : "";
     entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
