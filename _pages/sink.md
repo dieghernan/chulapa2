@@ -33,6 +33,7 @@ author:
       label: Twitter
 show_toc: true
 show_sidetoc: true
+mathjax: true
 permalink: /sink
 gallery_alts:
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
@@ -115,6 +116,16 @@ The market opens on Sundays and public holidays.[^hours]
 ```ruby
 puts "The market opens at 08:00"
 ```
+
+## Mathematics
+
+For a right triangle, the Pythagorean theorem states that $$a^2 + b^2 = c^2$$.
+
+The area under the line $$y = x$$ on the unit interval is
+
+$$
+\int_0^1 x\,dx = \frac{1}{2}.
+$$
 
 ## Series navigation
 
