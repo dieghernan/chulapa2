@@ -192,6 +192,11 @@ copied provider includes and scripts. See the
   index. If you need Google Custom Search specifically, keep a site-owned
   integration; there is no built-in Google provider.
 
+If you already use Algolia, keep the same index and search credentials.
+chulapa2 excludes both initial suggestions and typed searches from Algolia
+Analytics reports. The site still sends search queries to Algolia to retrieve
+results from the index.
+
 ## Search and sharing metadata
 
 Use the `social_*` fields for sharing metadata and `x_handle` for the site's
