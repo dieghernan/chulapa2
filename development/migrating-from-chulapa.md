@@ -234,6 +234,13 @@ For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
 preserve existing threads. The integration converts the site’s color
 values to RGB for the Disqus embed. See [Disqus](configuration.md#disqus).
 
+Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
+If you want to keep one of them, move its embed into a site-owned include,
+render that include from a layout on the pages where you want comments,
+and remove the old `comments.provider` value. Keep your existing provider
+settings and thread mapping. A shared custom comments include is planned
+in [issue #116](https://github.com/dieghernan/chulapa2/issues/116).
+
 ## Analytics
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
