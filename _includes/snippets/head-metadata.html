@@ -51,7 +51,8 @@
 {%- endif -%}
 {%- assign emitted_metadata_locales = ',' | append: metadata_locale | append: ',' -%}
 {%- assign metadata_x_handle = site.x_handle | default: site.twitter_site | strip | remove_first: '@' -%}
-{%- assign article_author_source = page.author | default: site.author -%}
+{%- include snippets/resolve-author.html author=page.author -%}
+{%- assign article_author_source = resolved_author -%}
 {%- assign metadata_x_creator = article_author_source.x_handle | strip | remove_first: '@' -%}
 {%- if metadata_title != empty %}
     <title>{{ metadata_title | escape_once }}</title>

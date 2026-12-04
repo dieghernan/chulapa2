@@ -210,6 +210,10 @@ set `author.x_handle` explicitly in the page front matter or on the site author
 in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
 the site account (`twitter:site`).
 
+Use `author.name` for a page author. If your front matter used a plain
+`author: "Name"` value, move it to `author.name` for the whole page or to
+`citation.author` for the citation widget and Google Scholar.
+
 ### Structured data
 
 Keep `schema_image` for post images and the `publisher` map when you have an

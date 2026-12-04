@@ -430,8 +430,9 @@ point and the same collection one more. Documents need 3 points.
 The map takes CSL-style fields: `type` (`post-weblog` by default for posts,
 `webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
 `issued`, `container-title`, `volume`, `issue`, `page`, `url` and `doi`.
-`author` falls back to the page author and then the site author; a name is a
-string or a map with `given`, `family`, `literal` and the CSL particles.
+`citation.author` takes a name or list of names. A name is a string or a map
+with `given`, `family`, `literal` and the CSL particles. If the citation
+omits it, the theme uses the page's `author.name` and then the site's `author.name`.
 `title`, `issued` and `url` fall back to the page title, date and address,
 and `container-title` to the site title for web entries. Google Scholar also
 reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,

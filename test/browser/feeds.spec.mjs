@@ -51,6 +51,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
   expect(feed.items[0].authors).toEqual([{ name: "Fixture Author", url: home + "test/article/" }]);
   expect(feed.items[0].content_html).toContain("A note from the archive fixture");
   expect(feed.items[0].image).toBe(home + "test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg");
+  expect(feed.items[1].authors).toEqual([{ name: "Fixture Author", url: home + "test/article/" }]);
   expect(feed.items[1]).not.toHaveProperty("image");
 });
 

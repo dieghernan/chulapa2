@@ -83,7 +83,7 @@
 {%- endif -%}
 
 {%- comment -%}
-  Authors from citation.author, else the page author, else the site author.
+  Authors from citation.author, else the page author.name, else the site author.name.
   Each is a name string, or a map whose name is a string or has given,
   family, literal and particles. APA uses "Family, G.", BibTeX "Family,
   Given", Google Scholar "Given Family"; a literal name stays as written.
@@ -91,7 +91,7 @@
 {%- assign citation_apa_names = '' | split: ',' -%}
 {%- assign citation_bib_names = citation_apa_names -%}
 {%- assign citation_full_names = citation_apa_names -%}
-{%- assign citation_author_sources = citation_apa_names | push: page.citation.author | push: page.author | push: site.author -%}
+{%- assign citation_author_sources = citation_apa_names | push: page.citation.author | push: page.author.name | push: site.author.name -%}
 {%- for citation_source in citation_author_sources -%}
   {%- assign citation_source_kind = citation_source | jsonify | slice: 0 -%}
   {%- assign citation_authors = citation_source -%}

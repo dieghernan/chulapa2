@@ -1,0 +1,6 @@
+{%- assign resolved_page_author = nil -%}
+{%- assign resolved_author_kind = include.author | jsonify | slice: 0, 1 -%}
+{%- if resolved_author_kind == '{' and include.author != empty -%}
+  {%- assign resolved_page_author = include.author -%}
+{%- endif -%}
+{%- assign resolved_author = resolved_page_author | default: site.author -%}

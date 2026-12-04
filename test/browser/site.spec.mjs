@@ -236,6 +236,7 @@ test("emits structured data for posts with their own author and images", async (
   await expect(page.locator('head meta[property="article:author"]')).toHaveCount(0);
   await page.goto("test/tokens/test/posts/tapas/");
   await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", `${base}/test/article/`);
+  await expect(page.locator("main > .p-author.h-card .p-name")).toHaveText("Fixture Author");
   const [, plainPost] = JSON.parse(await script.textContent())["@graph"];
   expect(plainPost.author).toMatchObject({
     "@type": "Person", name: "Fixture Author", url: `${base}/test/article/`,
