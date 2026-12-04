@@ -237,8 +237,11 @@ values to RGB for the Disqus embed. See [Disqus](configuration.md#disqus).
 ## Analytics
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
-Replace any Universal Analytics `analytics_id` with a GA4 measurement ID
-under `gtag_id` if you still need Google Analytics. See the
+chulapa2 expects a GA4 web stream measurement ID beginning with `G-` in
+`gtag_id`. If Chulapa used a Google tag ID beginning with `GT-`, copy the
+measurement ID from your GA4 web stream and use it in `gtag_id`. If you used
+Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
+your GA4 measurement ID if you still need Google Analytics. See the
 [analytics settings](configuration.md#analytics).
 
 ## Build with GitHub Actions
