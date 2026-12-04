@@ -1,4 +1,5 @@
 chulapa-skin:
+  highlight: theme
   use-dual-mode: true
   autothemer: true
   vars:

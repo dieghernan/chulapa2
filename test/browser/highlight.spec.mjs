@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
+import { readContrasts } from "./contrast.mjs";
 
 const light = {
   background: "rgb(246, 248, 250)",
@@ -87,6 +88,40 @@ test("switches between legacy palettes when the main skin is dark", async ({ pag
     background: "rgb(243, 255, 255)",
     keyword: "rgb(25, 0, 58)",
   });
+});
+
+test("the theme highlighter inherits each Auto Themer mode's colors", async ({ page }) => {
+  await page.goto("test/themed/");
+  const sample = codeSample(page);
+  const { block } = sample;
+  const themeMenu = colorMode(page);
+  const backgrounds = new Set();
+  for (const mode of ["light", "dark"]) {
+    await themeMenu.choose(mode);
+    const palette = await block.evaluate((pre) => {
+      const probe = document.createElement("span");
+      pre.append(probe);
+      function resolve(property, token) {
+        probe.style.setProperty(property, `var(${token})`);
+        return getComputedStyle(probe).getPropertyValue(property);
+      }
+      const colors = {
+        background: resolve("background-color", "--bs-bg-1"),
+        keyword: resolve("color", "--bs-primary-fg-emphasis"),
+        string: resolve("color", "--bs-success-fg-emphasis"),
+      };
+      probe.remove();
+      return colors;
+    });
+    await expectPalette(sample, palette);
+    await expect(block.locator(".s2").first()).toHaveCSS("color", palette.string);
+    backgrounds.add(palette.background);
+
+    const contrast = await readContrasts(block.or(block.locator(".k, .s2, .c1")));
+    expect(contrast.length).toBeGreaterThan(3);
+    expect(Math.min(...contrast.map(({ text }) => text))).toBeGreaterThanOrEqual(4.5);
+  }
+  expect(backgrounds.size).toBe(2);
 });
 
 test("uses the default stylesheet for unset or unknown highlighters", async ({ page }) => {

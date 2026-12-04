@@ -99,10 +99,14 @@ An omitted or unsupported main value uses `default`. The alternate appearance
 inherits the main highlighter when its value is omitted or unsupported. The
 site compiles only the selected palettes into `assets/css/main.css`.
 
-The [palette catalog](../_includes/highlight/catalog.html) lists all 71 names,
+The [palette catalog](../_includes/highlight/catalog.html) lists all 71 Chulapa names,
 including `dracula`, `gruvbox.dark`, `nord.darker`, `solarized.light`, and
 `stackoverflow.dark`. Some palettes use their original token colors and can
 have lower contrast than the default palette.
+
+Set `highlight: theme` to use the active skin's colors for code blocks. The
+palette follows light and dark mode and uses colors from Auto Themer when
+enabled. If you override theme colors, check code contrast in both modes.
 
 ## Configure tokens
 

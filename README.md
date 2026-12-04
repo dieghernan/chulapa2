@@ -168,6 +168,8 @@ or unsupported value. The alternate appearance inherits the main highlighter
 when its value is omitted or unsupported. The kitchen sink includes a fenced
 Ruby example to compare the configured palettes.
 
+Set `highlight: theme` to adapt syntax colors to the active skin.
+
 ## Add a callout
 
 Use `callout-note`, `callout-tip`, `callout-important`, `callout-warning`
