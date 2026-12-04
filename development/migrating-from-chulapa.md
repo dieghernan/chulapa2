@@ -176,8 +176,6 @@ See the [configuration reference](configuration.md) for each setting and the
 
 ## Web fonts
 
-## Web fonts
-
 Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
 The legacy key `googlefonts` still works. If it listed a stylesheet from
 another provider, move that link to `_includes/custom/custom_head.html`.
