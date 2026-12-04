@@ -1,13 +1,7 @@
-{%- assign identity_author = include.author -%}
-{%- unless identity_author -%}
-  {%- assign identity_author = site.author -%}
-{%- endunless -%}
+{%- include snippets/resolve-author.html author=include.author -%}
+{%- assign identity_author = resolved_author -%}
 {%- assign identity_name = identity_author.name -%}
-{%- assign identity_author_kind = identity_author | jsonify | slice: 0, 1 -%}
-{%- if identity_author_kind == '"' -%}
-  {%- assign identity_name = identity_author -%}
-{%- endif -%}
-{%- unless include.author -%}
+{%- unless resolved_page_author -%}
   {%- assign identity_name = identity_name | default: site.github.owner_name -%}
 {%- endunless -%}
 {%- assign identity_name = identity_name | strip_html | normalize_whitespace | strip -%}

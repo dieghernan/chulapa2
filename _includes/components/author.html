@@ -35,7 +35,7 @@
                     {%- unless link_url contains ':' or link_url contains '/' %}{%- assign link_url = link_url | prepend: 'mailto:' %}{%- endunless %}
                   {%- endif %}
                   {%- assign link_label = link.label | default: link.icon | strip %}
-                  <li><a class="{% if link_url contains 'mailto:' %}u-email{% else %}u-url{% endif %}" href="{{ link_url | escape }}"{% unless link_url contains 'mailto:' %} rel="me"{% endunless %} title="{{ link_label | escape }}" aria-label="{{ link_label | escape }}">{% include snippets/icon.html icon=link.icon label=link_label %}</a></li>
+                  <li><a class="{% if link_url contains 'mailto:' %}u-email{% else %}u-url{% endif %}" href="{{ link_url | escape }}" title="{{ link_label | escape }}" aria-label="{{ link_label | escape }}">{% include snippets/icon.html icon=link.icon label=link_label %}</a></li>
                   {%- endfor %}
                 </ul>
                 {%- endif %}

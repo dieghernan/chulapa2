@@ -146,7 +146,8 @@ These settings and front matter keys behave as in chulapa:
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
   hyphenated ones where they are unique. The cloud emits `CollectionPage`
-  and `ItemList` JSON-LD. Microformats2 is still under review.
+  and `ItemList` JSON-LD and exposes its listed documents as Microformats2
+  `h-entry` items within an `h-feed`.
 - The `custom_head_before_css`, `custom_head` and `custom_bottomscripts`
   hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
   with Dart Sass. Dart Sass deprecates `@import` and the global color
@@ -174,6 +175,22 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
 
+## Web fonts
+
+Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
+The legacy key `googlefonts` still works. If it listed a stylesheet from
+another provider, move that link to `_includes/custom/custom_head.html`.
+For self-hosted fonts, declare the font files with `@font-face` in
+`assets/css/custom.css`.
+
+## MathJax
+
+Keep `mathjax: true` and Kramdown’s `$$...$$` syntax for inline and display
+math. chulapa2 loads MathJax 4. If you have a custom configuration, check the
+[MathJax 4 upgrade guide](https://docs.mathjax.org/en/stable/upgrading/v3.html).
+If you load MathJax yourself in `_includes/custom/custom_head.html`, omit
+`mathjax: true` on those pages to avoid loading it twice.
+
 ## Search provider migration
 
 Chulapa's `google` and `simplesearch` providers are retired. To use the shared
@@ -192,6 +209,11 @@ copied provider includes and scripts. See the
   index. If you need Google Custom Search specifically, keep a site-owned
   integration; there is no built-in Google provider.
 
+If you already use Algolia, keep the same index and search credentials.
+chulapa2 excludes both initial suggestions and typed searches from Algolia
+Analytics reports. The site still sends search queries to Algolia to retrieve
+results from the index.
+
 ## Search and sharing metadata
 
 Use the `social_*` fields for sharing metadata and `x_handle` for the site's
@@ -199,6 +221,15 @@ account on X. Chulapa's `og_*` fields and `twitter_site` still work as
 fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
 See the [metadata reference](configuration.md#search-and-social-metadata)
 for the fields and their defaults.
+
+Chulapa inferred the X Card's author account from `author.links`. In chulapa2,
+set `author.x_handle` explicitly in the page front matter or on the site author
+in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
+the site account (`twitter:site`).
+
+Use `author.name` for a page author. If your front matter used a plain
+`author: "Name"` value, move it to `author.name` for the whole page or to
+`citation.author` for the citation widget and Google Scholar.
 
 ### Structured data
 
@@ -224,11 +255,21 @@ For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
 preserve existing threads. The integration converts the site’s color
 values to RGB for the Disqus embed. See [Disqus](configuration.md#disqus).
 
+Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
+If you want to keep one of them, move its embed into a site-owned include,
+render that include from a layout on the pages where you want comments,
+and remove the old `comments.provider` value. Keep your existing provider
+settings and thread mapping. A shared custom comments include is planned
+in [issue #116](https://github.com/dieghernan/chulapa2/issues/116).
+
 ## Analytics
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
-Replace any Universal Analytics `analytics_id` with a GA4 measurement ID
-under `gtag_id` if you still need Google Analytics. See the
+chulapa2 expects a GA4 web stream measurement ID beginning with `G-` in
+`gtag_id`. If Chulapa used a Google tag ID beginning with `GT-`, copy the
+measurement ID from your GA4 web stream and use it in `gtag_id`. If you used
+Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
+your GA4 measurement ID if you still need Google Analytics. See the
 [analytics settings](configuration.md#analytics).
 
 ## Build with GitHub Actions
@@ -361,8 +402,11 @@ unsupported version leaves Bootstrap Icons enabled and displays labels for
 Font Awesome links. Keep `fa_kit_code` if you use a hosted Kit. It takes
 precedence over `fa_version`, and the Kit settings determine the version
 and icons. Move a Kit identifier from the old `fa5_kit_code` key to
-`fa_kit_code`. Update older icon classes to Font Awesome 6 or 7 syntax
-where needed.
+`fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
+
+Remove `fa_v4_support`. chulapa2 omits the Font Awesome 4 compatibility
+stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7
+classes, or use Bootstrap Icons.
 
 ## Not available yet
 

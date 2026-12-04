@@ -68,7 +68,7 @@ test("cites a journal article in APA and BibTeX, with Google Scholar tags", asyn
   ]);
 });
 
-test("cites a post from its date, title and the site author", async ({ page }) => {
+test("cites a post from its date, title and site author when the page author is a string", async ({ page }) => {
   await page.goto("test/posts/tapas/");
   const url = page.url();
   // A blog post: plain title, italic blog name, the Markdown stripped from the title.

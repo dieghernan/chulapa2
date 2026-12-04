@@ -36,12 +36,9 @@
   {%- if page.collection == 'posts' and metadata_page_title != empty -%}
     {%- assign jsonld_article = true -%}
     {%- assign jsonld_article_id = metadata_canonical | append: '#article' -%}
-    {%- assign jsonld_author = page.author | default: site.author -%}
+    {%- include snippets/resolve-author.html author=page.author -%}
+    {%- assign jsonld_author = resolved_author -%}
     {%- assign jsonld_author_name = jsonld_author.name | strip_html | normalize_whitespace -%}
-    {%- assign jsonld_author_kind = jsonld_author | jsonify | slice: 0, 1 -%}
-    {%- if jsonld_author_kind == '"' -%}
-      {%- assign jsonld_author_name = jsonld_author | strip_html | normalize_whitespace -%}
-    {%- endif -%}
     {%- assign jsonld_published_date = '' -%}
     {%- if page.date and page.date != site.time -%}
       {%- assign jsonld_published_date = page.date | date_to_xmlschema -%}
@@ -108,7 +105,9 @@
             "@type": "BlogPosting",
             "@id": {% include snippets/jsonld-string.html value=jsonld_article_id decode_html=false %},
             "mainEntityOfPage": { "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %} },
-            "headline": {% include snippets/jsonld-string.html value=metadata_page_title %}{%- unless jsonld_published_date == empty %},
+            "headline": {% include snippets/jsonld-string.html value=metadata_page_title %},
+            "inLanguage": {% include snippets/jsonld-string.html value=page_language %}{%- unless metadata_description == empty %},
+            "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_published_date == empty %},
             "datePublished": {{ jsonld_published_date | jsonify }}{%- endunless %}{%- unless jsonld_modified_date == empty %},
             "dateModified": {{ jsonld_modified_date | jsonify }}{%- endunless %}{%- unless jsonld_author_name == empty %},
             "author": {% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name %}{%- endunless -%}

@@ -116,6 +116,7 @@ test("uses the preferred metadata fields and shares the canonical URL", async ({
   await expect(markup.locator('meta[name="description"]')).toHaveAttribute("content", "An explicit description with “quotes” & links.");
   await expect(markup.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
   await expect(markup.locator('meta[name="twitter:site"]')).toHaveAttribute("content", "@theme_fixture");
+  await expect(markup.locator('meta[name="twitter:creator"]')).toHaveAttribute("content", "@market_writer");
   await expect(markup.locator('meta[name="citation_fulltext_html_url"]')).toHaveAttribute("content", canonical);
   const share = new URL(await page.getByRole("link", { name: "Share on X" }).getAttribute("href"));
   expect(share.searchParams.get("via")).toBe("theme_fixture");
@@ -133,6 +134,7 @@ test("accepts legacy sharing metadata and uses available image defaults", async 
   await expect(markup.locator('meta[property="og:locale:alternate"]')).toHaveAttribute("content", "es_ES");
   await expect(markup.locator('meta[name="description"]')).toHaveAttribute("content", "The original description.");
   await expect(markup.locator('meta[name="twitter:site"]')).toHaveAttribute("content", "@legacy_fixture");
+  await expect(markup.locator('meta[name="twitter:creator"]')).toHaveCount(0);
   const legacyIncludes = page.locator("#legacy-metadata-includes");
   await expect(legacyIncludes).toHaveAttribute("data-path", "/test/metadata/legacy/");
   await expect(legacyIncludes).toHaveAttribute("data-url", "https://example.com/original/?q=one%2Btwo");
@@ -210,6 +212,8 @@ test("emits structured data for posts with their own author and images", async (
     "@id": `${page.url()}#article`,
     mainEntityOfPage: { "@id": webpage["@id"] },
     headline: "Lunch at San Miguel",
+    inLanguage: webpage.inLanguage,
+    description: webpage.description,
     datePublished: expect.stringMatching(/^2026-06-05T/),
     dateModified: expect.stringMatching(/^2026-11-20T/),
     author: {
@@ -232,6 +236,7 @@ test("emits structured data for posts with their own author and images", async (
   await expect(page.locator('head meta[property="article:author"]')).toHaveCount(0);
   await page.goto("test/tokens/test/posts/tapas/");
   await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", `${base}/test/article/`);
+  await expect(page.locator("main > .p-author.h-card .p-name")).toHaveText("Fixture Author");
   const [, plainPost] = JSON.parse(await script.textContent())["@graph"];
   expect(plainPost.author).toMatchObject({
     "@type": "Person", name: "Fixture Author", url: `${base}/test/article/`,

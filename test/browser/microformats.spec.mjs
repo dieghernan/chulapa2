@@ -10,6 +10,8 @@ test("exposes the article and author microformats outside the site chrome", asyn
   await expect(entry.locator(".dt-updated")).toHaveAttribute("value", /^2026-11-20T/);
   await expect(entry.locator(".p-author.h-card .p-name")).toHaveText("Guest Author");
   await expect(entry.locator(".p-author.h-card .u-email")).toHaveAttribute("href", "mailto:guest@example.com");
+  await expect(entry.locator('.p-author.h-card a.u-url[aria-label="GitHub"]')).toHaveAttribute("href", "https://github.com/example");
+  await expect(entry.locator('.p-author.h-card [rel~="me"]')).toHaveCount(0);
 
   await page.goto("./");
   await expect(page.locator('head link[rel="me"]')).toHaveAttribute("href", "https://github.com/dieghernan");

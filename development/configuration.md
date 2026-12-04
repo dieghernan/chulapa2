@@ -52,7 +52,8 @@ Set these in `_config.yml`.
 | `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. | chulapa |
 | `url` and `baseurl` | | Public origin and path. Layouts build asset and link URLs with `absolute_url`. | chulapa |
 | `lang` | `en-US` | Site language for `<html lang>` and translated dates. `locale` is read when `lang` is unset. | chulapa |
-| `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | chulapa |
+| `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | Extended |
+| `author.x_handle` | | Explicit X account of the author for `twitter:creator`. A page's author takes precedence over the site author. Accepts a handle with or without `@`. | New |
 | `x_handle` | | Account used by the X Card and the "Share on X" link. `twitter_site` is accepted as a fallback. | Extended |
 | `description` | | Default metadata description for the home page. | chulapa |
 | `social_image` | | Default sharing image. `og_image` is accepted as a fallback. The associated `social_image_*` fields describe this image. | Extended |
@@ -429,8 +430,9 @@ point and the same collection one more. Documents need 3 points.
 The map takes CSL-style fields: `type` (`post-weblog` by default for posts,
 `webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
 `issued`, `container-title`, `volume`, `issue`, `page`, `url` and `doi`.
-`author` falls back to the page author and then the site author; a name is a
-string or a map with `given`, `family`, `literal` and the CSL particles.
+`citation.author` takes a name or list of names. A name is a string or a map
+with `given`, `family`, `literal` and the CSL particles. If the citation
+omits it, the theme uses the page's `author.name` and then the site's `author.name`.
 `title`, `issued` and `url` fall back to the page title, date and address,
 and `container-title` to the site title for web entries. Google Scholar also
 reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
@@ -466,5 +468,6 @@ the reason and any replacement, and record the change in the
 | Key | Reason | Replacement |
 | --- | --- | --- |
 | `fa5_kit_code` | Chulapa's deprecated name for a hosted Font Awesome Kit. | Move the Kit identifier to `fa_kit_code` and select Font Awesome 6 or later in the Kit settings. |
+| `fa_v4_support` | Chulapa's opt-in compatibility stylesheet for Font Awesome 4. | Remove the key and update affected icon classes to Font Awesome 6 or 7, or use Bootstrap Icons. |
 | `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
 | `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |

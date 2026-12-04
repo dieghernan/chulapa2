@@ -51,6 +51,9 @@
 {%- endif -%}
 {%- assign emitted_metadata_locales = ',' | append: metadata_locale | append: ',' -%}
 {%- assign metadata_x_handle = site.x_handle | default: site.twitter_site | strip | remove_first: '@' -%}
+{%- include snippets/resolve-author.html author=page.author -%}
+{%- assign article_author_source = resolved_author -%}
+{%- assign metadata_x_creator = article_author_source.x_handle | strip | remove_first: '@' -%}
 {%- if metadata_title != empty %}
     <title>{{ metadata_title | escape_once }}</title>
 {%- endif %}
@@ -107,7 +110,6 @@
   {%- if page.last_modified_at %}
     <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema | escape }}">
   {%- endif %}
-  {%- assign article_author_source = page.author | default: site.author -%}
   {%- assign article_author = page.social_article_author | default: page.og_article_author | default: article_author_source.url | strip -%}
   {%- if article_author != empty %}
     <meta property="article:author" content="{{ article_author | absolute_url | escape }}">
@@ -123,4 +125,7 @@
     <meta name="twitter:card" content="{{ metadata_card }}">
 {%- if metadata_x_handle != empty %}
     <meta name="twitter:site" content="@{{ metadata_x_handle | escape }}">
+{%- endif %}
+{%- if metadata_x_creator != empty %}
+    <meta name="twitter:creator" content="@{{ metadata_x_creator | escape }}">
 {%- endif -%}
