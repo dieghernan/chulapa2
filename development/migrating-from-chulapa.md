@@ -174,6 +174,16 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
 
+## Web fonts
+
+## Web fonts
+
+Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
+The legacy key `googlefonts` still works. If it listed a stylesheet from
+another provider, move that link to `_includes/custom/custom_head.html`.
+For self-hosted fonts, declare the font files with `@font-face` in
+`assets/css/custom.css`.
+
 ## MathJax
 
 Keep `mathjax: true` and Kramdown’s `$$...$$` syntax for inline and display
