@@ -146,7 +146,8 @@ These settings and front matter keys behave as in chulapa:
   `words_per_minute` and the `components/collection-documents.html`
   include. Cloud links keep chulapa's fragments, including the older
   hyphenated ones where they are unique. The cloud emits `CollectionPage`
-  and `ItemList` JSON-LD. Microformats2 is still under review.
+  and `ItemList` JSON-LD and exposes its listed documents as Microformats2
+  `h-entry` items within an `h-feed`.
 - The `custom_head_before_css`, `custom_head` and `custom_bottomscripts`
   hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
   with Dart Sass. Dart Sass deprecates `@import` and the global color
