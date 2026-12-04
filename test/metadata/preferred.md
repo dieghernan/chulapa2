@@ -20,6 +20,8 @@ social_locale: es-mx
 og_locale: fr-FR
 social_locale_alternates: [en-gb, es_MX, zh-Hant, en_GB]
 social_article_author: /test/article/
+author:
+  x_handle: '@market_writer'
 social_article_section: Markets
 tags: [featured]
 show_sociallinks: true

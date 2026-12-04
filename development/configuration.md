@@ -52,7 +52,8 @@ Set these in `_config.yml`.
 | `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. | chulapa |
 | `url` and `baseurl` | | Public origin and path. Layouts build asset and link URLs with `absolute_url`. | chulapa |
 | `lang` | `en-US` | Site language for `<html lang>` and translated dates. `locale` is read when `lang` is unset. | chulapa |
-| `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | chulapa |
+| `author` | | Site author with `name`, `url`, `location`, `avatar` and `links`, as for the page `author`. Used when a page sets no author. | Extended |
+| `author.x_handle` | | Explicit X account of the author for `twitter:creator`. A page's author takes precedence over the site author. Accepts a handle with or without `@`. | New |
 | `x_handle` | | Account used by the X Card and the "Share on X" link. `twitter_site` is accepted as a fallback. | Extended |
 | `description` | | Default metadata description for the home page. | chulapa |
 | `social_image` | | Default sharing image. `og_image` is accepted as a fallback. The associated `social_image_*` fields describe this image. | Extended |

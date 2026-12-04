@@ -200,6 +200,11 @@ fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
 See the [metadata reference](configuration.md#search-and-social-metadata)
 for the fields and their defaults.
 
+Chulapa inferred the X Card's author account from `author.links`. In chulapa2,
+set `author.x_handle` explicitly in the page front matter or on the site author
+in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
+the site account (`twitter:site`).
+
 ### Structured data
 
 Keep `schema_image` for post images and the `publisher` map when you have an
