@@ -41,8 +41,12 @@ main {
   --bs-link-color: LinkText;
 }
 
+html,
 html main {
   color-scheme: light;
+}
+
+html main {
   --color-fg-default: var(--bs-fg-body);
   --color-fg-muted: var(--bs-fg-2, color-mix(in srgb, var(--bs-fg-body) 75%, var(--bs-bg-body)));
   --color-fg-subtle: var(--color-fg-muted);
@@ -71,6 +75,7 @@ html main {
 }
 
 @media (prefers-color-scheme: dark) {
+  html,
   html main {
     color-scheme: dark;
   }
