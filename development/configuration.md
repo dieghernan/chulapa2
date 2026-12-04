@@ -468,5 +468,6 @@ the reason and any replacement, and record the change in the
 | Key | Reason | Replacement |
 | --- | --- | --- |
 | `fa5_kit_code` | Chulapa's deprecated name for a hosted Font Awesome Kit. | Move the Kit identifier to `fa_kit_code` and select Font Awesome 6 or later in the Kit settings. |
+| `fa_v4_support` | Chulapa's opt-in compatibility stylesheet for Font Awesome 4. | Remove the key and update affected icon classes to Font Awesome 6 or 7, or use Bootstrap Icons. |
 | `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
 | `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |
