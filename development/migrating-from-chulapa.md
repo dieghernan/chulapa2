@@ -174,6 +174,14 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration.md) for each setting and the
 [theming reference](theming.md#skin-settings) for skin options.
 
+## MathJax
+
+Keep `mathjax: true` and Kramdown’s `$$...$$` syntax for inline and display
+math. chulapa2 loads MathJax 4. If you have a custom configuration, check the
+[MathJax 4 upgrade guide](https://docs.mathjax.org/en/stable/upgrading/v3.html).
+If you load MathJax yourself in `_includes/custom/custom_head.html`, omit
+`mathjax: true` on those pages to avoid loading it twice.
+
 ## Search provider migration
 
 Chulapa's `google` and `simplesearch` providers are retired. To use the shared
