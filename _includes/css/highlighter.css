@@ -6,7 +6,7 @@ Rouge palettes from chulapa's _sass/highlight directory.
 {%- assign supported_highlights = highlight_catalog | split: ' ' -%}
 {%- assign primary_highlight = site.chulapa-skin.highlight | strip | downcase -%}
 {%- unless supported_highlights contains primary_highlight -%}
-  {%- assign primary_highlight = 'default' -%}
+  {%- assign primary_highlight = 'theme' -%}
 {%- endunless -%}
 {%- assign alternate_highlight = site.chulapa-skin-dark.highlight | strip | downcase -%}
 {%- unless supported_highlights contains alternate_highlight -%}

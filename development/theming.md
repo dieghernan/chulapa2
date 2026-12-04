@@ -95,18 +95,19 @@ The top-level `googlefonts` list loads fonts available to either mode.
 ### Syntax highlighting palettes
 
 Use the same `highlight` identifiers as in Chulapa. Names are case-insensitive.
-An omitted or unsupported main value uses `default`. The alternate appearance
+An omitted or unsupported main value uses `theme`. The alternate appearance
 inherits the main highlighter when its value is omitted or unsupported. The
 site compiles only the selected palettes into `assets/css/main.css`.
 
 The [palette catalog](../_includes/highlight/catalog.html) lists all 71 Chulapa names,
 including `dracula`, `gruvbox.dark`, `nord.darker`, `solarized.light`, and
 `stackoverflow.dark`. Some palettes use their original token colors and can
-have lower contrast than the default palette.
+have lower contrast than the adaptive palette. Set `highlight: default` to
+select Chulapa's classic default palette.
 
-Set `highlight: theme` to use the active skin's colors for code blocks. The
-palette follows light and dark mode and uses colors from Auto Themer when
-enabled. If you override theme colors, check code contrast in both modes.
+The `theme` palette uses the active skin's colors for code blocks. It follows
+light and dark mode and uses colors from Auto Themer when enabled. If you
+override theme colors, check code contrast in both modes.
 
 ## Configure tokens
 

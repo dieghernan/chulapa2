@@ -10,7 +10,7 @@ const dark = {
   background: "rgb(13, 17, 23)",
   keyword: "rgb(255, 123, 114)",
 };
-const fallback = {
+const classic = {
   background: "rgb(248, 248, 248)",
   keyword: "rgb(0, 128, 0)",
 };
@@ -90,44 +90,54 @@ test("switches between legacy palettes when the main skin is dark", async ({ pag
   });
 });
 
+async function expectThemePalette(sample) {
+  const { block } = sample;
+  const palette = await block.evaluate((pre) => {
+    const probe = document.createElement("span");
+    pre.append(probe);
+    function resolve(property, token) {
+      probe.style.setProperty(property, `var(${token})`);
+      return getComputedStyle(probe).getPropertyValue(property);
+    }
+    const colors = {
+      background: resolve("background-color", "--bs-bg-1"),
+      keyword: resolve("color", "--bs-primary-fg-emphasis"),
+      string: resolve("color", "--bs-success-fg-emphasis"),
+    };
+    probe.remove();
+    return colors;
+  });
+  await expectPalette(sample, palette);
+  await expect(block.locator(".s2").first()).toHaveCSS("color", palette.string);
+  return palette;
+}
+
 test("the theme highlighter inherits each Auto Themer mode's colors", async ({ page }) => {
   await page.goto("test/themed/");
   const sample = codeSample(page);
-  const { block } = sample;
   const themeMenu = colorMode(page);
   const backgrounds = new Set();
   for (const mode of ["light", "dark"]) {
     await themeMenu.choose(mode);
-    const palette = await block.evaluate((pre) => {
-      const probe = document.createElement("span");
-      pre.append(probe);
-      function resolve(property, token) {
-        probe.style.setProperty(property, `var(${token})`);
-        return getComputedStyle(probe).getPropertyValue(property);
-      }
-      const colors = {
-        background: resolve("background-color", "--bs-bg-1"),
-        keyword: resolve("color", "--bs-primary-fg-emphasis"),
-        string: resolve("color", "--bs-success-fg-emphasis"),
-      };
-      probe.remove();
-      return colors;
-    });
-    await expectPalette(sample, palette);
-    await expect(block.locator(".s2").first()).toHaveCSS("color", palette.string);
+    const palette = await expectThemePalette(sample);
     backgrounds.add(palette.background);
 
-    const contrast = await readContrasts(block.or(block.locator(".k, .s2, .c1")));
+    const contrast = await readContrasts(sample.block.or(sample.block.locator(".k, .s2, .c1")));
     expect(contrast.length).toBeGreaterThan(3);
     expect(Math.min(...contrast.map(({ text }) => text))).toBeGreaterThanOrEqual(4.5);
   }
   expect(backgrounds.size).toBe(2);
 });
 
-test("uses the default stylesheet for unset or unknown highlighters", async ({ page }) => {
+test("uses the theme palette for unset or unknown highlighters", async ({ page }) => {
   for (const url of ["./", "test/primary/"]) {
     await page.goto(url);
-    await expectPalette(codeSample(page), fallback);
+    await expectThemePalette(codeSample(page));
     await expect(page.locator('link[href$="/assets/css/main.css"]')).toHaveCount(1);
   }
+});
+
+test("keeps the classic Chulapa palette available as default", async ({ page }) => {
+  await page.goto("test/explicit-primary/");
+  await expectPalette(codeSample(page), classic);
 });

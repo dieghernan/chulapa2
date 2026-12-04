@@ -395,6 +395,10 @@ published separately at `assets/css/highlighter.css`. A custom layout or
 script that links or replaces `highlighter.css`, or uses its `csshigh` id,
 no longer finds it. `custom.css` still loads after `main.css`.
 
+If you left `highlight` unset in Chulapa, chulapa2 uses the active skin's
+colors for syntax highlighting. Set `chulapa-skin.highlight: default` to keep
+Chulapa's classic default palette.
+
 ## Font Awesome
 
 Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
