@@ -30,3 +30,7 @@ PhotoSwipe; the external galleries remain ordinary images.
 ## Carousel, internal
 
 {% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Madrid gallery" index_sort="basename" index_sort_asc=true controls=true indicators=true interval=60000 photoswipe=true %}
+
+## Carousel, manual navigation
+
+{% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Manual gallery" index_items=3 controls=true indicators=true interval=0 photoswipe=true %}

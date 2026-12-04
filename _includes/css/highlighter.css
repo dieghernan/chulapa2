@@ -19,6 +19,7 @@ Rouge palettes from chulapa's _sass/highlight directory.
 }
 
 {% if primary_highlight == alternate_highlight %}
+/* Syntax highlighter: {{ primary_highlight }} (both modes). */
 :root {
   {% include highlight/palette.css name=primary_highlight %}
 }
@@ -33,6 +34,7 @@ Rouge palettes from chulapa's _sass/highlight directory.
       {% assign mode = alternate_mode %}
     {% endif %}
     {% capture rules %}{% include highlight/palette.css name=name %}{% endcapture %}
+/* Syntax highlighter: {{ name }} ({{ mode }} mode). */
 :root:where([data-bs-theme="{{ mode }}"]) {
   {{ rules }}
 }

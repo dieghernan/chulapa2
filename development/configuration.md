@@ -459,6 +459,13 @@ Kramdown's callout classes keep working on any block, for example
 `{: .callout-note}`. The other values are `callout-tip`, `callout-important`,
 `callout-warning` and `callout-caution`.
 
+### Image carousels
+
+The `snippets/carousel.html` include advances every 5000 milliseconds by
+default. Pass a positive `interval` in milliseconds to change the delay. Set
+`interval=0` for manual navigation, and enable `controls` or `indicators` to
+give readers buttons for changing slides.
+
 ## Retired chulapa options
 
 When chulapa2 drops a chulapa key or layout on purpose, list it here with
