@@ -53,8 +53,6 @@
 
 .highlight .nd { color: #6FC1FF; }
 
-.highlight .ne { color: #6FC1FF; }
-
 .highlight .nf { color: #6FC1FF; }
 
 .highlight .py { color: #6FC1FF; }
@@ -70,8 +68,6 @@
 .language-css .highlight .nt, .language-css .highlight .nd, .language-scss .highlight .nt, .language-scss .highlight .nd { color: #FF2C6D; }
 
 .language-css .highlight .nf, .language-scss .highlight .nf { color: #FFB86C; }
-
-.language-css .highlight .n, .language-scss .highlight .n { color: #FFB86C; }
 
 .language-html .highlight .na { color: #FFB86C; }
 
@@ -90,8 +86,6 @@
 .highlight .o { color: #E6E6E6; }
 
 .highlight .ow { color: #E6E6E6; }
-
-.language-markdown .highlight .sb { color: #19f9d8; }
 
 .language-css .highlight .k, .language-scss .highlight .k { color: #B084EB; }
 
@@ -159,8 +153,6 @@
 
 .highlight .nl { color: #FFCC95; }
 
-.language-css .highlight .nc, .language-css .highlight .nn, .language-scss .highlight .nc, .language-scss .highlight .nn { color: #FFCC95; }
-
 /* Variable */
 .highlight .vi { color: #FF9AC1; }
 
@@ -176,9 +168,9 @@
 
 .highlight .nn, .highlight .nc { font-style: italic; }
 
-.language-css .highlight .nn, .language-css .highlight .nc, .language-scss .highlight .nn, .language-scss .highlight .nc { font-style: normal; }
+.language-css .highlight .nn, .language-scss .highlight .nn { color: #FFCC95; font-style: normal; }
 
-.language-css .highlight .nc, .language-scss .highlight .nc { color: #FFB86C; }
+.language-css .highlight .nc, .language-scss .highlight .nc { color: #FFB86C; font-style: normal; }
 
 .language-css .highlight .nl, .language-scss .highlight .nl { color: #E6E6E6; }
 
@@ -190,6 +182,6 @@
 
 .language-html .highlight .nt { color: #FF2C6D; }
 
-.language-markdown .highlight .sb { font-style: italic; }
+.language-markdown .highlight .sb { color: #19f9d8; font-style: italic; }
 
 .language-yaml .highlight .na, .language-yaml .highlight .m { color: #FFCC95; }

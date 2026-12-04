@@ -53,8 +53,6 @@
 
 .highlight .nd { color: #bd93f9; }
 
-.highlight .ne { color: #bd93f9; }
-
 .highlight .nf { color: #bd93f9; }
 
 .highlight .py { color: #bd93f9; }
@@ -64,8 +62,6 @@
 .highlight .nn { color: #a7aec2; }
 
 .highlight .na { color: #ff8adb; }
-
-.language-yaml .highlight .kt { color: #f3e4a2; }
 
 .language-css .highlight .nt, .language-css .highlight .nd, .language-scss .highlight .nt, .language-scss .highlight .nd { color: #bd93f9; }
 
@@ -98,8 +94,6 @@
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #ff8adb; font-weight: bold; font-style: normal; }
 
 .language-yaml .highlight .nt { color: #84fba2; font-weight: bold; font-style: normal; }
-
-.language-yaml .highlight .na { color: #f3e4a2; }
 
 /* Markup */
 .highlight .gs { color: #ffffff; font-weight: bold; }
