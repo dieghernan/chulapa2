@@ -95,7 +95,7 @@ function initializePhotoSwipe(root = document) {
       const carousel = gallery.dataset.photoswipeGallery === "carousel" ? gallery : null;
       const stopSlide = (slideEvent) => slideEvent.preventDefault();
       const toggle = carousel?.querySelector(".carousel-control-play-pause");
-      const resumeCarousel = toggle?.getAttribute("aria-label") === toggle?.dataset.bsPauseLabel;
+      const resumeCarousel = toggle && toggle.getAttribute("aria-label") === toggle.dataset.bsPauseLabel;
       let carouselInstance;
       if (carousel) carousel.addEventListener("slide.bs.carousel", stopSlide);
 
