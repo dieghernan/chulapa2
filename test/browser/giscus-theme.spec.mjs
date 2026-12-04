@@ -66,6 +66,7 @@ test("the fixed Giscus stylesheets use the site mode under the opposite device p
 
     probe.searchParams.set("mode", mode);
     await page.goto(probe.href);
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
     await expect(page.locator("main")).toHaveCSS("color-scheme", mode);
     await expect(page.locator("main")).toHaveCSS("background-color", colors.background);
     await expect(page.locator("main")).toHaveCSS("color", colors.text);
