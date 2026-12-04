@@ -1,5 +1,5 @@
 {%- include snippets/theme-options.html -%}
-@import url("https://giscus.app/themes/preferred_color_scheme.css");
+@import url("https://giscus.app/themes/{{ include.mode | default: 'preferred_color_scheme' }}.css");
 {%- include snippets/font-styles.html as_css=true %}
 
 {% include css/giscus-bootstrap-tokens.css %}
@@ -18,7 +18,7 @@ main {
 }
 
 html main {
-  color-scheme: light;
+  color-scheme: {{ include.mode | default: 'light' }};
   --color-fg-default: var(--bs-fg-body);
   --color-fg-muted: var(--bs-fg-2, color-mix(in srgb, var(--bs-fg-body) 75%, var(--bs-bg-body)));
   --color-fg-subtle: var(--color-fg-muted);
@@ -46,11 +46,11 @@ html main {
   --color-social-reaction-bg-reacted-hover: var(--color-accent-subtle);
 }
 
-@media (prefers-color-scheme: dark) {
+{% unless include.mode %}@media (prefers-color-scheme: dark) {
   html main {
     color-scheme: dark;
   }
-}
+}{% endunless %}
 
 /* Apply the new palette immediately when the host switches color mode. */
 main .btn-primary {
@@ -69,4 +69,4 @@ main :is(code, pre) {
   font-family: var(--bs-font-mono, monospace);
 }
 
-{% include css/auto-themer.css media_modes=true %}
+{% include css/auto-themer.css media_modes=true fixed_mode=include.mode %}

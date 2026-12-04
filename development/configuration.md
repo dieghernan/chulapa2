@@ -210,8 +210,9 @@ data-theme="{{ '/assets/css/giscus-theme.css' | absolute_url }}"
 
 Jekyll generates this stylesheet from the site’s skin settings. The
 `absolute_url` filter includes the site’s `url` and `baseurl`, so Giscus
-loads it from the correct path. The stylesheet follows the page’s active
-color mode and supports sites with a single light or dark skin. The
+loads it from the correct path. The theme selects the matching light or
+dark stylesheet for the site’s active mode and updates Giscus when the site’s
+mode changes. This also applies to sites with a single light or dark skin. The
 [Giscus iframe requests the stylesheet](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)
 across origins, so serve it over HTTPS with CORS enabled.
 

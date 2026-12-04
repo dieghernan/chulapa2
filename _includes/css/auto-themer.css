@@ -41,7 +41,13 @@
     {%- unless declarations == empty -%}
       {%- assign mode = main_mode -%}
       {%- if slot == 'alternate' -%}{%- assign mode = alternate_mode -%}{%- endif %}
-      {%- if include.media_modes %}
+      {%- if include.fixed_mode %}
+        {%- if mode == include.fixed_mode %}
+main {
+  {{ declarations }}
+}
+        {%- endif %}
+      {%- elsif include.media_modes %}
 @media (prefers-color-scheme: {{ mode }}) {
   main {
     {{ declarations }}
