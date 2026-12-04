@@ -6,6 +6,7 @@ color-scheme: light;
 --bs-body-font-family: "Ibarra Real Nova", serif;
 --bs-heading-font-family: "chulapa", sans-serif;
 --bs-heading-font-weight: 700;
+--bs-code-color: light-dark(#e80e61, var(--bs-fg-2));
 --bs-link-color: #9a4930;
 --bs-primary-base: #edc7b7;
 --bs-secondary-base: #687864;

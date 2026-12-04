@@ -38,6 +38,26 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
 });
 
+test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
+  await offline(page);
+  const skins = ["chulapa", "butterfly-dark", "butterfly-dim", "listen", "twitter-dim", "twitter-lights-out"];
+  for (const skin of skins) {
+    await page.goto(`test/skins/${skin}/`);
+    const inlineCode = page.locator("#surfaces p code").first();
+    const authoredMode = skin === "chulapa" ? "light" : "dark";
+    const authoredColor = skin === "chulapa" ? "rgb(232, 14, 97)" : "rgb(233, 70, 142)";
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const label = `${skin} ${mode} inline code at ${width}px`;
+        if (mode === authoredMode) await expect(inlineCode, label).toHaveCSS("color", authoredColor);
+        expect((await readContrast(inlineCode)).text, label).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  }
+});
+
 for (const [label, path, mode] of [
   ["Navi", "test/skins/navi/", "light"],
   ["Auto Themer light", "test/search-fuse/test/posts/tapas/", "light"],

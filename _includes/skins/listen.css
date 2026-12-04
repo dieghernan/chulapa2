@@ -4,6 +4,7 @@ color-scheme: dark;
 --chulapa-footer-link-hover-color: rgb(10.8235294118%, 68.862745098%, 31.5294117647%);
 --bs-bg-body: #121212;
 --bs-fg-body: #c1c2c2;
+--bs-code-color: light-dark(var(--bs-fg-2), #e9468e);
 --bs-body-font-family: "Raleway", Helvetica, Arial, sans-serif;
 --bs-heading-font-family: "Raleway", Helvetica, Arial, sans-serif;
 --bs-heading-font-weight: 800;
