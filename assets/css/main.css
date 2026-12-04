@@ -395,6 +395,8 @@ SOFTWARE.
 
 :root {
   
+/* theme highlighter based on the site skin */
+
 .highlight pre {
   color: var(--bs-fg-body);
   background-color: var(--bs-bg-1);
