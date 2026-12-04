@@ -3,15 +3,20 @@
   Images share a height and keep their proportions; the active one is
   centered, with its neighbours peeking at the sides.
   {% include snippets/carousel.html internal="gallery" controls=true indicators=true %}
-  It plays every interval milliseconds (default 5000) and always shows a
-  play and pause button; controls adds previous and next, and indicators a
-  button per image. Pass photoswipe=true to open linked images in an opt-in
+  It plays every interval milliseconds (default 5000) and shows a play/pause
+  button for automatic playback. Set interval=0 for manual navigation.
+  controls adds previous and next, and indicators adds a button per image.
+  Pass photoswipe=true to open linked images in an opt-in
   PhotoSwipe gallery. See snippets/gallery-images.html for the image
   parameters.
 {%- endcomment -%}
 {%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
 {%- if gallery_images -%}
   {%- assign carousel_interval = include.interval | default: 5000 -%}
+  {%- assign carousel_autoplay = true -%}
+  {%- if carousel_interval == 0 or carousel_interval == '0' -%}
+    {%- assign carousel_autoplay = false -%}
+  {%- endif -%}
   {%- assign carousel_id = gallery_images | join: '' | size | prepend: 'chulapa-carousel-' -%}
 <div
   class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5"
@@ -19,8 +24,10 @@
   role="region"
   aria-roledescription="carousel"
   aria-label="{{ include.label | default: 'Images' | escape }}"
-  data-bs-autoplay="true"
+  data-bs-autoplay="{{ carousel_autoplay }}"
+{%- if carousel_autoplay %}
   data-bs-interval="{{ carousel_interval }}"
+{%- endif %}
 {%- if include.photoswipe == true %}
   data-photoswipe-gallery="carousel"
 {%- endif %}
@@ -62,7 +69,9 @@
     {%- if include.controls %}
     <button class="btn-icon" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev" aria-label="Previous image"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
     {%- endif %}
+    {%- if carousel_autoplay %}
     <button class="btn-icon carousel-control-play-pause" type="button" data-bs-target="#{{ carousel_id }}" aria-label="Pause slideshow" data-bs-pause-label="Pause slideshow" data-bs-play-label="Play slideshow"><span class="carousel-icon-pause" aria-hidden="true"></span><span class="carousel-icon-play" aria-hidden="true"></span></button>
+    {%- endif %}
     {%- if include.indicators %}
     <div class="carousel-indicators">
       {%- for image in gallery_images %}

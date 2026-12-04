@@ -65,6 +65,8 @@ test("builds carousels with Bootstrap's autoplay and a pause button", async ({ p
   await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveAttribute("data-bs-interval", "5000");
   await expect(internal).toHaveAttribute("data-bs-interval", "60000");
+  await expect(external).toHaveAttribute("data-bs-autoplay", "true");
+  await expect(internal).toHaveAttribute("data-bs-autoplay", "true");
   await expect(external.locator(".carousel-item")).toHaveCount(5);
   await expect(external.locator(".carousel-item").first()).toHaveAttribute("aria-label", "Image 1 of 5");
 
@@ -152,6 +154,26 @@ test("opens opt-in carousel images without changing its active slide", async ({ 
   await expect(trigger).toBeFocused();
   await expect(triggerSlide).toHaveClass(/\bactive\b/);
   await expect(toggle).toHaveAttribute("aria-label", "Pause slideshow");
+});
+
+test("keeps a zero-interval carousel manual after closing PhotoSwipe", async ({ page }) => {
+  await stubPhotoSwipe(page);
+  await page.goto("test/snippets/gallery/");
+  const carousel = page.getByRole("region", { name: "Manual gallery" });
+  const active = carousel.locator(".carousel-item.active");
+  await expect(carousel).toHaveAttribute("data-bs-autoplay", "false");
+  await expect(carousel.locator(".carousel-control-play-pause")).toHaveCount(0);
+  await expect(active).toHaveAttribute("aria-label", "Image 1 of 3");
+
+  await active.locator(".chulapa-photoswipe-item").click();
+  const viewer = page.getByRole("dialog", { name: "Image gallery" });
+  await expect(viewer).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(carousel).not.toHaveClass(/\bcarousel-playing\b/);
+  await expect(active).toHaveAttribute("aria-label", "Image 1 of 3");
+  await carousel.getByRole("button", { name: "Next image" }).click();
+  await expect(active).toHaveAttribute("aria-label", "Image 2 of 3");
 });
 
 test("keeps opted-in images linked without JavaScript and omits the viewer on other pages", async ({ browser, page }) => {

@@ -68,6 +68,9 @@ test("styles Kramdown code with the selected GitHub palette in each mode", async
 
 test("inherits the primary highlighter when the dark setting is omitted", async ({ page }) => {
   await page.goto("test/gitdev-dual/");
+  const stylesheet = await page.locator('link[href$="/assets/css/main.css"]').getAttribute("href");
+  const response = await page.request.get(stylesheet);
+  expect(await response.text()).toContain("/* Syntax highlighter: github (both modes). */");
   const sample = codeSample(page);
   await expectPalette(sample, light);
   await colorMode(page).choose("dark");
@@ -77,6 +80,11 @@ test("inherits the primary highlighter when the dark setting is omitted", async 
 
 test("switches between legacy palettes when the main skin is dark", async ({ page }) => {
   await page.goto("test/gitdev-alternate/");
+  const stylesheet = await page.locator('link[href$="/assets/css/main.css"]').getAttribute("href");
+  const response = await page.request.get(stylesheet);
+  const css = await response.text();
+  expect(css).toContain("/* Syntax highlighter: nord.darker (dark mode). */");
+  expect(css).toContain("/* Syntax highlighter: magritte (light mode). */");
   const sample = codeSample(page);
   await expectPalette(sample, {
     background: "rgb(36, 41, 51)",
