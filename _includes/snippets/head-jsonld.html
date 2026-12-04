@@ -108,7 +108,9 @@
             "@type": "BlogPosting",
             "@id": {% include snippets/jsonld-string.html value=jsonld_article_id decode_html=false %},
             "mainEntityOfPage": { "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %} },
-            "headline": {% include snippets/jsonld-string.html value=metadata_page_title %}{%- unless jsonld_published_date == empty %},
+            "headline": {% include snippets/jsonld-string.html value=metadata_page_title %},
+            "inLanguage": {% include snippets/jsonld-string.html value=page_language %}{%- unless metadata_description == empty %},
+            "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_published_date == empty %},
             "datePublished": {{ jsonld_published_date | jsonify }}{%- endunless %}{%- unless jsonld_modified_date == empty %},
             "dateModified": {{ jsonld_modified_date | jsonify }}{%- endunless %}{%- unless jsonld_author_name == empty %},
             "author": {% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name %}{%- endunless -%}

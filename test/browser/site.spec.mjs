@@ -212,6 +212,8 @@ test("emits structured data for posts with their own author and images", async (
     "@id": `${page.url()}#article`,
     mainEntityOfPage: { "@id": webpage["@id"] },
     headline: "Lunch at San Miguel",
+    inLanguage: webpage.inLanguage,
+    description: webpage.description,
     datePublished: expect.stringMatching(/^2026-06-05T/),
     dateModified: expect.stringMatching(/^2026-11-20T/),
     author: {
