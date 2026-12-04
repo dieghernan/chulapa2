@@ -8,6 +8,7 @@
   {%- endcase -%}
 {%- endcapture -%}
 {%- assign comments_widget = comments_widget | strip -%}
+{%- assign giscus_theme_url = '/assets/css/giscus-theme.css' | absolute_url | escape -%}
 {%- if comments_widget != '' %}
       <section id="chulapa-comments" class="container my-4" aria-label="Comments">
         <div class="row justify-content-center">
@@ -16,4 +17,7 @@
           </div>
         </div>
       </section>
+  {%- if site.comments.provider == 'giscus' and comments_widget contains giscus_theme_url %}
+      <script type="module" src="{{ '/assets/js/chulapa_giscus.js' | absolute_url }}"></script>
+  {%- endif %}
 {% endif -%}
