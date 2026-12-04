@@ -18,7 +18,8 @@ preferred key to its Chulapa fallback.
 These settings and front matter keys behave as in chulapa:
 
 - `chulapa-skin` and `chulapa-skin-dark`, including the original skin
-  names, `skin: auto`, `autothemer`, `highlight` and `vars`.
+  names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
+  [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
@@ -393,6 +394,10 @@ chulapa2 publishes its styles in one stylesheet at chulapa's
 published separately at `assets/css/highlighter.css`. A custom layout or
 script that links or replaces `highlighter.css`, or uses its `csshigh` id,
 no longer finds it. `custom.css` still loads after `main.css`.
+
+If you left `highlight` unset in Chulapa, chulapa2 uses the active skin's
+colors for syntax highlighting. Set `chulapa-skin.highlight: default` to keep
+Chulapa's classic default palette.
 
 ## Font Awesome
 

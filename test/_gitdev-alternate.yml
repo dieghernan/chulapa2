@@ -1,8 +1,10 @@
 chulapa-skin:
   skin: gitdev-dark
+  highlight: nord.darker
   autothemer: true
   vars:
     primary: "#41516a"
     link-color: "#b1dcff"
 chulapa-skin-dark:
   skin: gitdev
+  highlight: magritte
