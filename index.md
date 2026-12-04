@@ -28,6 +28,5 @@ It keeps the Chulapa typeface and rebuilds the theme for Bootstrap 6.
 - [Content styles]({{ '/reboot' | relative_url }}): how Markdown content looks, with images, tables, quotes and code.
 - [Components]({{ '/sink' | relative_url }}): every chulapa feature rebuilt so far.
 - [Bootstrap 6 kitchen sink]({{ '/bootstrap6' | relative_url }}): Bootstrap 6 components in the theme.
-- [Skins]({{ '/test/skins/' | relative_url }}): the same pages in every bundled skin, in light and dark modes.
 
 </main>

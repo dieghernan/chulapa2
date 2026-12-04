@@ -4,6 +4,7 @@ color-scheme: dark;
 --chulapa-footer-link-hover-color: rgb(32.4597338936%, 64.8669467787%, 99.6971288515%);
 --bs-bg-body: #161e27;
 --bs-fg-body: #ffffff;
+--bs-code-color: #e9468e;
 /* Bootstrap's tertiary gray falls below 4.5:1 on this background; derive it from the skin. */
 --bs-fg-3: color-mix(in oklch, var(--bs-fg-body) 55%, var(--bs-bg-body));
 --bs-body-font-family: "Inter", "Roboto", sans-serif;
