@@ -74,6 +74,21 @@ test("inherits the primary highlighter when the dark setting is omitted", async 
   await expect(sample.block).toHaveCSS("color", "rgb(36, 41, 47)");
 });
 
+test("switches between legacy palettes when the main skin is dark", async ({ page }) => {
+  await page.goto("test/gitdev-alternate/");
+  const sample = codeSample(page);
+  await expectPalette(sample, {
+    background: "rgb(36, 41, 51)",
+    keyword: "rgb(129, 161, 193)",
+  });
+
+  await colorMode(page).choose({ label: "Light theme" });
+  await expectPalette(sample, {
+    background: "rgb(243, 255, 255)",
+    keyword: "rgb(25, 0, 58)",
+  });
+});
+
 test("uses the default stylesheet for unset or unknown highlighters", async ({ page }) => {
   for (const url of ["./", "test/primary/"]) {
     await page.goto(url);

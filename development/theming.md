@@ -29,7 +29,7 @@ settings were explicit Sass overrides. [Chulapa build][legacy-build] · [Chulapa
 | Link color, hover, decoration and focus | Set `link-color`, `link-hover-color`, `link-decoration` and `focus-ring-width`. Use `primary-focus-ring` for primary-themed buttons, which read the semantic focus color. A configured link color also applies on hover unless a separate hover value is supplied. |
 | Forms, input sizes and interaction states | Use shared inputs such as `btn-input-padding-x` and `control-checked-bg`, or scope local tokens such as `control-border-color` to `.form-control`. Bootstrap owns keyboard behavior and interaction selectors. |
 | Navigation, footer, hero, quotes, pagination and TOC | Use native component tokens where they match. Existing skin rules cover navigation, footer and quotes. The footer defaults to the navbar background and derives foregrounds from its own surface. Legacy hero, pagination and TOC styles need their own migration. |
-| Code color, highlighted blocks and third-party integrations | Set `code-color` and `font-mono` for Bootstrap code styles. Choose `default`, `github` or `github.dark` using each mode's `highlight` field. Plugin-specific styling and Sass expressions require separate work or downstream CSS. |
+| Code color, highlighted blocks and third-party integrations | Set `code-color` and `font-mono` for Bootstrap code styles. Choose a [highlighting palette](#syntax-highlighting-palettes) using each mode's `highlight` field. Plugin-specific styling and Sass expressions require separate work or downstream CSS. |
 
 ## Token dependencies and scope
 
@@ -84,13 +84,25 @@ Use a component class under `vars` for that scope.
 | `skin` | Selects `auto` or a [bundled skin](#bundled-skins). An omitted or unknown name adds no skin declarations. |
 | `autothemer` | Generates a palette for the mode. `skin: auto` also enables generation. |
 | `vars` | Applies explicit Bootstrap or custom CSS tokens, with optional component classes. |
-| `highlight` | Selects `default`, `github` or `github.dark`. An omitted or unsupported dark value uses the main palette. |
+| `highlight` | Selects a [syntax highlighting palette](#syntax-highlighting-palettes). The alternate appearance inherits the main palette when its value is omitted or unsupported. |
 | `use-dual-mode` | Goes under `chulapa-skin` and enables the other appearance. A separate dark configuration takes precedence. |
 
 The color mode selector appears when the site has an alternate appearance:
 `use-dual-mode: true` or a `chulapa-skin-dark` configuration. Without
 either, the site uses a single appearance and loads no selector or script.
 The top-level `googlefonts` list loads fonts available to either mode.
+
+### Syntax highlighting palettes
+
+Use the same `highlight` identifiers as in Chulapa. Names are case-insensitive.
+An omitted or unsupported main value uses `default`. The alternate appearance
+inherits the main highlighter when its value is omitted or unsupported. The
+site compiles only the selected palettes into `assets/css/main.css`.
+
+The [palette catalog](../_includes/highlight/catalog.html) lists all 71 names,
+including `dracula`, `gruvbox.dark`, `nord.darker`, `solarized.light`, and
+`stackoverflow.dark`. Some palettes use their original token colors and can
+have lower contrast than the default palette.
 
 ## Configure tokens
 

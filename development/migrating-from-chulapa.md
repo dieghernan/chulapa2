@@ -18,7 +18,8 @@ preferred key to its Chulapa fallback.
 These settings and front matter keys behave as in chulapa:
 
 - `chulapa-skin` and `chulapa-skin-dark`, including the original skin
-  names, `skin: auto`, `autothemer`, `highlight` and `vars`.
+  names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
+  [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.

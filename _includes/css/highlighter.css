@@ -2,7 +2,8 @@
 Rouge palettes from chulapa's _sass/highlight directory.
 {% include highlight/license.txt %}
 */
-{%- assign supported_highlights = 'default,github,github.dark' | split: ',' -%}
+{%- capture highlight_catalog -%}{%- include highlight/catalog.html -%}{%- endcapture -%}
+{%- assign supported_highlights = highlight_catalog | split: ' ' -%}
 {%- assign primary_highlight = site.chulapa-skin.highlight | strip | downcase -%}
 {%- unless supported_highlights contains primary_highlight -%}
   {%- assign primary_highlight = 'default' -%}
@@ -14,6 +15,7 @@ Rouge palettes from chulapa's _sass/highlight directory.
 
 :root .highlight pre {
   color: #24292f;
+  background-color: #f8f8f8;
 }
 
 {% if primary_highlight == alternate_highlight %}

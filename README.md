@@ -162,10 +162,11 @@ chulapa-skin-dark:
   highlight: github.dark
 ```
 
-The supported values are `default`, `github` and `github.dark`. The main
-mode uses `default` for omitted or unsupported values. The dark mode
-inherits the main highlighter when its value is omitted or unsupported.
-The kitchen sink includes a fenced Ruby example to compare the palettes.
+All 71 [highlighting palettes](development/theming.md#syntax-highlighting-palettes)
+from Chulapa are available. The main appearance uses `default` for an omitted
+or unsupported value. The alternate appearance inherits the main highlighter
+when its value is omitted or unsupported. The kitchen sink includes a fenced
+Ruby example to compare the configured palettes.
 
 ## Add a callout
 
