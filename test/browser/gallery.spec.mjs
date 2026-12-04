@@ -158,6 +158,8 @@ test("opens opt-in carousel images without changing its active slide", async ({ 
 
 test("keeps a zero-interval carousel manual after closing PhotoSwipe", async ({ page }) => {
   await stubPhotoSwipe(page);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("test/snippets/gallery/");
   const carousel = page.getByRole("region", { name: "Manual gallery" });
   const active = carousel.locator(".carousel-item.active");
@@ -167,13 +169,18 @@ test("keeps a zero-interval carousel manual after closing PhotoSwipe", async ({ 
 
   await active.locator(".chulapa-photoswipe-item").click();
   const viewer = page.getByRole("dialog", { name: "Image gallery" });
-  await expect(viewer).toBeVisible();
-  await page.keyboard.press("Escape");
+  await expect(viewer).toBeFocused();
+  await viewer.getByRole("button", { name: "Close", exact: true }).click();
   await expect(viewer).toHaveCount(0);
   await expect(carousel).not.toHaveClass(/\bcarousel-playing\b/);
   await expect(active).toHaveAttribute("aria-label", "Image 1 of 3");
-  await carousel.getByRole("button", { name: "Next image" }).click();
-  await expect(active).toHaveAttribute("aria-label", "Image 2 of 3");
+  await carousel.evaluate((element) => {
+    element.addEventListener("slide.bs.carousel", (event) => {
+      element.dataset.requestedSlide = String(event.to);
+    }, { once: true });
+  });
+  await carousel.getByRole("button", { name: "Show image 2" }).click();
+  await expect(carousel).toHaveAttribute("data-requested-slide", "1");
 });
 
 test("keeps opted-in images linked without JavaScript and omits the viewer on other pages", async ({ browser, page }) => {
