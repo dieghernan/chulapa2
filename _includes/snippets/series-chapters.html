@@ -78,8 +78,8 @@
         {%- endif %}
       </nav>
     </div>
-    <details class="chulapa-series-index chulapa-disclosure mt-2">
-      <summary><i class="bi bi-chevron-right chulapa-disclosure-marker" aria-hidden="true"></i>{{ series_index_label | escape }}<span class="visually-hidden">: {% include snippets/brand-text.html text=series_name %}</span></summary>
+    <details class="chulapa-series-index mt-2">
+      <summary>{{ series_index_label | escape }}<span class="visually-hidden">: {% include snippets/brand-text.html text=series_name %}</span></summary>
       <nav aria-label="{{ series_name }}">
         <ol class="mb-0 ps-6">
         {{- series_items }}

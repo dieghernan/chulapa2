@@ -909,9 +909,10 @@ body {
   color: color-mix(in oklch, var(--bs-link-hover-color) 70%, var(--bs-fg-body));
 }
 
-/* Disclosures (series index, BibTeX) mark their state with a chevron that
-   points down once open, in place of the browser's triangle. */
-.chulapa-disclosure > summary {
+/* Replace the native details marker with a Bootstrap Icons chevron.
+   Use an SVG mask to inherit currentColor without loading the icon font.
+   Support RTL and respect reduced-motion preferences. */
+details > summary {
   display: flex;
   align-items: center;
   gap: var(--bs-spacer-1);
@@ -921,24 +922,30 @@ body {
   list-style: none;
 }
 
-.chulapa-disclosure > summary::-webkit-details-marker {
+details > summary::-webkit-details-marker {
   display: none;
 }
 
-.chulapa-disclosure-marker {
+details > summary::before {
+  content: "";
   display: inline-block;
+  flex-shrink: 0;
+  inline-size: 1em;
+  block-size: 1em;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.chulapa-disclosure-marker:dir(rtl) {
-  transform: scaleX(-1);
+details > summary:dir(rtl)::before {
+  transform: rotate(180deg);
 }
 
-.chulapa-disclosure[open] > summary > .chulapa-disclosure-marker {
+details[open] > summary::before {
   transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .chulapa-disclosure-marker {
+  details > summary::before {
     transition: transform 0.15s ease-in-out;
   }
 }
