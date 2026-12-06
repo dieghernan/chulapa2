@@ -15,10 +15,10 @@
          alt="{{ resolved_header_image_alt | escape }}">
   </div>
   {%- elsif is_hero %}
-  <img class="position-absolute top-0 start-0 z-n1 d-block w-100 h-100 object-fit-cover" src="{{ header_image | absolute_url | escape_once }}"
+  <img class="chulapa-hero-img" src="{{ header_image | absolute_url | escape_once }}"
        alt="{{ resolved_header_image_alt | escape }}">
   {%- else %}
-  <img class="chulapa-header-banner d-block w-100 object-fit-cover" src="{{ header_image | absolute_url | escape_once }}"
+  <img class="chulapa-header-banner" src="{{ header_image | absolute_url | escape_once }}"
        alt="{{ resolved_header_image_alt | escape }}">
   {%- endif %}
   {%- endunless %}
