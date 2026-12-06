@@ -460,6 +460,9 @@ precedence over `fa_version`, and the Kit settings determine the version
 and icons. Move a Kit identifier from the old `fa5_kit_code` key to
 `fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
 
+Icon classes from your own icon set keep rendering as `<i>` elements, as in
+Chulapa. Keep the CSS that styles them in your site.
+
 Remove `fa_v4_support`. chulapa2 omits the Font Awesome 4 compatibility
 stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7
 classes, or use Bootstrap Icons.

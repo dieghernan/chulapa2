@@ -458,12 +458,16 @@ Bootstrap Icons class, such as `bi bi-github`. Set `fa_version: 6` or
 `fa_version: 7` in `_config.yml` to also render Font Awesome Free classes
 such as `fab fa-github` and `fa-solid fa-envelope`. Each major version uses
 a fixed stylesheet release with an integrity check. When Font Awesome is
-disabled, the link shows its label.
+disabled, Font Awesome links show their label.
 
 Set `fa_kit_code` to the quoted identifier of a hosted Font Awesome Kit to use its
 Free, Pro or custom icons in the same links. The theme loads the Kit's
 JavaScript embed and gives it precedence over `fa_version`. Choose the
 Font Awesome version and included icons in the Kit settings.
+
+Any other class, such as `icon-r-bloggers`, renders as
+`<i class="icon-r-bloggers" aria-hidden="true">`, so a site can style its own
+icons in its CSS.
 
 ### Callouts
 

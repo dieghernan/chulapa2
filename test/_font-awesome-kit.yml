@@ -8,3 +8,7 @@ footer:
     - label: Pro bell
       url: /subscribe/
       icon: fa-sharp fa-light fa-bell
+    # A site-owned icon class, styled by the site's own CSS (#145).
+    - label: Site icon
+      url: /about/
+      icon: chulapa2-site-icon
