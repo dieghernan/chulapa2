@@ -3,7 +3,7 @@
 {%- unless video_robots contains 'noindex' or video_robots contains 'none' -%}
   {%- if video_canonical_scheme == 'https' or video_canonical_scheme == 'http' -%}
     {%- capture video_page_url -%}{%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}{%- endcapture -%}
-    {%- assign video_page_id = video_page_url | append: '#webpage' %}
+    {%- assign video_page_id = video_page_url %}
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",

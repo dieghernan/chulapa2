@@ -20,7 +20,7 @@
               {%- for chapter in series_chapters -%}
                 {%- capture chapter_canonical -%}{%- include snippets/resolve-canonical-url.html url=chapter.url canonical=chapter.canonical_url -%}{%- endcapture -%}
                 {%- assign chapter_title = chapter.title | markdownify | strip_html | normalize_whitespace -%}
-                {%- assign chapter_fragment = '#webpage' -%}
+                {%- assign chapter_fragment = '' -%}
                 {%- if chapter.collection == 'posts' and chapter_title != empty -%}
                   {%- assign chapter_fragment = '#article' -%}
                 {%- endif -%}

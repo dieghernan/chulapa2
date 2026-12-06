@@ -21,7 +21,7 @@ test("emits structured series data from chapter membership", async ({ page }) =>
   for (const node of nodes) {
     const chapters = await series(page, node.name).locator(".chulapa-series-item").evaluateAll((items) =>
       items.map((item) => item.href ?? location.href));
-    expect(node.hasPart).toEqual(chapters.map((url) => ({ "@id": `${url}#webpage` })));
+    expect(node.hasPart).toEqual(chapters.map((url) => ({ "@id": url })));
   }
   await page.goto(new URL("../walk-middle/", start).href);
   expect((await seriesNodes())[0]).toEqual(nodes[0]);

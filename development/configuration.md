@@ -325,6 +325,13 @@ Internal pages without a list use the home-to-page trail. The series panel and b
 navigation can be hidden independently of their structured data.
 Pages with `robots: noindex` or `robots: none` skip the graph.
 
+Each entity has a stable `@id`. The page uses its canonical URL, and its
+parts add a fragment: `#article`, `#breadcrumb`, `#breadcrumb-1` and so
+on, and `#primaryimage`. Site-wide entities hang off the home URL:
+`#website`, `#publisher` and `#author` for the site author. A post author
+set in the front matter gets `#author` on the post's URL. Posts refer to
+their author by `@id`, and the graph describes each person once.
+
 | Key | Effect |
 | --- | --- |
 | `schema_image` | Representative post image URL or list of URLs. Falls back to the post's `social_image`, `og_image` or `header_image` when no schema image is available. The first valid image is also the page's `primaryImageOfPage`. |

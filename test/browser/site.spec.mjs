@@ -170,8 +170,8 @@ test("emits structured data for the site and configured breadcrumb trails", asyn
   const [unconfiguredPage, fallbackTrail] = JSON.parse(await script.textContent())["@graph"];
   expect(unconfiguredPage.breadcrumb).toEqual({ "@id": fallbackTrail["@id"] });
   expect(fallbackTrail.itemListElement).toEqual([
-    { "@type": "ListItem", position: 1, name: "chulapa2", item: home },
-    { "@type": "ListItem", position: 2, name: "Markdown fixture" },
+    { "@type": "ListItem", "@id": `${fallbackTrail["@id"]}-1`, position: 1, name: "chulapa2", item: home },
+    { "@type": "ListItem", "@id": `${fallbackTrail["@id"]}-2`, position: 2, name: "Markdown fixture" },
   ]);
   await page.goto("test/archive/");
   expect(JSON.parse(await script.textContent())["@graph"][0]).toMatchObject({
@@ -182,8 +182,8 @@ test("emits structured data for the site and configured breadcrumb trails", asyn
   expect(webpage.breadcrumb["@id"]).toBe(breadcrumbs["@id"]);
   expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
   expect(breadcrumbs.itemListElement).toEqual([
-    { "@type": "ListItem", position: 1, name: "Articles", item: `${home}test/article/` },
-    { "@type": "ListItem", position: 2, name: "A full article header" },
+    { "@type": "ListItem", "@id": `${breadcrumbs["@id"]}-1`, position: 1, name: "Articles", item: `${home}test/article/` },
+    { "@type": "ListItem", "@id": `${breadcrumbs["@id"]}-2`, position: 2, name: "A full article header" },
   ]);
   const visibleCrumbs = page.getByRole("navigation", { name: "breadcrumb" }).getByRole("link");
   expect(breadcrumbs.itemListElement.map(({ name }) => name)).toEqual(await visibleCrumbs.allTextContents());
@@ -192,8 +192,8 @@ test("emits structured data for the site and configured breadcrumb trails", asyn
   const [minimalPage, minimalBreadcrumbs] = JSON.parse(await script.textContent())["@graph"];
   expect(minimalPage.breadcrumb).toEqual({ "@id": minimalBreadcrumbs["@id"] });
   expect(minimalBreadcrumbs.itemListElement).toEqual([
-    { "@type": "ListItem", position: 1, name: "Articles", item: `${home}test/article/` },
-    { "@type": "ListItem", position: 2, name: "Minimal page with a header" },
+    { "@type": "ListItem", "@id": `${minimalBreadcrumbs["@id"]}-1`, position: 1, name: "Articles", item: `${home}test/article/` },
+    { "@type": "ListItem", "@id": `${minimalBreadcrumbs["@id"]}-2`, position: 2, name: "Minimal page with a header" },
   ]);
   await page.goto("404.html");
   await expect(script).toHaveCount(0);
@@ -203,9 +203,12 @@ test("emits structured data for posts with their own author and images", async (
   const script = page.locator('head script[type="application/ld+json"]');
   await page.goto("test/tokens/test/posts/san-miguel/");
   const base = `${new URL(page.url()).origin}/chulapa2/test/tokens`;
-  const [webpage, article, publisher] = JSON.parse(await script.textContent())["@graph"];
+  const [webpage, article, author, publisher] = JSON.parse(await script.textContent())["@graph"];
+  expect(webpage["@id"]).toBe(page.url());
   expect(webpage.description).toBe('Read about </script> & "markets".');
-  expect(webpage.primaryImageOfPage).toEqual({ "@type": "ImageObject", url: article.image[0] });
+  expect(webpage.primaryImageOfPage).toEqual({
+    "@type": "ImageObject", "@id": `${page.url()}#primaryimage`, url: article.image[0],
+  });
   expect(webpage.mainEntity["@id"]).toBe(article["@id"]);
   expect(article).toEqual({
     "@type": "BlogPosting",
@@ -216,11 +219,7 @@ test("emits structured data for posts with their own author and images", async (
     description: webpage.description,
     datePublished: expect.stringMatching(/^2026-06-05T/),
     dateModified: expect.stringMatching(/^2026-11-20T/),
-    author: {
-      "@type": "Person", name: "Guest Author",
-      image: `${base}/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg`,
-      sameAs: ["https://example.com/guest-profile"],
-    },
+    author: { "@id": `${page.url()}#author` },
     keywords: ["madrid", "markets"],
     articleSection: expect.arrayContaining(["food"]),
     image: [
@@ -228,6 +227,12 @@ test("emits structured data for posts with their own author and images", async (
       "https://example.com/market.jpg",
     ],
     publisher: { "@id": `${base}/#publisher` },
+  });
+  // A page author gets an ID on its page, as in chulapa.
+  expect(author).toEqual({
+    "@type": "Person", "@id": `${page.url()}#author`, name: "Guest Author",
+    image: `${base}/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg`,
+    sameAs: ["https://example.com/guest-profile"],
   });
   expect(publisher).toEqual({
     "@type": "Person", "@id": article.publisher["@id"],
@@ -237,9 +242,11 @@ test("emits structured data for posts with their own author and images", async (
   await page.goto("test/tokens/test/posts/tapas/");
   await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", `${base}/test/article/`);
   await expect(page.locator("main > .p-author.h-card .p-name")).toHaveText("Fixture Author");
-  const [, plainPost] = JSON.parse(await script.textContent())["@graph"];
-  expect(plainPost.author).toMatchObject({
-    "@type": "Person", name: "Fixture Author", url: `${base}/test/article/`,
+  const [, plainPost, siteAuthor] = JSON.parse(await script.textContent())["@graph"];
+  // The site author keeps one ID across the site.
+  expect(plainPost.author).toEqual({ "@id": `${base}/#author` });
+  expect(siteAuthor).toMatchObject({
+    "@type": "Person", "@id": `${base}/#author`, name: "Fixture Author", url: `${base}/test/article/`,
     homeLocation: { "@type": "Place", name: "Madrid" },
     sameAs: ["https://github.com/dieghernan"],
   });
@@ -248,7 +255,7 @@ test("emits structured data for posts with their own author and images", async (
   await page.goto("test/tokens/test/metadata/preferred/");
   const canonical = `${base}/test/metadata/original/?label=a%26b%2Bc&filter=one+two`;
   expect(JSON.parse(await script.textContent())["@graph"]).toEqual([
-    expect.objectContaining({ "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: "Visible heading" }),
+    expect.objectContaining({ "@type": "WebPage", "@id": canonical, url: canonical, name: "Visible heading" }),
     expect.objectContaining({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb` }),
   ]);
 });

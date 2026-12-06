@@ -1,3 +1,4 @@
+{%- comment -%} A Person node in the head graph, referenced by its @id. {%- endcomment -%}
 {%- assign person = include.author -%}
 {%- capture person_url -%}{%- include snippets/jsonld-url.html value=person.url -%}{%- endcapture -%}
 {%- capture person_image -%}{%- include snippets/jsonld-url.html value=person.avatar -%}{%- endcapture -%}
@@ -12,19 +13,20 @@
   {%- unless link_url == empty or link_url == person_url or person_links contains link_url -%}
     {%- assign person_links = person_links | push: link_url -%}
   {%- endunless -%}
-{%- endfor -%}
-{
-              "@type": "Person",
-              "name": {% include snippets/jsonld-string.html value=include.name %}{%- unless person_url == empty %},
-              "url": {% include snippets/jsonld-string.html value=person_url decode_html=false %}{%- endunless %}{%- unless person_image == empty %},
-              "image": {% include snippets/jsonld-string.html value=person_image decode_html=false %}{%- endunless %}{%- unless person_location == empty %},
-              "homeLocation": {
-                "@type": "Place",
-                "name": {% include snippets/jsonld-string.html value=person_location %}
-              }{%- endunless %}{%- unless person_links == empty %},
-              "sameAs": [
-                {%- for link_url in person_links %}
-                {% include snippets/jsonld-string.html value=link_url decode_html=false %}{% unless forloop.last %},{% endunless %}
-                {%- endfor %}
-              ]{%- endunless %}
-            }{%- comment -%} The caller indents the first line. {%- endcomment -%}
+{%- endfor %}
+          {
+            "@type": "Person",
+            "@id": {% include snippets/jsonld-string.html value=include.id decode_html=false %},
+            "name": {% include snippets/jsonld-string.html value=include.name %}{%- unless person_url == empty %},
+            "url": {% include snippets/jsonld-string.html value=person_url decode_html=false %}{%- endunless %}{%- unless person_image == empty %},
+            "image": {% include snippets/jsonld-string.html value=person_image decode_html=false %}{%- endunless %}{%- unless person_location == empty %},
+            "homeLocation": {
+              "@type": "Place",
+              "name": {% include snippets/jsonld-string.html value=person_location %}
+            }{%- endunless %}{%- unless person_links == empty %},
+            "sameAs": [
+              {%- for link_url in person_links %}
+              {% include snippets/jsonld-string.html value=link_url decode_html=false %}{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ]{%- endunless %}
+          }
