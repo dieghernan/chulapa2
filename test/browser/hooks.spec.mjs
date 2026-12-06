@@ -26,13 +26,20 @@ test("places chulapa's custom hooks around the theme stylesheets and scripts", a
     scripts.map((script) => script.getAttribute("src")?.replace(/^.*\//, "") ?? "inline"));
   expect(lastScripts.at(-1)).toBe("inline");
   expect(lastScripts.indexOf("navbar.js")).toBeLessThan(lastScripts.length - 1);
+
+  // The article hook closes the article and sees the page variables (#148).
+  const footer = page.locator("article > :last-child");
+  await expect(footer).toHaveClass("chulapa2-article-footer");
+  await expect(footer).toHaveText(`Article footer for ${await page.locator("h1").first().textContent()}`);
 });
 
 test("adds nothing without hooks or a custom stylesheet", async ({ request }) => {
   const html = await (await request.get("test/markdown/")).text();
   expect(html).not.toContain("custom.css");
   expect(html).not.toContain("chulapa2-hook");
+  expect(html).not.toContain("chulapa2-article-footer");
   // Empty hooks leave no blank lines in the head or before </body>.
   expect(html).not.toMatch(/\n\s*\n\s*<\/head>/);
   expect(html).not.toMatch(/\n\s*\n\s*<\/body>/);
+  expect(html).not.toMatch(/\n\s*\n\s*<\/article>/);
 });
