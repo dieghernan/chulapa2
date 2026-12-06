@@ -238,10 +238,10 @@ Add these files to the site to extend every page built on `minimal`, such as
 | `_includes/custom/custom_article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, at the end of the article, after the content and citation and before the footer components. | New |
 | `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. | chulapa |
 
-Dart Sass also formats the theme stylesheet with Jekyll's `sass` options.
-The default `style: expanded` keeps it readable, with comments that name the
-skin and code highlighting in use. Set `style: compressed` for a smaller
-file. Jekyll also writes a `main.css.map` source map unless you set
+Dart Sass also formats the theme stylesheets, `main.css` and the Giscus
+themes, with Jekyll's `sass` options. The default `style: expanded` keeps
+them readable, with comments that name the skin and code highlighting in use. Set `style: compressed` for a smaller
+file. Jekyll also writes a source map for each one unless you set
 `sourcemap: never`.
 
 ```yaml

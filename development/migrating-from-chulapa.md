@@ -21,7 +21,8 @@ These settings and front matter keys behave as in chulapa:
   names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
   [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
   A color mode that a visitor chose on the chulapa site still applies.
-- The legacy `vars` names `font-family-base`, `headings-font-family`,
+- The legacy `vars` names `font-family-base`, `font-family-monospace`,
+  `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
@@ -201,6 +202,23 @@ If you load MathJax yourself in `_includes/custom/custom_head.html`, omit
 
 ## Search provider migration
 
+chulapa2 ships the `search` layout but not a search page. A search page in
+the theme's demo site does not reach sites that use the theme. Every site
+with `search.provider` set needs its own page at `search.landing_page`, or
+the navbar link and the no-JavaScript fallback lead to a 404. Create
+`search.md` with front matter such as:
+
+```yaml
+---
+title: Search
+layout: search
+permalink: /search
+---
+```
+
+Keep `search.landing_page` and `permalink` in step. A site that set
+`landing_page: /search.html` can use `permalink: /search.html`.
+
 Chulapa's `google` and `simplesearch` providers are retired. To use the shared
 chulapa2 interface, keep the existing search URL in `search.landing_page`
 and set the page's `layout: search` with a matching `permalink`. Remove any
@@ -247,6 +265,11 @@ describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
 
+chulapa emitted one `<script type="application/ld+json">` per entity.
+chulapa2 emits a single script with an `@graph` array, and adds the
+`WebSite` entity only on the home page. Tests or scripts that read the old
+shape need to flatten `@graph` and find entities by `@id` or `@type`.
+
 The graph keeps chulapa's identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
@@ -258,7 +281,8 @@ their series with `isPartOf`. A copy of the Chulapa documentation's
 `custom/series-jsonld.html` hook relied on variables that
 `snippets/series-data.html` no longer sets, such as `series_entity_id`, and
 emits `"@id": null`. Rebuild it from the series nodes in the head, which use
-the same `#series-<id>` identifiers.
+the same `#series-<id>` identifiers. To build the identifier in the hook,
+use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor`.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -325,6 +349,39 @@ See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. See the
   [configuration reference](configuration.md#retired-chulapa-options).
+- The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
+  holds both color modes.
+- The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
+  typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
+- The `vars` names `carousel-control-color` and
+  `carousel-indicator-active-bg`. Bootstrap 6 carousels have no matching
+  tokens, so these settings have no effect.
+
+## Update layout overrides and includes
+
+A site that copies a theme layout or include into its own `_layouts/` or
+`_includes/` replaces the theme's version. Jekyll builds the copy as it is,
+so it keeps chulapa's markup and misses chulapa2's fixes and features.
+Delete overrides you no longer need. Rebuild the rest from the chulapa2 file
+and re-add only your site's changes. The
+`_includes/custom/custom_article_footer.html` hook covers content added at
+the end of each article without an override of `default.html`.
+
+After rebuilding an override of `default.html`, check that series panels,
+tables of contents, comments, citations and author microformats still
+render. A missing include drops the feature without a build error.
+
+These public includes are gone, and an override that includes one stops the
+build:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `components/heading-anchors.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `components/content.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `snippets/svg-icons.html`, `snippets/path-*.html` | Bootstrap Icons classes, such as `bi bi-search` |
+| `search/lunr.html`, `search/google.html`, `search/simplesearch.html` | Remove them. The theme loads the search set in `search.provider`. |
+| `theme-styles.html` | Remove it. `head.html` links `main.css`. |
+| `components/cactus.html`, `components/cusdis.html`, `components/welcomments.html` | A site-owned include. See [Comments](#comments). |
 
 ## Update custom HTML
 
@@ -342,6 +399,12 @@ Common changes in chulapa content:
 | `.btn-outline-primary` | `.btn-outline .theme-primary` |
 | `.text-primary`, `.text-muted` | `.fg-primary`, `.fg-secondary` |
 | `.col-md-6`, `.d-lg-none` | `.md:col-6`, `.lg:d-none` |
+| `.text-body` | `.fg-body` |
+| `.text-white` on a button | Remove it. `.btn-solid` with a theme class sets the text color. |
+| `.float-md-right` | `.md:float-end` |
+| `.no-gutters` | `.g-0` |
+| `.embed-responsive .embed-responsive-16by9` | `.ratio .ratio-16x9` |
+| `.rounded-sm`, `.rounded`, `.rounded-lg` | `.rounded-2`, `.rounded-3`, `.rounded-4`. Bootstrap 6's plain `.rounded` is 0.5rem. |
 
 Spacing utilities also changed scale. Map Bootstrap 4 steps to Bootstrap 6
 steps of the same size:
@@ -375,6 +438,11 @@ pagination's `<nav>` and update the copied markup:
 | A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; chulapa2's does not. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
 | The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
+
+Keep a copied 404 template as an `.html` page. In a `.md` page, Kramdown
+turns the template's indented `<script>` line into a code block, and
+better404.js never runs. Rename the page to `404.html`, or remove the
+indentation.
 
 The chulapa2 templates show the result. better404.js reads the
 `sitemap.xml` that jekyll-sitemap
@@ -428,6 +496,7 @@ are renamed:
 | `.footer-chulapa` | `.chulapa-footer` |
 | `.header-chulapa` | `.chulapa-header` |
 | `.header-chulapa-img` | `.chulapa-header-banner` |
+| `.chulapa-card-img` | `.chulapa-indexcard-image` |
 | `.hero-chulapa` | `.chulapa-hero` |
 | `.hero-chulapa-image` | `.chulapa-hero-photo` |
 | `.splash-chulapa` | `.chulapa-hero.chulapa-splash` |
@@ -437,6 +506,29 @@ Page subtitles use `.chulapa-subtitle`, as in chulapa, without `.lead`.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming.md).
+
+Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
+CSS outside a layer always wins over layered CSS, whatever its
+specificity. Global element rules in `custom.css`, such as
+`img { max-width: 95%; }`, were harmless in chulapa. In chulapa2 they
+override utilities such as `.w-100` and break the theme's thumbnails and
+banners. Delete rules that chulapa2 already covers. Scope the rest to your
+content, or put them in Bootstrap's `custom` layer, which comes before the
+utilities:
+
+```css
+/* Scoped: affects only images in the article text. */
+article img:not([class]) {
+  border-radius: 0;
+}
+
+/* Layered: utilities still win. */
+@layer custom {
+  img {
+    max-width: 95%;
+  }
+}
+```
 
 chulapa2 publishes its styles in one stylesheet at chulapa's
 `assets/css/main.css` path, including the code highlighting that chulapa
