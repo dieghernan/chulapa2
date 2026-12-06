@@ -126,7 +126,7 @@
 /* Bootstrap's utilities and components sit in cascade layers, so a site's
    unlayered rule for every img element, such as max-width: 95% or
    height: auto, beats them. Theme images set their boxes in these rules
-   instead (#134). */
+   instead, so keep them unlayered (#134). */
 :is(
   .chulapa-header-banner,
   .chulapa-hero-img,
