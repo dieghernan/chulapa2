@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @font-face {
   font-family: Chulapa;
   src: url("../fonts/chulapa/Chulapa-Bold.otf") format("opentype");
@@ -5,7 +6,6 @@
   font-weight: 700;
   font-display: swap;
 }
-
 .chulapa {
   font-family: Chulapa, sans-serif;
   font-weight: 700;
@@ -13,356 +13,302 @@
 }
 
 /* Bootstrap's root defaults are unlayered. Keep these rules at :root specificity. */
-:root:where([data-bs-theme="light"]) {
+:root:where([data-bs-theme=light]) {
   /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
---bs-bg-body: light-dark(
-  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
-);
-
-
-
-  
---bs-bg-1: light-dark(
-  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-2: light-dark(
-  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-3: light-dark(
-  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-4: light-dark(
-  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
-);
-
---bs-fg-body: light-dark(
-  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
-);
-
-          --auto-themer-primary: var(--bs-primary-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-primary-strong: light-dark(
-  oklch(from var(--auto-themer-primary) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-primary) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-primary-edge: light-dark(
-  oklch(from var(--auto-themer-primary) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-primary) 0.71 min(c, 0.13) h)
-);
---bs-primary-bg: var(--auto-themer-primary-strong);
---bs-primary-bg-subtle: color-mix(in oklab, var(--auto-themer-primary) 16%, var(--bs-bg-body));
---bs-primary-bg-muted: color-mix(in oklab, var(--auto-themer-primary) 24%, var(--bs-bg-body));
---bs-primary-fg: var(--auto-themer-primary-strong);
---bs-primary-fg-emphasis: var(--bs-primary-fg);
---bs-primary-contrast: light-dark(white, black);
---bs-primary-border: var(--auto-themer-primary-edge);
---bs-primary-focus-ring: var(--auto-themer-primary-edge);
---bs-control-checked-bg: var(--bs-primary-bg);
---bs-link-color: var(--bs-primary-fg);
---bs-link-hover-color: var(--bs-primary-fg-emphasis);
-
-        
-          --bs-secondary-base: color-mix(in oklab, var(--bs-gray-200) 86%, var(--bs-primary-base));
-        
-          --auto-themer-secondary: var(--bs-secondary-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-secondary-strong: light-dark(
-  oklch(from var(--auto-themer-secondary) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-secondary) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-secondary-edge: light-dark(
-  oklch(from var(--auto-themer-secondary) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-secondary) 0.71 min(c, 0.13) h)
-);
---bs-secondary-bg: var(--auto-themer-secondary-strong);
---bs-secondary-bg-subtle: color-mix(in oklab, var(--auto-themer-secondary) 16%, var(--bs-bg-body));
---bs-secondary-bg-muted: color-mix(in oklab, var(--auto-themer-secondary) 24%, var(--bs-bg-body));
---bs-secondary-fg: var(--auto-themer-secondary-strong);
---bs-secondary-fg-emphasis: var(--bs-secondary-fg);
---bs-secondary-contrast: light-dark(white, black);
---bs-secondary-border: var(--auto-themer-secondary-edge);
---bs-secondary-focus-ring: var(--auto-themer-secondary-edge);
-
-        
-          --bs-success-base: color-mix(in oklab, var(--bs-green-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-success: var(--bs-success-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-success-strong: light-dark(
-  oklch(from var(--auto-themer-success) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-success) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-success-edge: light-dark(
-  oklch(from var(--auto-themer-success) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-success) 0.71 min(c, 0.13) h)
-);
---bs-success-bg: var(--auto-themer-success-strong);
---bs-success-bg-subtle: color-mix(in oklab, var(--auto-themer-success) 16%, var(--bs-bg-body));
---bs-success-bg-muted: color-mix(in oklab, var(--auto-themer-success) 24%, var(--bs-bg-body));
---bs-success-fg: var(--auto-themer-success-strong);
---bs-success-fg-emphasis: var(--bs-success-fg);
---bs-success-contrast: light-dark(white, black);
---bs-success-border: var(--auto-themer-success-edge);
---bs-success-focus-ring: var(--auto-themer-success-edge);
-
-        
-          --bs-warning-base: color-mix(in oklab, var(--bs-yellow-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-warning: var(--bs-warning-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-warning-strong: light-dark(
-  oklch(from var(--auto-themer-warning) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-warning) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-warning-edge: light-dark(
-  oklch(from var(--auto-themer-warning) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-warning) 0.71 min(c, 0.13) h)
-);
---bs-warning-bg: var(--auto-themer-warning-strong);
---bs-warning-bg-subtle: color-mix(in oklab, var(--auto-themer-warning) 16%, var(--bs-bg-body));
---bs-warning-bg-muted: color-mix(in oklab, var(--auto-themer-warning) 24%, var(--bs-bg-body));
---bs-warning-fg: var(--auto-themer-warning-strong);
---bs-warning-fg-emphasis: var(--bs-warning-fg);
---bs-warning-contrast: light-dark(white, black);
---bs-warning-border: var(--auto-themer-warning-edge);
---bs-warning-focus-ring: var(--auto-themer-warning-edge);
-
-        
-          --bs-danger-base: color-mix(in oklab, var(--bs-red-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-danger: var(--bs-danger-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-danger-strong: light-dark(
-  oklch(from var(--auto-themer-danger) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-danger) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-danger-edge: light-dark(
-  oklch(from var(--auto-themer-danger) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-danger) 0.71 min(c, 0.13) h)
-);
---bs-danger-bg: var(--auto-themer-danger-strong);
---bs-danger-bg-subtle: color-mix(in oklab, var(--auto-themer-danger) 16%, var(--bs-bg-body));
---bs-danger-bg-muted: color-mix(in oklab, var(--auto-themer-danger) 24%, var(--bs-bg-body));
---bs-danger-fg: var(--auto-themer-danger-strong);
---bs-danger-fg-emphasis: var(--bs-danger-fg);
---bs-danger-contrast: light-dark(white, black);
---bs-danger-border: var(--auto-themer-danger-edge);
---bs-danger-focus-ring: var(--auto-themer-danger-edge);
-
-        
-          --bs-info-base: color-mix(in oklab, var(--bs-cyan-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-info: var(--bs-info-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-info-strong: light-dark(
-  oklch(from var(--auto-themer-info) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-info) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-info-edge: light-dark(
-  oklch(from var(--auto-themer-info) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-info) 0.71 min(c, 0.13) h)
-);
---bs-info-bg: var(--auto-themer-info-strong);
---bs-info-bg-subtle: color-mix(in oklab, var(--auto-themer-info) 16%, var(--bs-bg-body));
---bs-info-bg-muted: color-mix(in oklab, var(--auto-themer-info) 24%, var(--bs-bg-body));
---bs-info-fg: var(--auto-themer-info-strong);
---bs-info-fg-emphasis: var(--bs-info-fg);
---bs-info-contrast: light-dark(white, black);
---bs-info-border: var(--auto-themer-info-edge);
---bs-info-focus-ring: var(--auto-themer-info-edge);
+  --bs-bg-body: light-dark(
+    color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
+  );
+  --bs-bg-1: light-dark(
+    color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-2: light-dark(
+    color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-3: light-dark(
+    color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-4: light-dark(
+    color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
+  );
+  --bs-fg-body: light-dark(
+    color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
+  );
+  --auto-themer-primary: var(--bs-primary-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-primary-strong: light-dark(
+    oklch(from var(--auto-themer-primary) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-primary) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-primary-edge: light-dark(
+    oklch(from var(--auto-themer-primary) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-primary) 0.71 min(c, 0.13) h)
+  );
+  --bs-primary-bg: var(--auto-themer-primary-strong);
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--auto-themer-primary) 16%, var(--bs-bg-body));
+  --bs-primary-bg-muted: color-mix(in oklab, var(--auto-themer-primary) 24%, var(--bs-bg-body));
+  --bs-primary-fg: var(--auto-themer-primary-strong);
+  --bs-primary-fg-emphasis: var(--bs-primary-fg);
+  --bs-primary-contrast: light-dark(white, black);
+  --bs-primary-border: var(--auto-themer-primary-edge);
+  --bs-primary-focus-ring: var(--auto-themer-primary-edge);
+  --bs-control-checked-bg: var(--bs-primary-bg);
+  --bs-link-color: var(--bs-primary-fg);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-secondary-base: color-mix(in oklab, var(--bs-gray-200) 86%, var(--bs-primary-base));
+  --auto-themer-secondary: var(--bs-secondary-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-secondary-strong: light-dark(
+    oklch(from var(--auto-themer-secondary) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-secondary) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-secondary-edge: light-dark(
+    oklch(from var(--auto-themer-secondary) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-secondary) 0.71 min(c, 0.13) h)
+  );
+  --bs-secondary-bg: var(--auto-themer-secondary-strong);
+  --bs-secondary-bg-subtle: color-mix(in oklab, var(--auto-themer-secondary) 16%, var(--bs-bg-body));
+  --bs-secondary-bg-muted: color-mix(in oklab, var(--auto-themer-secondary) 24%, var(--bs-bg-body));
+  --bs-secondary-fg: var(--auto-themer-secondary-strong);
+  --bs-secondary-fg-emphasis: var(--bs-secondary-fg);
+  --bs-secondary-contrast: light-dark(white, black);
+  --bs-secondary-border: var(--auto-themer-secondary-edge);
+  --bs-secondary-focus-ring: var(--auto-themer-secondary-edge);
+  --bs-success-base: color-mix(in oklab, var(--bs-green-500) 86%, var(--bs-primary-base));
+  --auto-themer-success: var(--bs-success-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-success-strong: light-dark(
+    oklch(from var(--auto-themer-success) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-success) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-success-edge: light-dark(
+    oklch(from var(--auto-themer-success) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-success) 0.71 min(c, 0.13) h)
+  );
+  --bs-success-bg: var(--auto-themer-success-strong);
+  --bs-success-bg-subtle: color-mix(in oklab, var(--auto-themer-success) 16%, var(--bs-bg-body));
+  --bs-success-bg-muted: color-mix(in oklab, var(--auto-themer-success) 24%, var(--bs-bg-body));
+  --bs-success-fg: var(--auto-themer-success-strong);
+  --bs-success-fg-emphasis: var(--bs-success-fg);
+  --bs-success-contrast: light-dark(white, black);
+  --bs-success-border: var(--auto-themer-success-edge);
+  --bs-success-focus-ring: var(--auto-themer-success-edge);
+  --bs-warning-base: color-mix(in oklab, var(--bs-yellow-500) 86%, var(--bs-primary-base));
+  --auto-themer-warning: var(--bs-warning-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-warning-strong: light-dark(
+    oklch(from var(--auto-themer-warning) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-warning) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-warning-edge: light-dark(
+    oklch(from var(--auto-themer-warning) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-warning) 0.71 min(c, 0.13) h)
+  );
+  --bs-warning-bg: var(--auto-themer-warning-strong);
+  --bs-warning-bg-subtle: color-mix(in oklab, var(--auto-themer-warning) 16%, var(--bs-bg-body));
+  --bs-warning-bg-muted: color-mix(in oklab, var(--auto-themer-warning) 24%, var(--bs-bg-body));
+  --bs-warning-fg: var(--auto-themer-warning-strong);
+  --bs-warning-fg-emphasis: var(--bs-warning-fg);
+  --bs-warning-contrast: light-dark(white, black);
+  --bs-warning-border: var(--auto-themer-warning-edge);
+  --bs-warning-focus-ring: var(--auto-themer-warning-edge);
+  --bs-danger-base: color-mix(in oklab, var(--bs-red-500) 86%, var(--bs-primary-base));
+  --auto-themer-danger: var(--bs-danger-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-danger-strong: light-dark(
+    oklch(from var(--auto-themer-danger) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-danger) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-danger-edge: light-dark(
+    oklch(from var(--auto-themer-danger) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-danger) 0.71 min(c, 0.13) h)
+  );
+  --bs-danger-bg: var(--auto-themer-danger-strong);
+  --bs-danger-bg-subtle: color-mix(in oklab, var(--auto-themer-danger) 16%, var(--bs-bg-body));
+  --bs-danger-bg-muted: color-mix(in oklab, var(--auto-themer-danger) 24%, var(--bs-bg-body));
+  --bs-danger-fg: var(--auto-themer-danger-strong);
+  --bs-danger-fg-emphasis: var(--bs-danger-fg);
+  --bs-danger-contrast: light-dark(white, black);
+  --bs-danger-border: var(--auto-themer-danger-edge);
+  --bs-danger-focus-ring: var(--auto-themer-danger-edge);
+  --bs-info-base: color-mix(in oklab, var(--bs-cyan-500) 86%, var(--bs-primary-base));
+  --auto-themer-info: var(--bs-info-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-info-strong: light-dark(
+    oklch(from var(--auto-themer-info) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-info) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-info-edge: light-dark(
+    oklch(from var(--auto-themer-info) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-info) 0.71 min(c, 0.13) h)
+  );
+  --bs-info-bg: var(--auto-themer-info-strong);
+  --bs-info-bg-subtle: color-mix(in oklab, var(--auto-themer-info) 16%, var(--bs-bg-body));
+  --bs-info-bg-muted: color-mix(in oklab, var(--auto-themer-info) 24%, var(--bs-bg-body));
+  --bs-info-fg: var(--auto-themer-info-strong);
+  --bs-info-fg-emphasis: var(--bs-info-fg);
+  --bs-info-contrast: light-dark(white, black);
+  --bs-info-border: var(--auto-themer-info-edge);
+  --bs-info-focus-ring: var(--auto-themer-info-edge);
 }
-    
-:root:where([data-bs-theme="dark"]) {
+
+:root:where([data-bs-theme=dark]) {
   /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
---bs-bg-body: light-dark(
-  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
-);
-
-
-
-  
---bs-bg-1: light-dark(
-  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-2: light-dark(
-  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-3: light-dark(
-  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-4: light-dark(
-  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
-);
-
---bs-fg-body: light-dark(
-  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
-);
-
-          --auto-themer-primary: var(--bs-primary-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-primary-strong: light-dark(
-  oklch(from var(--auto-themer-primary) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-primary) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-primary-edge: light-dark(
-  oklch(from var(--auto-themer-primary) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-primary) 0.71 min(c, 0.13) h)
-);
---bs-primary-bg: var(--auto-themer-primary-strong);
---bs-primary-bg-subtle: color-mix(in oklab, var(--auto-themer-primary) 16%, var(--bs-bg-body));
---bs-primary-bg-muted: color-mix(in oklab, var(--auto-themer-primary) 24%, var(--bs-bg-body));
---bs-primary-fg: var(--auto-themer-primary-strong);
---bs-primary-fg-emphasis: var(--bs-primary-fg);
---bs-primary-contrast: light-dark(white, black);
---bs-primary-border: var(--auto-themer-primary-edge);
---bs-primary-focus-ring: var(--auto-themer-primary-edge);
---bs-control-checked-bg: var(--bs-primary-bg);
---bs-link-color: var(--bs-primary-fg);
---bs-link-hover-color: var(--bs-primary-fg-emphasis);
-
-        
-          --bs-secondary-base: color-mix(in oklab, var(--bs-gray-200) 86%, var(--bs-primary-base));
-        
-          --auto-themer-secondary: var(--bs-secondary-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-secondary-strong: light-dark(
-  oklch(from var(--auto-themer-secondary) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-secondary) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-secondary-edge: light-dark(
-  oklch(from var(--auto-themer-secondary) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-secondary) 0.71 min(c, 0.13) h)
-);
---bs-secondary-bg: var(--auto-themer-secondary-strong);
---bs-secondary-bg-subtle: color-mix(in oklab, var(--auto-themer-secondary) 16%, var(--bs-bg-body));
---bs-secondary-bg-muted: color-mix(in oklab, var(--auto-themer-secondary) 24%, var(--bs-bg-body));
---bs-secondary-fg: var(--auto-themer-secondary-strong);
---bs-secondary-fg-emphasis: var(--bs-secondary-fg);
---bs-secondary-contrast: light-dark(white, black);
---bs-secondary-border: var(--auto-themer-secondary-edge);
---bs-secondary-focus-ring: var(--auto-themer-secondary-edge);
-
-        
-          --bs-success-base: color-mix(in oklab, var(--bs-green-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-success: var(--bs-success-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-success-strong: light-dark(
-  oklch(from var(--auto-themer-success) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-success) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-success-edge: light-dark(
-  oklch(from var(--auto-themer-success) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-success) 0.71 min(c, 0.13) h)
-);
---bs-success-bg: var(--auto-themer-success-strong);
---bs-success-bg-subtle: color-mix(in oklab, var(--auto-themer-success) 16%, var(--bs-bg-body));
---bs-success-bg-muted: color-mix(in oklab, var(--auto-themer-success) 24%, var(--bs-bg-body));
---bs-success-fg: var(--auto-themer-success-strong);
---bs-success-fg-emphasis: var(--bs-success-fg);
---bs-success-contrast: light-dark(white, black);
---bs-success-border: var(--auto-themer-success-edge);
---bs-success-focus-ring: var(--auto-themer-success-edge);
-
-        
-          --bs-warning-base: color-mix(in oklab, var(--bs-yellow-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-warning: var(--bs-warning-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-warning-strong: light-dark(
-  oklch(from var(--auto-themer-warning) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-warning) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-warning-edge: light-dark(
-  oklch(from var(--auto-themer-warning) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-warning) 0.71 min(c, 0.13) h)
-);
---bs-warning-bg: var(--auto-themer-warning-strong);
---bs-warning-bg-subtle: color-mix(in oklab, var(--auto-themer-warning) 16%, var(--bs-bg-body));
---bs-warning-bg-muted: color-mix(in oklab, var(--auto-themer-warning) 24%, var(--bs-bg-body));
---bs-warning-fg: var(--auto-themer-warning-strong);
---bs-warning-fg-emphasis: var(--bs-warning-fg);
---bs-warning-contrast: light-dark(white, black);
---bs-warning-border: var(--auto-themer-warning-edge);
---bs-warning-focus-ring: var(--auto-themer-warning-edge);
-
-        
-          --bs-danger-base: color-mix(in oklab, var(--bs-red-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-danger: var(--bs-danger-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-danger-strong: light-dark(
-  oklch(from var(--auto-themer-danger) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-danger) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-danger-edge: light-dark(
-  oklch(from var(--auto-themer-danger) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-danger) 0.71 min(c, 0.13) h)
-);
---bs-danger-bg: var(--auto-themer-danger-strong);
---bs-danger-bg-subtle: color-mix(in oklab, var(--auto-themer-danger) 16%, var(--bs-bg-body));
---bs-danger-bg-muted: color-mix(in oklab, var(--auto-themer-danger) 24%, var(--bs-bg-body));
---bs-danger-fg: var(--auto-themer-danger-strong);
---bs-danger-fg-emphasis: var(--bs-danger-fg);
---bs-danger-contrast: light-dark(white, black);
---bs-danger-border: var(--auto-themer-danger-edge);
---bs-danger-focus-ring: var(--auto-themer-danger-edge);
-
-        
-          --bs-info-base: color-mix(in oklab, var(--bs-cyan-500) 86%, var(--bs-primary-base));
-        
-          --auto-themer-info: var(--bs-info-base);
-          /* Leave room for Bootstrap's own hover and active color adjustments. */
---auto-themer-info-strong: light-dark(
-  oklch(from var(--auto-themer-info) min(l, 0.42) min(c, 0.14) h),
-  oklch(from var(--auto-themer-info) max(l, 0.78) min(c, 0.14) h)
-);
---auto-themer-info-edge: light-dark(
-  oklch(from var(--auto-themer-info) 0.50 min(c, 0.13) h),
-  oklch(from var(--auto-themer-info) 0.71 min(c, 0.13) h)
-);
---bs-info-bg: var(--auto-themer-info-strong);
---bs-info-bg-subtle: color-mix(in oklab, var(--auto-themer-info) 16%, var(--bs-bg-body));
---bs-info-bg-muted: color-mix(in oklab, var(--auto-themer-info) 24%, var(--bs-bg-body));
---bs-info-fg: var(--auto-themer-info-strong);
---bs-info-fg-emphasis: var(--bs-info-fg);
---bs-info-contrast: light-dark(white, black);
---bs-info-border: var(--auto-themer-info-edge);
---bs-info-focus-ring: var(--auto-themer-info-edge);
+  --bs-bg-body: light-dark(
+    color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
+  );
+  --bs-bg-1: light-dark(
+    color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-2: light-dark(
+    color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-3: light-dark(
+    color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
+  );
+  --bs-bg-4: light-dark(
+    color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
+  );
+  --bs-fg-body: light-dark(
+    color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
+    color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
+  );
+  --auto-themer-primary: var(--bs-primary-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-primary-strong: light-dark(
+    oklch(from var(--auto-themer-primary) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-primary) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-primary-edge: light-dark(
+    oklch(from var(--auto-themer-primary) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-primary) 0.71 min(c, 0.13) h)
+  );
+  --bs-primary-bg: var(--auto-themer-primary-strong);
+  --bs-primary-bg-subtle: color-mix(in oklab, var(--auto-themer-primary) 16%, var(--bs-bg-body));
+  --bs-primary-bg-muted: color-mix(in oklab, var(--auto-themer-primary) 24%, var(--bs-bg-body));
+  --bs-primary-fg: var(--auto-themer-primary-strong);
+  --bs-primary-fg-emphasis: var(--bs-primary-fg);
+  --bs-primary-contrast: light-dark(white, black);
+  --bs-primary-border: var(--auto-themer-primary-edge);
+  --bs-primary-focus-ring: var(--auto-themer-primary-edge);
+  --bs-control-checked-bg: var(--bs-primary-bg);
+  --bs-link-color: var(--bs-primary-fg);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-secondary-base: color-mix(in oklab, var(--bs-gray-200) 86%, var(--bs-primary-base));
+  --auto-themer-secondary: var(--bs-secondary-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-secondary-strong: light-dark(
+    oklch(from var(--auto-themer-secondary) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-secondary) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-secondary-edge: light-dark(
+    oklch(from var(--auto-themer-secondary) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-secondary) 0.71 min(c, 0.13) h)
+  );
+  --bs-secondary-bg: var(--auto-themer-secondary-strong);
+  --bs-secondary-bg-subtle: color-mix(in oklab, var(--auto-themer-secondary) 16%, var(--bs-bg-body));
+  --bs-secondary-bg-muted: color-mix(in oklab, var(--auto-themer-secondary) 24%, var(--bs-bg-body));
+  --bs-secondary-fg: var(--auto-themer-secondary-strong);
+  --bs-secondary-fg-emphasis: var(--bs-secondary-fg);
+  --bs-secondary-contrast: light-dark(white, black);
+  --bs-secondary-border: var(--auto-themer-secondary-edge);
+  --bs-secondary-focus-ring: var(--auto-themer-secondary-edge);
+  --bs-success-base: color-mix(in oklab, var(--bs-green-500) 86%, var(--bs-primary-base));
+  --auto-themer-success: var(--bs-success-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-success-strong: light-dark(
+    oklch(from var(--auto-themer-success) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-success) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-success-edge: light-dark(
+    oklch(from var(--auto-themer-success) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-success) 0.71 min(c, 0.13) h)
+  );
+  --bs-success-bg: var(--auto-themer-success-strong);
+  --bs-success-bg-subtle: color-mix(in oklab, var(--auto-themer-success) 16%, var(--bs-bg-body));
+  --bs-success-bg-muted: color-mix(in oklab, var(--auto-themer-success) 24%, var(--bs-bg-body));
+  --bs-success-fg: var(--auto-themer-success-strong);
+  --bs-success-fg-emphasis: var(--bs-success-fg);
+  --bs-success-contrast: light-dark(white, black);
+  --bs-success-border: var(--auto-themer-success-edge);
+  --bs-success-focus-ring: var(--auto-themer-success-edge);
+  --bs-warning-base: color-mix(in oklab, var(--bs-yellow-500) 86%, var(--bs-primary-base));
+  --auto-themer-warning: var(--bs-warning-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-warning-strong: light-dark(
+    oklch(from var(--auto-themer-warning) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-warning) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-warning-edge: light-dark(
+    oklch(from var(--auto-themer-warning) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-warning) 0.71 min(c, 0.13) h)
+  );
+  --bs-warning-bg: var(--auto-themer-warning-strong);
+  --bs-warning-bg-subtle: color-mix(in oklab, var(--auto-themer-warning) 16%, var(--bs-bg-body));
+  --bs-warning-bg-muted: color-mix(in oklab, var(--auto-themer-warning) 24%, var(--bs-bg-body));
+  --bs-warning-fg: var(--auto-themer-warning-strong);
+  --bs-warning-fg-emphasis: var(--bs-warning-fg);
+  --bs-warning-contrast: light-dark(white, black);
+  --bs-warning-border: var(--auto-themer-warning-edge);
+  --bs-warning-focus-ring: var(--auto-themer-warning-edge);
+  --bs-danger-base: color-mix(in oklab, var(--bs-red-500) 86%, var(--bs-primary-base));
+  --auto-themer-danger: var(--bs-danger-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-danger-strong: light-dark(
+    oklch(from var(--auto-themer-danger) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-danger) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-danger-edge: light-dark(
+    oklch(from var(--auto-themer-danger) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-danger) 0.71 min(c, 0.13) h)
+  );
+  --bs-danger-bg: var(--auto-themer-danger-strong);
+  --bs-danger-bg-subtle: color-mix(in oklab, var(--auto-themer-danger) 16%, var(--bs-bg-body));
+  --bs-danger-bg-muted: color-mix(in oklab, var(--auto-themer-danger) 24%, var(--bs-bg-body));
+  --bs-danger-fg: var(--auto-themer-danger-strong);
+  --bs-danger-fg-emphasis: var(--bs-danger-fg);
+  --bs-danger-contrast: light-dark(white, black);
+  --bs-danger-border: var(--auto-themer-danger-edge);
+  --bs-danger-focus-ring: var(--auto-themer-danger-edge);
+  --bs-info-base: color-mix(in oklab, var(--bs-cyan-500) 86%, var(--bs-primary-base));
+  --auto-themer-info: var(--bs-info-base);
+  /* Leave room for Bootstrap's own hover and active color adjustments. */
+  --auto-themer-info-strong: light-dark(
+    oklch(from var(--auto-themer-info) min(l, 0.42) min(c, 0.14) h),
+    oklch(from var(--auto-themer-info) max(l, 0.78) min(c, 0.14) h)
+  );
+  --auto-themer-info-edge: light-dark(
+    oklch(from var(--auto-themer-info) 0.50 min(c, 0.13) h),
+    oklch(from var(--auto-themer-info) 0.71 min(c, 0.13) h)
+  );
+  --bs-info-bg: var(--auto-themer-info-strong);
+  --bs-info-bg-subtle: color-mix(in oklab, var(--auto-themer-info) 16%, var(--bs-bg-body));
+  --bs-info-bg-muted: color-mix(in oklab, var(--auto-themer-info) 24%, var(--bs-bg-body));
+  --bs-info-fg: var(--auto-themer-info-strong);
+  --bs-info-fg-emphasis: var(--bs-info-fg);
+  --bs-info-contrast: light-dark(white, black);
+  --bs-info-border: var(--auto-themer-info-edge);
+  --bs-info-focus-ring: var(--auto-themer-info-edge);
 }
-    
-:root:where([data-bs-theme="light"]) {
+
+:root:where([data-bs-theme=light]) {
   --bs-font-mono: Fira Code, ui-monospace, monospace;
 }
-    
-:root:where([data-bs-theme="dark"]) {
+
+:root:where([data-bs-theme=dark]) {
   --bs-font-mono: Fira Code, ui-monospace, monospace;
 }
-    
+
 /*
 Rouge palettes from chulapa's _sass/highlight directory.
 MIT License
@@ -387,53 +333,41 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-*/:root .highlight pre {
+*/
+:root .highlight pre {
   color: #24292f;
   background-color: #f8f8f8;
 }
 
-
 /* Syntax highlighter: theme (both modes). */
 :root {
-  
-/* theme highlighter based on the site skin */
-
-.highlight pre {
+  /* theme highlighter based on the site skin */
+}
+:root .highlight pre {
   color: var(--bs-fg-body);
   background-color: var(--bs-bg-1);
 }
-
-.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .kv) {
+:root .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .kv) {
   color: var(--bs-primary-fg-emphasis);
   font-weight: bold;
 }
-
-.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) {
+:root .highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) {
   color: var(--bs-success-fg-emphasis);
 }
-
-.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .no) {
+:root .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .no) {
   color: var(--bs-info-fg-emphasis);
 }
-
-.highlight :is(.err, .gr, .gt) {
+:root .highlight :is(.err, .gr, .gt) {
   color: var(--bs-danger-fg-emphasis);
 }
-
-.highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
+:root .highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
   color: var(--bs-fg-2);
   font-style: italic;
 }
 
-
-
-}
-
-
 /* ==========================================================================
    Navbar
    ========================================================================== */
-
 :root {
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
@@ -460,7 +394,6 @@ SOFTWARE.
     --bs-btn-hover-color: contrast-color(var(--bs-bg-1));
   }
 }
-
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
   --bs-menu-color: var(--bs-navbar-color);
@@ -495,6 +428,7 @@ SOFTWARE.
 .chulapa-navbar .navbar-brand:focus {
   color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
 }
+
 @supports (color: contrast-color(white)) {
   @media (forced-colors: none) {
     :where(.chulapa-navbar .menu-item:focus-visible:not(.disabled, :disabled)) {
@@ -502,11 +436,9 @@ SOFTWARE.
     }
   }
 }
-
 /* ==========================================================================
    Footer
    ========================================================================== */
-
 .chulapa-footer {
   --_footer-bg: var(--chulapa-footer-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1)));
   --_footer-contrast: var(--chulapa-skin-nav-fg, var(--bs-fg-body));
@@ -521,7 +453,6 @@ SOFTWARE.
     --_footer-contrast: contrast-color(var(--_footer-bg));
   }
 }
-
 .chulapa-footer a {
   color: var(--_footer-link);
   font-weight: var(--bs-font-weight-bold);
@@ -554,20 +485,17 @@ SOFTWARE.
 /* ==========================================================================
    Theme images
    ========================================================================== */
-
 /* Bootstrap's utilities and components sit in cascade layers, so a site's
    unlayered rule for every img element, such as max-width: 95% or
    height: auto, beats them. Theme images set their boxes in these rules
    instead, so keep them unlayered (#134). */
-:is(
-  .chulapa-header-banner,
-  .chulapa-hero-img,
-  .chulapa-cloud-img,
-  .chulapa-indexcard-img,
-  .chulapa-simplelist-img,
-  .chulapa-masonry-img,
-  :where(.chulapa-author) .avatar-img
-) {
+:is(.chulapa-header-banner,
+.chulapa-hero-img,
+.chulapa-cloud-img,
+.chulapa-indexcard-img,
+.chulapa-simplelist-img,
+.chulapa-masonry-img,
+:where(.chulapa-author) .avatar-img) {
   display: block;
   inline-size: 100%;
   max-inline-size: none;
@@ -579,31 +507,26 @@ SOFTWARE.
   inset: 0;
 }
 
-:is(
-  .chulapa-hero-img,
-  .chulapa-cloud-img,
-  .chulapa-indexcard-img,
-  .chulapa-simplelist-img,
-  :where(.chulapa-author) .avatar-img
-) {
+:is(.chulapa-hero-img,
+.chulapa-cloud-img,
+.chulapa-indexcard-img,
+.chulapa-simplelist-img,
+:where(.chulapa-author) .avatar-img) {
   block-size: 100%;
 }
 
-:is(
-  .chulapa-header-banner,
-  .chulapa-hero-img,
-  .chulapa-cloud-img,
-  .chulapa-indexcard-img,
-  .chulapa-simplelist-img,
-  :where(.chulapa-author) .avatar-img
-) {
+:is(.chulapa-header-banner,
+.chulapa-hero-img,
+.chulapa-cloud-img,
+.chulapa-indexcard-img,
+.chulapa-simplelist-img,
+:where(.chulapa-author) .avatar-img) {
   object-fit: cover;
 }
 
 /* ==========================================================================
    Headers
    ========================================================================== */
-
 .chulapa-header {
   overflow-wrap: anywhere;
 }
@@ -627,7 +550,6 @@ SOFTWARE.
     max-block-size: 25vh;
   }
 }
-
 .chulapa-hero {
   --_hero-bg: var(--chulapa-hero-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1)));
   --_hero-contrast: var(--chulapa-skin-nav-fg, var(--bs-fg-body));
@@ -648,7 +570,6 @@ SOFTWARE.
     --_hero-contrast: contrast-color(var(--_hero-bg));
   }
 }
-
 .chulapa-hero-photo {
   --_hero-bg: #202020;
   --_hero-color: white;
@@ -660,8 +581,8 @@ SOFTWARE.
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: rgb(0 0 0 / 60%);
-  background-image: linear-gradient(transparent, rgb(0 0 0 / 25%));
+  background-color: rgba(0, 0, 0, 0.6);
+  background-image: linear-gradient(transparent, rgba(0, 0, 0, 0.25));
 }
 
 .chulapa-hero :is(h1, .chulapa-subtitle) {
@@ -702,7 +623,6 @@ SOFTWARE.
 /* ==========================================================================
    Landing page
    ========================================================================== */
-
 /* chulapa's landingpage layout paints the page from the header to the footer
    with the hero's color, or landingpage-chulapa-bg-color and -text-color.
    The colors resolve on the body, so the landing page can redefine
@@ -719,7 +639,6 @@ body {
     --_landing-color: var(--chulapa-landing-color, contrast-color(var(--_landing-bg)));
   }
 }
-
 /* The neutral tokens mix the text color into the surface, so text, borders
    and surfaces such as the table of contents stay readable on any color.
    As in chulapa, components with their own surface, such as code blocks,
@@ -779,12 +698,12 @@ body {
 }
 
 /* As in chulapa, categories are plain text and tags are outlined. */
-.chulapa-landing :is([aria-label="Categories"], [aria-label="Tags"]) .badge {
+.chulapa-landing :is([aria-label=Categories], [aria-label=Tags]) .badge {
   color: var(--_landing-color);
   background-color: transparent;
 }
 
-.chulapa-landing [aria-label="Tags"] .badge {
+.chulapa-landing [aria-label=Tags] .badge {
   border: var(--bs-border-width) solid currentColor;
 }
 
@@ -798,7 +717,6 @@ body {
 /* ==========================================================================
    Index cards
    ========================================================================== */
-
 /* chulapa's indexcards: a card with an image strip at its start (on top on
    phones), a muted border and the title in the text color until hovered. */
 .chulapa-indexcard {
@@ -816,13 +734,11 @@ body {
   .chulapa-indexcard {
     flex-direction: row;
   }
-
   .chulapa-indexcard-image {
     flex: 0 0 8.333%;
     min-inline-size: 3.5rem;
   }
 }
-
 .chulapa-indexcard-content {
   display: flex;
   flex: 1 1 auto;
@@ -838,7 +754,6 @@ body {
 /* ==========================================================================
    Archive and simple list
    ========================================================================== */
-
 /* chulapa's archive: a grid of years with their document counts, then each
    year by month. Links keep the text color until hovered, as in chulapa. */
 .chulapa-archive-years a,
@@ -1039,28 +954,23 @@ body {
     overflow-y: auto;
     font-size: var(--bs-font-size-sm);
   }
-
   /* Bootstrap lays an inline drawer out in a row, for navbars; the column
      stacks its title above the list. */
   #chulapa-sidetoc,
   #chulapa-sidetoc .drawer-body {
     flex-direction: column;
   }
-
   /* The drawer's title heads the column; the close button only serves the drawer. */
   #chulapa-sidetoc > .drawer-header {
     display: block;
     padding: 0 0 var(--bs-spacer-3);
   }
-
   #chulapa-sidetoc .drawer-title {
     font-size: inherit;
   }
-
   #chulapa-sidetoc .btn-close {
     display: none;
   }
-
   /* Long titles stop at two lines; sidetoc.js gives the cut ones a tooltip. */
   #sidetoc .nav-link {
     display: -webkit-box;
@@ -1069,7 +979,6 @@ body {
     -webkit-line-clamp: 2;
   }
 }
-
 /* The site search (search/local.html) stacks the search box and results
    with flex utilities. Empty parts leave no gap; this unlayered rule beats
    the layered d-flex utility. */
@@ -1099,7 +1008,7 @@ body {
   max-inline-size: none;
   margin-block: 0;
   margin-inline: auto 0;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 3/2;
   object-fit: cover;
   border-radius: 0.5rem;
 }
@@ -1128,7 +1037,6 @@ body {
     opacity: 0.6;
   }
 }
-
 /* Bootstrap's nav overflow is a query container, so the navbar's expansion
    query measures it instead of the navbar. navbar.js only runs it on the
    expanded navbar: keep the row layout there and the menu at the end. */
@@ -1167,12 +1075,10 @@ body {
     display: flex;
     visibility: hidden;
   }
-
   .chulapa-recommendations[data-chulapa-overflow] .chulapa-recommendations-controls {
     visibility: visible;
   }
 }
-
 /* Without a label, the heading row holds only the buttons, so it leaves no
    gap above the cards while they are hidden. */
 .chulapa-recommendations:not([data-chulapa-overflow]) > .chulapa-recommendations-bare {
@@ -1184,19 +1090,16 @@ body {
     display: none;
   }
 }
-
 @container (width >= 540px) {
   .chulapa-recommendations .carousel-inner {
     --bs-carousel-items: 2.25;
   }
 }
-
 @container (width >= 720px) {
   .chulapa-recommendations .carousel-inner {
     --bs-carousel-items: 3;
   }
 }
-
 /* Chulapa's related and random cards set their titles in the heading face, in the text color until hovered. */
 .chulapa-related .card-title {
   font-family: var(--bs-heading-font-family);
@@ -1277,7 +1180,6 @@ body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
 .chulapa-series-controls {
   inline-size: max-content;
   max-inline-size: 100%;
@@ -1318,7 +1220,6 @@ body {
     appearance: auto;
   }
 }
-
 /* Previous and next: outlined in the text color, as in chulapa. */
 .chulapa-series-link {
   --bs-theme-fg: var(--bs-fg-body);
@@ -1381,7 +1282,7 @@ details:not(.accordion-item) > summary::before {
   inline-size: 1em;
   block-size: 1lh;
   background-color: currentColor;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center / 1em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E") center/1em no-repeat;
   /* Forced colors would paint the background with Canvas and hide the chevron. */
   forced-color-adjust: none;
 }
@@ -1399,7 +1300,6 @@ details:not(.accordion-item)[open] > summary::before {
     transition: transform 0.15s ease-in-out;
   }
 }
-
 /* Chulapa's cloud entries keep their titles in the text color until hovered. */
 .chulapa-cloud-entry h3 a:not(:hover, :focus-visible) {
   color: inherit;
@@ -1429,7 +1329,6 @@ details:not(.accordion-item)[open] > summary::before {
     column-count: 3;
   }
 }
-
 .chulapa-masonry > img {
   margin-block-end: var(--bs-spacer-2);
   break-inside: avoid;
@@ -1507,8 +1406,7 @@ details:not(.accordion-item)[open] > summary::before {
   font-weight: var(--bs-font-weight-medium, 500);
 }
 
-:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution)
-  + :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+:is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) + :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
   margin-block-start: calc(-1 * var(--bs-spacer-1));
 }
 
@@ -1531,7 +1429,7 @@ details:not(.accordion-item)[open] > summary::before {
   inline-size: 1em;
   block-size: 1em;
   background-color: var(--chulapa-callout-title-color);
-  mask: var(--chulapa-callout-icon) center / contain no-repeat;
+  mask: var(--chulapa-callout-icon) center/contain no-repeat;
   content: "";
 }
 
@@ -1570,26 +1468,85 @@ details:not(.accordion-item)[open] > summary::before {
   --chulapa-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.54.146A.5.5 0 0 1 4.893 0h6.214a.5.5 0 0 1 .353.146l4.394 4.394a.5.5 0 0 1 .146.353v6.214a.5.5 0 0 1-.146.353l-4.394 4.394a.5.5 0 0 1-.353.146H4.893a.5.5 0 0 1-.353-.146L.146 11.46A.5.5 0 0 1 0 11.107V4.893a.5.5 0 0 1 .146-.353zM5.1 1 1 5.1v5.8L5.1 15h5.8l4.1-4.1V5.1L10.9 1z'/%3E%3Cpath d='M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z'/%3E%3C/svg%3E");
 }
 
-.callout-note:lang(es) { --chulapa-callout-title: "Nota"; }
-.callout-tip:lang(es) { --chulapa-callout-title: "Consejo"; }
-.callout-important:lang(es) { --chulapa-callout-title: "Importante"; }
-.callout-warning:lang(es) { --chulapa-callout-title: "Advertencia"; }
-.callout-caution:lang(es) { --chulapa-callout-title: "Precaución"; }
-.callout-note:lang(fr) { --chulapa-callout-title: "Remarque"; }
-.callout-tip:lang(fr) { --chulapa-callout-title: "Astuce"; }
-.callout-important:lang(fr) { --chulapa-callout-title: "Important"; }
-.callout-warning:lang(fr) { --chulapa-callout-title: "Avertissement"; }
-.callout-caution:lang(fr) { --chulapa-callout-title: "Attention"; }
-.callout-note:lang(de) { --chulapa-callout-title: "Hinweis"; }
-.callout-tip:lang(de) { --chulapa-callout-title: "Tipp"; }
-.callout-important:lang(de) { --chulapa-callout-title: "Wichtig"; }
-.callout-warning:lang(de) { --chulapa-callout-title: "Warnung"; }
-.callout-caution:lang(de) { --chulapa-callout-title: "Vorsicht"; }
-.callout-note:lang(it) { --chulapa-callout-title: "Nota"; }
-.callout-tip:lang(it) { --chulapa-callout-title: "Suggerimento"; }
-.callout-important:lang(it) { --chulapa-callout-title: "Importante"; }
-.callout-warning:lang(it) { --chulapa-callout-title: "Avvertenza"; }
-.callout-caution:lang(it) { --chulapa-callout-title: "Attenzione"; }
+.callout-note:lang(es) {
+  --chulapa-callout-title: "Nota";
+}
+
+.callout-tip:lang(es) {
+  --chulapa-callout-title: "Consejo";
+}
+
+.callout-important:lang(es) {
+  --chulapa-callout-title: "Importante";
+}
+
+.callout-warning:lang(es) {
+  --chulapa-callout-title: "Advertencia";
+}
+
+.callout-caution:lang(es) {
+  --chulapa-callout-title: "Precaución";
+}
+
+.callout-note:lang(fr) {
+  --chulapa-callout-title: "Remarque";
+}
+
+.callout-tip:lang(fr) {
+  --chulapa-callout-title: "Astuce";
+}
+
+.callout-important:lang(fr) {
+  --chulapa-callout-title: "Important";
+}
+
+.callout-warning:lang(fr) {
+  --chulapa-callout-title: "Avertissement";
+}
+
+.callout-caution:lang(fr) {
+  --chulapa-callout-title: "Attention";
+}
+
+.callout-note:lang(de) {
+  --chulapa-callout-title: "Hinweis";
+}
+
+.callout-tip:lang(de) {
+  --chulapa-callout-title: "Tipp";
+}
+
+.callout-important:lang(de) {
+  --chulapa-callout-title: "Wichtig";
+}
+
+.callout-warning:lang(de) {
+  --chulapa-callout-title: "Warnung";
+}
+
+.callout-caution:lang(de) {
+  --chulapa-callout-title: "Vorsicht";
+}
+
+.callout-note:lang(it) {
+  --chulapa-callout-title: "Nota";
+}
+
+.callout-tip:lang(it) {
+  --chulapa-callout-title: "Suggerimento";
+}
+
+.callout-important:lang(it) {
+  --chulapa-callout-title: "Importante";
+}
+
+.callout-warning:lang(it) {
+  --chulapa-callout-title: "Avvertenza";
+}
+
+.callout-caution:lang(it) {
+  --chulapa-callout-title: "Attenzione";
+}
 
 /* Kramdown task lists: Bootstrap's check, added by the minimal layout, without
    the list bullet. The boxes are disabled status marks rather than controls, so
@@ -1598,10 +1555,12 @@ details:not(.accordion-item)[open] > summary::before {
   padding-inline-start: 0;
   list-style: none;
 }
+
 .task-list-item {
   position: relative;
   padding-inline-start: calc(1.25rem + var(--bs-spacer-3));
 }
+
 /* The box sits in the item's margin, so wrapped lines align with the text.
    Bootstrap sets --bs-check-size on the box itself, so the item's margin
    cannot read it and repeats its 1.25rem. */
@@ -1624,14 +1583,25 @@ details:not(.accordion-item)[open] > summary::before {
   color: var(--bs-fg-3);
   border-block-start: var(--bs-border-width) solid var(--bs-border-color);
 }
-.footnotes > ol { padding-inline-start: 2em; margin-block-end: 0; }
-.footnotes li > p:last-child { margin-block-end: var(--bs-spacer-3); }
+
+.footnotes > ol {
+  padding-inline-start: 2em;
+  margin-block-end: 0;
+}
+
+.footnotes li > p:last-child {
+  margin-block-end: var(--bs-spacer-3);
+}
+
 .reversefootnote {
   color: var(--bs-fg-body);
   font-variant-emoji: text;
   text-decoration: none;
 }
-.reversefootnote:hover { text-decoration: underline; }
+
+.reversefootnote:hover {
+  text-decoration: underline;
+}
 
 /* Blockquotes without a class look like Bootstrap's .blockquote, so Markdown
    quotes need no class. This copies the .blockquote rules of Bootstrap
@@ -1665,7 +1635,6 @@ details:not(.accordion-item)[open] > summary::before {
     border-inline-start: 0;
   }
 }
-
 /* Content images, as in Chulapa's reboot: centered blocks at most 95% of
    the column, with rounded corners. Images with a class, such as galleries,
    cards, Bootstrap figures and Leaflet's map tiles and markers, keep their
@@ -1687,10 +1656,12 @@ article caption {
   font-size: var(--bs-font-size-sm);
   color: var(--bs-fg-3);
 }
+
 article :is(figcaption:not([class]), .caption, .figcaption):not(caption) {
   max-inline-size: 95%;
   margin-inline: auto;
 }
+
 article figcaption:is(:not([class]), .caption, .figcaption) {
   margin-block-start: var(--bs-spacer-3);
 }
@@ -1776,7 +1747,6 @@ article .chulapa-figure > figcaption.caption {
     display: none;
   }
 }
-
 /* Table headers on a soft surface, underlined in the primary color. Chulapa
    filled them with the primary color, which fails text contrast with
    Bootstrap 6's default primary. */
@@ -1788,6 +1758,7 @@ article .table > thead {
 article .table > thead > tr > th {
   border-block-end: 2px solid var(--bs-primary-bg);
 }
+
 #chulapa-comments iframe.giscus-frame {
   color-scheme: inherit;
 }
@@ -1800,4 +1771,3 @@ article .table > thead > tr > th {
 #disqus_thread[data-disqus-colors] a {
   color: var(--chulapa-disqus-link);
 }
-
