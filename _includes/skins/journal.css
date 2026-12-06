@@ -17,7 +17,7 @@ color-scheme: light;
 --bs-link-color: #b33935;
 --bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,white' %}
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,white' %}
 
 /* Bootswatch's light navbar: 70% black links, black hover and active. */
 --chulapa-skin-nav-bg: #fff;

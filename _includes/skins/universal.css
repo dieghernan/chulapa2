@@ -19,7 +19,7 @@ color-scheme: light;
    light mode takes its readable outline label. */
 --bs-code-color: light-dark(#627c0c, #97bf13);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,black,black,white,white' %}
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,black,black' %}
 
 /* Chulapa's white navbar used 50% gray links, below 4.5:1. They take the
    lightest readable gray, with the original hover and a readable active
