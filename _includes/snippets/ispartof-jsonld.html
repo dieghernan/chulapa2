@@ -1,3 +1,9 @@
+{%- comment -%}
+  Emits a CreativeWorkSeries node for each series the page belongs to,
+  listing its chapters in hasPart, and collects the series identifiers in
+  jsonld_series_ids, so the chapter can refer back with isPartOf.
+{%- endcomment -%}
+{%- assign jsonld_series_ids = '' | split: '' -%}
 {%- if page.series and site.series -%}
   {%- include snippets/series-documents.html -%}
   {%- include snippets/series-memberships.html memberships=page.series -%}
@@ -11,6 +17,7 @@
     {%- unless series_chapter_urls contains page.url -%}{%- continue -%}{%- endunless -%}
     {%- assign series_fragment = membership.id | url_encode | replace: '+', '%20' | prepend: '#series-' -%}
     {%- assign series_entity_id = jsonld_home | append: series_fragment -%}
+    {%- assign jsonld_series_ids = jsonld_series_ids | push: series_entity_id -%}
 ,
           {
             "@type": "CreativeWorkSeries",

@@ -131,3 +131,5 @@ series:
     label: A series with one page
   blank:
     label: "  "
+  night-out:
+    label: A night out

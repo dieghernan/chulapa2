@@ -6,6 +6,9 @@ header_type: post
 published: false
 categories: [practical]
 tags: [madrid, food]
+series:
+  - id: night-out
+    order: 2
 header_img: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
 ---
 
