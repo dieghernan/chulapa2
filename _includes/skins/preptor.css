@@ -16,7 +16,3 @@ color-scheme: light;
 {% unless include.variant_scheme %}
 {% include skins/tophat-buttons.css labels='info:#ffffff,danger:#ffffff' outlines='secondary:#6e6e6e,success:#2b841e,info:#007a9c,warning:#7a781a,danger:#c83b4a' vars=include.vars variant_scheme=include.variant_scheme %}
 {% endunless %}
-
-& :where(blockquote) {
-  background-color: color-mix(in srgb, light-dark(white, var(--bs-bg-body)) 80%, var(--bs-primary-base));
-}

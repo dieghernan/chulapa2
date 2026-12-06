@@ -350,6 +350,14 @@ underlines and the heading fonts of Focal, Media and Towards were already
 migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
 apply to markup that chulapa2's components do not use.
 
+## Blockquotes
+
+TopHat leaves blockquotes unstyled. Chulapa's reboot gave every quote a
+recessed surface, and Deeply and Preptor set its color. chulapa2 drops that
+surface from the TopHat skins, so their quotes use the Bootstrap quote style
+on the page surface in both modes. Maintainer skins that set a quote surface
+in Chulapa, such as Butterfly, Listen and Twitter, keep it.
+
 ## Series progress bar
 
 The series bar uses the primary foreground on the `--bs-bg-3` track.
