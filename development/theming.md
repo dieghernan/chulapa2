@@ -267,18 +267,23 @@ mode and white text on themed table rows. Some of those pairs are below
 
 ### Bootswatch and Universal
 
-`flatly`, `darkly`, `journal` and `united` adapt Bootswatch 4.6.2 as
-Chulapa bundled them, and `universal` adapts Chulapa's take on Bootstrapious'
-Universal. They keep the palette, typography and filled button labels of
-Chulapa's build, with the Bootswatch MIT notice in the generated CSS. Links,
-navigation and inline code that measured below 4.5:1 take a readable color
-of the same hue: Chulapa's outline labels in United and Universal,
-Bootswatch's 70% black navbar links in Journal, black navbar text on
-United's orange, as in Wandoo, and the lighter hover shades of the Flatly
-and Darkly navbars. Darkly's link hover lightens instead of darkening.
+`cerulean`, `flatly`, `darkly`, `journal`, `lux`, `pulse` and `united` adapt
+Bootswatch 4.6.2 as Chulapa bundled them, and `universal` adapts Chulapa's
+take on Bootstrapious' Universal. They keep the palette, typography, corner
+radii and filled button labels of Chulapa's build, with the Bootswatch MIT
+notice in the generated CSS. Links, navigation and inline code that measured
+below 4.5:1 take a readable color of the same hue: Chulapa's outline labels
+in United and Universal, Chulapa's link hover in Cerulean, Bootswatch's 70%
+black navbar links in Journal, dark navbar text on Cerulean's blue and
+United's orange, as in Wandoo, and the lighter hover shades of the Flatly,
+Darkly and Pulse navbars. Darkly's link hover lightens instead of darkening.
+Cerulean drops Bootswatch's button gradients and text shadows, and Pulse's
+filled secondary button uses its lilac instead of white. Lux takes the light
+300 body weight and 16px text of Bootswatch 5.3: Chulapa's build asked for
+weight 200 but loaded only 400 and 600.
 
 Flatly and Darkly are a named pair: dual mode picks Darkly from Flatly and
-Flatly from Darkly. The other three generate their alternate variant.
+Flatly from Darkly. The others generate their alternate variant.
 
 See the [test guide](../test/README.md#skin-checks) for the contrast suite
 and the skin gallery.

@@ -1,0 +1,69 @@
+/*!
+ * Bootswatch Lux 4.6.2, adapted for chulapa2 with the light body text of
+ * Bootswatch 5.3.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #55595c;
+--bs-body-font-family: "Nunito Sans", system-ui, sans-serif;
+--bs-heading-font-family: "Nunito Sans", system-ui, sans-serif;
+--bs-heading-font-weight: 600;
+--bs-heading-color: #1a1a1a;
+--bs-body-font-weight: 300;
+letter-spacing: 1px;
+{% for step in (1..9) %}
+--bs-radius-{{ step }}: 0;
+{% endfor %}
+--bs-primary-base: #1a1a1a;
+--bs-secondary-base: #fff;
+--bs-success-base: #4bbf73;
+--bs-info-base: #279ed1;
+--bs-warning-base: #f0ad4e;
+--bs-danger-base: #db5a56;
+--bs-link-color: #1a1a1a;
+--bs-link-hover-color: #000;
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
+{% unless include.variant_scheme %}
+/* Lux's white secondary drew secondary text in the body color, as here.
+   The green and yellow alert text mixes with Lux's near-black heading color
+   instead of the gray body, which measured 4.30:1. */
+--bs-secondary-fg: var(--bs-fg-body);
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #1a1a1a);
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #1a1a1a);
+{% endunless %}
+
+--chulapa-skin-nav-bg: #1a1a1a;
+--chulapa-skin-nav-fg: #8c8c8c;
+--chulapa-skin-nav-hover: #c6c6c6;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #484848;
+--chulapa-footer-color: #c6c6c6;
+--chulapa-footer-link-color: #e8e8e8;
+--chulapa-footer-link-hover-color: #bfbfbf;
+--chulapa-hero-color: #fff;
+{% include skins/navbar.css %}
+
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-navbar) {
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-navbar .nav-link, .btn, th) {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+& :where(.btn) {
+  font-weight: 700;
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='secondary:#51565a,success:#30864e,info:#1f7fa8,warning:#a6670e,danger:#d53f3b' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

@@ -1,0 +1,41 @@
+/*!
+ * Bootswatch Cerulean 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #495057;
+--bs-primary-base: #2fa4e7;
+--bs-secondary-base: #e9ecef;
+--bs-success-base: #73a839;
+--bs-info-base: #033c73;
+--bs-warning-base: #dd5600;
+--bs-danger-base: #c71c22;
+/* Cerulean's blue measures 2.77:1 on white. Links take Chulapa's readable
+   hover color of the same hue. */
+--bs-link-color: #157bb5;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,white,white' %}
+{% unless include.variant_scheme %}
+/* The light gray secondary mixed into text at 4.05:1. Secondary text
+   takes the body color. */
+--bs-secondary-fg: var(--bs-fg-body);
+{% endunless %}
+
+/* Chulapa drew white navbar text on the blue at 2.77:1. The links take
+   its readable dark hover color, and hover, active and brand turn black. */
+--chulapa-skin-nav-bg: #2fa4e7;
+--chulapa-skin-nav-fg: #0c293a;
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #2683b9;
+--chulapa-footer-color: #0c293a;
+--chulapa-footer-link-color: #051017;
+--chulapa-footer-link-hover-color: #0d2e41;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#495057,success:#ffffff,warning:#ffffff' outlines='primary:#157cb7,secondary:#6c757d,success:#59822c,warning:#cb4f00' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

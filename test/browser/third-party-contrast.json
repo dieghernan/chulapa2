@@ -1,4 +1,18 @@
 {
+  "cerulean": {
+    "normal/solid-primary/text": 2.77,
+    "normal/solid-success/text": 2.84,
+    "normal/solid-warning/text": 3.88,
+    "hover/solid-primary/text": 3.15,
+    "hover/solid-success/text": 3.22,
+    "hover/solid-warning/text": 4.44,
+    "focus/solid-primary/text": 2.77,
+    "focus/solid-success/text": 2.84,
+    "focus/solid-warning/text": 3.88,
+    "active/solid-primary/text": 3.15,
+    "active/solid-success/text": 3.22,
+    "active/solid-warning/text": 4.44
+  },
   "darkly": {
     "normal/solid-success/text": 2.42,
     "normal/solid-warning/text": 2.19,
@@ -48,6 +62,42 @@
     "active/solid-primary/text": 3.61,
     "active/solid-success/text": 3.09,
     "active/solid-danger/text": 3.14
+  },
+  "lux": {
+    "normal/solid-success/text": 2.33,
+    "normal/solid-warning/text": 1.95,
+    "normal/solid-danger/text": 3.74,
+    "normal/solid-info/text": 3.04,
+    "hover/solid-success/text": 2.64,
+    "hover/solid-warning/text": 2.25,
+    "hover/solid-danger/text": 4.28,
+    "hover/solid-info/text": 3.44,
+    "focus/solid-success/text": 2.33,
+    "focus/solid-warning/text": 1.95,
+    "focus/solid-danger/text": 3.74,
+    "focus/solid-info/text": 3.04,
+    "active/solid-success/text": 2.64,
+    "active/solid-warning/text": 2.25,
+    "active/solid-danger/text": 4.28,
+    "active/solid-info/text": 3.44
+  },
+  "pulse": {
+    "normal/solid-success/text": 2.59,
+    "normal/solid-warning/text": 2.12,
+    "normal/solid-danger/text": 3.63,
+    "normal/solid-info/text": 3.09,
+    "hover/solid-success/text": 2.88,
+    "hover/solid-warning/text": 2.43,
+    "hover/solid-danger/text": 4.16,
+    "hover/solid-info/text": 3.44,
+    "focus/solid-success/text": 2.59,
+    "focus/solid-warning/text": 2.12,
+    "focus/solid-danger/text": 3.63,
+    "focus/solid-info/text": 3.09,
+    "active/solid-success/text": 2.88,
+    "active/solid-warning/text": 2.43,
+    "active/solid-danger/text": 4.16,
+    "active/solid-info/text": 3.44
   },
   "united": {
     "normal/solid-primary/text": 3.65,
