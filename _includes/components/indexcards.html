@@ -27,7 +27,7 @@
     </div>
     {%- endif %}
     <div class="chulapa-indexcard-content">
-      <article class="card-body">
+      <article class="card-body gap-2">
         <h2 class="fs-lg mb-0 p-name"><a class="u-url" href="{{ post.url | absolute_url | escape }}">{{ post.title | default: '---' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></h2>
         {%- if post.subtitle %}
         <p class="fw-medium mb-0">{{ post.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>

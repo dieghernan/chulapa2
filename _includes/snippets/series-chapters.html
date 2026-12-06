@@ -63,7 +63,7 @@
     <p class="mb-0">{{ series_position | escape }}</p>
     <div class="chulapa-series-controls">
       <progress class="chulapa-series-progress" value="{{ series_part }}" max="{{ series_chapters.size }}" aria-label="{{ series_name }} progress, {{ series_position | escape }}">{{ series_part }} of {{ series_chapters.size }}</progress>
-      <nav class="chulapa-series-nav" aria-label="{{ series_name }} previous and next">
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="{{ series_name }} previous and next">
         {%- if series_previous %}
         {%- capture series_previous_title %}{% include snippets/series-chapter-title.html chapter=series_previous %}{% endcapture %}
         <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: {% include snippets/brand-text.html text=series_previous_title %}</span></a>
