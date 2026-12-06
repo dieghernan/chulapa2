@@ -1,0 +1,39 @@
+/*!
+ * Bootswatch Flatly 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #212529;
+--bs-body-font-family: Lato, system-ui, sans-serif;
+--bs-heading-font-family: Lato, system-ui, sans-serif;
+--bs-body-font-size: 0.9375rem;
+--bs-primary-base: #2c3e50;
+--bs-secondary-base: #95a5a6;
+--bs-success-base: #18bc9c;
+--bs-info-base: #3598db;
+--bs-warning-base: #f39c12;
+--bs-danger-base: #d04536;
+/* Chulapa's readable green link and its darker hover. */
+--bs-link-color: #087e68;
+--bs-link-hover-color: #03362d;
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
+
+/* Chulapa derived the navbar links from the background at 4.09:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #2c3e50;
+--chulapa-skin-nav-fg: #cacfd3;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #566573;
+--chulapa-footer-color: #cacfd3;
+--chulapa-footer-link-color: #eaecee;
+--chulapa-footer-link-hover-color: #c4c9ce;
+--chulapa-hero-bg: #fff;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='secondary:#ffffff,success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='secondary:#687374,success:#11846d,info:#2a7aaf,warning:#9e650c' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

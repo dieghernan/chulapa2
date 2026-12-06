@@ -162,24 +162,22 @@ are configuration, not classes, and keep their names.
 ## Unsupported Chulapa skins
 
 chulapa2 bundles the 16 skins by dieghernan, the 12 TopHat skins, and
-Journal, United and Universal. A `skin` name outside the catalog adds no
-skin declarations, and the generated stylesheet, `main.css`, has a comment
-naming it. Rebuild these Chulapa skins from their palette with the Auto
-Themer:
+Darkly, Flatly, Journal, United and Universal. A `skin` name outside the
+catalog adds no skin declarations, and the generated stylesheet,
+`main.css`, has a comment naming it. Rebuild these Chulapa skins from their
+palette with the Auto Themer:
 
 ```yaml
 chulapa-skin:
   skin: auto
   vars:
-    primary-base: "#2c3e50"   # Flatly
+    primary-base: "#4582ec"   # Litera
 ```
 
 | Chulapa skin | `primary-base` | Also set |
 | --- | --- | --- |
 | `cerulean` | `#2fa4e7` | |
 | `cyborg` | `#2a9fd6` | `bg-body: "#060606"` |
-| `darkly` | `#375a7f` | `bg-body: "#222"` |
-| `flatly` | `#2c3e50` | |
 | `litera` | `#4582ec` | |
 | `lux` | `#1a1a1a` | |
 | `materia` | `#2196f3` | |

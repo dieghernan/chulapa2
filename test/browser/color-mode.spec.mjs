@@ -111,7 +111,7 @@ test("applies an explicit primary without generating a palette", async ({ page }
   await expect(root).toHaveCSS("--auto-themer-primary", "");
   await expect(link).toHaveCSS("color", "rgb(40, 93, 112)");
   const stylesheet = await page.request.get("test/explicit-primary/assets/css/main.css");
-  expect(await stylesheet.text()).toContain('/* Unknown skin "flatly": no skin declarations applied. */');
+  expect(await stylesheet.text()).toContain('/* Unknown skin "custom-legacy": no skin declarations applied. */');
 
   // Without a skin, the automatic variant keeps the generator off as well and
   // uses Bootstrap's dark mode with the shared primary.
