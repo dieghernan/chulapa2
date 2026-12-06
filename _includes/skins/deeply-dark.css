@@ -125,11 +125,6 @@
   --bs-toast-header-bg: var(--bs-toast-bg);
 }
 
-& :where(blockquote) {
-  background-color: var(--tophat-deeply-recessed);
-  color: var(--bs-fg-body);
-}
-
 & :where(pre:not(.highlight pre)) {
   background-color: var(--bs-fg-body);
   color: var(--bs-bg-body);
