@@ -38,9 +38,13 @@
     {%- include snippets/citation-scholar.html %}
     {%- endif %}
     {%- include snippets/head-metadata.html %}
+    {%- comment -%} Advertise the feeds only when some document can be an entry. {%- endcomment %}
+    {%- assign feed_documents = site.documents | where_exp: "item", "item.include_on_feed == true" | where_exp: "item", "item.date != nil" %}
+    {%- if feed_documents.size > 0 %}
     <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="Atom feed">
     <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="RSS feed">
     <link rel="alternate" type="application/feed+json" href="{{ '/feed.json' | absolute_url | escape }}" title="JSON Feed">
+    {%- endif %}
     {%- if metadata_page_path == '/' %}
       {%- assign profile_links = site.author.links | map: 'url' | push: site.author.url | compact | uniq %}
       {%- for profile in profile_links %}
