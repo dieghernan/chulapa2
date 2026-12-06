@@ -10,15 +10,15 @@ published: false
 <p>Choose a primary color to preview Bootstrap components in light and dark modes.</p>
 <p><a href="{{ '/test/auto-themer/kitchen-sink/' | relative_url }}">Open the Bootstrap 6 kitchen sink</a></p>
 
-{% assign preview_settings = site['auto-themer-preview'] %}
-{% assign light_skin = preview_settings['chulapa-skin'] %}
-{% assign dark_skin = preview_settings['chulapa-skin-dark'] %}
-{% assign primary = light_skin.vars.primary | default: '#285d70' %}
-{% assign dark_primary = dark_skin.vars.primary %}
-{% assign light_autothemer = light_skin.autothemer %}
-{% assign dark_autothemer = light_autothemer %}
+{%- assign preview_settings = site['auto-themer-preview'] %}
+{%- assign light_skin = preview_settings['chulapa-skin'] %}
+{%- assign dark_skin = preview_settings['chulapa-skin-dark'] %}
+{%- assign primary = light_skin.vars.primary | default: '#285d70' %}
+{%- assign dark_primary = dark_skin.vars.primary %}
+{%- assign light_autothemer = light_skin.autothemer %}
+{%- assign dark_autothemer = light_autothemer %}
 {% if dark_skin %}{% assign dark_autothemer = dark_skin.autothemer %}{% endif %}
-{% assign enabled = false %}
+{%- assign enabled = false %}
 {% if light_autothemer == true or dark_autothemer == true %}{% assign enabled = true %}{% endif %}
 <div id="auto-themer" data-autothemer="{{ enabled }}"
      style="--auto-themer-primary: {{ primary | escape }}">
@@ -35,16 +35,16 @@ published: false
   </div>
 
   <div class="row g-3">
-    {% assign modes = 'light,dark' | split: ',' %}
-    {% for mode in modes %}
-    {% assign settings = light_skin %}
-    {% assign generate = light_autothemer %}
-    {% if mode == 'dark' %}
-      {% assign settings = dark_skin %}
-      {% assign generate = dark_autothemer %}
-    {% endif %}
-    {% assign link_color = settings.vars['link-color'] %}
-    {% assign link_hover_color = settings.vars['link-hover-color'] | default: link_color %}
+    {%- assign modes = 'light,dark' | split: ',' %}
+    {%- for mode in modes %}
+    {%- assign settings = light_skin %}
+    {%- assign generate = light_autothemer %}
+    {%- if mode == 'dark' %}
+      {%- assign settings = dark_skin %}
+      {%- assign generate = dark_autothemer %}
+    {%- endif %}
+    {%- assign link_color = settings.vars['link-color'] %}
+    {%- assign link_hover_color = settings.vars['link-hover-color'] | default: link_color %}
     {%- capture color_overrides -%}
       {%- if mode == 'dark' and dark_primary and dark_primary != empty -%}
         --auto-themer-primary: {{ dark_primary }};
@@ -73,7 +73,7 @@ published: false
         <p class="mt-3 mb-0"><a class="focus-ring" href="#{{ mode }}-title">Sample link</a></p>
       </section>
     </div>
-    {% endfor %}
+    {%- endfor %}
   </div>
 </div>
 

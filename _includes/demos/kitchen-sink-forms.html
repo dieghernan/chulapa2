@@ -24,13 +24,13 @@
 
 <h{{ include.heading_level }} class="mt-4" id="sink-form-sizing-title">Form sizing</h{{ include.heading_level }}>
 <div class="row g-3">
-  {% assign sizes = 'sm,default,lg' | split: ',' %}
-  {% for size in sizes %}
+  {%- assign sizes = 'sm,default,lg' | split: ',' %}
+  {%- for size in sizes %}
   <div class="col-12 md:col-4 form-field">
     <label for="sink-size-{{ size }}">{{ size | capitalize }} input</label>
     <input class="form-control{% unless size == 'default' %} form-control-{{ size }}{% endunless %}" id="sink-size-{{ size }}" type="text">
   </div>
-  {% endfor %}
+  {%- endfor %}
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-input-groups-title">Input groups</h{{ include.heading_level }}>

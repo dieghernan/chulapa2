@@ -1,5 +1,5 @@
-{% assign kitchen_section_level = include.section_level | default: 2 %}
-{% assign kitchen_sample_level = kitchen_section_level | plus: 1 %}
+{%- assign kitchen_section_level = include.section_level | default: 2 %}
+{%- assign kitchen_sample_level = kitchen_section_level | plus: 1 %}
 <p>Compare Bootstrap surfaces, component states and typography in the current theme.</p>
 <p><a href="https://getbootstrap.com/docs/6.0/examples/cheatsheet/">Bootstrap 6 Cheatsheet</a></p>
 <ul class="list-inline">
@@ -48,31 +48,31 @@
   <section id="surfaces" aria-labelledby="surfaces-title">
     <h{{ kitchen_section_level }} id="surfaces-title">Surfaces and typography</h{{ kitchen_section_level }}>
     <div class="row g-2 mb-3">
-      {% for level in (1..4) %}
+      {%- for level in (1..4) %}
       <div class="col-6 md:col-3">
-      <div class="bg-{{ level }} border rounded p-3">Surface {{ level }}</div>
+        <div class="bg-{{ level }} border rounded p-3">Surface {{ level }}</div>
       </div>
-      {% endfor %}
+      {%- endfor %}
     </div>
     <div class="mb-3">
-    {% assign font_sizes = 'xs,sm,md,lg,xl,2xl,3xl' | split: ',' %}
-    {% for size in font_sizes %}
+    {%- assign font_sizes = 'xs,sm,md,lg,xl,2xl,3xl' | split: ',' %}
+    {%- for size in font_sizes %}
       <div class="fs-{{ size }}">Type scale {{ size }}</div>
-    {% endfor %}
+    {%- endfor %}
     </div>
 
     <div class="mb-3">
       <div class="row g-2 mb-3">
         <div class="lg:col-6">
-        {% for level in (1..6) %}
+        {%- for level in (1..6) %}
           <p class="h{{ level }}">h{{ level }}. heading</p>
-        {% endfor %}
+        {%- endfor %}
           <p class="h4"> Heading <small class="fg-2">with .fg-2 muted text</small></p>
         </div>
         <div class="lg:col-6">
           <p class="h3">Emphasis classes</p>
-        {% assign roles = 'primary,accent,secondary,success,warning,danger,info,inverse' | split: ',' %}
-        {% for role in roles %}
+        {%- assign roles = 'primary,accent,secondary,success,warning,danger,info,inverse' | split: ',' %}
+        {%- for role in roles %}
           <p class="fg-{{ role }}">This is a text with fg-{{ role }} class</p>
           {%- endfor -%}
         </div>
@@ -108,7 +108,7 @@
       </div>
     </div>
 
-{% capture code_sample %}
+{%- capture code_sample %}
 ```ruby
 # Report the outcome of a build.
 def build_status(ready)
@@ -118,8 +118,8 @@ return "Complete" if ready
 # Ligatures <-
 end
 ```
-{% endcapture %}
-{{ code_sample | markdownify }}
+{%- endcapture %}
+{{ code_sample | markdownify | strip }}
 
     <div class="table-responsive">
     <table class="table table-striped table-hover">
@@ -235,9 +235,9 @@ end
 
   <section id="palette" aria-labelledby="palette-title">
     <h{{ kitchen_section_level }} id="palette-title">Semantic colors</h{{ kitchen_section_level }}>
-    {% assign roles = 'primary,accent,secondary,success,warning,danger,info,inverse' | split: ',' %}
+    {%- assign roles = 'primary,accent,secondary,success,warning,danger,info,inverse' | split: ',' %}
     <div class="row g-3">
-      {% for role in roles %}
+      {%- for role in roles %}
       <section class="col-12 md:col-6" aria-labelledby="sample-{{ role }}">
         <h{{ kitchen_sample_level }} class="fs-md no_toc" id="sample-{{ role }}">{{ role | capitalize }}</h{{ kitchen_sample_level }}>
         <p class="alert theme-{{ role }} d-block">{{ role | capitalize }} alert</p>
@@ -247,13 +247,13 @@ end
           <span class="badge theme-{{ role }}">{{ role | capitalize }} badge</span>
         </div>
       </section>
-      {% endfor %}
+      {%- endfor %}
     </div>
   </section>
 
   <section id="sink-callouts" aria-labelledby="sink-callouts-title">
     <h{{ kitchen_section_level }} id="sink-callouts-title">Callouts</h{{ kitchen_section_level }}>
-    {% capture callout_samples %}
+    {%- capture callout_samples %}
 The preview uses your current configuration.
 {: .callout-note role="note" aria-label="Note"}
 
@@ -268,8 +268,9 @@ Check redirects before sharing a new URL. Lorem ipsum dolor sit amet, consectetu
 
 Removing a redirect can break incoming links.
 {: .callout-caution role="note" aria-label="Caution"}
-    {% endcapture %}
-    {{ callout_samples | markdownify }}
+    {%- endcapture %}
+    {%- assign callout_samples = callout_samples | markdownify %}
+{% include snippets/indent-markup.html html=callout_samples prefix='    ' %}
   </section>
 
   <section id="forms" aria-labelledby="forms-title">
@@ -322,7 +323,8 @@ Removing a redirect can break incoming links.
         <input class="form-range-input" type="range" id="sink-range" min="5" max="30" value="15">
       </div>
     </div>
-    {% include demos/kitchen-sink-forms.html heading_level=kitchen_sample_level %}
+    {%- capture kitchen_demo %}{% include demos/kitchen-sink-forms.html heading_level=kitchen_sample_level %}{% endcapture %}
+{% include snippets/indent-markup.html html=kitchen_demo prefix='    ' %}
   </section>
 
   <section id="components" aria-labelledby="components-title">
@@ -414,11 +416,13 @@ Removing a redirect can break incoming links.
         <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Confirm sample</button>
       </div>
     </dialog>
-    {% include demos/kitchen-sink-components.html heading_level=kitchen_sample_level %}
+    {%- capture kitchen_demo %}{% include demos/kitchen-sink-components.html heading_level=kitchen_sample_level %}{% endcapture %}
+{% include snippets/indent-markup.html html=kitchen_demo prefix='    ' %}
   </section>
 
   <section id="sink-b6" aria-labelledby="sink-b6-title">
     <h{{ kitchen_section_level }} id="sink-b6-title">More Bootstrap 6</h{{ kitchen_section_level }}>
-    {% include demos/kitchen-sink-bootstrap6.html heading_level=kitchen_sample_level %}
+    {%- capture kitchen_demo %}{% include demos/kitchen-sink-bootstrap6.html heading_level=kitchen_sample_level %}{% endcapture %}
+{% include snippets/indent-markup.html html=kitchen_demo prefix='    ' %}
   </section>
 </div>

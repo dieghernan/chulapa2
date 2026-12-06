@@ -58,7 +58,10 @@
     {%- assign series_shown = series_shown | plus: 1 -%}
     {%- capture series_position -%}{{ series_part_label }} {{ series_part }} of {{ series_chapters.size }}{%- endcapture %}
   <div class="chulapa-series">
-    {{ series_warnings | strip }}
+    {%- assign series_warnings = series_warnings | strip %}
+    {%- if series_warnings != empty %}
+    {{ series_warnings }}
+    {%- endif %}
     <p class="fw-bold mb-0">{{ series_label_html }}</p>
     <p class="mb-0">{{ series_position | escape }}</p>
     <div class="chulapa-series-controls">
