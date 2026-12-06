@@ -1,0 +1,38 @@
+/*!
+ * Bootswatch Pulse 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #444;
+--bs-body-font-size: 0.875rem;
+{% for step in (1..9) %}
+--bs-radius-{{ step }}: 0;
+{% endfor %}
+--bs-primary-base: #593196;
+--bs-secondary-base: #a991d4;
+--bs-success-base: #13b955;
+--bs-info-base: #009cdc;
+--bs-warning-base: #efa31d;
+--bs-danger-base: #fc3939;
+--bs-link-color: #593196;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
+
+/* Chulapa derived the navbar links from the purple at 3.51:1. They take
+   its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #593196;
+--chulapa-skin-nav-fg: #d6cce5;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #7a5aab;
+--chulapa-footer-color: #d6cce5;
+--chulapa-footer-link-color: #eeebf5;
+--chulapa-footer-link-hover-color: #d0c5e2;
+--chulapa-hero-color: #fff;
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='secondary:#8563c2,success:#0e883f,info:#007db1,warning:#a06a0b,danger:#e01f1f' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}
