@@ -333,6 +333,28 @@ test("maps Deeply's dark component values and uses native surfaces in the genera
   await expect(input).not.toHaveCSS("background-color", "rgb(204, 204, 204)");
 });
 
+// TopHat leaves blockquotes unstyled. Chulapa's reboot gave every quote a
+// recessed surface, which Deeply and Preptor carried into chulapa2 (#140).
+test("keeps TopHat blockquotes on the page surface in both modes", async ({ page }) => {
+  await offline(page);
+  const quotes = page.locator("main article blockquote");
+  for (const skin of Object.keys(topHat)) {
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    await expect(quotes).toHaveCount(2);
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const quote of await quotes.all()) {
+          const label = `${skin} ${mode} blockquote at ${width}px`;
+          await expect(quote, label).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+          expect((await readContrast(quote.locator("p"))).text, label).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  }
+});
+
 for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alternate)) {
   const alternateScheme = primaryScheme === "dark" ? "light" : "dark";
   test(`${skin} generates a ${alternateScheme} variant with the original typography`, async ({ page }) => {
