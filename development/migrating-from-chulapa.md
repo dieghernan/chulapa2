@@ -201,6 +201,23 @@ If you load MathJax yourself in `_includes/custom/custom_head.html`, omit
 
 ## Search provider migration
 
+chulapa2 ships the `search` layout but not a search page. A search page in
+the theme's demo site does not reach sites that use the theme. Every site
+with `search.provider` set needs its own page at `search.landing_page`, or
+the navbar link and the no-JavaScript fallback lead to a 404. Create
+`search.md` with front matter such as:
+
+```yaml
+---
+title: Search
+layout: search
+permalink: /search
+---
+```
+
+Keep `search.landing_page` and `permalink` in step. A site that set
+`landing_page: /search.html` can use `permalink: /search.html`.
+
 Chulapa's `google` and `simplesearch` providers are retired. To use the shared
 chulapa2 interface, keep the existing search URL in `search.landing_page`
 and set the page's `layout: search` with a matching `permalink`. Remove any
@@ -246,6 +263,11 @@ explicit publisher. The [structured data reference](configuration.md#structured-
 describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
+
+chulapa emitted one `<script type="application/ld+json">` per entity.
+chulapa2 emits a single script with an `@graph` array, and adds the
+`WebSite` entity only on the home page. Tests or scripts that read the old
+shape need to flatten `@graph` and find entities by `@id` or `@type`.
 
 The graph keeps chulapa's identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
@@ -325,6 +347,32 @@ See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. See the
   [configuration reference](configuration.md#retired-chulapa-options).
+
+## Update layout overrides and includes
+
+A site that copies a theme layout or include into its own `_layouts/` or
+`_includes/` replaces the theme's version. Jekyll builds the copy as it is,
+so it keeps chulapa's markup and misses chulapa2's fixes and features.
+Delete overrides you no longer need. Rebuild the rest from the chulapa2 file
+and re-add only your site's changes. The
+`_includes/custom/custom_article_footer.html` hook covers content added at
+the end of each article without an override of `default.html`.
+
+After rebuilding an override of `default.html`, check that series panels,
+tables of contents, comments, citations and author microformats still
+render. A missing include drops the feature without a build error.
+
+These public includes are gone, and an override that includes one stops the
+build:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `components/heading-anchors.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `components/content.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `snippets/svg-icons.html`, `snippets/path-*.html` | Bootstrap Icons classes, such as `bi bi-search` |
+| `search/lunr.html`, `search/google.html`, `search/simplesearch.html` | Remove them. The theme loads the search set in `search.provider`. |
+| `theme-styles.html` | Remove it. `head.html` links `main.css`. |
+| `components/cactus.html`, `components/cusdis.html`, `components/welcomments.html` | A site-owned include. See [Comments](#comments). |
 
 ## Update custom HTML
 
@@ -437,6 +485,29 @@ Page subtitles use `.chulapa-subtitle`, as in chulapa, without `.lead`.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming.md).
+
+Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
+CSS outside a layer always wins over layered CSS, whatever its
+specificity. Global element rules in `custom.css`, such as
+`img { max-width: 95%; }`, were harmless in chulapa. In chulapa2 they
+override utilities such as `.w-100` and break the theme's thumbnails and
+banners. Delete rules that chulapa2 already covers. Scope the rest to your
+content, or put them in Bootstrap's `custom` layer, which comes before the
+utilities:
+
+```css
+/* Scoped: affects only images in the article text. */
+article img:not([class]) {
+  border-radius: 0;
+}
+
+/* Layered: utilities still win. */
+@layer custom {
+  img {
+    max-width: 95%;
+  }
+}
+```
 
 chulapa2 publishes its styles in one stylesheet at chulapa's
 `assets/css/main.css` path, including the code highlighting that chulapa

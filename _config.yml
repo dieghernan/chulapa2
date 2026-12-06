@@ -182,8 +182,8 @@ defaults:
         - label: Blog
           url: /blog/
 
-# Dart Sass formats the theme stylesheet, assets/css/main.css. Sites can set
-# style: compressed for smaller CSS without comments.
+# Dart Sass formats the theme stylesheets, assets/css/main.css and the Giscus
+# themes. Sites can set style: compressed for smaller CSS without comments.
 sass:
   style: expanded
   sourcemap: never
