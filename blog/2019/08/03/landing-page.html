@@ -39,7 +39,7 @@
         "@graph": [
           {
             "@type": "WebPage",
-            "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#webpage",
+            "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html",
             "url": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html",
             "isPartOf": { "@id": "https://dieghernan.github.io/chulapa2/#website" },
             "inLanguage": "en",
@@ -47,6 +47,7 @@
             "description": "A simple landing page with an image on top.",
             "primaryImageOfPage": {
               "@type": "ImageObject",
+              "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#primaryimage",
               "url": "https://picsum.photos/id/1015/1200/400"
             },
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#breadcrumb" },
@@ -55,26 +56,12 @@
           {
             "@type": "BlogPosting",
             "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#article",
-            "mainEntityOfPage": { "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#webpage" },
+            "mainEntityOfPage": { "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html" },
             "headline": "A landing page",
             "inLanguage": "en",
             "description": "A simple landing page with an image on top.",
             "datePublished": "2019-08-03T00:00:00+00:00",
-            "author": {
-              "@type": "Person",
-              "name": "Octocat",
-              "image": "https://github.com/octocat.png",
-              "homeLocation": {
-                "@type": "Place",
-                "name": "Pennsylvania, United States"
-              },
-              "sameAs": [
-                "https://github.com/github/",
-                "https://x.com/github",
-                "https://github.com/facebook",
-                "https://www.linkedin.com"
-              ]
-            },
+            "author": { "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#author" },
             "keywords": [
               "example",
               "demo",
@@ -90,17 +77,35 @@
             ]
           },
           {
+            "@type": "Person",
+            "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#author",
+            "name": "Octocat",
+            "image": "https://github.com/octocat.png",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Pennsylvania, United States"
+            },
+            "sameAs": [
+              "https://github.com/github/",
+              "https://x.com/github",
+              "https://github.com/facebook",
+              "https://www.linkedin.com"
+            ]
+          },
+          {
             "@type": "BreadcrumbList",
             "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#breadcrumb-1",
                 "position": 1,
                 "name": "Blog",
                 "item": "https://dieghernan.github.io/chulapa2/blog/"
               },
               {
                 "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html#breadcrumb-2",
                 "position": 2,
                 "name": "A landing page"
               }
