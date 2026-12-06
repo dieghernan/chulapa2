@@ -73,6 +73,18 @@ show_toc: true
 mermaid: true
 ```
 
+## Disclosures
+
+Use the native HTML `<details>` and `<summary>` elements to create
+expandable content. The disclosure marker uses a Bootstrap Icons chevron
+that adapts to color modes, RTL layouts, and reduced-motion preferences.
+No JavaScript is required.
+
+<details>
+  <summary>Additional information</summary>
+  <p>This content is displayed when the details element is open.</p>
+</details>
+
 ## Lists
 
 1. Write the draft.

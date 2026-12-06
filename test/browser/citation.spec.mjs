@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
 import { readContrast } from "./contrast.mjs";
+import { markerTransform } from "./disclosure.mjs";
 
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
@@ -29,7 +30,7 @@ test("cites a journal article in APA and BibTeX, with Google Scholar tags", asyn
   await page.keyboard.press("Enter");
   await expect(code).toBeVisible();
   // The same chevron as the series index turns to point down.
-  await expect(block.locator(".chulapa-disclosure-marker")).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)");
+  await expect.poll(() => markerTransform(block.locator("summary"))).toBe("matrix(0, 1, -1, 0, 0, 0)");
   const bibtex = [
     "@article{hillshade-2022,",
     "  author = {García López, Ana María and van Gogh, Jean-Luc and {Terrain Research Group}},",
