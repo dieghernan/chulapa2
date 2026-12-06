@@ -165,7 +165,6 @@ const footerTargets = {
   "category-badge": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
   "tag-badge": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
   "related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
-  "related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
   "related-control": (page) => page.getByRole("button", { name: "Next related articles" }),
   "random-title": (page) => page.getByRole("navigation", { name: "Random articles" }).getByRole("link").first(),
 };
@@ -189,7 +188,6 @@ const landingTargets = {
   "landing-category": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
   "landing-tag": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
   "landing-related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
-  "landing-related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
 };
 // Index cards stay on the body surface.
 const cardTargets = {

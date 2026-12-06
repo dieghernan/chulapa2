@@ -13,7 +13,6 @@ const pages = {
   "test/indexcategory/": ".chulapa-indexcard-img",
   "test/snippets/simplelist/": ".chulapa-simplelist-img",
   "test/snippets/gallery/": ".chulapa-masonry-img, .chulapa-carousel-img",
-  "test/posts/opening-hours/": ".chulapa-related-img",
   "test/article/full/": ".chulapa-author .avatar-img",
   "test/search-fuse/test/search/?q=market": ".chulapa-search-img",
 };

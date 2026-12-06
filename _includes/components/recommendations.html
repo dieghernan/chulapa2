@@ -5,10 +5,9 @@
   more when it belongs to the same collection. Documents scoring 3 or more
   are listed by score, then newest first. Jekyll dates an undated document
   with the build time, which counts as no date, so it sorts last. The random mode shuffles the same documents
-  when the site is built. Each card shows the document's social_image, og_image or
-  header_image, or an icon without either.
+  when the site is built. Cards show only the title and subtitle, so dated and
+  undated documents look the same (issue #136).
 {%- endcomment -%}
-{%- include snippets/page-language.html -%}
 {%- assign recommendation_keys = '' | split: ',' -%}
 {%- assign recommendation_docs = site.documents | where_exp: 'item', 'item.url != page.url' -%}
 {%- if page.tags.size > 0 -%}
@@ -49,27 +48,14 @@
               {%- for recommendation_key in recommendation_keys limit: 6 %}
               {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
               {%- assign document = recommendation_docs[recommendation_index] %}
-              {%- include snippets/document-images.html document=document %}
-              {%- assign recommendation_image = resolved_document_image %}
               <li class="carousel-item">
-                <div class="card chulapa-related h-100 overflow-hidden">
-                  {%- if recommendation_image != empty %}
-                  <img class="card-img-top chulapa-related-img" src="{{ recommendation_image | absolute_url | escape }}" alt="" loading="lazy">
-                  {%- else %}
-                  <div class="card-img-top d-flex align-items-center justify-content-center bg-subtle-primary fg-primary" aria-hidden="true"><i class="bi bi-journal-text fs-3xl"></i></div>
-                  {%- endif %}
+                <div class="card chulapa-related h-100">
                   <div class="card-body">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
                     {%- if document.subtitle %}
                     <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
                     {%- endif %}
                   </div>
-                  {%- if document.date and document.date != site.time and document.show_date != false %}
-                  {%- assign recommendation_date = document.date | date: '%B %d, %Y' %}
-                  <div class="card-footer bg-transparent small">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
-                  </div>
-                  {%- endif %}
                 </div>
               </li>
               {%- endfor %}

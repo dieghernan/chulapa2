@@ -106,7 +106,6 @@ test("lists related posts by shared tags and collection", async ({ page }) => {
     "Lunch at San Miguel", "Tapas near the markets",
   ]);
   await expect(related.getByRole("heading")).toHaveCount(0);
-  await expect(related.locator("time").first()).toHaveAttribute("datetime", /^2026-01-10T/);
 
   const random = page.getByRole("navigation", { name: "Random articles" });
   await expect(random.getByRole("heading", { name: "Keep reading" })).toBeVisible();
@@ -151,16 +150,14 @@ test("adds no footer row to pages without the options", async ({ page }) => {
   await expect(page.locator("main > .container > .row")).toHaveCount(1);
 });
 
-test("shows related documents in a carousel of image cards (#33)", async ({ page }) => {
+test("shows related documents in a carousel of text cards (#33, #136)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(post("opening-hours"));
   const related = page.getByRole("navigation", { name: "Related articles" });
   const cards = related.locator(".carousel-item .card");
-  // og_image wins over header_img, and a document without either shows an icon.
-  await expect(cards.filter({ hasText: "Lunch at San Miguel" }).locator("img")).toHaveAttribute("src", /juan-gomez-XO3v5IAeAR4/);
-  await expect(cards.filter({ hasText: "A guide to Madrid" }).locator("img")).toHaveAttribute("src", /bas-van-der-linden/);
-  await expect(cards.filter({ hasText: "What things cost" }).locator("img")).toHaveCount(0);
-  await expect(cards.filter({ hasText: "What things cost" }).locator(".bi-journal-text")).toBeAttached();
+  // Cards hold only the title and subtitle: no image, icon or date.
+  await expect(cards.filter({ hasText: "Lunch at San Miguel" })).toHaveCount(1);
+  await expect(related.locator(".carousel-inner").locator("img, i, time, .card-img-top, .card-footer")).toHaveCount(0);
   // The whole card follows its title link.
   await expect(cards.first().locator("a.stretched-link")).toHaveCount(1);
 
