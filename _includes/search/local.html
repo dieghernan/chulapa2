@@ -40,7 +40,7 @@
   {%- assign search_engine_url = 'https://www.fusejs.io/' -%}
 {%- endif -%}
 {%- capture search_markup -%}
-<div class="chulapa-search" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
+<div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
      {% if search_provider == 'algolia' -%}
      data-index="{{ search_algolia_index | escape }}" data-app="{{ search_algolia_app | escape }}"
      data-search-key="{{ search_algolia_key | escape }}" data-site-root="{{ '/' | absolute_url | escape }}"{% else -%}
@@ -53,19 +53,19 @@
            autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
   </form>
   <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
-  <ol class="chulapa-search-results list-unstyled mb-0" aria-label="Search results"></ol>
+  <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
   {%- if search_mode != 'page' %}
   <p class="chulapa-search-all mb-0" hidden><a href="{{ search_url | relative_url | escape }}">See all results</a></p>
   {%- endif %}
   {%- unless site.search.show_attrib == false %}
   {%- if search_provider == 'algolia' %}
   {%- unless site.search.algolia_logo == false %}
-  <p class="chulapa-search-attribution mb-0">
+  <p class="chulapa-search-attribution text-end mb-0">
     <a href="https://www.algolia.com/?utm_source=instantsearch.js&amp;utm_medium=website&amp;utm_campaign=poweredby" aria-label="Search by Algolia">{% include search/algolia-logo.svg %}</a>
   </p>
   {%- endunless %}
   {%- else %}
-  <p class="chulapa-search-attribution small fg-2 mb-0">Powered by <a href="{{ search_engine_url }}">{{ search_engine_name }}</a></p>
+  <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="{{ search_engine_url }}">{{ search_engine_name }}</a></p>
   {%- endif %}
   {%- endunless %}
 </div>
