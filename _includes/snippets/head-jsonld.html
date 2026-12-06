@@ -82,6 +82,7 @@
       {%- capture jsonld_publisher_image -%}{%- include snippets/jsonld-url.html value=jsonld_publisher_asset -%}{%- endcapture -%}
     {%- endif -%}
   {%- endif %}
+  {%- capture jsonld_series_nodes -%}{%- include snippets/ispartof-jsonld.html -%}{%- endcapture %}
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -90,7 +91,16 @@
             "@type": {{ jsonld_page_type | jsonify }},
             "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %},
             "url": {% include snippets/jsonld-string.html value=metadata_canonical decode_html=false %},
+            {%- if jsonld_article or jsonld_series_ids == empty %}
             "isPartOf": { "@id": {% include snippets/jsonld-string.html value=jsonld_website_id decode_html=false %} },
+            {%- else %}
+            "isPartOf": [
+              { "@id": {% include snippets/jsonld-string.html value=jsonld_website_id decode_html=false %} },
+              {%- for series_id in jsonld_series_ids %}
+              { "@id": {% include snippets/jsonld-string.html value=series_id decode_html=false %} }{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ],
+            {%- endif %}
             "inLanguage": {% include snippets/jsonld-string.html value=page_language %}{%- unless jsonld_page_name == empty %},
             "name": {% include snippets/jsonld-string.html value=jsonld_page_name %}{%- endunless %}{%- unless metadata_description == empty %},
             "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_primary_image == empty %},
@@ -114,6 +124,13 @@
             "@type": "BlogPosting",
             "@id": {% include snippets/jsonld-string.html value=jsonld_article_id decode_html=false %},
             "mainEntityOfPage": { "@id": {% include snippets/jsonld-string.html value=jsonld_page_id decode_html=false %} },
+            {%- unless jsonld_series_ids == empty %}
+            "isPartOf": [
+              {%- for series_id in jsonld_series_ids %}
+              { "@id": {% include snippets/jsonld-string.html value=series_id decode_html=false %} }{% unless forloop.last %},{% endunless %}
+              {%- endfor %}
+            ],
+            {%- endunless %}
             "headline": {% include snippets/jsonld-string.html value=metadata_page_title %},
             "inLanguage": {% include snippets/jsonld-string.html value=page_language %}{%- unless metadata_description == empty %},
             "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_published_date == empty %},
@@ -173,7 +190,7 @@
               }
             ]
           }{%- endif -%}
-          {%- include snippets/ispartof-jsonld.html %}
+          {{- jsonld_series_nodes }}
         ]
       }
     </script>

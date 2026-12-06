@@ -24,6 +24,11 @@ test("emits structured series data from chapter membership", async ({ page }) =>
       items.map((item) => item.href ?? location.href));
     expect(node.hasPart).toEqual(chapters.map((url) => ({ "@id": url })));
   }
+  // The page links back to each series it belongs to (#147).
+  const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent())["@graph"];
+  const webPage = graph.find((node) => node["@type"] === "WebPage");
+  const website = { "@id": new URL("../../../#website", start).href };
+  expect(webPage.isPartOf).toEqual([website, ...nodes.map((node) => ({ "@id": node["@id"] }))]);
   await page.goto(new URL("../walk-middle/", start).href);
   expect((await seriesNodes())[0]).toEqual(nodes[0]);
   await page.goto(new URL("../tapas-first/", start).href);
@@ -33,6 +38,18 @@ test("emits structured series data from chapter membership", async ({ page }) =>
     await page.goto(new URL(`../${path}/`, start).href);
     expect(await seriesNodes()).toEqual([]);
   }
+});
+
+test("links a post to its series from the article (#147)", async ({ page }) => {
+  await page.goto("test/posts/night-taxi/");
+  const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent())["@graph"];
+  const article = graph.find((node) => node["@type"] === "BlogPosting");
+  const [node] = graph.filter((entry) => entry["@type"] === "CreativeWorkSeries");
+  expect(node.name).toBe("A night out");
+  expect(article.isPartOf).toEqual([{ "@id": node["@id"] }]);
+  expect(node.hasPart).toContainEqual({ "@id": article["@id"] });
+  // The web page belongs to the website alone; the article joins the series.
+  expect(graph.find((entry) => entry["@type"] === "WebPage").isPartOf).toEqual({ "@id": new URL("../../../#website", page.url()).href });
 });
 
 test("shows a page's position in each of its series", async ({ page }) => {

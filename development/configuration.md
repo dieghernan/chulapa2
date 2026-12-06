@@ -319,7 +319,9 @@ canonical page, the site on its home page, and the archive, category index
 and cloud layouts as `CollectionPage`. Their `ItemList` follows the visible
 entries and lists each cloud document at its first appearance. Posts get
 `BlogPosting`. A chapter's `series` memberships add `CreativeWorkSeries`
-nodes for named series with at least two chapters in the build. A configured
+nodes for named series with at least two chapters in the build. Each node
+lists the chapters in `hasPart`, and the chapter refers back with `isPartOf`:
+from the `BlogPosting` on posts, from the `WebPage` elsewhere. A configured
 `breadcrumb_list` supplies the intermediate steps in a `BreadcrumbList`.
 Internal pages without a list use the home-to-page trail. The series panel and breadcrumb
 navigation can be hidden independently of their structured data.

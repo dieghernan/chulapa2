@@ -247,7 +247,12 @@ URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
 matter is the exception: chulapa2 identifies it on the post's URL, while
 chulapa used the author's own URL or first profile link. chulapa2 no longer
-adds `author` to pages other than posts.
+adds `author` to pages other than posts. Series chapters now also point to
+their series with `isPartOf`. A copy of the Chulapa documentation's
+`custom/series-jsonld.html` hook relied on variables that
+`snippets/series-data.html` no longer sets, such as `series_entity_id`, and
+emits `"@id": null`. Rebuild it from the series nodes in the head, which use
+the same `#series-<id>` identifiers.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
