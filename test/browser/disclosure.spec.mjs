@@ -43,3 +43,34 @@ test("keeps the chevron visible in forced colors mode", async ({ page }) => {
   }));
   expect(colors.marker).not.toBe(colors.canvas);
 });
+
+test("keeps native semantics and keyboard use, with the chevron in the text color (#135)", async ({ page }) => {
+  await page.goto("test/article/citation/");
+  const details = page.locator(".chulapa-citation details");
+  const summary = details.locator("> summary");
+  // The disclosure stays a native group named by its summary.
+  await expect(details).toMatchAriaSnapshot("- group: BibTeX");
+
+  // The summary takes focus with a visible ring and toggles with Enter and Space.
+  await summary.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(summary).toBeFocused();
+  expect(await summary.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
+  await expect(summary).not.toHaveCSS("outline-style", "none");
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveJSProperty("open", true);
+  await page.keyboard.press("Space");
+  await expect(details).toHaveJSProperty("open", false);
+
+  // The chevron follows the text color in both modes and an inherited color.
+  const colors = () => summary.evaluate((element) =>
+    [getComputedStyle(element).color, getComputedStyle(element, "::before").backgroundColor]);
+  for (const mode of ["light", "dark"]) {
+    await page.evaluate((value) => document.documentElement.setAttribute("data-bs-theme", value), mode);
+    const [text, marker] = await colors();
+    expect(marker, mode).toBe(text);
+  }
+  await details.evaluate((element) => { element.style.color = "rgb(200, 0, 0)"; });
+  expect(await colors()).toEqual(["rgb(200, 0, 0)", "rgb(200, 0, 0)"]);
+});
