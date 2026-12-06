@@ -278,7 +278,9 @@ black navbar links in Journal, dark navbar text on Cerulean's blue and
 United's orange, as in Wandoo, and the lighter hover shades of the Flatly,
 Darkly and Pulse navbars. Darkly's link hover lightens instead of darkening.
 Cerulean drops Bootswatch's button gradients and text shadows, and Pulse's
-filled secondary button uses its lilac instead of white.
+filled secondary button uses its lilac instead of white. Lux takes the light
+300 body weight and 16px text of Bootswatch 5.3: Chulapa's build asked for
+weight 200 but loaded only 400 and 600.
 
 Flatly and Darkly are a named pair: dual mode picks Darkly from Flatly and
 Flatly from Darkly. The others generate their alternate variant.
