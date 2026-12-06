@@ -22,7 +22,7 @@
     aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
   >
     <img
-      class="d-block w-100 rounded-5"
+      class="chulapa-masonry-img"
       src="{{ image | absolute_url | escape }}"
       alt="{{ image_alt | escape }}"
       loading="lazy"
@@ -30,7 +30,7 @@
   </a>
   {%- else %}
   <img
-    class="d-block w-100 rounded-5"
+    class="chulapa-masonry-img"
     src="{{ image | absolute_url | escape }}"
     alt="{{ include.image_alts[image] | escape }}"
     loading="lazy"

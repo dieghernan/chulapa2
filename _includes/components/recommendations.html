@@ -54,7 +54,7 @@
               <li class="carousel-item">
                 <div class="card chulapa-related h-100 overflow-hidden">
                   {%- if recommendation_image != empty %}
-                  <img class="card-img-top d-block w-100 object-fit-cover" src="{{ recommendation_image | absolute_url | escape }}" alt="" loading="lazy">
+                  <img class="card-img-top chulapa-related-img" src="{{ recommendation_image | absolute_url | escape }}" alt="" loading="lazy">
                   {%- else %}
                   <div class="card-img-top d-flex align-items-center justify-content-center bg-subtle-primary fg-primary" aria-hidden="true"><i class="bi bi-journal-text fs-3xl"></i></div>
                   {%- endif %}

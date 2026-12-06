@@ -31,7 +31,7 @@
     </div>
     {%- unless entry_image == empty %}
     <a class="col-2 position-relative" href="{{ entry.url | absolute_url | escape }}" tabindex="-1" aria-hidden="true">
-      <img class="u-photo position-absolute top-0 start-0 w-100 h-100 object-fit-cover rounded-3" src="{{ entry_image | absolute_url | escape }}" alt="" loading="lazy">
+      <img class="chulapa-cloud-img u-photo" src="{{ entry_image | absolute_url | escape }}" alt="" loading="lazy">
     </a>
     {%- endunless %}
   </article>

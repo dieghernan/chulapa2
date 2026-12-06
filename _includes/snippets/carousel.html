@@ -48,7 +48,7 @@
         aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
       >
         <img
-          class="d-block object-fit-cover rounded-5"
+          class="chulapa-carousel-img"
           src="{{ image | absolute_url | escape }}"
           alt="{{ image_alt | escape }}"
           loading="lazy"
@@ -56,7 +56,7 @@
       </a>
       {%- else %}
       <img
-        class="d-block object-fit-cover rounded-5"
+        class="chulapa-carousel-img"
         src="{{ image | absolute_url | escape }}"
         alt="{{ include.image_alts[image] | escape }}"
         loading="lazy"
