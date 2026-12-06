@@ -6,7 +6,7 @@ published: false
 
 This draft lists the changes that an existing chulapa site needs in
 chulapa2. It covers only implemented features. chulapa2 is pre-release, so
-the theme reference and the official guide come later.
+the official guide comes later.
 
 ## Renamed YAML keys
 
@@ -280,6 +280,22 @@ Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
 your GA4 measurement ID if you still need Google Analytics. See the
 [analytics settings](configuration.md#analytics).
 
+## Switch the theme
+
+chulapa2 installs as a remote theme. Replace `theme: chulapa-jekyll` or
+`remote_theme: dieghernan/chulapa` in `_config.yml`:
+
+```yaml
+remote_theme: dieghernan/chulapa2
+plugins:
+  - jekyll-remote-theme
+```
+
+Add `gem 'jekyll-remote-theme'` to the `Gemfile` and remove the
+`chulapa-jekyll` gem. chulapa2 has no releases yet, so `dieghernan/chulapa2`
+follows `main`. Append `@` and a commit, such as
+`dieghernan/chulapa2@8c4213b`, to pin a revision.
+
 ## Build with GitHub Actions
 
 chulapa2 needs Jekyll 4 and does not build in the legacy GitHub Pages
@@ -440,6 +456,6 @@ classes, or use Bootstrap Icons.
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.
 - The legacy `navbar-chulapa-*` options in `vars`.
-- Installing chulapa2 as a theme.
+- A RubyGems package of chulapa2.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).

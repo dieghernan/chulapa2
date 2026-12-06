@@ -104,7 +104,7 @@ Review at least these Chulapa-specific points against the migration guide:
 
 | Area | What to check |
 | --- | --- |
-| Theme reference | How chulapa2 is installed at the target revision. |
+| Theme reference | Switch `theme` or `remote_theme` to `remote_theme: dieghernan/chulapa2` with `jekyll-remote-theme`, pinned to the target revision when it is not `main`. |
 | Build and deploy | chulapa2 needs Jekyll 4 and a GitHub Actions build. The legacy Pages build is not supported. |
 | Configuration | Renamed keys with fallbacks (optional) and retired keys (required). |
 | Search | Retired providers (`lunr`, `google`, `simplesearch`) and per-provider word limits. |
