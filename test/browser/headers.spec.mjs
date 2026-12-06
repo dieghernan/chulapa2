@@ -215,6 +215,8 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     ["hootstrap", [82, 128, 120], "rgb(0, 0, 0)", "500"],
     ["mickie", [246, 100, 140], "rgb(0, 0, 0)", "500"],
     ["wandoo", [255, 48, 79], "rgb(0, 0, 0)", "500"],
+    ["united", [233, 84, 32], "rgb(0, 0, 0)", "500"],
+    ["universal", [152, 109, 189], "rgb(0, 0, 0)", "700"],
     ["listen", [18, 18, 18], "rgb(193, 194, 194)", "800"],
     ["media", [255, 255, 255], "rgb(36, 36, 36)", "900"],
     ["skeeblu", [39, 162, 252], "rgb(239, 239, 239)", "500"],
