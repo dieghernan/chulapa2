@@ -13,6 +13,20 @@
     "active/solid-success/text": 3.22,
     "active/solid-warning/text": 4.44
   },
+  "cyborg": {
+    "normal/solid-primary/text": 2.99,
+    "normal/solid-success/text": 2.55,
+    "normal/solid-warning/text": 2.39,
+    "hover/solid-primary/text": 3.38,
+    "hover/solid-success/text": 2.89,
+    "hover/solid-warning/text": 2.76,
+    "focus/solid-primary/text": 2.99,
+    "focus/solid-success/text": 2.55,
+    "focus/solid-warning/text": 2.39,
+    "active/solid-primary/text": 3.38,
+    "active/solid-success/text": 2.89,
+    "active/solid-warning/text": 2.76
+  },
   "darkly": {
     "normal/solid-success/text": 2.42,
     "normal/solid-warning/text": 2.19,
@@ -63,6 +77,30 @@
     "active/solid-success/text": 3.09,
     "active/solid-danger/text": 3.14
   },
+  "litera": {
+    "normal/solid-primary/text": 3.71,
+    "normal/solid-secondary/text": 2.07,
+    "normal/solid-success/text": 2.59,
+    "normal/solid-warning/text": 1.95,
+    "normal/solid-danger/text": 3.96,
+    "normal/solid-info/text": 3.04,
+    "hover/solid-primary/text": 4.26,
+    "hover/solid-secondary/text": 2.4,
+    "hover/solid-success/text": 2.87,
+    "hover/solid-warning/text": 2.25,
+    "hover/solid-info/text": 3.39,
+    "focus/solid-primary/text": 3.71,
+    "focus/solid-secondary/text": 2.07,
+    "focus/solid-success/text": 2.59,
+    "focus/solid-warning/text": 1.95,
+    "focus/solid-danger/text": 3.96,
+    "focus/solid-info/text": 3.04,
+    "active/solid-primary/text": 4.26,
+    "active/solid-secondary/text": 2.4,
+    "active/solid-success/text": 2.87,
+    "active/solid-warning/text": 2.25,
+    "active/solid-info/text": 3.39
+  },
   "lux": {
     "normal/solid-success/text": 2.33,
     "normal/solid-warning/text": 1.95,
@@ -98,6 +136,24 @@
     "active/solid-warning/text": 2.43,
     "active/solid-danger/text": 4.16,
     "active/solid-info/text": 3.44
+  },
+  "solar": {
+    "normal/solid-primary/text": 3.21,
+    "normal/solid-secondary/text": 3.16,
+    "normal/solid-success/text": 3.16,
+    "normal/solid-info/text": 3.68,
+    "hover/solid-primary/text": 3.63,
+    "hover/solid-secondary/text": 3.68,
+    "hover/solid-success/text": 3.53,
+    "hover/solid-info/text": 4.17,
+    "focus/solid-primary/text": 3.21,
+    "focus/solid-secondary/text": 3.16,
+    "focus/solid-success/text": 3.16,
+    "focus/solid-info/text": 3.68,
+    "active/solid-primary/text": 3.63,
+    "active/solid-secondary/text": 3.68,
+    "active/solid-success/text": 3.53,
+    "active/solid-info/text": 4.17
   },
   "united": {
     "normal/solid-primary/text": 3.65,

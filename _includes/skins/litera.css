@@ -1,0 +1,78 @@
+/*!
+ * Bootswatch Litera 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #343a40;
+--bs-body-font-size: 1.063rem;
+--bs-heading-font-weight: 700;
+--bs-primary-base: #4582ec;
+--bs-secondary-base: #adb5bd;
+--bs-success-base: #02b875;
+--bs-info-base: #17a2b8;
+--bs-warning-base: #f0ad4e;
+--bs-danger-base: #d9534f;
+/* Litera's blue measures 3.71:1 on white. Links take Chulapa's readable
+   hover color of the same hue. */
+--bs-link-color: #165acf;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,black' %}
+{% unless include.variant_scheme %}
+/* Role text mixed into the gray body measured 3.72 to 4.43:1. It mixes
+   into black instead. */
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #000);
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #000);
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #000);
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #000);
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, #000);
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, #000);
+{% endunless %}
+
+/* Chulapa drew light navbar links and a white brand on the blue, below
+   3.71:1. They take the dark text of its footer, with black hover, active
+   and brand. */
+--chulapa-skin-nav-bg: #4582ec;
+--chulapa-skin-nav-fg: #0e1b31;
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #6a9bf0;
+--chulapa-footer-color: #0e1b31;
+--chulapa-footer-link-color: #070d17;
+--chulapa-footer-link-hover-color: #0e1b31;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+/* Litera sets body copy in a serif and the interface in the sans-serif. */
+& :where(p) {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+& :where(.lead, .alert p) {
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(blockquote) {
+  font-style: italic;
+}
+
+& :where(.chulapa-navbar, .chulapa-footer, table, .nav, .breadcrumb, .pagination) {
+  font-size: 0.875em;
+}
+
+& :where(.btn) {
+  --bs-btn-border-radius: 1.078em;
+}
+
+& :where(.btn-sm) {
+  --bs-btn-border-radius: 0.844em;
+}
+
+& :where(.btn-lg) {
+  --bs-btn-border-radius: 2.688em;
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='primary:#2c71e9,secondary:#6b7885,success:#018857,info:#128294,warning:#a6670e,danger:#d5413c' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

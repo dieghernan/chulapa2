@@ -1,0 +1,62 @@
+/*!
+ * Bootswatch Cyborg 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: dark;
+--bs-bg-body: #060606;
+--bs-fg-body: #adafae;
+--bs-heading-color: #fff;
+--bs-body-font-family: Roboto, system-ui, sans-serif;
+--bs-heading-font-family: Roboto, system-ui, sans-serif;
+--bs-body-font-size: 0.875rem;
+--bs-primary-base: #2a9fd6;
+--bs-secondary-base: #555;
+--bs-success-base: #77b300;
+--bs-info-base: #93c;
+--bs-warning-base: #f80;
+--bs-danger-base: #c00;
+--bs-link-color: #2a9fd6;
+--bs-link-hover-color: #55b2de;
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,white,white' %}
+
+--chulapa-skin-nav-bg: #060606;
+--chulapa-skin-nav-fg: #838383;
+--chulapa-skin-nav-hover: #c1c1c1;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #383838;
+--chulapa-footer-color: #c1c1c1;
+--chulapa-footer-link-color: #e6e6e6;
+--chulapa-footer-link-hover-color: #b9b9b9;
+--chulapa-hero-color: #fff;
+{% include skins/navbar.css %}
+
+& :where(.chulapa-footer) {
+  border-top: 1px solid #c1c1c1;
+}
+
+/* Cyborg's oversized headings, scaled down on narrow screens. */
+& :where(h1, .h1) {
+  font-size: clamp(2rem, 1.525rem + 3.3vw, 4rem);
+}
+
+& :where(h2, .h2) {
+  font-size: clamp(1.75rem, 1.425rem + 2.1vw, 3rem);
+}
+
+& :where(h3, .h3) {
+  font-size: clamp(1.5rem, 1.375rem + 1.5vw, 2.5rem);
+}
+
+& :where(h4, .h4) {
+  font-size: clamp(1.25rem, 1.325rem + 0.9vw, 2rem);
+}
+
+& :where(h5, .h5) {
+  font-size: clamp(1.25rem, 1.275rem + 0.3vw, 1.5rem);
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,success:#ffffff,warning:#ffffff' outlines='secondary:#777777,info:#a750d3,danger:#ff4444' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}
