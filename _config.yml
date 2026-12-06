@@ -123,6 +123,7 @@ exclude:
   - .grok
   - .posit
   - AGENTS.md
+  - CLAUDE.md
   - development
   - README.md
   - node_modules
