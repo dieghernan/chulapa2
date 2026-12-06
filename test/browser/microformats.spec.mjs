@@ -45,3 +45,14 @@ test("names the author of each listed entry (#144)", async ({ page }) => {
     expect(authors.some(([title]) => title === "Lunch at San Miguel"), url).toBe(true);
   }
 });
+
+test("indents the hidden page microformats without blank lines", async ({ request }) => {
+  for (const url of ["test/snippets/indexcards/", "test/posts/san-miguel/"]) {
+    const html = await (await request.get(url)).text();
+    const hidden = html.slice(html.indexOf("<main"), html.indexOf("<header", html.indexOf("<main")));
+    const lines = hidden.split("\n").slice(1, -1);
+    expect(lines.length, url).toBeGreaterThan(1);
+    // Every hidden element starts at the main element's child indent; no line is blank.
+    for (const line of lines) expect(line, url).toMatch(/^ {6}<(a|img|data|span) |^ {8}<|^ {6}<\/span>$/);
+  }
+});
