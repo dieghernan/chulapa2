@@ -21,7 +21,8 @@ These settings and front matter keys behave as in chulapa:
   names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
   [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
   A color mode that a visitor chose on the chulapa site still applies.
-- The legacy `vars` names `font-family-base`, `headings-font-family`,
+- The legacy `vars` names `font-family-base`, `font-family-monospace`,
+  `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
@@ -280,7 +281,8 @@ their series with `isPartOf`. A copy of the Chulapa documentation's
 `custom/series-jsonld.html` hook relied on variables that
 `snippets/series-data.html` no longer sets, such as `series_entity_id`, and
 emits `"@id": null`. Rebuild it from the series nodes in the head, which use
-the same `#series-<id>` identifiers.
+the same `#series-<id>` identifiers. To build the identifier in the hook,
+use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor`.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -347,6 +349,13 @@ See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. See the
   [configuration reference](configuration.md#retired-chulapa-options).
+- The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
+  holds both color modes.
+- The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
+  typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
+- The `vars` names `carousel-control-color` and
+  `carousel-indicator-active-bg`. Bootstrap 6 carousels have no matching
+  tokens, so these settings have no effect.
 
 ## Update layout overrides and includes
 
@@ -390,6 +399,12 @@ Common changes in chulapa content:
 | `.btn-outline-primary` | `.btn-outline .theme-primary` |
 | `.text-primary`, `.text-muted` | `.fg-primary`, `.fg-secondary` |
 | `.col-md-6`, `.d-lg-none` | `.md:col-6`, `.lg:d-none` |
+| `.text-body` | `.fg-body` |
+| `.text-white` on a button | Remove it. `.btn-solid` with a theme class sets the text color. |
+| `.float-md-right` | `.md:float-end` |
+| `.no-gutters` | `.g-0` |
+| `.embed-responsive .embed-responsive-16by9` | `.ratio .ratio-16x9` |
+| `.rounded-sm`, `.rounded`, `.rounded-lg` | `.rounded-2`, `.rounded-3`, `.rounded-4`. Bootstrap 6's plain `.rounded` is 0.5rem. |
 
 Spacing utilities also changed scale. Map Bootstrap 4 steps to Bootstrap 6
 steps of the same size:
@@ -423,6 +438,11 @@ pagination's `<nav>` and update the copied markup:
 | A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; chulapa2's does not. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
 | The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
+
+Keep a copied 404 template as an `.html` page. In a `.md` page, Kramdown
+turns the template's indented `<script>` line into a code block, and
+better404.js never runs. Rename the page to `404.html`, or remove the
+indentation.
 
 The chulapa2 templates show the result. better404.js reads the
 `sitemap.xml` that jekyll-sitemap
@@ -476,6 +496,7 @@ are renamed:
 | `.footer-chulapa` | `.chulapa-footer` |
 | `.header-chulapa` | `.chulapa-header` |
 | `.header-chulapa-img` | `.chulapa-header-banner` |
+| `.chulapa-card-img` | `.chulapa-indexcard-image` |
 | `.hero-chulapa` | `.chulapa-hero` |
 | `.hero-chulapa-image` | `.chulapa-hero-photo` |
 | `.splash-chulapa` | `.chulapa-hero.chulapa-splash` |
