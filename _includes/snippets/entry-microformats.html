@@ -1,6 +1,12 @@
+{%- comment -%}
+  Hidden h-entry photo and dates for the page. It outputs nothing when the
+  page has none. indent: the whitespace before the include, so the lines
+  after the first line up with it.
+{%- endcomment -%}
 {%- include snippets/document-images.html document=page -%}
 {%- assign entry_photo = resolved_document_image | default: site.social_image | default: site.og_image | strip -%}
-{%- if entry_photo != empty -%}
+{%- capture entry_microformats -%}
+{%- if entry_photo != empty %}
 <img class="u-photo u-featured" src="{{ entry_photo | absolute_url | escape }}" alt="" hidden>
 {%- endif %}
 {%- if page.date and page.date != site.time %}
@@ -9,3 +15,8 @@
 {%- if page.last_modified_at %}
 <data class="dt-updated" value="{{ page.last_modified_at | date_to_xmlschema }}" hidden></data>
 {%- endif -%}
+{%- endcapture -%}
+{%- capture entry_newline %}
+{% endcapture -%}
+{%- assign entry_indented_newline = entry_newline | append: include.indent -%}
+{{- entry_microformats | strip | replace: entry_newline, entry_indented_newline -}}

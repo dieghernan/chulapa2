@@ -28,3 +28,31 @@ test("groups entries in collection and blog feeds without adding an undated date
   await page.goto("test/blog/");
   await expect(page.locator(".h-feed .h-entry")).toHaveCount(2);
 });
+
+test("names the author of each listed entry (#144)", async ({ page }) => {
+  for (const url of ["test/snippets/indexcards/", "test/snippets/simplelist/", "test/tags/"]) {
+    await page.goto(url);
+    const entries = page.locator(".h-entry:not(main)");
+    expect(await entries.count(), url).toBeGreaterThan(1);
+    // One hidden author per entry: the guest post's own, the site author elsewhere.
+    const authors = await entries.evaluateAll((items) => items.map((item) => {
+      const cards = item.querySelectorAll(".p-author.h-card");
+      return [item.querySelector(".p-name a")?.textContent.trim(), cards.length, cards[0]?.querySelector(".p-name").textContent, cards[0]?.hidden];
+    }));
+    for (const [title, count, name, hidden] of authors) {
+      expect([count, name, hidden], `${url} ${title}`).toEqual([1, title === "Lunch at San Miguel" ? "Guest Author" : "Fixture Author", true]);
+    }
+    expect(authors.some(([title]) => title === "Lunch at San Miguel"), url).toBe(true);
+  }
+});
+
+test("indents the hidden page microformats without blank lines", async ({ request }) => {
+  for (const url of ["test/snippets/indexcards/", "test/posts/san-miguel/"]) {
+    const html = await (await request.get(url)).text();
+    const hidden = html.slice(html.indexOf("<main"), html.indexOf("<header", html.indexOf("<main")));
+    const lines = hidden.split("\n").slice(1, -1);
+    expect(lines.length, url).toBeGreaterThan(1);
+    // Every hidden element starts at the main element's child indent; no line is blank.
+    for (const line of lines) expect(line, url).toMatch(/^ {6}<(a|img|data|span) |^ {8}<|^ {6}<\/span>$/);
+  }
+});

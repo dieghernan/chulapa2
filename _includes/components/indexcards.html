@@ -7,7 +7,8 @@
   Each card shows the document's social_image, og_image or header_image at its
   start, the title, subtitle and excerpt, the date and up to three tags
   after its categories, as in chulapa. Badges link to the clouds set by
-  cloudcategory_url and cloudtag_url.
+  cloudcategory_url and cloudtag_url. Each card marks its document's author,
+  or the site author, as a hidden p-author h-card.
 {%- endcomment -%}
 {%- assign card_docs = include.cacheddocs -%}
 {%- assign card_limit = include.cachedlimit | default: card_docs.size -%}
@@ -18,6 +19,8 @@
   {%- assign card_image = resolved_document_image %}
   {%- assign card_excerpt = post.excerpt | default: post.content | strip_html | strip | truncatewords: 50 %}
   <li class="card chulapa-indexcard h-entry">
+    {%- comment -%} Name each entry's author, so parsers do not credit a guest post to the feed author. {%- endcomment %}
+    {% include snippets/author-microformats.html author=post.author indent='    ' %}
     {%- if card_image != empty %}
     <div class="chulapa-indexcard-image" aria-hidden="true">
       <img class="chulapa-indexcard-img u-photo" src="{{ card_image | absolute_url | escape }}" alt="" loading="lazy">

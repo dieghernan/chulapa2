@@ -24,6 +24,8 @@
   {%- assign row_image = resolved_document_image %}
   <li class="chulapa-simplelist-item{% if list_divider %} chulapa-simplelist-divided{% endif %}">
     <article class="row g-3 align-items-center h-entry">
+      {%- comment -%} Name each entry's author, so parsers do not credit a guest post to the feed author. {%- endcomment %}
+      {% include snippets/author-microformats.html author=post.author indent='      ' %}
       <div class="col">
         <h{{ list_heading }} class="fs-md fw-medium my-1 p-name no_toc"><a class="u-url" href="{{ post.url | absolute_url | escape }}">{{ post.title | default: '---' | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></h{{ list_heading }}>
         <p class="small d-flex flex-wrap align-items-center gap-2 mb-1">

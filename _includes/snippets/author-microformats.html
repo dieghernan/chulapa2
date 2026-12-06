@@ -1,6 +1,12 @@
+{%- comment -%}
+  A hidden p-author h-card for include.author, or the site author.
+  indent: the whitespace before the include, so the card's inner lines line
+  up with the surrounding markup.
+{%- endcomment -%}
 {%- include snippets/author-identity.html author=include.author -%}
 {%- assign identity_avatar = identity_author.avatar | strip -%}
 {%- if identity_name != empty -%}
+{%- capture author_microformats -%}
 <span class="p-author h-card" hidden>
   <span class="p-name">{{ identity_name | escape }}</span>
   {%- if identity_url != empty %}
@@ -13,4 +19,9 @@
   <span class="p-region">{{ identity_author.location | escape }}</span>
   {%- endif %}
 </span>
+{%- endcapture -%}
+{%- capture author_newline %}
+{% endcapture -%}
+{%- assign author_indented_newline = author_newline | append: include.indent -%}
+{{- author_microformats | strip | replace: author_newline, author_indented_newline -}}
 {%- endif -%}

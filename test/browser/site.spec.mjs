@@ -262,9 +262,9 @@ test("emits structured data for posts with their own author and images", async (
 
 test("keeps structured collection lists in the order of the visible entries", async ({ page }) => {
   for (const [path, selector] of [
-    ["test/archive-notes/test/archive/", ".chulapa-archive .u-url"],
-    ["test/archive-notes/test/archive-undated/", ".chulapa-archive .u-url"],
-    ["test/indexcategory/", ".chulapa-indexcard .u-url"],
+    ["test/archive-notes/test/archive/", ".chulapa-archive .p-name .u-url"],
+    ["test/archive-notes/test/archive-undated/", ".chulapa-archive .p-name .u-url"],
+    ["test/indexcategory/", ".chulapa-indexcard .p-name .u-url"],
     ["test/categories/", ".chulapa-cloud-entry h3 a"],
     ["test/tags/", ".chulapa-cloud-entry h3 a"],
   ]) {

@@ -44,10 +44,13 @@ chulapa_citable: true
       {%- unless layout.chulapa_microformats == false %}
       {% include snippets/microformats-url.html %}
       {%- unless microformats_feed %}
-      {% include snippets/entry-microformats.html %}
+      {%- capture entry_microformats %}{% include snippets/entry-microformats.html indent='      ' %}{% endcapture %}
+      {%- if entry_microformats != '' %}
+      {{ entry_microformats }}
+      {%- endif %}
       {%- endunless %}
       {%- unless page.show_author %}
-      {% include snippets/author-microformats.html author=page.author %}
+      {% include snippets/author-microformats.html author=page.author indent='      ' %}
       {%- endunless %}
       {%- endunless %}
       {%- if page_header != empty %}

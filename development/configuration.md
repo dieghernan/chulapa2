@@ -282,6 +282,8 @@ rendering fails.
 Default and landing pages expose their title, canonical URL, article body,
 available dates, photo and author as an `h-entry`. The archive, index and
 tag or category clouds use `h-feed` with the listed documents as entries.
+Each entry names its document's author, or the site author, so parsers do
+not credit a guest post to the feed author.
 Custom list layouts can set `chulapa_microformats_feed: true` in layout front
 matter. A paginated blog built with the minimal layout can keep its own
 `h-feed` wrapper and the `snippets/microformats-url.html` include as in Chulapa.

@@ -193,7 +193,7 @@ const landingTargets = {
 };
 // Index cards stay on the body surface.
 const cardTargets = {
-  "indexcard-title": (page) => page.locator(".chulapa-indexcard .u-url").first(),
+  "indexcard-title": (page) => page.locator(".chulapa-indexcard .p-name .u-url").first(),
   "indexcard-summary": (page) => page.locator(".chulapa-indexcard .p-summary").first(),
   "indexcard-date": (page) => page.locator(".chulapa-indexcard time").first(),
   "indexcard-category": (page) => page.locator(".chulapa-indexcard a.badge.theme-secondary").first(),
@@ -203,7 +203,7 @@ const cardTargets = {
 const archiveTargets = {
   "archive-year": (page) => page.getByRole("navigation", { name: "Years" }).getByRole("link").first(),
   "archive-year-count": (page) => page.locator("#years .badge").first(),
-  "archive-title": (page) => page.locator(".chulapa-simplelist .u-url").first(),
+  "archive-title": (page) => page.locator(".chulapa-simplelist .p-name .u-url").first(),
   "archive-date": (page) => page.locator(".chulapa-simplelist time").first(),
   "archive-collection": (page) => page.locator(".chulapa-simplelist .badge").first(),
   "archive-top": (page) => page.getByRole("link", { name: "Back to the years" }).first(),
