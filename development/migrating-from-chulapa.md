@@ -244,8 +244,10 @@ declare a more specific trail, even when the layout hides breadcrumbs.
 The graph keeps chulapa's identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
-image by the same fragments as before. chulapa2 no longer adds `author` to
-pages other than posts.
+image by the same fragments as before. A post author set in the front
+matter is the exception: chulapa2 identifies it on the post's URL, while
+chulapa used the author's own URL or first profile link. chulapa2 no longer
+adds `author` to pages other than posts.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
