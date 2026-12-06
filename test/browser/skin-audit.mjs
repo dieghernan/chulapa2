@@ -3,6 +3,8 @@ import { expect } from "@playwright/test";
 import { readContrasts } from "./contrast.mjs";
 
 export const topHatContrast = JSON.parse(readFileSync(new URL("./tophat-contrast.json", import.meta.url)));
+// Bootswatch and Universal skins keep Chulapa's filled button labels.
+const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contrast.json", import.meta.url)));
 // Skeeblu's explicit footer colors, kept from the original skin.
 const skeebluFooterContrast = {
   "normal/footer-copy/text": 2.38,
@@ -14,7 +16,9 @@ const skeebluFooterContrast = {
 
 // The contrast exceptions recorded for a skin's own colors.
 export function recordedExceptions(skin) {
-  return { ...topHatContrast[skin], ...(skin === "skeeblu" ? skeebluFooterContrast : {}) };
+  return {
+    ...topHatContrast[skin], ...thirdPartyContrast[skin], ...(skin === "skeeblu" ? skeebluFooterContrast : {}),
+  };
 }
 
 // The header project link is a solid primary button, the previous and next

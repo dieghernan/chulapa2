@@ -265,6 +265,17 @@ Deeply retains its original white primary and danger button labels in dark
 mode and white text on themed table rows. Some of those pairs are below
 4.5:1.
 
+### Bootswatch and Universal
+
+`journal` and `united` adapt Bootswatch 4.6.2 as Chulapa bundled them, and
+`universal` adapts Chulapa's take on Bootstrapious' Universal. They keep the
+palette, typography and filled button labels of Chulapa's build, with the
+Bootswatch MIT notice in the generated CSS. Links, navigation and inline code
+that measured below 4.5:1 take a readable color of the same hue: Chulapa's
+outline labels in United and Universal, Bootswatch's 70% black navbar links
+in Journal, and black navbar text on United's orange, as in Wandoo. The
+automatic alternate variant is generated.
+
 See the [test guide](../test/README.md#skin-checks) for the contrast suite
 and the skin gallery.
 

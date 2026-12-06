@@ -1,0 +1,46 @@
+{
+  "journal": {
+    "normal/solid-primary/text": 3.14,
+    "normal/solid-success/text": 2.78,
+    "normal/solid-danger/text": 2.74,
+    "hover/solid-primary/text": 3.61,
+    "hover/solid-success/text": 3.09,
+    "hover/solid-danger/text": 3.14,
+    "focus/solid-primary/text": 3.14,
+    "focus/solid-success/text": 2.78,
+    "focus/solid-danger/text": 2.74,
+    "active/solid-primary/text": 3.61,
+    "active/solid-success/text": 3.09,
+    "active/solid-danger/text": 3.14
+  },
+  "united": {
+    "normal/solid-primary/text": 3.65,
+    "normal/solid-secondary/text": 2.38,
+    "normal/solid-success/text": 2.69,
+    "normal/solid-warning/text": 1.82,
+    "normal/solid-info/text": 2.9,
+    "hover/solid-primary/text": 4.2,
+    "hover/solid-secondary/text": 2.74,
+    "hover/solid-success/text": 3.06,
+    "hover/solid-warning/text": 2.11,
+    "hover/solid-info/text": 3.24,
+    "focus/solid-primary/text": 3.65,
+    "focus/solid-secondary/text": 2.38,
+    "focus/solid-success/text": 2.69,
+    "focus/solid-warning/text": 1.82,
+    "focus/solid-info/text": 2.9,
+    "active/solid-primary/text": 4.2,
+    "active/solid-secondary/text": 2.74,
+    "active/solid-success/text": 3.06,
+    "active/solid-warning/text": 2.11,
+    "active/solid-info/text": 3.24
+  },
+  "universal": {
+    "normal/solid-primary/text": 3.99,
+    "normal/solid-info/text": 3.04,
+    "hover/solid-info/text": 3.39,
+    "focus/solid-primary/text": 3.99,
+    "focus/solid-info/text": 3.04,
+    "active/solid-info/text": 3.39
+  }
+}

@@ -1,0 +1,61 @@
+/*!
+ * Bootswatch Journal 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #222;
+--bs-heading-font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
+--bs-heading-font-weight: 700;
+--bs-heading-line-height: 1.1;
+--bs-primary-base: #eb6864;
+--bs-secondary-base: #aaa;
+--bs-success-base: #22b24c;
+--bs-info-base: #336699;
+--bs-warning-base: #f5e625;
+--bs-danger-base: #f57a00;
+/* Chulapa's readable link color for the white body and footer. */
+--bs-link-color: #b33935;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,white' %}
+
+/* Bootswatch's light navbar: 70% black links, black hover and active. */
+--chulapa-skin-nav-bg: #fff;
+--chulapa-skin-nav-fg: rgb(0 0 0 / 0.7);
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #ccc;
+--chulapa-skin-nav-hover-bg: #f2f2f2;
+--chulapa-footer-color: #000;
+--chulapa-footer-link-color: #b33935;
+--chulapa-footer-link-hover-color: color-mix(in srgb, #b33935 80%, #000);
+--chulapa-hero-color: #000;
+{% include skins/navbar.css hover_background=true %}
+
+& :where(.chulapa-navbar) {
+  font-family: var(--bs-heading-font-family);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+& :where(.chulapa-navbar .navbar-brand) {
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-footer) {
+  border-top: 1px solid #000;
+}
+
+& :where(.chulapa-hero, .chulapa-hero h1) {
+  font-family: var(--bs-heading-font-family);
+}
+
+& :where(.btn) {
+  font-family: var(--bs-heading-font-family);
+  font-weight: 700;
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,success:#ffffff,danger:#ffffff' outlines='primary:#bc5350,secondary:#6e6e6e,success:#1a8639,warning:#7a7312,danger:#b85c00' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

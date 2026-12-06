@@ -161,10 +161,11 @@ are configuration, not classes, and keep their names.
 
 ## Unsupported Chulapa skins
 
-chulapa2 bundles the 16 skins by dieghernan and the 12 TopHat skins. A
-`skin` name outside the catalog adds no skin declarations, and the
-generated stylesheet, `main.css`, has a comment naming it. Rebuild these
-Chulapa skins from their palette with the Auto Themer:
+chulapa2 bundles the 16 skins by dieghernan, the 12 TopHat skins, and
+Journal, United and Universal. A `skin` name outside the catalog adds no
+skin declarations, and the generated stylesheet, `main.css`, has a comment
+naming it. Rebuild these Chulapa skins from their palette with the Auto
+Themer:
 
 ```yaml
 chulapa-skin:
@@ -179,7 +180,6 @@ chulapa-skin:
 | `cyborg` | `#2a9fd6` | `bg-body: "#060606"` |
 | `darkly` | `#375a7f` | `bg-body: "#222"` |
 | `flatly` | `#2c3e50` | |
-| `journal` | `#eb6864` | |
 | `litera` | `#4582ec` | |
 | `lux` | `#1a1a1a` | |
 | `materia` | `#2196f3` | |
@@ -188,14 +188,11 @@ chulapa-skin:
 | `sketchy` | `#333` | |
 | `slate` | `#3a3f44` | `bg-body: "#272b30"` |
 | `solar` | `#b58900` | `bg-body: "#002b36"` |
-| `united` | `#e95420` | |
-| `universal` | `#986dbd` | |
 | `yeti` | `#008cba` | |
 
-The primaries come from the Bootswatch 4.6 variables and the Bootstrapious
-wrapper bundled with Chulapa. Dark themes also need a readable `fg-body`
-for their background. Bootswatch's typography and component styles are
-not reproduced. For `none`, omit `skin`. For `dark-bg`, set
+The primaries come from the Bootswatch 4.6 variables. Dark themes also
+need a readable `fg-body` for their background. Bootswatch's typography
+and component styles are not reproduced. For `none`, omit `skin`. For `dark-bg`, set
 `bg-body: "#000"`, `fg-body: "#fff"` and `code-color: "#e9468e"`.
 
 ## Contrast rules for maintainer-authored skins

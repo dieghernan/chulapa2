@@ -1,0 +1,70 @@
+/*! Universal, adapted from Bootstrapious as in Chulapa. */
+color-scheme: light;
+--bs-fg-body: #212529;
+--bs-body-font-family: Roboto, system-ui, sans-serif;
+--bs-heading-font-family: Roboto, system-ui, sans-serif;
+--bs-heading-font-weight: 700;
+--bs-font-mono: "Roboto Mono", ui-monospace, monospace;
+--bs-primary-base: #986dbd;
+--bs-secondary-base: #6c757d;
+--bs-success-base: #97bf13;
+--bs-info-base: #17a2b8;
+--bs-warning-base: #ffc107;
+--bs-danger-base: #dc3545;
+/* The purple measures 3.99:1 on white. Links take Chulapa's readable
+   outline label of the same hue and its darker hover. */
+--bs-link-color: #8962aa;
+--bs-link-hover-color: #724599;
+/* Chulapa colored inline code in the success green, 2.15:1 on white. The
+   light mode takes its readable outline label. */
+--bs-code-color: light-dark(#627c0c, #97bf13);
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,black,black,white,white' %}
+
+/* Chulapa's white navbar used 50% gray links, below 4.5:1. They take the
+   lightest readable gray, with the original hover and a readable active
+   purple. */
+--chulapa-skin-nav-bg: #fff;
+--chulapa-skin-nav-fg: #767676;
+--chulapa-skin-nav-hover: #404040;
+--chulapa-skin-nav-active: #8962aa;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-brand-hover: #8962aa;
+--chulapa-skin-nav-disabled: #ccc;
+--chulapa-footer-bg: #333;
+--chulapa-footer-color: #ccc;
+--chulapa-footer-link-color: #ebebeb;
+--chulapa-footer-link-hover-color: #c6c6c6;
+--chulapa-hero-bg: var(--bs-primary-base);
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-navbar :is(.navbar-brand, .nav-link)) {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-navbar .nav-link) {
+  text-decoration: underline;
+}
+
+& :where(th, .btn, .chulapa-subtitle, .breadcrumb, #markdown-toc, .chulapa-sidetoc) {
+  text-transform: uppercase;
+}
+
+& :where(.chulapa-header) {
+  text-align: center;
+}
+
+& :where(a:not([class]):is(:hover, :focus-visible)) {
+  text-decoration: underline;
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,info:#ffffff,danger:#ffffff' outlines='primary:#8962aa,success:#627c0c,info:#117a8a,warning:#8c6a04' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

@@ -25,6 +25,7 @@ const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
 const footerBackgrounds = {
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
+  universal: "rgb(51, 51, 51)",
 };
 // The previews embed YouTube and Spotify players and map tiles; keep the audits offline.
 const offline = (page) => page.route(/(youtube-nocookie|spotify)\.com|tile\.openstreetmap\.org/, (route) => route.abort());

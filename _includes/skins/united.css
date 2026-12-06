@@ -1,0 +1,37 @@
+/*!
+ * Bootswatch United 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #333;
+--bs-body-font-family: Ubuntu, system-ui, sans-serif;
+--bs-heading-font-family: Ubuntu, system-ui, sans-serif;
+--bs-primary-base: #e95420;
+--bs-secondary-base: #aea79f;
+--bs-success-base: #38b44a;
+--bs-info-base: #20a6bb;
+--bs-warning-base: #efb73e;
+--bs-danger-base: #db372b;
+/* United's orange measures 3.65:1 as text on white. Links take Chulapa's
+   readable outline label of the same hue. */
+--bs-link-color: #c6471b;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,white,white,white' %}
+
+/* Chulapa drew the navbar in the primary with a white brand and light
+   links, both below 4.5:1. The foreground follows the primary contrast
+   label, as in Wandoo. */
+--chulapa-skin-nav-bg: var(--bs-primary-base);
+--chulapa-skin-nav-fg: var(--bs-primary-contrast);
+--chulapa-skin-nav-active: var(--bs-primary-contrast);
+--chulapa-skin-nav-disabled: color-mix(in srgb, var(--bs-primary-contrast) 40%, var(--chulapa-skin-nav-bg));
+--chulapa-footer-color: #351307;
+--chulapa-footer-link-color: #170803;
+--chulapa-footer-link-hover-color: #361308;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='primary:#c6471b,secondary:#7a756f,success:#277e34,info:#187c8c,warning:#8f6e25' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}
