@@ -36,6 +36,10 @@ footer:
     - label: Email
       url: fixture@example.com
       icon: fas fa-envelope
+    # A site-owned icon class renders without Font Awesome (#145).
+    - label: Site icon
+      url: /about/
+      icon: chulapa2-site-icon
   copyright: "Fixture &copy; <strong>Chulapa</strong>"
 
 chulapa-skin:

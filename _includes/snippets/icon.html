@@ -1,35 +1,48 @@
 {%- comment -%}
   Bootstrap Icons work by default. Font Awesome Free and hosted Kits are opt-in.
-  Missing icons show their label when the caller does not already show it.
+  Other classes belong to the site's own icon set and render as given.
+  Font Awesome icons that cannot render show their label when the caller does
+  not already show it.
 {%- endcomment -%}
 {%- assign icon_class = include.icon | strip -%}
 {%- assign icon_tokens = icon_class | split: ' ' -%}
 {%- assign icon_font_awesome = false -%}
+{%- assign icon_renders = true -%}
 {%- unless icon_class == empty or icon_tokens contains 'bi' -%}
-  {%- include snippets/font-awesome-options.html -%}
-  {%- if fa_release != empty or fa_kit_code != empty -%}
-    {%- assign icon_families = 'fa,fas,far,fab,fa-solid,fa-regular,fa-brands,fa-classic' | split: ',' -%}
-    {%- assign kit_icon_families = 'fal,fat,fad,fak' | split: ',' -%}
-    {%- for token in icon_tokens -%}
-      {%- assign icon_prefix = token | slice: 0, 3 -%}
-      {%- if icon_families contains token -%}
-        {%- assign icon_font_awesome = true -%}
-        {%- break -%}
-      {%- elsif fa_kit_code != empty -%}
-        {%- if icon_prefix == 'fa-' or kit_icon_families contains token -%}
-          {%- assign icon_font_awesome = true -%}
+  {%- assign icon_families = 'fa,fas,far,fab,fa-solid,fa-regular,fa-brands,fa-classic' | split: ',' -%}
+  {%- assign kit_icon_families = 'fal,fat,fad,fak' | split: ',' -%}
+  {%- for token in icon_tokens -%}
+    {%- assign icon_prefix = token | slice: 0, 3 -%}
+    {%- if icon_prefix == 'fa-' or icon_families contains token or kit_icon_families contains token -%}
+      {%- assign icon_font_awesome = true -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if icon_font_awesome -%}
+    {%- assign icon_renders = false -%}
+    {%- include snippets/font-awesome-options.html -%}
+    {%- if fa_kit_code != empty -%}
+      {%- assign icon_renders = true -%}
+    {%- elsif fa_release != empty -%}
+      {%- for token in icon_tokens -%}
+        {%- if icon_families contains token -%}
+          {%- assign icon_renders = true -%}
           {%- break -%}
         {%- endif -%}
-      {%- endif -%}
-    {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endunless -%}
 {%- if icon_class == empty -%}
   {%- unless include.label_shown -%}{{ include.label | escape }}{%- endunless -%}
-{%- elsif icon_tokens contains 'bi' or icon_font_awesome -%}
+{%- elsif icon_renders -%}
   <i class="{{ icon_class | escape }}{% if include.class %} {{ include.class | escape }}{% endif %}" aria-hidden="true"></i>
 {%- else -%}
+  {%- if fa_release != empty -%}
+  <!-- Icon "{{ icon_class | escape }}" needs a Font Awesome Kit, because it is not in Font Awesome Free. -->
+  {%- else -%}
   <!-- Icon "{{ icon_class | escape }}" needs Font Awesome, which is not enabled. -->
+  {%- endif -%}
   {%- if include.label_shown -%}
   <span data-chulapa-missing-icon="{{ icon_class | escape }}" hidden></span>
   {%- else -%}

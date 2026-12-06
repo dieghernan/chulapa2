@@ -158,6 +158,8 @@ test("loads a Font Awesome Kit instead of Free and renders Pro and custom icon c
     [author.getByRole("link", { name: "Twitter" }), ".fab.fa-twitter"],
     [footer.getByRole("link", { name: "Pro bell" }), ".fa-sharp.fa-light.fa-bell"],
     [footer.getByRole("link", { name: "Custom mark" }), ".fa-kit.fa-site-mark"],
+    // A site-owned class renders as given, although a Kit is set (#145).
+    [footer.getByRole("link", { name: "Site icon" }), ".chulapa2-site-icon"],
   ]) {
     await expect(link.locator(icon)).toHaveAttribute("aria-hidden", "true");
     await expect(link.locator("[data-chulapa-missing-icon]")).toHaveCount(0);

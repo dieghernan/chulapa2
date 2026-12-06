@@ -373,6 +373,10 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   await expect(footer.getByRole("link", { name: "Fixture home" }).locator(".bi-house-door")).toBeVisible();
   await expect(footer.getByRole("link", { name: "Email" }).locator("[data-chulapa-missing-icon]"))
     .toHaveText("Email");
+  // A site-owned icon class renders as given, without Font Awesome (#145).
+  const siteIcon = footer.getByRole("link", { name: "Site icon" });
+  await expect(siteIcon.locator("i.chulapa2-site-icon")).toHaveAttribute("aria-hidden", "true");
+  await expect(siteIcon.locator("[data-chulapa-missing-icon]")).toHaveCount(0);
   await expect(footer.getByRole("link", { name: "Email" })).toHaveCSS("text-decoration-line", "underline");
   const navbarBackground = () => navbar.evaluate((nav) => getComputedStyle(nav).backgroundColor);
   await expect(footer).toHaveCSS("background-color", "rgb(13, 17, 23)");
