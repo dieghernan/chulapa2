@@ -35,7 +35,7 @@
 {% include components/headers.html indent='      ' %}
     {%- endif %}
     {%- if metadata_page_path == '/' and layout.header_in_content != true %}
-      {% include snippets/author-microformats.html %}
+      {% include snippets/author-microformats.html indent='      ' %}
     {%- endif %}
     {%- endcapture %}
     {%- comment %}
