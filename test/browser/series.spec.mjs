@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
 import { readContrast } from "./contrast.mjs";
+import { markerTransform } from "./disclosure.mjs";
 
 // Buttons animate their color when the color mode changes; read the final one.
 test.use({ reducedMotion: "reduce" });
@@ -64,7 +65,7 @@ test("shows a page's position in each of its series", async ({ page }) => {
   await walk.locator("summary").focus();
   await page.keyboard.press("Enter");
   // The chevron turns to point down at the open index.
-  await expect(walk.locator(".chulapa-disclosure-marker")).toHaveCSS("transform", "matrix(0, 1, -1, 0, 0, 0)");
+  await expect.poll(() => markerTransform(walk.locator("summary"))).toBe("matrix(0, 1, -1, 0, 0, 0)");
   await expect(index.locator("li")).toHaveText(["Start at the Plaza Mayor", "walk middle", "A detour through La Latina", "End at San Miguel"]);
   await expect(index.locator('[aria-current="page"]')).toHaveText("Start at the Plaza Mayor");
 
