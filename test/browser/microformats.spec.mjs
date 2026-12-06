@@ -28,3 +28,20 @@ test("groups entries in collection and blog feeds without adding an undated date
   await page.goto("test/blog/");
   await expect(page.locator(".h-feed .h-entry")).toHaveCount(2);
 });
+
+test("names the author of each listed entry (#144)", async ({ page }) => {
+  for (const url of ["test/snippets/indexcards/", "test/snippets/simplelist/", "test/tags/"]) {
+    await page.goto(url);
+    const entries = page.locator(".h-entry:not(main)");
+    expect(await entries.count(), url).toBeGreaterThan(1);
+    // One hidden author per entry: the guest post's own, the site author elsewhere.
+    const authors = await entries.evaluateAll((items) => items.map((item) => {
+      const cards = item.querySelectorAll(".p-author.h-card");
+      return [item.querySelector(".p-name a")?.textContent.trim(), cards.length, cards[0]?.querySelector(".p-name").textContent, cards[0]?.hidden];
+    }));
+    for (const [title, count, name, hidden] of authors) {
+      expect([count, name, hidden], `${url} ${title}`).toEqual([1, title === "Lunch at San Miguel" ? "Guest Author" : "Fixture Author", true]);
+    }
+    expect(authors.some(([title]) => title === "Lunch at San Miguel"), url).toBe(true);
+  }
+});

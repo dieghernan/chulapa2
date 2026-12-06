@@ -35,7 +35,7 @@ test("groups every dated document by year and month, as chulapa's archive", asyn
     expect(image.width).toBeLessThanOrEqual(120);
     expect(Math.round(image.height)).toBe(64);
     expect(image.y + image.height).toBeLessThanOrEqual(row.y + row.height + 1);
-    for (const target of [year, first.locator(".u-url"), first.locator("time")]) {
+    for (const target of [year, first.locator(".p-name .u-url"), first.locator("time")]) {
       expect((await readContrast(target)).text).toBeGreaterThanOrEqual(4.5);
     }
     await expect(section.getByRole("link", { name: "Back to the years" })).toHaveAttribute("href", "#years");
@@ -58,7 +58,7 @@ test("lists undated documents in chulapa's NA group with include_missdates", asy
 test("shows a sorted, limited collection index as chulapa's indexcategory", async ({ page }) => {
   await page.goto("test/indexcategory/");
   // index_sort: title, ascending as Liquid sorts the raw titles, and index_items: 3.
-  await expect(page.locator(".chulapa-indexcard .u-url")).toHaveText([
+  await expect(page.locator(".chulapa-indexcard .p-name .u-url")).toHaveText([
     "Tapas near the markets",
     "A guide to Madrid’s covered markets",
     /^A long title for the newest post/,
