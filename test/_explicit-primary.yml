@@ -1,5 +1,5 @@
 chulapa-skin:
   highlight: default
-  skin: flatly          # Not bundled: adds no skin declarations
+  skin: custom-legacy   # Not bundled: adds no skin declarations
   autothemer: false
   use-dual-mode: true
