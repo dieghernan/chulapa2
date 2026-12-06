@@ -97,7 +97,8 @@ test("keeps a single primary configuration fixed even with a stored dark prefere
   await expect(page.locator("html")).toHaveCSS("--auto-themer-primary", "#285d70");
   const stylesheet = await page.request.get("test/primary/assets/css/main.css");
   expect(stylesheet.ok()).toBeTruthy();
-  expect(await stylesheet.text()).not.toContain('data-bs-theme="dark"');
+  // Dart Sass drops the attribute quotes.
+  expect(await stylesheet.text()).not.toMatch(/data-bs-theme="?dark/);
 });
 
 test("applies an explicit primary without generating a palette", async ({ page }) => {
