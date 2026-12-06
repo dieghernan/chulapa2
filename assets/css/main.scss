@@ -1,0 +1,14 @@
+---
+# chulapa2's stylesheet, published at chulapa's assets/css/main.css path. It
+# renders Liquid but takes no layout, even when a site's front matter
+# defaults give every page one, as chulapa's starter sites do. The parts are
+# plain CSS under _includes/css, in cascade order; custom.css loads after it.
+# Dart Sass formats the result with the site's sass.style.
+layout: null
+---
+{% include css/brand.css %}
+{%- if site['chulapa-skin'] or site['chulapa-skin-dark'] %}
+{% include css/auto-themer.css %}
+{%- endif %}
+{% include css/highlighter.css %}
+{% include css/layout.css %}

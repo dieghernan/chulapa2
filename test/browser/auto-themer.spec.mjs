@@ -377,7 +377,8 @@ test("loads configured fonts, colors and component overrides across both modes",
   expect((await readContrast(button)).focus).toBeGreaterThanOrEqual(3);
   expect((await readContrast(button)).text).toBeGreaterThanOrEqual(4.5);
   const stylesheet = await page.request.get("test/tokens/assets/css/main.css");
-  expect(await stylesheet.text()).not.toMatch(/white; color: red|var\(--missing|\.invalid, body|1px2px/);
+  // Dart Sass breaks declarations and selector lists onto their own lines.
+  expect(await stylesheet.text()).not.toMatch(/white;\s*color: red|var\(--missing|\.invalid,\s*body|1px2px/);
 
   await colorMode(page).choose("dark");
   await expect(body).toHaveCSS("font-family", /^"IBM Plex Mono"/);

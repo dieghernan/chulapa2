@@ -181,3 +181,9 @@ defaults:
       breadcrumb_list:
         - label: Blog
           url: /blog/
+
+# Dart Sass formats the theme stylesheet, assets/css/main.css. Sites can set
+# style: compressed for smaller CSS without comments.
+sass:
+  style: expanded
+  sourcemap: never
