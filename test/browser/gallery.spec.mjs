@@ -183,6 +183,32 @@ test("keeps a zero-interval carousel manual after closing PhotoSwipe", async ({ 
   await expect(carousel).toHaveAttribute("data-requested-slide", "1");
 });
 
+test("centers the first image and steps through every image (#131)", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("test/snippets/gallery/");
+  const carousel = page.getByRole("region", { name: "Manual gallery" });
+  const offset = (index) => carousel.evaluate((element, index) => {
+    const viewport = element.querySelector(".carousel-inner").getBoundingClientRect();
+    const item = element.querySelectorAll(".carousel-item")[index].getBoundingClientRect();
+    return Math.abs(item.left + item.width / 2 - viewport.left - viewport.width / 2);
+  }, index);
+  // The first image is narrow, so without padded ends
+  // Bootstrap took it for the second one and "next" skipped an image.
+  await carousel.scrollIntoViewIfNeeded();
+  await expect.poll(() => offset(0)).toBeLessThan(2);
+
+  const active = carousel.locator(".carousel-item.active");
+  for (const label of ["Image 2 of 3", "Image 3 of 3"]) {
+    await carousel.getByRole("button", { name: "Next image" }).click();
+    await expect(active).toHaveAttribute("aria-label", label);
+  }
+  await expect.poll(() => offset(2)).toBeLessThan(2);
+  for (const label of ["Image 2 of 3", "Image 1 of 3"]) {
+    await carousel.getByRole("button", { name: "Previous image" }).click();
+    await expect(active).toHaveAttribute("aria-label", label);
+  }
+});
+
 test("keeps opted-in images linked without JavaScript and omits the viewer on other pages", async ({ browser, page }) => {
   await page.goto("test/article/es/");
   await expect(page.locator('script[src$="/assets/js/chulapa_photoswipe.js"]')).toHaveCount(0);

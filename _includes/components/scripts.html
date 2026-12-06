@@ -4,7 +4,7 @@
     {%- if include.theme %}
     <script type="module" src="{{ '/assets/js/navbar.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains 'data-bs-ends="stop"' %}
+    {%- if content contains 'data-bs-ends="stop"' or content contains 'chulapa-carousel' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains 'data-photoswipe-gallery="' %}
