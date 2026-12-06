@@ -35,7 +35,9 @@
           {%- for project in header_projects %}
           {%- if project.url and project.label %}
           <a class="btn btn-outline btn-lg chulapa-btn-project" href="{{ project.url | absolute_url | escape_once }}">
+            {%- if project.icon %}
             {% include snippets/icon.html icon=project.icon class="me-1" label_shown=true %}
+            {%- endif %}
             {{ project.label | escape }}
           </a>
           {%- endif %}
@@ -47,7 +49,9 @@
           {%- if project.url and project.label %}
           <li>
             <a class="btn btn-solid theme-primary btn-sm" href="{{ project.url | absolute_url | escape_once }}">
+              {%- if project.icon %}
               {% include snippets/icon.html icon=project.icon class="me-1" label_shown=true %}
+              {%- endif %}
               {{ project.label | escape }}
             </a>
           </li>

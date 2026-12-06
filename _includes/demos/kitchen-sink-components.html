@@ -1,7 +1,7 @@
 <h{{ include.heading_level }} class="mt-4" id="sink-accordion-title">Accordion</h{{ include.heading_level }}>
 <div class="accordion">
-  {% assign steps = 'Source,Build,Publish' | split: ',' %}
-  {% for step in steps %}
+  {%- assign steps = 'Source,Build,Publish' | split: ',' %}
+  {%- for step in steps %}
   <details class="accordion-item" name="sink-accordion"{% if forloop.first %} open{% endif %}>
     <summary class="accordion-header">
       {{ step }} details
@@ -13,7 +13,7 @@
     </summary>
     <div class="accordion-body">Review the {{ step | downcase }} settings for this example.</div>
   </details>
-  {% endfor %}
+  {%- endfor %}
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-alerts-title">Alerts</h{{ include.heading_level }}>
@@ -58,21 +58,21 @@
 <h{{ include.heading_level }} class="mt-4" id="sink-carousel-title">Carousel</h{{ include.heading_level }}>
 <div class="carousel slide" id="sink-carousel" aria-label="Illustrated landscapes">
   <div class="carousel-inner">
-    {% assign landscapes = 'harbor,dunes,forest' | split: ',' %}
-    {% for landscape in landscapes %}
+    {%- assign landscapes = 'harbor,dunes,forest' | split: ',' %}
+    {%- for landscape in landscapes %}
     <div class="carousel-item{% if forloop.first %} active{% endif %}">
-      {% assign image = landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' %}
+      {%- assign image = landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' %}
       <img class="d-block w-100 rounded" src="{{ image | absolute_url }}" width="800" height="400"
            loading="lazy" alt="Illustrated {{ landscape }}">
     </div>
-    {% endfor %}
+    {%- endfor %}
   </div>
   <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
     <div class="carousel-indicators">
-      {% for landscape in landscapes %}
+      {%- for landscape in landscapes %}
       <button type="button" data-bs-target="#sink-carousel" data-bs-slide-to="{{ forloop.index0 }}"
               {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}"></button>
-      {% endfor %}
+      {%- endfor %}
     </div>
     <button type="button" class="btn-outline theme-primary btn-sm" data-bs-target="#sink-carousel" data-bs-slide="prev">Previous slide</button>
     <button type="button" class="btn-outline theme-primary btn-sm" data-bs-target="#sink-carousel" data-bs-slide="next">Next slide</button>
@@ -81,9 +81,9 @@
 
 <h{{ include.heading_level }} class="mt-4" id="sink-menus-title">Menus</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-2">
-  {% assign placements = 'bottom-start,top-start,left-start,right-start' | split: ',' %}
-  {% assign directions = 'Below,Above,Start,End' | split: ',' %}
-  {% for placement in placements %}
+  {%- assign placements = 'bottom-start,top-start,left-start,right-start' | split: ',' %}
+  {%- assign directions = 'Below,Above,Start,End' | split: ',' %}
+  {%- for placement in placements %}
   <div class="position-relative">
     <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu"
             data-bs-placement="{{ placement }}" aria-expanded="false">Menu {{ directions[forloop.index0] }}</button>
@@ -95,7 +95,7 @@
       <a class="menu-item" href="#palette">Palette</a>
     </div>
   </div>
-  {% endfor %}
+  {%- endfor %}
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-navigation-and-tabs-title">Navigation and tabs</h{{ include.heading_level }}>
@@ -116,8 +116,8 @@
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-pagination">Pagination</h{{ include.heading_level }}>
-{% assign pager_sizes = 'sm,default,lg' | split: ',' %}
-{% for size in pager_sizes %}
+{%- assign pager_sizes = 'sm,default,lg' | split: ',' %}
+{%- for size in pager_sizes %}
 <nav aria-label="{{ size | capitalize }} example pagination">
   <ul class="pagination{% unless size == 'default' %} pagination-{{ size }}{% endunless %} flex-wrap">
     <li class="page-item disabled"><span class="page-link">Previous</span></li>
@@ -126,32 +126,32 @@
     <li class="page-item"><a class="page-link" href="#forms">3</a></li>
   </ul>
 </nav>
-{% endfor %}
+{%- endfor %}
 
 <h{{ include.heading_level }} class="mt-4" id="sink-popovers-and-tooltips-title">Popovers and tooltips</h{{ include.heading_level }}>
-{% assign positions = 'top,right,bottom,left' | split: ',' %}
+{%- assign positions = 'top,right,bottom,left' | split: ',' %}
 <div class="d-flex flex-wrap gap-2 mb-3">
-  {% for position in positions %}
+  {%- for position in positions %}
   <button type="button" class="btn-solid theme-secondary" data-bs-toggle="popover" data-bs-placement="{{ position }}"
           data-bs-title="Build detail" data-bs-content="This panel is positioned beside its trigger.">Popover {{ position }}</button>
-  {% endfor %}
+  {%- endfor %}
 </div>
 <div class="d-flex flex-wrap gap-2">
-  {% for position in positions %}
+  {%- for position in positions %}
   <button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-placement="{{ position }}"
           data-bs-title="Shows the current build state.">Tooltip {{ position }}</button>
-  {% endfor %}
+  {%- endfor %}
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-progress-bars-title">Progress bars</h{{ include.heading_level }}>
-{% assign percentages = '25,50,75,100' | split: ',' %}
-{% assign colors = 'success,info,warning,danger' | split: ',' %}
-{% for value in percentages %}
+{%- assign percentages = '25,50,75,100' | split: ',' %}
+{%- assign colors = 'success,info,warning,danger' | split: ',' %}
+{%- for value in percentages %}
 <div class="progress mb-2" role="progressbar" aria-label="{{ colors[forloop.index0] | capitalize }} progress"
      aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100">
   <div class="progress-bar theme-{{ colors[forloop.index0] }} w-{{ value }}">{{ value }}%</div>
 </div>
-{% endfor %}
+{%- endfor %}
 <div class="progress-stacked">
   <div class="progress w-25" role="progressbar" aria-label="Queued" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar"></div>
@@ -163,27 +163,27 @@
 
 <h{{ include.heading_level }} class="mt-4" id="sink-scrollspy-title">Scrollspy</h{{ include.heading_level }}>
 <nav id="sink-scrollspy-nav" class="nav nav-pills flex-wrap" aria-label="Scrollspy sections">
-  {% for step in steps %}
+  {%- for step in steps %}
   <a class="nav-link{% if forloop.first %} active{% endif %}" href="#sink-scroll-{{ forloop.index }}">{{ step }}</a>
-  {% endfor %}
+  {%- endfor %}
 </nav>
 <div class="position-relative overflow-auto border rounded p-3 mt-2" style="height: 12rem"
      data-bs-spy="scroll" data-bs-target="#sink-scrollspy-nav" role="region" aria-label="Scrollable build stages" tabindex="0">
-  {% for step in steps %}
+  {%- for step in steps %}
   <div style="min-height: 10rem">
     <h{{ include.heading_level }} id="sink-scroll-{{ forloop.index }}" class="fs-md no_toc">{{ step }} stage</h{{ include.heading_level }}>
     <p>Scroll this panel to see the active section change in the links above.</p>
   </div>
-  {% endfor %}
+  {%- endfor %}
 </div>
 
 <h{{ include.heading_level }} class="mt-4" id="sink-spinners-title">Spinners</h{{ include.heading_level }}>
 <div class="d-flex flex-wrap gap-3" role="status">
-  {% assign spinner_colors = 'primary,secondary,success,warning,danger,info' | split: ',' %}
-  {% for color in spinner_colors %}
+  {%- assign spinner_colors = 'primary,secondary,success,warning,danger,info' | split: ',' %}
+  {%- for color in spinner_colors %}
   <span class="spinner-border fg-{{ color }}" aria-hidden="true"></span>
   <span class="spinner-grow fg-{{ color }}" aria-hidden="true"></span>
-  {% endfor %}
+  {%- endfor %}
   <span class="visually-hidden">Loading indicators</span>
 </div>
 

@@ -1,7 +1,8 @@
 {%- comment -%}
   A hidden p-author h-card for include.author, or the site author.
-  indent: the whitespace before the include, so the card's inner lines line
-  up with the surrounding markup.
+  It starts on a new line at indent, the whitespace of the surrounding
+  markup, and outputs nothing without an author name. Trim the whitespace
+  before the include tag, so an empty card leaves no blank line.
 {%- endcomment -%}
 {%- include snippets/author-identity.html author=include.author -%}
 {%- assign identity_avatar = identity_author.avatar | strip -%}
@@ -23,5 +24,5 @@
 {%- capture author_newline %}
 {% endcapture -%}
 {%- assign author_indented_newline = author_newline | append: include.indent -%}
-{{- author_microformats | strip | replace: author_newline, author_indented_newline -}}
+{{- author_indented_newline -}}{{- author_microformats | strip | replace: author_newline, author_indented_newline -}}
 {%- endif -%}

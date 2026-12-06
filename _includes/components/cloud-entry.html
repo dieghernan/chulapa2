@@ -13,7 +13,7 @@
 {%- assign entry_title = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
 <article class="chulapa-cloud-entry h-entry row g-3 mb-4">
     {%- comment -%} Name each entry's author, so parsers do not credit a guest post to the feed author. {%- endcomment %}
-    {% include snippets/author-microformats.html author=entry.author indent='    ' %}
+    {%- include snippets/author-microformats.html author=entry.author indent='    ' %}
     <div class="col">
       <h3 class="fs-md mb-1 p-name"><a class="u-url" href="{{ entry.url | absolute_url | escape }}">{{ entry_title }}</a></h3>
       {%- if entry.subtitle %}

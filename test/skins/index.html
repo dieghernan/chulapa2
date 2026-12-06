@@ -11,7 +11,7 @@ page for a skin, then switch skins from the selector above its content. The
 color mode control in the navigation bar keeps its choice across skins and
 pages.</p>
 {% capture skins %}{% include skins/catalog.html %}{% endcapture %}
-{% assign skin_rows = skins | newline_to_br | split: '<br />' %}
+{%- assign skin_rows = skins | newline_to_br | split: '<br />' %}
 <table class="table table-sm table-striped align-middle">
   <caption>Skins, their color mode and their pages</caption>
   <thead>
@@ -23,10 +23,10 @@ pages.</p>
     </tr>
   </thead>
   <tbody>
-  {% for row in skin_rows %}
-    {% assign fields = row | strip | split: '|' %}
-    {% assign name = fields[0] %}
-    {% if name %}
+  {%- for row in skin_rows %}
+    {%- assign fields = row | strip | split: '|' %}
+    {%- assign name = fields[0] %}
+    {%- if name %}
     <tr>
       <th scope="row">{{ name | escape }}</th>
       <td>{{ fields[1] | escape }}</td>
@@ -38,7 +38,7 @@ pages.</p>
         <a href="{{ name | escape }}/test/tags/">Tags</a>
       </td>
     </tr>
-    {% endif %}
-  {% endfor %}
+    {%- endif %}
+  {%- endfor %}
   </tbody>
 </table>

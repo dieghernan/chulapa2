@@ -7,5 +7,10 @@
   {%- capture markup_newline %}
 {% endcapture -%}
   {%- assign markup_indented_newline = markup_newline | append: include.prefix -%}
-  {{- include.prefix -}}{{- markup_fragment | replace: markup_newline, markup_indented_newline -}}
+  {%- comment -%} Blank lines stay empty, without the prefix. {%- endcomment -%}
+  {%- assign markup_indented_blank = markup_indented_newline | append: markup_newline -%}
+  {%- assign markup_blank = markup_newline | append: markup_newline -%}
+  {%- assign markup_fragment = markup_fragment | replace: markup_newline, markup_indented_newline -%}
+  {%- assign markup_fragment = markup_fragment | replace: markup_indented_blank, markup_blank | replace: markup_indented_blank, markup_blank -%}
+  {{- include.prefix -}}{{- markup_fragment -}}
 {%- endif -%}

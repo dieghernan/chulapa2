@@ -50,7 +50,7 @@ chulapa_citable: true
       {%- endif %}
       {%- endunless %}
       {%- unless page.show_author %}
-      {% include snippets/author-microformats.html author=page.author indent='      ' %}
+      {%- include snippets/author-microformats.html author=page.author indent='      ' %}
       {%- endunless %}
       {%- endunless %}
       {%- if page_header != empty %}

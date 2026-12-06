@@ -1,12 +1,35 @@
 {%- comment -%}
   The vendor include can substitute heading text into HTML, but does not
-  escape it for attributes. Read its link text and escape it here.
+  escape it for attributes. Read its link text and escape it here. It also
+  strips the whitespace around each heading, which joins a heading to the
+  line before it. Number the whitespace before each "<h", and restore it
+  afterwards.
 {%- endcomment -%}
+{%- assign heading_chunks = include.html | split: '<h' -%}
+{%- assign heading_breaks = '' | split: '' -%}
+{%- capture heading_html -%}
+  {%- for heading_chunk in heading_chunks -%}
+    {%- if forloop.last -%}{{- heading_chunk -}}{%- break -%}{%- endif -%}
+    {%- assign heading_chunk_text = heading_chunk | rstrip -%}
+    {%- assign heading_break_size = heading_chunk.size | minus: heading_chunk_text.size -%}
+    {{- heading_chunk_text -}}
+    {%- if heading_break_size > 0 -%}
+      {%- assign heading_break = heading_chunk | slice: heading_chunk_text.size, heading_break_size -%}
+      {%- assign heading_breaks = heading_breaks | push: heading_break -%}
+      <!--chulapa-heading-break-{{ heading_breaks.size }}-->
+    {%- endif -%}
+    <h
+  {%- endfor -%}
+{%- endcapture -%}
 {%- assign anchor_label_prefix = '<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to ' -%}
 {%- assign anchor_body = anchor_label_prefix | append: '%heading%</span>' -%}
 {%- capture anchored_html -%}
-  {%- include vendor/anchor_headings.html html=include.html headerAttrs='data-chulapa-heading-label' anchorClass='chulapa-heading-anchor' anchorBody=anchor_body -%}
+  {%- include vendor/anchor_headings.html html=heading_html headerAttrs='data-chulapa-heading-label' anchorClass='chulapa-heading-anchor' anchorBody=anchor_body -%}
 {%- endcapture -%}
+{%- for heading_break in heading_breaks -%}
+  {%- capture heading_break_marker %}<!--chulapa-heading-break-{{ forloop.index }}-->{% endcapture -%}
+  {%- assign anchored_html = anchored_html | replace_first: heading_break_marker, heading_break -%}
+{%- endfor -%}
 {%- assign heading_parts = anchored_html | split: ' data-chulapa-heading-label>' -%}
 {{- heading_parts.first -}}
 {%- assign anchor_start = 'class="chulapa-heading-anchor">' -%}
