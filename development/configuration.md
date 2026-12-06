@@ -235,7 +235,7 @@ Add these files to the site to extend every page built on `minimal`, such as
 | `_includes/custom/custom_head_before_css.html` | HTML | Inside `<head>`, before the stylesheets. | chulapa |
 | `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. | chulapa |
 | `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. | chulapa |
-| `_includes/custom/article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, at the end of the article, after the content and citation and before the footer components. | New |
+| `_includes/custom/custom_article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, at the end of the article, after the content and citation and before the footer components. | New |
 | `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. | chulapa |
 
 ## Page front matter

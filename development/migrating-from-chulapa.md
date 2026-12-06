@@ -157,8 +157,9 @@ These settings and front matter keys behave as in chulapa:
   `color.adjust()`. A plain `assets/css/custom.css` also works.
   If your site overrides `_layouts/default.html` only to add content to
   every article, such as support links, Webmentions or a comment embed,
-  move that content to the new `_includes/custom/article_footer.html` hook
-  and delete the override. The layout then keeps later theme fixes and
+  move that content to the new
+  `_includes/custom/custom_article_footer.html` hook and delete the
+  override. The layout then keeps later theme fixes and
   features such as the series panel.
 - The `snippets/video.html`, `snippets/youtube.html` and
   `snippets/spotify.html` includes. Video players now load as lazy iframes

@@ -33,8 +33,8 @@ chulapa_citable: true
 {%- assign footer_random = footer_random | strip -%}
 {%- capture page_content -%}{% include snippets/heading-permalinks.html html=content %}{%- endcapture -%}
 {%- comment -%} Public hook: a site adds content to every article without overriding this layout. {%- endcomment -%}
-{%- capture article_footer -%}{% include custom/article_footer.html %}{%- endcapture -%}
-{%- assign article_footer = article_footer | strip -%}
+{%- capture custom_article_footer -%}{% include custom/custom_article_footer.html %}{%- endcapture -%}
+{%- assign custom_article_footer = custom_article_footer | strip -%}
 {%- comment -%} The landingpage layout sets chulapa_landing; Jekyll merges a child layout's front matter into this one's. {%- endcomment -%}
 {%- assign microformats_feed = false -%}
 {%- if layout.chulapa_collection_list or layout.chulapa_microformats_feed == true -%}
@@ -83,8 +83,8 @@ chulapa_citable: true
             {%- if page.citation %}
             {% include components/citation.html %}
             {%- endif %}
-            {%- if article_footer != '' %}
-            {{ article_footer }}
+            {%- if custom_article_footer != '' %}
+            {{ custom_article_footer }}
             {%- endif %}
           </article>
           {%- if page_sidetoc contains '<li' %}
