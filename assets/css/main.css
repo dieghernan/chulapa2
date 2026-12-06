@@ -830,10 +830,6 @@ body {
   min-inline-size: 0;
 }
 
-.chulapa-indexcard .card-body {
-  gap: var(--bs-spacer-2);
-}
-
 .chulapa-indexcard .u-url:not(:hover, :focus-visible) {
   color: inherit;
   text-decoration: none;
@@ -857,11 +853,6 @@ body {
 .chulapa-simplelist .u-url:is(:hover, :focus-visible) {
   color: var(--bs-link-hover-color);
   text-decoration: underline;
-}
-
-.chulapa-simplelist-item {
-  padding-inline-start: var(--bs-spacer-3);
-  margin-block: var(--bs-spacer-1);
 }
 
 /* In simplelist, a short line separates the rows, as in chulapa. */
@@ -1079,31 +1070,18 @@ body {
   }
 }
 
-/* The site search (search/local.html) groups the search box and results. */
-.chulapa-search,
-.chulapa-search-results {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bs-spacer-4);
-}
-
+/* The site search (search/local.html) stacks the search box and results
+   with flex utilities. Empty parts leave no gap; this unlayered rule beats
+   the layered d-flex utility. */
 .chulapa-search-status:empty,
 .chulapa-search-results:empty {
   display: none;
-}
-
-.chulapa-search-title {
-  font-weight: var(--bs-font-weight-bold);
 }
 
 /* A marked match keeps Bootstrap's highlight without moving or overlapping words around it. */
 .chulapa-search mark {
   margin-inline: calc(var(--bs-mark-padding) * -1);
   padding-top: 0;
-}
-
-.chulapa-search-attribution {
-  text-align: end;
 }
 
 /* Use the official InstantSearch logo colors for each color mode. */
@@ -1341,20 +1319,12 @@ body {
   }
 }
 
-/* Previous and next share the progress bar's width in two equal halves. */
-.chulapa-series-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--bs-spacer-1);
-}
-
 /* Previous and next: outlined in the text color, as in chulapa. */
 .chulapa-series-link {
   --bs-theme-fg: var(--bs-fg-body);
   --bs-theme-border: var(--bs-fg-body);
   --bs-theme-bg: var(--bs-fg-body);
   --bs-theme-contrast: var(--bs-bg-body);
-  justify-content: center;
 }
 
 /* The step that does not apply on the first or last chapter. It is a button,
