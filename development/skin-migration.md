@@ -162,27 +162,25 @@ are configuration, not classes, and keep their names.
 ## Unsupported Chulapa skins
 
 chulapa2 bundles the 16 skins by dieghernan, the 12 TopHat skins, and
-Cerulean, Darkly, Flatly, Journal, Lux, Pulse, United and Universal. A
-`skin` name outside the catalog adds no skin declarations, and the generated
-stylesheet, `main.css`, has a comment naming it. Rebuild these Chulapa
-skins from their palette with the Auto Themer:
+Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Pulse, Solar,
+United and Universal. A `skin` name outside the catalog adds no skin
+declarations, and the generated stylesheet, `main.css`, has a comment
+naming it. Rebuild these Chulapa skins from their palette with the Auto
+Themer:
 
 ```yaml
 chulapa-skin:
   skin: auto
   vars:
-    primary-base: "#4582ec"   # Litera
+    primary-base: "#78c2ad"   # Minty
 ```
 
 | Chulapa skin | `primary-base` | Also set |
 | --- | --- | --- |
-| `cyborg` | `#2a9fd6` | `bg-body: "#060606"` |
-| `litera` | `#4582ec` | |
 | `materia` | `#2196f3` | |
 | `minty` | `#78c2ad` | |
 | `sketchy` | `#333` | |
 | `slate` | `#3a3f44` | `bg-body: "#272b30"` |
-| `solar` | `#b58900` | `bg-body: "#002b36"` |
 | `yeti` | `#008cba` | |
 
 The primaries come from the Bootswatch 4.6 variables. Dark themes also

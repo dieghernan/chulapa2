@@ -1,0 +1,62 @@
+/*!
+ * Bootswatch Solar 4.6.2, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: dark;
+--bs-bg-body: #002b36;
+/* Solarized's body gray, base0, measures 4.75:1 on base03 and less on
+   any surface or mix. Text takes the emphasis gray, base1, and base0 stays
+   for muted text. Surfaces follow base02. */
+--bs-fg-body: #93a1a1;
+--bs-fg-3: #839496;
+--bs-bg-1: color-mix(in srgb, #073642 15%, #002b36);
+--bs-bg-2: color-mix(in srgb, #073642 70%, #002b36);
+--bs-bg-3: #073642;
+--bs-body-font-family: "Source Sans 3", system-ui, sans-serif;
+--bs-heading-font-family: "Source Sans 3", system-ui, sans-serif;
+--bs-primary-base: #b58900;
+--bs-secondary-base: #839496;
+--bs-success-base: #2aa198;
+--bs-info-base: #268bd2;
+--bs-warning-base: #cb4b16;
+--bs-danger-base: #d33682;
+/* Bootswatch's cyan link. Chulapa kept it on hover, which lightens here. */
+--bs-link-color: #2aa198;
+--bs-link-hover-color: color-mix(in srgb, #2aa198 60%, #fff);
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,white,black,black' %}
+{% unless include.variant_scheme %}
+/* Role text mixed into the body gray measured 4.22:1 on tinted alerts.
+   It mixes into a lighter gray between base1 and base2, and titles into
+   base2, which keeps callouts readable on their tinted surface. */
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #b0b8b4);
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #eee8d5);
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #b0b8b4);
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, #eee8d5);
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #b0b8b4);
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, #eee8d5);
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #b0b8b4);
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, #eee8d5);
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, #b0b8b4);
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, #eee8d5);
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, #b0b8b4);
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, #eee8d5);
+{% endunless %}
+
+/* Chulapa drew the navbar links in the body gray at 4.11:1 on the base02
+   surface. They take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #073642;
+--chulapa-skin-nav-fg: #c1cdd0;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #385e68;
+--chulapa-footer-color: #c1cdd0;
+--chulapa-footer-link-color: #e6ebec;
+--chulapa-footer-link-hover-color: #b9c6ca;
+--chulapa-hero-color: #fff;
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,danger:#ffffff' outlines='info:#3094da,warning:#e8652e,danger:#dd629d' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}
