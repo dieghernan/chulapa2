@@ -11,5 +11,8 @@ group :jekyll_plugins do
   gem 'jekyll-algolia', '~> 1.0'
 end
 
+# jekyll-algolia requires ostruct without declaring it.
+gem "ostruct"
+
 # Hard dependencies
 gem 'wdm', '>= 0.1.0', platforms: :windows

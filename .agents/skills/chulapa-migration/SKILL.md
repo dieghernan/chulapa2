@@ -1,0 +1,196 @@
+---
+name: chulapa-migration
+description: Migrate Jekyll sites from Chulapa to chulapa2. Use for upgrade plans, applying the migration, verifying an existing migration, fixing Bootstrap or icon issues after upgrading, or assessing compatibility while preserving public URLs, feeds, structured data, and site customizations.
+---
+
+# Migrate from Chulapa to chulapa2
+
+Migrate an existing Chulapa site to chulapa2 while preserving its content,
+public contracts, intended functionality, and site-specific customizations.
+Prefer minimal, reviewable compatibility changes over unrelated
+modernization. Do not carry legacy implementations forward when chulapa2
+already provides the functionality.
+
+This skill is portable. Use it from the site's repository, whether it was
+copied there or read from its URL.
+
+## Execution modes
+
+- **Plan:** assess compatibility and propose changes. Do not modify files.
+- **Migrate:** plan, apply the required changes, and verify.
+- **Verify:** audit an existing migration. Modify files only if the user
+  asks for fixes.
+
+Never migrate when the user only asked for an assessment or a verification.
+
+## Sources of truth
+
+Read these references at the target chulapa2 revision. Use `main` unless the
+user names a tag or commit:
+
+- Migration guide:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/migrating-from-chulapa.md>
+- Configuration reference:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/configuration.md>
+- Theming reference:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/theming.md>
+
+For another revision, replace `main` in each URL with that tag or commit.
+Without web access, clone `https://github.com/dieghernan/chulapa2` at the
+target revision and read the same paths. Record the revision you used.
+
+For Bootstrap 4 markup owned by the site, use Bootstrap's
+`bootstrap-v4-v6-migration` skill. It hands off to `bootstrap-v5-v6-migration`
+for the second stage. If neither skill is installed, read them from
+<https://github.com/twbs/bootstrap/tree/main/skills>.
+
+If the documentation is missing, incomplete, or contradicts the theme's
+behavior, inspect the chulapa2 source at the target revision and report the
+discrepancy. Do not invent replacements or compatibility guarantees.
+
+## Protect existing work
+
+- Check Git status first. Preserve unrelated changes and untracked files.
+- Work on a separate branch and keep the migration changes reviewable.
+- Write build output to temporary destinations outside the source tree.
+- Do not modify installed theme or dependency files.
+- Do not commit, push, publish, or deploy unless the user asks.
+
+## Step 1: Inventory the site
+
+Record:
+
+- The theme reference (`theme`, `remote_theme`, Gemfile) and its version.
+- `url`, `baseurl`, permalinks, and collections.
+- The Ruby, Bundler, and Jekyll versions, the plugins, and the lockfile policy.
+- Build and deployment workflows, including post-build checks.
+- Configuration keys, front matter defaults, and site-owned layouts, includes,
+  Sass, CSS, and JavaScript.
+- Icon libraries, integrations (search, comments, analytics), and custom
+  structured data.
+
+Choose representative pages from the site's actual content. Always include
+these pages when the site has them. Chulapa did not distribute the blog index
+or the 404 page: sites copied them from templates in Chulapa's documentation.
+
+- The home page.
+- The **blog index** and a later pagination page, such as `/blog/page2/`.
+- The **search** page and the search entry point in the navbar.
+- The **404** page, opened at a missing URL.
+- A post, a collection document, and each archive or cloud page.
+
+## Step 2: Capture the baseline
+
+Build the site before changing it, with its real `url` and `baseurl`, and run
+its existing tests. Record the commands, exit status, warnings, generated
+routes, canonical URLs, feed URLs and entry IDs, structured-data `@id`
+values, and the representative pages.
+
+Older Chulapa sites may not build on a current Ruby. Make the smallest change
+that lets the baseline build, such as declaring a standard library gem like
+`ostruct`, and record it as a pre-existing issue. If the baseline still does
+not build, report it. A missing baseline is not evidence of compatibility.
+
+## Step 3: Plan
+
+Classify each change as:
+
+- **Required:** needed for chulapa2 to build or to keep existing functionality.
+- **Optional:** preferred key spellings, cleanup, or new features.
+- **Behavioral:** changes to public contracts, appearance, or behavior beyond
+  the migration. These need the user's decision.
+
+Review at least these Chulapa-specific points against the migration guide:
+
+| Area | What to check |
+| --- | --- |
+| Theme reference | Switch `theme` or `remote_theme` to `remote_theme: dieghernan/chulapa2` with `jekyll-remote-theme`, pinned to the target revision when it is not `main`. |
+| Build and deploy | chulapa2 needs Jekyll 4 and a GitHub Actions build. The legacy Pages build is not supported. |
+| Configuration | Renamed keys with fallbacks (optional) and retired keys (required). |
+| Search | Retired providers (`lunr`, `google`, `simplesearch`) and per-provider word limits. |
+| Comments and analytics | Retired comment providers, `analytics_id`, and `GT-` tag IDs. |
+| Icons | Font Awesome is opt-in through `fa_version` or `fa_kit_code`; `fa5_kit_code` and `fa_v4_support` change. If the site sets neither `fa_version` nor a kit key, set `fa_version: 7` (a required change). |
+| Copied templates | Blog index and 404 pages copied from Chulapa's documentation, including wrappers that relied on Chulapa's layouts for centering and spacing. |
+| Layouts | Retired layouts in front matter: `cloudtag2`, `cloudcategory2`, and `compress`. |
+| Site-owned code | Bootstrap 4 classes and spacing steps, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
+| Skins | `chulapa-skin`, `chulapa-skin-dark`, `vars`, and highlighting palettes. |
+
+Keep supported legacy keys unless the user asks to modernize them. Do not
+silently remove functionality that has no equivalent in chulapa2: report it
+and ask before replacing or dropping it.
+
+## Step 4: Apply
+
+- **Theme and dependencies:** switch the theme reference and add only the
+  dependencies the target revision requires. Avoid broad updates.
+- **Configuration and front matter:** apply required replacements in
+  `_config.yml`, front matter defaults, documents, and data files. Avoid
+  duplicate or conflicting values.
+- **Copied templates:** replace an unmodified copy of Chulapa's blog index or
+  404 template with the chulapa2 template named in the migration guide, and
+  keep the site's front matter. Adapt a customized copy with the guide's
+  table instead.
+- **Overrides:** remove each site override that chulapa2 replaces, adapt
+  those that use changed interfaces, and keep independent site features.
+  Preserve the intent of each override, not its Chulapa implementation.
+- **Bootstrap:** migrate only site-owned markup, styles, and scripts. Check
+  the CSS and JavaScript selectors that depend on changed classes. Avoid
+  blind text replacement.
+- **Icons:** hide decorative icons with `aria-hidden="true"` and give
+  icon-only controls an accessible name.
+- **Public contracts:** keep URLs, permalinks, redirects, canonical URLs,
+  feed URLs and IDs, asset URLs, and structured-data `@id` values. Report an
+  unavoidable change before making it.
+
+## Step 5: Verify
+
+Build the migrated site under the same conditions as the baseline. Check for
+build failures, new warnings, missing layouts, includes, or assets, broken
+internal links, and invalid metadata. Treat a `Layout ... does not exist`
+warning as a migration error. Do not disable tests or checks to make the
+build pass.
+
+Compare the baseline and the migrated output by contract, not by identical
+HTML. Classify each difference as expected, authorized, pre-existing, a
+migration regression, or unresolved. Fix migration regressions before you
+report the migration as verified.
+
+When browser tools are available, serve the site with its `baseurl` and
+check the representative pages at mobile and desktop widths, in light and
+dark mode. Stylesheets and scripts use absolute URLs, so build this copy with
+`url` set to the local origin through an extra configuration file, such as
+`--config _config.yml,local.yml`. Otherwise the pages load the production
+assets. Local static servers may not serve the custom 404 page for missing
+URLs, so also open `/404.html` directly. Check:
+
+- Navigation, including the mobile menu and the search dialog.
+- Blog pagination links, the search results for a known word, and the 404
+  suggestion.
+- Icons, fonts, images, keyboard focus, and accessible names.
+- Integrations, custom JavaScript, console errors, and failed requests.
+
+If browser tools are not available, report these checks as unverified.
+
+## Report
+
+State the mode and one status:
+
+- **Planned:** plan prepared; no files modified.
+- **Verified:** every applicable check passed with no migration regressions.
+- **Partially verified:** the checks that ran passed, but some could not run.
+- **Blocked:** a prerequisite or a decision prevents progress.
+- **Failed:** migration regressions or failed required checks remain.
+
+Then list:
+
+- The source and target revisions, and the files changed.
+- Required and optional changes, and the configuration keys replaced, kept,
+  or removed.
+- Overrides removed, adapted, or kept.
+- Build and test commands with their results, before and after.
+- Contract comparisons and browser checks.
+- Pre-existing issues, documentation discrepancies, and decisions the user
+  still needs to make.
+
+Report only checks that you ran. A successful Jekyll build alone does not
+verify a migration.

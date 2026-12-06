@@ -6,7 +6,7 @@ published: false
 
 This draft lists the changes that an existing chulapa site needs in
 chulapa2. It covers only implemented features. chulapa2 is pre-release, so
-the theme reference and the official guide come later.
+the official guide comes later.
 
 ## Renamed YAML keys
 
@@ -20,6 +20,7 @@ These settings and front matter keys behave as in chulapa:
 - `chulapa-skin` and `chulapa-skin-dark`, including the original skin
   names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
   [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
+  A color mode that a visitor chose on the chulapa site still applies.
 - The legacy `vars` names `font-family-base`, `headings-font-family`,
   `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
   `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
@@ -240,6 +241,12 @@ describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
 
+The graph keeps chulapa's identifiers, so search engines can match entities
+across both versions of the site. The page is identified by its canonical
+URL, and the site, publisher, site author, article, breadcrumb and primary
+image by the same fragments as before. chulapa2 no longer adds `author` to
+pages other than posts.
+
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
 See the [video metadata reference](configuration.md#embedded-video).
@@ -272,6 +279,22 @@ measurement ID from your GA4 web stream and use it in `gtag_id`. If you used
 Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
 your GA4 measurement ID if you still need Google Analytics. See the
 [analytics settings](configuration.md#analytics).
+
+## Switch the theme
+
+chulapa2 installs as a remote theme. Replace `theme: chulapa-jekyll` or
+`remote_theme: dieghernan/chulapa` in `_config.yml`:
+
+```yaml
+remote_theme: dieghernan/chulapa2
+plugins:
+  - jekyll-remote-theme
+```
+
+Add `gem 'jekyll-remote-theme'` to the `Gemfile` and remove the
+`chulapa-jekyll` gem. chulapa2 has no releases yet, so `dieghernan/chulapa2`
+follows `main`. Append `@` and a commit, such as
+`dieghernan/chulapa2@8c4213b`, to pin a revision.
 
 ## Build with GitHub Actions
 
@@ -307,14 +330,27 @@ Common changes in chulapa content:
 | `.text-primary`, `.text-muted` | `.fg-primary`, `.fg-secondary` |
 | `.col-md-6`, `.d-lg-none` | `.md:col-6`, `.lg:d-none` |
 
-Spacing utilities also changed scale. For example, `.p-3` was 1rem and is
-now 0.5rem; use `.p-5` for 1rem.
+Spacing utilities also changed scale. Map Bootstrap 4 steps to Bootstrap 6
+steps of the same size:
+
+| Bootstrap 4 | Size | Bootstrap 6 |
+| --- | --- | --- |
+| `*-1` | 0.25rem | `*-1` |
+| `*-2` | 0.5rem | `*-3` |
+| `*-3` | 1rem | `*-5` |
+| `*-4` | 1.5rem | `*-7` |
+| `*-5` | 3rem | `*-12` |
 
 ### Blog index and 404 pages
 
-chulapa's blog index and 404 page are written in the site's pages. Keep
-`.chulapa-pagination` on the pagination's `<nav>`, and update the copied
-markup:
+chulapa did not distribute a blog index or a 404 page. Its documentation
+provided templates that sites copied into their own pages. chulapa2
+publishes updated templates at
+[`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/blog/index.html)
+and [`_pages/404.html`](https://github.com/dieghernan/chulapa2/blob/main/_pages/404.html).
+Replace an unmodified copy with the chulapa2 template and keep your front
+matter. To adapt a customized copy, keep `.chulapa-pagination` on the
+pagination's `<nav>` and update the copied markup:
 
 | chulapa | chulapa2 |
 | --- | --- |
@@ -323,12 +359,12 @@ markup:
 | `col-md-8 offset-md-2` | `md:col-8 md:offset-2` |
 | `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
 | `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
+| A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; chulapa2's does not. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
 | The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
 
-The [blog fixture](https://github.com/dieghernan/chulapa2/blob/main/test/blog/index.html)
-and the [404 fixture](https://github.com/dieghernan/chulapa2/blob/main/test/404.html)
-show the result. better404.js reads the `sitemap.xml` that jekyll-sitemap
+The chulapa2 templates show the result. better404.js reads the
+`sitemap.xml` that jekyll-sitemap
 writes; without one it suggests the home page.
 Unlike chulapa's row spread across the column, the pagination is a compact
 centered group, and its links take the skin's control radius. The theme's
@@ -402,9 +438,11 @@ Chulapa's classic default palette.
 ## Font Awesome
 
 Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
-in `project_links`, `author.links` and `footer.links`. An omitted or
-unsupported version leaves Bootstrap Icons enabled and displays labels for
-Font Awesome links. Keep `fa_kit_code` if you use a hosted Kit. It takes
+in `project_links`, `author.links` and `footer.links`. If your Chulapa
+configuration sets neither `fa_version` nor a Kit key, set `fa_version: 7`,
+the version Chulapa loaded by default. An omitted or unsupported version
+leaves Bootstrap Icons enabled and displays labels for Font Awesome links.
+Keep `fa_kit_code` if you use a hosted Kit. It takes
 precedence over `fa_version`, and the Kit settings determine the version
 and icons. Move a Kit identifier from the old `fa5_kit_code` key to
 `fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
@@ -418,6 +456,6 @@ classes, or use Bootstrap Icons.
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.
 - The legacy `navbar-chulapa-*` options in `vars`.
-- Installing chulapa2 as a theme.
+- A RubyGems package of chulapa2.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).

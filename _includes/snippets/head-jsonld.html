@@ -3,7 +3,8 @@
 {%- if jsonld_home != empty and metadata_canonical != empty -%}
 {%- unless jsonld_directives contains 'noindex' or jsonld_directives contains 'none' -%}
   {%- assign jsonld_website_id = jsonld_home | append: '#website' -%}
-  {%- assign jsonld_page_id = metadata_canonical | append: '#webpage' -%}
+  {%- comment -%} Keep chulapa's identifiers: the canonical URL for the page and fragments for its parts. {%- endcomment -%}
+  {%- assign jsonld_page_id = metadata_canonical -%}
   {%- assign jsonld_page_type = 'WebPage' -%}
   {%- assign jsonld_collection = '' -%}
   {%- if layout.chulapa_collection_list -%}
@@ -22,6 +23,7 @@
       {%- assign jsonld_breadcrumb = true -%}
     {%- endif -%}
     {%- assign jsonld_breadcrumb_id = metadata_canonical | append: '#breadcrumb' -%}
+    {%- assign jsonld_breadcrumb_home_id = jsonld_breadcrumb_id | append: '-1' -%}
     {%- assign jsonld_crumb_urls = '' | split: ',' -%}
     {%- for item in crumb_items -%}
       {%- capture item_url -%}{%- include snippets/jsonld-url.html value=item.url -%}{%- endcapture -%}
@@ -39,6 +41,11 @@
     {%- include snippets/resolve-author.html author=page.author -%}
     {%- assign jsonld_author = resolved_author -%}
     {%- assign jsonld_author_name = jsonld_author.name | strip_html | normalize_whitespace -%}
+    {%- if resolved_page_author -%}
+      {%- assign jsonld_author_id = metadata_canonical | append: '#author' -%}
+    {%- else -%}
+      {%- assign jsonld_author_id = jsonld_home | append: '#author' -%}
+    {%- endif -%}
     {%- assign jsonld_published_date = '' -%}
     {%- if page.date and page.date != site.time -%}
       {%- assign jsonld_published_date = page.date | date_to_xmlschema -%}
@@ -54,6 +61,7 @@
   {%- unless jsonld_primary_image and jsonld_primary_image != empty -%}
     {%- capture jsonld_primary_image -%}{%- include snippets/jsonld-url.html value=metadata_page_image -%}{%- endcapture -%}
   {%- endunless -%}
+  {%- assign jsonld_primary_image_id = metadata_canonical | append: '#primaryimage' -%}
   {%- assign jsonld_publisher = false -%}
   {%- if jsonld_homepage or jsonld_article -%}
     {%- assign jsonld_publisher_name = site.publisher.name | default: site.author.name | default: site.github.owner_name | strip_html | normalize_whitespace -%}
@@ -88,6 +96,7 @@
             "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_primary_image == empty %},
             "primaryImageOfPage": {
               "@type": "ImageObject",
+              "@id": {% include snippets/jsonld-string.html value=jsonld_primary_image_id decode_html=false %},
               "url": {% include snippets/jsonld-string.html value=jsonld_primary_image decode_html=false %}
             }{%- endunless %}{%- if jsonld_breadcrumb %},
             "breadcrumb": { "@id": {% include snippets/jsonld-string.html value=jsonld_breadcrumb_id decode_html=false %} }{%- endif %}{%- if jsonld_article %},
@@ -110,7 +119,7 @@
             "description": {% include snippets/jsonld-string.html value=metadata_description %}{%- endunless %}{%- unless jsonld_published_date == empty %},
             "datePublished": {{ jsonld_published_date | jsonify }}{%- endunless %}{%- unless jsonld_modified_date == empty %},
             "dateModified": {{ jsonld_modified_date | jsonify }}{%- endunless %}{%- unless jsonld_author_name == empty %},
-            "author": {% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name %}{%- endunless -%}
+            "author": { "@id": {% include snippets/jsonld-string.html value=jsonld_author_id decode_html=false %} }{%- endunless -%}
             {%- include snippets/article-taxonomy.html %}{%- unless jsonld_images == empty %},
             "image": [
               {%- for image in jsonld_images %}
@@ -118,7 +127,7 @@
               {%- endfor %}
             ]{%- endunless %}{%- if jsonld_publisher %},
             "publisher": { "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %} }{%- endif %}
-          }{%- endif %}{%- if jsonld_publisher %},
+          }{%- unless jsonld_author_name == empty %},{% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name id=jsonld_author_id %}{%- endunless %}{%- endif %}{%- if jsonld_publisher %},
           {
             "@type": {{ jsonld_publisher_type | jsonify }},
             "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %},
@@ -133,18 +142,23 @@
               {%- if crumb_items == empty %}
               {
                 "@type": "ListItem",
+                "@id": {% include snippets/jsonld-string.html value=jsonld_breadcrumb_home_id decode_html=false %},
                 "position": 1,
                 "name": {% include snippets/jsonld-string.html value=crumb_home %},
                 "item": {% include snippets/jsonld-string.html value=jsonld_home decode_html=false %}
               },
               {%- assign jsonld_crumb_position = 2 -%}
+              {%- assign jsonld_breadcrumb_page_id = jsonld_breadcrumb_id | append: '-2' -%}
               {%- else -%}
               {%- assign jsonld_crumb_position = crumb_items.size | plus: 1 -%}
+              {%- assign jsonld_breadcrumb_page_id = jsonld_breadcrumb_id | append: '-' | append: jsonld_crumb_position -%}
               {%- for item in crumb_items -%}
                 {%- assign item_label = item.label | strip_html | strip | default: item.url -%}
-                {%- assign item_url = jsonld_crumb_urls[forloop.index0] %}
+                {%- assign item_url = jsonld_crumb_urls[forloop.index0] -%}
+                {%- assign item_id = jsonld_breadcrumb_id | append: '-' | append: forloop.index %}
               {
                 "@type": "ListItem",
+                "@id": {% include snippets/jsonld-string.html value=item_id decode_html=false %},
                 "position": {{ forloop.index }},
                 "name": {% include snippets/jsonld-string.html value=item_label %},
                 "item": {% include snippets/jsonld-string.html value=item_url decode_html=false %}
@@ -153,6 +167,7 @@
               {%- endif %}
               {
                 "@type": "ListItem",
+                "@id": {% include snippets/jsonld-string.html value=jsonld_breadcrumb_page_id decode_html=false %},
                 "position": {{ jsonld_crumb_position }},
                 "name": {% include snippets/jsonld-string.html value=crumb_page %}
               }

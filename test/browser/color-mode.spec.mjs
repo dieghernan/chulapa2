@@ -55,6 +55,21 @@ test("follows the system and remembers explicit modes across pages", async ({ pa
   await expect(themeMenu.selected).toHaveAttribute("data-color-mode", "system");
 });
 
+test("keeps the mode a visitor chose on a chulapa site", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("seeded")) {
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("chulapa-theme", "auto");
+    }
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("test/themed/");
+  await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "dark");
+  await expect(colorMode(page).selected).toHaveAttribute("data-color-mode", "system");
+  expect(await page.evaluate(() => [localStorage.getItem("chulapa2-color-mode"), localStorage.getItem("chulapa-theme")]))
+    .toEqual(["auto", null]);
+});
+
 test("lets visitors change the mode when browser storage is blocked", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "localStorage", {
