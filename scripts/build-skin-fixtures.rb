@@ -3,7 +3,7 @@ require "jekyll"
 root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
-config_files = %w[_config.yml test/_config.yml].map { |file| File.join(root, file) }
+config_files = %w[test/_config.yml].map { |file| File.join(root, file) }
 url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
@@ -103,8 +103,8 @@ skins.each do |skin|
   site.read
   site.pages.select! { |page| fixture_pages.include?(page.path) || page.path.start_with?("assets/") }
   site.pages.find { |page| page.path == "test/auto-themer/skin.html" }.data["permalink"] = "/"
-  # The sink's galleries and the index cards read the internal fixture photos.
-  site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/_fixtures/") }
+  # The sink's images and galleries and the index cards read the fixture photos.
+  site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/assets/", "/test/_fixtures/") }
   site.docs_to_write.clear
   # jekyll-paginate writes the blog fixture's pages.
   site.generate

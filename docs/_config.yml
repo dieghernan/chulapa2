@@ -1,0 +1,172 @@
+# The public chulapa2 site. It builds against the theme in the parent folder,
+# loaded as a gem-based theme through docs/Gemfile.
+theme: chulapa2
+# The parent folder's _config.yml is the template for users' sites.
+ignore_theme_config: true
+
+title: chulapa2
+description: A Jekyll theme built on Bootstrap 6.
+lang: en
+url: "https://dieghernan.github.io"
+baseurl: "/chulapa2"
+
+author:
+  name: dieghernan
+  url: https://github.com/dieghernan
+  avatar: https://github.com/dieghernan.png
+
+# Keep the demo default under the legacy name so a consumer's google_fonts can override it.
+googlefonts:
+- url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
+- url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
+
+chulapa-skin:
+  skin: auto
+  use-dual-mode: true
+  vars:
+    font-mono: "Fira Code, ui-monospace, monospace"
+navbar:
+  brand:
+    title: '<span class="chulapa">chulapa2</span>'
+  nav:
+    - title: Home
+      url: /
+    - title: Demo blog
+      url: /blog/
+    - title: Other demos
+      child:
+        - title: '<span class="chulapa">chulapa2</span> Reboot'
+          url: "/reboot"
+        - title: '<span class="chulapa">chulapa2</span> kitchen sink'
+          url: "/sink"
+        - title: '<i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink'
+          url: "/bootstrap6"
+    - title: About
+      url: /#about
+footer:
+  copyright: '&copy; 2026 dieghernan'
+
+# Optional Font Awesome for configured icons. A hosted Kit takes precedence.
+# fa_kit_code: "YOURKITCODE"
+# fa_version: 7
+
+# The site search, with a dialog from the navbar and the page in _pages/search.md.
+# A.4. Search engines
+search:
+  provider: minisearch
+  algolia_logo: true
+
+algolia:
+  application_id: KOIKA5PDQO
+  index_name: chulapa2
+  nodes_to_index: 'p,h2,h3,h4,li'
+  search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
+  files_to_exclude:
+  - _layouts/*.html
+  - _includes/*.html
+  - _pages/404.html
+  - _pages/search.md
+  - blog/*.html
+  - index.html
+  - index.md
+  - assets/**
+  extensions_to_index:
+  - html
+  - md
+  settings:
+    attributeForDistinct: url
+    distinct: true
+    removeWordsIfNoResults: allOptional
+    searchableAttributes:
+      - title
+      - headings
+      - unordered(content)
+      - unordered(subtitle)
+      - unordered(categories)
+      - unordered(collection)
+      - unordered(tags)
+    customRanking:
+      - desc(title)
+      - desc(content)
+      - desc(subtitle)
+    ignorePlurals:
+    - en
+    removeStopWords:
+    - en
+    unretrievableAttributes:
+    - custom_ranking
+    queryLanguages:
+    - en
+    alternativesAsExact:
+    - ignorePlurals
+    - singleWordSynonym
+    indexLanguages:
+    - en
+
+# Reading series for snippets/series-chapters.html: the public demo pages.
+series:
+  demos:
+    label: '<span class="chulapa">chulapa2</span> demos'
+    part_label: Demo
+    index_label: All demos
+
+# chulapa's blog pagination. Sites with a paginated blog index also set
+# paginate, paginate_path and optionally paginator_maxnum (default 3).
+# jekyll-sitemap writes sitemap.xml, which the 404 page's suggestion reads.
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
+
+paginate: 4
+paginate_path: "/blog/page:num/"
+paginator_maxnum: 3
+
+exclude:
+  - _algolia_api_key
+include:
+- _pages
+
+comments:
+  provider: giscus
+  giscus_include: demos/giscus.html
+
+# The public demos' internal galleries use the kitchen sink images.
+defaults:
+  - scope:
+      path: assets/img/kitchen-sink
+    values:
+      image_col: kitchen-sink
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: default
+      permalink: /blog/:year/:month/:day/:title.html
+      header_type: post
+      include_on_search: true
+      include_on_feed: true
+      show_date: true
+      show_related: true
+      related_label: <h2 class="fs-xl">Related posts</h2>
+      show_random: true
+      random_label: <h2 class="fs-xl">More posts</h2>
+      show_bottomnavs: true
+      show_sociallinks: true
+      show_comments: true
+      show_tags: true
+      show_categories: true
+      show_author: true
+      # "How to cite this post" after every post, and Google Scholar's meta tags.
+      citation:
+        type: post-weblog
+      google-scholar: true
+      show_breadcrumb: true
+      breadcrumb_list:
+        - label: Blog
+          url: /blog/
+
+# Dart Sass formats the theme stylesheets, assets/css/main.css and the Giscus
+# themes. Sites can set style: compressed for smaller CSS without comments.
+sass:
+  style: expanded
+  sourcemap: never

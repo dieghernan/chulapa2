@@ -77,7 +77,7 @@ test("emits structured video data for embeds with complete metadata", async ({ p
     "@type": "VideoObject",
     isPartOf: webpage,
     contentUrl: "https://archive.org/download/bb_and_grampy/bb_and_grampy_512kb.mp4",
-    thumbnailUrl: new URL("../../../assets/img/kitchen-sink/harbor.webp", page.url()).href,
+    thumbnailUrl: new URL("../../../test/assets/img/kitchen-sink/harbor.webp", page.url()).href,
     uploadDate: "2020-05-01",
   });
 });

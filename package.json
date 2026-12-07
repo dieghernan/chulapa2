@@ -2,8 +2,8 @@
   "name": "chulapa2",
   "private": true,
   "scripts": {
-    "build": "bundle exec jekyll build",
-    "preview": "bundle exec jekyll serve",
+    "build": "cd docs && bundle exec jekyll build",
+    "preview": "cd docs && bundle exec jekyll serve",
     "preview:test": "node scripts/preview-test.mjs",
     "test": "playwright test",
     "test:skins": "node scripts/test-skins.mjs",

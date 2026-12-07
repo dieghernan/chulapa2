@@ -17,3 +17,5 @@
 /test-results/
 Gemfile.lock
 _algolia_api_key
+/docs/_site/
+/docs/.jekyll-cache/

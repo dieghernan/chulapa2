@@ -452,8 +452,8 @@ steps of the same size:
 chulapa did not distribute a blog index or a 404 page. Its documentation
 provided templates that sites copied into their own pages. chulapa2
 publishes updated templates at
-[`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/blog/index.html)
-and [`_pages/404.html`](https://github.com/dieghernan/chulapa2/blob/main/_pages/404.html).
+[`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
+and [`_pages/404.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/404.html).
 Replace an unmodified copy with the chulapa2 template and keep your front
 matter. To adapt a customized copy, keep `.chulapa-pagination` on the
 pagination's `<nav>` and update the copied markup:

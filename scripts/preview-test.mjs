@@ -44,12 +44,14 @@ const run = (args, env = process.env) => execFileSync("bundle", args, { stdio: "
 // Each build uses a different configuration, which clears Jekyll's disk cache
 // anyway, so skip it.
 for (const [configs, path, flags, environment] of builds) {
-  const config = ["_config.yml", "test/_config.yml", ...configs, urlConfig].join(",");
+  const config = ["test/_config.yml", ...configs, urlConfig].join(",");
   const env = environment ? { ...process.env, JEKYLL_ENV: environment } : process.env;
   run(["exec", "jekyll", "build", "--config", config, ...flags, "--disable-disk-cache",
     "--baseurl", `/chulapa2${path}`, "--destination", `${site}${path}`], env);
 }
 run(["exec", "ruby", "scripts/build-skin-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });
 run(["exec", "ruby", "scripts/build-hook-fixtures.rb"], { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site });
-run(["exec", "jekyll", "serve", "--skip-initial-build", "--no-watch", "--host", "127.0.0.1",
+// Serving also reads a configuration; without it, Jekyll would load the
+// root template and its remote-theme plugin.
+run(["exec", "jekyll", "serve", "--config", "test/_config.yml", "--skip-initial-build", "--no-watch", "--host", "127.0.0.1",
   "--port", port, "--baseurl", "/chulapa2", "--destination", site]);

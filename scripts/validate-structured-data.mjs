@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 
 const release = "30.1";
 const vocabularyUrl = `https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/releases/${release}/schemaorg-current-https.jsonld`;
-const site = process.argv[2] ?? "_site";
+const site = process.argv[2] ?? "docs/_site";
 const response = await fetch(vocabularyUrl, { signal: AbortSignal.timeout(15000) });
 if (!response.ok) throw new Error(`Could not load Schema.org ${release}: HTTP ${response.status}`);
 
