@@ -1,6 +1,11 @@
 color-scheme: {{ include.scheme }};
 {% include auto-themer/surfaces.css %}
 --bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
+/* Skin heading colors suit the original scheme only. As in Bootstrap,
+   `inherit` takes the root's unset value, so headings inherit the text
+   color around them. This relies on the variant scope being the root
+   (#164). */
+--bs-heading-color: inherit;
 /* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
 {%- assign adapted_roles = 'primary,secondary,success,warning,danger,info' | split: ',' -%}
 {%- for role in adapted_roles -%}
