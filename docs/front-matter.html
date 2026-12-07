@@ -344,12 +344,12 @@ collections, each entry shows its collection.</p>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">title</code></td>
       <td> </td>
-      <td>Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text.</td>
+      <td>Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text. On the home page, the header falls back to the site’s <code class="language-plaintext highlighter-rouge">title</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">subtitle</code></td>
       <td> </td>
-      <td>Text below the title. Accepts inline Markdown.</td>
+      <td>Text below the title. Accepts inline Markdown. On a home page without <code class="language-plaintext highlighter-rouge">title</code>, it falls back to the site’s <code class="language-plaintext highlighter-rouge">description</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">excerpt</code></td>
