@@ -163,7 +163,9 @@ test("emits structured data for the site and configured breadcrumb trails", asyn
   expect(homeData["@context"]).toBe("https://schema.org");
   expect(homeData["@graph"]).toEqual([
     expect.objectContaining({ "@type": "WebPage", isPartOf: { "@id": `${home}#website` } }),
-    { "@type": "WebSite", "@id": `${home}#website`, url: home, name: "chulapa2" },
+    { "@type": "WebSite", "@id": `${home}#website`, url: home, name: "chulapa2", publisher: { "@id": `${home}#publisher` } },
+    // Without a publisher map, the site author publishes the site, as in chulapa.
+    { "@type": "Organization", "@id": `${home}#publisher`, name: "Fixture Author", url: home },
   ]);
   await page.goto("test/markdown/");
   await expect(page.getByRole("navigation", { name: "breadcrumb" })).toHaveCount(0);

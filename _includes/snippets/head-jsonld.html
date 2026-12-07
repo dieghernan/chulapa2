@@ -65,7 +65,8 @@
   {%- assign jsonld_publisher = false -%}
   {%- if jsonld_homepage or jsonld_article -%}
     {%- assign jsonld_publisher_name = site.publisher.name | default: site.author.name | default: site.github.owner_name | strip_html | normalize_whitespace -%}
-    {%- if site.publisher and jsonld_publisher_name != empty -%}
+    {%- comment -%} As in chulapa, the publisher defaults to the site author or GitHub owner without a publisher map. {%- endcomment -%}
+    {%- if jsonld_publisher_name != empty -%}
       {%- assign jsonld_publisher = true -%}
       {%- assign jsonld_publisher_type = 'Organization' -%}
       {%- assign jsonld_publisher_id = jsonld_home | append: '#publisher' -%}
