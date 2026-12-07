@@ -176,7 +176,6 @@ defaults:
       path: ""
       type: docs
     values:
-      layout: default
       header_type: hero
       show_sidetoc: true
       include_on_search: true

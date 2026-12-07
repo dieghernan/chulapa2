@@ -1,5 +1,4 @@
 ---
-layout: default
 title: Documentation
 subtitle: Learn, use and customize <span class="chulapa">chulapa2</span>
 header_type: hero
