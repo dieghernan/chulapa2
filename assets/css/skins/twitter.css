@@ -167,17 +167,6 @@
 }
 
 
-
-& :where(blockquote:not([class], .blockquote *, blockquote *), .blockquote:not(.blockquote *)) {
-  --bs-blockquote-footer-color: color-mix(in srgb, rgb(5.8, 31, 48) 75%, rgb(209.8, 235, 252));
-  padding: calc(var(--bs-spacer) / 2) var(--bs-spacer);
-  border-inline-start: 0;
-  border-radius: var(--bs-radius-5);
-  background-color: rgb(209.8, 235, 252);
-  color: rgb(5.8, 31, 48);
-}
-
-
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;
   --bs-table-color: black;
@@ -351,17 +340,6 @@
   height: auto;
   background: none;
   mask-image: none;
-}
-
-
-
-& :where(blockquote:not([class], .blockquote *, blockquote *), .blockquote:not(.blockquote *)) {
-  --bs-blockquote-footer-color: color-mix(in srgb, rgb(184.8, 192.05, 196.3) 75%, rgb(5.8, 31, 48));
-  padding: calc(var(--bs-spacer) / 2) var(--bs-spacer);
-  border-inline-start: 0;
-  border-radius: var(--bs-radius-5);
-  background-color: rgb(5.8, 31, 48);
-  color: rgb(184.8, 192.05, 196.3);
 }
 
 

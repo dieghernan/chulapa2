@@ -316,17 +316,6 @@
 
 
 
-
-& :where(blockquote:not([class], .blockquote *, blockquote *), .blockquote:not(.blockquote *)) {
-  --bs-blockquote-footer-color: color-mix(in srgb, rgb(243.05, 248.8, 254.95) 75%, rgb(3.2, 26.2, 50.8));
-  padding: calc(var(--bs-spacer) / 2) var(--bs-spacer);
-  border-inline-start: 0;
-  border-radius: var(--bs-radius-5);
-  background-color: rgb(3.2, 26.2, 50.8);
-  color: rgb(243.05, 248.8, 254.95);
-}
-
-
 & :where(.table thead) {
   --bs-table-bg: #1083fe;
   --bs-table-color: black;
