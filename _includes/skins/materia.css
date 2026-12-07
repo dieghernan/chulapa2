@@ -1,0 +1,57 @@
+/*!
+ * Bootswatch Materia 5.3.8, simplified for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #444;
+--bs-body-font-family: Roboto, system-ui, sans-serif;
+--bs-heading-font-family: Roboto, system-ui, sans-serif;
+--bs-primary-base: #2196f3;
+--bs-secondary-base: #fff;
+--bs-success-base: #4caf50;
+--bs-info-base: #9c27b0;
+--bs-warning-base: #ff9800;
+--bs-danger-base: #e51c23;
+/* Materia's blue measures 3.12:1 as text on white. Links take Chulapa's
+   readable outline label of the same hue. */
+--bs-link-color: #1a78c2;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,white,white' %}
+{% unless include.variant_scheme %}
+/* Materia's white secondary draws secondary text in the body color. */
+--bs-secondary-fg: var(--bs-fg-body);
+{% endunless %}
+
+/* Chulapa drew white navbar text on the blue at 3.12:1 and darkened it on
+   hover. The links take a dark shade of the blue, and hover, active and
+   brand turn black. */
+--chulapa-skin-nav-bg: #2196f3;
+--chulapa-skin-nav-fg: #08263d;
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #104b79;
+--chulapa-footer-color: #08263d;
+--chulapa-footer-link-color: #000;
+--chulapa-footer-link-hover-color: #08263d;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+/* A simplified Materia: the elevated navbar and raised, uppercase
+   buttons. Its underlined inputs and ripple effects are not reproduced. */
+& :where(.chulapa-navbar) {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+& :where(.btn) {
+  text-transform: uppercase;
+}
+
+& :where(.btn-solid) {
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,success:#ffffff' outlines='primary:#1a78c2,secondary:#6f7173,success:#39833c,warning:#a66300' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

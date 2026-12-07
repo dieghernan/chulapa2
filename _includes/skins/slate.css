@@ -1,0 +1,52 @@
+/*!
+ * Bootswatch Slate 5.3.8, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: dark;
+--bs-bg-body: #272b30;
+--bs-fg-body: #aaa;
+/* Bootstrap's tertiary gray measures 3.63:1 on Slate's body. Muted text
+   takes Slate's #999. */
+--bs-fg-3: #999;
+--bs-primary-base: #3a3f44;
+--bs-secondary-base: #6f777c;
+--bs-success-base: #62c462;
+--bs-info-base: #5bc0de;
+--bs-warning-base: #f89406;
+--bs-danger-base: #ef6662;
+--bs-link-color: #fff;
+--bs-link-hover-color: #d9d9d9;
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
+{% unless include.variant_scheme %}
+/* The slate primary and secondary mixed into the body gray at 3.99 and
+   4.48:1 on their tinted surfaces, and the primary callout title at
+   4.19:1. They mix into lighter grays. */
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #ccc);
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #ccc);
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #ddd);
+{% endunless %}
+
+/* Chulapa derived the navbar links from the background at 4.06:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #3a3f44;
+--chulapa-skin-nav-fg: #cecfd0;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #656a6e;
+--chulapa-footer-color: #cecfd0;
+--chulapa-footer-link-color: #fff;
+--chulapa-footer-link-hover-color: #d9d9d9;
+--chulapa-hero-color: #fff;
+{% include skins/navbar.css %}
+
+/* Slate's embossed headings. Its button and navbar gradients are not
+   reproduced. */
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  text-shadow: -1px -1px 0 rgb(0 0 0 / 0.3);
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='primary:#939598,secondary:#93999d' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

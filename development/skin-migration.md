@@ -162,30 +162,26 @@ are configuration, not classes, and keep their names.
 ## Unsupported Chulapa skins
 
 chulapa2 bundles the 16 skins by dieghernan, the 12 TopHat skins, and
-Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Pulse, Solar,
-United and Universal. A `skin` name outside the catalog adds no skin
-declarations, and the generated stylesheet, `main.css`, has a comment
-naming it. Rebuild these Chulapa skins from their palette with the Auto
+Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia, Minty,
+Pulse, Slate, Solar, United, Universal and Yeti. A `skin` name outside the
+catalog adds no skin declarations, and the generated stylesheet, `main.css`,
+has a comment naming it. Rebuild Sketchy from its palette with the Auto
 Themer:
 
 ```yaml
 chulapa-skin:
   skin: auto
   vars:
-    primary-base: "#78c2ad"   # Minty
+    primary-base: "#333"   # Sketchy
 ```
 
 | Chulapa skin | `primary-base` | Also set |
 | --- | --- | --- |
-| `materia` | `#2196f3` | |
-| `minty` | `#78c2ad` | |
 | `sketchy` | `#333` | |
-| `slate` | `#3a3f44` | `bg-body: "#272b30"` |
-| `yeti` | `#008cba` | |
 
-The primaries come from the Bootswatch 5.3.8 variables, unchanged from 4.6. Dark themes also
-need a readable `fg-body` for their background. Bootswatch's typography
-and component styles are not reproduced. For `none`, omit `skin`. For `dark-bg`, set
+The primary comes from the Bootswatch 5.3.8 variables, unchanged from 4.6.
+Sketchy's hand-drawn borders and Neucha typography are not reproduced. For
+`none`, omit `skin`. For `dark-bg`, set
 `bg-body: "#000"`, `fg-body: "#fff"` and `code-color: "#e9468e"`.
 
 ## Contrast rules for maintainer-authored skins
