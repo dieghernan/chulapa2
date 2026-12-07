@@ -58,6 +58,7 @@ algolia:
   files_to_exclude:
   - _layouts/*.html
   - _includes/*.html
+  - _pages/404.html
   - _pages/search.md
   - blog/*.html
   - index.html
