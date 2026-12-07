@@ -34,7 +34,7 @@ contrast for your custom colors.
       <div class="col-auto flex-fill">
         <select class="form-control form-control-sm" id="skin-preview">
           {%- for doc in catalog_skins %}
-          <option value="{{ doc.url | relative_url | append: '#use-this-skin' }}"{% if doc.skin == page.skin %} selected{% endif %}>{{ doc.skin }}</option>
+          <option value="{{ doc.url | relative_url | append: '#bsd-buttons' }}"{% if doc.skin == page.skin %} selected{% endif %}>{{ doc.skin }}</option>
           {%- endfor %}
         </select>
       </div>
