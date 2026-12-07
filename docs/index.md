@@ -21,9 +21,11 @@ project_links:
     label: Browse the skins
 ---
 
-<p class="callout-warning" role="note" aria-label="Warning"><strong>Prototype.</strong> <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the <a href="https://github.com/dieghernan/chulapa2/issues/3">roadmap</a>.</p>
+**Prototype.** <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
+{: .callout-warning}
 
-<p class="fs-lg text-center my-8"><span class="chulapa">chulapa2</span> is the independent successor to <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>. It keeps the Chulapa typeface, the skins and the layouts, and rebuilds everything else on Bootstrap 6, modern CSS and vanilla JavaScript.</p>
+<span class="chulapa">chulapa2</span> is the independent successor to [<span class="chulapa">chulapa</span>](https://dieghernan.github.io/chulapa/). It keeps the Chulapa typeface, the skins and the layouts, and rebuilds everything else on Bootstrap 6, modern CSS and vanilla JavaScript.
+{: .fs-lg .text-center .my-8}
 
 {%- assign features = site.data.home_features %}
 <section class="my-8" aria-labelledby="features">
