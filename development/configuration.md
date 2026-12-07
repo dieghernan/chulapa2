@@ -356,7 +356,7 @@ their author by `@id`, and the graph describes each person once.
 | `author` | Post author, with `name` and optional `url`, `avatar`, `location` and profile `links`. Use HTTP(S) profile URLs to identify the author in `sameAs`. A post without a page author uses the site author. |
 | `tags`, `categories` | Add `keywords` and `articleSection`, respectively, to a post's structured data. |
 | `last_modified_at` | Adds the post's modification date when set. The publication date comes from Jekyll's post date. |
-| `publisher` | Optional site map used on the home page and posts. Set `type` to `Person` for an individual. It defaults to `Organization`. When omitted, `name` uses the site author or GitHub owner, and `url` uses the home page. An organization logo falls back to the site's sharing image or author avatar. A person's image falls back to the author avatar. |
+| `publisher` | Optional site map for the publisher on the home page and posts. Set `type` to `Person` for an individual. It defaults to `Organization`. Without the map or its fields, `name` uses the site author or GitHub owner, and `url` uses the home page. Without any name, the graph has no publisher. An organization logo falls back to the site's sharing image or author avatar. A person's image falls back to the author avatar. |
 
 Use the [Rich Results Test](https://search.google.com/test/rich-results)
 to check a published page for Google-supported types. The lists and series
