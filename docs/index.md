@@ -2,7 +2,7 @@
 layout: landingpage
 title: '<span class="chulapa">chulapa2</span>'
 subtitle: Blogs, portfolios and personal sites on Bootstrap 6
-excerpt: The successor to chulapa, with 40+ skins, an Auto Themer and native light and dark modes.
+excerpt: A Jekyll theme for blogs and personal sites, with 40+ skins, a palette generator and light and dark modes.
 header_type: splash
 header_image: /assets/img/site/home.webp
 header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
@@ -24,7 +24,7 @@ project_links:
 **Prototype.** <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 {: .callout-warning}
 
-<span class="chulapa">chulapa2</span> is the independent successor to [<span class="chulapa">chulapa</span>](https://dieghernan.github.io/chulapa/). It keeps the Chulapa typeface, the skins and the layouts, and rebuilds everything else on Bootstrap 6, modern CSS and vanilla JavaScript.
+<span class="chulapa">chulapa2</span> is a Jekyll theme for blogs, portfolios and personal sites. Pick a ready-made skin or generate one from your own color, write in Markdown, and publish for free on GitHub Pages. It is built on Bootstrap 6, modern CSS and vanilla JavaScript.
 {: .fs-lg .text-center .my-8}
 
 {%- assign features = site.data.home_features %}
@@ -48,10 +48,14 @@ project_links:
   </div>
 </section>
 
-<section class="my-8 text-center" aria-labelledby="coming-from-chulapa">
-  <h2 id="coming-from-chulapa">Coming from <span class="chulapa">chulapa</span>?</h2>
-  <p>Most sites only change the theme reference and the build workflow. Your content, front matter and skin settings keep working.</p>
-  <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Read the migration guide</a>
+<section class="my-8 text-center" aria-labelledby="get-started">
+  <h2 id="get-started">Get started</h2>
+  <p>Publish your first site from the browser in about 15 minutes, with no software to install.</p>
+  <div class="d-flex flex-wrap justify-content-center gap-3">
+    <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/create-a-site" | relative_url }}">Create a site</a>
+    <a class="btn-outline theme-primary btn-lg" href="{{ "/docs" | relative_url }}">Read the docs</a>
+  </div>
+  <p class="fs-sm fg-secondary mt-5">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>? <a href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Migrate your site</a>.</p>
 </section>
 
 <p class="text-center fs-sm fg-secondary mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>

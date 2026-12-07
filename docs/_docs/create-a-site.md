@@ -198,5 +198,3 @@ You have a published <span class="chulapa">chulapa2</span> site. Continue with
   `chulapa-skin` in `_config.yml`.
 - Add menu links, author details and more options from the
   [configuration reference](configuration).
-- Moving an existing chulapa site? Follow
-  [Migrate from chulapa](migrating-from-chulapa).

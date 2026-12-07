@@ -28,7 +28,6 @@ chulapa-skin:
   Other CSS colors work too, such as `"oklch(0.5 0.1 230)"`.
 - `use-dual-mode: true` adds a generated dark mode and the color mode
   selector. Leave it out for a light site only.
-- chulapa's `primary` key also works and sets `primary-base`.
 
 To start from a bundled skin and only fill the colors it leaves unset, keep
 its name and add `autothemer: true` instead of `skin: auto`.
@@ -90,8 +89,6 @@ chulapa-skin:
 ```
 
 Loading a font does not apply it: set the token for each family you load.
-chulapa's `googlefonts`, `font-family-base` and `headings-font-family` also
-work.
 
 ## Check the result
 

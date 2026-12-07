@@ -61,8 +61,7 @@ you want in both modes: each section is independent.
 
 - A first visit shows the main skin. A dark main skin starts dark.
 - **System** follows the device setting and changes with it.
-- The browser remembers the choice across pages. A choice made on a chulapa
-  site carries over.
+- The browser remembers the choice across pages.
 - Without JavaScript, the site shows the main skin and hides the selector.
 
 Without `use-dual-mode` or `chulapa-skin-dark`, the site has one appearance
