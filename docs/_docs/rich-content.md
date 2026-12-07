@@ -1,6 +1,6 @@
 ---
 title: Add rich content
-subtitle: Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+subtitle: Callouts, quotes, galleries, carousels, video, diagrams, math, footnotes and icons
 series:
   - id: how-to
     order: 8
@@ -21,6 +21,35 @@ Back up your site before upgrading.
 
 The classes are `callout-note`, `callout-tip`, `callout-important`,
 `callout-warning` and `callout-caution`. Each shows its title and icon.
+
+## Quotes with a source
+
+A Markdown quote takes Bootstrap's quote style without a class. To name its
+source, end it with a paragraph that has the `blockquote-footer` class:
+
+```markdown
+> Read the article aloud once before publishing it.
+>
+> The editorial checklist
+> {: .blockquote-footer}
+```
+
+The source then sits inside the quote. To keep it outside, as HTML
+recommends, write the quote in HTML with the `blockquote` class on a
+`<figure>`:
+
+```html
+<figure class="blockquote">
+  <blockquote>
+    <p>Check the preview with a keyboard before signing off.</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
+</figure>
+```
+
+Both look the same. Bootstrap's
+[blockquote documentation](https://getbootstrap.com/docs/6.0/content/typography/#blockquotes)
+shows other alignments.
 
 ## Image galleries and carousels
 

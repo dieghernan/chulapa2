@@ -154,6 +154,10 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Blockquotes without a class look like Bootstrap's `.blockquote`: a
   border at the start and body-size text instead of <span class="chulapa">chulapa</span>'s shaded box
   with larger text. Skins that style blockquotes keep their own rules.
+  A quote with an HTML source now puts `.blockquote` on a `<figure>` that
+  holds the `<blockquote>` and its `<figcaption class="blockquote-footer">`.
+  With Bootstrap 5's markup, `.blockquote` on the `<blockquote>`, the
+  source falls outside the quote's border.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.

@@ -51,8 +51,8 @@ The stalls open early, and [the shared tables](#the-tables) fill before noon.
 
 Visitors compare prices and stay for a second round.
 
-<figure>
-  <blockquote class="blockquote">
+<figure class="blockquote">
+  <blockquote>
     <p>The market is the heart of the square.</p>
   </blockquote>
   <figcaption class="blockquote-footer">A local vendor</figcaption>

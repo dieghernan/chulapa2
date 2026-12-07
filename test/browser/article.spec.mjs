@@ -519,12 +519,24 @@ test("keeps nested quotes without a second border in GitDev", async ({ page }) =
   await expect(nested.locator("xpath=..")).toHaveCSS("border-inline-start-width", "4px");
 });
 
-test("leaves the quote inside Bootstrap's figure.blockquote without a second border", async ({ page }) => {
-  await page.goto("test/auto-themer/kitchen-sink/");
-  const figure = page.locator("figure.blockquote").first();
-  await expect(figure).toHaveCSS("border-inline-start-width", "4px");
-  await expect(figure.locator("blockquote")).toHaveCSS("border-inline-start-style", "none");
-  await expect(figure.locator("blockquote")).toHaveCSS("padding-inline-start", "0px");
+// Bootstrap 6 puts .blockquote on the figure, so the source shares the quote's border (#188).
+test("keeps the source inside Bootstrap's figure.blockquote, with one border", async ({ page }) => {
+  for (const path of ["test/auto-themer/kitchen-sink/", "test/article/sink/", "test/snippets/bootstrapdemo/"]) {
+    await page.goto(path);
+    const figures = await page.locator("figure:has(> blockquote)").all();
+    expect(figures.length, path).toBeGreaterThan(0);
+    for (const figure of figures) {
+      await expect(figure, path).toHaveClass(/\bblockquote\b/);
+      await expect(figure).toHaveCSS("border-inline-start-width", "4px");
+      const quote = figure.locator("> blockquote");
+      await expect(quote).toHaveCSS("border-inline-start-style", "none");
+      await expect(quote).toHaveCSS("padding-inline-start", "0px");
+      const [quoteBox, sourceBox] = await Promise.all([quote.boundingBox(), figure.locator("> figcaption").boundingBox()]);
+      // Bootstrap's 0.5rem gap separates them, and both start after the border.
+      expect(sourceBox.y - (quoteBox.y + quoteBox.height)).toBeCloseTo(8, 0);
+      expect(sourceBox.x).toBeCloseTo(quoteBox.x, 0);
+    }
+  }
 });
 
 test("sets footnotes apart in smaller text with a text-style back link", async ({ page }) => {

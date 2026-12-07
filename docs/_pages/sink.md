@@ -55,8 +55,13 @@ with a caption.
 >
 > > A nested quote keeps its indent without a second border.
 
-<figure>
-  <blockquote class="blockquote">
+> Read the article aloud once before publishing it.
+>
+> The editorial checklist
+> {: .blockquote-footer}
+
+<figure class="blockquote">
+  <blockquote>
     <p>Check the preview with a keyboard before signing off.</p>
   </blockquote>
   <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
