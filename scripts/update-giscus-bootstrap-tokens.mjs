@@ -21,11 +21,17 @@ for (const [, block] of css.matchAll(/^:root,\s*:host\s*\{([^{}]*)\}/gm)) {
 }
 
 // The Auto Themer reads these primitives when deriving surfaces and palettes.
+// The semantic roles give a site without a skin Bootstrap's own colors, which
+// follow the iframe's color-scheme through light-dark().
 const required = [
   "primary-base", "white",
   "gray-025", "gray-050", "gray-100", "gray-200", "gray-700",
   "gray-800", "gray-900", "gray-950", "gray-975",
   "cyan-500", "green-500", "red-500", "yellow-500",
+  "bg-body", "bg-1", "bg-2", "fg-body", "fg-2",
+  "border-color", "border-subtle", "link-color", "link-hover-color",
+  "primary-fg", "primary-bg", "primary-bg-subtle", "primary-border",
+  "primary-contrast",
 ];
 const selected = new Set(required.map((name) => `--bs-${name}`));
 const declarations = [];

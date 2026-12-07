@@ -7,14 +7,6 @@
 /* Giscus renders in a separate document, so map its roles to the skin tokens. */
 main {
   font-family: var(--bs-body-font-family, system-ui), sans-serif;
-  --bs-bg-body: Canvas;
-  --bs-fg-body: CanvasText;
-  --bs-bg-1: color-mix(in srgb, var(--bs-bg-body) 94%, var(--bs-fg-body));
-  --bs-bg-2: color-mix(in srgb, var(--bs-bg-body) 88%, var(--bs-fg-body));
-  --bs-border-color: color-mix(in srgb, var(--bs-bg-body) 75%, var(--bs-fg-body));
-  --bs-primary-bg: Highlight;
-  --bs-primary-contrast: HighlightText;
-  --bs-link-color: LinkText;
 }
 
 html,
