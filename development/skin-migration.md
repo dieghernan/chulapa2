@@ -183,7 +183,7 @@ chulapa-skin:
 | `slate` | `#3a3f44` | `bg-body: "#272b30"` |
 | `yeti` | `#008cba` | |
 
-The primaries come from the Bootswatch 4.6 variables. Dark themes also
+The primaries come from the Bootswatch 5.3.8 variables, unchanged from 4.6. Dark themes also
 need a readable `fg-body` for their background. Bootswatch's typography
 and component styles are not reproduced. For `none`, omit `skin`. For `dark-bg`, set
 `bg-body: "#000"`, `fg-body: "#fff"` and `code-color: "#e9468e"`.

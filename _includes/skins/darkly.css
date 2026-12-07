@@ -1,5 +1,5 @@
 /*!
- * Bootswatch Darkly 4.6.2, adapted for chulapa2.
+ * Bootswatch Darkly 5.3.8, adapted for chulapa2.
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: dark;
@@ -7,7 +7,6 @@ color-scheme: dark;
 --bs-fg-body: #fff;
 --bs-body-font-family: Lato, system-ui, sans-serif;
 --bs-heading-font-family: Lato, system-ui, sans-serif;
---bs-body-font-size: 0.9375rem;
 /* Bootstrap's tertiary gray measures 4.06:1 on Darkly's body. */
 --bs-fg-3: color-mix(in oklch, var(--bs-fg-body) 55%, var(--bs-bg-body));
 --bs-primary-base: #375a7f;
