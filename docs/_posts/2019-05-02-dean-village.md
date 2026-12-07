@@ -1,7 +1,7 @@
 ---
 title: "Dean Village"
 header_type: hero
-header_img: "https://picsum.photos/id/1031/800/600"
+header_image: "https://picsum.photos/id/1031/800/600"
 categories: [picture]
 tags: [landscape, trips, downtown, edinburgh, kramdown, bootstrap, wikipedia, demo, image]
 author:

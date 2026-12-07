@@ -28,6 +28,11 @@ Tutorials, how-to guides, reference and explanation describe
 legacy aliases, renamed keys and retired options belong only in
 `_docs/migrating-from-chulapa.md`. Other pages link to it at most once.
 
+The site's own sources follow the same rule. `_config.yml`, front matter,
+examples and demos use the <span class="chulapa">chulapa2</span> names, such
+as `google_fonts`, `header_image`, `social_image` and the CSS tokens in
+`vars`, never the legacy aliases that the migration guide lists.
+
 ## Place each page in Diátaxis
 
 Every page in `_docs/` joins one series, which is its Diátaxis section:
