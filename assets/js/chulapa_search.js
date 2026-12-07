@@ -337,6 +337,16 @@ function loadEngine(box) {
   return loading;
 }
 
+// search/local.html writes the status messages in the page's language.
+const statusDefaults = {
+  statusSuggested: "Suggested results",
+  statusNone: "No results for “%query%”",
+  statusOne: "1 result",
+  statusOther: "%count% results",
+  statusUnavailable: "Search is not available right now.",
+};
+const message = (box, key) => box.dataset[key] || statusDefaults[key];
+
 const resultLimit = (box) => box.dataset.mode === "page" ? 50 : 8;
 
 function render(box, query, results, total = results.length) {
@@ -367,12 +377,10 @@ function render(box, query, results, total = results.length) {
     entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
-  // search/local.html writes the messages in the page's language.
-  const text = box.dataset;
-  if (!query) status.textContent = results.length ? text.statusSuggested || "Suggested results" : "";
-  else if (results.length === 0) status.textContent = (text.statusNone || "No results for “%query%”").replace("%query%", query);
-  else if (total === 1) status.textContent = text.statusOne || "1 result";
-  else status.textContent = (text.statusOther || "%count% results").replace("%count%", total.toLocaleString(document.documentElement.lang || undefined));
+  if (!query) status.textContent = results.length ? message(box, "statusSuggested") : "";
+  else if (results.length === 0) status.textContent = message(box, "statusNone").replace("%query%", query);
+  else if (total === 1) status.textContent = message(box, "statusOne");
+  else status.textContent = message(box, "statusOther").replace("%count%", total.toLocaleString(document.documentElement.lang || undefined));
   if (all) {
     const link = all.querySelector("a");
     const target = new URL(link.href);
@@ -420,7 +428,7 @@ for (const box of boxes) {
     } catch (error) {
       if (isCurrent()) {
         if (!query) render(box, "", []);
-        else status.textContent = box.dataset.statusUnavailable || "Search is not available right now.";
+        else status.textContent = message(box, "statusUnavailable");
       }
       console.error(error);
     }
