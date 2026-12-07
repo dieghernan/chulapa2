@@ -31,10 +31,7 @@ color-scheme: dark;
 {% include skins/navbar.css %}
 {% include skins/twitter-common.css %}
 
-& :where(blockquote) {
-  background-color: rgb(5.8, 31, 48);
-  color: rgb(184.8, 192.05, 196.3);
-}
+{% include skins/quote-surface.css bg='rgb(5.8, 31, 48)' color='rgb(184.8, 192.05, 196.3)' %}
 
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;

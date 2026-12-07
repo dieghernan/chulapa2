@@ -20,6 +20,7 @@ google_fonts:
 - url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
 
 chulapa-skin:
+  highlight: theme
   use-dual-mode: true
   vars:
     font-mono: "Fira Code, ui-monospace, monospace"

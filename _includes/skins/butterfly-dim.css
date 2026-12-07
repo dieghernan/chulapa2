@@ -30,10 +30,7 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: #454b52;
 {% include skins/navbar.css %}
 
-& :where(blockquote) {
-  background-color: rgb(24, 51.8, 82);
-  color: rgb(243.85, 249.2, 254.95);
-}
+{% include skins/quote-surface.css bg='rgb(24, 51.8, 82)' color='rgb(243.85, 249.2, 254.95)' %}
 
 & :where(.table thead) {
   --bs-table-bg: #208bfe;

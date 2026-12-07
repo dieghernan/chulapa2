@@ -24,5 +24,4 @@
 
 .highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
   color: var(--bs-fg-2);
-  font-style: italic;
 }

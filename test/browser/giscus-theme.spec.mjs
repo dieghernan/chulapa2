@@ -73,3 +73,42 @@ test("the fixed Giscus stylesheets use the site mode under the opposite device p
     await expect(page.getByRole("button")).toHaveCSS("background-color", colors.button);
   }
 });
+
+test("a site without a skin gives Giscus Bootstrap's colors in both modes", async ({ page, baseURL }) => {
+  const site = new URL(baseURL);
+  const probe = new URL("giscus-default-color-probe", baseURL);
+
+  await page.route("https://giscus.app/themes/*.css", (route) => route.abort());
+  await page.route((url) => url.pathname === probe.pathname, (route) => {
+    const mode = new URL(route.request().url()).searchParams.get("mode");
+    return route.fulfill({
+      contentType: "text/html",
+      body: `
+        <link rel="stylesheet" href="${new URL(`assets/css/giscus-theme-${mode}.css`, site)}">
+        <main style="background-color:var(--color-canvas-default);color:var(--color-fg-default)">
+          <a href="#" style="color:var(--color-accent-fg)">Link</a>
+        </main>`,
+    });
+  });
+
+  for (const mode of ["light", "dark"]) {
+    await page.goto(site.href);
+    const colors = await page.locator("body").evaluate((body, mode) => {
+      document.documentElement.dataset.bsTheme = mode;
+      const link = document.createElement("a");
+      link.href = "#";
+      body.append(link);
+      return {
+        background: getComputedStyle(body).backgroundColor,
+        text: getComputedStyle(body).color,
+        link: getComputedStyle(link).color,
+      };
+    }, mode);
+
+    probe.searchParams.set("mode", mode);
+    await page.goto(probe.href);
+    await expect(page.locator("main")).toHaveCSS("background-color", colors.background);
+    await expect(page.locator("main")).toHaveCSS("color", colors.text);
+    await expect(page.getByRole("link")).toHaveCSS("color", colors.link);
+  }
+});
