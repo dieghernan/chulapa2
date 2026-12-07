@@ -21,10 +21,12 @@ These settings and front matter keys behave as in chulapa:
   names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
   [highlighting palette names](theming.md#syntax-highlighting-palettes) work.
   A color mode that a visitor chose on the chulapa site still applies.
-- The legacy `vars` names `font-family-base`, `font-family-monospace`,
-  `headings-font-family`,
-  `hero-chulapa-bg-color`, `hero-chulapa-text-color`,
-  `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color`.
+- The legacy `vars` names for fonts, text, colors and corners, such as
+  `font-family-base`, `font-size-base`, `headings-color`, `text-muted` and
+  `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
+  `navbar-chulapa-*` and `footer-chulapa-*` colors. The
+  [theming reference](theming.md#configure-tokens) lists them, and the
+  names that no longer have an effect.
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and
@@ -563,7 +565,6 @@ classes, or use Bootstrap Icons.
 
 - Microformats2 and Schema.org markup in the article header, which the
   metadata audit will decide.
-- The legacy `navbar-chulapa-*` options in `vars`.
 - A RubyGems package of chulapa2.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).

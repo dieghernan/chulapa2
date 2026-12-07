@@ -1,0 +1,26 @@
+# A chulapa site configuration that uses the legacy Bootstrap 4 and
+# chulapa-* variable names (#59). The light appearance pairs a skin with a
+# named primary color, as chulapa-jekyll-gem does; the dark appearance has
+# no skin, so its navbar sits on the primary color as it did in chulapa.
+chulapa-skin:
+  skin: academia
+  autothemer: true
+  vars:
+    primary: "lightskyblue"
+    navbar-chulapa-bg-color: "#0b3954"
+    footer-chulapa-bg-color: "#2d2a32"
+    footer-chulapa-hover-color: "#ffd166"
+    font-size-base: "17px"
+    line-height-base: 1.6
+    headings-color: "#3a1f5d"
+    text-muted: "#595959"
+    green: "#1f7a3a"
+    enable-rounded: false
+    # Settings without a chulapa2 equivalent build without effect.
+    blockquote-chulapa-bg-color: "#eee"
+    enable-responsive-font-sizes: true
+chulapa-skin-dark:
+  autothemer: true
+  vars:
+    primary: "#7a3e9d"
+    navbar-chulapa-brand-color: "#2b0a3d"

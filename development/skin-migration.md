@@ -270,10 +270,10 @@ adapter keeps the original blue background, white brand and lighter blue link
 colors in the main variant. Check the shared defaults as well as explicit
 assignments when migrating a skin. [Towards preview in Chulapa][legacy-towards]
 
-**Pending.** Map the supported legacy `navbar-chulapa-*` YAML names to the
-corresponding chulapa2 settings and verify that explicit values override the
-skin defaults. Check the original derived colors again when users customize
-the backgrounds of maintainer-authored skins.
+The legacy `navbar-chulapa-*` names in `vars` map to the
+`--chulapa-skin-nav-*` properties and override the skin in both modes. A
+configured navbar background derives the colors the site leaves out, as
+Chulapa did. See the [theming reference](theming.md#configure-tokens).
 
 ## Body links
 

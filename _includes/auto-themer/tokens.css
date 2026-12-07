@@ -1,6 +1,8 @@
+{%- assign chrome_names = ',hero-chulapa-bg-color,hero-chulapa-text-color,landingpage-chulapa-bg-color,landingpage-chulapa-text-color,navbar-chulapa-bg-color,navbar-chulapa-text-color,navbar-chulapa-hover-color,navbar-chulapa-hover-bg-color,navbar-chulapa-active-color,navbar-chulapa-disabled-color,navbar-chulapa-brand-color,navbar-chulapa-brand-hover-color,footer-chulapa-bg-color,footer-chulapa-text-color,footer-chulapa-link-color,footer-chulapa-hover-color,' -%}
 {%- for option in include.vars -%}
   {%- assign option_key = option[0] | append: '' -%}
   {%- if option_key == empty -%}{%- continue -%}{%- endif -%}
+  {%- assign option_marker = option_key | prepend: ',' | append: ',' -%}
   {%- assign option_prefix = option_key | slice: 0, 2 -%}
   {%- assign option_initial = option_key | slice: 0, 1 -%}
   {%- if option_initial == '.' -%}
@@ -28,12 +30,28 @@
   {%- assign option_name = option_key -%}
   {%- if option_prefix == '--' -%}
     {%- assign option_name = option_name | remove_first: '--' -%}
-  {%- elsif option_key == 'hero-chulapa-bg-color' or option_key == 'hero-chulapa-text-color' or option_key == 'landingpage-chulapa-bg-color' or option_key == 'landingpage-chulapa-text-color' -%}
+  {%- elsif chrome_names contains option_marker -%}
+    {%- comment -%}
+      chulapa's navbar, footer, hero and landing page options map to the
+      project tokens that the skins also set.
+    {%- endcomment -%}
     {%- case option_key -%}
       {%- when 'hero-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-hero-bg' -%}
       {%- when 'hero-chulapa-text-color' -%}{%- assign option_name = 'chulapa-hero-color' -%}
       {%- when 'landingpage-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-landing-bg' -%}
-      {%- else -%}{%- assign option_name = 'chulapa-landing-color' -%}
+      {%- when 'landingpage-chulapa-text-color' -%}{%- assign option_name = 'chulapa-landing-color' -%}
+      {%- when 'navbar-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-skin-nav-bg' -%}
+      {%- when 'navbar-chulapa-text-color' -%}{%- assign option_name = 'chulapa-skin-nav-fg' -%}
+      {%- when 'navbar-chulapa-hover-color' -%}{%- assign option_name = 'chulapa-skin-nav-hover' -%}
+      {%- when 'navbar-chulapa-hover-bg-color' -%}{%- assign option_name = 'chulapa-skin-nav-hover-bg' -%}
+      {%- when 'navbar-chulapa-active-color' -%}{%- assign option_name = 'chulapa-skin-nav-active' -%}
+      {%- when 'navbar-chulapa-disabled-color' -%}{%- assign option_name = 'chulapa-skin-nav-disabled' -%}
+      {%- when 'navbar-chulapa-brand-color' -%}{%- assign option_name = 'chulapa-skin-nav-brand' -%}
+      {%- when 'navbar-chulapa-brand-hover-color' -%}{%- assign option_name = 'chulapa-skin-nav-brand-hover' -%}
+      {%- when 'footer-chulapa-bg-color' -%}{%- assign option_name = 'chulapa-footer-bg' -%}
+      {%- when 'footer-chulapa-text-color' -%}{%- assign option_name = 'chulapa-footer-color' -%}
+      {%- when 'footer-chulapa-link-color' -%}{%- assign option_name = 'chulapa-footer-link-color' -%}
+      {%- else -%}{%- assign option_name = 'chulapa-footer-link-hover-color' -%}
     {%- endcase -%}
     {%- assign prefixed_name = option_name | prepend: '--' -%}
     {%- if include.vars[prefixed_name] != nil -%}{%- continue -%}{%- endif -%}
@@ -48,6 +66,19 @@
       {%- when 'font-family-monospace' -%}{%- assign option_name = 'font-mono' -%}
       {%- when 'headings-font-family' -%}{%- assign option_name = 'heading-font-family' -%}
       {%- when 'headings-font-weight' -%}{%- assign option_name = 'heading-font-weight' -%}
+      {%- when 'headings-color' -%}{%- assign option_name = 'heading-color' -%}
+      {%- when 'font-size-base' -%}{%- assign option_name = 'body-font-size' -%}
+      {%- when 'line-height-base' -%}{%- assign option_name = 'body-line-height' -%}
+      {%- when 'text-muted' -%}{%- assign option_name = 'fg-3' -%}
+      {%- when 'blue', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'green', 'teal', 'cyan' -%}
+        {%- assign option_name = option_name | append: '-500' -%}
+      {%- when 'enable-rounded' -%}
+        {%- if include.stage == 'explicit' and option[1] == false -%}
+          {%- for radius_step in (1..9) %}
+  --bs-radius-{{ radius_step }}: 0;
+          {% endfor -%}
+        {%- endif -%}
+        {%- continue -%}
     {%- endcase -%}
     {%- assign prefixed_name = option_name | prepend: '--bs-' -%}
     {%- if include.vars[prefixed_name] != nil or option_name != option_key and include.vars[option_name] != nil -%}

@@ -189,7 +189,8 @@ These custom properties can be set in `vars` or in CSS:
 | --- | --- | --- |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash colors. chulapa's `hero-chulapa-bg-color` and `hero-chulapa-text-color` in `vars` map to them. | New |
 | `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page colors. Without them, the landing page takes the hero's colors. chulapa's `landingpage-chulapa-bg-color` and `landingpage-chulapa-text-color` in `vars` map to them. Set both, so the text keeps its contrast. | New |
-| `--chulapa-footer-bg`, `--chulapa-footer-color`, `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer colors. | New |
+| `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg`, `--chulapa-skin-nav-brand` and their state variants | Navbar colors. chulapa's `navbar-chulapa-*` options in `vars` map to them. | New |
+| `--chulapa-footer-bg`, `--chulapa-footer-color`, `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer colors. chulapa's `footer-chulapa-*` options in `vars` map to them. | New |
 
 The [theming reference](theming.md#skin-settings) describes each skin
 setting, the tokens accepted in `vars` and the legacy `vars` names.
