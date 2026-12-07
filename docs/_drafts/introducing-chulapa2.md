@@ -53,6 +53,37 @@ it.** Keep the identity, rebuild the implementation, reduce the maintenance.
 <span class="chulapa">chulapa</span> is not going away. It stays in maintenance
 mode, with bug fixes and security updates.
 
+## Three decisions with a cost
+
+Some choices were easy. These three were not, because each one gives
+something up.
+
+**Building on an alpha.** Bootstrap 6 can still change its classes and
+tokens before the stable release, and I will have to follow those changes.
+Bootstrap 5 would have been safer today, but it would have meant a second
+migration in a year or two. Bootstrap 6 also does natively what
+<span class="chulapa">chulapa</span> needed Sass for: colors, fonts and
+spacing are CSS custom properties. So the theme loads Bootstrap already
+compiled from a CDN, and a skin is a list of values instead of a rebuild of
+the framework. [Architecture on Bootstrap 6]({{ '/docs/architecture' | relative_url }})
+explains the rest.
+
+**Colors computed by the browser.** <span class="chulapa">chulapa</span>'s
+Auto Themer computed the palette in Sass when the site was built. The new
+one writes rules, with OKLCH relative colors and `color-mix()`, and the
+browser evaluates them. That ties the theme to recent browsers, the same
+ones Bootstrap 6 supports. In return, the palette stays live: changing one
+color updates every derived color, in light and dark, without rebuilding
+the site. [How the Auto Themer works]({{ '/docs/how-the-auto-themer-works' | relative_url }})
+goes into the details.
+
+**Leaving the classic GitHub Pages build.** It is the easiest way to
+publish a Jekyll site, and many <span class="chulapa">chulapa</span> sites
+use it. But it runs Jekyll 3 with a fixed set of plugins, and staying there
+meant keeping LibSass and old dependencies. <span class="chulapa">chulapa2</span>
+needs Jekyll 4.3, so sites publish with a GitHub Actions workflow. One more
+file in the repository is the price of a current toolchain.
+
 ## What stays
 
 - The <span class="chulapa">Chulapa</span> typeface and the look of headers, cards, navigation and footer.
