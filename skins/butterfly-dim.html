@@ -239,7 +239,7 @@
       </dialog>
     </header>
     <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
-      <a class="u-url" href="https://dieghernan.github.io/chulapa2/skins/butterfly-dim" hidden></a>
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/skins/butterfly-dim" hidden>https://dieghernan.github.io/chulapa2/skins/butterfly-dim</a>
       <img class="u-photo u-featured" src="https://dieghernan.github.io/chulapa2/assets/img/skins/butterfly-dim.png" alt="" hidden>
       <data class="dt-published" value="2025-03-03T00:00:00+00:00" hidden></data>
       <data class="dt-updated" value="2026-10-20T00:00:00+00:00" hidden></data>
@@ -1361,10 +1361,10 @@ contrast for your custom colors.</p>
         <h3 class="h5">Form adornments</h3>
         <div class="form-field">
           <label for="bsd-adorn-search" class="form-label">Search</label>
-          <label class="form-control form-adorn">
+          <div class="form-control form-adorn">
             <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
             <input type="search" class="form-ghost" id="bsd-adorn-search" placeholder="Search..." />
-          </label>
+          </div>
         </div>
         <label class="form-control form-adorn">
           <span class="form-adorn-text" aria-hidden="true">https://</span>
@@ -1376,8 +1376,8 @@ contrast for your custom colors.</p>
         </label>
         <div class="form-field">
           <label for="bsd-ghost" class="form-label">Ghost input</label>
-          <div class="d-flex align-items-center gap-3 p-3 border rounded-3">
-            <i class="bi bi-chat" aria-hidden="true"></i>
+          <div class="form-control form-adorn">
+            <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-chat"></i></span>
             <input type="text" class="form-ghost" id="bsd-ghost" placeholder="Write without a border" />
           </div>
         </div>
@@ -2746,9 +2746,9 @@ contrast for your custom colors.</p>
     <div class="collapse collapse-horizontal" id="bsd-collapse-horizontal">
       <div class="card card-body w-12">Horizontal collapse content.</div>
     </div>
-    <div class="p-4 rounded-5 border" data-bs-toggle="toggler" data-bs-value="bg-2" data-bs-attribute="class" role="button" tabindex="0">
-      Click this panel to toggle <code>.bg-2</code> with the toggler.
-    </div>
+    <button type="button" class="d-block w-100 p-4 rounded-5 border text-start" data-bs-toggle="toggler" data-bs-value="bg-2" data-bs-attribute="class">
+      Press this panel to toggle <code>.bg-2</code> with the toggler.
+    </button>
   </section>
   <!-- Helpers -->
   <section class="vstack gap-5" aria-labelledby="bsd-helpers">
@@ -2950,14 +2950,10 @@ contrast for your custom colors.</p>
   <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="https://www.youtube-nocookie.com/embed/1hXYuWTWVww" title="Menorca - Isla Bonita" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen=""></iframe>
 </div>
 
-<h3 id="spotify-embeds" aria-label="Spotify embeds">Spotify embeds<a href="#spotify-embeds" class="chulapa-heading-anchor" title="Permalink to Spotify embeds"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Spotify embeds</span></a></h3>
+<h3 id="spotify-embeds" aria-label="Spotify embed">Spotify embed<a href="#spotify-embeds" class="chulapa-heading-anchor" title="Permalink to Spotify embed"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Spotify embed</span></a></h3>
 <div class="bs-component">
   <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 <p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/51UMKmK4msZFxtUhOu06zs">Open Belief by John Mayer on Spotify</a></p>
-  <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/album/5Dgqy4bBg09Rdw7CQM545s" title="Unknown Pleasures by Joy Division on Spotify" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="visually-hidden-focusable"><a href="https://open.spotify.com/album/5Dgqy4bBg09Rdw7CQM545s">Open Unknown Pleasures by Joy Division on Spotify</a></p>
-  <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/playlist/5tr0xVMrZnw7PLC9Kpkr3E" title="One World playlist on Spotify" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="visually-hidden-focusable"><a href="https://open.spotify.com/playlist/5tr0xVMrZnw7PLC9Kpkr3E">Open One World playlist on Spotify</a></p>
 </div>
 
 <h3 id="leaflet-map" aria-label="Leaflet map">Leaflet map<a href="#leaflet-map" class="chulapa-heading-anchor" title="Permalink to Leaflet map"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Leaflet map</span></a></h3>
@@ -3069,7 +3065,7 @@ for more components in the site’s own skin.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#use-this-skin" class="nav-link">Use this skin</a></li><li class="nav-item d-block"><a href="#customize-and-check" class="nav-link">Customize and check</a></li><li class="nav-item d-block"><a href="#skin-selector" class="nav-link">Select a skin</a></li><li class="nav-item d-block"><a href="#series-example" class="nav-link">Compare skins</a></li><li class="nav-item d-block"><a href="#bsd-navbars" class="nav-link">Navbars</a></li><li class="nav-item d-block"><a href="#bsd-buttons" class="nav-link">Buttons</a></li><li class="nav-item d-block"><a href="#bsd-typography" class="nav-link">Typography</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#bsd-prose-title" class="nav-link">Prose wrapper</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#bsd-forms" class="nav-link">Forms</a></li><li class="nav-item d-block"><a href="#bsd-navs" class="nav-link">Navs</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#tabs" class="nav-link">Tabs</a></li><li class="nav-item d-block"><a href="#pills" class="nav-link">Pills and underline</a></li><li class="nav-item d-block"><a href="#breadcrumbs" class="nav-link">Breadcrumbs</a></li><li class="nav-item d-block"><a href="#pagination" class="nav-link">Pagination</a></li><li class="nav-item d-block"><a href="#stepper" class="nav-link">Stepper</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-indicators" class="nav-link">Indicators</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#alerts" class="nav-link">Alerts</a></li><li class="nav-item d-block"><a href="#badges" class="nav-link">Badges</a></li><li class="nav-item d-block"><a href="#chips" class="nav-link">Chips</a></li><li class="nav-item d-block"><a href="#avatars" class="nav-link">Avatars</a></li><li class="nav-item d-block"><a href="#spinners" class="nav-link">Spinners</a></li><li class="nav-item d-block"><a href="#placeholders" class="nav-link">Placeholders</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-progress" class="nav-link">Progress</a></li><li class="nav-item d-block"><a href="#bsd-containers" class="nav-link">Containers</a></li><li class="nav-item d-block"><a href="#bsd-overlays" class="nav-link">Dialogs and overlays</a></li><li class="nav-item d-block"><a href="#bsd-helpers" class="nav-link">Helpers and utilities</a></li><li class="nav-item d-block"><a href="#chulapa2" class="nav-link"><span class="chulapa">chulapa2</span> components</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#image-gallery" class="nav-link">Image gallery</a></li><li class="nav-item d-block"><a href="#image-carousel" class="nav-link">Image carousel</a></li><li class="nav-item d-block"><a href="#video-preview" class="nav-link">Video</a></li><li class="nav-item d-block"><a href="#spotify-embeds" class="nav-link">Spotify embeds</a></li><li class="nav-item d-block"><a href="#leaflet-map" class="nav-link">Leaflet map</a></li><li class="nav-item d-block"><a href="#mermaid-examples" class="nav-link">Mermaid examples</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li></ul></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#use-this-skin" class="nav-link">Use this skin</a></li><li class="nav-item d-block"><a href="#customize-and-check" class="nav-link">Customize and check</a></li><li class="nav-item d-block"><a href="#skin-selector" class="nav-link">Select a skin</a></li><li class="nav-item d-block"><a href="#series-example" class="nav-link">Compare skins</a></li><li class="nav-item d-block"><a href="#bsd-navbars" class="nav-link">Navbars</a></li><li class="nav-item d-block"><a href="#bsd-buttons" class="nav-link">Buttons</a></li><li class="nav-item d-block"><a href="#bsd-typography" class="nav-link">Typography</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#bsd-prose-title" class="nav-link">Prose wrapper</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#bsd-forms" class="nav-link">Forms</a></li><li class="nav-item d-block"><a href="#bsd-navs" class="nav-link">Navs</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#tabs" class="nav-link">Tabs</a></li><li class="nav-item d-block"><a href="#pills" class="nav-link">Pills and underline</a></li><li class="nav-item d-block"><a href="#breadcrumbs" class="nav-link">Breadcrumbs</a></li><li class="nav-item d-block"><a href="#pagination" class="nav-link">Pagination</a></li><li class="nav-item d-block"><a href="#stepper" class="nav-link">Stepper</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-indicators" class="nav-link">Indicators</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#alerts" class="nav-link">Alerts</a></li><li class="nav-item d-block"><a href="#badges" class="nav-link">Badges</a></li><li class="nav-item d-block"><a href="#chips" class="nav-link">Chips</a></li><li class="nav-item d-block"><a href="#avatars" class="nav-link">Avatars</a></li><li class="nav-item d-block"><a href="#spinners" class="nav-link">Spinners</a></li><li class="nav-item d-block"><a href="#placeholders" class="nav-link">Placeholders</a></li></ul></li><li class="nav-item d-block"><a href="#bsd-progress" class="nav-link">Progress</a></li><li class="nav-item d-block"><a href="#bsd-containers" class="nav-link">Containers</a></li><li class="nav-item d-block"><a href="#bsd-overlays" class="nav-link">Dialogs and overlays</a></li><li class="nav-item d-block"><a href="#bsd-helpers" class="nav-link">Helpers and utilities</a></li><li class="nav-item d-block"><a href="#chulapa2" class="nav-link"><span class="chulapa">chulapa2</span> components</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#image-gallery" class="nav-link">Image gallery</a></li><li class="nav-item d-block"><a href="#image-carousel" class="nav-link">Image carousel</a></li><li class="nav-item d-block"><a href="#video-preview" class="nav-link">Video</a></li><li class="nav-item d-block"><a href="#spotify-embeds" class="nav-link">Spotify embed</a></li><li class="nav-item d-block"><a href="#leaflet-map" class="nav-link">Leaflet map</a></li><li class="nav-item d-block"><a href="#mermaid-examples" class="nav-link">Mermaid examples</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li></ul></li></ul>
                 </nav>
               </div>
             </dialog>
