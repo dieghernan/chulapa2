@@ -1,0 +1,121 @@
+---
+title: Add rich content
+subtitle: Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+series:
+  - id: how-to
+    order: 8
+render_with_liquid: false
+---
+
+Write posts and pages in Markdown, and add these components where the text
+needs them. The [component demo](../sink) shows each one rendered.
+
+## Callouts
+
+Put a class on the paragraph after it:
+
+```markdown
+Back up your site before upgrading.
+{: .callout-warning}
+```
+
+The classes are `callout-note`, `callout-tip`, `callout-important`,
+`callout-warning` and `callout-caution`. Each shows its title and icon.
+
+## Image galleries and carousels
+
+Give a folder of images a gallery name in `_config.yml`:
+
+```yaml
+defaults:
+  - scope:
+      path: assets/img/gallery
+    values:
+      image_col: gallery
+```
+
+Then show them as a masonry grid or a carousel:
+
+```liquid
+{% include snippets/masonry.html internal="gallery" %}
+
+{% include snippets/carousel.html internal="gallery" controls=true indicators=true %}
+```
+
+- `external="https://…/a.jpg, https://…/b.jpg"` takes images from other
+  sites instead.
+- The carousel advances every 5 seconds and has a pause button. Set
+  `interval=0` to change slides only by hand.
+- `photoswipe=true` on either include opens the images full screen in
+  [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
+
+For a single image with a caption, see
+[Add a post, a page and an image](first-post-and-page#4-write-a-post).
+
+## Video and audio
+
+```liquid
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca, Isla Bonita" %}
+
+{% include snippets/video.html fileurl="/assets/video/walk.mp4" name="A walk in Retiro" %}
+
+{% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" type="track" title="Belief by John Mayer on Spotify" %}
+```
+
+`provider` accepts `youtube`, `vimeo`, `dailymotion`, `google-drive` and
+`bilibili`. Players load when they scroll into view. `name` labels the
+player for screen readers. Spotify's `type` is `track`, `album` or
+`playlist`.
+
+## Diagrams
+
+Set `mermaid: true` in the front matter and write a
+[Mermaid](https://mermaid.js.org/) diagram in a fenced block:
+
+````markdown
+```mermaid
+flowchart LR
+  accTitle: Publishing flow
+  accDescr: A commit starts a build, which publishes the site.
+  A[Commit] --> B[Build] --> C[Publish]
+```
+````
+
+`accTitle` and `accDescr` describe the diagram to screen readers. The
+diagram follows the color mode.
+
+## Math
+
+Set `mathjax: true` in the front matter and write the formula between `$$`:
+
+```markdown
+The area of a circle is $$A = \pi r^2$$.
+
+$$
+e^{i\pi} + 1 = 0
+$$
+```
+
+A formula on its own lines shows as a centered block.
+
+## Footnotes
+
+```markdown
+Madrid has been the capital since 1561.[^capital]
+
+[^capital]: Except from 1601 to 1606, when the court moved to Valladolid.
+```
+
+The notes collect at the end of the page, with links back to the text.
+
+## Icons
+
+Use any [Bootstrap Icons](https://icons.getbootstrap.com/) class:
+
+```html
+<i class="bi bi-geo-alt" aria-hidden="true"></i> Madrid
+```
+
+Hide decorative icons with `aria-hidden="true"`. An icon that stands alone,
+such as in a link, needs a text label for screen readers. For Font Awesome,
+see the [icons reference](configuration#icons).
