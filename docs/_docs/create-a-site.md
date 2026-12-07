@@ -1,8 +1,9 @@
 ---
 title: Create a site
 subtitle: Publish a <span class="chulapa">chulapa2</span> site on GitHub Pages from your browser
-diataxis: tutorial
-order: 1
+series:
+  - id: tutorials
+    order: 1
 render_with_liquid: false
 ---
 

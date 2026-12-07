@@ -1,8 +1,9 @@
 ---
 title: Add a post, a page and an image
 subtitle: Grow the site from the first tutorial
-diataxis: tutorial
-order: 2
+series:
+  - id: tutorials
+    order: 2
 render_with_liquid: false
 ---
 

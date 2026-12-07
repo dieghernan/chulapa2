@@ -1,8 +1,9 @@
 ---
 title: Theming and skins
 subtitle: Skins, the Auto Themer, color modes and theme tokens
-diataxis: reference
-order: 3
+series:
+  - id: reference
+    order: 3
 render_with_liquid: false
 ---
 

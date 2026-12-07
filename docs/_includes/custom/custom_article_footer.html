@@ -1,0 +1,7 @@
+{%- comment -%}
+  Each documentation page ends with its section's series: previous and next
+  pages and an index of the section. The demo pages place their own series.
+{%- endcomment -%}
+{%- if page.collection == "docs" %}
+{% include snippets/series-chapters.html %}
+{%- endif %}

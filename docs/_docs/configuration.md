@@ -1,8 +1,9 @@
 ---
 title: Configuration
 subtitle: Every _config.yml option and front matter key
-diataxis: reference
-order: 1
+series:
+  - id: reference
+    order: 1
 render_with_liquid: false
 ---
 

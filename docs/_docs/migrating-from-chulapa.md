@@ -1,8 +1,9 @@
 ---
 title: Migrate from chulapa
 subtitle: 'Move an existing chulapa site to <span class="chulapa">chulapa2</span>'
-diataxis: how-to
-order: 2
+series:
+  - id: how-to
+    order: 2
 render_with_liquid: false
 ---
 

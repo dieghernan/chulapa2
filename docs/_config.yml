@@ -107,12 +107,29 @@ algolia:
     indexLanguages:
     - en
 
-# Reading series for snippets/series-chapters.html: the public demo pages.
+# Reading series for snippets/series-chapters.html: the public demo pages
+# and one series per documentation section, which /docs lists.
 series:
   demos:
     label: '<span class="chulapa">chulapa2</span> demos'
     part_label: Demo
     index_label: All demos
+  tutorials:
+    label: Tutorials
+    part_label: Tutorial
+    index_label: All tutorials
+  how-to:
+    label: How-to guides
+    part_label: Guide
+    index_label: All how-to guides
+  reference:
+    label: Reference
+    part_label: Page
+    index_label: All reference pages
+  explanation:
+    label: Explanation
+    part_label: Page
+    index_label: All explanation pages
   skin-previews:
     label: Skin previews
     part_label: Preview
