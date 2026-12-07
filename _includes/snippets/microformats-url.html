@@ -2,5 +2,5 @@
   {%- include snippets/resolve-canonical-url.html url=page.url canonical=page.canonical_url -%}
 {%- endcapture -%}
 {%- unless microformats_url == empty -%}
-<a class="u-url" href="{{ microformats_url | escape }}" hidden></a>
+<a class="u-url" href="{{ microformats_url | escape }}" hidden>{{ microformats_url | escape }}</a>
 {%- endunless -%}

@@ -639,10 +639,10 @@
         <h3 class="h5">Form adornments</h3>
         <div class="form-field">
           <label for="bsd-adorn-search" class="form-label">Search</label>
-          <label class="form-control form-adorn">
+          <div class="form-control form-adorn">
             <span class="form-adorn-icon" aria-hidden="true"><i class="bi bi-search"></i></span>
             <input type="search" class="form-ghost" id="bsd-adorn-search" placeholder="Search...">
-          </label>
+          </div>
         </div>
         <label class="form-control form-adorn">
           <span class="form-adorn-text" aria-hidden="true">https://</span>
@@ -1471,9 +1471,9 @@
     <div class="collapse collapse-horizontal" id="bsd-collapse-horizontal">
       <div class="card card-body w-12">Horizontal collapse content.</div>
     </div>
-    <div class="p-4 rounded-5 border" data-bs-toggle="toggler" data-bs-value="bg-2" data-bs-attribute="class" role="button" tabindex="0">
-      Click this panel to toggle <code>.bg-2</code> with the toggler.
-    </div>
+    <button type="button" class="d-block w-100 p-4 rounded-5 border text-start" data-bs-toggle="toggler" data-bs-value="bg-2" data-bs-attribute="class">
+      Press this panel to toggle <code>.bg-2</code> with the toggler.
+    </button>
   </section>
   <!-- Helpers -->
   <section class="vstack gap-5" aria-labelledby="bsd-helpers">
