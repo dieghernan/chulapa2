@@ -9,17 +9,3 @@ Jekyll::Hooks.register :site, :post_read do |site|
 
   docs.docs.each { |doc| doc.data["markdown"] = doc.content }
 end
-
-# jekyll-algolia copies the front matter into every record. The Markdown
-# source would repeat the page in each one and exceed the record size limit.
-module Jekyll
-  module Algolia
-    module Hooks
-      def self.before_indexing_each(record, _node, _context)
-        record.delete(:markdown)
-        record.delete("markdown")
-        record
-      end
-    end
-  end
-end
