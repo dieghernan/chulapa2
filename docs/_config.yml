@@ -60,6 +60,7 @@ algolia:
   - _includes/*.html
   - _pages/404.html
   - _pages/search.md
+  - _skins/*.md
   - blog/*.html
   - index.html
   - index.md
