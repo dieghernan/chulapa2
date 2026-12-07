@@ -71,8 +71,9 @@ settings as they are. Blank settings use the theme defaults, and the
 
 Select **Commit changes** and confirm.
 
-The large heading of the home page comes from the `title` and `subtitle` at
-the top of `index.html`. Change them the same way when you like.
+The large heading of the home page shows the new `title` and
+`description`. To give the home page a heading of its own, add `title` and
+`subtitle` at the top of `index.html`.
 
 ## 4. Open your site
 
