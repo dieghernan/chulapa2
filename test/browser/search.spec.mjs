@@ -437,8 +437,8 @@ test("indexes only the pages search should list", async ({ page, request }) => {
     title_html: expect.stringContaining("<em>Tapas</em>"),
   });
   expect(documents.find(({ url }) => url.endsWith("/test/posts/opening-hours/"))).not.toHaveProperty("title_html");
-  // include_on_search: false, a noindex page, the search page and paginated copies stay out.
-  for (const left of ["/test/search-hidden/", "/404.html", "/test/search/", "/test/blog/page2/"]) {
+  // include_on_search: false, a noindex page, the search and subscription pages and paginated copies stay out.
+  for (const left of ["/test/search-hidden/", "/subscribe/", "/404.html", "/test/search/", "/test/blog/page2/"]) {
     expect(urls.some((url) => url.endsWith(left)), left).toBe(false);
   }
   expect(urls.filter((url) => url.endsWith("/test/blog/"))).toHaveLength(1);
