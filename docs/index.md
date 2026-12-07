@@ -50,7 +50,7 @@ project_links:
 
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
-  <p>Publish your first site from the browser in about 15 minutes, with no software to install.</p>
+  <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
   <div class="d-flex flex-wrap justify-content-center gap-3">
     <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/create-a-site" | relative_url }}">Create a site</a>
     <a class="btn-outline theme-primary btn-lg" href="{{ "/docs" | relative_url }}">Read the docs</a>

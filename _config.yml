@@ -18,7 +18,7 @@ title               :     # Plain text: browser tab, metadata and the navbar bra
 description         :     # Default metadata description for the home page.
 url                 :     # Public origin, e.g. https://username.github.io
 baseurl             :     # Path of the site, e.g. /repository, or "" for a root site.
-lang                :     # default[en-US] Language tag. chulapa's locale also works.
+lang                :     # default[en-US] Language tag.
 words_per_minute    :     # default[200] Reading time in the tag and category clouds.
 timezone            :     # e.g. Europe/Madrid
 
@@ -33,8 +33,8 @@ author:
   #   - url: https://github.com/username   # Or an email address.
   #     icon: bi bi-github                 # Bootstrap Icons, or Font Awesome (see A.3).
   #     label: GitHub
-x_handle            :     # X account for the X Card. chulapa's twitter_site also works.
-social_image        :     # Default sharing image. chulapa's og_image also works.
+x_handle            :     # X account for the X Card.
+social_image        :     # Default sharing image.
 # social_image_alt: A street in Madrid
 # social_image_width: 1200
 # social_image_height: 630
@@ -109,18 +109,17 @@ footer:
 # C. Appearance
 # Skins, the Auto Themer and the tokens in vars: https://dieghernan.github.io/chulapa2/docs/theming
 # C.1. Google Fonts
-# chulapa's googlefonts also works.
 google_fonts: []
 #  - url: https://fonts.googleapis.com/css2?family=Raleway&family=Rubik&display=swap
 
 # C.2. Main appearance
 chulapa-skin:
   skin              :     # A bundled skin, e.g. gitdev.
-  autothemer        :     # true generates a palette from vars.primary.
+  autothemer        :     # true generates a palette from vars.primary-base.
   highlight         :     # default[theme] Syntax highlighting palette.
   use-dual-mode     :     # true adds the alternate appearance and the color mode control.
   vars:
-    primary         :     # e.g. "#285d70"
+    primary-base    :     # e.g. "#285d70"
     # body-font-family: "Rubik, sans-serif"
     # heading-font-family: "Raleway, sans-serif"
 
@@ -146,7 +145,7 @@ chulapa-skin:
 #     part_label: Part        # default[Part]
 #     index_label: All parts  # default[Series index]
 
-# D.3. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/configuration
+# D.3. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/front-matter
 defaults:
   - scope:
       path: ""

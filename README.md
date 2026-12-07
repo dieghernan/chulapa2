@@ -2,6 +2,8 @@
 
 An independent successor to chulapa, built with Jekyll 4 and Bootstrap 6.
 
+To start a site, use the [chulapa2 101 template](https://github.com/dieghernan/chulapa2-101).
+
 ## Develop locally
 
 The public site lives in `docs/` and builds against the theme in this

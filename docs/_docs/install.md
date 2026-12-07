@@ -8,7 +8,8 @@ render_with_liquid: false
 ---
 
 Use this guide when you already have a Jekyll site and build it with Bundler.
-For a first site from scratch, follow [Create a site](create-a-site).
+For a first site, follow [Create a site](create-a-site), which starts from
+the [<span class="chulapa">chulapa2</span> 101 template](https://github.com/dieghernan/chulapa2-101).
 
 <span class="chulapa">chulapa2</span> needs Jekyll 4.3 or later, so it does not
 build in GitHub Pages' legacy environment. Publish with GitHub Actions or
@@ -112,11 +113,67 @@ previous theme. See
 
 ## Publish
 
-In **Settings > Pages**, set the source to **GitHub Actions** and add the
-workflow from [Create a site](create-a-site#6-add-the-publishing-workflow).
+In **Settings > Pages**, set the source to **GitHub Actions**. Then add
+this workflow as `.github/workflows/pages.yml`:
+
+```yaml
+name: Deploy site to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
 It builds with your `Gemfile` and passes the repository path as `baseurl`.
-On other hosts, keep your deployment and set `url` and `baseurl` in
-`_config.yml`.
+With [jekyll-github-metadata](configuration#plugins), also pass your
+repository to the build step, so the plugin can read it:
+
+```yaml
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+The [<span class="chulapa">chulapa2</span> 101 template](https://github.com/dieghernan/chulapa2-101)
+uses this workflow. On other hosts, keep your deployment and set `url` and
+`baseurl` in `_config.yml`.
 
 ## Update the theme
 

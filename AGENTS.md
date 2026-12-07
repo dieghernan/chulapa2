@@ -260,6 +260,16 @@ Use the original chulapa documentation as a reference for functional coverage, n
 
 The documentation must be substantially more concise and easier to maintain than the original chulapa documentation.
 
+### Starter template
+
+[chulapa2-101](https://github.com/dieghernan/chulapa2-101) is the template
+repository that new sites start from. Keep it in step with the theme: when a
+change adds, renames or removes a `_config.yml` setting, update its
+`_config.yml`, and when the public `docs/_pages/sink.md` changes, update its
+`_pages/sink.md`. Its sample images come from
+[Lorem Picsum](https://picsum.photos/); the image rules for the public site
+do not apply to it.
+
 ### Documentation principles
 
 - Every page must address a clear user need.

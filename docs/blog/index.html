@@ -42,7 +42,7 @@ excerpt: Latest news
       <a class="page-link border-0 px-3 sm:px-4" href="{{ blog_first }}"><i class="bi bi-skip-start-fill" aria-hidden="true"></i><span class="visually-hidden">First page</span></a>
     </li>
     <li class="page-item{% unless paginator.previous_page %} invisible{% endunless %}">
-      <a class="page-link border-0 px-3 sm:px-4" href="{{ paginator.previous_page_path | default: blog_first | relative_url }}"><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Previous page</span></a>
+      <a class="page-link border-0 px-3 sm:px-4" href="{{ paginator.previous_page_path | relative_url | default: blog_first }}"><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Previous page</span></a>
     </li>
     <li class="d-flex flex-grow-1">
       <ul class="list-unstyled d-flex flex-grow-1 justify-content-center chulapa-pagination-inner">
@@ -55,7 +55,7 @@ excerpt: Latest news
       </ul>
     </li>
     <li class="page-item{% unless paginator.next_page %} invisible{% endunless %}">
-      <a class="page-link border-0 px-3 sm:px-4" href="{{ paginator.next_page_path | default: blog_first | relative_url }}"><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Next page</span></a>
+      <a class="page-link border-0 px-3 sm:px-4" href="{{ paginator.next_page_path | relative_url | default: blog_first }}"><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Next page</span></a>
     </li>
     <li class="page-item{% if paginator.page >= blog_prelast %} invisible{% endif %}">
       <a class="page-link border-0 px-3 sm:px-4" href="{{ site.paginate_path | replace: ':num', paginator.total_pages | relative_url }}"><i class="bi bi-skip-end-fill" aria-hidden="true"></i><span class="visually-hidden">Last page</span></a>
