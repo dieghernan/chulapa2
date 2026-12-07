@@ -1,0 +1,28 @@
+{%- comment -%}
+  The site's custom_head hook. Catalog pages add their skin over main.css.
+  A dark skin opens in dark mode unless the visitor chose a mode: the script
+  selects it through the color mode control and keeps that choice unsaved.
+{%- endcomment -%}
+{%- if page.collection == 'skins' and page.skin %}
+  {%- include skins/resolve.html name=page.skin %}
+    <link rel="stylesheet" href="{{ '/assets/css/skins/' | append: page.skin | append: '.css' | absolute_url }}">
+  {%- if resolved_scheme == 'dark' %}
+    <script>
+      (() => {
+        const key = "chulapa2-color-mode";
+        try {
+          if (localStorage.getItem(key) !== null || localStorage.getItem("chulapa-theme") !== null) return;
+        } catch {
+          return;
+        }
+        document.documentElement.dataset.bsTheme = "dark";
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelector('#site-color-mode-control [data-color-mode="dark"]')?.click();
+          try {
+            localStorage.removeItem(key);
+          } catch {}
+        });
+      })();
+    </script>
+  {%- endif %}
+{%- endif -%}

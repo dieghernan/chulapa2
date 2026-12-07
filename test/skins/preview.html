@@ -1,0 +1,45 @@
+---
+layout: default
+# The skin's catalog image: scripts/generate-skin-previews.mjs captures this
+# page at 960 x 540 for each skin, and scripts/build-skin-fixtures.rb sets
+# the title from the skin's catalog page.
+title: Skin preview
+subtitle: A place for your ideas
+header_type: base
+permalink: /test/skins/preview/
+skin_preview_image: true
+published: false
+---
+{%- assign roles = 'primary,secondary,success,info,warning,danger' | split: ',' %}
+<div class="row g-6">
+  <section class="md:col-6" aria-labelledby="preview-typography">
+    <h2 class="h4" id="preview-typography">Typography</h2>
+    <p>Readable articles and familiar components. Share your stories and <a href="#preview-components">explore something new</a>.</p>
+    <h3 class="h5">Buttons</h3>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+    {%- for role in roles %}
+      <button class="btn-solid theme-{{ role }} btn-sm" type="button">{{ role | capitalize }}</button>
+    {%- endfor %}
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+    {%- for role in roles %}
+      <button class="btn-outline theme-{{ role }} btn-sm" type="button">{{ role | capitalize }}</button>
+    {%- endfor %}
+    </div>
+  </section>
+  <section class="md:col-6" aria-labelledby="preview-components">
+    <h2 class="h4" id="preview-components">Components</h2>
+    <p class="callout-tip" role="note" aria-label="Tip">Arrive early to <a href="#preview-components">find a table</a>.</p>
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title h5">A fresh perspective</h3>
+        <p class="card-text">Ideas and stories to remember.</p>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <a class="btn-solid theme-primary" href="#preview-components">Read more</a>
+          <span class="badge theme-info">Travel</span>
+          <span class="badge theme-secondary">Notes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

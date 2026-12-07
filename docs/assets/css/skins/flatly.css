@@ -1,0 +1,5 @@
+---
+# The flatly skin over the site stylesheet, for its catalog page.
+layout: null
+---
+{% include catalog/skin.css skin="flatly" %}

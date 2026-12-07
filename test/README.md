@@ -92,6 +92,24 @@ a new component, add its fixture page and targets to `componentPages`; the
 skin suite then runs one test per skin and page. Keep `sampleSkins` in
 `browser/skins.spec.mjs` covering every kind of skin when the catalog grows.
 
+## Skin catalog images
+
+The skin catalog in `docs/` shows one image per skin: a capture of
+[`skins/preview.html`](skins/preview.html) built with the skin in its main
+mode and titled from its catalog page. Regenerate the 960 × 540 PNG (social
+image) and WebP (catalog card) in `docs/assets/img/skins/` after changing a
+skin or the sample:
+
+```sh
+npm run skins:previews                    # every skin in docs/_skins
+npm run skins:previews -- academia cyborg # only these skins
+```
+
+The script builds the skin fixtures into `_site_previews/`, serves them on
+port 4190 (`CHULAPA2_PREVIEW_PORT`) and stops if a font fails to load or the
+sample does not fit. Skin fonts load from Google Fonts, so it needs network
+access.
+
 GitHub Pages publishes the site in `docs/`, which builds to `docs/_site/`
 with its own configuration and `Gemfile`. The fixtures, the preview output,
 Playwright reports and this guide stay out of that build.

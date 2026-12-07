@@ -1,0 +1,23 @@
+---
+layout: default
+title: Sunset
+subtitle: Hungover on the beach at sunrise
+excerpt: Sunset, hungover on the beach at sunrise developed by Tophat Themes.
+header_img: https://images.unsplash.com/photo-1503756043224-101dab0dcb30?ixlib=rb-0.3.5&ixid=eyJhcHBfaWQiOjEyMDd9&s=4bd62d181f78bd2f85ab23a677acd6f4&auto=format&w=900&q=80
+date: 2019-03-07
+last_modified_at: 2026-10-20
+tags: [skin, bootstrap, tophat, header-splash,image]
+categories: [skins]
+skin: sunset
+social_image: /assets/img/skins/sunset.png
+skin_author: Tophat Themes
+series:
+  - id: skin-previews
+    order: 370
+---
+
+Developed by [Tophat Themes](https://themesguide.github.io/top-hat/dist/).
+
+{% include catalog/skin-setup.md %}
+
+{% include catalog/skin-demo.html %}

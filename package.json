@@ -7,6 +7,7 @@
     "preview:test": "node scripts/preview-test.mjs",
     "test": "playwright test",
     "test:skins": "node scripts/test-skins.mjs",
+    "skins:previews": "node scripts/generate-skin-previews.mjs",
     "validate:structured-data": "node scripts/validate-structured-data.mjs"
   },
   "devDependencies": {
