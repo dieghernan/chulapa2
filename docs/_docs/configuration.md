@@ -19,6 +19,7 @@ in [Theming and skins](theming), and metadata in
 | --- | --- | --- |
 | `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. |
 | `description` | | Metadata description of the home page and the feeds. |
+| `subtitle` | | Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
 | `url` and `baseurl` | | Public origin, such as `https://ana.github.io`, and path, such as `/blog`. Layouts build asset and link URLs from both. |
 | `lang` | `en-US` | Site language for `<html lang>`, the feeds and translated dates. |
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
@@ -27,18 +28,20 @@ in [Theming and skins](theming), and metadata in
 | `words_per_minute` | `200` | Reading speed for the reading times in the tag and category clouds and the feeds. |
 | `publisher` | | Publisher for structured data. See [structured data](seo-and-feeds#structured-data). |
 
-Without `author.name`, the author card and footer use the GitHub owner's
-name, and the footer then falls back to `title`.
+Without `author.name`, the footer shows `title`. With
+[jekyll-github-metadata](#plugins), the author card and footer use the
+repository owner's name instead.
 
 ## Plugins
 
-<span class="chulapa">chulapa2</span> uses two optional Jekyll plugins. List
-those you use under `plugins`, and in the `Gemfile`:
+<span class="chulapa">chulapa2</span> works with these optional Jekyll plugins.
+List those you use under `plugins`, and in the `Gemfile`:
 
 | Plugin | Enables |
 | --- | --- |
 | [jekyll-paginate](https://jekyllrb.com/docs/pagination/) | Blog index pagination with `paginate`. |
 | [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) | `sitemap.xml`, which the 404 page reads to suggest the closest page. |
+| [jekyll-github-metadata](https://github.com/jekyll/github-metadata) | Fallbacks from the GitHub repository when a setting is missing: the owner's name, profile and avatar for the author, footer, sharing image and publisher; the repository name for the feed title; and the repository description for the RSS description. |
 
 ## Blog pagination
 
@@ -163,12 +166,14 @@ Each setting enables its own tracker, and both can be used together.
 | --- | --- |
 | `comments.provider` | `giscus` or `disqus`. Pages show comments with `show_comments: true`. |
 | `comments.disqus_shortname` | The shortname from your Disqus embed hostname. |
+| `comments.giscus_include` | The include with the Giscus embed, relative to `_includes`. Default `custom/giscus.html`. |
 
 ### Giscus appearance
 
 Giscus reads its settings from the embed that the
 [Giscus generator](https://giscus.app/) writes. Put that script in
-`_includes/custom/giscus.html`. To match the site's colors and fonts,
+`_includes/custom/giscus.html`, or in the include named by
+`comments.giscus_include`. To match the site's colors and fonts,
 replace only its `data-theme` attribute:
 
 ```liquid
