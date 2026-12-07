@@ -28,22 +28,14 @@ navbar:
   brand:
     title: '<span class="chulapa">chulapa2</span>'
   nav:
-    - title: Home
-      url: /
+    - title: Blog
+      url: /blog/
     - title: Docs
       url: /docs
     - title: Skins
       url: /skins
-    - title: Demo blog
-      url: /blog/
-    - title: Other demos
-      child:
-        - title: '<span class="chulapa">chulapa2</span> Reboot'
-          url: "/reboot"
-        - title: '<span class="chulapa">chulapa2</span> kitchen sink'
-          url: "/sink"
-        - title: '<i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink'
-          url: "/bootstrap6"
+    - title: Demos
+      url: /demo
 footer:
   copyright: '&copy; 2026 dieghernan'
 
@@ -105,13 +97,18 @@ algolia:
     indexLanguages:
     - en
 
-# Reading series for snippets/series-chapters.html: the public demo pages
-# and one series per documentation section, which /docs lists.
+# Reading series for snippets/series-chapters.html: the component pages,
+# the rich content demos and one series per documentation section, which
+# /docs lists.
 series:
   demos:
-    label: '<span class="chulapa">chulapa2</span> demos'
+    label: Component pages
+    part_label: Page
+    index_label: All component pages
+  rich-content:
+    label: Rich content
     part_label: Demo
-    index_label: All demos
+    index_label: All rich content demos
   tutorials:
     label: Tutorials
     part_label: Tutorial
@@ -133,8 +130,8 @@ series:
     part_label: Preview
     index_label: Browse all skin previews
 
-# The documentation, listed at /docs, and the skin catalog: one page per
-# bundled skin, listed at /skins.
+# The documentation, listed at /docs, the skin catalog, one page per
+# bundled skin listed at /skins, and the layout and feature demos at /demo.
 collections:
   docs:
     output: true
@@ -142,6 +139,9 @@ collections:
   skins:
     output: true
     permalink: /skins/:name
+  demo:
+    output: true
+    permalink: /demo/:name
 
 # chulapa's blog pagination. Sites with a paginated blog index also set
 # paginate, paginate_path and optionally paginator_maxnum (default 3).
@@ -199,6 +199,21 @@ defaults:
       breadcrumb_list:
         - label: Skins
           url: /skins
+  - scope:
+      path: ""
+      type: demo
+    values:
+      include_on_search: true
+      include_on_feed: false
+      show_bottomnavs: true
+      show_tags: true
+      show_categories: true
+      cloudtag_url: /demo/tags
+      cloudcategory_url: /demo/categories
+      show_breadcrumb: true
+      breadcrumb_list:
+        - label: Demos
+          url: /demo
   - scope:
       path: assets/img/kitchen-sink
     values:

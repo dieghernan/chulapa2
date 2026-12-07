@@ -57,7 +57,7 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
-The [component demo](../sink) shows each header type.
+The [demos](../demo) show each header type and layout.
 
 ## Article header
 
@@ -105,8 +105,10 @@ series:
 ```
 
 `order` is an integer, unique in the series. A page can join several
-series. `default` shows the series panel at the start of the article. To
-show it elsewhere, see [`snippets/series-chapters.html`](includes#series-navigation).
+series. To show the series panel, add
+[`snippets/series-chapters.html`](includes#series-navigation) to the
+content, usually at its start. The page joins the series in the structured
+data with or without the panel.
 
 ## Article footer
 

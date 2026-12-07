@@ -12,7 +12,7 @@ Add these includes to Markdown or HTML pages with
 stable interface: other files in `_includes` are internal and can change
 between releases. To add HTML to every page, use the
 [custom files](configuration#custom-files) instead. The
-[component demo](../sink) shows each include rendered.
+[components page](../sink) shows each include rendered.
 
 ## Galleries
 
@@ -75,8 +75,8 @@ player.
 ```
 
 Shows the [series](front-matter#series) a page belongs to: its position,
-previous and next links and a collapsible index. `default` already shows it
-at the start of the article.
+previous and next links and a collapsible index. Put it where the panel
+should appear, usually at the start of the content.
 
 | Parameter | Default | Effect |
 | --- | --- | --- |

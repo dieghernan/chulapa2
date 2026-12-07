@@ -215,7 +215,7 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   move that content to the new
   `_includes/custom/custom_article_footer.html` hook and delete the
   override. The layout then keeps later theme fixes and
-  features such as the series panel.
+  features such as the author microformats.
 - The `snippets/video.html`, `snippets/youtube.html` and
   `snippets/spotify.html` includes. Video players now load as lazy iframes
   instead of a preview that loads YouTube on activation, so `nolazy` and
@@ -488,9 +488,8 @@ and re-add only your site's changes. The
 `_includes/custom/custom_article_footer.html` hook covers content added at
 the end of each article without an override of `default.html`.
 
-After rebuilding an override of `default.html`, check that series panels,
-tables of contents, comments, citations and author microformats still
-render. A missing include drops the feature without a build error.
+After rebuilding an override of `default.html`, check that tables of
+contents, comments, citations and author microformats still render. A missing include drops the feature without a build error.
 
 These public includes are gone, and an override that includes one stops the
 build:

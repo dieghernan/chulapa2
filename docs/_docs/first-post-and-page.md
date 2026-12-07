@@ -159,4 +159,4 @@ You have a blog with a post, a photo and an About page. From here:
 - Find every option for posts and pages in the
   [front matter reference](front-matter).
 - See the editorial components, such as galleries, video and callouts, in
-  the [component demo](../sink).
+  the [components page](../sink).

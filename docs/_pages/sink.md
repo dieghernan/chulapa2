@@ -1,128 +1,173 @@
 ---
-layout: default
-title: <span class="chulapa">chulapa2</span> components sink
-subtitle: Every <span class="chulapa">chulapa2</span> feature rebuilt so far
-header_type: post
-project_links:
-  - label: Read the guide
-    url: /sink#the-market
-    icon: bi bi-book
-date: 2026-03-05
-last_modified_at: 2026-11-20
-tags: [madrid]
-show_tags: true
-show_breadcrumb: true
-breadcrumb_list:
-  - label: Demos
-    url: /
-show_date: true
-show_sociallinks: true
-show_author: true
-citation: true
-author:
-  name: Guest Author
-  url: https://example.com/guest/
-  avatar: "https://github.com/dieghernan.png"
-  location: Madrid
-  links:
-    - url: https://github.com/example
-      icon: bi bi-github
-      label: GitHub
-    - url: https://twitter.com/example
-      icon: fab fa-twitter
-      label: Twitter
-show_toc: true
+title: Components
+subtitle: Every Markdown element and editorial component, rendered by <span class="chulapa">chulapa2</span>
+header_type: base
+permalink: /sink
 show_sidetoc: true
 mathjax: true
 mermaid: true
-permalink: /sink
+include_on_search: true
+show_breadcrumb: true
+breadcrumb_list:
+  - label: Demos
+    url: /demo
 gallery_alts:
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
   /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
   /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 series:
   - id: demos
-    order: 2
+    order: 1
 ---
 
-* Kramdown index
-{:toc}
+This page renders each element that Markdown and the theme's includes
+produce, in the current skin. Switch the color mode in the navbar to check
+both. The [rich content guide]({{ '/docs/rich-content' | relative_url }}) explains how to add them.
 
-## The market
+## Headings and text
 
-The stalls open early, and [the shared tables](#the-tables) fill before noon.
+Paragraphs keep a comfortable measure. Text can be **bold**, *italic*,
+~~struck through~~, `inline code`, <kbd>Ctrl</kbd> + <kbd>K</kbd>,
+<mark>highlighted</mark> or a [link to the next section](#images).
 
-### The tables
+### A third-level heading
 
-Visitors compare prices and stay for a second round.
+#### A fourth-level heading
+
+Every heading gets a permalink on hover or focus.
+
+## Images
+
+![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)
+
+A Markdown image followed by a line with `{: .caption}` becomes a figure
+with a caption.
+{: .caption}
+
+<figure class="figure">
+  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
+  <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
+</figure>
+
+## Blockquotes
+
+> Preview the article at the width your readers are likely to use.
+>
+> > A nested quote keeps its indent without a second border.
 
 <figure>
   <blockquote class="blockquote">
-    <p>The market is the heart of the square.</p>
+    <p>Check the preview with a keyboard before signing off.</p>
   </blockquote>
-  <figcaption class="blockquote-footer">A local vendor</figcaption>
+  <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
 </figure>
-
-> Ask for the market's own bread.
->
-> > A nested quote keeps its indent without a second border.
->
-> Then find a table outside.
-
-<figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://picsum.photos/id/289/800/500" width="800" height="500" alt="A test photograph">
-  <figcaption class="figure-caption">Stalls at opening time</figcaption>
-</figure>
-
-![A test photograph](https://picsum.photos/id/289/800/500)
-
-Stalls at closing time, after the last round of the day.
-{: .caption}
 
 ## Callouts
 
-Review the [opening hours](#task-list-and-footnotes) before you go.
+Review the [opening hours](#lists) before you go.
 {: .callout-note role="note" aria-label="Note"}
 
-Arrive early to [find a table](#task-list-and-footnotes).
+Arrive early to [find a table](#tables).
 {: .callout-tip role="note" aria-label="Tip"}
 
-Some stalls [close on Mondays](#task-list-and-footnotes).
+Some stalls [close on Mondays](#tables).
 {: .callout-important role="note" aria-label="Important"}
 
-Card payments may need a [minimum amount](#task-list-and-footnotes).
+Card payments may need a [minimum amount](#tables).
 {: .callout-warning role="note" aria-label="Warning"}
 
-Do not leave [bags](#task-list-and-footnotes) unattended.
+Do not leave [bags](#lists) unattended.
 {: .callout-caution role="note" aria-label="Caution"}
 
-## Task list and footnotes
+## Lists
+
+1. Write the draft.
+2. Preview the generated page.
+3. Publish after review.
+
+- Check the article metadata.
+- Review the media:
+  - Check image descriptions.
+  - Try the video controls.
 
 - [x] Check the opening hours.
 - [ ] Bring a reusable bag.
 
-The market opens on Sundays and public holidays.[^hours]
+Draft
+: An article still being edited.
 
-[^hours]: Some stalls open later in winter.
+Preview
+: A build you can inspect before publication.
 
-## Table
+## Tables
 
 | Stall | Opens | Closes |
 | --- | --- | --- |
 | Fruit | 08:00 | 14:00 |
 | Bakery | 07:30 | 13:30 |
 
+| Check | Status | Time |
+| :--- | :---: | ---: |
+| Links | Done | 2 min |
+| Mobile view | Done | 5 min |
+| Keyboard | Pending | 4 min |
+
+Wide tables scroll sideways on narrow screens:
+
+| Stall | Speciality | Note |
+| --- | --- | --- |
+| `north-corner` | `seasonal-fruit-and-vegetables-from-the-valley` | Opens before the bakery and closes after the last delivery |
+| `south-arcade` | `cured-meats-cheese-and-preserves-in-jars` | Shares its tables with the café on rainy mornings |
+
 ## Code
+
+```yaml
+layout: default
+show_toc: true
+mermaid: true
+```
 
 ```ruby
 puts "The market opens at 08:00"
 ```
 
+## Horizontal rule
+
+The paragraph above the rule.
+
+---
+
+The paragraph below the rule.
+
+## Disclosures
+
+<details>
+  <summary>Additional information</summary>
+  <p>The native <code>&lt;details&gt;</code> element opens without JavaScript.</p>
+</details>
+
+## Card
+
+<div class="card mb-5">
+  <img class="card-img-top" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=800&h=200&q=80" alt="">
+  <div class="card-body">
+    <h3>A card heading</h3>
+    <p class="mb-0">Cards keep their own spacing.</p>
+  </div>
+</div>
+
+## Footnotes
+
+Preview the draft locally,[^preview] check its public URL after deployment,[^canonical]
+and sign off after a keyboard pass.[^keyboard]
+
+[^preview]: A local preview shows your current files before they reach the public site.
+[^canonical]: The canonical URL is the preferred public address for a page.
+[^keyboard]: Test Tab and Enter on links and controls, and check that focus is visible.
+
 ## Mathematics
 
 For a right triangle, the Pythagorean theorem states that $$a^2 + b^2 = c^2$$.
-
-The area under the line $$y = x$$ on the unit interval is
 
 $$
 \int_0^1 x\,dx = \frac{1}{2}.
@@ -155,24 +200,7 @@ flowchart LR
 
 ## Galleries
 
-### External
-
-{% assign externalgallery = "https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/1200,https://picsum.photos/id/1018/1200/800,https://picsum.photos/id/1019/800/1000,https://picsum.photos/id/1036/1200/800,https://picsum.photos/id/1039/800/1200" %}
-
-
-{% include snippets/masonry.html external=externalgallery %}
-
-### Internal
-
 {% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
-
-## Masonry
-
-### Carousel
-
-{% include snippets/carousel.html external=externalgallery label="External gallery" interval=4000 controls=true indicators=true %}
-
-### Internal
 
 {% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts label="Landscape illustrations" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
 
@@ -206,3 +234,5 @@ Leaflet's square corners.
     L.marker([40.4153, -3.7074]).addTo(map).bindPopup("Plaza Mayor").openPopup();
   });
 </script>
+
+<small>Street photo by [@katerinatomislav](https://unsplash.com/@katerinatomislav) on [Unsplash](https://unsplash.com/photos/uBy-FkvMP8c).</small>

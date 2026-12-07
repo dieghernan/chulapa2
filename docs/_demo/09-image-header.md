@@ -1,0 +1,23 @@
+---
+title: Image header
+subtitle: A centered image above the title
+excerpt: The image header centers a logo or illustration above the title.
+categories: [layouts]
+tags: [layout-default, header-image, image]
+header_type: image
+header_image: /assets/img/site/brand-color.png
+header_image_alt: The LA ligature of the Chulapa typeface
+---
+
+An `image` header centers `header_image` above the title, for a logo or an
+illustration. An image with its own background, or a transparent one, looks
+right in both color modes.
+
+```yaml
+---
+title: Image header
+header_type: image
+header_image: /assets/img/site/brand-color.png
+header_image_alt: The LA ligature of the Chulapa typeface
+---
+```
