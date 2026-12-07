@@ -13,11 +13,10 @@
 <h3 id="video-preview">Video</h3>
 {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
 
-<h3 id="spotify-embeds">Spotify embeds</h3>
+<h3 id="spotify-embeds">Spotify embed</h3>
+{%- comment -%} One track: album and playlist players add dozens of Tab stops, and the sink shows them. {%- endcomment %}
 <div class="bs-component">
   {% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" %}
-  {% include snippets/spotify.html type="album" id="5Dgqy4bBg09Rdw7CQM545s" title="Unknown Pleasures by Joy Division on Spotify" %}
-  {% include snippets/spotify.html type="playlist" id="5tr0xVMrZnw7PLC9Kpkr3E" title="One World playlist on Spotify" %}
 </div>
 
 <h3 id="leaflet-map">Leaflet map</h3>
