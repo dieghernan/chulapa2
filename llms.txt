@@ -31,6 +31,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 - [Theming and skins](https://dieghernan.github.io/chulapa2/docs/theming): Skins, the Auto Themer, color modes and theme tokens
 - [Public includes](https://dieghernan.github.io/chulapa2/docs/includes): Liquid includes for galleries, video, series, lists and search
 - [SEO, feeds and structured data](https://dieghernan.github.io/chulapa2/docs/seo-and-feeds): Metadata for search engines, social networks and feed readers
+- [Syntax highlighting palettes](https://dieghernan.github.io/chulapa2/docs/syntax-highlighting): Preview every code highlighting palette
 
 ## Explanation
 

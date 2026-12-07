@@ -72,6 +72,12 @@ SOFTWARE.
 :root .highlight :is(.err, .gr, .gt) {
   color: var(--bs-danger-fg-emphasis);
 }
+:root .highlight .gd {
+  color: var(--bs-danger-fg-emphasis);
+}
+:root .highlight .gi {
+  color: var(--bs-success-fg-emphasis);
+}
 :root .highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
   color: var(--bs-fg-2);
 }

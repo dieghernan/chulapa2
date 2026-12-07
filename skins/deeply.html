@@ -305,7 +305,7 @@ contrast for your custom colors.</p>
 <h2 id="skin-selector" aria-label="Select a skin">Select a skin<a href="#skin-selector" class="chulapa-heading-anchor" title="Permalink to Select a skin"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Select a skin</span></a></h2>
 <p>The selector stays at the top of the page. Pick a skin to open its preview.</p>
 
-<div class="sticky-top my-7" style="top: 4.5rem;">
+<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5">
     <div class="row align-items-center">
       <div class="col-auto">
@@ -361,6 +361,12 @@ contrast for your custom colors.</p>
     </div>
   </form>
 </div>
+
+<style>
+  .catalog-picker ~ :is(h2, h3) {
+    scroll-margin-block-start: 6rem;
+  }
+</style>
 
 <script type="module">
   document.getElementById("skin-preview").addEventListener("change", (event) => {
