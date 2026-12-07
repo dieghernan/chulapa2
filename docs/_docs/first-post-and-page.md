@@ -158,5 +158,5 @@ You have a blog with a post, a photo and an About page. From here:
 - Choose a look in the [skin catalog](../skins).
 - Find every option for posts and pages in the
   [front matter reference](front-matter).
-- See the editorial components, such as galleries, video and callouts, in
-  the [components page](../sink).
+- Copy editorial components, such as galleries, video and callouts, from
+  your site's **Components** page and its source, `_pages/sink.md`.
