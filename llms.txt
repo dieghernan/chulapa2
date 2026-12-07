@@ -19,7 +19,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 - [Set up the navbar and footer](https://dieghernan.github.io/chulapa2/docs/navbar-and-footer): Add menu links, a logo and footer links
 - [Add site search](https://dieghernan.github.io/chulapa2/docs/search): Let visitors search your posts and pages without an external service
 - [Add comments and analytics](https://dieghernan.github.io/chulapa2/docs/comments-and-analytics): Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
-- [Add rich content](https://dieghernan.github.io/chulapa2/docs/rich-content): Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+- [Add rich content](https://dieghernan.github.io/chulapa2/docs/rich-content): Callouts, quotes, galleries, carousels, video, diagrams, math, footnotes and icons
 - [Add your own CSS and HTML](https://dieghernan.github.io/chulapa2/docs/custom-css-and-html): Extend the theme with a stylesheet and HTML hooks instead of copying its files
 - [Use chulapa2 with AI tools](https://dieghernan.github.io/chulapa2/docs/ai-tools): Machine-readable docs and agent skills for language models and coding agents
 - [Migrate from chulapa](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa): Move an existing chulapa site to chulapa2
@@ -41,5 +41,6 @@ The full text of the documentation is available at [https://dieghernan.github.io
 ## Optional
 
 - [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
-- [Component demo](https://dieghernan.github.io/chulapa2/sink): Every editorial component, rendered.
+- [Demos](https://dieghernan.github.io/chulapa2/demo): One page for each layout, header type and feature, with its front matter.
+- [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and editorial component, rendered.
 - [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.

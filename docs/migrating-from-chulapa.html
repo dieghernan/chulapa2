@@ -88,6 +88,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
+    <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
   </head>
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
@@ -113,7 +117,7 @@
             <div class="drawer-body">
               <ul class="navbar-nav text-start md:ms-auto">
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
@@ -122,19 +126,7 @@
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
-                </li>
-                <li class="nav-item position-relative">
-                  <button class="nav-link" type="button" data-bs-toggle="menu"
-                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
-                          aria-controls="primary-submenu-5-items">
-                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-                  </button>
-                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
-                  </div>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
                 </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
@@ -193,7 +185,7 @@
         <div class="container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Migrate from chulapa</h1><hr class="mx-auto my-5">
+              <h1 class="p-name fs-5xl">Migrate from <span class="chulapa">chulapa</span></h1><hr class="mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Move an existing <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span></p>
             </div>
           </div>
@@ -206,7 +198,7 @@
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
-                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa"><span>Migrate from chulapa</span></a></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa"><span>Migrate from <span class="chulapa">chulapa</span></span></a></li>
               </ol>
             </nav>
           </div>
@@ -222,7 +214,7 @@
     <div class="chulapa-series-controls">
       <progress class="chulapa-series-progress" value="10" max="10" aria-label="How-to guides progress, Guide 10 of 10">10 of 10</progress>
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/ai-tools" title="Use chulapa2 with AI tools"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Use <span class="chulapa">chulapa2</span> with AI tools</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/ai-tools" title="Use chulapa2 with AI tools"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Use chulapa2 with AI tools</span></a>
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </nav>
     </div>
@@ -239,7 +231,7 @@
         <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
-        <li><span class="chulapa-series-item fw-bold" aria-current="page">Migrate from chulapa <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Migrate from <span class="chulapa">chulapa</span> <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         </ol>
       </nav>
     </details>
@@ -451,7 +443,11 @@ CSS for <code class="language-plaintext highlighter-rouge">p.caption</code> or f
 a caption before its image or an image with a class, stay as written.</li>
   <li>Blockquotes without a class look like Bootstrap’s <code class="language-plaintext highlighter-rouge">.blockquote</code>: a
 border at the start and body-size text instead of <span class="chulapa">chulapa</span>’s shaded box
-with larger text. Skins that style blockquotes keep their own rules.</li>
+with larger text. Skins that style blockquotes keep their own rules.
+A quote with an HTML source now puts <code class="language-plaintext highlighter-rouge">.blockquote</code> on a <code class="language-plaintext highlighter-rouge">&lt;figure&gt;</code> that
+holds the <code class="language-plaintext highlighter-rouge">&lt;blockquote&gt;</code> and its <code class="language-plaintext highlighter-rouge">&lt;figcaption class="blockquote-footer"&gt;</code>.
+With Bootstrap 5’s markup, <code class="language-plaintext highlighter-rouge">.blockquote</code> on the <code class="language-plaintext highlighter-rouge">&lt;blockquote&gt;</code>, the
+source falls outside the quote’s border.</li>
   <li>The article options <code class="language-plaintext highlighter-rouge">show_date</code>, <code class="language-plaintext highlighter-rouge">show_sociallinks</code>, <code class="language-plaintext highlighter-rouge">show_author</code>,
 <code class="language-plaintext highlighter-rouge">show_breadcrumb</code> and <code class="language-plaintext highlighter-rouge">breadcrumb_list</code>, the page <code class="language-plaintext highlighter-rouge">author</code> mapping and
 the <code class="language-plaintext highlighter-rouge">snippets/datetranslate.html</code> include.</li>
@@ -513,7 +509,7 @@ every article, such as support links, Webmentions or a comment embed,
 move that content to the new
 <code class="language-plaintext highlighter-rouge">_includes/custom/custom_article_footer.html</code> hook and delete the
 override. The layout then keeps later theme fixes and
-features such as the series panel.</li>
+features such as the author microformats.</li>
   <li>The <code class="language-plaintext highlighter-rouge">snippets/video.html</code>, <code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> and
 <code class="language-plaintext highlighter-rouge">snippets/spotify.html</code> includes. Video players now load as lazy iframes
 instead of a preview that loads YouTube on activation, so <code class="language-plaintext highlighter-rouge">nolazy</code> and
@@ -849,9 +845,8 @@ and re-add only your site’s changes. The
 <code class="language-plaintext highlighter-rouge">_includes/custom/custom_article_footer.html</code> hook covers content added at
 the end of each article without an override of <code class="language-plaintext highlighter-rouge">default.html</code>.</p>
 
-<p>After rebuilding an override of <code class="language-plaintext highlighter-rouge">default.html</code>, check that series panels,
-tables of contents, comments, citations and author microformats still
-render. A missing include drops the feature without a build error.</p>
+<p>After rebuilding an override of <code class="language-plaintext highlighter-rouge">default.html</code>, check that tables of
+contents, comments, citations and author microformats still render. A missing include drops the feature without a build error.</p>
 
 <p>These public includes are gone, and an override that includes one stops the
 build:</p>

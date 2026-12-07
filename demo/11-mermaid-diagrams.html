@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mermaid diagrams · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams">
+    <meta name="description" content="Mermaid draws flowcharts and sequence diagrams from code blocks, in the skin’s colors.">
+    <meta property="og:description" content="Mermaid draws flowcharts and sequence diagrams from code blocks, in the skin’s colors.">
+    <meta property="og:title" content="Mermaid diagrams · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams",
+            "url": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-rich-content" }
+            ],
+            "inLanguage": "en",
+            "name": "Mermaid diagrams",
+            "description": "Mermaid draws flowcharts and sequence diagrams from code blocks, in the skin’s colors.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams#breadcrumb-1",
+                "position": 1,
+                "name": "Demos",
+                "item": "https://dieghernan.github.io/chulapa2/demo"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams#breadcrumb-2",
+                "position": 2,
+                "name": "Mermaid diagrams"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-rich-content",
+            "name": "Rich content",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams" },
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries" },
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/13-video-and-audio" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
+    <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams" hidden>https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center">
+        <div class="container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Mermaid diagrams</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Flowcharts and sequence diagrams from Markdown</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/demo">Demos</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams"><span>Mermaid diagrams</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 py-5" data-bs-spy="scroll" data-bs-target="#chulapa-toc">
+            <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
+              <ul class="nav flex-column"><li class="nav-item d-block"><a href="#flowchart" class="nav-link justify-content-start px-0 py-1">Flowchart</a></li><li class="nav-item d-block"><a href="#sequence-diagram" class="nav-link justify-content-start px-0 py-1">Sequence diagram</a></li></ul>
+            </nav>
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Rich content</p>
+    <p class="mb-0">Demo 1 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="3" aria-label="Rich content progress, Demo 1 of 3">1 of 3</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Rich content previous and next">
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled=""><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/demo/12-image-galleries" title="Image galleries">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Image galleries</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All rich content demos<span class="visually-hidden">: Rich content</span></summary>
+      <nav aria-label="Rich content">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Mermaid diagrams <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/demo/12-image-galleries">Image galleries</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/demo/13-video-and-audio">Video and audio</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+
+<p>The panel above comes from <code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code>. This demo and
+the next two form the <code class="language-plaintext highlighter-rouge">rich-content</code> series, set in <code class="language-plaintext highlighter-rouge">_config.yml</code> and joined
+with <code class="language-plaintext highlighter-rouge">series</code> in each page’s front matter.</p>
+
+<p><code class="language-plaintext highlighter-rouge">mermaid: true</code> loads <a href="https://mermaid.js.org/">Mermaid</a> for the page. Each
+code block marked <code class="language-plaintext highlighter-rouge">mermaid</code> becomes a diagram in the skin’s colors, and
+redraws when the color mode changes.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Mermaid diagrams</span>
+<span class="na">mermaid</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<h2 id="flowchart" aria-label="Flowchart">Flowchart<a href="#flowchart" class="chulapa-heading-anchor" title="Permalink to Flowchart"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Flowchart</span></a></h2>
+
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Publishing a post
+  accDescr: Write a draft, preview it, and publish it when the review passes.
+  A[Write the draft] --&gt; B[Preview it]
+  B --&gt; C{Ready?}
+  C --&gt;|Yes| D[Publish]
+  C --&gt;|No| A
+</code></pre>
+
+<h2 id="sequence-diagram" aria-label="Sequence diagram">Sequence diagram<a href="#sequence-diagram" class="chulapa-heading-anchor" title="Permalink to Sequence diagram"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Sequence diagram</span></a></h2>
+
+<pre><code class="language-mermaid">sequenceDiagram
+  accTitle: Building the site
+  accDescr: GitHub Actions builds the site with Jekyll and publishes it on GitHub Pages.
+  participant You
+  participant Actions as GitHub Actions
+  participant Pages as GitHub Pages
+  You-&gt;&gt;Actions: Push a commit
+  Actions-&gt;&gt;Actions: Build with Jekyll
+  Actions-&gt;&gt;Pages: Deploy the site
+  Pages--&gt;&gt;You: The site is live
+</code></pre>
+
+<p>Give each diagram an <code class="language-plaintext highlighter-rouge">accTitle</code> and an <code class="language-plaintext highlighter-rouge">accDescr</code>, so screen readers can
+describe it.</p>
+
+            </div>
+          </article>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+            <nav class="chulapa-post-nav" aria-label="Adjacent pages">
+          <ul class="row g-3 list-unstyled mb-0">
+            <li class="col-6">
+              <a class="btn-solid theme-primary w-100 justify-content-start rounded-start rounded-end-0" href="https://dieghernan.github.io/chulapa2/demo/10-related-and-random" rel="prev">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                <span class="text-truncate"><span class="visually-hidden">Previous: </span>Related and random</span>
+              </a>
+            </li>
+            <li class="col-6 ms-auto">
+              <a class="btn-solid theme-primary w-100 justify-content-end rounded-start-0 rounded-end" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries" rel="next">
+                <span class="text-truncate"><span class="visually-hidden">Next: </span>Image galleries</span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex align-items-baseline gap-2">
+            <i class="bi bi-folder2-open small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Categories">
+              <li><a class="badge theme-secondary p-category" href="https://dieghernan.github.io/chulapa2/demo/categories#rich-content" rel="tag">rich-content</a></li>
+            </ul>
+          </div>
+              <div class="d-flex align-items-baseline gap-2">
+            <i class="bi bi-tag small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tags">
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#layout-default" rel="tag">layout-default</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#header-base" rel="tag">header-base</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#mermaid" rel="tag">mermaid</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#diagrams" rel="tag">diagrams</a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_mermaid.js"></script>
+  </body>
+</html>

@@ -88,6 +88,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
+    <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
   </head>
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
@@ -113,7 +117,7 @@
             <div class="drawer-body">
               <ul class="navbar-nav text-start md:ms-auto">
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
@@ -122,19 +126,7 @@
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
-                </li>
-                <li class="nav-item position-relative">
-                  <button class="nav-link" type="button" data-bs-toggle="menu"
-                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
-                          aria-controls="primary-submenu-5-items">
-                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-                  </button>
-                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
-                  </div>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
                 </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
@@ -223,7 +215,7 @@
       <progress class="chulapa-series-progress" value="8" max="10" aria-label="How-to guides progress, Guide 8 of 10">8 of 10</progress>
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
         <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/rich-content" title="Add rich content"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Add rich content</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/ai-tools" title="Use chulapa2 with AI tools">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Use <span class="chulapa">chulapa2</span> with AI tools</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/ai-tools" title="Use chulapa2 with AI tools">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Use chulapa2 with AI tools</span></a>
       </nav>
     </div>
     <details class="chulapa-series-index mt-2">
@@ -239,7 +231,7 @@
         <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
         <li><span class="chulapa-series-item fw-bold" aria-current="page">Add your own CSS and HTML <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
-        <li><a class="chulapa-series-item" href="/chulapa2/docs/migrating-from-chulapa">Migrate from chulapa</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/migrating-from-chulapa">Migrate from <span class="chulapa">chulapa</span></a></li>
         </ol>
       </nav>
     </details>
@@ -310,12 +302,18 @@ put broad rules in Bootstrap’s <code class="language-plaintext highlighter-rou
   </tbody>
 </table></div>
 
-<p>For example, a favicon and a search console verification tag go in
+<p>For example, the favicons and a search console verification tag go in
 <code class="language-plaintext highlighter-rouge">custom_head.html</code>:</p>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;link rel="icon" href="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/assets/img/favicon.png'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">relative_url</span><span class="w"> </span><span class="cp">}}</span>"&gt;
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&lt;link rel="icon" href="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/favicon.ico'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">relative_url</span><span class="w"> </span><span class="cp">}}</span>" sizes="32x32"&gt;
+&lt;link rel="icon" href="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/icon.svg'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">relative_url</span><span class="w"> </span><span class="cp">}}</span>" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/apple-touch-icon.png'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">relative_url</span><span class="w"> </span><span class="cp">}}</span>"&gt;
 &lt;meta name="google-site-verification" content="your-token"&gt;
 </code></pre></div></div>
+
+<p>Put the icon files at the root of your site. Current browsers use the SVG,
+older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
+PNG.</p>
 
 <p>The files accept Liquid, so <code class="language-plaintext highlighter-rouge">relative_url</code> adds your site’s path. Analytics
 has its own settings: see <a href="comments-and-analytics">Add comments and analytics</a>.</p>

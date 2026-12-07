@@ -83,6 +83,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
+    <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
   </head>
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
@@ -108,7 +112,7 @@
             <div class="drawer-body">
               <ul class="navbar-nav text-start md:ms-auto">
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
@@ -117,19 +121,7 @@
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
-                </li>
-                <li class="nav-item position-relative">
-                  <button class="nav-link" type="button" data-bs-toggle="menu"
-                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
-                          aria-controls="primary-submenu-5-items">
-                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-                  </button>
-                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
-                  </div>
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
                 </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
@@ -350,12 +342,17 @@ collections, each entry shows its collection.</p>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">title</code></td>
       <td> </td>
-      <td>Header title. Accepts inline Markdown.</td>
+      <td>Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">subtitle</code></td>
       <td> </td>
       <td>Text below the title. Accepts inline Markdown.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">excerpt</code></td>
+      <td>first paragraph</td>
+      <td>Summary for blog cards, the subscription page, the feeds and the page description. A written excerpt accepts inline Markdown and HTML and shows whole. The first paragraph shows as plain text, cut to 50 words on cards and 32 on the subscription page.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">header_image</code></td>
@@ -380,7 +377,7 @@ collections, each entry shows its collection.</p>
   </tbody>
 </table></div>
 
-<p>The <a href="../sink">component demo</a> shows each header type.</p>
+<p>The <a href="../demo">demos</a> show each header type and layout.</p>
 
 <h2 id="article-header" aria-label="Article header">Article header<a href="#article-header" class="chulapa-heading-anchor" title="Permalink to Article header"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Article header</span></a></h2>
 
@@ -507,8 +504,10 @@ after a heading to leave it out. Every content heading gets a permalink.</p>
 </code></pre></div></div>
 
 <p><code class="language-plaintext highlighter-rouge">order</code> is an integer, unique in the series. A page can join several
-series. <code class="language-plaintext highlighter-rouge">default</code> shows the series panel at the start of the article. To
-show it elsewhere, see <a href="includes#series-navigation"><code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code></a>.</p>
+series. To show the series panel, add
+<a href="includes#series-navigation"><code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code></a> to the
+content, usually at its start. The page joins the series in the structured
+data with or without the panel.</p>
 
 <h2 id="article-footer" aria-label="Article footer">Article footer<a href="#article-footer" class="chulapa-heading-anchor" title="Permalink to Article footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Article footer</span></a></h2>
 

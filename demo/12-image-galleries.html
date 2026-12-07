@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image galleries · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
+    <meta name="description" content="Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.">
+    <meta property="og:description" content="Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.">
+    <meta property="og:title" content="Image galleries · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries",
+            "url": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-rich-content" }
+            ],
+            "inLanguage": "en",
+            "name": "Image galleries",
+            "description": "Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries#breadcrumb-1",
+                "position": 1,
+                "name": "Demos",
+                "item": "https://dieghernan.github.io/chulapa2/demo"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries#breadcrumb-2",
+                "position": 2,
+                "name": "Image galleries"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-rich-content",
+            "name": "Rich content",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams" },
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries" },
+              { "@id": "https://dieghernan.github.io/chulapa2/demo/13-video-and-audio" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
+    <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
+    <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries" hidden>https://dieghernan.github.io/chulapa2/demo/12-image-galleries</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center">
+        <div class="container pt-7">
+          <div class="row justify-content-center">
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Image galleries</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Masonry and carousel galleries that open in PhotoSwipe</p>
+              <hr class="mb-0">
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/demo">Demos</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries"><span>Image galleries</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Rich content</p>
+    <p class="mb-0">Demo 2 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="2" max="3" aria-label="Rich content progress, Demo 2 of 3">2 of 3</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Rich content previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/demo/11-mermaid-diagrams" title="Mermaid diagrams"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Mermaid diagrams</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/demo/13-video-and-audio" title="Video and audio">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Video and audio</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All rich content demos<span class="visually-hidden">: Rich content</span></summary>
+      <nav aria-label="Rich content">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/demo/11-mermaid-diagrams">Mermaid diagrams</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Image galleries <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/demo/13-video-and-audio">Video and audio</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+
+<p>Two includes turn a list of images into a gallery. Pass <code class="language-plaintext highlighter-rouge">external</code> with a
+comma-separated list of URLs, or <code class="language-plaintext highlighter-rouge">internal</code> with a value of <code class="language-plaintext highlighter-rouge">image_col</code>
+that a front matter default gives to the images of a folder. With
+<code class="language-plaintext highlighter-rouge">photoswipe=true</code>, a click opens the image in a full-screen viewer.</p>
+
+<h2 id="masonry" aria-label="Masonry">Masonry<a href="#masonry" class="chulapa-heading-anchor" title="Permalink to Masonry"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Masonry</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+  </a>
+</div>
+
+<h2 id="carousel" aria-label="Carousel">Carousel<a href="#carousel" class="chulapa-heading-anchor" title="Permalink to Carousel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Carousel</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Madrid at night"</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-558" role="region" aria-roledescription="carousel" aria-label="Madrid at night" data-bs-autoplay="true" data-bs-interval="4000" data-photoswipe-gallery="carousel">
+  <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+      </a>
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 2 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+      </a>
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 3 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+      </a>
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 4 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+      </a>
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 5 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+      </a>
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 6 of 6">
+      <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+      </a>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+    <button class="btn-icon" type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide="prev" aria-label="Previous image"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
+    <button class="btn-icon carousel-control-play-pause" type="button" data-bs-target="#chulapa-carousel-558" aria-label="Pause slideshow" data-bs-pause-label="Pause slideshow" data-bs-play-label="Play slideshow"><span class="carousel-icon-pause" aria-hidden="true"></span><span class="carousel-icon-play" aria-hidden="true"></span></button>
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="0" aria-label="Show image 1" class="active" aria-current="true"></button>
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="1" aria-label="Show image 2"></button>
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="2" aria-label="Show image 3"></button>
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="3" aria-label="Show image 4"></button>
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="4" aria-label="Show image 5"></button>
+      <button type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide-to="5" aria-label="Show image 6"></button>
+    </div>
+    <button class="btn-icon" type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide="next" aria-label="Next image"><span class="carousel-icon-next" aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<p><code class="language-plaintext highlighter-rouge">image_alts</code> maps each image to its alternative text. The
+<a href="/chulapa2/docs/includes#galleries">includes reference</a> lists
+every parameter.</p>
+
+<p><small>Photos on Unsplash by
+<a href="https://unsplash.com/photos/pmaJyVpgKko">Eleazar Glez</a>,
+<a href="https://unsplash.com/photos/cOMdSEnUDUE">wilson montoya</a>,
+<a href="https://unsplash.com/photos/W__NdkpmyJY">Robert Katzki</a>,
+<a href="https://unsplash.com/photos/-rPlDAh7cA0">Victor Rosario</a>,
+<a href="https://unsplash.com/photos/2Ha3DYObY2M">sara russo</a> and
+<a href="https://unsplash.com/photos/OKJ0tTBF4Bw">inma santiago</a>.</small></p>
+
+            </div>
+          </article>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+            <nav class="chulapa-post-nav" aria-label="Adjacent pages">
+          <ul class="row g-3 list-unstyled mb-0">
+            <li class="col-6">
+              <a class="btn-solid theme-primary w-100 justify-content-start rounded-start rounded-end-0" href="https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams" rel="prev">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                <span class="text-truncate"><span class="visually-hidden">Previous: </span>Mermaid diagrams</span>
+              </a>
+            </li>
+            <li class="col-6 ms-auto">
+              <a class="btn-solid theme-primary w-100 justify-content-end rounded-start-0 rounded-end" href="https://dieghernan.github.io/chulapa2/demo/13-video-and-audio" rel="next">
+                <span class="text-truncate"><span class="visually-hidden">Next: </span>Video and audio</span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </nav>
+            <div class="d-flex flex-column gap-2">
+              <div class="d-flex align-items-baseline gap-2">
+            <i class="bi bi-folder2-open small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Categories">
+              <li><a class="badge theme-secondary p-category" href="https://dieghernan.github.io/chulapa2/demo/categories#rich-content" rel="tag">rich-content</a></li>
+            </ul>
+          </div>
+              <div class="d-flex align-items-baseline gap-2">
+            <i class="bi bi-tag small" aria-hidden="true"></i>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tags">
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#layout-default" rel="tag">layout-default</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#header-base" rel="tag">header-base</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#galleries" rel="tag">galleries</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#photoswipe" rel="tag">photoswipe</a></li>
+              <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#image" rel="tag">image</a></li>
+            </ul>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_photoswipe.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>

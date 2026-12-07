@@ -946,13 +946,13 @@ covers both providers in detail.
 
 # Add rich content
 
-Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+Callouts, quotes, galleries, carousels, video, diagrams, math, footnotes and icons
 
 Section: How-to guides
 URL: https://dieghernan.github.io/chulapa2/docs/rich-content
 
 Write posts and pages in Markdown, and add these components where the text
-needs them. The [component demo](../sink) shows each one rendered.
+needs them. The [components page](../sink) shows each one rendered.
 
 ## Callouts
 
@@ -965,6 +965,35 @@ Back up your site before upgrading.
 
 The classes are `callout-note`, `callout-tip`, `callout-important`,
 `callout-warning` and `callout-caution`. Each shows its title and icon.
+
+## Quotes with a source
+
+A Markdown quote takes Bootstrap's quote style without a class. To name its
+source, end it with a paragraph that has the `blockquote-footer` class:
+
+```markdown
+> Read the article aloud once before publishing it.
+>
+> The editorial checklist
+> {: .blockquote-footer}
+```
+
+The source then sits inside the quote. To keep it outside, as HTML
+recommends, write the quote in HTML with the `blockquote` class on a
+`<figure>`:
+
+```html
+<figure class="blockquote">
+  <blockquote>
+    <p>Check the preview with a keyboard before signing off.</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
+</figure>
+```
+
+Both look the same. Bootstrap's
+[blockquote documentation](https://getbootstrap.com/docs/6.0/content/typography/#blockquotes)
+shows other alignments.
 
 ## Image galleries and carousels
 
@@ -1119,13 +1148,19 @@ Create any of these files in `_includes/custom/`:
 | `custom_bottomscripts.html` | At the end of `<body>`, after the theme's scripts. |
 | `custom_article_footer.html` | At the end of each article, before comments. |
 
-For example, a favicon and a search console verification tag go in
+For example, the favicons and a search console verification tag go in
 `custom_head.html`:
 
 ```liquid
-<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <meta name="google-site-verification" content="your-token">
 ```
+
+Put the icon files at the root of your site. Current browsers use the SVG,
+older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
+PNG.
 
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).
@@ -1355,6 +1390,10 @@ These settings and front matter keys behave as in chulapa:
 - Blockquotes without a class look like Bootstrap's `.blockquote`: a
   border at the start and body-size text instead of chulapa's shaded box
   with larger text. Skins that style blockquotes keep their own rules.
+  A quote with an HTML source now puts `.blockquote` on a `<figure>` that
+  holds the `<blockquote>` and its `<figcaption class="blockquote-footer">`.
+  With Bootstrap 5's markup, `.blockquote` on the `<blockquote>`, the
+  source falls outside the quote's border.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
@@ -1416,7 +1455,7 @@ These settings and front matter keys behave as in chulapa:
   move that content to the new
   `_includes/custom/custom_article_footer.html` hook and delete the
   override. The layout then keeps later theme fixes and
-  features such as the series panel.
+  features such as the author microformats.
 - The `snippets/video.html`, `snippets/youtube.html` and
   `snippets/spotify.html` includes. Video players now load as lazy iframes
   instead of a preview that loads YouTube on activation, so `nolazy` and
@@ -1694,9 +1733,8 @@ and re-add only your site's changes. The
 `_includes/custom/custom_article_footer.html` hook covers content added at
 the end of each article without an override of `default.html`.
 
-After rebuilding an override of `default.html`, check that series panels,
-tables of contents, comments, citations and author microformats still
-render. A missing include drops the feature without a build error.
+After rebuilding an override of `default.html`, check that tables of
+contents, comments, citations and author microformats still render. A missing include drops the feature without a build error.
 
 These public includes are gone, and an override that includes one stops the
 build:
@@ -2003,7 +2041,7 @@ noindex`, stays out of the local index. To add a search box to a page, see
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `navbar.brand.title` | `title`, escaped | Brand text in the navbar and the mobile drawer. Accepts inline HTML. |
+| `navbar.brand.title` | `title`, escaped | Brand text in the navbar, the mobile drawer and the breadcrumb's first link. Accepts inline HTML. |
 | `navbar.brand.img` | | Logo shown before the brand text, at 30 × 30 pixels. Also the feeds' icon. |
 | `navbar.brand.url` | `/` | Brand link. |
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
@@ -2165,14 +2203,15 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | Key | Default | Effect |
 | --- | --- | --- |
 | `header_type` | none | `base`, `post`, `image`, `hero` or `splash`. Without one, `default` shows the title as a plain heading. |
-| `title` | | Header title. Accepts inline Markdown. |
+| `title` | | Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text. |
 | `subtitle` | | Text below the title. Accepts inline Markdown. |
+| `excerpt` | first paragraph | Summary for blog cards, the subscription page, the feeds and the page description. A written excerpt accepts inline Markdown and HTML and shows whole. The first paragraph shows as plain text, cut to 50 words on cards and 32 on the subscription page. |
 | `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
 | `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
-The [component demo](../sink) shows each header type.
+The [demos](../demo) show each header type and layout.
 
 ## Article header
 
@@ -2220,8 +2259,10 @@ series:
 ```
 
 `order` is an integer, unique in the series. A page can join several
-series. `default` shows the series panel at the start of the article. To
-show it elsewhere, see [`snippets/series-chapters.html`](includes#series-navigation).
+series. To show the series panel, add
+[`snippets/series-chapters.html`](includes#series-navigation) to the
+content, usually at its start. The page joins the series in the structured
+data with or without the panel.
 
 ## Article footer
 
@@ -2571,7 +2612,7 @@ Add these includes to Markdown or HTML pages with
 stable interface: other files in `_includes` are internal and can change
 between releases. To add HTML to every page, use the
 [custom files](configuration#custom-files) instead. The
-[component demo](../sink) shows each include rendered.
+[components page](../sink) shows each include rendered.
 
 ## Galleries
 
@@ -2634,8 +2675,8 @@ player.
 ```
 
 Shows the [series](front-matter#series) a page belongs to: its position,
-previous and next links and a collapsible index. `default` already shows it
-at the start of the article.
+previous and next links and a collapsible index. Put it where the panel
+should appear, usually at the start of the content.
 
 | Parameter | Default | Effect |
 | --- | --- | --- |
