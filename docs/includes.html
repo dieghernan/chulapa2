@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Public includes · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/includes">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/includes">
+    <meta name="description" content="Add these includes to Markdown or HTML pages with {% include path parameter=value %}. Their names and parameters are a stable interface: other files in _includes are internal and can change between releases. To add HTML to every page, use the custom files instead. The component demo shows each include rendered.">
+    <meta property="og:description" content="Add these includes to Markdown or HTML pages with {% include path parameter=value %}. Their names and parameters are a stable interface: other files in _includes are internal and can change between releases. To add HTML to every page, use the custom files instead. The component demo shows each include rendered.">
+    <meta property="og:title" content="Public includes · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/includes",
+            "url": "https://dieghernan.github.io/chulapa2/docs/includes",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-reference" }
+            ],
+            "inLanguage": "en",
+            "name": "Public includes",
+            "description": "Add these includes to Markdown or HTML pages with {% include path parameter=value %}. Their names and parameters are a stable interface: other files in _includes are internal and can change between releases. To add HTML to every page, use the custom files instead. The component demo shows each include rendered.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/includes#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/includes#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/includes#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/includes#breadcrumb-2",
+                "position": 2,
+                "name": "Public includes"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-reference",
+            "name": "Reference",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/configuration" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/front-matter" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/includes" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/includes" hidden>https://dieghernan.github.io/chulapa2/docs/includes</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">Public includes</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Liquid includes for galleries, video, series, lists and search</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/includes"><span>Public includes</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Reference</p>
+    <p class="mb-0">Page 4 of 5</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="4" max="5" aria-label="Reference progress, Page 4 of 5">4 of 5</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/theming" title="Theming and skins"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Theming and skins</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/seo-and-feeds" title="SEO, feeds and structured data">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: SEO, feeds and structured data</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
+      <nav aria-label="Reference">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/configuration">Configuration</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/theming">Theming and skins</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Public includes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p>Add these includes to Markdown or HTML pages with
+<code class="language-plaintext highlighter-rouge">{% include path parameter=value %}</code>. Their names and parameters are a
+stable interface: other files in <code class="language-plaintext highlighter-rouge">_includes</code> are internal and can change
+between releases. To add HTML to every page, use the
+<a href="configuration#custom-files">custom files</a> instead. The
+<a href="../sink">component demo</a> shows each include rendered.</p>
+
+<h2 id="galleries" aria-label="Galleries">Galleries<a href="#galleries" class="chulapa-heading-anchor" title="Permalink to Galleries"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Galleries</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"gallery"</span><span class="w"> </span><span class="cp">%}</span>
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"gallery"</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Retiro park"</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/masonry.html</code> shows images in columns. <code class="language-plaintext highlighter-rouge">snippets/carousel.html</code>
+shows one at a time, with a pause button. Both take:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Default</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">internal</code></td>
+      <td> </td>
+      <td>The site’s images whose <code class="language-plaintext highlighter-rouge">image_col</code> front matter default has this value. See <a href="rich-content#image-galleries-and-carousels">Add rich content</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">external</code></td>
+      <td> </td>
+      <td>Comma-separated image URLs, used instead of <code class="language-plaintext highlighter-rouge">internal</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">image_alts</code></td>
+      <td> </td>
+      <td>Map of alternative texts keyed by image path or URL, such as <code class="language-plaintext highlighter-rouge">page.gallery_alts</code>. An empty value marks the image as decorative.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index_sort</code></td>
+      <td><code class="language-plaintext highlighter-rouge">modified_time</code></td>
+      <td>Field to sort <code class="language-plaintext highlighter-rouge">internal</code> images by, such as <code class="language-plaintext highlighter-rouge">basename</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index_sort_asc</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> sorts in ascending order.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">random</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> shuffles the images when the site is built.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index_items</code></td>
+      <td><code class="language-plaintext highlighter-rouge">100</code></td>
+      <td>Most images.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">photoswipe</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> opens the images full screen in <a href="https://photoswipe.com/">PhotoSwipe</a>, loaded from jsDelivr on first use.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/carousel.html</code> also takes:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Default</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">label</code></td>
+      <td> </td>
+      <td>Accessible name. Give each carousel on a page its own.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">interval</code></td>
+      <td><code class="language-plaintext highlighter-rouge">5000</code></td>
+      <td>Milliseconds between slides. <code class="language-plaintext highlighter-rouge">0</code> changes slides only by hand.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">controls</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> adds previous and next buttons.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">indicators</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code></td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> adds a button for each image.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="video-and-audio" aria-label="Video and audio">Video and audio<a href="#video-and-audio" class="chulapa-heading-anchor" title="Permalink to Video and audio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video and audio</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/video.html<span class="w"> </span><span class="na">provider</span><span class="o">=</span><span class="s2">"youtube"</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"1hXYuWTWVww"</span><span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s2">"Menorca, Isla Bonita"</span><span class="w"> </span><span class="cp">%}</span>
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/video.html<span class="w"> </span><span class="na">fileurl</span><span class="o">=</span><span class="s2">"/assets/video/walk.mp4"</span><span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s2">"A walk in Retiro"</span><span class="w"> </span><span class="cp">%}</span>
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/spotify.html<span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"51UMKmK4msZFxtUhOu06zs"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s2">"track"</span><span class="w"> </span><span class="na">title</span><span class="o">=</span><span class="s2">"Belief by John Mayer on Spotify"</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> embeds a responsive player that loads when it
+scrolls into view:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">provider</code> and <code class="language-plaintext highlighter-rouge">id</code></td>
+      <td><code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">vimeo</code>, <code class="language-plaintext highlighter-rouge">dailymotion</code>, <code class="language-plaintext highlighter-rouge">google-drive</code> or <code class="language-plaintext highlighter-rouge">bilibili</code>, and the video’s ID on it.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">fileurl</code></td>
+      <td>A video file to play instead, such as an <code class="language-plaintext highlighter-rouge">.mp4</code>. Takes precedence over <code class="language-plaintext highlighter-rouge">provider</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>The video’s title, for screen readers and structured data.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">thumbnail_url</code>, <code class="language-plaintext highlighter-rouge">upload_date</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">duration</code></td>
+      <td><a href="seo-and-feeds#videos">Structured data</a> for the video.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> takes the same parameters without <code class="language-plaintext highlighter-rouge">provider</code>.</p>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/spotify.html</code> embeds a Spotify player. <code class="language-plaintext highlighter-rouge">id</code> is the item’s ID,
+<code class="language-plaintext highlighter-rouge">type</code> is <code class="language-plaintext highlighter-rouge">track</code> (default), <code class="language-plaintext highlighter-rouge">album</code> or <code class="language-plaintext highlighter-rouge">playlist</code>, and <code class="language-plaintext highlighter-rouge">title</code> names the
+player.</p>
+
+<h2 id="series-navigation" aria-label="Series navigation">Series navigation<a href="#series-navigation" class="chulapa-heading-anchor" title="Permalink to Series navigation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Series navigation</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/series-chapters.html<span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p>Shows the <a href="front-matter#series">series</a> a page belongs to: its position,
+previous and next links and a collapsible index. <code class="language-plaintext highlighter-rouge">default</code> already shows it
+at the start of the article.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Default</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">series_page</code></td>
+      <td><code class="language-plaintext highlighter-rouge">page</code></td>
+      <td>The document whose series to show.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">series_id</code></td>
+      <td> </td>
+      <td>Show only this series.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="document-lists" aria-label="Document lists">Document lists<a href="#document-lists" class="chulapa-heading-anchor" title="Permalink to Document lists"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Document lists</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/indexcards.html<span class="w"> </span><span class="na">cacheddocs</span><span class="o">=</span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="na">cachedlimit</span><span class="o">=</span><span class="mi">6</span><span class="w"> </span><span class="cp">%}</span>
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/simplelist.html<span class="w"> </span><span class="na">cacheddocs</span><span class="o">=</span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="na">cachedlimit</span><span class="o">=</span><span class="mi">5</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Include</th>
+      <th>Shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components/indexcards.html</code></td>
+      <td>A card for each document: image, title, subtitle, excerpt, date, categories and tags.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">components/simplelist.html</code></td>
+      <td>A row for each document: title, date, collection and thumbnail.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Both take <code class="language-plaintext highlighter-rouge">cacheddocs</code>, the documents to show, such as <code class="language-plaintext highlighter-rouge">site.posts</code> or
+<code class="language-plaintext highlighter-rouge">paginator.posts</code>, and <code class="language-plaintext highlighter-rouge">cachedlimit</code>, the most to show. They also work with
+the <code class="language-plaintext highlighter-rouge">include_cached</code> tag of
+<a href="https://github.com/benbalter/jekyll-include-cache">jekyll-include-cache</a>.</p>
+
+<p>A paginated blog index shows <code class="language-plaintext highlighter-rouge">paginator.posts</code> with
+<code class="language-plaintext highlighter-rouge">components/indexcards.html</code> and adds <code class="language-plaintext highlighter-rouge">{% include snippets/microformats-url.html %}</code>,
+the page’s address for <a href="seo-and-feeds#microformats">Microformats</a>. The
+<a href="https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html">documentation site’s blog index</a>
+is a complete example.</p>
+
+<p>To link to a tag or category in a cloud page, <code class="language-plaintext highlighter-rouge">snippets/cloud-fragment.html</code>
+sets <code class="language-plaintext highlighter-rouge">cloud_fragment_id</code> to its fragment:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/cloud-fragment.html<span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"madrid"</span><span class="w"> </span><span class="na">field</span><span class="o">=</span><span class="s2">"tags"</span><span class="w"> </span><span class="cp">%}</span>
+&lt;a href="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/tags/'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">relative_url</span><span class="w"> </span><span class="cp">}}</span>#<span class="cp">{{</span><span class="w"> </span><span class="nv">cloud_fragment_id</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">url_encode</span><span class="w"> </span><span class="cp">}}</span>"&gt;madrid&lt;/a&gt;
+</code></pre></div></div>
+
+<h2 id="search-box" aria-label="Search box">Search box<a href="#search-box" class="chulapa-heading-anchor" title="Permalink to Search box"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search box</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>search/local.html<span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p>Adds a search box that lists the first results and opens the search page on
+Enter. Use it on pages such as the 404 page. It needs
+<a href="configuration#search"><code class="language-plaintext highlighter-rouge">search.provider</code></a>, or both of these parameters:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Default</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">provider</code></td>
+      <td><code class="language-plaintext highlighter-rouge">search.provider</code></td>
+      <td><code class="language-plaintext highlighter-rouge">minisearch</code>, <code class="language-plaintext highlighter-rouge">fusejs</code> or <code class="language-plaintext highlighter-rouge">algolia</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index</code></td>
+      <td><code class="language-plaintext highlighter-rouge">/assets/search.json</code></td>
+      <td>The JSON index for MiniSearch and Fuse.js.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mode</code></td>
+      <td><code class="language-plaintext highlighter-rouge">inline</code></td>
+      <td><code class="language-plaintext highlighter-rouge">page</code> lists every result and reads <code class="language-plaintext highlighter-rouge">?q=</code> from the address, as the <code class="language-plaintext highlighter-rouge">search</code> layout does.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="dates-and-headings" aria-label="Dates and headings">Dates and headings<a href="#dates-and-headings" class="chulapa-heading-anchor" title="Permalink to Dates and headings"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Dates and headings</span></a></h2>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/datetranslate.html<span class="w"> </span><span class="na">date</span><span class="o">=</span><span class="s2">"Monday, 7 December 2026"</span><span class="w"> </span><span class="na">lang</span><span class="o">=</span><span class="s2">"es"</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">snippets/datetranslate.html</code> writes a date with its English day and month
+names in Spanish (<code class="language-plaintext highlighter-rouge">es</code>), French (<code class="language-plaintext highlighter-rouge">fr</code>), German (<code class="language-plaintext highlighter-rouge">de</code>) or Italian (<code class="language-plaintext highlighter-rouge">it</code>).
+<code class="language-plaintext highlighter-rouge">lang</code> defaults to the site language. Other languages keep the date as
+given.</p>
+
+<p><code class="language-plaintext highlighter-rouge">{% include snippets/heading-permalinks.html html=content %}</code> adds a
+permalink to each heading in <code class="language-plaintext highlighter-rouge">content</code>. Use it in a custom layout that does
+not build on <code class="language-plaintext highlighter-rouge">default</code>.</p>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#document-lists" class="nav-link">Document lists</a></li><li class="nav-item d-block"><a href="#search-box" class="nav-link">Search box</a></li><li class="nav-item d-block"><a href="#dates-and-headings" class="nav-link">Dates and headings</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>

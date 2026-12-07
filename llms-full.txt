@@ -1,0 +1,3115 @@
+# chulapa2 documentation
+
+> chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6.
+
+Source: https://dieghernan.github.io/chulapa2/docs
+
+---
+
+# Create a site
+
+Publish a chulapa2 site on GitHub Pages from your browser
+
+Section: Tutorials
+URL: https://dieghernan.github.io/chulapa2/docs/create-a-site
+
+In this tutorial you create a website with chulapa2 and publish
+it on GitHub Pages. You work in the browser on github.com, so you need no
+software on your computer, only a free [GitHub account](https://github.com/signup).
+It takes about 15 minutes.
+
+A starter template that does most of these steps for you is planned. Follow
+[its progress](https://github.com/dieghernan/chulapa2/issues/179).
+{: .callout-note}
+
+The examples use the GitHub account `ana`. Replace it with your own account
+name wherever it appears.
+
+## 1. Create a repository
+
+A repository holds your site's files. Open [New repository](https://github.com/new)
+and fill in:
+
+- **Repository name:** `my-site`.
+- **Visibility:** Public.
+- **Add README:** on, so the repository starts with a file.
+
+Select **Create repository**.
+
+**Check:** the repository page shows `README.md`.
+
+Your site is public. Leave out passwords, private photos and anything you
+would not share.
+{: .callout-warning}
+
+## 2. Turn on GitHub Pages
+
+In the repository, open **Settings > Pages**. Under **Build and deployment**,
+set **Source** to **GitHub Actions**.
+
+**Check:** the Source menu shows GitHub Actions.
+
+## 3. Add the `Gemfile`
+
+The `Gemfile` lists the software that builds your site: Jekyll, the plugin
+that loads remote themes, and the sitemap plugin.
+
+Go back to **Code** and select **Add file > Create new file**. Name the file
+`Gemfile` and paste:
+
+```ruby
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.4"
+
+group :jekyll_plugins do
+  gem "jekyll-remote-theme"
+  gem "jekyll-sitemap"
+end
+```
+
+Select **Commit changes** and confirm.
+
+## 4. Add the configuration
+
+`_config.yml` holds your site's settings. Create a new file named
+`_config.yml` and paste:
+
+```yaml
+title: My first site
+description: Notes and stories from Madrid
+url: https://ana.github.io
+remote_theme: dieghernan/chulapa2
+author:
+  name: Ana García
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+```
+
+Change `url` to your own account and `name` to your name. Keep the
+indentation: YAML uses it to group settings.
+
+- `remote_theme` loads chulapa2 from GitHub.
+- `defaults` gives every page the `default` layout, with the theme's
+  navigation bar, header and footer.
+
+Commit the file.
+
+## 5. Add the home page
+
+Create a file named `index.md` and paste:
+
+```markdown
+---
+title: My first site
+subtitle: Notes and stories from Madrid
+header_type: hero
+---
+
+Welcome to my website. I write about the places I visit.
+```
+
+The lines between the two `---` are the page's front matter. `header_type:
+hero` shows the title and subtitle in a large header.
+
+Commit the file.
+
+## 6. Add the publishing workflow
+
+A workflow tells GitHub Actions how to build and publish the site. Create a
+file named `.github/workflows/pages.yml`. Typing the slashes creates the
+folders. Paste:
+
+```yaml
+name: Deploy site to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
+Commit the file. Every commit to `main` now publishes the site. The
+workflow passes the site's path, `/my-site`, to Jekyll, so links and styles
+work without setting `baseurl`.
+
+## 7. Open your site
+
+Open **Actions**. The workflow **Deploy site to Pages** runs for your last
+commit. Wait until it shows a green check; it takes one or two minutes.
+
+Open the address shown in **Settings > Pages**, such as
+`https://ana.github.io/my-site/`.
+
+**Check:** the page shows "My first site" in a large header, your subtitle
+and the welcome sentence.
+
+If the run fails, open it and read the failed step:
+
+- **Setup Pages** fails when Pages does not use GitHub Actions. Repeat
+  [step 2](#2-turn-on-github-pages), then select **Re-run all jobs**.
+- **Run `bundle exec jekyll build`** reports a YAML error when the
+  indentation in `_config.yml` or the front matter is off. Compare the file
+  with the example, commit the fix and wait for the new run.
+
+## Next steps
+
+You have a published chulapa2 site. Continue with
+[Add a post, a page and an image](first-post-and-page), or:
+
+- Pick a look in the [skin catalog](../skins) and set it with
+  `chulapa-skin` in `_config.yml`.
+- Add menu links, author details and more options from the
+  [configuration reference](configuration).
+
+---
+
+# Add a post, a page and an image
+
+Grow the site from the first tutorial
+
+Section: Tutorials
+URL: https://dieghernan.github.io/chulapa2/docs/first-post-and-page
+
+In this tutorial you add a blog post with a photo, list your posts on the
+home page, and create an About page linked from the menu. You continue with
+the `my-site` repository from [Create a site](create-a-site) and keep working
+in the browser.
+
+## 1. Get a photo
+
+Use a photo of your own, or download
+[this photo of Madrid at dusk](https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/)
+by Alejandro De Roa from Pexels. Pick a size about 1200 pixels wide: large
+originals make the page slow to load.
+
+Rename the file to `madrid.jpg`. Use lowercase letters and no spaces:
+filenames on the published site are case-sensitive.
+
+## 2. Upload the photo
+
+On your computer, create a folder named `assets`, a folder named `img`
+inside it, and move `madrid.jpg` into `img`.
+
+In the repository, select **Add file > Upload files** and drag the `assets`
+folder onto the page. GitHub keeps the folders. Commit the upload.
+
+**Check:** the repository shows `assets/img/madrid.jpg`.
+
+## 3. Set the post defaults
+
+Open `_config.yml` and select the pencil to edit it. Add a second entry to
+`defaults`, so every post gets the post header and shows its date:
+
+```yaml
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      header_type: post
+      show_date: true
+```
+
+Commit the change.
+
+## 4. Write a post
+
+Create a file named `_posts/2026-12-07-an-evening-in-madrid.md`. Posts live
+in `_posts`, and their filename starts with the date. Use today's date or an
+earlier one: Jekyll leaves out posts dated in the future. Paste:
+
+```markdown
+---
+title: An evening in Madrid
+subtitle: Light trails below the Cuatro Torres
+header_image: /assets/img/madrid.jpg
+---
+
+Yesterday I walked to the north of the city to watch the sunset over the
+Cuatro Torres, the four tallest buildings in Madrid.
+
+![The Cuatro Torres skyscrapers at dusk, above a motorway with light trails]({{ '/assets/img/madrid.jpg' | relative_url }})
+
+The towers at dusk, from the motorway bridge.
+{: .caption}
+
+## Getting there
+
+Take Metro line 10 to **Begoña** and walk along the Paseo de la Castellana.
+```
+
+- `header_image` shows the photo as a banner above the title.
+- The `![...](...)` line places the photo in the text. The words in square
+  brackets describe it for readers who cannot see it.
+- `relative_url` adds your site's path, `/my-site`, to the photo's address.
+  Keep it, or the photo breaks on the published site.
+- `{: .caption}` turns the paragraph after the photo into its caption.
+
+Commit the file.
+
+## 5. List the posts on the home page
+
+Open `index.md` and add these lines at the end:
+
+```liquid
+## Latest posts
+
+{% include components/indexcards.html cacheddocs=site.posts %}
+```
+
+The include shows a card for each post, newest first, with its photo,
+title, subtitle, opening words and date. Commit the change.
+
+## 6. Create the About page
+
+Create a file named `about.md` and paste:
+
+```markdown
+---
+title: About
+permalink: /about/
+---
+
+Hi, I am Ana. I live in Madrid and write about the places I visit.
+```
+
+`permalink` sets the page's address: `/about/` on your site. Change the text
+to your own and commit the file.
+
+## 7. Add the menu
+
+Open `_config.yml` and add at the end:
+
+```yaml
+navbar:
+  nav:
+    - title: Home
+      url: /
+    - title: About
+      url: /about/
+```
+
+Write each `url` without `/my-site`: the theme adds the site's path. Commit
+the change.
+
+## 8. Check your site
+
+Open **Actions** and wait for the latest run to finish with a green check.
+Then open your site from **Settings > Pages**.
+
+**Check:**
+
+- The home page shows a **Latest posts** card for "An evening in Madrid",
+  with your photo and the date.
+- The card opens the post, with the photo as a banner, the date under the
+  title, and the photo with its caption in the text.
+- The menu shows Home and About. On a narrow screen, open it with the menu
+  button. About opens your About page.
+
+If the photo is missing, compare its path and filename in `assets/img` with
+the post, including uppercase letters. If the post is missing, check that
+its filename starts with a date that is not in the future.
+
+## Next steps
+
+You have a blog with a post, a photo and an About page. From here:
+
+- Choose a look in the [skin catalog](../skins).
+- Find every option for posts and pages in the
+  [front matter reference](front-matter).
+- See the editorial components, such as galleries, video and callouts, in
+  the [component demo](../sink).
+
+---
+
+# Install the theme
+
+Add chulapa2 to an existing Jekyll site as a remote theme or a gem
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/install
+
+Use this guide when you already have a Jekyll site and build it with Bundler.
+For a first site from scratch, follow [Create a site](create-a-site).
+
+chulapa2 needs Jekyll 4.3 or later, so it does not
+build in GitHub Pages' legacy environment. Publish with GitHub Actions or
+another host that runs `bundle exec jekyll build`.
+
+## Choose a method
+
+| Method | Use it when | Theme files come from |
+| --- | --- | --- |
+| Remote theme | You publish with GitHub Actions and want the simplest setup. | GitHub, downloaded at each build. |
+| Theme gem | You want Bundler to lock the theme version with your other gems. | GitHub, through Bundler's `git` source. |
+
+chulapa2 is not on RubyGems yet. Both methods read
+the repository on GitHub.
+{: .callout-note}
+
+## Install as a remote theme
+
+1. Add the remote theme plugin to your `Gemfile`, in the `jekyll_plugins`
+   group:
+
+   ```ruby
+   group :jekyll_plugins do
+     gem "jekyll-remote-theme"
+     gem "jekyll-sitemap"
+   end
+   ```
+
+   `jekyll-sitemap` is optional. It writes the sitemap that the 404 page uses
+   to suggest the closest page. Keep your other gems and remove the gem of
+   the theme you are replacing.
+
+2. In `_config.yml`, remove any `theme` entry, then set the remote theme
+   and enable the plugins in your existing `plugins` list:
+
+   ```yaml
+   remote_theme: dieghernan/chulapa2
+   plugins:
+     - jekyll-remote-theme
+     - jekyll-sitemap
+   ```
+
+3. Give your pages the theme's `default` layout, unless they name another:
+
+   ```yaml
+   defaults:
+     - scope:
+         path: ""
+       values:
+         layout: default
+   ```
+
+   Add this entry to an existing `defaults` list instead of starting a new
+   one.
+
+## Install as a gem
+
+1. Add the theme to your `Gemfile` from its GitHub repository:
+
+   ```ruby
+   gem "chulapa2", git: "https://github.com/dieghernan/chulapa2"
+
+   group :jekyll_plugins do
+     gem "jekyll-sitemap"
+   end
+   ```
+
+2. In `_config.yml`, remove any `remote_theme` entry and the
+   `jekyll-remote-theme` plugin, then set the theme:
+
+   ```yaml
+   theme: chulapa2
+   plugins:
+     - jekyll-sitemap
+   ```
+
+3. Add the `default` layout to `defaults`, as in
+   [step 3 of the remote theme](#install-as-a-remote-theme).
+
+Commit `Gemfile.lock`: it records the theme's exact commit, so every build
+uses the same version.
+
+## Preview the site
+
+From the folder with your `Gemfile`, run:
+
+```sh
+bundle install
+bundle exec jekyll serve
+```
+
+Open the address that Jekyll prints, usually <http://localhost:4000>. Check
+the home page and a post or page. Restart the server after changing
+`_config.yml`.
+
+Layouts, includes and assets in your site replace the theme's files of the
+same name. If a page keeps an old design, look for copies left from a
+previous theme. See
+[Avoid copying theme files](custom-css-and-html#avoid-copying-theme-files).
+{: .callout-warning}
+
+## Publish
+
+In **Settings > Pages**, set the source to **GitHub Actions** and add the
+workflow from [Create a site](create-a-site#6-add-the-publishing-workflow).
+It builds with your `Gemfile` and passes the repository path as `baseurl`.
+On other hosts, keep your deployment and set `url` and `baseurl` in
+`_config.yml`.
+
+## Update the theme
+
+- **Remote theme:** `dieghernan/chulapa2` follows the `main` branch, so each
+  build takes the latest version. To stay on one version, append `@` and a
+  commit, such as `dieghernan/chulapa2@8c4213b`, and change it when you
+  want to update.
+- **Gem:** run `bundle update chulapa2` and commit the new `Gemfile.lock`.
+
+To see which release built a page, open its HTML source and find the
+comment that starts with `chulapa2 Jekyll Theme` near the top of `<head>`.
+It names the release, not the commit.
+
+---
+
+# Choose a skin and color modes
+
+Give the site a ready-made look and let visitors switch between light and dark
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/choose-a-skin
+
+A skin sets the site's colors, fonts and component styles. Pick one from
+the catalog, then decide whether visitors can switch to a dark (or light)
+version. All settings go in `_config.yml`. Restart `jekyll serve` after
+changing them.
+
+## Set the skin
+
+Browse the [skin catalog](../skins) and note the skin's name, shown in its
+settings. Set it under `chulapa-skin`:
+
+```yaml
+chulapa-skin:
+  skin: journal
+```
+
+Keep one `chulapa-skin` section and any other keys under it, such as `vars`.
+An unknown name builds without a skin, on Bootstrap's defaults.
+
+## Add a color mode selector
+
+Turn on the alternate appearance with `use-dual-mode`:
+
+```yaml
+chulapa-skin:
+  skin: journal
+  use-dual-mode: true
+```
+
+The navbar gains a selector with **Light theme**, **Dark theme** and
+**System theme**. The alternate appearance comes from:
+
+- The skin's named counterpart, when it has one, such as `gitdev-dark` for
+  `gitdev`. The [theming reference](theming#bundled-skins) lists the pairs.
+- A variant generated from the skin otherwise. It keeps the skin's fonts,
+  shapes and primary color, with surfaces and text for the other mode.
+
+To pick the alternate yourself, define it in `chulapa-skin-dark` instead.
+It is a full configuration of its own, with `skin`, `highlight`,
+`autothemer` and `vars`:
+
+```yaml
+chulapa-skin:
+  skin: flatly
+chulapa-skin-dark:
+  skin: slate
+```
+
+`chulapa-skin-dark` takes precedence over `use-dual-mode`. Copy any `vars`
+you want in both modes: each section is independent.
+
+## How visitors switch
+
+- A first visit shows the main skin. A dark main skin starts dark.
+- **System** follows the device setting and changes with it.
+- The browser remembers the choice across pages.
+- Without JavaScript, the site shows the main skin and hides the selector.
+
+Without `use-dual-mode` or `chulapa-skin-dark`, the site has one appearance
+and loads no selector script.
+
+## Match the code highlighting
+
+Code blocks follow the skin's colors by default. To use a fixed palette,
+set `highlight` with one of the
+[71 palette names](theming#syntax-highlighting-palettes):
+
+```yaml
+chulapa-skin:
+  skin: gitdev
+  highlight: github
+chulapa-skin-dark:
+  skin: gitdev-dark
+  highlight: github.dark
+```
+
+An alternate appearance without `highlight` uses the main palette.
+
+## Check both modes
+
+Open the home page and a post in each mode, including on a narrow screen.
+Look at code blocks, images with transparent backgrounds, diagrams and
+embedded widgets: custom CSS and external content do not follow the
+selector by themselves.
+
+To change one color or generate a palette from your own primary color, see
+the [theming reference](theming#configure-tokens).
+
+---
+
+# Generate a theme from your color
+
+Build a palette from one primary color with the Auto Themer, and set your own fonts
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/auto-themer
+
+The Auto Themer turns one primary color into a full palette: buttons,
+links, status colors, page surfaces and text, with readable contrast in
+light and dark modes. Use it when no skin in the [catalog](../skins) fits
+your brand. All settings go in `_config.yml`.
+
+## Generate the palette
+
+Select `skin: auto` and give the primary color as `primary-base`:
+
+```yaml
+chulapa-skin:
+  skin: auto
+  use-dual-mode: true
+  vars:
+    primary-base: "#285d70"
+```
+
+- Quote hexadecimal colors: YAML reads an unquoted `#` as a comment.
+  Other CSS colors work too, such as `"oklch(0.5 0.1 230)"`.
+- `use-dual-mode: true` adds a generated dark mode and the color mode
+  selector. Leave it out for a light site only.
+
+To start from a bundled skin and only fill the colors it leaves unset, keep
+its name and add `autothemer: true` instead of `skin: auto`.
+
+## Use another color in dark mode
+
+The dark mode reuses the light primary. To choose a lighter one, define the
+dark mode in its own section and turn on generation there:
+
+```yaml
+chulapa-skin:
+  skin: auto
+  vars:
+    primary-base: "#285d70"
+chulapa-skin-dark:
+  autothemer: true
+  vars:
+    primary-base: "#8bb8c9"
+```
+
+`chulapa-skin-dark` replaces `use-dual-mode`.
+
+## Override single colors
+
+Any color in `vars` wins over the generated one. Set a status color, the
+page background or the link color:
+
+```yaml
+chulapa-skin:
+  skin: auto
+  use-dual-mode: true
+  vars:
+    primary-base: "#285d70"
+    success-base: "#2e7d32"
+    bg-body: "#f7f3eb"
+    link-color: "light-dark(#1d4f61, #9cc9da)"
+```
+
+With `use-dual-mode`, the page background, body text and link colors apply
+to the main mode only, and the dark mode generates its own. To set both, use
+`light-dark()` with the light and the dark value, as `link-color` does.
+
+## Change the fonts
+
+Load the fonts from Google Fonts with `google_fonts`, then apply them with
+the font tokens:
+
+```yaml
+google_fonts:
+  - url: https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&family=Raleway:wght@700&display=swap
+
+chulapa-skin:
+  skin: auto
+  vars:
+    primary-base: "#285d70"
+    body-font-family: "Rubik, sans-serif"
+    heading-font-family: "Raleway, sans-serif"
+    font-mono: "ui-monospace, monospace"
+```
+
+Loading a font does not apply it: set the token for each family you load.
+
+## Check the result
+
+Restart `jekyll serve` and open the home page and a post in both modes.
+Check buttons, links, alerts and code blocks. Colors you set by hand skip
+the generator's contrast adjustments, so check those in each mode.
+
+The [theming reference](theming#configure-tokens) lists every token and how
+the generator, skins and your settings take precedence.
+
+---
+
+# Set up the navbar and footer
+
+Add menu links, a logo and footer links
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/navbar-and-footer
+
+The navbar and footer appear on every page. Both read their settings from
+`_config.yml`, under `navbar` and `footer`. Restart `jekyll serve` after
+changing them.
+
+## Add menu links
+
+List the links under `navbar.nav`, in the order they should appear:
+
+```yaml
+navbar:
+  nav:
+    - title: Blog
+      url: /blog/
+    - title: About
+      url: /about/
+    - title: More
+      child:
+        - title: Archive
+          url: /archive/
+        - title: Tags
+          url: /tags/
+```
+
+- Write site paths without `baseurl`: the theme adds it. Full URLs, such as
+  `https://github.com/ana`, work too.
+- An item with `child` opens a submenu.
+- A menu link does not create the page. Create it first, with a matching
+  `permalink`.
+
+On narrow screens the links move into a drawer opened by the menu button.
+Set the width where they show in the bar with `navbar.expand`: `sm`, `md`
+(default), `lg`, `xl`, `always` or `never`. When the bar runs out of room,
+its last links move into a **More** menu.
+
+## Change the brand
+
+The brand on the left shows `title` and links to the home page. Replace it
+with your own text or add a logo:
+
+```yaml
+navbar:
+  brand:
+    title: Ana <strong>García</strong>
+    img: /assets/img/logo.png
+```
+
+`title` accepts inline HTML. The logo shows at 30 × 30 pixels, so use a
+square image. Keep `title` in the main settings as plain text: browser tabs
+and search results use it.
+
+## Add footer links
+
+List contact and profile links under `footer.links`:
+
+```yaml
+footer:
+  links:
+    - label: GitHub
+      icon: bi bi-github
+      url: https://github.com/ana
+    - label: Email
+      icon: bi bi-envelope
+      url: ana@example.com
+    - label: Feed
+      icon: bi bi-rss
+      url: /atom.xml
+```
+
+- `label` names the link for screen readers and when the icon is missing.
+- `icon` takes a [Bootstrap Icons](https://icons.getbootstrap.com/) class.
+  For Font Awesome classes, such as `fab fa-github`, also set
+  `fa_version: 7`. See the
+  [icons reference](configuration#icons).
+- An email address needs no `mailto:`.
+- `/atom.xml` is the theme's feed.
+
+## Change the copyright line
+
+Without settings, the footer shows the year and `author.name`. Replace the
+whole line with `footer.copyright`, which accepts inline HTML:
+
+```yaml
+footer:
+  copyright: © 2026 Ana García. Text under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+```
+
+The theme does not change links inside `copyright`. For a page of your site,
+include `baseurl` in the path, such as `/my-site/about/`.
+
+## Check the result
+
+Open a page at full width and on a narrow screen. Open every menu and
+submenu with the keyboard and follow each link, including the footer's.
+The [configuration reference](configuration#navbar) lists every navbar and
+footer key.
+
+---
+
+# Add site search
+
+Let visitors search your posts and pages without an external service
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/search
+
+chulapa2 builds a search index of your site and
+searches it in the browser with [MiniSearch](https://lucaong.github.io/minisearch/)
+or [Fuse.js](https://www.fusejs.io/). You need no account, key or plugin.
+
+## Turn on search
+
+1. In `_config.yml`, choose a provider:
+
+   ```yaml
+   search:
+     provider: minisearch
+   ```
+
+   Use `fusejs` for Fuse.js. MiniSearch is the recommended choice.
+
+2. Create `search.md` next to `_config.yml`:
+
+   ```markdown
+   ---
+   title: Search
+   layout: search
+   permalink: /search
+   ---
+   ```
+
+   The `search` layout draws the search box and the results. The theme does
+   not create this page for you, and without it the search links lead to a
+   404.
+
+Restart `jekyll serve` or publish the change.
+
+## What visitors get
+
+- A search icon in the navbar opens a search dialog. **Ctrl+K** or **⌘+K**
+  opens it too. Without JavaScript, the icon links to the search page.
+- The search page reads the query from its address, so a search such as
+  `/search?q=madrid` can be linked and shared.
+- Results need every word, find words as they are typed, tolerate typos
+  and ignore accents: `cafe` finds "Café".
+- The search library loads from jsDelivr when a visitor first searches.
+
+## Choose what is searchable
+
+The index holds each page's title, subtitle, excerpt, tags, categories and
+its first 30 words. Index more of the text with `search.maxwords`:
+
+```yaml
+search:
+  provider: minisearch
+  maxwords: 100
+```
+
+A larger index takes longer to download. Leave a page out with
+`include_on_search: false` in its front matter. Pages without a `title`
+are always left out.
+
+## Use another address
+
+To keep the search page at another path, set `search.landing_page` and use
+the same value as the page's `permalink`:
+
+```yaml
+search:
+  provider: minisearch
+  landing_page: /find
+```
+
+## Add a search box to another page
+
+`{% include search/local.html %}` adds a search box to any page, such as
+the 404 page. It shows the first results and links to the search page.
+
+## Check the result
+
+Search for a word in a post title and open the result. Then try the search
+page's address with `?q=` and a word.
+
+The [search reference](configuration#search) covers the label, attribution,
+Algolia for an existing hosted index, and sites with a strict Content
+Security Policy.
+
+---
+
+# Add comments and analytics
+
+Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/comments-and-analytics
+
+Comments and analytics are off until you configure them. Each service runs
+on its own servers: review its privacy terms and tell your visitors.
+
+## Add Giscus comments
+
+[Giscus](https://giscus.app/) stores comments as GitHub Discussions, and
+readers sign in with GitHub to comment.
+
+1. In a public repository, turn on Discussions and install the
+   [giscus app](https://github.com/apps/giscus).
+2. On [giscus.app](https://giscus.app/), choose the repository, the
+   discussion category and how pages map to discussions. Copy the generated
+   `<script>`.
+3. Paste the script into `_includes/custom/giscus.html` in your site.
+4. In `_config.yml`, select the provider:
+
+   ```yaml
+   comments:
+     provider: giscus
+   ```
+
+5. Turn comments on where you want them. For every post, use `defaults`:
+
+   ```yaml
+   defaults:
+     - scope:
+         path: ""
+         type: posts
+       values:
+         show_comments: true
+   ```
+
+   If `defaults` already has an entry for posts, add `show_comments: true`
+   to its `values`. For a single page, set `show_comments: true` in its
+   front matter.
+
+To match the comments to the site's colors, fonts and color mode, replace
+the `data-theme` attribute in `giscus.html` with:
+
+```liquid
+data-theme="{{ '/assets/css/giscus-theme.css' | absolute_url }}"
+```
+
+The theme generates that stylesheet and switches it with the site's color
+mode. Giscus loads it from your published site, so it works once the site
+is online.
+
+## Add Disqus comments
+
+Use the shortname from your Disqus admin, the part before `.disqus.com`:
+
+```yaml
+comments:
+  provider: disqus
+  disqus_shortname: my-site
+```
+
+Then turn comments on with `show_comments: true`, as for Giscus. Disqus
+picks its light or dark colors from the site when it loads.
+
+## Count visits
+
+Set one or both trackers in `_config.yml`:
+
+```yaml
+goatcounter: https://my-site.goatcounter.com/count
+gtag_id: G-XXXXXXXXXX
+```
+
+- [GoatCounter](https://www.goatcounter.com/) needs the full counting
+  address. It counts only in production builds, so local previews do not
+  add visits.
+- Google Analytics needs a GA4 measurement ID, starting with `G-`. It also
+  loads in local previews.
+
+## Check the result
+
+Publish the site and open a post with comments. The comment box appears
+below the article. In GoatCounter or Google Analytics, your visit shows in
+the real-time view within a few minutes.
+
+If the comments do not appear, check `comments.provider`, the page's
+`show_comments`, and the service's own setup checks. Content blockers can
+also stop them. The [configuration reference](configuration#giscus-appearance)
+covers both providers in detail.
+
+---
+
+# Add rich content
+
+Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/rich-content
+
+Write posts and pages in Markdown, and add these components where the text
+needs them. The [component demo](../sink) shows each one rendered.
+
+## Callouts
+
+Put a class on the paragraph after it:
+
+```markdown
+Back up your site before upgrading.
+{: .callout-warning}
+```
+
+The classes are `callout-note`, `callout-tip`, `callout-important`,
+`callout-warning` and `callout-caution`. Each shows its title and icon.
+
+## Image galleries and carousels
+
+Give a folder of images a gallery name in `_config.yml`:
+
+```yaml
+defaults:
+  - scope:
+      path: assets/img/gallery
+    values:
+      image_col: gallery
+```
+
+Then show them as a masonry grid or a carousel:
+
+```liquid
+{% include snippets/masonry.html internal="gallery" %}
+
+{% include snippets/carousel.html internal="gallery" controls=true indicators=true %}
+```
+
+- `external="https://…/a.jpg, https://…/b.jpg"` takes images from other
+  sites instead.
+- The carousel advances every 5 seconds and has a pause button. Set
+  `interval=0` to change slides only by hand.
+- `photoswipe=true` on either include opens the images full screen in
+  [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
+
+For a single image with a caption, see
+[Add a post, a page and an image](first-post-and-page#4-write-a-post).
+
+## Video and audio
+
+```liquid
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca, Isla Bonita" %}
+
+{% include snippets/video.html fileurl="/assets/video/walk.mp4" name="A walk in Retiro" %}
+
+{% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" type="track" title="Belief by John Mayer on Spotify" %}
+```
+
+`provider` accepts `youtube`, `vimeo`, `dailymotion`, `google-drive` and
+`bilibili`. Players load when they scroll into view. `name` labels the
+player for screen readers. Spotify's `type` is `track`, `album` or
+`playlist`.
+
+## Diagrams
+
+Set `mermaid: true` in the front matter and write a
+[Mermaid](https://mermaid.js.org/) diagram in a fenced block:
+
+````markdown
+```mermaid
+flowchart LR
+  accTitle: Publishing flow
+  accDescr: A commit starts a build, which publishes the site.
+  A[Commit] --> B[Build] --> C[Publish]
+```
+````
+
+`accTitle` and `accDescr` describe the diagram to screen readers. The
+diagram follows the color mode.
+
+## Math
+
+Set `mathjax: true` in the front matter and write the formula between `$$`:
+
+```markdown
+The area of a circle is $$A = \pi r^2$$.
+
+$$
+e^{i\pi} + 1 = 0
+$$
+```
+
+A formula on its own lines shows as a centered block.
+
+## Footnotes
+
+```markdown
+Madrid has been the capital since 1561.[^capital]
+
+[^capital]: Except from 1601 to 1606, when the court moved to Valladolid.
+```
+
+The notes collect at the end of the page, with links back to the text.
+
+## Icons
+
+Use any [Bootstrap Icons](https://icons.getbootstrap.com/) class:
+
+```html
+<i class="bi bi-geo-alt" aria-hidden="true"></i> Madrid
+```
+
+Hide decorative icons with `aria-hidden="true"`. An icon that stands alone,
+such as in a link, needs a text label for screen readers. For Font Awesome,
+see the [icons reference](configuration#icons).
+
+---
+
+# Add your own CSS and HTML
+
+Extend the theme with a stylesheet and HTML hooks instead of copying its files
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/custom-css-and-html
+
+chulapa2 loads a few files from your site when
+they exist. Use them for styles, a favicon, a verification tag or a script,
+so theme updates keep reaching your site.
+
+## Add CSS
+
+Create `assets/css/custom.scss` with empty front matter, then your rules:
+
+```scss
+---
+---
+article img:not([class]) {
+  border-radius: 0;
+}
+```
+
+The theme loads it after its own stylesheet. A plain `assets/css/custom.css`
+without front matter works too.
+
+Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
+layer wins over every layer, so a broad rule such as `img { max-width: 95%; }`
+overrides utilities like `.w-100`. Scope rules to your content, as above, or
+put broad rules in Bootstrap's `custom` layer, which utilities still win:
+
+```scss
+@layer custom {
+  img {
+    max-width: 95%;
+  }
+}
+```
+
+To change colors and fonts, prefer `vars` in `_config.yml`: see
+[Generate a theme from your color](auto-themer).
+
+## Add HTML to every page
+
+Create any of these files in `_includes/custom/`:
+
+| File | Where its HTML goes |
+| --- | --- |
+| `custom_head_before_css.html` | In `<head>`, before the stylesheets. |
+| `custom_head.html` | At the end of `<head>`. |
+| `custom_bottomscripts.html` | At the end of `<body>`, after the theme's scripts. |
+| `custom_article_footer.html` | At the end of each article, before comments. |
+
+For example, a favicon and a search console verification tag go in
+`custom_head.html`:
+
+```liquid
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<meta name="google-site-verification" content="your-token">
+```
+
+The files accept Liquid, so `relative_url` adds your site's path. Analytics
+has its own settings: see [Add comments and analytics](comments-and-analytics).
+
+## Avoid copying theme files
+
+A file in your site with the same path as a theme file replaces it, such as
+`_layouts/default.html` or `_includes/head.html`. The copy keeps working,
+but it stops receiving the theme's fixes and features. Use the hooks above
+when they cover your need. If you must copy a file, start from the current
+theme version and keep your changes small.
+
+## Check the result
+
+Restart `jekyll serve`, open a page and inspect its source: your HTML
+appears at the hook's position and `custom.css` loads after `main.css`.
+The [configuration reference](configuration#custom-files) lists the hooks
+and the Sass output options.
+
+---
+
+# Use chulapa2 with AI tools
+
+Machine-readable docs and agent skills for language models and coding agents
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/ai-tools
+
+chulapa2 publishes its documentation in a form
+that language models read well, and an agent skill for coding agents. Give
+them to your assistant so its answers follow the current documentation.
+Always review an agent's changes against the documentation.
+
+## Give a model the documentation
+
+The documentation follows the [llms.txt](https://llmstxt.org/) convention:
+
+| File | Content |
+| --- | --- |
+| [`llms.txt`](../llms.txt) | An index of every documentation page, with links and descriptions. |
+| [`llms-full.txt`](../llms-full.txt) | The full text of the documentation in one Markdown file. |
+
+Paste the address of `llms-full.txt` into a chat, or attach the file, and ask
+your question. Tools that browse can start from `llms.txt` and open only the
+pages they need.
+
+## Install the agent skills
+
+A skill is a step-by-step playbook that a coding agent, such as Claude
+Code, Codex or GitHub Copilot, follows for one task. Install a
+chulapa2 skill with the
+[Skills CLI](https://github.com/vercel-labs/skills), from your site's
+folder:
+
+```sh
+npx skills add dieghernan/chulapa2 --skill chulapa-migration
+```
+
+The command copies the skill's `SKILL.md` into your agent's configuration.
+Then describe the task, such as "Plan the migration of this site to
+chulapa2". The skill's description tells the agent when it applies.
+
+| Skill | Use it to |
+| --- | --- |
+| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a chulapa site to chulapa2, keeping its addresses, feeds and customizations. It follows the [migration guide](migrating-from-chulapa). |
+
+Without the CLI, point your agent at the skill's `SKILL.md` address and
+describe what you want to do.
+
+For your own HTML written for an older Bootstrap, use
+[Bootstrap's agent skills](https://getbootstrap.com/docs/6.0/getting-started/ai/),
+such as `bootstrap-v5-v6-migration`.
+
+---
+
+# Migrate from chulapa
+
+Move an existing chulapa site to chulapa2
+
+Section: How-to guides
+URL: https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa
+
+This page lists the changes that an existing chulapa site needs in
+chulapa2. It covers the features implemented so far and grows with
+each release.
+
+A coding agent can do the migration for you with the `chulapa-migration`
+skill. It plans the changes, applies them on a branch and checks the result
+against this guide. See [Install the agent skills](ai-tools#install-the-agent-skills).
+{: .callout-tip}
+
+## Breaking changes at a glance
+
+Most sites need only the first three items. Each links to its fix.
+
+1. [Switch the theme](#switch-the-theme) to `remote_theme: dieghernan/chulapa2`.
+2. [Build with Jekyll 4](#build-with-github-actions), not the legacy GitHub
+   Pages build.
+3. Set `fa_version: 7` to keep Font Awesome icons. See
+   [Font Awesome](#font-awesome).
+4. Change `layout: cloudtag2` and `cloudcategory2`, and remove `compress`.
+   See [Retired features](#retired-features).
+5. Change the retired search providers `lunr`, `google` and
+   `simplesearch`, and add a search page. See
+   [Search provider migration](#search-provider-migration).
+6. Replace copied blog index and 404 templates. See
+   [Blog index and 404 pages](#blog-index-and-404-pages).
+7. Update Bootstrap 4 classes in your pages and includes, including
+   Kramdown attributes such as `{: .alert .alert-info}`. See
+   [Update custom HTML](#update-custom-html).
+8. Rebuild layout and include overrides from chulapa2's files. See
+   [Update layout overrides and includes](#update-layout-overrides-and-includes).
+9. Rename the chulapa classes in custom CSS. See
+   [Update custom CSS](#update-custom-css).
+10. Move retired comment providers and Universal Analytics to their
+    replacements. See [Comments](#comments) and [Analytics](#analytics).
+
+## Renamed YAML keys
+
+Some keys have new names. The chulapa names still work as fallbacks, so
+renaming them is optional. Use the new names in new configuration.
+
+| Scope | chulapa2 | chulapa fallback |
+| --- | --- | --- |
+| Site | `google_fonts` | `googlefonts` |
+| Site | `x_handle` | `twitter_site` |
+| Site or page | `lang` | `locale` |
+| Page | `header_image` | `header_img` |
+| Page | `header_image_alt` | `header_img_alt` |
+| Archive page | `include_undated` | `include_missdates` |
+| Page | `social_title` | `og_title` |
+| Site or page | `social_image` | `og_image` |
+| Site or page | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | `og_image_alt`, `og_image_width`, `og_image_height`, `og_image_type` |
+| Site or page | `social_locale`, `social_locale_alternates` | `og_locale`, `og_locale_alternate` |
+| Page | `social_type` | `og_type` |
+| Page | `social_article_author`, `social_article_section` | `og_article_author`, `og_article_section` |
+
+When both names are set, the new one wins. An explicit
+`include_undated: false` overrides `include_missdates`. An empty
+`google_fonts` list, header image or alt text clears the old value.
+
+## What keeps working
+
+These settings and front matter keys behave as in chulapa:
+
+- `chulapa-skin` and `chulapa-skin-dark`, including the original skin
+  names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 chulapa
+  [highlighting palette names](theming#syntax-highlighting-palettes) work.
+  A color mode that a visitor chose on the chulapa site still applies.
+- The legacy `vars` names for fonts, text, colors and corners, such as
+  `font-family-base`, `font-size-base`, `headings-color`, `text-muted` and
+  `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
+  `navbar-chulapa-*` and `footer-chulapa-*` colors. See
+  [Legacy `vars` names](#legacy-vars-names).
+- Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
+  room, its last menu items now move into a "More" menu instead of wrapping.
+- The `default`, `landingpage` and `minimal` layouts, and
+  `header_in_content: true` for custom layouts that render their own header.
+  As in chulapa, `landingpage` paints the page in the hero's colors. Its
+  secondary text, borders, inline code and callout titles now mix the text
+  color into that surface, so they stay readable on dark colors. Code
+  blocks, alerts and badges keep the page's color mode, as they did.
+- The `archive` and `indexcategory` layouts, with `include_collection`,
+  `include_undated`, `index_sort`, `index_sort_asc` and `index_items`, and
+  the `components/simplelist.html` include. The archive keeps chulapa's
+  `#years` and per-year anchors, and the undated group keeps its `#NA`
+  anchor, now titled "Undated". Undated documents appear only with
+  `include_undated`, as chulapa documented.
+  Their JSON-LD lists use the same entries and order as the page.
+- The `components/indexcards.html` include, with `cacheddocs` and
+  `cachedlimit`, through `include` or jekyll-include-cache's
+  `include_cached`. The card image is an image element instead of a CSS
+  background, and the badges link to the clouds only when the document
+  sets `cloudtag_url` or `cloudcategory_url`.
+- Collection documents without a `date`. Jekyll dates them with the build
+  time, which chulapa showed as their date and sorted as the newest.
+  chulapa2 treats that date as none: article headers, index cards, simple
+  lists, cloud entries and recommendations leave it out, and the archive,
+  clouds and recommendations list those documents last.
+- Blog indexes paginated with `paginate`, `paginate_path` and
+  `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
+  that load `assets/js/better404/better404.js` to suggest the closest page
+  from `sitemap.xml`. chulapa2 depends on jekyll-paginate and
+  jekyll-sitemap, as chulapa did, and writes chulapa's `/sitemap.txt`. The
+  markup that
+  these pages copied from chulapa needs the changes in
+  [Blog index and 404 pages](#blog-index-and-404-pages).
+- The copy button on code blocks, from
+  `assets/js/clipboard/chulapa_clipboard.js`. Bootstrap 6's tooltip shows
+  the result instead of jQuery's, and screen readers hear it. Code with line
+  numbers copies without them.
+- The `citation` and `google-scholar` front matter, with the same fields,
+  APA reference, BibTeX entry and Google Scholar tags. The APA reference
+  puts a comma before the ampersand with two authors, as APA 7 does, which
+  chulapa left out. BibTeX values keep balanced braces, such as `{R}` to
+  protect capitalization, which chulapa escaped; unbalanced braces are still
+  escaped. The BibTeX disclosure uses a chevron that turns when it opens,
+  like the series index.
+- Series navigation: the `series` configuration, the `series` front matter
+  and the `snippets/series-chapters.html` include with `series_page` and
+  `series_id`. With `--unpublished`, unpublished chapters now count, since
+  Jekyll builds them; chulapa left them out. Previous and next share one
+  width, the step that does not apply shows as a disabled button, and the
+  index uses a turning chevron instead of the browser's triangle. Series
+  membership also emits JSON-LD on chapter pages. The public demo pages
+  form a series in place of the Bootstrap demo's series example.
+- The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
+  `title`, `subtitle`, `header_image`, `header_image_alt` and `project_links`.
+- The Kramdown callout classes, such as `{: .callout-note}`.
+- Markdown tables, task lists and footnotes. Wide tables now scroll inside
+  Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
+  becoming blocks, and task list boxes use Bootstrap's check. Tables take
+  Bootstrap's `.table .table-sm .table-striped`, with a soft header
+  underlined in the primary color instead of a primary header. A table
+  with its own Kramdown class keeps only that class.
+- Content images without a class are centered, rounded blocks at up to 95%
+  of the column, as in chulapa. Captions, including the `{: .caption}`
+  class, are small secondary text aligned to the left, as in chulapa.
+- An image alone in its paragraph, optionally linked, followed by a
+  `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
+  the image and `<figcaption class="caption">`. The caption then takes the
+  image's width and starts at its left edge at any image size; chulapa
+  misaligned it when the image was narrower than 95% of the column. Custom
+  CSS for `p.caption` or for the image's paragraph must target
+  `.chulapa-figure` and `figcaption.caption` instead. Other patterns, such as
+  a caption before its image or an image with a class, stay as written.
+- Blockquotes without a class look like Bootstrap's `.blockquote`: a
+  border at the start and body-size text instead of chulapa's shaded box
+  with larger text. Skins that style blockquotes keep their own rules.
+- The article options `show_date`, `show_sociallinks`, `show_author`,
+  `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
+  the `snippets/datetranslate.html` include.
+- The table of contents options `show_toc`, `show_sidetoc`, `h_min` and
+  `h_max`, the `components/toc.html` include and Kramdown's `{:toc}` index.
+  `show_sidetoc` keeps its option and changes its look. From `lg`, the list
+  shows in a column to the right of the article and stays in view while the
+  page scrolls, with long titles cut at two lines. Below `lg`, a floating
+  "On this page" pill opens it as a bottom drawer, in place of chulapa's
+  translucent tab at the left edge. Both use the page colors instead of the
+  navbar colors, and mark the current section with a bar on a guide line.
+- Permalinks on content headings, now generated at build time.
+- The article footer options `show_bottomnavs`, `show_categories`,
+  `show_tags`, `show_related` and `show_random`, with `related_label`,
+  `random_label`, `cloudtag_url`, `cloudcategory_url` and the
+  `snippets/cloud-fragment.html` include. The footer now sits inside
+  `<main>`, aligned with the article. Related and random articles are now
+  carousels of up to six cards with each document's title and subtitle,
+  instead of three cards with a date. Cards that all fit
+  sit centered. Touch screens swipe through them; with a mouse, previous and
+  next buttons show while some card does not fit. Random articles are
+  still picked when the site is built. Without `cloudtag_url` or
+  `cloudcategory_url`, tags and categories show as badges without links.
+- The `search` layout and the `search` options `provider`, `label`,
+  `landing_page`, `maxwords` and `show_attrib`, and `include_on_search`,
+  for the `fusejs` and `minisearch` providers. Move any per-provider word
+  limit such as `search.fusejs_maxwords` to `search.maxwords`. MiniSearch
+  replaces `lunr`: sites that set
+  `provider: lunr` change it to `minisearch`. Both read one index at
+  `assets/search.json`, built by the `search/documents.json` include, and
+  the libraries load from jsDelivr at a fixed version. The
+  `search/local.html` include and its `mode`, `provider` and `index`
+  parameters work as in chulapa, and `search/fusejs.html` calls it. The
+  theme loads `assets/js/chulapa_search.js`. chulapa's per-engine store,
+  script and stylesheet files are not included: a copied search page that
+  loads them uses the `search` layout instead.
+  The search now opens in a dialog from a navbar icon on every page; the
+  search page reads `?q=`. Every word must match. Pages without a title or
+  with `robots: noindex` stay out of the index, and dates are no longer
+  indexed.
+- Algolia also uses the shared search interface. Keep `search.provider: algolia`,
+  `algolia.application_id`, `algolia.index_name`, `algolia.search_only_api_key`
+  and any `search.algolia_logo` override. The existing Algolia index can serve
+  the new interface. Continue building and publishing that index from your
+  indexing workflow.
+- The `cloudtag` and `cloudcategory` layouts, `include_collection`,
+  `words_per_minute` and the `components/collection-documents.html`
+  include. Cloud links keep chulapa's fragments, including the older
+  hyphenated ones where they are unique. The cloud emits `CollectionPage`
+  and `ItemList` JSON-LD and exposes its listed documents as Microformats2
+  `h-entry` items within an `h-feed`.
+- The `custom_head_before_css`, `custom_head` and `custom_bottomscripts`
+  hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
+  with Dart Sass. Dart Sass deprecates `@import` and the global color
+  functions, so prefer `@use` and module functions such as
+  `color.adjust()`. A plain `assets/css/custom.css` also works.
+  If your site overrides `_layouts/default.html` only to add content to
+  every article, such as support links, Webmentions or a comment embed,
+  move that content to the new
+  `_includes/custom/custom_article_footer.html` hook and delete the
+  override. The layout then keeps later theme fixes and
+  features such as the series panel.
+- The `snippets/video.html`, `snippets/youtube.html` and
+  `snippets/spotify.html` includes. Video players now load as lazy iframes
+  instead of a preview that loads YouTube on activation, so `nolazy` and
+  `video_res` have no effect. `name`, `thumbnail_url`, `upload_date`,
+  `description` and `duration` are still used for structured data.
+- The `snippets/masonry.html` and `snippets/carousel.html` includes, with
+  `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
+  `index_items` and, for the carousel, `interval`, `controls` and
+  `indicators`. Pass `image_alts=page.gallery_alts` with a front matter map
+  keyed by each external URL or internal site-relative image path. Use an
+  empty alternative for decorative images. Give each carousel a distinct
+  accessible name with `label`. The carousel uses Bootstrap's own, with images at a shared
+  height and their own width, the active one centered. It plays on load and always
+  shows a play and pause button below the images. Pass `photoswipe=true` to
+  either include to make its images open in a grouped PhotoSwipe viewer.
+  Images remain linked to their original files without JavaScript. PhotoSwipe
+  and its stylesheet load from jsDelivr only after an opted-in image is opened;
+  sites with a Content Security Policy must allow that CDN.
+
+See the [configuration reference](configuration) for each setting and the
+[theming reference](theming#skin-settings) for skin options.
+
+## Legacy `vars` names
+
+chulapa's `vars` took Sass variable names. chulapa2
+sets CSS tokens, named in the [theming reference](theming#configure-tokens),
+and maps the common Sass names to them:
+
+| chulapa `vars` | chulapa2 token |
+| --- | --- |
+| `primary`, `secondary`, `success`, `info`, `warning`, `danger` | `primary-base` and the other `*-base` tokens |
+| `body-bg`, `body-color`, `text-muted` | `bg-body`, `fg-body`, `fg-3` |
+| `font-family-base`, `font-family-monospace` | `body-font-family`, `font-mono` |
+| `font-size-base`, `line-height-base` | `body-font-size`, `body-line-height` |
+| `headings-font-family`, `headings-font-weight`, `headings-color` | `heading-font-family`, `heading-font-weight`, `heading-color` |
+| `blue`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `green`, `teal`, `cyan` | The 500 step of the scale, such as `green-500` |
+| `hero-chulapa-bg-color`, `hero-chulapa-text-color` | `--chulapa-hero-bg`, `--chulapa-hero-color` |
+| `landingpage-chulapa-bg-color`, `landingpage-chulapa-text-color` | `--chulapa-landing-bg`, `--chulapa-landing-color` |
+| `navbar-chulapa-bg-color`, `navbar-chulapa-text-color` | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` |
+| `navbar-chulapa-hover-color`, `navbar-chulapa-hover-bg-color` | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` |
+| `navbar-chulapa-active-color`, `navbar-chulapa-disabled-color` | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` |
+| `navbar-chulapa-brand-color`, `navbar-chulapa-brand-hover-color` | `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` |
+| `footer-chulapa-bg-color`, `footer-chulapa-text-color` | `--chulapa-footer-bg`, `--chulapa-footer-color` |
+| `footer-chulapa-link-color`, `footer-chulapa-hover-color` | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` |
+
+A token name wins over its legacy alias. As in chulapa, the navbar and
+footer colors a site leaves out follow their background. Without a skin, a
+`navbar-chulapa-*` option puts the navbar on the primary color, chulapa's
+default. Hover backgrounds appear only in skins that use them.
+
+These names build without effect:
+
+- `blockquote-chulapa-*`, `thead-*`, `pre-*`, `pagination-*`,
+  `footnote-*`, `indexcards-chulapa-*`, `chulapa-toc-bg`,
+  `cactus-btn-text` and `landingpage-card-bg`. Style these components in
+  custom CSS through their `.chulapa-*` classes or the Bootstrap 6 tokens
+  they use, such as `--bs-table-*`.
+- `light` and `dark`. Bootstrap 6 has no such theme colors; set the
+  surface and text tokens, such as `bg-1` and `fg-body`.
+- `border-radius`. Set the `radius-*` tokens.
+- `enable-responsive-font-sizes`. Bootstrap 6 sizes the headings.
+- `navbar-chulapa-toggler-*` and `footer-chulapa-icon-*`. The toggler
+  follows the navbar text color and the footer icons follow the footer
+  link color.
+- `carousel-control-color` and `carousel-indicator-active-bg`. Bootstrap 6
+  carousels have no matching tokens.
+
+Sass variables also fed compile-time utilities, contrast functions and
+plugin styles. CSS tokens cannot reproduce those: use Bootstrap 6's native
+styles or custom CSS.
+
+## Skins
+
+Every chulapa skin name works. The skins keep their palettes, fonts and
+corner radii, with these changes:
+
+- Bootswatch skins adapt Bootswatch 5.3.8, whose palettes match the 4.6.2
+  build that chulapa bundled. They take Bootswatch 5's 16px body text, or
+  17.6px in Litera.
+- Colors below 4.5:1 for text take a readable color of the same hue, such
+  as the outline labels in United and Universal, the navbar text in
+  Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
+  text in Minty and Solar.
+- Lux uses its light 300 body weight: chulapa's build asked for 200 but
+  loaded only 400 and 600.
+- Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
+  Solar and Cyborg their solid table rows and alerts. Materia keeps its
+  elevated navbar and raised buttons, without Material's underlined inputs
+  and ripples.
+- TopHat skins keep chulapa's palette overrides and fonts. `hootstrap`
+  maps to TopHat's Hollar.
+- Sketchy is not bundled.
+- A skin without a dark counterpart gets a generated one with
+  `use-dual-mode`.
+
+The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
+records each skin's details.
+
+## Web fonts
+
+Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
+The legacy key `googlefonts` still works. If it listed a stylesheet from
+another provider, move that link to `_includes/custom/custom_head.html`.
+For self-hosted fonts, declare the font files with `@font-face` in
+`assets/css/custom.css`.
+
+## MathJax
+
+Keep `mathjax: true` and Kramdown’s `$$...$$` syntax for inline and display
+math. chulapa2 loads MathJax 4. If you have a custom configuration, check the
+[MathJax 4 upgrade guide](https://docs.mathjax.org/en/stable/upgrading/v3.html).
+If you load MathJax yourself in `_includes/custom/custom_head.html`, omit
+`mathjax: true` on those pages to avoid loading it twice.
+
+## Search provider migration
+
+chulapa2 ships the `search` layout but not a search page. A search page in
+the theme's demo site does not reach sites that use the theme. Every site
+with `search.provider` set needs its own page at `search.landing_page`, or
+the navbar link and the no-JavaScript fallback lead to a 404. Create
+`search.md` with front matter such as:
+
+```yaml
+---
+title: Search
+layout: search
+permalink: /search
+---
+```
+
+Keep `search.landing_page` and `permalink` in step. A site that set
+`landing_page: /search.html` can use `permalink: /search.html`.
+
+chulapa's `google` and `simplesearch` providers are retired. To use the shared
+chulapa2 interface, keep the existing search URL in `search.landing_page`
+and set the page's `layout: search` with a matching `permalink`. Remove any
+copied provider includes and scripts. See the
+[search configuration reference](configuration#search).
+
+- **Simple-Jekyll-Search.** Change `search.provider: simplesearch` to
+  `minisearch` (recommended) or `fusejs`. Both build a local index; use
+  `search.maxwords` to limit indexed page text.
+- **Google Custom Search.** Change `search.provider: google` to `minisearch`
+  or `fusejs` for a local index, or `algolia` to query an existing hosted
+  index. Remove `google_cse_id`. Local search covers content in the generated
+  index, not Google's index; the theme does not build or publish the Algolia
+  index. If you need Google Custom Search specifically, keep a site-owned
+  integration; there is no built-in Google provider.
+
+If you already use Algolia, keep the same index and search credentials.
+chulapa2 excludes both initial suggestions and typed searches from Algolia
+Analytics reports. The site still sends search queries to Algolia to retrieve
+results from the index.
+
+## Search and sharing metadata
+
+Use the `social_*` fields for sharing metadata and `x_handle` for the site's
+account on X. chulapa's `og_*` fields and `twitter_site` still work as
+fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
+See [sharing metadata](seo-and-feeds#sharing-metadata) for the fields and
+their defaults.
+
+chulapa inferred the X Card's author account from `author.links`. In chulapa2,
+set `author.x_handle` explicitly in the page front matter or on the site author
+in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
+the site account (`twitter:site`).
+
+Use `author.name` for a page author. If your front matter used a plain
+`author: "Name"` value, move it to `author.name` for the whole page or to
+`citation.author` for the citation widget and Google Scholar.
+
+### Structured data
+
+Keep `schema_image` for post images and the `publisher` map when you have an
+explicit publisher. The [structured data reference](seo-and-feeds#structured-data)
+describes the graph generated in the head and the inputs it uses. The
+default trail runs from home to the current page. Use `breadcrumb_list` to
+declare a more specific trail, even when the layout hides breadcrumbs.
+
+chulapa emitted one `<script type="application/ld+json">` per entity.
+chulapa2 emits a single script with an `@graph` array, and adds the
+`WebSite` entity only on the home page. Tests or scripts that read the old
+shape need to flatten `@graph` and find entities by `@id` or `@type`.
+
+The graph keeps chulapa's identifiers, so search engines can match entities
+across both versions of the site. The page is identified by its canonical
+URL, and the site, publisher, site author, article, breadcrumb and primary
+image by the same fragments as before. A post author set in the front
+matter is the exception: chulapa2 identifies it on the post's URL, while
+chulapa used the author's own URL or first profile link. chulapa2 no longer
+adds `author` to pages other than posts. Series chapters now also point to
+their series with `isPartOf`. A copy of the chulapa documentation's
+`custom/series-jsonld.html` hook relied on variables that
+`snippets/series-data.html` no longer sets, such as `series_entity_id`, and
+emits `"@id": null`. Rebuild it from the series nodes in the head, which use
+the same `#series-<id>` identifiers. To build the identifier in the hook,
+use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor`.
+
+Video includes mark each player as a `VideoObject`. Supply the video's
+own title, thumbnail, and publication date to also emit JSON-LD.
+See the [video metadata reference](seo-and-feeds#videos).
+
+## Comments
+
+Chulapa2 can optionally generate a Giscus stylesheet that matches the
+site’s skin, fonts and active color mode. Keep the site-owned Giscus embed
+and its existing discussion mapping. To opt in, set its `data-theme` to
+the generated stylesheet URL, including the site’s base path. See
+[Giscus appearance](configuration#giscus-appearance).
+
+For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
+preserve existing threads. The integration converts the site’s color
+values to RGB for the Disqus embed. See [Disqus appearance](configuration#disqus-appearance).
+
+Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
+If you want to keep one of them, move its embed into a site-owned include,
+render that include from a layout on the pages where you want comments,
+and remove the old `comments.provider` value. Keep your existing provider
+settings and thread mapping. A shared custom comments include is planned
+in [issue #116](https://github.com/dieghernan/chulapa2/issues/116).
+
+## Analytics
+
+Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
+chulapa2 expects a GA4 web stream measurement ID beginning with `G-` in
+`gtag_id`. If chulapa used a Google tag ID beginning with `GT-`, copy the
+measurement ID from your GA4 web stream and use it in `gtag_id`. If you used
+Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
+your GA4 measurement ID if you still need Google Analytics. See the
+[analytics settings](configuration#analytics).
+
+## Switch the theme
+
+Replace `theme: chulapa-jekyll` or `remote_theme: dieghernan/chulapa` in
+`_config.yml` with `remote_theme: dieghernan/chulapa2`, and remove the
+`chulapa-jekyll` gem. [Install the theme](install) lists the `Gemfile` and
+plugin settings for the remote theme and the gem, and how to pin a version.
+
+## Build with GitHub Actions
+
+chulapa2 needs Jekyll 4 and does not build in the legacy GitHub Pages
+environment. Set the Pages publishing source to GitHub Actions. Other hosts
+that run `bundle exec jekyll build`, such as Netlify, keep working. Set `url`
+to the public origin and `baseurl` to the site's path in `_config.yml`.
+See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/README.md#deploy-to-github-pages).
+
+## Retired features
+
+- The deprecated `cloudtag2` and `cloudcategory2` layouts. Change them to
+  `layout: cloudtag` or `layout: cloudcategory`. Otherwise the page renders
+  without any layout.
+- HTML minification and the `compress` layout. chulapa2 emits readable
+  HTML. If a custom layout sets `layout: compress`, change it to
+  `layout: minimal` or remove the line. Remove the `compress_html` settings
+  from `_config.yml`.
+- The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
+  holds both color modes.
+- The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
+  typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
+- Legacy `vars` names without a CSS token. See
+  [Legacy `vars` names](#legacy-vars-names).
+
+## Update layout overrides and includes
+
+A site that copies a theme layout or include into its own `_layouts/` or
+`_includes/` replaces the theme's version. Jekyll builds the copy as it is,
+so it keeps chulapa's markup and misses chulapa2's fixes and features.
+Delete overrides you no longer need. Rebuild the rest from the chulapa2 file
+and re-add only your site's changes. The
+`_includes/custom/custom_article_footer.html` hook covers content added at
+the end of each article without an override of `default.html`.
+
+After rebuilding an override of `default.html`, check that series panels,
+tables of contents, comments, citations and author microformats still
+render. A missing include drops the feature without a build error.
+
+These public includes are gone, and an override that includes one stops the
+build:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `components/heading-anchors.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `components/content.html` | `snippets/heading-permalinks.html` with `html=content` |
+| `snippets/svg-icons.html`, `snippets/path-*.html` | Bootstrap Icons classes, such as `bi bi-search` |
+| `search/lunr.html`, `search/google.html`, `search/simplesearch.html` | Remove them. The theme loads the search set in `search.provider`. |
+| `theme-styles.html` | Remove it. `head.html` links `main.css`. |
+| `components/cactus.html`, `components/cusdis.html`, `components/welcomments.html` | A site-owned include. See [Comments](#comments). |
+
+## Update custom HTML
+
+chulapa2 uses Bootstrap 6. Markup written for Bootstrap 4 in your pages or
+includes needs the Bootstrap 6 equivalents. Apply the
+[Bootstrap 5 migration guide](https://getbootstrap.com/docs/5.3/migration/)
+first, then the [Bootstrap 6 migration guide](https://getbootstrap.com/docs/6.0/guides/migration/).
+Common changes in chulapa content:
+
+| Bootstrap 4 | Bootstrap 6 |
+| --- | --- |
+| `.lead` | `.fs-lg` |
+| `.display-1` to `.display-4` | `.fs-*` and `.fw-*` utilities |
+| `.btn-primary` | `.btn-solid .theme-primary` |
+| `.btn-outline-primary` | `.btn-outline .theme-primary` |
+| `.text-primary`, `.text-muted` | `.fg-primary`, `.fg-secondary` |
+| `.col-md-6`, `.d-lg-none` | `.md:col-6`, `.lg:d-none` |
+| `.text-body` | `.fg-body` |
+| `.text-white` on a button | Remove it. `.btn-solid` with a theme class sets the text color. |
+| `.float-md-right` | `.md:float-end` |
+| `.no-gutters` | `.g-0` |
+| `.embed-responsive .embed-responsive-16by9` | `.ratio .ratio-16x9` |
+| `.rounded-sm`, `.rounded`, `.rounded-lg` | `.rounded-2`, `.rounded-3`, `.rounded-4`. Bootstrap 6's plain `.rounded` is 0.5rem. |
+
+Spacing utilities also changed scale. Map Bootstrap 4 steps to Bootstrap 6
+steps of the same size:
+
+| Bootstrap 4 | Size | Bootstrap 6 |
+| --- | --- | --- |
+| `*-1` | 0.25rem | `*-1` |
+| `*-2` | 0.5rem | `*-3` |
+| `*-3` | 1rem | `*-5` |
+| `*-4` | 1.5rem | `*-7` |
+| `*-5` | 3rem | `*-12` |
+
+### Blog index and 404 pages
+
+chulapa did not distribute a blog index or a 404 page. Its documentation
+provided templates that sites copied into their own pages. chulapa2
+publishes updated templates at
+[`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
+and [`_pages/404.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/404.html).
+Replace an unmodified copy with the chulapa2 template and keep your front
+matter. To adapt a customized copy, keep `.chulapa-pagination` on the
+pagination's `<nav>` and update the copied markup:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `fa fa-step-backward`, `fa-chevron-left`, `fa-chevron-right`, `fa-step-forward` | `bi bi-skip-start-fill`, `bi-chevron-left`, `bi-chevron-right`, `bi-skip-end-fill` |
+| `sr-only` | `visually-hidden` |
+| `col-md-8 offset-md-2` | `md:col-8 md:offset-2` |
+| `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
+| `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
+| A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; chulapa2's does not. |
+| `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
+| The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
+
+Keep a copied 404 template as an `.html` page. In a `.md` page, Kramdown
+turns the template's indented `<script>` line into a code block, and
+better404.js never runs. Rename the page to `404.html`, or remove the
+indentation.
+
+The chulapa2 templates show the result. better404.js reads the
+`sitemap.xml` that jekyll-sitemap
+writes; without one it suggests the home page.
+Unlike chulapa's row spread across the column, the pagination is a compact
+centered group, and its links take the skin's control radius. The theme's
+CSS does this, so the copied `justify-content-around`, `flex-grow-1` and
+`rounded-0` classes can stay.
+
+### Alerts and callouts in Markdown
+
+For editorial notices in Markdown, use chulapa2's `.callout-*` classes instead
+of Bootstrap `.alert`. They preserve chulapa's Kramdown syntax and provide a
+named, styled callout:
+
+```markdown
+This is an important note.
+{: .callout-important}
+```
+
+Bootstrap alerts remain available for UI feedback when you need the native
+component. Bootstrap 6 uses a flex layout for `.alert`; when Kramdown attaches
+that class to a paragraph, inline text and elements such as `<code>` become
+separate flex items. Add `.d-block` to keep the paragraph's normal text flow.
+Bootstrap 6 also has no `.alert-info` or `.alert-warning`, so replace legacy
+color classes with theme classes:
+
+```markdown
+The `jekyll-algolia` plugin is deprecated and no longer maintained.
+{: .alert .theme-warning .d-block .p-5 .mx-3 .mb-5}
+```
+
+The callout classes, such as `.callout-note`, need no renaming. Their colors
+follow GitHub's alerts, as in chulapa's development version: note info, tip
+success, important primary, warning warning and caution danger. Up to
+chulapa v2.3.0, important used the danger color and caution the primary color.
+Callouts use the body text size, a surface and border tinted from the skin's
+role color, an inner accent band as in Bootstrap 6's documentation instead of
+the title bar, links in the title color, and Bootstrap Icons instead of Font
+Awesome. Screen readers announce the title, so `role` and `aria-label` become
+optional.
+
+## Update custom CSS
+
+chulapa2 names its own classes `.chulapa-<name>`. These chulapa classes
+are renamed:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `.navbar-chulapa` | `.chulapa-navbar` |
+| `.footer-chulapa` | `.chulapa-footer` |
+| `.header-chulapa` | `.chulapa-header` |
+| `.header-chulapa-img` | `.chulapa-header-banner` |
+| `.chulapa-card-img` | `.chulapa-indexcard-image` |
+| `.hero-chulapa` | `.chulapa-hero` |
+| `.hero-chulapa-image` | `.chulapa-hero-photo` |
+| `.splash-chulapa` | `.chulapa-hero.chulapa-splash` |
+| `.splash-chulapa-image` | `.chulapa-splash.chulapa-hero-photo` |
+
+Page subtitles use `.chulapa-subtitle`, as in chulapa, without `.lead`.
+Skins and colors are CSS custom properties instead of Sass variables.
+Set them through `vars` or the custom properties in the
+[theming reference](theming).
+
+Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
+CSS outside a layer always wins over layered CSS, whatever its
+specificity. Global element rules in `custom.css`, such as
+`img { max-width: 95%; }`, were harmless in chulapa. In chulapa2 they
+override utilities such as `.w-100` and break the theme's thumbnails and
+banners. Delete rules that chulapa2 already covers. Scope the rest to your
+content, or put them in Bootstrap's `custom` layer, which comes before the
+utilities:
+
+```css
+/* Scoped: affects only images in the article text. */
+article img:not([class]) {
+  border-radius: 0;
+}
+
+/* Layered: utilities still win. */
+@layer custom {
+  img {
+    max-width: 95%;
+  }
+}
+```
+
+chulapa2 publishes its styles in one stylesheet at chulapa's
+`assets/css/main.css` path, including the code highlighting that chulapa
+published separately at `assets/css/highlighter.css`. A custom layout or
+script that links or replaces `highlighter.css`, or uses its `csshigh` id,
+no longer finds it. `custom.css` still loads after `main.css`.
+
+If you left `highlight` unset in chulapa, chulapa2 uses the active skin's
+colors for syntax highlighting. Set `chulapa-skin.highlight: default` to keep
+chulapa's classic default palette.
+
+## Font Awesome
+
+Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
+in `project_links`, `author.links` and `footer.links`. If your chulapa
+configuration sets neither `fa_version` nor a Kit key, set `fa_version: 7`,
+the version chulapa loaded by default. An omitted or unsupported version
+leaves Bootstrap Icons enabled and displays labels for Font Awesome links.
+Keep `fa_kit_code` if you use a hosted Kit. It takes
+precedence over `fa_version`, and the Kit settings determine the version
+and icons. Move a Kit identifier from the old `fa5_kit_code` key to
+`fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
+
+Icon classes from your own icon set keep rendering as `<i>` elements, as in
+Chulapa. Keep the CSS that styles them in your site.
+
+Remove `fa_v4_support`. chulapa2 omits the Font Awesome 4 compatibility
+stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7
+classes, or use Bootstrap Icons.
+
+## Not available yet
+
+- Microformats2 and Schema.org markup in the article header, which the
+  metadata audit will decide.
+- A RubyGems package of chulapa2.
+
+Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
+
+---
+
+# Configuration
+
+Every _config.yml setting
+
+Section: Reference
+URL: https://dieghernan.github.io/chulapa2/docs/configuration
+
+This page lists the site settings that chulapa2
+reads from `_config.yml`. Restart `jekyll serve` after changing them. Page
+settings are in [Front matter and layouts](front-matter), colors and fonts
+in [Theming and skins](theming), and metadata in
+[SEO, feeds and structured data](seo-and-feeds).
+
+## Site identity
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. |
+| `description` | | Metadata description of the home page and the feeds. |
+| `subtitle` | | Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
+| `url` and `baseurl` | | Public origin, such as `https://ana.github.io`, and path, such as `/blog`. Layouts build asset and link URLs from both. |
+| `lang` | `en-US` | Site language for `<html lang>`, the feeds and translated dates. |
+| `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
+| `x_handle` | | The site's account on X, with or without `@`, for the X Card and the "Share on X" link. |
+| `social_image` | | Default sharing image. See [sharing metadata](seo-and-feeds#sharing-metadata). |
+| `words_per_minute` | `200` | Reading speed for the reading times in the tag and category clouds and the feeds. |
+| `publisher` | | Publisher for structured data. See [structured data](seo-and-feeds#structured-data). |
+
+Without `author.name`, the footer shows `title`. With
+[jekyll-github-metadata](#plugins), the author card and footer use the
+repository owner's name instead.
+
+## Plugins
+
+chulapa2 works with these optional Jekyll plugins.
+List those you use under `plugins`, and in the `Gemfile`:
+
+| Plugin | Enables |
+| --- | --- |
+| [jekyll-paginate](https://jekyllrb.com/docs/pagination/) | Blog index pagination with `paginate`. |
+| [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) | `sitemap.xml`, which the 404 page reads to suggest the closest page. |
+| [jekyll-github-metadata](https://github.com/jekyll/github-metadata) | Fallbacks from the GitHub repository when a setting is missing: the owner's name, profile and avatar for the author, footer, sharing image and publisher; the repository name for the feed title; and the repository description for the RSS description. |
+
+## Blog pagination
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `paginate` | | Documents on each page of the blog index. |
+| `paginate_path` | | Path of the later pages, such as `/blog/page:num/`. |
+| `paginator_maxnum` | `3` | Most page numbers shown, at least 2. |
+
+Pagination needs a blog index page, such as `blog/index.html`, with the
+pagination markup in a `<nav class="chulapa-pagination">`. Start from the
+[documentation site's blog index](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html).
+
+## Series
+
+Reading series group pages in order. Each key under `series` is a series ID.
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `series.<id>.label` | | Visible name, with Markdown and HTML. A label without text hides the series. |
+| `series.<id>.part_label` | `Part` | Counter prefix, as in "Part 2 of 4". |
+| `series.<id>.index_label` | `Series index` | Label of the collapsed index. |
+
+```yaml
+series:
+  madrid:
+    label: Walking Madrid
+    part_label: Walk
+```
+
+Pages join a series [in their front matter](front-matter#series). A series
+shows once it has two members.
+
+## Search
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `search.provider` | | `minisearch` (recommended), `fusejs` or `algolia` turns the search on. |
+| `search.label` | `Search` | Name of the navbar icon and placeholder of the search box. |
+| `search.landing_page` | `/search` | Path of the search page. Create it with `layout: search`. |
+| `search.maxwords` | `30` | Words of each page's text in the local index. Titles, subtitles, excerpts, tags and categories are always indexed. |
+| `search.show_attrib` | `true` | `false` hides the search provider attribution. |
+| `search.algolia_logo` | `true` | `false` hides Algolia's logo. Check your plan's attribution requirements first. |
+| `algolia.application_id`, `algolia.index_name`, `algolia.search_only_api_key` | | The Algolia index that `provider: algolia` queries. |
+
+MiniSearch and Fuse.js search an index that the theme builds at
+`assets/search.json`. They require every word, match the word being typed as
+a prefix or allow typos, and ignore accents. They load from jsDelivr only
+when a visitor opens the search. Fuse.js loads from a `blob:` URL, so a site
+with a strict Content Security Policy adds `blob:` to `script-src`.
+
+Algolia queries an index that you build and publish yourself. For an index
+with one record per section, set `attributeForDistinct: url` and
+`distinct: true` under `algolia.settings` to show only the best section of
+each page. Algolia searches are left out of Algolia Analytics.
+
+A page without a title, or with `include_on_search: false` or `robots:
+noindex`, stays out of the local index. To add a search box to a page, see
+[`search/local.html`](includes#search-box). The
+[search guide](search) sets it up step by step.
+
+## Navbar
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `navbar.brand.title` | `title`, escaped | Brand text in the navbar and the mobile drawer. Accepts inline HTML. |
+| `navbar.brand.img` | | Logo shown before the brand text, at 30 × 30 pixels. Also the feeds' icon. |
+| `navbar.brand.url` | `/` | Brand link. |
+| `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
+| `navbar.nav` | | Menu items, each with `title` and `url`, or `title` and a `child` list of `title` and `url` for a submenu. |
+
+When the expanded navbar runs out of room, its last items move into a
+"More" menu. The current page's item and the color mode selector stay in the
+bar.
+
+## Footer
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `footer.links` | | Links with `label`, `url` and an optional [`icon`](#icons). Links without a `label` or `url` are skipped. A `url` with `@` and no `:` or `/` becomes a `mailto:` link. |
+| `footer.copyright` | © year and author | Copyright line. Accepts inline HTML. |
+
+## Appearance
+
+| Key | Effect |
+| --- | --- |
+| `chulapa-skin` | Main appearance: `skin`, `autothemer`, `highlight`, `vars` and `use-dual-mode`. |
+| `chulapa-skin-dark` | Alternate appearance, with the same keys except `use-dual-mode`. |
+| `google_fonts` | List of Google Fonts stylesheets, each with a `url` starting with `https://fonts.googleapis.com/`. |
+
+[Theming and skins](theming#skin-settings) describes each key and the
+tokens accepted in `vars`.
+
+## Icons
+
+`icon` values in `project_links`, `author.links` and `footer.links` take a
+[Bootstrap Icons](https://icons.getbootstrap.com/) class, such as
+`bi bi-github`.
+
+| Key | Effect |
+| --- | --- |
+| `fa_version` | `6` or `7` also loads Font Awesome Free, for classes such as `fab fa-github` and `fa-solid fa-envelope`. Each version uses a fixed release with an integrity check. |
+| `fa_kit_code` | Quoted identifier of a hosted Font Awesome Kit, for Free, Pro or custom icons. Takes precedence over `fa_version`. The Kit settings choose the version and icons. |
+
+Without Font Awesome, links with Font Awesome classes show their label.
+Any other class, such as `icon-r-bloggers`, renders as
+`<i class="icon-r-bloggers" aria-hidden="true">`, for icons styled in the
+site's own CSS.
+
+## Analytics
+
+| Key | Effect |
+| --- | --- |
+| `gtag_id` | Google Analytics 4 measurement ID, such as `G-XXXXXXXXXX`. Also loads in local previews. |
+| `goatcounter` | Complete GoatCounter counting endpoint, such as `https://example.goatcounter.com/count`. Loads only in Jekyll's production environment. |
+
+Each setting enables its own tracker, and both can be used together.
+
+## Comments
+
+| Key | Effect |
+| --- | --- |
+| `comments.provider` | `giscus` or `disqus`. Pages show comments with `show_comments: true`. |
+| `comments.disqus_shortname` | The shortname from your Disqus embed hostname. |
+| `comments.giscus_include` | The include with the Giscus embed, relative to `_includes`. Default `custom/giscus.html`. |
+
+### Giscus appearance
+
+Giscus reads its settings from the embed that the
+[Giscus generator](https://giscus.app/) writes. Put that script in
+`_includes/custom/giscus.html`, or in the include named by
+`comments.giscus_include`. To match the site's colors and fonts,
+replace only its `data-theme` attribute:
+
+```liquid
+data-theme="{{ '/assets/css/giscus-theme.css' | absolute_url }}"
+```
+
+Jekyll builds this stylesheet from the skin settings. The theme switches
+Giscus between its light and dark versions with the site's color mode. The
+[Giscus iframe requests the stylesheet](https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme)
+across origins, so serve the site over HTTPS with CORS enabled, as GitHub
+Pages does.
+
+### Disqus appearance
+
+Disqus receives the page's absolute URL and its Jekyll document ID. It
+chooses its light or dark scheme from the site's colors when the widget
+loads.
+
+## Custom files
+
+Add these files to extend every page. They need no configuration.
+
+| File | Content | Output |
+| --- | --- | --- |
+| `_includes/custom/custom_head_before_css.html` | HTML | Inside `<head>`, before the stylesheets. |
+| `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. |
+| `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. |
+| `_includes/custom/custom_article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, after the article content and citation, before the footer components. |
+| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. |
+
+## Stylesheet output
+
+Dart Sass writes the theme stylesheets, `main.css` and the Giscus themes,
+with Jekyll's `sass` options. The default `style: expanded` keeps them
+readable, with comments that name the skin and code highlighting in use.
+Set `style: compressed` for smaller files. Jekyll also writes a source map
+for each one unless you set `sourcemap: never`.
+
+```yaml
+sass:
+  style: compressed
+  sourcemap: never
+```
+
+---
+
+# Front matter and layouts
+
+Every layout and page setting
+
+Section: Reference
+URL: https://dieghernan.github.io/chulapa2/docs/front-matter
+
+Set these keys in the front matter of a page, post or collection document.
+To apply them to many pages at once, use Jekyll's
+[front matter defaults](https://jekyllrb.com/docs/configuration/front-matter-defaults/)
+in `_config.yml`. Sharing and search engine keys are in
+[SEO, feeds and structured data](seo-and-feeds).
+
+## Layouts
+
+| Layout | Renders |
+| --- | --- |
+| `default` | The navbar, the [header](#header), the article with its options, and the footer. Use it for posts and pages. |
+| `landingpage` | `default` on the hero's colors, from the header to the footer. For a home or product page. |
+| `minimal` | Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page. |
+| `archive` | `default` followed by every document by year, newest first. |
+| `indexcategory` | `default` followed by the documents as cards. |
+| `cloudtag`, `cloudcategory` | `default` followed by a tag or category cloud and each term's documents. |
+| `search` | `default` followed by the search box and every result. |
+
+Give every page a layout with a front matter default, as
+[Install the theme](install) shows.
+
+### Listing layouts
+
+`archive`, `indexcategory`, `cloudtag` and `cloudcategory` list the
+documents of every collection, including posts. When a list spans several
+collections, each entry shows its collection.
+
+| Key | Layouts | Effect |
+| --- | --- | --- |
+| `include_collection` | All four | Comma-separated collection names, such as `posts, projects`, to list only those. |
+| `include_undated` | `archive` | `true` also lists documents without a date, in an "Undated" group at the end. |
+| `index_sort` | `indexcategory` | Field to sort the cards by. Default `name`. |
+| `index_sort_asc` | `indexcategory` | `true` sorts in ascending order. Default descending. |
+| `index_items` | `indexcategory` | Most cards in each category. Default 10. |
+
+The archive starts with a `#years` index linking to an anchor for each year.
+
+## Header
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `header_type` | none | `base`, `post`, `image`, `hero` or `splash`. Without one, `default` shows the title as a plain heading. |
+| `title` | | Header title. Accepts inline Markdown. |
+| `subtitle` | | Text below the title. Accepts inline Markdown. |
+| `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
+| `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |
+| `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
+| `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
+
+The [component demo](../sink) shows each header type.
+
+## Article header
+
+| Key | Effect |
+| --- | --- |
+| `show_breadcrumb` | Shows the breadcrumb above the article. |
+| `breadcrumb_list` | Steps between the home page and this page, each with `label` and `url`. Entries without a `url` are skipped. |
+| `show_date` | Shows `date` and, when set, `last_modified_at`, in the page language. |
+| `last_modified_at` | Date of the last update. |
+| `show_sociallinks` | Shows links to share the page. |
+| `show_author` | Shows the author card beside the article. |
+| `author` | Page author, overriding the site `author`. |
+
+`author` takes these keys:
+
+| Key | Effect |
+| --- | --- |
+| `name` | Author's name. |
+| `url` | Profile page, linked from the name. |
+| `avatar` | Square photo. |
+| `location` | Place shown under the name. |
+| `x_handle` | Account on X for the X Card, with or without `@`. |
+| `links` | List of profile links, each with `url`, `label` and an optional `icon`. A `url` without `:` or `/` becomes a `mailto:` link. |
+
+## Tables of contents
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `show_toc` | | Adds a table of contents at the start of the article. |
+| `show_sidetoc` | | Adds a side table of contents that marks the current section: a column to the right of the article from the `lg` width, and an "On this page" drawer below it. |
+| `h_min` | `2` | Highest heading level in both tables. |
+| `h_max` | `4` | Lowest heading level in both tables. |
+
+Kramdown's `{:toc}` marker also works in the content. Add `{: .no_toc}`
+after a heading to leave it out. Every content heading gets a permalink.
+
+## Series
+
+Add a page to a [series](configuration#series) with its ID and its place:
+
+```yaml
+series:
+  - id: madrid
+    order: 2
+```
+
+`order` is an integer, unique in the series. A page can join several
+series. `default` shows the series panel at the start of the article. To
+show it elsewhere, see [`snippets/series-chapters.html`](includes#series-navigation).
+
+## Article footer
+
+| Key | Effect |
+| --- | --- |
+| `show_bottomnavs` | Links to the previous and next documents of the collection. |
+| `show_categories` | Shows `categories` as badges. |
+| `show_tags` | Shows `tags` as badges. |
+| `cloudcategory_url` | Category cloud page the category badges link to. Without it, they are not links. |
+| `cloudtag_url` | Tag cloud page the tag badges link to. Without it, they are not links. |
+| `show_related` | Shows up to six related documents as a carousel of cards. |
+| `related_label` | HTML above the related documents, such as `<h2>Related</h2>`. |
+| `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. |
+| `random_label` | HTML above the random documents. |
+| `show_comments` | Shows the [comments](configuration#comments) of the site's provider. |
+
+A related document shares tags with the page. Each shared tag scores one
+point and the same collection one more. Documents need 3 points.
+
+## Citation
+
+| Key | Effect |
+| --- | --- |
+| `citation` | `true` or a map adds "How to cite this post" after the article: an APA reference and a BibTeX entry with a copy button. `false` turns it off, also when a front matter default sets it. |
+| `google-scholar` | `true` adds Google Scholar's `citation_*` meta tags to a citable page. |
+
+The map takes CSL fields: `type` (`post-weblog` by default for posts,
+`webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
+`issued`, `container-title`, `volume`, `issue`, `page`, `url` and `doi`.
+`author` takes a name or a list of names. A name is a string or a map with
+`given`, `family`, `literal` and the CSL particles.
+
+```yaml
+citation:
+  type: article-journal
+  author:
+    - family: García
+      given: Ana
+  container-title: Journal of Walks
+  volume: 4
+  doi: 10.1234/walks.2026.4
+```
+
+Without them, `author` comes from the page's or the site's `author.name`,
+`title`, `issued` and `url` from the page, and `container-title` from the
+site title. Google Scholar also reads `pdf-url`, `available-date`,
+`abstract`, `abstract-url`, `keyword`, `language`, `isbn`, `issn`, `eissn`,
+`pmid`, `container-title-short`, `collection-title`, `page-first` and
+`page-last`.
+
+## Math and diagrams
+
+| Key | Effect |
+| --- | --- |
+| `mathjax` | `true` loads [MathJax](https://www.mathjax.org/) and renders formulas between `$$`. |
+| `mermaid` | `true` renders fenced `mermaid` blocks as [Mermaid](https://mermaid.js.org/) diagrams, in the active color mode. |
+
+Both load only on pages that set them. A diagram whose script fails shows
+its source. [Add rich content](rich-content#diagrams) has examples.
+
+## Language and indexing
+
+| Key | Effect |
+| --- | --- |
+| `lang` | Language tag, such as `es-ES`, overriding the site language for the page. |
+| `include_on_search` | `false` keeps the page out of the site search. |
+| `include_on_feed` | `true` adds a dated document to the [feeds](seo-and-feeds#feeds). |
+| `sitemap` | `false` keeps the page out of the sitemaps. |
+| `robots` | Directive for search engines, such as `noindex`. See [SEO](seo-and-feeds#search-engines). |
+
+## Custom layouts
+
+A layout of your own can build on the theme's. Set `layout: default` in its
+front matter to keep the header and article options, or `layout: minimal`
+for the navbar and footer only.
+
+| Layout key | Effect |
+| --- | --- |
+| `header_in_content` | `true` in a layout built on `minimal` that renders its own header, so `minimal` does not add a second one when a page sets `show_header: true`. |
+| `chulapa_microformats_feed` | `true` marks a list layout as a Microformats2 `h-feed`. See [Microformats](seo-and-feeds#microformats). |
+
+---
+
+# Theming and skins
+
+Skins, the Auto Themer, color modes and theme tokens
+
+Section: Reference
+URL: https://dieghernan.github.io/chulapa2/docs/theming
+
+chulapa2 styles pages with Bootstrap
+**6.0.0-alpha.2**, loaded from its CDN. Colors, fonts, borders and spacing
+are CSS custom properties, or tokens, that a skin, the Auto Themer and your
+settings can change. Token names on this page refer to that release.
+[Bootstrap CSS][bootstrap-dist] · [CSS variables][bootstrap-vars] · [Theme][bootstrap-theme]
+
+## Skin settings
+
+Set these under `chulapa-skin`, for the main appearance, and
+`chulapa-skin-dark`, for the alternate one.
+
+| Setting | Effect |
+| --- | --- |
+| `skin` | A [bundled skin](#bundled-skins), or `auto` for a palette generated from `primary-base`. An unknown name adds no skin. |
+| `autothemer` | `true` generates a palette from `primary-base`. See [How the Auto Themer works](#auto-themer). |
+| `vars` | [Tokens](#configure-tokens) that override the skin and the generated palette. |
+| `highlight` | A [code highlighting palette](#syntax-highlighting-palettes). |
+| `use-dual-mode` | Only under `chulapa-skin`. `true` adds an alternate appearance and the color mode selector. |
+
+The selector appears with `use-dual-mode: true` or a `chulapa-skin-dark`
+section, which takes precedence. Without either, the site has one
+appearance and loads no selector script. [Choose a skin](choose-a-skin)
+walks through the options.
+
+## What you can customize
+
+| To change | Set these tokens in `vars` |
+| --- | --- |
+| Theme colors | `primary-base`, `secondary-base`, `success-base`, `warning-base`, `danger-base` and `info-base`. With the Auto Themer, `primary-base` alone derives the others. Override one role, such as `success-bg`, to change only it. |
+| Page and surfaces | `bg-body`, `fg-body`, `fg-3` for muted text, and `bg-1` to `bg-4` for surfaces. |
+| Text | `body-font-family`, `body-font-size`, `body-font-weight`, `body-line-height`, `font-mono`, `heading-font-family`, `heading-font-weight`, `heading-line-height` and `heading-color`. |
+| Links | `link-color`, `link-hover-color` and `link-decoration`. A link color without a hover color also applies on hover. |
+| Borders and corners | `border-color`, `border-width`, `border-style` and the `radius-*` scale. |
+| Shadows and spacing | `shadow-strength`, `box-shadow-inset`, `spacer` and the size tokens. |
+| Focus and forms | `focus-ring-width`, `primary-focus-ring`, `btn-input-padding-x` and `control-checked-bg`, or local tokens such as `control-border-color` on `.form-control`. |
+| Code | `code-color` and `font-mono`, and a [highlighting palette](#syntax-highlighting-palettes). |
+| Navbar, footer, hero and landing page | The [component properties](#component-properties). |
+
+A token that a component declares itself, such as a button's radius,
+changes only when set on that component. Some Bootstrap utilities have
+fixed values and need custom CSS.
+
+## Configure tokens
+
+```yaml
+chulapa-skin:
+  skin: gitdev
+  autothemer: true
+  vars:
+    primary-base: "#285d70"           # Seed for derived primary roles
+    success-base: "oklch(0.63 0.18 145)"
+    primary-bg: "#18455b"             # Explicit solid background wins
+    body-font-family: '"Inter", system-ui, sans-serif'
+    heading-font-weight: 700
+    "--bs-border-width": "2px"
+    btn-input-padding-x: "calc(var(--bs-spacer) * 1.5)"
+    ".form-control":
+      control-border-color: "#345678"
+    ".btn-solid":
+      btn-border-radius: "0.75rem"
+chulapa-skin-dark:
+  autothemer: false
+  vars:
+    primary-base: "#809bb5"
+    primary-bg: "#234063"
+```
+
+- A bare name, such as `primary-base`, adds the `--bs-` prefix. A name
+  starting with `--` is written as it is.
+- Values are CSS: colors in any notation, font stacks, lengths, `calc()`,
+  `var()` and `light-dark()`. Quote hexadecimal colors in YAML.
+- A key that is a class name, such as `".form-control"`, sets its tokens on
+  that component only. Use custom CSS for other selectors.
+- `enable-rounded: false` sets every `radius-*` token to `0`.
+- A fully prefixed name wins over its bare equivalent.
+
+The theme skips invalid names, lists, multi-line strings and values that
+could break out of the declaration. The browser ignores a value that does
+not fit the property that uses it.
+
+### Component properties
+
+These chulapa2 properties style its own
+components. Set them in `vars` or in custom CSS. Skins set some of them.
+
+| Property | Effect |
+| --- | --- |
+| `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` | Navbar background and text. |
+| `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` | Navbar link text and background on hover. |
+| `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` | Current and disabled navbar links. |
+| `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` | Navbar brand, and on hover. |
+| `--chulapa-footer-bg`, `--chulapa-footer-color` | Footer background and text. The footer defaults to the navbar background. |
+| `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
+| `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |
+| `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page background and text. Without them, the landing page takes the hero's colors. Set both, so the text keeps its contrast. |
+
+With only a navbar or footer background, the missing text, link and brand
+colors turn black or white, whichever reads better on it.
+
+## Load fonts
+
+`google_fonts` loads Google Fonts stylesheets, each with a `url`. Then set
+the font tokens to use them:
+
+```yaml
+google_fonts:
+  - url: "https://fonts.googleapis.com/css2?family=Raleway&family=Rubik&display=swap"
+chulapa-skin:
+  vars:
+    body-font-family: '"Rubik", system-ui, sans-serif'
+    heading-font-family: '"Raleway", sans-serif'
+```
+
+Both appearances can use the loaded families. Bundled skins load their own
+fonts.
+
+## Syntax highlighting palettes
+
+`highlight` takes one of 71 palette names, case-insensitive. The
+[palette catalog](https://github.com/dieghernan/chulapa2/blob/main/_includes/highlight/catalog.html)
+lists them, such as `github`, `github.dark`, `dracula`, `gruvbox.dark`,
+`nord.darker`, `solarized.light` and `stackoverflow.dark`.
+
+- `theme`, the default, colors code with the skin's palette and follows the
+  color mode and the Auto Themer.
+- `default` is Pygments' default palette, on a light background.
+- The alternate appearance uses the main palette unless it sets its own.
+
+Only the selected palettes are compiled into `assets/css/main.css`. Some
+palettes keep their original colors and have lower contrast than `theme`.
+
+## Auto Themer
+
+With `autothemer: true`, or `skin: auto`, the theme derives a palette from
+`primary-base`, or Bootstrap's blue without one:
+
+- the primary roles: backgrounds, text, borders and focus rings;
+- secondary, success, warning, danger and info, blended with the primary;
+- the page background, text and surfaces, tinted with the primary;
+- link and checked-control colors with enough contrast on the page.
+
+It works in OKLCH, in the browser, so the palette follows the color mode. A
+named skin and your `vars` override any generated value.
+[Generate a theme from your color](auto-themer) shows it step by step.
+
+## Automatic color variants
+
+With `use-dual-mode: true` and no `chulapa-skin-dark`, the alternate
+appearance is:
+
+- the skin's named counterpart, listed in [bundled skins](#bundled-skins);
+- otherwise, a variant generated from the skin. It keeps the skin's fonts,
+  shapes and primary color, and generates surfaces, text and links for the
+  other mode.
+
+The variant shares every `chulapa-skin.vars` token except `bg-body`,
+`fg-body`, `link-color` and `link-hover-color`, which it derives from its
+own surface. To set one of those for both modes, use `light-dark()`:
+
+```yaml
+chulapa-skin:
+  skin: auto
+  use-dual-mode: true
+  vars:
+    primary-base: "#285d70"
+    bg-body: "#f7f3eb"                          # Light only
+    code-color: "light-dark(#123456, #c9e2ff)"  # Both modes
+```
+
+Shared colors override generated ones in both modes, so check their
+contrast in each. `chulapa-skin-dark` is an independent configuration:
+copy the `vars` it needs.
+
+The first visit shows the main skin, so a dark main skin starts dark.
+`data-bs-theme` on the page follows the active appearance, and Bootstrap's
+rules for that mode apply. A generated variant can only be the alternate
+appearance.
+
+## Precedence
+
+The cascade applies these stages in order, the later winning:
+
+1. Bootstrap defaults.
+2. The generated palette, when enabled.
+3. The skin.
+4. Configured bases, such as `primary-base`.
+5. Other `vars` tokens, on the root or a component.
+6. Custom CSS loaded afterwards, such as `custom.css`.
+
+The theme writes its stages as unlayered rules at `:root` specificity, so
+any later `:root` or component rule overrides them.
+
+A token whose value uses `var()` resolves on the element where it is
+declared. Changing `primary-base` on `:root` updates the roles derived
+from it there. Changing it on a single component does not: set that
+component's own tokens, or the derived token, on the same element.
+
+| Kind | Examples | Where it is declared |
+| --- | --- | --- |
+| Primitive | `blue-500`, `spacer`, `radius-5` | The root. Changes every token that uses it. |
+| Semantic | `primary-base`, `bg-body`, `fg-body`, `link-color` | The root, for each color mode. |
+| Derived | `primary-bg`, `primary-fg`, `primary-border` | The root, from the semantic bases. |
+| Local | `theme-bg` on `.theme-primary`, `btn-bg` on `.btn-solid`, `control-padding-x` on `.form-control` | The component. Wins over inherited values. |
+
+## Bundled skins
+
+The [skin catalog](../skins) previews every skin. Names in the same family
+pair up with `use-dual-mode`:
+
+| Family | Names | Alternate with `use-dual-mode` |
+| --- | --- | --- |
+| Butterfly | `butterfly`, `butterfly-dark`, `butterfly-dim` | Butterfly Dark from Butterfly, or Butterfly from either dark skin |
+| GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
+| Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
+| Flatly | `flatly`, `darkly` | The other skin |
+| Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Original dark | `listen` | Generated |
+| TopHat | `deeply`, `electro`, `graymor`, `hootstrap`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
+| Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `slate`, `solar`, `united`, `yeti` | Generated |
+| Universal | `universal` | Generated |
+
+TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat)
+and Bootswatch skins from [Bootswatch](https://bootswatch.com/) 5.3.8,
+both under the MIT license, whose notice travels in the generated CSS.
+
+### Contrast exceptions
+
+Skins keep their authored palettes. Where a color measured below 4.5:1 for
+text, skins take a readable color of the same hue. These combinations keep
+their original colors and stay below the threshold:
+
+- Filled button labels in Electro, Graymor, Mickie, Minco, Preptor,
+  Skeeblu and Wandoo.
+- Navigation links in Mickie and Skeeblu, and Mickie's navbar focus
+  indicator.
+- In Deeply's dark mode, the white labels of primary and danger buttons and
+  the white text on themed table rows.
+
+The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
+describes the contrast checks.
+
+[bootstrap-dist]: https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css
+[bootstrap-vars]: https://getbootstrap.com/docs/6.0/getting-started/css-variables/
+[bootstrap-theme]: https://getbootstrap.com/docs/6.0/customize/theme/
+
+---
+
+# Public includes
+
+Liquid includes for galleries, video, series, lists and search
+
+Section: Reference
+URL: https://dieghernan.github.io/chulapa2/docs/includes
+
+Add these includes to Markdown or HTML pages with
+`{% include path parameter=value %}`. Their names and parameters are a
+stable interface: other files in `_includes` are internal and can change
+between releases. To add HTML to every page, use the
+[custom files](configuration#custom-files) instead. The
+[component demo](../sink) shows each include rendered.
+
+## Galleries
+
+```liquid
+{% include snippets/masonry.html internal="gallery" %}
+{% include snippets/carousel.html internal="gallery" label="Retiro park" controls=true indicators=true %}
+```
+
+`snippets/masonry.html` shows images in columns. `snippets/carousel.html`
+shows one at a time, with a pause button. Both take:
+
+| Parameter | Default | Effect |
+| --- | --- | --- |
+| `internal` | | The site's images whose `image_col` front matter default has this value. See [Add rich content](rich-content#image-galleries-and-carousels). |
+| `external` | | Comma-separated image URLs, used instead of `internal`. |
+| `image_alts` | | Map of alternative texts keyed by image path or URL, such as `page.gallery_alts`. An empty value marks the image as decorative. |
+| `index_sort` | `modified_time` | Field to sort `internal` images by, such as `basename`. |
+| `index_sort_asc` | `false` | `true` sorts in ascending order. |
+| `random` | `false` | `true` shuffles the images when the site is built. |
+| `index_items` | `100` | Most images. |
+| `photoswipe` | `false` | `true` opens the images full screen in [PhotoSwipe](https://photoswipe.com/), loaded from jsDelivr on first use. |
+
+`snippets/carousel.html` also takes:
+
+| Parameter | Default | Effect |
+| --- | --- | --- |
+| `label` | | Accessible name. Give each carousel on a page its own. |
+| `interval` | `5000` | Milliseconds between slides. `0` changes slides only by hand. |
+| `controls` | `false` | `true` adds previous and next buttons. |
+| `indicators` | `false` | `true` adds a button for each image. |
+
+## Video and audio
+
+```liquid
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca, Isla Bonita" %}
+{% include snippets/video.html fileurl="/assets/video/walk.mp4" name="A walk in Retiro" %}
+{% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" type="track" title="Belief by John Mayer on Spotify" %}
+```
+
+`snippets/video.html` embeds a responsive player that loads when it
+scrolls into view:
+
+| Parameter | Effect |
+| --- | --- |
+| `provider` and `id` | `youtube`, `vimeo`, `dailymotion`, `google-drive` or `bilibili`, and the video's ID on it. |
+| `fileurl` | A video file to play instead, such as an `.mp4`. Takes precedence over `provider`. |
+| `name` | The video's title, for screen readers and structured data. |
+| `thumbnail_url`, `upload_date`, `description`, `duration` | [Structured data](seo-and-feeds#videos) for the video. |
+
+`snippets/youtube.html` takes the same parameters without `provider`.
+
+`snippets/spotify.html` embeds a Spotify player. `id` is the item's ID,
+`type` is `track` (default), `album` or `playlist`, and `title` names the
+player.
+
+## Series navigation
+
+```liquid
+{% include snippets/series-chapters.html %}
+```
+
+Shows the [series](front-matter#series) a page belongs to: its position,
+previous and next links and a collapsible index. `default` already shows it
+at the start of the article.
+
+| Parameter | Default | Effect |
+| --- | --- | --- |
+| `series_page` | `page` | The document whose series to show. |
+| `series_id` | | Show only this series. |
+
+## Document lists
+
+```liquid
+{% include components/indexcards.html cacheddocs=site.posts cachedlimit=6 %}
+{% include components/simplelist.html cacheddocs=site.posts cachedlimit=5 %}
+```
+
+| Include | Shows |
+| --- | --- |
+| `components/indexcards.html` | A card for each document: image, title, subtitle, excerpt, date, categories and tags. |
+| `components/simplelist.html` | A row for each document: title, date, collection and thumbnail. |
+
+Both take `cacheddocs`, the documents to show, such as `site.posts` or
+`paginator.posts`, and `cachedlimit`, the most to show. They also work with
+the `include_cached` tag of
+[jekyll-include-cache](https://github.com/benbalter/jekyll-include-cache).
+
+A paginated blog index shows `paginator.posts` with
+`components/indexcards.html` and adds `{% include snippets/microformats-url.html %}`,
+the page's address for [Microformats](seo-and-feeds#microformats). The
+[documentation site's blog index](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
+is a complete example.
+
+To link to a tag or category in a cloud page, `snippets/cloud-fragment.html`
+sets `cloud_fragment_id` to its fragment:
+
+```liquid
+{% include snippets/cloud-fragment.html label="madrid" field="tags" %}
+<a href="{{ '/tags/' | relative_url }}#{{ cloud_fragment_id | url_encode }}">madrid</a>
+```
+
+## Search box
+
+```liquid
+{% include search/local.html %}
+```
+
+Adds a search box that lists the first results and opens the search page on
+Enter. Use it on pages such as the 404 page. It needs
+[`search.provider`](configuration#search), or both of these parameters:
+
+| Parameter | Default | Effect |
+| --- | --- | --- |
+| `provider` | `search.provider` | `minisearch`, `fusejs` or `algolia`. |
+| `index` | `/assets/search.json` | The JSON index for MiniSearch and Fuse.js. |
+| `mode` | `inline` | `page` lists every result and reads `?q=` from the address, as the `search` layout does. |
+
+## Dates and headings
+
+```liquid
+{% include snippets/datetranslate.html date="Monday, 7 December 2026" lang="es" %}
+```
+
+`snippets/datetranslate.html` writes a date with its English day and month
+names in Spanish (`es`), French (`fr`), German (`de`) or Italian (`it`).
+`lang` defaults to the site language. Other languages keep the date as
+given.
+
+`{% include snippets/heading-permalinks.html html=content %}` adds a
+permalink to each heading in `content`. Use it in a custom layout that does
+not build on `default`.
+
+---
+
+# SEO, feeds and structured data
+
+Metadata for search engines, social networks and feed readers
+
+Section: Reference
+URL: https://dieghernan.github.io/chulapa2/docs/seo-and-feeds
+
+chulapa2 writes the metadata in each page's
+`<head>`: title, description, canonical link, sharing tags, feed links and a
+JSON-LD graph. It works without settings and improves with the keys below.
+
+## Page metadata
+
+| Key | Effect |
+| --- | --- |
+| `seo_title` | Replaces the browser title without changing the visible heading. |
+| `description` | Plain-text description. Without it, the home page uses the site `description`, and other pages their excerpt and then their subtitle. |
+| `canonical_url` | The page's preferred address, for republished content. An absolute HTTP(S) URL or a site path starting with `/`. Used in the canonical link, sharing tags, share links, citations and feeds. |
+
+The home page title adds its subtitle unless `seo_title` is set.
+
+## Sharing metadata
+
+Open Graph and X Card tags describe the page when it is shared.
+
+| Key | Scope | Effect |
+| --- | --- | --- |
+| `social_title` | Page | Title for sharing, instead of the browser title. |
+| `social_image` | Site or page | Sharing image, also the thumbnail in cards, lists and the search. Falls back to `header_image`, then the site's `social_image`, then the site author's avatar. |
+| `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | Site or page | Describe the selected image. |
+| `social_type` | Page | Open Graph type. Default `article` for posts and `website` otherwise. |
+| `social_article_author`, `social_article_section` | Page | Article author URL and section. Default the author's URL and the first category. |
+| `social_locale`, `social_locale_alternates` | Site or page | Locale and alternate locales in `language_TERRITORY` form, such as `es_ES`. An empty alternate list clears the site's. |
+| `x_handle` | Site | The site's account on X, for `twitter:site`. |
+| `author.x_handle` | Site or page | The author's account on X, for `twitter:creator`. |
+
+The X Card is `summary_large_image` with an image and `summary` without one.
+
+## Search engines
+
+| Key | Effect |
+| --- | --- |
+| `robots` | Adds `<meta name="robots">`, such as `noindex`. `noindex` also keeps the page out of the site search, and `noindex` or `none` leaves out its JSON-LD. |
+| `sitemap` | `false` keeps the page out of `sitemap.xml` and `sitemap.txt`. |
+
+With [jekyll-sitemap](configuration#plugins), the site has a
+`sitemap.xml`. The theme also writes `sitemap.txt`, one absolute URL per
+line, using each page's `canonical_url`. For a republished copy with a
+canonical address elsewhere, set `sitemap: false`.
+
+## Feeds
+
+The theme publishes the same entries in three formats, linked from every
+page's `<head>`:
+
+| Address | Format |
+| --- | --- |
+| `/atom.xml` | Atom, with reading times. |
+| `/rss.xml` | RSS 2.0, with reading times, the excerpt and the full article. |
+| `/feed.json` | JSON Feed 1.1, with the full article. |
+
+`/subscribe/` shows the three links and the latest entries, for readers
+who do not know which to choose. Link it from the
+[navbar or footer](navbar-and-footer).
+
+Feeds list posts and collection documents with `include_on_feed: true` and
+a date, newest first. Add the key to every post with a front matter
+default:
+
+```yaml
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      include_on_feed: true
+```
+
+A collection document needs `output: true` in its collection and an
+explicit `date`. Without one, it joins the feeds only with
+`last_modified_at`, which becomes its feed date. Each entry names its
+document's `author`, or the site author. The feed title is the site
+`title`, its description the site `description`, and its icon
+`navbar.brand.img`.
+
+## Structured data
+
+Each page has one Schema.org JSON-LD graph in `<head>`:
+
+- Every page is a `WebPage`. The home page adds the `WebSite`.
+- Posts add a `BlogPosting` with their author, dates, image, `tags` as
+  `keywords` and `categories` as `articleSection`.
+- The `archive`, `indexcategory`, `cloudtag` and `cloudcategory` layouts
+  are a `CollectionPage` with an `ItemList` of the listed documents.
+- A page in a [series](front-matter#series) adds a `CreativeWorkSeries` with
+  its chapters, for series with at least two.
+- A `BreadcrumbList` follows `breadcrumb_list`, or goes from the home page
+  to the page. It is written even when the breadcrumb is hidden.
+
+| Key | Scope | Effect |
+| --- | --- | --- |
+| `schema_image` | Page | Image URL, or list of URLs, for the post. Falls back to the sharing image. |
+| `author` | Site or page | The post author. HTTP(S) profile `links` become `sameAs`. |
+| `last_modified_at` | Page | The post's `dateModified`. `datePublished` is the post date. |
+| `publisher` | Site | The publisher, with `name`, `url` and `logo`, or `image` for a person. Set `type: Person` for an individual; the default is `Organization`. Without it, the site author and home page stand in. |
+
+Each entity has a stable `@id`: the canonical URL for the page, plus a
+fragment for its parts, such as `#article`, `#breadcrumb` and
+`#primaryimage`. Site-wide entities hang off the home URL: `#website`,
+`#publisher` and `#author`.
+
+### Videos
+
+[Video players](includes#video-and-audio) are marked as a `VideoObject`.
+They also get JSON-LD with a `name`, an ISO 8601 `upload_date` and a
+`thumbnail_url`. YouTube supplies its thumbnail when none is set.
+`description` and `duration`, such as `PT3M`, are optional.
+
+### Check the graph
+
+Use the [Schema Markup Validator](https://validator.schema.org/) for the
+whole graph, and Google's [Rich Results Test](https://search.google.com/test/rich-results)
+for the results Google supports. Google's
+[site names](https://developers.google.com/search/docs/appearance/site-names)
+apply to domains and subdomains, not to a path such as `/my-blog/`.
+
+## Microformats
+
+Pages carry [Microformats2](https://microformats.org/wiki/microformats2)
+classes for IndieWeb readers. A `default` or `landingpage` page is an
+`h-entry`, with its title, address, content, dates, photo and author. The
+listing layouts are an `h-feed` of `h-entry` items, each with its own
+author. Author cards are `h-card`s.
+
+The home page links `author.url` and `author.links` with `rel="me"`. To
+receive Webmentions, add your endpoint's `<link>` to
+`_includes/custom/custom_head.html`. A custom list layout can set
+`chulapa_microformats_feed: true` to become an `h-feed`.
+
+---
+
+# Architecture on Bootstrap 6
+
+How the theme turns settings into pages, and why it is built this way
+
+Section: Explanation
+URL: https://dieghernan.github.io/chulapa2/docs/architecture
+
+chulapa2 is a Jekyll theme with as little of
+its own machinery as possible. Bootstrap 6 supplies the components, the
+utilities and the color modes. The theme adds layouts, a few components of
+its own and the settings that tie them to `_config.yml`.
+
+## What happens at build time
+
+Jekyll reads your content and settings and writes plain HTML, CSS and
+JavaScript files. Three parts of the theme take part:
+
+- **Layouts** wrap each page. `minimal` writes the document, the navbar and
+  the footer. `default` builds on it with the header and the article, and
+  the listing layouts build on `default`. A custom layout can start from any
+  of them.
+- **Includes** render the pieces: the header, the author card, the series
+  panel, galleries, metadata. The [public includes](includes) are a stable
+  interface for your pages. The rest can change between releases.
+- **One stylesheet**, `assets/css/main.css`. Liquid writes the skin, the
+  Auto Themer and your `vars` as CSS custom properties, and Dart Sass only
+  formats the result. Bootstrap itself is not compiled.
+
+The output is a static site. Any host that serves files can publish it.
+
+## Bootstrap from a CDN
+
+Every page loads Bootstrap's compiled CSS and JavaScript from jsDelivr, at a
+fixed release with an integrity check, and Bootstrap Icons the same way.
+Visitors' browsers can cache those files across sites, and updating
+Bootstrap means changing one version number.
+
+Not compiling Bootstrap means Sass variables cannot change it. Bootstrap 6
+does not need them: its colors, fonts, spacing and component settings are
+CSS custom properties, which the theme sets after Bootstrap loads. A skin
+is a list of those properties, so changing the primary color is a change of
+one value, not a rebuild of the framework.
+
+## Styles in cascade layers
+
+Bootstrap 6 places its components and utilities in CSS cascade layers. CSS
+outside a layer always wins over CSS inside one, whatever its specificity.
+The theme keeps its token rules outside the layers, so they override
+Bootstrap's defaults, and leaves utilities such as `.w-100` in charge of
+the elements they are applied to.
+
+Your `custom.css` loads last. Rules outside a layer override the theme and
+Bootstrap's utilities; rules in the `custom` layer give way to utilities.
+[Add your own CSS and HTML](custom-css-and-html) shows both.
+
+## JavaScript on demand
+
+The theme uses no framework and no build step for scripts. Each feature
+has a small ES module, and a page loads it only when its content needs it:
+the carousel script with a carousel, the copy button with a code block,
+Mermaid with a diagram. Large libraries, such as MiniSearch, PhotoSwipe and
+Mermaid, load from jsDelivr when a visitor first uses them.
+
+Pages work without JavaScript. Links, navigation, galleries and the search
+page form keep their basic behavior, and scripts add to it.
+
+## Color modes
+
+Bootstrap 6 switches colors with the `data-bs-theme` attribute. The theme
+writes the tokens of both appearances in the same stylesheet, with CSS's
+`light-dark()` function where a value differs by mode. A short script in `<head>` reads the visitor's choice,
+stored in the browser, before the page paints, so the page does not flash
+in the wrong mode.
+
+## Extending without copying
+
+A site can replace any theme file with its own copy, but the copy stops
+receiving fixes. The theme offers smaller entry points instead:
+[custom files](configuration#custom-files) for HTML in the head, at the end
+of the body or after each article, and `custom.css` or `custom.scss` for
+styles. Keep copies for the rare cases these do not cover.
+
+---
+
+# How the Auto Themer works
+
+From one color to a full palette, in the browser
+
+Section: Explanation
+URL: https://dieghernan.github.io/chulapa2/docs/how-the-auto-themer-works
+
+A site's look depends on dozens of colors: buttons, links, borders,
+surfaces, alerts, focus rings, in light and dark. Choosing each one by hand
+is slow, and it is easy to end up with text that is hard to read. The Auto
+Themer derives them all from one color, `primary-base`, so that a single
+setting gives a coherent theme. [Generate a theme from your color](auto-themer)
+shows how to use it.
+
+## Rules instead of precomputed colors
+
+The theme does not compute the palette when Jekyll builds the site. It
+writes CSS rules that describe how each color relates to the primary, and
+the browser evaluates them. Two modern CSS features do the work:
+
+- **Relative colors in OKLCH**, such as
+  `oklch(from var(--primary) min(l, 0.42) min(c, 0.14) h)`. OKLCH separates
+  lightness, chroma and hue, and its lightness matches what eyes perceive.
+  Keeping the hue while capping lightness and chroma gives a darker or
+  lighter version of the same color that reads well as text.
+- **Color mixing**, with `color-mix()`. A surface is mostly white or near
+  black with a few percent of the primary, so the page takes a hint of the
+  brand color without losing contrast.
+
+Because the rules stay live, changing `primary-base`, even from custom CSS,
+updates every derived color without rebuilding the site.
+
+## What it derives
+
+- **Primary roles.** The solid background, text, border and focus ring of
+  primary elements. Text and backgrounds are clamped to a lightness that
+  keeps contrast on the page; borders and focus rings to one that stands
+  out from it.
+- **Other theme colors.** Secondary, success, warning, danger and info start
+  from Bootstrap's gray, green, yellow, red and cyan, mixed with 14% of the
+  primary so they belong to the same family. Each then gets its own roles,
+  as the primary does.
+- **Page and surfaces.** The body background and text, and the four surface
+  steps `bg-1` to `bg-4`, are grays tinted with the primary.
+- **Links and controls.** Links and checked checkboxes use the derived
+  primary text and background instead of the raw color, which may be too
+  light or too dark to read.
+
+## Light and dark from one rule
+
+Each derived color is written with `light-dark()`, which picks its first
+value in light mode and its second in dark mode. In light mode, primary text
+is clamped dark; in dark mode, light. The same `primary-base` therefore
+gives two readable palettes, and the color mode selector switches between
+them instantly.
+
+## Your choices win
+
+The generated palette is the first layer, not the last. A bundled skin
+comes after it, then any base color you set, then the rest of your `vars`.
+Each layer only overrides what it sets. A skin keeps its authored colors
+and the Auto Themer fills the roles it leaves open; a single `vars` entry,
+such as `success-bg`, changes that role and nothing else.
+
+The trade-off is that an explicit color is not checked. If you set a color
+yourself, check its contrast in both modes. The [theming reference](theming#precedence)
+lists the order of the layers.
+
+---
+
+# Accessibility and performance
+
+What the theme takes care of, and what stays in your hands
+
+Section: Explanation
+URL: https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance
+
+A theme can make accessible, fast pages the default, but it cannot write
+your content. This page explains the choices built into
+chulapa2 and the parts that depend on each site.
+
+## Accessible by default
+
+- **Semantic structure.** Pages use landmarks: a banner, the navigation, a
+  `main` region and the footer. Each page has one top-level heading, the
+  title, so content sections start at `##`. A **Skip to content** link,
+  shown on keyboard focus, jumps past the menu.
+- **Keyboard and screen readers.** Menus, the color mode selector, the
+  search dialog, the side table of contents and galleries work with the
+  keyboard and show where the focus is. They are Bootstrap 6 components or
+  native elements such as `<dialog>` and `<details>`, whose behavior
+  browsers and assistive technologies already know. Icon-only controls have
+  text names.
+- **Contrast.** Every bundled skin is tested in light and dark mode, at
+  phone and desktop widths: text at 4.5:1 and control borders and focus
+  rings at 3:1, in their normal, hover, focus and active states. Where a
+  skin's original color fell short, it takes a readable shade of the same
+  hue. The few that keep their original colors are listed in the
+  [theming reference](theming#contrast-exceptions). The Auto Themer clamps
+  derived colors to keep contrast, as
+  [How the Auto Themer works](how-the-auto-themer-works) explains.
+- **Motion.** Carousels have a pause button, and animations such as turning
+  chevrons only run when the device does not ask for reduced motion.
+
+## Fast by default
+
+- **Little to download.** Pages load Bootstrap and its icons from a CDN, at
+  a fixed version that browsers can cache, and one theme stylesheet. A skin
+  loads only its own fonts.
+- **Code only where it is used.** Scripts are small modules that a page
+  loads only for the features in its content. Search engines, PhotoSwipe,
+  MathJax and Mermaid load only on the pages that use them, and search
+  waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
+  describes the approach.
+- **Lazy media.** Card and gallery images, video players and Spotify embeds
+  load when they scroll into view.
+- **Static output.** Every page is a prebuilt file, with no server code or
+  database between the visitor and the content.
+
+## What depends on your site
+
+The theme cannot check what you write or add. Before publishing, look at:
+
+- **Images.** Give informative images alternative text that says what they
+  show, and leave decorative ones empty. Resize large photos before
+  uploading them.
+- **Headings and links.** Keep headings in order, and write link text that
+  makes sense on its own, such as "Read the installation guide" instead of
+  "click here".
+- **Your colors.** A color you set in `vars` overrides the checked ones.
+  Check its contrast in each color mode.
+- **Media and diagrams.** Name each video and carousel, add captions or
+  transcripts where needed, and describe diagrams with `accTitle` and
+  `accDescr`.
+- **Third-party content.** Comments, analytics and embeds load their own
+  code and styles. Add only those you need.
+
+To check a page, use it with the keyboard alone, zoom the text to 200%,
+switch the color mode and open it on a phone. Automated tools such as
+[Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) and
+[WAVE](https://wave.webaim.org/) find many problems, but not all: they
+complement a manual check.

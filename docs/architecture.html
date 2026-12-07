@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture on Bootstrap 6 · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/architecture">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/architecture">
+    <meta name="description" content="chulapa2 is a Jekyll theme with as little of its own machinery as possible. Bootstrap 6 supplies the components, the utilities and the color modes. The theme adds layouts, a few components of its own and the settings that tie them to _config.yml.">
+    <meta property="og:description" content="chulapa2 is a Jekyll theme with as little of its own machinery as possible. Bootstrap 6 supplies the components, the utilities and the color modes. The theme adds layouts, a few components of its own and the settings that tie them to _config.yml.">
+    <meta property="og:title" content="Architecture on Bootstrap 6 · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/architecture",
+            "url": "https://dieghernan.github.io/chulapa2/docs/architecture",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-explanation" }
+            ],
+            "inLanguage": "en",
+            "name": "Architecture on Bootstrap 6",
+            "description": "chulapa2 is a Jekyll theme with as little of its own machinery as possible. Bootstrap 6 supplies the components, the utilities and the color modes. The theme adds layouts, a few components of its own and the settings that tie them to _config.yml.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/architecture#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/architecture#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/architecture#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/architecture#breadcrumb-2",
+                "position": 2,
+                "name": "Architecture on Bootstrap 6"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-explanation",
+            "name": "Explanation",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/architecture" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/how-the-auto-themer-works" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/architecture" hidden>https://dieghernan.github.io/chulapa2/docs/architecture</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">Architecture on Bootstrap 6</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">How the theme turns settings into pages, and why it is built this way</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/architecture"><span>Architecture on Bootstrap 6</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Explanation</p>
+    <p class="mb-0">Page 1 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="3" aria-label="Explanation progress, Page 1 of 3">1 of 3</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Explanation previous and next">
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/how-the-auto-themer-works" title="How the Auto Themer works">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: How the Auto Themer works</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All explanation pages<span class="visually-hidden">: Explanation</span></summary>
+      <nav aria-label="Explanation">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Architecture on Bootstrap 6 <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/how-the-auto-themer-works">How the Auto Themer works</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/accessibility-and-performance">Accessibility and performance</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p><span class="chulapa">chulapa2</span> is a Jekyll theme with as little of
+its own machinery as possible. Bootstrap 6 supplies the components, the
+utilities and the color modes. The theme adds layouts, a few components of
+its own and the settings that tie them to <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
+
+<h2 id="what-happens-at-build-time" aria-label="What happens at build time">What happens at build time<a href="#what-happens-at-build-time" class="chulapa-heading-anchor" title="Permalink to What happens at build time"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What happens at build time</span></a></h2>
+
+<p>Jekyll reads your content and settings and writes plain HTML, CSS and
+JavaScript files. Three parts of the theme take part:</p>
+
+<ul>
+  <li><strong>Layouts</strong> wrap each page. <code class="language-plaintext highlighter-rouge">minimal</code> writes the document, the navbar and
+the footer. <code class="language-plaintext highlighter-rouge">default</code> builds on it with the header and the article, and
+the listing layouts build on <code class="language-plaintext highlighter-rouge">default</code>. A custom layout can start from any
+of them.</li>
+  <li><strong>Includes</strong> render the pieces: the header, the author card, the series
+panel, galleries, metadata. The <a href="includes">public includes</a> are a stable
+interface for your pages. The rest can change between releases.</li>
+  <li><strong>One stylesheet</strong>, <code class="language-plaintext highlighter-rouge">assets/css/main.css</code>. Liquid writes the skin, the
+Auto Themer and your <code class="language-plaintext highlighter-rouge">vars</code> as CSS custom properties, and Dart Sass only
+formats the result. Bootstrap itself is not compiled.</li>
+</ul>
+
+<p>The output is a static site. Any host that serves files can publish it.</p>
+
+<h2 id="bootstrap-from-a-cdn" aria-label="Bootstrap from a CDN">Bootstrap from a CDN<a href="#bootstrap-from-a-cdn" class="chulapa-heading-anchor" title="Permalink to Bootstrap from a CDN"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Bootstrap from a CDN</span></a></h2>
+
+<p>Every page loads Bootstrap’s compiled CSS and JavaScript from jsDelivr, at a
+fixed release with an integrity check, and Bootstrap Icons the same way.
+Visitors’ browsers can cache those files across sites, and updating
+Bootstrap means changing one version number.</p>
+
+<p>Not compiling Bootstrap means Sass variables cannot change it. Bootstrap 6
+does not need them: its colors, fonts, spacing and component settings are
+CSS custom properties, which the theme sets after Bootstrap loads. A skin
+is a list of those properties, so changing the primary color is a change of
+one value, not a rebuild of the framework.</p>
+
+<h2 id="styles-in-cascade-layers" aria-label="Styles in cascade layers">Styles in cascade layers<a href="#styles-in-cascade-layers" class="chulapa-heading-anchor" title="Permalink to Styles in cascade layers"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Styles in cascade layers</span></a></h2>
+
+<p>Bootstrap 6 places its components and utilities in CSS cascade layers. CSS
+outside a layer always wins over CSS inside one, whatever its specificity.
+The theme keeps its token rules outside the layers, so they override
+Bootstrap’s defaults, and leaves utilities such as <code class="language-plaintext highlighter-rouge">.w-100</code> in charge of
+the elements they are applied to.</p>
+
+<p>Your <code class="language-plaintext highlighter-rouge">custom.css</code> loads last. Rules outside a layer override the theme and
+Bootstrap’s utilities; rules in the <code class="language-plaintext highlighter-rouge">custom</code> layer give way to utilities.
+<a href="custom-css-and-html">Add your own CSS and HTML</a> shows both.</p>
+
+<h2 id="javascript-on-demand" aria-label="JavaScript on demand">JavaScript on demand<a href="#javascript-on-demand" class="chulapa-heading-anchor" title="Permalink to JavaScript on demand"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to JavaScript on demand</span></a></h2>
+
+<p>The theme uses no framework and no build step for scripts. Each feature
+has a small ES module, and a page loads it only when its content needs it:
+the carousel script with a carousel, the copy button with a code block,
+Mermaid with a diagram. Large libraries, such as MiniSearch, PhotoSwipe and
+Mermaid, load from jsDelivr when a visitor first uses them.</p>
+
+<p>Pages work without JavaScript. Links, navigation, galleries and the search
+page form keep their basic behavior, and scripts add to it.</p>
+
+<h2 id="color-modes" aria-label="Color modes">Color modes<a href="#color-modes" class="chulapa-heading-anchor" title="Permalink to Color modes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Color modes</span></a></h2>
+
+<p>Bootstrap 6 switches colors with the <code class="language-plaintext highlighter-rouge">data-bs-theme</code> attribute. The theme
+writes the tokens of both appearances in the same stylesheet, with CSS’s
+<code class="language-plaintext highlighter-rouge">light-dark()</code> function where a value differs by mode. A short script in <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code> reads the visitor’s choice,
+stored in the browser, before the page paints, so the page does not flash
+in the wrong mode.</p>
+
+<h2 id="extending-without-copying" aria-label="Extending without copying">Extending without copying<a href="#extending-without-copying" class="chulapa-heading-anchor" title="Permalink to Extending without copying"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Extending without copying</span></a></h2>
+
+<p>A site can replace any theme file with its own copy, but the copy stops
+receiving fixes. The theme offers smaller entry points instead:
+<a href="configuration#custom-files">custom files</a> for HTML in the head, at the end
+of the body or after each article, and <code class="language-plaintext highlighter-rouge">custom.css</code> or <code class="language-plaintext highlighter-rouge">custom.scss</code> for
+styles. Keep copies for the rare cases these do not cover.</p>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#what-happens-at-build-time" class="nav-link">What happens at build time</a></li><li class="nav-item d-block"><a href="#bootstrap-from-a-cdn" class="nav-link">Bootstrap from a CDN</a></li><li class="nav-item d-block"><a href="#styles-in-cascade-layers" class="nav-link">Styles in cascade layers</a></li><li class="nav-item d-block"><a href="#javascript-on-demand" class="nav-link">JavaScript on demand</a></li><li class="nav-item d-block"><a href="#color-modes" class="nav-link">Color modes</a></li><li class="nav-item d-block"><a href="#extending-without-copying" class="nav-link">Extending without copying</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+  </body>
+</html>

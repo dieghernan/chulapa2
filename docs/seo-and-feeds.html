@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SEO, feeds and structured data · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/seo-and-feeds">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/seo-and-feeds">
+    <meta name="description" content="chulapa2 writes the metadata in each page’s &lt;head&gt;: title, description, canonical link, sharing tags, feed links and a JSON-LD graph. It works without settings and improves with the keys below.">
+    <meta property="og:description" content="chulapa2 writes the metadata in each page’s &lt;head&gt;: title, description, canonical link, sharing tags, feed links and a JSON-LD graph. It works without settings and improves with the keys below.">
+    <meta property="og:title" content="SEO, feeds and structured data · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds",
+            "url": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-reference" }
+            ],
+            "inLanguage": "en",
+            "name": "SEO, feeds and structured data",
+            "description": "chulapa2 writes the metadata in each page’s \u003chead\u003e: title, description, canonical link, sharing tags, feed links and a JSON-LD graph. It works without settings and improves with the keys below.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds#breadcrumb-2",
+                "position": 2,
+                "name": "SEO, feeds and structured data"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-reference",
+            "name": "Reference",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/configuration" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/front-matter" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/includes" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" hidden>https://dieghernan.github.io/chulapa2/docs/seo-and-feeds</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">SEO, feeds and structured data</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Metadata for search engines, social networks and feed readers</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/seo-and-feeds"><span>SEO, feeds and structured data</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Reference</p>
+    <p class="mb-0">Page 5 of 5</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="5" max="5" aria-label="Reference progress, Page 5 of 5">5 of 5</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/includes" title="Public includes"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Public includes</span></a>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
+      <nav aria-label="Reference">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/configuration">Configuration</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/theming">Theming and skins</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/includes">Public includes</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">SEO, feeds and structured data <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p><span class="chulapa">chulapa2</span> writes the metadata in each page’s
+<code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>: title, description, canonical link, sharing tags, feed links and a
+JSON-LD graph. It works without settings and improves with the keys below.</p>
+
+<h2 id="page-metadata" aria-label="Page metadata">Page metadata<a href="#page-metadata" class="chulapa-heading-anchor" title="Permalink to Page metadata"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Page metadata</span></a></h2>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">seo_title</code></td>
+      <td>Replaces the browser title without changing the visible heading.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">description</code></td>
+      <td>Plain-text description. Without it, the home page uses the site <code class="language-plaintext highlighter-rouge">description</code>, and other pages their excerpt and then their subtitle.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">canonical_url</code></td>
+      <td>The page’s preferred address, for republished content. An absolute HTTP(S) URL or a site path starting with <code class="language-plaintext highlighter-rouge">/</code>. Used in the canonical link, sharing tags, share links, citations and feeds.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The home page title adds its subtitle unless <code class="language-plaintext highlighter-rouge">seo_title</code> is set.</p>
+
+<h2 id="sharing-metadata" aria-label="Sharing metadata">Sharing metadata<a href="#sharing-metadata" class="chulapa-heading-anchor" title="Permalink to Sharing metadata"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Sharing metadata</span></a></h2>
+
+<p>Open Graph and X Card tags describe the page when it is shared.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Scope</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_title</code></td>
+      <td>Page</td>
+      <td>Title for sharing, instead of the browser title.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_image</code></td>
+      <td>Site or page</td>
+      <td>Sharing image, also the thumbnail in cards, lists and the search. Falls back to <code class="language-plaintext highlighter-rouge">header_image</code>, then the site’s <code class="language-plaintext highlighter-rouge">social_image</code>, then the site author’s avatar.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_image_alt</code>, <code class="language-plaintext highlighter-rouge">social_image_width</code>, <code class="language-plaintext highlighter-rouge">social_image_height</code>, <code class="language-plaintext highlighter-rouge">social_image_type</code></td>
+      <td>Site or page</td>
+      <td>Describe the selected image.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_type</code></td>
+      <td>Page</td>
+      <td>Open Graph type. Default <code class="language-plaintext highlighter-rouge">article</code> for posts and <code class="language-plaintext highlighter-rouge">website</code> otherwise.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_article_author</code>, <code class="language-plaintext highlighter-rouge">social_article_section</code></td>
+      <td>Page</td>
+      <td>Article author URL and section. Default the author’s URL and the first category.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">social_locale</code>, <code class="language-plaintext highlighter-rouge">social_locale_alternates</code></td>
+      <td>Site or page</td>
+      <td>Locale and alternate locales in <code class="language-plaintext highlighter-rouge">language_TERRITORY</code> form, such as <code class="language-plaintext highlighter-rouge">es_ES</code>. An empty alternate list clears the site’s.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">x_handle</code></td>
+      <td>Site</td>
+      <td>The site’s account on X, for <code class="language-plaintext highlighter-rouge">twitter:site</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">author.x_handle</code></td>
+      <td>Site or page</td>
+      <td>The author’s account on X, for <code class="language-plaintext highlighter-rouge">twitter:creator</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The X Card is <code class="language-plaintext highlighter-rouge">summary_large_image</code> with an image and <code class="language-plaintext highlighter-rouge">summary</code> without one.</p>
+
+<h2 id="search-engines" aria-label="Search engines">Search engines<a href="#search-engines" class="chulapa-heading-anchor" title="Permalink to Search engines"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search engines</span></a></h2>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">robots</code></td>
+      <td>Adds <code class="language-plaintext highlighter-rouge">&lt;meta name="robots"&gt;</code>, such as <code class="language-plaintext highlighter-rouge">noindex</code>. <code class="language-plaintext highlighter-rouge">noindex</code> also keeps the page out of the site search, and <code class="language-plaintext highlighter-rouge">noindex</code> or <code class="language-plaintext highlighter-rouge">none</code> leaves out its JSON-LD.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sitemap</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code> keeps the page out of <code class="language-plaintext highlighter-rouge">sitemap.xml</code> and <code class="language-plaintext highlighter-rouge">sitemap.txt</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>With <a href="configuration#plugins">jekyll-sitemap</a>, the site has a
+<code class="language-plaintext highlighter-rouge">sitemap.xml</code>. The theme also writes <code class="language-plaintext highlighter-rouge">sitemap.txt</code>, one absolute URL per
+line, using each page’s <code class="language-plaintext highlighter-rouge">canonical_url</code>. For a republished copy with a
+canonical address elsewhere, set <code class="language-plaintext highlighter-rouge">sitemap: false</code>.</p>
+
+<h2 id="feeds" aria-label="Feeds">Feeds<a href="#feeds" class="chulapa-heading-anchor" title="Permalink to Feeds"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Feeds</span></a></h2>
+
+<p>The theme publishes the same entries in three formats, linked from every
+page’s <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Address</th>
+      <th>Format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/atom.xml</code></td>
+      <td>Atom, with reading times.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/rss.xml</code></td>
+      <td>RSS 2.0, with reading times, the excerpt and the full article.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/feed.json</code></td>
+      <td>JSON Feed 1.1, with the full article.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p><code class="language-plaintext highlighter-rouge">/subscribe/</code> shows the three links and the latest entries, for readers
+who do not know which to choose. Link it from the
+<a href="navbar-and-footer">navbar or footer</a>.</p>
+
+<p>Feeds list posts and collection documents with <code class="language-plaintext highlighter-rouge">include_on_feed: true</code> and
+a date, newest first. Add the key to every post with a front matter
+default:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+      <span class="na">type</span><span class="pi">:</span> <span class="s">posts</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">include_on_feed</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+
+<p>A collection document needs <code class="language-plaintext highlighter-rouge">output: true</code> in its collection and an
+explicit <code class="language-plaintext highlighter-rouge">date</code>. Without one, it joins the feeds only with
+<code class="language-plaintext highlighter-rouge">last_modified_at</code>, which becomes its feed date. Each entry names its
+document’s <code class="language-plaintext highlighter-rouge">author</code>, or the site author. The feed title is the site
+<code class="language-plaintext highlighter-rouge">title</code>, its description the site <code class="language-plaintext highlighter-rouge">description</code>, and its icon
+<code class="language-plaintext highlighter-rouge">navbar.brand.img</code>.</p>
+
+<h2 id="structured-data" aria-label="Structured data">Structured data<a href="#structured-data" class="chulapa-heading-anchor" title="Permalink to Structured data"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Structured data</span></a></h2>
+
+<p>Each page has one Schema.org JSON-LD graph in <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>:</p>
+
+<ul>
+  <li>Every page is a <code class="language-plaintext highlighter-rouge">WebPage</code>. The home page adds the <code class="language-plaintext highlighter-rouge">WebSite</code>.</li>
+  <li>Posts add a <code class="language-plaintext highlighter-rouge">BlogPosting</code> with their author, dates, image, <code class="language-plaintext highlighter-rouge">tags</code> as
+<code class="language-plaintext highlighter-rouge">keywords</code> and <code class="language-plaintext highlighter-rouge">categories</code> as <code class="language-plaintext highlighter-rouge">articleSection</code>.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">archive</code>, <code class="language-plaintext highlighter-rouge">indexcategory</code>, <code class="language-plaintext highlighter-rouge">cloudtag</code> and <code class="language-plaintext highlighter-rouge">cloudcategory</code> layouts
+are a <code class="language-plaintext highlighter-rouge">CollectionPage</code> with an <code class="language-plaintext highlighter-rouge">ItemList</code> of the listed documents.</li>
+  <li>A page in a <a href="front-matter#series">series</a> adds a <code class="language-plaintext highlighter-rouge">CreativeWorkSeries</code> with
+its chapters, for series with at least two.</li>
+  <li>A <code class="language-plaintext highlighter-rouge">BreadcrumbList</code> follows <code class="language-plaintext highlighter-rouge">breadcrumb_list</code>, or goes from the home page
+to the page. It is written even when the breadcrumb is hidden.</li>
+</ul>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Scope</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">schema_image</code></td>
+      <td>Page</td>
+      <td>Image URL, or list of URLs, for the post. Falls back to the sharing image.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">author</code></td>
+      <td>Site or page</td>
+      <td>The post author. HTTP(S) profile <code class="language-plaintext highlighter-rouge">links</code> become <code class="language-plaintext highlighter-rouge">sameAs</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">last_modified_at</code></td>
+      <td>Page</td>
+      <td>The post’s <code class="language-plaintext highlighter-rouge">dateModified</code>. <code class="language-plaintext highlighter-rouge">datePublished</code> is the post date.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">publisher</code></td>
+      <td>Site</td>
+      <td>The publisher, with <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">logo</code>, or <code class="language-plaintext highlighter-rouge">image</code> for a person. Set <code class="language-plaintext highlighter-rouge">type: Person</code> for an individual; the default is <code class="language-plaintext highlighter-rouge">Organization</code>. Without it, the site author and home page stand in.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Each entity has a stable <code class="language-plaintext highlighter-rouge">@id</code>: the canonical URL for the page, plus a
+fragment for its parts, such as <code class="language-plaintext highlighter-rouge">#article</code>, <code class="language-plaintext highlighter-rouge">#breadcrumb</code> and
+<code class="language-plaintext highlighter-rouge">#primaryimage</code>. Site-wide entities hang off the home URL: <code class="language-plaintext highlighter-rouge">#website</code>,
+<code class="language-plaintext highlighter-rouge">#publisher</code> and <code class="language-plaintext highlighter-rouge">#author</code>.</p>
+
+<h3 id="videos" aria-label="Videos">Videos<a href="#videos" class="chulapa-heading-anchor" title="Permalink to Videos"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Videos</span></a></h3>
+
+<p><a href="includes#video-and-audio">Video players</a> are marked as a <code class="language-plaintext highlighter-rouge">VideoObject</code>.
+They also get JSON-LD with a <code class="language-plaintext highlighter-rouge">name</code>, an ISO 8601 <code class="language-plaintext highlighter-rouge">upload_date</code> and a
+<code class="language-plaintext highlighter-rouge">thumbnail_url</code>. YouTube supplies its thumbnail when none is set.
+<code class="language-plaintext highlighter-rouge">description</code> and <code class="language-plaintext highlighter-rouge">duration</code>, such as <code class="language-plaintext highlighter-rouge">PT3M</code>, are optional.</p>
+
+<h3 id="check-the-graph" aria-label="Check the graph">Check the graph<a href="#check-the-graph" class="chulapa-heading-anchor" title="Permalink to Check the graph"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Check the graph</span></a></h3>
+
+<p>Use the <a href="https://validator.schema.org/">Schema Markup Validator</a> for the
+whole graph, and Google’s <a href="https://search.google.com/test/rich-results">Rich Results Test</a>
+for the results Google supports. Google’s
+<a href="https://developers.google.com/search/docs/appearance/site-names">site names</a>
+apply to domains and subdomains, not to a path such as <code class="language-plaintext highlighter-rouge">/my-blog/</code>.</p>
+
+<h2 id="microformats" aria-label="Microformats">Microformats<a href="#microformats" class="chulapa-heading-anchor" title="Permalink to Microformats"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Microformats</span></a></h2>
+
+<p>Pages carry <a href="https://microformats.org/wiki/microformats2">Microformats2</a>
+classes for IndieWeb readers. A <code class="language-plaintext highlighter-rouge">default</code> or <code class="language-plaintext highlighter-rouge">landingpage</code> page is an
+<code class="language-plaintext highlighter-rouge">h-entry</code>, with its title, address, content, dates, photo and author. The
+listing layouts are an <code class="language-plaintext highlighter-rouge">h-feed</code> of <code class="language-plaintext highlighter-rouge">h-entry</code> items, each with its own
+author. Author cards are <code class="language-plaintext highlighter-rouge">h-card</code>s.</p>
+
+<p>The home page links <code class="language-plaintext highlighter-rouge">author.url</code> and <code class="language-plaintext highlighter-rouge">author.links</code> with <code class="language-plaintext highlighter-rouge">rel="me"</code>. To
+receive Webmentions, add your endpoint’s <code class="language-plaintext highlighter-rouge">&lt;link&gt;</code> to
+<code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code>. A custom list layout can set
+<code class="language-plaintext highlighter-rouge">chulapa_microformats_feed: true</code> to become an <code class="language-plaintext highlighter-rouge">h-feed</code>.</p>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#page-metadata" class="nav-link">Page metadata</a></li><li class="nav-item d-block"><a href="#sharing-metadata" class="nav-link">Sharing metadata</a></li><li class="nav-item d-block"><a href="#search-engines" class="nav-link">Search engines</a></li><li class="nav-item d-block"><a href="#feeds" class="nav-link">Feeds</a></li><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#videos" class="nav-link">Videos</a></li><li class="nav-item d-block"><a href="#check-the-graph" class="nav-link">Check the graph</a></li></ul></li><li class="nav-item d-block"><a href="#microformats" class="nav-link">Microformats</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>

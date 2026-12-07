@@ -12,8 +12,8 @@
     <title>Theming and skins · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/theming">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/theming">
-    <meta name="description" content="chulapa2 uses the CDN distribution of Bootstrap 6.0.0-alpha.2. Token names and scopes in this document refer to that release. Use the distributed CSS as the final reference when the live Bootstrap 6 documentation describes a newer alpha. Pinned Bootstrap CSS · CSS variables · Theme">
-    <meta property="og:description" content="chulapa2 uses the CDN distribution of Bootstrap 6.0.0-alpha.2. Token names and scopes in this document refer to that release. Use the distributed CSS as the final reference when the live Bootstrap 6 documentation describes a newer alpha. Pinned Bootstrap CSS · CSS variables · Theme">
+    <meta name="description" content="chulapa2 styles pages with Bootstrap 6.0.0-alpha.2, loaded from its CDN. Colors, fonts, borders and spacing are CSS custom properties, or tokens, that a skin, the Auto Themer and your settings can change. Token names on this page refer to that release. Bootstrap CSS · CSS variables · Theme">
+    <meta property="og:description" content="chulapa2 styles pages with Bootstrap 6.0.0-alpha.2, loaded from its CDN. Colors, fonts, borders and spacing are CSS custom properties, or tokens, that a skin, the Auto Themer and your settings can change. Token names on this page refer to that release. Bootstrap CSS · CSS variables · Theme">
     <meta property="og:title" content="Theming and skins · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Theming and skins",
-            "description": "chulapa2 uses the CDN distribution of Bootstrap 6.0.0-alpha.2. Token names and scopes in this document refer to that release. Use the distributed CSS as the final reference when the live Bootstrap 6 documentation describes a newer alpha. Pinned Bootstrap CSS · CSS variables · Theme",
+            "description": "chulapa2 styles pages with Bootstrap 6.0.0-alpha.2, loaded from its CDN. Colors, fonts, borders and spacing are CSS custom properties, or tokens, that a skin, the Auto Themer and your settings can change. Token names on this page refer to that release. Bootstrap CSS · CSS variables · Theme",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/theming#breadcrumb" }
           },
           {
@@ -64,7 +64,10 @@
             "name": "Reference",
             "hasPart": [
               { "@id": "https://dieghernan.github.io/chulapa2/docs/configuration" },
-              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" }
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/front-matter" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/includes" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" }
             ]
           }
         ]
@@ -127,9 +130,6 @@
                     <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
                     <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
                   </div>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
                 </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
@@ -213,12 +213,12 @@
 <div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Reference</p>
-    <p class="mb-0">Page 2 of 2</p>
+    <p class="mb-0">Page 3 of 5</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="2" max="2" aria-label="Reference progress, Page 2 of 2">2 of 2</progress>
+      <progress class="chulapa-series-progress" value="3" max="5" aria-label="Reference progress, Page 3 of 5">3 of 5</progress>
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/configuration" title="Configuration"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Configuration</span></a>
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/front-matter" title="Front matter and layouts"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Front matter and layouts</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/includes" title="Public includes">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Public includes</span></a>
       </nav>
     </div>
     <details class="chulapa-series-index mt-2">
@@ -226,148 +226,26 @@
       <nav aria-label="Reference">
         <ol class="mb-0 ps-6">
         <li><a class="chulapa-series-item" href="/chulapa2/docs/configuration">Configuration</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
         <li><span class="chulapa-series-item fw-bold" aria-current="page">Theming and skins <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/includes">Public includes</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
         </ol>
       </nav>
     </details>
   </div>
 </div>
 <!-- /chulapa-search-skip -->
-<p><span class="chulapa">chulapa2</span> uses the CDN distribution of Bootstrap <strong>6.0.0-alpha.2</strong>. Token
-names and scopes in this document refer to that release. Use the distributed
-CSS as the final reference when the live Bootstrap 6 documentation describes
-a newer alpha. <a href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css">Pinned Bootstrap CSS</a> · <a href="https://getbootstrap.com/docs/6.0/getting-started/css-variables/">CSS variables</a> · <a href="https://getbootstrap.com/docs/6.0/customize/theme/">Theme</a></p>
-
-<h2 id="customization-inventory" aria-label="Customization inventory">Customization inventory<a href="#customization-inventory" class="chulapa-heading-anchor" title="Permalink to Customization inventory"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Customization inventory</span></a></h2>
-
-<p>Chulapa accepted arbitrary Sass variable names through each mode’s <code class="language-plaintext highlighter-rouge">vars</code>
-mapping. It imported the selected skin, assigned the configured variables,
-applied the optional generator with Sass defaults, and compiled Bootstrap
-and Chulapa’s own stylesheet. Its generator tinted grays, white and black,
-mixed status colors from the primary, and set a few defaults for code,
-carousel controls and contrast. Typography, dimensions and most component
-settings were explicit Sass overrides. <a href="https://github.com/dieghernan/chulapa/blob/main/assets/css/main.scss">Chulapa build</a> · <a href="https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/_autothemer.scss">Chulapa Auto Themer</a> · <a href="https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/_variables.scss">Chulapa component defaults</a></p>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Capability in chulapa</th>
-      <th>Bootstrap 6 in <span class="chulapa">chulapa2</span></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Primary, secondary and status palettes</td>
-      <td>Auto Themer derives the primary, secondary, success, warning, danger and info families from the primary input. Set a different semantic base or override a single role such as <code class="language-plaintext highlighter-rouge">success-bg</code>.</td>
-    </tr>
-    <tr>
-      <td>Page background, text, muted text and surfaces</td>
-      <td>Auto Themer tints <code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code> and <code class="language-plaintext highlighter-rouge">bg-1</code> through <code class="language-plaintext highlighter-rouge">bg-4</code>. Set those tokens or <code class="language-plaintext highlighter-rouge">fg-3</code> to customize them directly. Skin defaults can define their own surfaces.</td>
-    </tr>
-    <tr>
-      <td>Body, monospace and heading typography</td>
-      <td>Set <code class="language-plaintext highlighter-rouge">body-font-family</code>, <code class="language-plaintext highlighter-rouge">body-font-size</code>, <code class="language-plaintext highlighter-rouge">body-font-weight</code>, <code class="language-plaintext highlighter-rouge">body-line-height</code>, <code class="language-plaintext highlighter-rouge">font-mono</code>, <code class="language-plaintext highlighter-rouge">heading-font-family</code>, <code class="language-plaintext highlighter-rouge">heading-font-weight</code> and <code class="language-plaintext highlighter-rouge">heading-line-height</code>. A helper or component that declares its own local font token takes precedence over an inherited value.</td>
-    </tr>
-    <tr>
-      <td>Border color, width, style and corner radius</td>
-      <td>Set <code class="language-plaintext highlighter-rouge">border-color</code>, <code class="language-plaintext highlighter-rouge">border-width</code>, <code class="language-plaintext highlighter-rouge">border-style</code> and radius scale tokens such as <code class="language-plaintext highlighter-rouge">radius-5</code>. Use the component’s own token if it defines its border or radius locally. A hardcoded CSS property needs custom CSS.</td>
-    </tr>
-    <tr>
-      <td>Shadows, spacing and sizing</td>
-      <td>Set <code class="language-plaintext highlighter-rouge">shadow-strength</code>, <code class="language-plaintext highlighter-rouge">box-shadow-inset</code>, <code class="language-plaintext highlighter-rouge">spacer</code>, size tokens or local component values. Some Bootstrap utilities have values compiled into the distribution. Changing a token updates its consumers only.</td>
-    </tr>
-    <tr>
-      <td>Link color, hover, decoration and focus</td>
-      <td>Set <code class="language-plaintext highlighter-rouge">link-color</code>, <code class="language-plaintext highlighter-rouge">link-hover-color</code>, <code class="language-plaintext highlighter-rouge">link-decoration</code> and <code class="language-plaintext highlighter-rouge">focus-ring-width</code>. Use <code class="language-plaintext highlighter-rouge">primary-focus-ring</code> for primary-themed buttons, which read the semantic focus color. A configured link color also applies on hover unless a separate hover value is supplied.</td>
-    </tr>
-    <tr>
-      <td>Forms, input sizes and interaction states</td>
-      <td>Use shared inputs such as <code class="language-plaintext highlighter-rouge">btn-input-padding-x</code> and <code class="language-plaintext highlighter-rouge">control-checked-bg</code>, or scope local tokens such as <code class="language-plaintext highlighter-rouge">control-border-color</code> to <code class="language-plaintext highlighter-rouge">.form-control</code>. Bootstrap owns keyboard behavior and interaction selectors.</td>
-    </tr>
-    <tr>
-      <td>Navigation, footer, hero, quotes, pagination and TOC</td>
-      <td>Use native component tokens where they match. Existing skin rules cover navigation, footer and quotes. The footer defaults to the navbar background and derives foregrounds from its own surface. Legacy hero, pagination and TOC styles need their own migration.</td>
-    </tr>
-    <tr>
-      <td>Code color, highlighted blocks and third-party integrations</td>
-      <td>Set <code class="language-plaintext highlighter-rouge">code-color</code> and <code class="language-plaintext highlighter-rouge">font-mono</code> for Bootstrap code styles. Choose a <a href="#syntax-highlighting-palettes">highlighting palette</a> using each mode’s <code class="language-plaintext highlighter-rouge">highlight</code> field. Plugin-specific styling and Sass expressions require separate work or downstream CSS.</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h2 id="token-dependencies-and-scope" aria-label="Token dependencies and scope">Token dependencies and scope<a href="#token-dependencies-and-scope" class="chulapa-heading-anchor" title="Permalink to Token dependencies and scope"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Token dependencies and scope</span></a></h2>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Class</th>
-      <th>Examples and dependency</th>
-      <th>Declaration scope</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Primitive</td>
-      <td><code class="language-plaintext highlighter-rouge">blue-500</code>, <code class="language-plaintext highlighter-rouge">spacer</code>, <code class="language-plaintext highlighter-rouge">radius-5</code>, font-size and weight scales feed one or more roles.</td>
-      <td>Bootstrap root. Override an individual primitive when its full set of consumers should change.</td>
-    </tr>
-    <tr>
-      <td>Semantic</td>
-      <td><code class="language-plaintext highlighter-rouge">primary-base</code>, <code class="language-plaintext highlighter-rouge">success-base</code>, <code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code> and <code class="language-plaintext highlighter-rouge">link-color</code> describe purpose. Bootstrap’s <code class="language-plaintext highlighter-rouge">primary-bg</code> and <code class="language-plaintext highlighter-rouge">primary-base</code> both point to <code class="language-plaintext highlighter-rouge">blue-500</code> by default.</td>
-      <td>Root for the selected site mode. Changing one semantic base does not automatically update its sibling roles.</td>
-    </tr>
-    <tr>
-      <td>Derived</td>
-      <td>Auto Themer writes <code class="language-plaintext highlighter-rouge">primary-bg</code>, <code class="language-plaintext highlighter-rouge">primary-fg</code>, <code class="language-plaintext highlighter-rouge">primary-border</code> and related roles as expressions of the base and background. Native aliases such as <code class="language-plaintext highlighter-rouge">focus-ring-color → primary-focus-ring</code> and <code class="language-plaintext highlighter-rouge">control-checked-border-color → control-checked-bg</code> still resolve on the root.</td>
-      <td>On the same root as the inputs.</td>
-    </tr>
-    <tr>
-      <td>Contextual and local</td>
-      <td><code class="language-plaintext highlighter-rouge">.theme-primary</code> assigns local <code class="language-plaintext highlighter-rouge">theme-bg</code> and <code class="language-plaintext highlighter-rouge">theme-contrast</code>. <code class="language-plaintext highlighter-rouge">.btn-solid</code> reads them via <code class="language-plaintext highlighter-rouge">btn-bg</code> and <code class="language-plaintext highlighter-rouge">btn-color</code>. <code class="language-plaintext highlighter-rouge">.form-control</code> declares <code class="language-plaintext highlighter-rouge">control-padding-x</code> from root <code class="language-plaintext highlighter-rouge">btn-input-padding-x</code>.</td>
-      <td>On the helper or component itself. Local declarations beat inherited values.</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<pre><code class="language-mermaid">flowchart LR
-    A["Root semantic base"] --&gt; B["Generated root background and foreground roles"]
-    B --&gt; C["Theme helper on the element"]
-    C --&gt; D["Local button tokens"]
-    E["Root input spacing and border tokens"] --&gt; F["Local form-control tokens"]
-    D --&gt; G["Computed component styles"]
-    F --&gt; G
-</code></pre>
-
-<h2 id="precedence-and-inheritance" aria-label="Precedence and inheritance">Precedence and inheritance<a href="#precedence-and-inheritance" class="chulapa-heading-anchor" title="Permalink to Precedence and inheritance"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Precedence and inheritance</span></a></h2>
-
-<p>The CSS cascade applies these stages in order.</p>
-
-<ol>
-  <li>Bootstrap defaults.</li>
-  <li>Generated palette and surface defaults, when enabled.</li>
-  <li>Selected skin declarations.</li>
-  <li>Configured semantic base tokens, such as <code class="language-plaintext highlighter-rouge">primary-base</code>.</li>
-  <li>Explicit root and component token overrides.</li>
-  <li>Downstream CSS loaded afterward.</li>
-</ol>
-
-<p>Bootstrap alpha.2 declares its root defaults outside a cascade layer. Putting
-<span class="chulapa">chulapa2</span> root overrides in a named layer would make them lose to those
-defaults. Instead, the four <span class="chulapa">chulapa2</span> stages emit separate unlayered rules in
-source order. The existing explicit-mode and system-preference conditions
-match the same elements as before. <code class="language-plaintext highlighter-rouge">:where()</code> keeps the rules at <code class="language-plaintext highlighter-rouge">:root</code>
-specificity so a later unlayered <code class="language-plaintext highlighter-rouge">:root</code> or component class can override them
-without increased specificity. CSS performs the actual cascade and value
-resolution. Liquid validates and emits declarations.</p>
-
-<p>A custom property that contains <code class="language-plaintext highlighter-rouge">var()</code> resolves references on the element
-where it is declared. Changing a base on <code class="language-plaintext highlighter-rouge">:root</code> updates related root-level
-expressions. Changing that base on a descendant leaves the inherited derived
-values computed on <code class="language-plaintext highlighter-rouge">:root</code>. To change a single component, override its local
-token or redeclare the derived token on the same element as the local base.
-Use a component class under <code class="language-plaintext highlighter-rouge">vars</code> for that scope.</p>
+<p><span class="chulapa">chulapa2</span> styles pages with Bootstrap
+<strong>6.0.0-alpha.2</strong>, loaded from its CDN. Colors, fonts, borders and spacing
+are CSS custom properties, or tokens, that a skin, the Auto Themer and your
+settings can change. Token names on this page refer to that release.
+<a href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css">Bootstrap CSS</a> · <a href="https://getbootstrap.com/docs/6.0/getting-started/css-variables/">CSS variables</a> · <a href="https://getbootstrap.com/docs/6.0/customize/theme/">Theme</a></p>
 
 <h2 id="skin-settings" aria-label="Skin settings">Skin settings<a href="#skin-settings" class="chulapa-heading-anchor" title="Permalink to Skin settings"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Skin settings</span></a></h2>
+
+<p>Set these under <code class="language-plaintext highlighter-rouge">chulapa-skin</code>, for the main appearance, and
+<code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code>, for the alternate one.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -379,48 +257,84 @@ Use a component class under <code class="language-plaintext highlighter-rouge">v
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">skin</code></td>
-      <td>Selects <code class="language-plaintext highlighter-rouge">auto</code> or a <a href="#bundled-skins">bundled skin</a>. An omitted or unknown name adds no skin declarations.</td>
+      <td>A <a href="#bundled-skins">bundled skin</a>, or <code class="language-plaintext highlighter-rouge">auto</code> for a palette generated from <code class="language-plaintext highlighter-rouge">primary-base</code>. An unknown name adds no skin.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">autothemer</code></td>
-      <td>Generates a palette for the mode. <code class="language-plaintext highlighter-rouge">skin: auto</code> also enables generation.</td>
+      <td><code class="language-plaintext highlighter-rouge">true</code> generates a palette from <code class="language-plaintext highlighter-rouge">primary-base</code>. See <a href="#auto-themer">How the Auto Themer works</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">vars</code></td>
-      <td>Applies explicit Bootstrap or custom CSS tokens, with optional component classes.</td>
+      <td><a href="#configure-tokens">Tokens</a> that override the skin and the generated palette.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">highlight</code></td>
-      <td>Selects a <a href="#syntax-highlighting-palettes">syntax highlighting palette</a>. The alternate appearance inherits the main palette when its value is omitted or unsupported.</td>
+      <td>A <a href="#syntax-highlighting-palettes">code highlighting palette</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">use-dual-mode</code></td>
-      <td>Goes under <code class="language-plaintext highlighter-rouge">chulapa-skin</code> and enables the other appearance. A separate dark configuration takes precedence.</td>
+      <td>Only under <code class="language-plaintext highlighter-rouge">chulapa-skin</code>. <code class="language-plaintext highlighter-rouge">true</code> adds an alternate appearance and the color mode selector.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>The color mode selector appears when the site has an alternate appearance:
-<code class="language-plaintext highlighter-rouge">use-dual-mode: true</code> or a <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code> configuration. Without
-either, the site uses a single appearance and loads no selector or script.
-The top-level <code class="language-plaintext highlighter-rouge">googlefonts</code> list loads fonts available to either mode.</p>
+<p>The selector appears with <code class="language-plaintext highlighter-rouge">use-dual-mode: true</code> or a <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code>
+section, which takes precedence. Without either, the site has one
+appearance and loads no selector script. <a href="choose-a-skin">Choose a skin</a>
+walks through the options.</p>
 
-<h3 id="syntax-highlighting-palettes" aria-label="Syntax highlighting palettes">Syntax highlighting palettes<a href="#syntax-highlighting-palettes" class="chulapa-heading-anchor" title="Permalink to Syntax highlighting palettes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Syntax highlighting palettes</span></a></h3>
+<h2 id="what-you-can-customize" aria-label="What you can customize">What you can customize<a href="#what-you-can-customize" class="chulapa-heading-anchor" title="Permalink to What you can customize"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What you can customize</span></a></h2>
 
-<p>Use the same <code class="language-plaintext highlighter-rouge">highlight</code> identifiers as in Chulapa. Names are case-insensitive.
-An omitted or unsupported main value uses <code class="language-plaintext highlighter-rouge">theme</code>. The alternate appearance
-inherits the main highlighter when its value is omitted or unsupported. The
-site compiles only the selected palettes into <code class="language-plaintext highlighter-rouge">assets/css/main.css</code>.</p>
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>To change</th>
+      <th>Set these tokens in <code class="language-plaintext highlighter-rouge">vars</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Theme colors</td>
+      <td><code class="language-plaintext highlighter-rouge">primary-base</code>, <code class="language-plaintext highlighter-rouge">secondary-base</code>, <code class="language-plaintext highlighter-rouge">success-base</code>, <code class="language-plaintext highlighter-rouge">warning-base</code>, <code class="language-plaintext highlighter-rouge">danger-base</code> and <code class="language-plaintext highlighter-rouge">info-base</code>. With the Auto Themer, <code class="language-plaintext highlighter-rouge">primary-base</code> alone derives the others. Override one role, such as <code class="language-plaintext highlighter-rouge">success-bg</code>, to change only it.</td>
+    </tr>
+    <tr>
+      <td>Page and surfaces</td>
+      <td><code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code>, <code class="language-plaintext highlighter-rouge">fg-3</code> for muted text, and <code class="language-plaintext highlighter-rouge">bg-1</code> to <code class="language-plaintext highlighter-rouge">bg-4</code> for surfaces.</td>
+    </tr>
+    <tr>
+      <td>Text</td>
+      <td><code class="language-plaintext highlighter-rouge">body-font-family</code>, <code class="language-plaintext highlighter-rouge">body-font-size</code>, <code class="language-plaintext highlighter-rouge">body-font-weight</code>, <code class="language-plaintext highlighter-rouge">body-line-height</code>, <code class="language-plaintext highlighter-rouge">font-mono</code>, <code class="language-plaintext highlighter-rouge">heading-font-family</code>, <code class="language-plaintext highlighter-rouge">heading-font-weight</code>, <code class="language-plaintext highlighter-rouge">heading-line-height</code> and <code class="language-plaintext highlighter-rouge">heading-color</code>.</td>
+    </tr>
+    <tr>
+      <td>Links</td>
+      <td><code class="language-plaintext highlighter-rouge">link-color</code>, <code class="language-plaintext highlighter-rouge">link-hover-color</code> and <code class="language-plaintext highlighter-rouge">link-decoration</code>. A link color without a hover color also applies on hover.</td>
+    </tr>
+    <tr>
+      <td>Borders and corners</td>
+      <td><code class="language-plaintext highlighter-rouge">border-color</code>, <code class="language-plaintext highlighter-rouge">border-width</code>, <code class="language-plaintext highlighter-rouge">border-style</code> and the <code class="language-plaintext highlighter-rouge">radius-*</code> scale.</td>
+    </tr>
+    <tr>
+      <td>Shadows and spacing</td>
+      <td><code class="language-plaintext highlighter-rouge">shadow-strength</code>, <code class="language-plaintext highlighter-rouge">box-shadow-inset</code>, <code class="language-plaintext highlighter-rouge">spacer</code> and the size tokens.</td>
+    </tr>
+    <tr>
+      <td>Focus and forms</td>
+      <td><code class="language-plaintext highlighter-rouge">focus-ring-width</code>, <code class="language-plaintext highlighter-rouge">primary-focus-ring</code>, <code class="language-plaintext highlighter-rouge">btn-input-padding-x</code> and <code class="language-plaintext highlighter-rouge">control-checked-bg</code>, or local tokens such as <code class="language-plaintext highlighter-rouge">control-border-color</code> on <code class="language-plaintext highlighter-rouge">.form-control</code>.</td>
+    </tr>
+    <tr>
+      <td>Code</td>
+      <td><code class="language-plaintext highlighter-rouge">code-color</code> and <code class="language-plaintext highlighter-rouge">font-mono</code>, and a <a href="#syntax-highlighting-palettes">highlighting palette</a>.</td>
+    </tr>
+    <tr>
+      <td>Navbar, footer, hero and landing page</td>
+      <td>The <a href="#component-properties">component properties</a>.</td>
+    </tr>
+  </tbody>
+</table></div>
 
-<p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/_includes/highlight/catalog.html">palette catalog</a> lists all 71 Chulapa names,
-including <code class="language-plaintext highlighter-rouge">dracula</code>, <code class="language-plaintext highlighter-rouge">gruvbox.dark</code>, <code class="language-plaintext highlighter-rouge">nord.darker</code>, <code class="language-plaintext highlighter-rouge">solarized.light</code>, and
-<code class="language-plaintext highlighter-rouge">stackoverflow.dark</code>. Some palettes use their original token colors and can
-have lower contrast than the adaptive palette. Set <code class="language-plaintext highlighter-rouge">highlight: default</code> to
-select Chulapa’s classic default palette.</p>
-
-<p>The <code class="language-plaintext highlighter-rouge">theme</code> palette uses the active skin’s colors for code blocks. It follows
-light and dark mode and uses colors from Auto Themer when enabled. If you
-override theme colors, check code contrast in both modes.</p>
+<p>A token that a component declares itself, such as a button’s radius,
+changes only when set on that component. Some Bootstrap utilities have
+fixed values and need custom CSS.</p>
 
 <h2 id="configure-tokens" aria-label="Configure tokens">Configure tokens<a href="#configure-tokens" class="chulapa-heading-anchor" title="Permalink to Configure tokens"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Configure tokens</span></a></h2>
 
@@ -446,163 +360,219 @@ override theme colors, check code contrast in both modes.</p>
     <span class="na">primary-bg</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#234063"</span>
 </code></pre></div></div>
 
-<p>A bare name adds <code class="language-plaintext highlighter-rouge">--bs-</code>. A name already starting with <code class="language-plaintext highlighter-rouge">--</code> is emitted as
-written. Use CSS strings and numbers, including font stacks, lengths,
-<code class="language-plaintext highlighter-rouge">calc()</code>, <code class="language-plaintext highlighter-rouge">var()</code> and modern color functions. Quote hexadecimal colors in
-YAML. The serializer ignores invalid identifiers, non-scalar values,
-multi-line strings, unmatched delimiters and syntax that can escape a
-declaration. The browser validates the value against the property that uses
-it. Scopes support one class name. Use downstream CSS for arbitrary
-selectors, pseudo-classes or declarations that need CSS escapes.</p>
+<ul>
+  <li>A bare name, such as <code class="language-plaintext highlighter-rouge">primary-base</code>, adds the <code class="language-plaintext highlighter-rouge">--bs-</code> prefix. A name
+starting with <code class="language-plaintext highlighter-rouge">--</code> is written as it is.</li>
+  <li>Values are CSS: colors in any notation, font stacks, lengths, <code class="language-plaintext highlighter-rouge">calc()</code>,
+<code class="language-plaintext highlighter-rouge">var()</code> and <code class="language-plaintext highlighter-rouge">light-dark()</code>. Quote hexadecimal colors in YAML.</li>
+  <li>A key that is a class name, such as <code class="language-plaintext highlighter-rouge">".form-control"</code>, sets its tokens on
+that component only. Use custom CSS for other selectors.</li>
+  <li><code class="language-plaintext highlighter-rouge">enable-rounded: false</code> sets every <code class="language-plaintext highlighter-rouge">radius-*</code> token to <code class="language-plaintext highlighter-rouge">0</code>.</li>
+  <li>A fully prefixed name wins over its bare equivalent.</li>
+</ul>
 
-<p>Prefer the Bootstrap name. The migration aliases include legacy semantic
-colors such as <code class="language-plaintext highlighter-rouge">primary → primary-base</code> and <code class="language-plaintext highlighter-rouge">success → success-base</code>, plus
-<code class="language-plaintext highlighter-rouge">body-bg → bg-body</code>, <code class="language-plaintext highlighter-rouge">body-color → fg-body</code>, <code class="language-plaintext highlighter-rouge">font-family-base →
-body-font-family</code>, <code class="language-plaintext highlighter-rouge">font-family-monospace → font-mono</code>, <code class="language-plaintext highlighter-rouge">headings-font-family →
-heading-font-family</code>, <code class="language-plaintext highlighter-rouge">headings-font-weight → heading-font-weight</code>,
-<code class="language-plaintext highlighter-rouge">headings-color → heading-color</code>, <code class="language-plaintext highlighter-rouge">font-size-base → body-font-size</code>,
-<code class="language-plaintext highlighter-rouge">line-height-base → body-line-height</code> and <code class="language-plaintext highlighter-rouge">text-muted → fg-3</code>. The color
-names <code class="language-plaintext highlighter-rouge">blue</code>, <code class="language-plaintext highlighter-rouge">indigo</code>, <code class="language-plaintext highlighter-rouge">purple</code>, <code class="language-plaintext highlighter-rouge">pink</code>, <code class="language-plaintext highlighter-rouge">red</code>, <code class="language-plaintext highlighter-rouge">orange</code>, <code class="language-plaintext highlighter-rouge">yellow</code>,
-<code class="language-plaintext highlighter-rouge">green</code>, <code class="language-plaintext highlighter-rouge">teal</code> and <code class="language-plaintext highlighter-rouge">cyan</code> set the 500 step of their scale, such as
-<code class="language-plaintext highlighter-rouge">green-500</code>. <code class="language-plaintext highlighter-rouge">enable-rounded: false</code> sets every <code class="language-plaintext highlighter-rouge">radius-*</code> token to <code class="language-plaintext highlighter-rouge">0</code>. A
-fully prefixed name wins over its bare equivalent, which wins over an alias.</p>
+<p>The theme skips invalid names, lists, multi-line strings and values that
+could break out of the declaration. The browser ignores a value that does
+not fit the property that uses it.</p>
 
-<p>chulapa’s navbar and footer options map to custom properties that the skins
-also set, so a configured value replaces the skin’s:</p>
+<h3 id="component-properties" aria-label="Component properties">Component properties<a href="#component-properties" class="chulapa-heading-anchor" title="Permalink to Component properties"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Component properties</span></a></h3>
+
+<p>These <span class="chulapa">chulapa2</span> properties style its own
+components. Set them in <code class="language-plaintext highlighter-rouge">vars</code> or in custom CSS. Skins set some of them.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>chulapa option</th>
-      <th><span class="chulapa">chulapa2</span> property</th>
+      <th>Property</th>
+      <th>Effect</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-bg-color</code></td>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-bg</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-fg</code></td>
+      <td>Navbar background and text.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-text-color</code></td>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-fg</code></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-hover-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-hover-bg-color</code></td>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-hover</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-hover-bg</code></td>
+      <td>Navbar link text and background on hover.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-active-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-disabled-color</code></td>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-active</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-disabled</code></td>
+      <td>Current and disabled navbar links.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-hover-color</code></td>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand-hover</code></td>
+      <td>Navbar brand, and on hover.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">footer-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">footer-chulapa-text-color</code></td>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-footer-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-color</code></td>
+      <td>Footer background and text. The footer defaults to the navbar background.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">footer-chulapa-link-color</code>, <code class="language-plaintext highlighter-rouge">footer-chulapa-hover-color</code></td>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-footer-link-color</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-link-hover-color</code></td>
+      <td>Footer links, and on hover.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-hero-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-hero-color</code></td>
+      <td>Hero and splash header background and text.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-landing-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-landing-color</code></td>
+      <td>Landing page background and text. Without them, the landing page takes the hero’s colors. Set both, so the text keeps its contrast.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>As in chulapa, the colors a site leaves out follow its backgrounds. A
-navbar or footer background sets the missing text, link, brand and state
-colors to black or white, whichever reads better on it. Without a skin, a
-<code class="language-plaintext highlighter-rouge">navbar-chulapa-*</code> option puts the navbar on the primary color, which was
-chulapa’s default. Hover backgrounds appear only in skins that use them.</p>
+<p>With only a navbar or footer background, the missing text, link and brand
+colors turn black or white, whichever reads better on it.</p>
 
-<p>Other Bootstrap 4 and chulapa Sass names build without effect:</p>
+<h2 id="load-fonts" aria-label="Load fonts">Load fonts<a href="#load-fonts" class="chulapa-heading-anchor" title="Permalink to Load fonts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Load fonts</span></a></h2>
+
+<p><code class="language-plaintext highlighter-rouge">google_fonts</code> loads Google Fonts stylesheets, each with a <code class="language-plaintext highlighter-rouge">url</code>. Then set
+the font tokens to use them:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">google_fonts</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">url</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://fonts.googleapis.com/css2?family=Raleway&amp;family=Rubik&amp;display=swap"</span>
+<span class="na">chulapa-skin</span><span class="pi">:</span>
+  <span class="na">vars</span><span class="pi">:</span>
+    <span class="na">body-font-family</span><span class="pi">:</span> <span class="s1">'</span><span class="s">"Rubik",</span><span class="nv"> </span><span class="s">system-ui,</span><span class="nv"> </span><span class="s">sans-serif'</span>
+    <span class="na">heading-font-family</span><span class="pi">:</span> <span class="s1">'</span><span class="s">"Raleway",</span><span class="nv"> </span><span class="s">sans-serif'</span>
+</code></pre></div></div>
+
+<p>Both appearances can use the loaded families. Bundled skins load their own
+fonts.</p>
+
+<h2 id="syntax-highlighting-palettes" aria-label="Syntax highlighting palettes">Syntax highlighting palettes<a href="#syntax-highlighting-palettes" class="chulapa-heading-anchor" title="Permalink to Syntax highlighting palettes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Syntax highlighting palettes</span></a></h2>
+
+<p><code class="language-plaintext highlighter-rouge">highlight</code> takes one of 71 palette names, case-insensitive. The
+<a href="https://github.com/dieghernan/chulapa2/blob/main/_includes/highlight/catalog.html">palette catalog</a>
+lists them, such as <code class="language-plaintext highlighter-rouge">github</code>, <code class="language-plaintext highlighter-rouge">github.dark</code>, <code class="language-plaintext highlighter-rouge">dracula</code>, <code class="language-plaintext highlighter-rouge">gruvbox.dark</code>,
+<code class="language-plaintext highlighter-rouge">nord.darker</code>, <code class="language-plaintext highlighter-rouge">solarized.light</code> and <code class="language-plaintext highlighter-rouge">stackoverflow.dark</code>.</p>
 
 <ul>
-  <li><code class="language-plaintext highlighter-rouge">blockquote-chulapa-*</code>, <code class="language-plaintext highlighter-rouge">thead-*</code>, <code class="language-plaintext highlighter-rouge">pre-*</code>, <code class="language-plaintext highlighter-rouge">pagination-*</code>,
-<code class="language-plaintext highlighter-rouge">footnote-*</code>, <code class="language-plaintext highlighter-rouge">indexcards-chulapa-*</code>, <code class="language-plaintext highlighter-rouge">chulapa-toc-bg</code>,
-<code class="language-plaintext highlighter-rouge">cactus-btn-text</code> and <code class="language-plaintext highlighter-rouge">landingpage-card-bg</code>. Style these components in
-site CSS through their <code class="language-plaintext highlighter-rouge">.chulapa-*</code> classes or the Bootstrap 6 tokens
-they use, such as <code class="language-plaintext highlighter-rouge">--bs-table-*</code>.</li>
-  <li><code class="language-plaintext highlighter-rouge">light</code> and <code class="language-plaintext highlighter-rouge">dark</code>. Bootstrap 6 has no such theme colors; set the
-surface and text tokens, such as <code class="language-plaintext highlighter-rouge">bg-1</code> and <code class="language-plaintext highlighter-rouge">fg-body</code>.</li>
-  <li><code class="language-plaintext highlighter-rouge">border-radius</code>. Set the <code class="language-plaintext highlighter-rouge">radius-*</code> tokens.</li>
-  <li><code class="language-plaintext highlighter-rouge">enable-responsive-font-sizes</code>. Bootstrap 6 sizes the headings.</li>
-  <li><code class="language-plaintext highlighter-rouge">navbar-chulapa-toggler-*</code> and <code class="language-plaintext highlighter-rouge">footer-chulapa-icon-*</code>. The toggler
-follows the navbar text color and the footer icons follow the footer
-link color.</li>
+  <li><code class="language-plaintext highlighter-rouge">theme</code>, the default, colors code with the skin’s palette and follows the
+color mode and the Auto Themer.</li>
+  <li><code class="language-plaintext highlighter-rouge">default</code> is Pygments’ default palette, on a light background.</li>
+  <li>The alternate appearance uses the main palette unless it sets its own.</li>
 </ul>
 
-<h2 id="load-font-families" aria-label="Load font families">Load font families<a href="#load-font-families" class="chulapa-heading-anchor" title="Permalink to Load font families"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Load font families</span></a></h2>
+<p>Only the selected palettes are compiled into <code class="language-plaintext highlighter-rouge">assets/css/main.css</code>. Some
+palettes keep their original colors and have lower contrast than <code class="language-plaintext highlighter-rouge">theme</code>.</p>
 
-<p>The top-level <code class="language-plaintext highlighter-rouge">googlefonts</code> option accepts the same list of <code class="language-plaintext highlighter-rouge">url</code> mappings
-as chulapa. It loads Google Fonts stylesheets in the page head. Use the
-mode’s font tokens to select which loaded families appear on the page.
-The bundled skins load their own default families when selected.
-<a href="https://dieghernan.github.io/chulapa/docs/24-change-fonts">Font configuration in chulapa</a></p>
+<h2 id="auto-themer" aria-label="Auto Themer">Auto Themer<a href="#auto-themer" class="chulapa-heading-anchor" title="Permalink to Auto Themer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Auto Themer</span></a></h2>
+
+<p>With <code class="language-plaintext highlighter-rouge">autothemer: true</code>, or <code class="language-plaintext highlighter-rouge">skin: auto</code>, the theme derives a palette from
+<code class="language-plaintext highlighter-rouge">primary-base</code>, or Bootstrap’s blue without one:</p>
+
+<ul>
+  <li>the primary roles: backgrounds, text, borders and focus rings;</li>
+  <li>secondary, success, warning, danger and info, blended with the primary;</li>
+  <li>the page background, text and surfaces, tinted with the primary;</li>
+  <li>link and checked-control colors with enough contrast on the page.</li>
+</ul>
+
+<p>It works in OKLCH, in the browser, so the palette follows the color mode. A
+named skin and your <code class="language-plaintext highlighter-rouge">vars</code> override any generated value.
+<a href="auto-themer">Generate a theme from your color</a> shows it step by step.</p>
 
 <h2 id="automatic-color-variants" aria-label="Automatic color variants">Automatic color variants<a href="#automatic-color-variants" class="chulapa-heading-anchor" title="Permalink to Automatic color variants"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Automatic color variants</span></a></h2>
 
-<p>With <code class="language-plaintext highlighter-rouge">use-dual-mode: true</code>, the automatic variant shares all configured
-<code class="language-plaintext highlighter-rouge">chulapa-skin.vars</code> except <code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code>, <code class="language-plaintext highlighter-rouge">link-color</code> and
-<code class="language-plaintext highlighter-rouge">link-hover-color</code>. The variant derives those from its own surface, unless
-the value contains the literal text <code class="language-plaintext highlighter-rouge">light-dark(</code> to cover both modes. The same rule covers
-their legacy aliases, fully prefixed names and tokens scoped to a component
-class. The variant also follows the primary configuration’s <code class="language-plaintext highlighter-rouge">autothemer</code>
-setting. Without a skin and with generation off, it uses Bootstrap’s own
-mode with the shared tokens.</p>
+<p>With <code class="language-plaintext highlighter-rouge">use-dual-mode: true</code> and no <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code>, the alternate
+appearance is:</p>
+
+<ul>
+  <li>the skin’s named counterpart, listed in <a href="#bundled-skins">bundled skins</a>;</li>
+  <li>otherwise, a variant generated from the skin. It keeps the skin’s fonts,
+shapes and primary color, and generates surfaces, text and links for the
+other mode.</li>
+</ul>
+
+<p>The variant shares every <code class="language-plaintext highlighter-rouge">chulapa-skin.vars</code> token except <code class="language-plaintext highlighter-rouge">bg-body</code>,
+<code class="language-plaintext highlighter-rouge">fg-body</code>, <code class="language-plaintext highlighter-rouge">link-color</code> and <code class="language-plaintext highlighter-rouge">link-hover-color</code>, which it derives from its
+own surface. To set one of those for both modes, use <code class="language-plaintext highlighter-rouge">light-dark()</code>:</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">skin</span><span class="pi">:</span> <span class="s">auto</span>
   <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span>
   <span class="na">vars</span><span class="pi">:</span>
     <span class="na">primary-base</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#285d70"</span>
-    <span class="na">bg-body</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#f7f3eb"</span>                 <span class="c1"># Light only</span>
-    <span class="na">body-font-size</span><span class="pi">:</span> <span class="s2">"</span><span class="s">18px"</span>
-    <span class="na">code-color</span><span class="pi">:</span> <span class="s2">"</span><span class="s">light-dark(#123456,</span><span class="nv"> </span><span class="s">#c9e2ff)"</span>
-    <span class="na">spacer-2</span><span class="pi">:</span> <span class="s2">"</span><span class="s">10px"</span>
-    <span class="na">btn-input-padding-x</span><span class="pi">:</span> <span class="s2">"</span><span class="s">calc(var(--bs-spacer-2)</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">2)"</span>
-    <span class="s2">"</span><span class="s">.btn-solid"</span><span class="err">:</span>
-      <span class="na">btn-border-radius</span><span class="pi">:</span> <span class="s2">"</span><span class="s">13px"</span>
+    <span class="na">bg-body</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#f7f3eb"</span>                          <span class="c1"># Light only</span>
+    <span class="na">code-color</span><span class="pi">:</span> <span class="s2">"</span><span class="s">light-dark(#123456,</span><span class="nv"> </span><span class="s">#c9e2ff)"</span>  <span class="c1"># Both modes</span>
 </code></pre></div></div>
 
-<p>Shared color overrides take precedence over generated colors in both modes.
-Check their contrast in each mode. Use <code class="language-plaintext highlighter-rouge">light-dark()</code> for a shared color
-token that needs a different value in each mode. Bootstrap, the alternate
-skin or the Auto Themer supply the alternate body foreground and background. An
-explicit <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code> defines an independent configuration and
-can set its own body colors.</p>
+<p>Shared colors override generated ones in both modes, so check their
+contrast in each. <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code> is an independent configuration:
+copy the <code class="language-plaintext highlighter-rouge">vars</code> it needs.</p>
 
-<p>A light skin without a matching dark skin retains its typography, geometry
-and primary color in the automatic dark variant. Chulapa2 generates its
-dark surfaces and adapts the default text and links. For example:</p>
+<p>The first visit shows the main skin, so a dark main skin starts dark.
+<code class="language-plaintext highlighter-rouge">data-bs-theme</code> on the page follows the active appearance, and Bootstrap’s
+rules for that mode apply. A generated variant can only be the alternate
+appearance.</p>
 
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
-  <span class="na">skin</span><span class="pi">:</span> <span class="s">focal</span>
-  <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span>
-</code></pre></div></div>
+<h2 id="precedence" aria-label="Precedence">Precedence<a href="#precedence" class="chulapa-heading-anchor" title="Permalink to Precedence"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Precedence</span></a></h2>
 
-<p>For a dark primary skin, dual mode chooses its named light counterpart or
-generates a light variant. The primary skin still appears on the first visit.
-System mode picks the light or dark appearance matching the device.</p>
+<p>The cascade applies these stages in order, the later winning:</p>
 
-<p>The page’s <code class="language-plaintext highlighter-rouge">data-bs-theme</code> follows the primary skin’s scheme, so a dark
-skin starts with <code class="language-plaintext highlighter-rouge">dark</code> and Bootstrap’s dark rules apply to it. The
-alternate configuration takes the other mode. When both configurations use
-the same scheme, the alternate still takes the other mode and Bootstrap’s
-rules for that mode apply to it. A generated variant is only available as
-the alternate appearance, never as the primary one.</p>
+<ol>
+  <li>Bootstrap defaults.</li>
+  <li>The generated palette, when enabled.</li>
+  <li>The skin.</li>
+  <li>Configured bases, such as <code class="language-plaintext highlighter-rouge">primary-base</code>.</li>
+  <li>Other <code class="language-plaintext highlighter-rouge">vars</code> tokens, on the root or a component.</li>
+  <li>Custom CSS loaded afterwards, such as <code class="language-plaintext highlighter-rouge">custom.css</code>.</li>
+</ol>
+
+<p>The theme writes its stages as unlayered rules at <code class="language-plaintext highlighter-rouge">:root</code> specificity, so
+any later <code class="language-plaintext highlighter-rouge">:root</code> or component rule overrides them.</p>
+
+<p>A token whose value uses <code class="language-plaintext highlighter-rouge">var()</code> resolves on the element where it is
+declared. Changing <code class="language-plaintext highlighter-rouge">primary-base</code> on <code class="language-plaintext highlighter-rouge">:root</code> updates the roles derived
+from it there. Changing it on a single component does not: set that
+component’s own tokens, or the derived token, on the same element.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>Examples</th>
+      <th>Where it is declared</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Primitive</td>
+      <td><code class="language-plaintext highlighter-rouge">blue-500</code>, <code class="language-plaintext highlighter-rouge">spacer</code>, <code class="language-plaintext highlighter-rouge">radius-5</code></td>
+      <td>The root. Changes every token that uses it.</td>
+    </tr>
+    <tr>
+      <td>Semantic</td>
+      <td><code class="language-plaintext highlighter-rouge">primary-base</code>, <code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code>, <code class="language-plaintext highlighter-rouge">link-color</code></td>
+      <td>The root, for each color mode.</td>
+    </tr>
+    <tr>
+      <td>Derived</td>
+      <td><code class="language-plaintext highlighter-rouge">primary-bg</code>, <code class="language-plaintext highlighter-rouge">primary-fg</code>, <code class="language-plaintext highlighter-rouge">primary-border</code></td>
+      <td>The root, from the semantic bases.</td>
+    </tr>
+    <tr>
+      <td>Local</td>
+      <td><code class="language-plaintext highlighter-rouge">theme-bg</code> on <code class="language-plaintext highlighter-rouge">.theme-primary</code>, <code class="language-plaintext highlighter-rouge">btn-bg</code> on <code class="language-plaintext highlighter-rouge">.btn-solid</code>, <code class="language-plaintext highlighter-rouge">control-padding-x</code> on <code class="language-plaintext highlighter-rouge">.form-control</code></td>
+      <td>The component. Wins over inherited values.</td>
+    </tr>
+  </tbody>
+</table></div>
 
 <h2 id="bundled-skins" aria-label="Bundled skins">Bundled skins<a href="#bundled-skins" class="chulapa-heading-anchor" title="Permalink to Bundled skins"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Bundled skins</span></a></h2>
 
-<p>The catalog includes the 16 skins attributed to <code class="language-plaintext highlighter-rouge">dieghernan</code> in the
-<a href="https://github.com/dieghernan/chulapa/tree/main/docs/collections/_skins">original Chulapa skin collection</a>.</p>
+<p>The <a href="../skins">skin catalog</a> previews every skin. Names in the same family
+pair up with <code class="language-plaintext highlighter-rouge">use-dual-mode</code>:</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
       <th>Family</th>
       <th>Names</th>
-      <th>Automatic choice with dual mode</th>
+      <th>Alternate with <code class="language-plaintext highlighter-rouge">use-dual-mode</code></th>
     </tr>
   </thead>
   <tbody>
@@ -622,126 +592,59 @@ the alternate appearance, never as the primary one.</p>
       <td>Lights Out from Twitter, or Twitter from either dark skin</td>
     </tr>
     <tr>
-      <td>Other light skins</td>
-      <td><code class="language-plaintext highlighter-rouge">academia</code>, <code class="language-plaintext highlighter-rouge">chulapa</code>, <code class="language-plaintext highlighter-rouge">focal</code>, <code class="language-plaintext highlighter-rouge">media</code>, <code class="language-plaintext highlighter-rouge">navi</code>, <code class="language-plaintext highlighter-rouge">pear</code>, <code class="language-plaintext highlighter-rouge">towards</code></td>
-      <td>Generated from the selected skin</td>
+      <td>Flatly</td>
+      <td><code class="language-plaintext highlighter-rouge">flatly</code>, <code class="language-plaintext highlighter-rouge">darkly</code></td>
+      <td>The other skin</td>
     </tr>
     <tr>
-      <td>Other dark skins</td>
+      <td>Original light</td>
+      <td><code class="language-plaintext highlighter-rouge">academia</code>, <code class="language-plaintext highlighter-rouge">chulapa</code>, <code class="language-plaintext highlighter-rouge">focal</code>, <code class="language-plaintext highlighter-rouge">media</code>, <code class="language-plaintext highlighter-rouge">navi</code>, <code class="language-plaintext highlighter-rouge">pear</code>, <code class="language-plaintext highlighter-rouge">towards</code></td>
+      <td>Generated</td>
+    </tr>
+    <tr>
+      <td>Original dark</td>
       <td><code class="language-plaintext highlighter-rouge">listen</code></td>
-      <td>Generated light variant</td>
+      <td>Generated</td>
+    </tr>
+    <tr>
+      <td>TopHat</td>
+      <td><code class="language-plaintext highlighter-rouge">deeply</code>, <code class="language-plaintext highlighter-rouge">electro</code>, <code class="language-plaintext highlighter-rouge">graymor</code>, <code class="language-plaintext highlighter-rouge">hootstrap</code>, <code class="language-plaintext highlighter-rouge">lymcha</code>, <code class="language-plaintext highlighter-rouge">mickie</code>, <code class="language-plaintext highlighter-rouge">minco</code>, <code class="language-plaintext highlighter-rouge">monotone</code>, <code class="language-plaintext highlighter-rouge">preptor</code>, <code class="language-plaintext highlighter-rouge">skeeblu</code>, <code class="language-plaintext highlighter-rouge">sunset</code>, <code class="language-plaintext highlighter-rouge">wandoo</code></td>
+      <td>Generated</td>
+    </tr>
+    <tr>
+      <td>Bootswatch</td>
+      <td><code class="language-plaintext highlighter-rouge">cerulean</code>, <code class="language-plaintext highlighter-rouge">cyborg</code>, <code class="language-plaintext highlighter-rouge">journal</code>, <code class="language-plaintext highlighter-rouge">litera</code>, <code class="language-plaintext highlighter-rouge">lux</code>, <code class="language-plaintext highlighter-rouge">materia</code>, <code class="language-plaintext highlighter-rouge">minty</code>, <code class="language-plaintext highlighter-rouge">pulse</code>, <code class="language-plaintext highlighter-rouge">slate</code>, <code class="language-plaintext highlighter-rouge">solar</code>, <code class="language-plaintext highlighter-rouge">united</code>, <code class="language-plaintext highlighter-rouge">yeti</code></td>
+      <td>Generated</td>
+    </tr>
+    <tr>
+      <td>Universal</td>
+      <td><code class="language-plaintext highlighter-rouge">universal</code></td>
+      <td>Generated</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>Each name resolves through one catalog entry to a CSS fragment and its font
-stylesheet. The fragments keep the authored base colors and set Bootstrap
-tokens for typography, semantic colors and rendered components, including
-the footer and hero surfaces described in the
-<a href="https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md">skin migration guide</a>.</p>
+<p>TopHat skins come from <a href="https://github.com/ThemesGuide/top-hat">TopHat</a>
+and Bootswatch skins from <a href="https://bootswatch.com/">Bootswatch</a> 5.3.8,
+both under the MIT license, whose notice travels in the generated CSS.</p>
 
-<h3 id="tophat" aria-label="TopHat">TopHat<a href="#tophat" class="chulapa-heading-anchor" title="Permalink to TopHat"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to TopHat</span></a></h3>
+<h3 id="contrast-exceptions" aria-label="Contrast exceptions">Contrast exceptions<a href="#contrast-exceptions" class="chulapa-heading-anchor" title="Permalink to Contrast exceptions"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Contrast exceptions</span></a></h3>
 
-<p>See the <a href="https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md">skin migration guide</a> for differences in component
-markup, legacy variables and migration checks.</p>
-
-<p>The catalog also includes <code class="language-plaintext highlighter-rouge">deeply</code>, <code class="language-plaintext highlighter-rouge">electro</code>, <code class="language-plaintext highlighter-rouge">graymor</code>, <code class="language-plaintext highlighter-rouge">hootstrap</code>, <code class="language-plaintext highlighter-rouge">lymcha</code>,
-<code class="language-plaintext highlighter-rouge">mickie</code>, <code class="language-plaintext highlighter-rouge">minco</code>, <code class="language-plaintext highlighter-rouge">monotone</code>, <code class="language-plaintext highlighter-rouge">preptor</code>, <code class="language-plaintext highlighter-rouge">skeeblu</code>, <code class="language-plaintext highlighter-rouge">sunset</code> and
-<code class="language-plaintext highlighter-rouge">wandoo</code>. These adapters retain the values used by Chulapa’s wrappers,
-including their palette overrides and font choices. Hootstrap retains its
-Chulapa name and maps to upstream Hollar.</p>
-
-<p>Bootstrap 6 assigns the original light and dark shades to the adaptive
-inverse role. The automatic alternate variant preserves the configured palette
-and derives its body surfaces, readable foregrounds and link colors from
-the same CSS tokens. The MIT notice travels with the generated TopHat CSS.</p>
-
-<p>Deeply retains the effective dark component values from Chulapa’s Sass
-build. It applies those values through Bootstrap 6 component tokens,
-including full-color alerts and themed table rows. Its generated light
-variant keeps the same palette and typography and uses light component
-surfaces. The adapters use Jekyll and CSS.
-<a href="https://github.com/ThemesGuide/top-hat/tree/2274176073d2e4783c78df080c6c3396e2abc2b4">Pinned TopHat sources</a>
-· <a href="https://github.com/dieghernan/chulapa/tree/main/_sass/vendor/tophat">Chulapa integration</a></p>
-
-<p>Some retained light-mode combinations fall below the contrast thresholds.
-The test baseline records their measured ratios and detects regressions.
-The affected combinations are filled button labels in Electro, Graymor,
-Mickie, Minco, Preptor, Skeeblu and Wandoo, and navigation links in Mickie
-and Skeeblu. Mickie also has an exception for the navbar focus indicator.
-Deeply retains its original white primary and danger button labels in dark
-mode and white text on themed table rows. Some of those pairs are below
-4.5:1.</p>
-
-<h3 id="bootswatch-and-universal" aria-label="Bootswatch and Universal">Bootswatch and Universal<a href="#bootswatch-and-universal" class="chulapa-heading-anchor" title="Permalink to Bootswatch and Universal"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Bootswatch and Universal</span></a></h3>
-
-<p><code class="language-plaintext highlighter-rouge">cerulean</code>, <code class="language-plaintext highlighter-rouge">cyborg</code>, <code class="language-plaintext highlighter-rouge">flatly</code>, <code class="language-plaintext highlighter-rouge">darkly</code>, <code class="language-plaintext highlighter-rouge">journal</code>, <code class="language-plaintext highlighter-rouge">litera</code>, <code class="language-plaintext highlighter-rouge">lux</code>,
-<code class="language-plaintext highlighter-rouge">materia</code>, <code class="language-plaintext highlighter-rouge">minty</code>, <code class="language-plaintext highlighter-rouge">pulse</code>, <code class="language-plaintext highlighter-rouge">slate</code>, <code class="language-plaintext highlighter-rouge">solar</code>, <code class="language-plaintext highlighter-rouge">united</code> and <code class="language-plaintext highlighter-rouge">yeti</code> adapt
-Bootswatch 5.3.8, whose palettes match
-the Bootswatch 4.6.2 build that Chulapa bundled, and <code class="language-plaintext highlighter-rouge">universal</code> adapts
-Chulapa’s take on Bootstrapious’ Universal. They keep the palette, corner
-radii and filled button labels of Chulapa’s build and take Bootswatch 5’s
-16px body text, or 17.6px in Litera, with the Bootswatch MIT notice in the
-generated CSS. Other Bootswatch 5 changes apply only where they improve
-contrast or the Bootstrap 6 integration. Links,
-navigation and inline code that measured below 4.5:1 take a readable color
-of the same hue: Chulapa’s outline labels in United and Universal, Chulapa’s
-link hover in Cerulean, Bootswatch’s 70% black navbar links in Journal, dark
-navbar text on Cerulean’s blue and United’s orange, as in Wandoo, and the
-lighter hover shades of the Flatly, Darkly and Pulse navbars. Darkly’s link
-hover lightens instead of darkening. Cerulean drops Bootswatch’s button
-gradients and text shadows, and Pulse’s filled secondary button uses its
-lilac instead of white. Lux takes Bootswatch 5’s light 300 body weight:
-Chulapa’s build asked for weight 200 but loaded only 400 and 600. Litera sets paragraphs in Georgia with rounded buttons, and its navbar
-text turns dark on the blue. Cyborg keeps its oversized headings, scaled
-down on narrow screens. Solar’s body gray, base0, measures 4.75:1, so text
-takes base1, muted text keeps base0, surfaces follow base02 and role text
-mixes toward base2. Litera, Solar and Cyborg drop Bootswatch’s solid table
-rows and alerts and Solar and Cyborg their button gradients.</p>
-
-<p>Minty’s <code class="language-plaintext highlighter-rouge">#888</code> body measures 3.54:1, so text takes its heading gray, and role
-text and callout titles mix toward black. Minty, Yeti and Materia draw dark
-navbar text on their light primaries, with black hover, active and brand,
-where Chulapa drew white or light text below 4.5:1. Slate keeps its embossed
-headings and muted <code class="language-plaintext highlighter-rouge">#999</code> text, and drops its button and navbar gradients.
-Materia is simplified: it keeps the palette, Roboto, the elevated navbar and
-raised uppercase buttons, without Material’s underlined inputs and ripples.
-Sketchy is not bundled.</p>
-
-<p>Flatly and Darkly are a named pair: dual mode picks Darkly from Flatly and
-Flatly from Darkly. The others generate their alternate variant.</p>
-
-<p>See the <a href="https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks">test guide</a> for the contrast suite
-and the skin gallery.</p>
-
-<h2 id="generator-and-intentional-overrides" aria-label="Generator and intentional overrides">Generator and intentional overrides<a href="#generator-and-intentional-overrides" class="chulapa-heading-anchor" title="Permalink to Generator and intentional overrides"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Generator and intentional overrides</span></a></h2>
+<p>Skins keep their authored palettes. Where a color measured below 4.5:1 for
+text, skins take a readable color of the same hue. These combinations keep
+their original colors and stay below the threshold:</p>
 
 <ul>
-  <li>Auto Themer derives the primary roles and tints the page and surface
-tokens. Secondary, success, warning, danger and info start from their
-Bootstrap color families and blend with the primary. Accent and inverse
-keep Bootstrap’s defaults unless the configuration supplies their bases.
-Generated declarations come before skin and user declarations so they
-fill unassigned roles. <code class="language-plaintext highlighter-rouge">skin: auto</code> enables the generator for migration.</li>
-  <li>The generator uses OKLCH for foregrounds and edges and mixes subtle
-surfaces with the configured page background. It bridges the generated
-primary role to links and checked-control backgrounds. These native
-defaults otherwise read the raw base, which can have insufficient
-contrast. The root relies on Bootstrap for the focus-ring and checked
-border aliases because their dependencies resolve on the same root.
-Only the scoped preview redeclares those aliases.</li>
-  <li>An explicit primary also updates the solid primary background when
-generation is off, preserving the existing <span class="chulapa">chulapa2</span> behavior. Other
-native base tokens with independent Bootstrap roles can be paired with
-explicit derived values or automatic generation.</li>
-  <li>GitDev retains authored styling. Explicit YAML and downstream CSS can
-override it.</li>
-  <li>Legacy Sass variables could affect compile-time utilities, contrast
-algorithms, interpolation and plugin styles. The runtime mapping cannot
-evaluate Sass, generate new Bootstrap component classes, or restyle a
-value that has no CSS token. Bootstrap’s own native styles or downstream
-CSS cover those cases.</li>
+  <li>Filled button labels in Electro, Graymor, Mickie, Minco, Preptor,
+Skeeblu and Wandoo.</li>
+  <li>Navigation links in Mickie and Skeeblu, and Mickie’s navbar focus
+indicator.</li>
+  <li>In Deeply’s dark mode, the white labels of primary and danger buttons and
+the white text on themed table rows.</li>
 </ul>
+
+<p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks">test guide</a>
+describes the contrast checks.</p>
 
             </div>
           </article>
@@ -759,7 +662,7 @@ CSS cover those cases.</li>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#customization-inventory" class="nav-link">Customization inventory</a></li><li class="nav-item d-block"><a href="#token-dependencies-and-scope" class="nav-link">Token dependencies and scope</a></li><li class="nav-item d-block"><a href="#precedence-and-inheritance" class="nav-link">Precedence and inheritance</a></li><li class="nav-item d-block"><a href="#skin-settings" class="nav-link">Skin settings</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#syntax-highlighting-palettes" class="nav-link">Syntax highlighting palettes</a></li></ul></li><li class="nav-item d-block"><a href="#configure-tokens" class="nav-link">Configure tokens</a></li><li class="nav-item d-block"><a href="#load-font-families" class="nav-link">Load font families</a></li><li class="nav-item d-block"><a href="#automatic-color-variants" class="nav-link">Automatic color variants</a></li><li class="nav-item d-block"><a href="#bundled-skins" class="nav-link">Bundled skins</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#tophat" class="nav-link">TopHat</a></li><li class="nav-item d-block"><a href="#bootswatch-and-universal" class="nav-link">Bootswatch and Universal</a></li></ul></li><li class="nav-item d-block"><a href="#generator-and-intentional-overrides" class="nav-link">Generator and intentional overrides</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#skin-settings" class="nav-link">Skin settings</a></li><li class="nav-item d-block"><a href="#what-you-can-customize" class="nav-link">What you can customize</a></li><li class="nav-item d-block"><a href="#configure-tokens" class="nav-link">Configure tokens</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#component-properties" class="nav-link">Component properties</a></li></ul></li><li class="nav-item d-block"><a href="#load-fonts" class="nav-link">Load fonts</a></li><li class="nav-item d-block"><a href="#syntax-highlighting-palettes" class="nav-link">Syntax highlighting palettes</a></li><li class="nav-item d-block"><a href="#auto-themer" class="nav-link">Auto Themer</a></li><li class="nav-item d-block"><a href="#automatic-color-variants" class="nav-link">Automatic color variants</a></li><li class="nav-item d-block"><a href="#precedence" class="nav-link">Precedence</a></li><li class="nav-item d-block"><a href="#bundled-skins" class="nav-link">Bundled skins</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#contrast-exceptions" class="nav-link">Contrast exceptions</a></li></ul></li></ul>
                 </nav>
               </div>
             </dialog>

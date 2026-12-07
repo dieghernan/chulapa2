@@ -1,0 +1,45 @@
+# chulapa2
+
+> chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6. It offers ready-made skins, a palette generated from one color, light and dark modes, site search, and editorial components such as galleries, video, diagrams and citations.
+
+Configure a site in `_config.yml` and in each page's front matter. The documentation is the source of truth for supported settings. chulapa2 is the successor of chulapa: for sites moving from chulapa, follow the migration guide below, or install the `chulapa-migration` agent skill with `npx skills add dieghernan/chulapa2 --skill chulapa-migration`.
+
+The full text of the documentation is available at [https://dieghernan.github.io/chulapa2/llms-full.txt](https://dieghernan.github.io/chulapa2/llms-full.txt).
+
+## Tutorials
+
+- [Create a site](https://dieghernan.github.io/chulapa2/docs/create-a-site): Publish a chulapa2 site on GitHub Pages from your browser
+- [Add a post, a page and an image](https://dieghernan.github.io/chulapa2/docs/first-post-and-page): Grow the site from the first tutorial
+
+## How-to guides
+
+- [Install the theme](https://dieghernan.github.io/chulapa2/docs/install): Add chulapa2 to an existing Jekyll site as a remote theme or a gem
+- [Choose a skin and color modes](https://dieghernan.github.io/chulapa2/docs/choose-a-skin): Give the site a ready-made look and let visitors switch between light and dark
+- [Generate a theme from your color](https://dieghernan.github.io/chulapa2/docs/auto-themer): Build a palette from one primary color with the Auto Themer, and set your own fonts
+- [Set up the navbar and footer](https://dieghernan.github.io/chulapa2/docs/navbar-and-footer): Add menu links, a logo and footer links
+- [Add site search](https://dieghernan.github.io/chulapa2/docs/search): Let visitors search your posts and pages without an external service
+- [Add comments and analytics](https://dieghernan.github.io/chulapa2/docs/comments-and-analytics): Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
+- [Add rich content](https://dieghernan.github.io/chulapa2/docs/rich-content): Callouts, galleries, carousels, video, diagrams, math, footnotes and icons
+- [Add your own CSS and HTML](https://dieghernan.github.io/chulapa2/docs/custom-css-and-html): Extend the theme with a stylesheet and HTML hooks instead of copying its files
+- [Use chulapa2 with AI tools](https://dieghernan.github.io/chulapa2/docs/ai-tools): Machine-readable docs and agent skills for language models and coding agents
+- [Migrate from chulapa](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa): Move an existing chulapa site to chulapa2
+
+## Reference
+
+- [Configuration](https://dieghernan.github.io/chulapa2/docs/configuration): Every _config.yml setting
+- [Front matter and layouts](https://dieghernan.github.io/chulapa2/docs/front-matter): Every layout and page setting
+- [Theming and skins](https://dieghernan.github.io/chulapa2/docs/theming): Skins, the Auto Themer, color modes and theme tokens
+- [Public includes](https://dieghernan.github.io/chulapa2/docs/includes): Liquid includes for galleries, video, series, lists and search
+- [SEO, feeds and structured data](https://dieghernan.github.io/chulapa2/docs/seo-and-feeds): Metadata for search engines, social networks and feed readers
+
+## Explanation
+
+- [Architecture on Bootstrap 6](https://dieghernan.github.io/chulapa2/docs/architecture): How the theme turns settings into pages, and why it is built this way
+- [How the Auto Themer works](https://dieghernan.github.io/chulapa2/docs/how-the-auto-themer-works): From one color to a full palette, in the browser
+- [Accessibility and performance](https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance): What the theme takes care of, and what stays in your hands
+
+## Optional
+
+- [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
+- [Component demo](https://dieghernan.github.io/chulapa2/sink): Every editorial component, rendered.
+- [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.

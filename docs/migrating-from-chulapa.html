@@ -71,6 +71,7 @@
               { "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/rich-content" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/custom-css-and-html" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/ai-tools" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa" }
             ]
           }
@@ -135,9 +136,6 @@
                     <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
                   </div>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
-                </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
@@ -196,7 +194,7 @@
           <div class="row justify-content-center">
             <div class="col-12">
               <h1 class="p-name fs-5xl">Migrate from chulapa</h1><hr class="mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Move an existing chulapa site to <span class="chulapa">chulapa2</span></p>
+              <p class="chulapa-subtitle p-summary fs-2xl">Move an existing <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span></p>
             </div>
           </div>
         </div>
@@ -220,11 +218,11 @@
 <div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">How-to guides</p>
-    <p class="mb-0">Guide 9 of 9</p>
+    <p class="mb-0">Guide 10 of 10</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="9" max="9" aria-label="How-to guides progress, Guide 9 of 9">9 of 9</progress>
+      <progress class="chulapa-series-progress" value="10" max="10" aria-label="How-to guides progress, Guide 10 of 10">10 of 10</progress>
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/custom-css-and-html" title="Add your own CSS and HTML"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Add your own CSS and HTML</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/ai-tools" title="Use chulapa2 with AI tools"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Use <span class="chulapa">chulapa2</span> with AI tools</span></a>
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </nav>
     </div>
@@ -240,6 +238,7 @@
         <li><a class="chulapa-series-item" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
         <li><span class="chulapa-series-item fw-bold" aria-current="page">Migrate from chulapa <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         </ol>
       </nav>
@@ -247,9 +246,13 @@
   </div>
 </div>
 <!-- /chulapa-search-skip -->
-<p>This page lists the changes that an existing chulapa site needs in
+<p>This page lists the changes that an existing <span class="chulapa">chulapa</span> site needs in
 <span class="chulapa">chulapa2</span>. It covers the features implemented so far and grows with
 each release.</p>
+
+<p class="callout-tip">A coding agent can do the migration for you with the <code class="language-plaintext highlighter-rouge">chulapa-migration</code>
+skill. It plans the changes, applies them on a branch and checks the result
+against this guide. See <a href="ai-tools#install-the-agent-skills">Install the agent skills</a>.</p>
 
 <h2 id="breaking-changes-at-a-glance" aria-label="Breaking changes at a glance">Breaking changes at a glance<a href="#breaking-changes-at-a-glance" class="chulapa-heading-anchor" title="Permalink to Breaking changes at a glance"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Breaking changes at a glance</span></a></h2>
 
@@ -273,7 +276,7 @@ Kramdown attributes such as <code class="language-plaintext highlighter-rouge">{
 <a href="#update-custom-html">Update custom HTML</a>.</li>
   <li>Rebuild layout and include overrides from <span class="chulapa">chulapa2</span>’s files. See
 <a href="#update-layout-overrides-and-includes">Update layout overrides and includes</a>.</li>
-  <li>Rename the chulapa classes in custom CSS. See
+  <li>Rename the <span class="chulapa">chulapa</span> classes in custom CSS. See
 <a href="#update-custom-css">Update custom CSS</a>.</li>
   <li>Move retired comment providers and Universal Analytics to their
 replacements. See <a href="#comments">Comments</a> and <a href="#analytics">Analytics</a>.</li>
@@ -281,38 +284,113 @@ replacements. See <a href="#comments">Comments</a> and <a href="#analytics">Anal
 
 <h2 id="renamed-yaml-keys" aria-label="Renamed YAML keys">Renamed YAML keys<a href="#renamed-yaml-keys" class="chulapa-heading-anchor" title="Permalink to Renamed YAML keys"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Renamed YAML keys</span></a></h2>
 
-<p>The <a href="configuration#renamed-yaml-keys">configuration reference</a> maps each
-preferred key to its Chulapa fallback.</p>
+<p>Some keys have new names. The <span class="chulapa">chulapa</span> names still work as fallbacks, so
+renaming them is optional. Use the new names in new configuration.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Scope</th>
+      <th><span class="chulapa">chulapa2</span></th>
+      <th><span class="chulapa">chulapa</span> fallback</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Site</td>
+      <td><code class="language-plaintext highlighter-rouge">google_fonts</code></td>
+      <td><code class="language-plaintext highlighter-rouge">googlefonts</code></td>
+    </tr>
+    <tr>
+      <td>Site</td>
+      <td><code class="language-plaintext highlighter-rouge">x_handle</code></td>
+      <td><code class="language-plaintext highlighter-rouge">twitter_site</code></td>
+    </tr>
+    <tr>
+      <td>Site or page</td>
+      <td><code class="language-plaintext highlighter-rouge">lang</code></td>
+      <td><code class="language-plaintext highlighter-rouge">locale</code></td>
+    </tr>
+    <tr>
+      <td>Page</td>
+      <td><code class="language-plaintext highlighter-rouge">header_image</code></td>
+      <td><code class="language-plaintext highlighter-rouge">header_img</code></td>
+    </tr>
+    <tr>
+      <td>Page</td>
+      <td><code class="language-plaintext highlighter-rouge">header_image_alt</code></td>
+      <td><code class="language-plaintext highlighter-rouge">header_img_alt</code></td>
+    </tr>
+    <tr>
+      <td>Archive page</td>
+      <td><code class="language-plaintext highlighter-rouge">include_undated</code></td>
+      <td><code class="language-plaintext highlighter-rouge">include_missdates</code></td>
+    </tr>
+    <tr>
+      <td>Page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_title</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_title</code></td>
+    </tr>
+    <tr>
+      <td>Site or page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_image</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_image</code></td>
+    </tr>
+    <tr>
+      <td>Site or page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_image_alt</code>, <code class="language-plaintext highlighter-rouge">social_image_width</code>, <code class="language-plaintext highlighter-rouge">social_image_height</code>, <code class="language-plaintext highlighter-rouge">social_image_type</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_image_alt</code>, <code class="language-plaintext highlighter-rouge">og_image_width</code>, <code class="language-plaintext highlighter-rouge">og_image_height</code>, <code class="language-plaintext highlighter-rouge">og_image_type</code></td>
+    </tr>
+    <tr>
+      <td>Site or page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_locale</code>, <code class="language-plaintext highlighter-rouge">social_locale_alternates</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_locale</code>, <code class="language-plaintext highlighter-rouge">og_locale_alternate</code></td>
+    </tr>
+    <tr>
+      <td>Page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_type</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_type</code></td>
+    </tr>
+    <tr>
+      <td>Page</td>
+      <td><code class="language-plaintext highlighter-rouge">social_article_author</code>, <code class="language-plaintext highlighter-rouge">social_article_section</code></td>
+      <td><code class="language-plaintext highlighter-rouge">og_article_author</code>, <code class="language-plaintext highlighter-rouge">og_article_section</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>When both names are set, the new one wins. An explicit
+<code class="language-plaintext highlighter-rouge">include_undated: false</code> overrides <code class="language-plaintext highlighter-rouge">include_missdates</code>. An empty
+<code class="language-plaintext highlighter-rouge">google_fonts</code> list, header image or alt text clears the old value.</p>
 
 <h2 id="what-keeps-working" aria-label="What keeps working">What keeps working<a href="#what-keeps-working" class="chulapa-heading-anchor" title="Permalink to What keeps working"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What keeps working</span></a></h2>
 
-<p>These settings and front matter keys behave as in chulapa:</p>
+<p>These settings and front matter keys behave as in <span class="chulapa">chulapa</span>:</p>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">chulapa-skin</code> and <code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code>, including the original skin
-names, <code class="language-plaintext highlighter-rouge">skin: auto</code>, <code class="language-plaintext highlighter-rouge">autothemer</code>, <code class="language-plaintext highlighter-rouge">highlight</code> and <code class="language-plaintext highlighter-rouge">vars</code>. All 71 Chulapa
+names, <code class="language-plaintext highlighter-rouge">skin: auto</code>, <code class="language-plaintext highlighter-rouge">autothemer</code>, <code class="language-plaintext highlighter-rouge">highlight</code> and <code class="language-plaintext highlighter-rouge">vars</code>. All 71 <span class="chulapa">chulapa</span>
 <a href="theming#syntax-highlighting-palettes">highlighting palette names</a> work.
-A color mode that a visitor chose on the chulapa site still applies.</li>
+A color mode that a visitor chose on the <span class="chulapa">chulapa</span> site still applies.</li>
   <li>The legacy <code class="language-plaintext highlighter-rouge">vars</code> names for fonts, text, colors and corners, such as
 <code class="language-plaintext highlighter-rouge">font-family-base</code>, <code class="language-plaintext highlighter-rouge">font-size-base</code>, <code class="language-plaintext highlighter-rouge">headings-color</code>, <code class="language-plaintext highlighter-rouge">text-muted</code> and
 <code class="language-plaintext highlighter-rouge">enable-rounded</code>, and the <code class="language-plaintext highlighter-rouge">hero-chulapa-*</code>, <code class="language-plaintext highlighter-rouge">landingpage-chulapa-*</code>,
-<code class="language-plaintext highlighter-rouge">navbar-chulapa-*</code> and <code class="language-plaintext highlighter-rouge">footer-chulapa-*</code> colors. The
-<a href="theming#configure-tokens">theming reference</a> lists them, and the
-names that no longer have an effect.</li>
+<code class="language-plaintext highlighter-rouge">navbar-chulapa-*</code> and <code class="language-plaintext highlighter-rouge">footer-chulapa-*</code> colors. See
+<a href="#legacy-vars-names">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a>.</li>
   <li>Google Fonts, <code class="language-plaintext highlighter-rouge">navbar</code> and <code class="language-plaintext highlighter-rouge">footer</code>. When the expanded navbar runs out of
 room, its last menu items now move into a “More” menu instead of wrapping.</li>
   <li>The <code class="language-plaintext highlighter-rouge">default</code>, <code class="language-plaintext highlighter-rouge">landingpage</code> and <code class="language-plaintext highlighter-rouge">minimal</code> layouts, and
 <code class="language-plaintext highlighter-rouge">header_in_content: true</code> for custom layouts that render their own header.
-As in chulapa, <code class="language-plaintext highlighter-rouge">landingpage</code> paints the page in the hero’s colors. Its
+As in <span class="chulapa">chulapa</span>, <code class="language-plaintext highlighter-rouge">landingpage</code> paints the page in the hero’s colors. Its
 secondary text, borders, inline code and callout titles now mix the text
 color into that surface, so they stay readable on dark colors. Code
 blocks, alerts and badges keep the page’s color mode, as they did.</li>
   <li>The <code class="language-plaintext highlighter-rouge">archive</code> and <code class="language-plaintext highlighter-rouge">indexcategory</code> layouts, with <code class="language-plaintext highlighter-rouge">include_collection</code>,
 <code class="language-plaintext highlighter-rouge">include_undated</code>, <code class="language-plaintext highlighter-rouge">index_sort</code>, <code class="language-plaintext highlighter-rouge">index_sort_asc</code> and <code class="language-plaintext highlighter-rouge">index_items</code>, and
-the <code class="language-plaintext highlighter-rouge">components/simplelist.html</code> include. The archive keeps chulapa’s
+the <code class="language-plaintext highlighter-rouge">components/simplelist.html</code> include. The archive keeps <span class="chulapa">chulapa</span>’s
 <code class="language-plaintext highlighter-rouge">#years</code> and per-year anchors, and the undated group keeps its <code class="language-plaintext highlighter-rouge">#NA</code>
 anchor, now titled “Undated”. Undated documents appear only with
-<code class="language-plaintext highlighter-rouge">include_undated</code>, as chulapa documented.
+<code class="language-plaintext highlighter-rouge">include_undated</code>, as <span class="chulapa">chulapa</span> documented.
 Their JSON-LD lists use the same entries and order as the page.</li>
   <li>The <code class="language-plaintext highlighter-rouge">components/indexcards.html</code> include, with <code class="language-plaintext highlighter-rouge">cacheddocs</code> and
 <code class="language-plaintext highlighter-rouge">cachedlimit</code>, through <code class="language-plaintext highlighter-rouge">include</code> or jekyll-include-cache’s
@@ -320,7 +398,7 @@ Their JSON-LD lists use the same entries and order as the page.</li>
 background, and the badges link to the clouds only when the document
 sets <code class="language-plaintext highlighter-rouge">cloudtag_url</code> or <code class="language-plaintext highlighter-rouge">cloudcategory_url</code>.</li>
   <li>Collection documents without a <code class="language-plaintext highlighter-rouge">date</code>. Jekyll dates them with the build
-time, which chulapa showed as their date and sorted as the newest.
+time, which <span class="chulapa">chulapa</span> showed as their date and sorted as the newest.
 <span class="chulapa">chulapa2</span> treats that date as none: article headers, index cards, simple
 lists, cloud entries and recommendations leave it out, and the archive,
 clouds and recommendations list those documents last.</li>
@@ -328,9 +406,9 @@ clouds and recommendations list those documents last.</li>
 <code class="language-plaintext highlighter-rouge">paginator_maxnum</code>, styled through <code class="language-plaintext highlighter-rouge">.chulapa-pagination</code>, and 404 pages
 that load <code class="language-plaintext highlighter-rouge">assets/js/better404/better404.js</code> to suggest the closest page
 from <code class="language-plaintext highlighter-rouge">sitemap.xml</code>. <span class="chulapa">chulapa2</span> depends on jekyll-paginate and
-jekyll-sitemap, as chulapa did, and writes chulapa’s <code class="language-plaintext highlighter-rouge">/sitemap.txt</code>. The
+jekyll-sitemap, as <span class="chulapa">chulapa</span> did, and writes <span class="chulapa">chulapa</span>’s <code class="language-plaintext highlighter-rouge">/sitemap.txt</code>. The
 markup that
-these pages copied from chulapa needs the changes in
+these pages copied from <span class="chulapa">chulapa</span> needs the changes in
 <a href="#blog-index-and-404-pages">Blog index and 404 pages</a>.</li>
   <li>The copy button on code blocks, from
 <code class="language-plaintext highlighter-rouge">assets/js/clipboard/chulapa_clipboard.js</code>. Bootstrap 6’s tooltip shows
@@ -339,14 +417,14 @@ numbers copies without them.</li>
   <li>The <code class="language-plaintext highlighter-rouge">citation</code> and <code class="language-plaintext highlighter-rouge">google-scholar</code> front matter, with the same fields,
 APA reference, BibTeX entry and Google Scholar tags. The APA reference
 puts a comma before the ampersand with two authors, as APA 7 does, which
-chulapa left out. BibTeX values keep balanced braces, such as <code class="language-plaintext highlighter-rouge">{R}</code> to
-protect capitalization, which chulapa escaped; unbalanced braces are still
+<span class="chulapa">chulapa</span> left out. BibTeX values keep balanced braces, such as <code class="language-plaintext highlighter-rouge">{R}</code> to
+protect capitalization, which <span class="chulapa">chulapa</span> escaped; unbalanced braces are still
 escaped. The BibTeX disclosure uses a chevron that turns when it opens,
 like the series index.</li>
   <li>Series navigation: the <code class="language-plaintext highlighter-rouge">series</code> configuration, the <code class="language-plaintext highlighter-rouge">series</code> front matter
 and the <code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code> include with <code class="language-plaintext highlighter-rouge">series_page</code> and
 <code class="language-plaintext highlighter-rouge">series_id</code>. With <code class="language-plaintext highlighter-rouge">--unpublished</code>, unpublished chapters now count, since
-Jekyll builds them; chulapa left them out. Previous and next share one
+Jekyll builds them; <span class="chulapa">chulapa</span> left them out. Previous and next share one
 width, the step that does not apply shows as a disabled button, and the
 index uses a turning chevron instead of the browser’s triangle. Series
 membership also emits JSON-LD on chapter pages. The public demo pages
@@ -366,13 +444,13 @@ class, are small secondary text aligned to the left, as in chulapa.</li>
   <li>An image alone in its paragraph, optionally linked, followed by a
 <code class="language-plaintext highlighter-rouge">{: .caption}</code> paragraph becomes <code class="language-plaintext highlighter-rouge">&lt;figure class="chulapa-figure"&gt;</code> with
 the image and <code class="language-plaintext highlighter-rouge">&lt;figcaption class="caption"&gt;</code>. The caption then takes the
-image’s width and starts at its left edge at any image size; chulapa
+image’s width and starts at its left edge at any image size; <span class="chulapa">chulapa</span>
 misaligned it when the image was narrower than 95% of the column. Custom
 CSS for <code class="language-plaintext highlighter-rouge">p.caption</code> or for the image’s paragraph must target
 <code class="language-plaintext highlighter-rouge">.chulapa-figure</code> and <code class="language-plaintext highlighter-rouge">figcaption.caption</code> instead. Other patterns, such as
 a caption before its image or an image with a class, stay as written.</li>
   <li>Blockquotes without a class look like Bootstrap’s <code class="language-plaintext highlighter-rouge">.blockquote</code>: a
-border at the start and body-size text instead of chulapa’s shaded box
+border at the start and body-size text instead of <span class="chulapa">chulapa</span>’s shaded box
 with larger text. Skins that style blockquotes keep their own rules.</li>
   <li>The article options <code class="language-plaintext highlighter-rouge">show_date</code>, <code class="language-plaintext highlighter-rouge">show_sociallinks</code>, <code class="language-plaintext highlighter-rouge">show_author</code>,
 <code class="language-plaintext highlighter-rouge">show_breadcrumb</code> and <code class="language-plaintext highlighter-rouge">breadcrumb_list</code>, the page <code class="language-plaintext highlighter-rouge">author</code> mapping and
@@ -382,7 +460,7 @@ the <code class="language-plaintext highlighter-rouge">snippets/datetranslate.ht
 <code class="language-plaintext highlighter-rouge">show_sidetoc</code> keeps its option and changes its look. From <code class="language-plaintext highlighter-rouge">lg</code>, the list
 shows in a column to the right of the article and stays in view while the
 page scrolls, with long titles cut at two lines. Below <code class="language-plaintext highlighter-rouge">lg</code>, a floating
-“On this page” pill opens it as a bottom drawer, in place of chulapa’s
+“On this page” pill opens it as a bottom drawer, in place of <span class="chulapa">chulapa</span>’s
 translucent tab at the left edge. Both use the page colors instead of the
 navbar colors, and mark the current section with a bar on a guide line.</li>
   <li>Permalinks on content headings, now generated at build time.</li>
@@ -406,8 +484,8 @@ replaces <code class="language-plaintext highlighter-rouge">lunr</code>: sites t
 <code class="language-plaintext highlighter-rouge">assets/search.json</code>, built by the <code class="language-plaintext highlighter-rouge">search/documents.json</code> include, and
 the libraries load from jsDelivr at a fixed version. The
 <code class="language-plaintext highlighter-rouge">search/local.html</code> include and its <code class="language-plaintext highlighter-rouge">mode</code>, <code class="language-plaintext highlighter-rouge">provider</code> and <code class="language-plaintext highlighter-rouge">index</code>
-parameters work as in chulapa, and <code class="language-plaintext highlighter-rouge">search/fusejs.html</code> calls it. The
-theme loads <code class="language-plaintext highlighter-rouge">assets/js/chulapa_search.js</code>. chulapa’s per-engine store,
+parameters work as in <span class="chulapa">chulapa</span>, and <code class="language-plaintext highlighter-rouge">search/fusejs.html</code> calls it. The
+theme loads <code class="language-plaintext highlighter-rouge">assets/js/chulapa_search.js</code>. <span class="chulapa">chulapa</span>’s per-engine store,
 script and stylesheet files are not included: a copied search page that
 loads them uses the <code class="language-plaintext highlighter-rouge">search</code> layout instead.
 The search now opens in a dialog from a navbar icon on every page; the
@@ -421,7 +499,7 @@ the new interface. Continue building and publishing that index from your
 indexing workflow.</li>
   <li>The <code class="language-plaintext highlighter-rouge">cloudtag</code> and <code class="language-plaintext highlighter-rouge">cloudcategory</code> layouts, <code class="language-plaintext highlighter-rouge">include_collection</code>,
 <code class="language-plaintext highlighter-rouge">words_per_minute</code> and the <code class="language-plaintext highlighter-rouge">components/collection-documents.html</code>
-include. Cloud links keep chulapa’s fragments, including the older
+include. Cloud links keep <span class="chulapa">chulapa</span>’s fragments, including the older
 hyphenated ones where they are unique. The cloud emits <code class="language-plaintext highlighter-rouge">CollectionPage</code>
 and <code class="language-plaintext highlighter-rouge">ItemList</code> JSON-LD and exposes its listed documents as Microformats2
 <code class="language-plaintext highlighter-rouge">h-entry</code> items within an <code class="language-plaintext highlighter-rouge">h-feed</code>.</li>
@@ -459,6 +537,136 @@ sites with a Content Security Policy must allow that CDN.</li>
 <p>See the <a href="configuration">configuration reference</a> for each setting and the
 <a href="theming#skin-settings">theming reference</a> for skin options.</p>
 
+<h2 id="legacy-vars-names" aria-label="Legacy vars names">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names<a href="#legacy-vars-names" class="chulapa-heading-anchor" title="Permalink to Legacy vars names"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Legacy vars names</span></a></h2>
+
+<p><span class="chulapa">chulapa</span>’s <code class="language-plaintext highlighter-rouge">vars</code> took Sass variable names. <span class="chulapa">chulapa2</span>
+sets CSS tokens, named in the <a href="theming#configure-tokens">theming reference</a>,
+and maps the common Sass names to them:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th><span class="chulapa">chulapa</span> <code class="language-plaintext highlighter-rouge">vars</code></th>
+      <th><span class="chulapa">chulapa2</span> token</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">primary</code>, <code class="language-plaintext highlighter-rouge">secondary</code>, <code class="language-plaintext highlighter-rouge">success</code>, <code class="language-plaintext highlighter-rouge">info</code>, <code class="language-plaintext highlighter-rouge">warning</code>, <code class="language-plaintext highlighter-rouge">danger</code></td>
+      <td><code class="language-plaintext highlighter-rouge">primary-base</code> and the other <code class="language-plaintext highlighter-rouge">*-base</code> tokens</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">body-bg</code>, <code class="language-plaintext highlighter-rouge">body-color</code>, <code class="language-plaintext highlighter-rouge">text-muted</code></td>
+      <td><code class="language-plaintext highlighter-rouge">bg-body</code>, <code class="language-plaintext highlighter-rouge">fg-body</code>, <code class="language-plaintext highlighter-rouge">fg-3</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">font-family-base</code>, <code class="language-plaintext highlighter-rouge">font-family-monospace</code></td>
+      <td><code class="language-plaintext highlighter-rouge">body-font-family</code>, <code class="language-plaintext highlighter-rouge">font-mono</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">font-size-base</code>, <code class="language-plaintext highlighter-rouge">line-height-base</code></td>
+      <td><code class="language-plaintext highlighter-rouge">body-font-size</code>, <code class="language-plaintext highlighter-rouge">body-line-height</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">headings-font-family</code>, <code class="language-plaintext highlighter-rouge">headings-font-weight</code>, <code class="language-plaintext highlighter-rouge">headings-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">heading-font-family</code>, <code class="language-plaintext highlighter-rouge">heading-font-weight</code>, <code class="language-plaintext highlighter-rouge">heading-color</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">blue</code>, <code class="language-plaintext highlighter-rouge">indigo</code>, <code class="language-plaintext highlighter-rouge">purple</code>, <code class="language-plaintext highlighter-rouge">pink</code>, <code class="language-plaintext highlighter-rouge">red</code>, <code class="language-plaintext highlighter-rouge">orange</code>, <code class="language-plaintext highlighter-rouge">yellow</code>, <code class="language-plaintext highlighter-rouge">green</code>, <code class="language-plaintext highlighter-rouge">teal</code>, <code class="language-plaintext highlighter-rouge">cyan</code></td>
+      <td>The 500 step of the scale, such as <code class="language-plaintext highlighter-rouge">green-500</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hero-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">hero-chulapa-text-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-hero-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-hero-color</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">landingpage-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">landingpage-chulapa-text-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-landing-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-landing-color</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-text-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-fg</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-hover-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-hover-bg-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-hover</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-hover-bg</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-active-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-disabled-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-active</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-disabled</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-hover-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand-hover</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">footer-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">footer-chulapa-text-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-footer-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-color</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">footer-chulapa-link-color</code>, <code class="language-plaintext highlighter-rouge">footer-chulapa-hover-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-footer-link-color</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-link-hover-color</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A token name wins over its legacy alias. As in <span class="chulapa">chulapa</span>, the navbar and
+footer colors a site leaves out follow their background. Without a skin, a
+<code class="language-plaintext highlighter-rouge">navbar-chulapa-*</code> option puts the navbar on the primary color, <span class="chulapa">chulapa</span>’s
+default. Hover backgrounds appear only in skins that use them.</p>
+
+<p>These names build without effect:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">blockquote-chulapa-*</code>, <code class="language-plaintext highlighter-rouge">thead-*</code>, <code class="language-plaintext highlighter-rouge">pre-*</code>, <code class="language-plaintext highlighter-rouge">pagination-*</code>,
+<code class="language-plaintext highlighter-rouge">footnote-*</code>, <code class="language-plaintext highlighter-rouge">indexcards-chulapa-*</code>, <code class="language-plaintext highlighter-rouge">chulapa-toc-bg</code>,
+<code class="language-plaintext highlighter-rouge">cactus-btn-text</code> and <code class="language-plaintext highlighter-rouge">landingpage-card-bg</code>. Style these components in
+custom CSS through their <code class="language-plaintext highlighter-rouge">.chulapa-*</code> classes or the Bootstrap 6 tokens
+they use, such as <code class="language-plaintext highlighter-rouge">--bs-table-*</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">light</code> and <code class="language-plaintext highlighter-rouge">dark</code>. Bootstrap 6 has no such theme colors; set the
+surface and text tokens, such as <code class="language-plaintext highlighter-rouge">bg-1</code> and <code class="language-plaintext highlighter-rouge">fg-body</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">border-radius</code>. Set the <code class="language-plaintext highlighter-rouge">radius-*</code> tokens.</li>
+  <li><code class="language-plaintext highlighter-rouge">enable-responsive-font-sizes</code>. Bootstrap 6 sizes the headings.</li>
+  <li><code class="language-plaintext highlighter-rouge">navbar-chulapa-toggler-*</code> and <code class="language-plaintext highlighter-rouge">footer-chulapa-icon-*</code>. The toggler
+follows the navbar text color and the footer icons follow the footer
+link color.</li>
+  <li><code class="language-plaintext highlighter-rouge">carousel-control-color</code> and <code class="language-plaintext highlighter-rouge">carousel-indicator-active-bg</code>. Bootstrap 6
+carousels have no matching tokens.</li>
+</ul>
+
+<p>Sass variables also fed compile-time utilities, contrast functions and
+plugin styles. CSS tokens cannot reproduce those: use Bootstrap 6’s native
+styles or custom CSS.</p>
+
+<h2 id="skins" aria-label="Skins">Skins<a href="#skins" class="chulapa-heading-anchor" title="Permalink to Skins"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Skins</span></a></h2>
+
+<p>Every <span class="chulapa">chulapa</span> skin name works. The skins keep their palettes, fonts and
+corner radii, with these changes:</p>
+
+<ul>
+  <li>Bootswatch skins adapt Bootswatch 5.3.8, whose palettes match the 4.6.2
+build that <span class="chulapa">chulapa</span> bundled. They take Bootswatch 5’s 16px body text, or
+17.6px in Litera.</li>
+  <li>Colors below 4.5:1 for text take a readable color of the same hue, such
+as the outline labels in United and Universal, the navbar text in
+Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
+text in Minty and Solar.</li>
+  <li>Lux uses its light 300 body weight: <span class="chulapa">chulapa</span>’s build asked for 200 but
+loaded only 400 and 600.</li>
+  <li>Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
+Solar and Cyborg their solid table rows and alerts. Materia keeps its
+elevated navbar and raised buttons, without Material’s underlined inputs
+and ripples.</li>
+  <li>TopHat skins keep <span class="chulapa">chulapa</span>’s palette overrides and fonts. <code class="language-plaintext highlighter-rouge">hootstrap</code>
+maps to TopHat’s Hollar.</li>
+  <li>Sketchy is not bundled.</li>
+  <li>A skin without a dark counterpart gets a generated one with
+<code class="language-plaintext highlighter-rouge">use-dual-mode</code>.</li>
+</ul>
+
+<p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md">skin migration guide</a>
+records each skin’s details.</p>
+
 <h2 id="web-fonts" aria-label="Web fonts">Web fonts<a href="#web-fonts" class="chulapa-heading-anchor" title="Permalink to Web fonts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Web fonts</span></a></h2>
 
 <p>Use <code class="language-plaintext highlighter-rouge">google_fonts</code> for stylesheets from <code class="language-plaintext highlighter-rouge">https://fonts.googleapis.com/</code>.
@@ -493,7 +701,7 @@ the navbar link and the no-JavaScript fallback lead to a 404. Create
 <p>Keep <code class="language-plaintext highlighter-rouge">search.landing_page</code> and <code class="language-plaintext highlighter-rouge">permalink</code> in step. A site that set
 <code class="language-plaintext highlighter-rouge">landing_page: /search.html</code> can use <code class="language-plaintext highlighter-rouge">permalink: /search.html</code>.</p>
 
-<p>Chulapa’s <code class="language-plaintext highlighter-rouge">google</code> and <code class="language-plaintext highlighter-rouge">simplesearch</code> providers are retired. To use the shared
+<p><span class="chulapa">chulapa</span>’s <code class="language-plaintext highlighter-rouge">google</code> and <code class="language-plaintext highlighter-rouge">simplesearch</code> providers are retired. To use the shared
 <span class="chulapa">chulapa2</span> interface, keep the existing search URL in <code class="language-plaintext highlighter-rouge">search.landing_page</code>
 and set the page’s <code class="language-plaintext highlighter-rouge">layout: search</code> with a matching <code class="language-plaintext highlighter-rouge">permalink</code>. Remove any
 copied provider includes and scripts. See the
@@ -519,12 +727,12 @@ results from the index.</p>
 <h2 id="search-and-sharing-metadata" aria-label="Search and sharing metadata">Search and sharing metadata<a href="#search-and-sharing-metadata" class="chulapa-heading-anchor" title="Permalink to Search and sharing metadata"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search and sharing metadata</span></a></h2>
 
 <p>Use the <code class="language-plaintext highlighter-rouge">social_*</code> fields for sharing metadata and <code class="language-plaintext highlighter-rouge">x_handle</code> for the site’s
-account on X. Chulapa’s <code class="language-plaintext highlighter-rouge">og_*</code> fields and <code class="language-plaintext highlighter-rouge">twitter_site</code> still work as
+account on X. <span class="chulapa">chulapa</span>’s <code class="language-plaintext highlighter-rouge">og_*</code> fields and <code class="language-plaintext highlighter-rouge">twitter_site</code> still work as
 fallbacks. Keep <code class="language-plaintext highlighter-rouge">canonical_url</code>, <code class="language-plaintext highlighter-rouge">seo_title</code> and <code class="language-plaintext highlighter-rouge">description</code> as before.
-See the <a href="configuration#search-and-social-metadata">metadata reference</a>
-for the fields and their defaults.</p>
+See <a href="seo-and-feeds#sharing-metadata">sharing metadata</a> for the fields and
+their defaults.</p>
 
-<p>Chulapa inferred the X Card’s author account from <code class="language-plaintext highlighter-rouge">author.links</code>. In <span class="chulapa">chulapa2</span>,
+<p><span class="chulapa">chulapa</span> inferred the X Card’s author account from <code class="language-plaintext highlighter-rouge">author.links</code>. In <span class="chulapa">chulapa2</span>,
 set <code class="language-plaintext highlighter-rouge">author.x_handle</code> explicitly in the page front matter or on the site author
 in <code class="language-plaintext highlighter-rouge">_config.yml</code> to emit <code class="language-plaintext highlighter-rouge">twitter:creator</code>. Use <code class="language-plaintext highlighter-rouge">x_handle</code> at the site root for
 the site account (<code class="language-plaintext highlighter-rouge">twitter:site</code>).</p>
@@ -536,24 +744,24 @@ the site account (<code class="language-plaintext highlighter-rouge">twitter:sit
 <h3 id="structured-data" aria-label="Structured data">Structured data<a href="#structured-data" class="chulapa-heading-anchor" title="Permalink to Structured data"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Structured data</span></a></h3>
 
 <p>Keep <code class="language-plaintext highlighter-rouge">schema_image</code> for post images and the <code class="language-plaintext highlighter-rouge">publisher</code> map when you have an
-explicit publisher. The <a href="configuration#structured-data">structured data reference</a>
+explicit publisher. The <a href="seo-and-feeds#structured-data">structured data reference</a>
 describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use <code class="language-plaintext highlighter-rouge">breadcrumb_list</code> to
 declare a more specific trail, even when the layout hides breadcrumbs.</p>
 
-<p>chulapa emitted one <code class="language-plaintext highlighter-rouge">&lt;script type="application/ld+json"&gt;</code> per entity.
+<p><span class="chulapa">chulapa</span> emitted one <code class="language-plaintext highlighter-rouge">&lt;script type="application/ld+json"&gt;</code> per entity.
 <span class="chulapa">chulapa2</span> emits a single script with an <code class="language-plaintext highlighter-rouge">@graph</code> array, and adds the
 <code class="language-plaintext highlighter-rouge">WebSite</code> entity only on the home page. Tests or scripts that read the old
 shape need to flatten <code class="language-plaintext highlighter-rouge">@graph</code> and find entities by <code class="language-plaintext highlighter-rouge">@id</code> or <code class="language-plaintext highlighter-rouge">@type</code>.</p>
 
-<p>The graph keeps chulapa’s identifiers, so search engines can match entities
+<p>The graph keeps <span class="chulapa">chulapa</span>’s identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
 matter is the exception: <span class="chulapa">chulapa2</span> identifies it on the post’s URL, while
-chulapa used the author’s own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
+<span class="chulapa">chulapa</span> used the author’s own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
 adds <code class="language-plaintext highlighter-rouge">author</code> to pages other than posts. Series chapters now also point to
-their series with <code class="language-plaintext highlighter-rouge">isPartOf</code>. A copy of the Chulapa documentation’s
+their series with <code class="language-plaintext highlighter-rouge">isPartOf</code>. A copy of the <span class="chulapa">chulapa</span> documentation’s
 <code class="language-plaintext highlighter-rouge">custom/series-jsonld.html</code> hook relied on variables that
 <code class="language-plaintext highlighter-rouge">snippets/series-data.html</code> no longer sets, such as <code class="language-plaintext highlighter-rouge">series_entity_id</code>, and
 emits <code class="language-plaintext highlighter-rouge">"@id": null</code>. Rebuild it from the series nodes in the head, which use
@@ -562,7 +770,7 @@ use <code class="language-plaintext highlighter-rouge">'/' | absolute_url | uri_
 
 <p>Video includes mark each player as a <code class="language-plaintext highlighter-rouge">VideoObject</code>. Supply the video’s
 own title, thumbnail, and publication date to also emit JSON-LD.
-See the <a href="configuration#embedded-video">video metadata reference</a>.</p>
+See the <a href="seo-and-feeds#videos">video metadata reference</a>.</p>
 
 <h2 id="comments" aria-label="Comments">Comments<a href="#comments" class="chulapa-heading-anchor" title="Permalink to Comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Comments</span></a></h2>
 
@@ -574,7 +782,7 @@ the generated stylesheet URL, including the site’s base path. See
 
 <p>For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
 preserve existing threads. The integration converts the site’s color
-values to RGB for the Disqus embed. See <a href="configuration#disqus">Disqus</a>.</p>
+values to RGB for the Disqus embed. See <a href="configuration#disqus-appearance">Disqus appearance</a>.</p>
 
 <p>Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
 If you want to keep one of them, move its embed into a site-owned include,
@@ -587,7 +795,7 @@ in <a href="https://github.com/dieghernan/chulapa2/issues/116">issue #116</a>.</
 
 <p>Keep <code class="language-plaintext highlighter-rouge">gtag_id</code> for Google Analytics 4 and <code class="language-plaintext highlighter-rouge">goatcounter</code> for GoatCounter.
 <span class="chulapa">chulapa2</span> expects a GA4 web stream measurement ID beginning with <code class="language-plaintext highlighter-rouge">G-</code> in
-<code class="language-plaintext highlighter-rouge">gtag_id</code>. If Chulapa used a Google tag ID beginning with <code class="language-plaintext highlighter-rouge">GT-</code>, copy the
+<code class="language-plaintext highlighter-rouge">gtag_id</code>. If <span class="chulapa">chulapa</span> used a Google tag ID beginning with <code class="language-plaintext highlighter-rouge">GT-</code>, copy the
 measurement ID from your GA4 web stream and use it in <code class="language-plaintext highlighter-rouge">gtag_id</code>. If you used
 Universal Analytics <code class="language-plaintext highlighter-rouge">analytics_id</code>, remove that key and set <code class="language-plaintext highlighter-rouge">gtag_id</code> to
 your GA4 measurement ID if you still need Google Analytics. See the
@@ -617,22 +825,20 @@ without any layout.</li>
   <li>HTML minification and the <code class="language-plaintext highlighter-rouge">compress</code> layout. <span class="chulapa">chulapa2</span> emits readable
 HTML. If a custom layout sets <code class="language-plaintext highlighter-rouge">layout: compress</code>, change it to
 <code class="language-plaintext highlighter-rouge">layout: minimal</code> or remove the line. Remove the <code class="language-plaintext highlighter-rouge">compress_html</code> settings
-from <code class="language-plaintext highlighter-rouge">_config.yml</code>. See the
-<a href="configuration#retired-chulapa-options">configuration reference</a>.</li>
+from <code class="language-plaintext highlighter-rouge">_config.yml</code>.</li>
   <li>The separate dark stylesheet <code class="language-plaintext highlighter-rouge">assets/css/dark/main.css</code>. <code class="language-plaintext highlighter-rouge">main.css</code>
 holds both color modes.</li>
   <li>The font file <code class="language-plaintext highlighter-rouge">assets/fonts/Chulapa/Chulapa-Bold_vmod.otf</code>. The
 typeface is at <code class="language-plaintext highlighter-rouge">assets/fonts/chulapa/Chulapa-Bold.otf</code>.</li>
-  <li>The <code class="language-plaintext highlighter-rouge">vars</code> names <code class="language-plaintext highlighter-rouge">carousel-control-color</code> and
-<code class="language-plaintext highlighter-rouge">carousel-indicator-active-bg</code>. Bootstrap 6 carousels have no matching
-tokens, so these settings have no effect.</li>
+  <li>Legacy <code class="language-plaintext highlighter-rouge">vars</code> names without a CSS token. See
+<a href="#legacy-vars-names">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a>.</li>
 </ul>
 
 <h2 id="update-layout-overrides-and-includes" aria-label="Update layout overrides and includes">Update layout overrides and includes<a href="#update-layout-overrides-and-includes" class="chulapa-heading-anchor" title="Permalink to Update layout overrides and includes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Update layout overrides and includes</span></a></h2>
 
 <p>A site that copies a theme layout or include into its own <code class="language-plaintext highlighter-rouge">_layouts/</code> or
 <code class="language-plaintext highlighter-rouge">_includes/</code> replaces the theme’s version. Jekyll builds the copy as it is,
-so it keeps chulapa’s markup and misses <span class="chulapa">chulapa2</span>’s fixes and features.
+so it keeps <span class="chulapa">chulapa</span>’s markup and misses <span class="chulapa">chulapa2</span>’s fixes and features.
 Delete overrides you no longer need. Rebuild the rest from the <span class="chulapa">chulapa2</span> file
 and re-add only your site’s changes. The
 <code class="language-plaintext highlighter-rouge">_includes/custom/custom_article_footer.html</code> hook covers content added at
@@ -648,7 +854,7 @@ build:</p>
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>chulapa</th>
+      <th><span class="chulapa">chulapa</span></th>
       <th><span class="chulapa">chulapa2</span></th>
     </tr>
   </thead>
@@ -686,7 +892,7 @@ build:</p>
 includes needs the Bootstrap 6 equivalents. Apply the
 <a href="https://getbootstrap.com/docs/5.3/migration/">Bootstrap 5 migration guide</a>
 first, then the <a href="https://getbootstrap.com/docs/6.0/guides/migration/">Bootstrap 6 migration guide</a>.
-Common changes in chulapa content:</p>
+Common changes in <span class="chulapa">chulapa</span> content:</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -789,7 +995,7 @@ steps of the same size:</p>
 
 <h3 id="blog-index-and-404-pages" aria-label="Blog index and 404 pages">Blog index and 404 pages<a href="#blog-index-and-404-pages" class="chulapa-heading-anchor" title="Permalink to Blog index and 404 pages"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blog index and 404 pages</span></a></h3>
 
-<p>chulapa did not distribute a blog index or a 404 page. Its documentation
+<p><span class="chulapa">chulapa</span> did not distribute a blog index or a 404 page. Its documentation
 provided templates that sites copied into their own pages. <span class="chulapa">chulapa2</span>
 publishes updated templates at
 <a href="https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html"><code class="language-plaintext highlighter-rouge">blog/index.html</code></a>
@@ -801,7 +1007,7 @@ pagination’s <code class="language-plaintext highlighter-rouge">&lt;nav&gt;</c
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>chulapa</th>
+      <th><span class="chulapa">chulapa</span></th>
       <th><span class="chulapa">chulapa2</span></th>
     </tr>
   </thead>
@@ -828,7 +1034,7 @@ pagination’s <code class="language-plaintext highlighter-rouge">&lt;nav&gt;</c
     </tr>
     <tr>
       <td>A 404 wrapper such as <code class="language-plaintext highlighter-rouge">&lt;div class="my-auto text-center"&gt;</code></td>
-      <td><code class="language-plaintext highlighter-rouge">&lt;main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center"&gt;</code>. chulapa’s <code class="language-plaintext highlighter-rouge">minimal</code> layout centered it; <span class="chulapa">chulapa2</span>’s does not.</td>
+      <td><code class="language-plaintext highlighter-rouge">&lt;main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center"&gt;</code>. <span class="chulapa">chulapa</span>’s <code class="language-plaintext highlighter-rouge">minimal</code> layout centered it; <span class="chulapa">chulapa2</span>’s does not.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">display-1 font-weight-bold</code>, <code class="language-plaintext highlighter-rouge">fa-times-circle</code></td>
@@ -849,7 +1055,7 @@ indentation.</p>
 <p>The <span class="chulapa">chulapa2</span> templates show the result. better404.js reads the
 <code class="language-plaintext highlighter-rouge">sitemap.xml</code> that jekyll-sitemap
 writes; without one it suggests the home page.
-Unlike chulapa’s row spread across the column, the pagination is a compact
+Unlike <span class="chulapa">chulapa</span>’s row spread across the column, the pagination is a compact
 centered group, and its links take the skin’s control radius. The theme’s
 CSS does this, so the copied <code class="language-plaintext highlighter-rouge">justify-content-around</code>, <code class="language-plaintext highlighter-rouge">flex-grow-1</code> and
 <code class="language-plaintext highlighter-rouge">rounded-0</code> classes can stay.</p>
@@ -857,7 +1063,7 @@ CSS does this, so the copied <code class="language-plaintext highlighter-rouge">
 <h3 id="alerts-and-callouts-in-markdown" aria-label="Alerts and callouts in Markdown">Alerts and callouts in Markdown<a href="#alerts-and-callouts-in-markdown" class="chulapa-heading-anchor" title="Permalink to Alerts and callouts in Markdown"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Alerts and callouts in Markdown</span></a></h3>
 
 <p>For editorial notices in Markdown, use <span class="chulapa">chulapa2</span>’s <code class="language-plaintext highlighter-rouge">.callout-*</code> classes instead
-of Bootstrap <code class="language-plaintext highlighter-rouge">.alert</code>. They preserve Chulapa’s Kramdown syntax and provide a
+of Bootstrap <code class="language-plaintext highlighter-rouge">.alert</code>. They preserve <span class="chulapa">chulapa</span>’s Kramdown syntax and provide a
 named, styled callout:</p>
 
 <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>This is an important note.
@@ -876,9 +1082,9 @@ color classes with theme classes:</p>
 </code></pre></div></div>
 
 <p>The callout classes, such as <code class="language-plaintext highlighter-rouge">.callout-note</code>, need no renaming. Their colors
-follow GitHub’s alerts, as in chulapa’s development version: note info, tip
+follow GitHub’s alerts, as in <span class="chulapa">chulapa</span>’s development version: note info, tip
 success, important primary, warning warning and caution danger. Up to
-chulapa v2.3.0, important used the danger color and caution the primary color.
+<span class="chulapa">chulapa</span> v2.3.0, important used the danger color and caution the primary color.
 Callouts use the body text size, a surface and border tinted from the skin’s
 role color, an inner accent band as in Bootstrap 6’s documentation instead of
 the title bar, links in the title color, and Bootstrap Icons instead of Font
@@ -887,13 +1093,13 @@ optional.</p>
 
 <h2 id="update-custom-css" aria-label="Update custom CSS">Update custom CSS<a href="#update-custom-css" class="chulapa-heading-anchor" title="Permalink to Update custom CSS"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Update custom CSS</span></a></h2>
 
-<p><span class="chulapa">chulapa2</span> names its own classes <code class="language-plaintext highlighter-rouge">.chulapa-&lt;name&gt;</code>. These chulapa classes
+<p><span class="chulapa">chulapa2</span> names its own classes <code class="language-plaintext highlighter-rouge">.chulapa-&lt;name&gt;</code>. These <span class="chulapa">chulapa</span> classes
 are renamed:</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>chulapa</th>
+      <th><span class="chulapa">chulapa</span></th>
       <th><span class="chulapa">chulapa2</span></th>
     </tr>
   </thead>
@@ -937,7 +1143,7 @@ are renamed:</p>
   </tbody>
 </table></div>
 
-<p>Page subtitles use <code class="language-plaintext highlighter-rouge">.chulapa-subtitle</code>, as in chulapa, without <code class="language-plaintext highlighter-rouge">.lead</code>.
+<p>Page subtitles use <code class="language-plaintext highlighter-rouge">.chulapa-subtitle</code>, as in <span class="chulapa">chulapa</span>, without <code class="language-plaintext highlighter-rouge">.lead</code>.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through <code class="language-plaintext highlighter-rouge">vars</code> or the custom properties in the
 <a href="theming">theming reference</a>.</p>
@@ -964,22 +1170,22 @@ utilities:</p>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p><span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at chulapa’s
-<code class="language-plaintext highlighter-rouge">assets/css/main.css</code> path, including the code highlighting that chulapa
+<p><span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at <span class="chulapa">chulapa</span>’s
+<code class="language-plaintext highlighter-rouge">assets/css/main.css</code> path, including the code highlighting that <span class="chulapa">chulapa</span>
 published separately at <code class="language-plaintext highlighter-rouge">assets/css/highlighter.css</code>. A custom layout or
 script that links or replaces <code class="language-plaintext highlighter-rouge">highlighter.css</code>, or uses its <code class="language-plaintext highlighter-rouge">csshigh</code> id,
 no longer finds it. <code class="language-plaintext highlighter-rouge">custom.css</code> still loads after <code class="language-plaintext highlighter-rouge">main.css</code>.</p>
 
-<p>If you left <code class="language-plaintext highlighter-rouge">highlight</code> unset in Chulapa, <span class="chulapa">chulapa2</span> uses the active skin’s
+<p>If you left <code class="language-plaintext highlighter-rouge">highlight</code> unset in <span class="chulapa">chulapa</span>, <span class="chulapa">chulapa2</span> uses the active skin’s
 colors for syntax highlighting. Set <code class="language-plaintext highlighter-rouge">chulapa-skin.highlight: default</code> to keep
-Chulapa’s classic default palette.</p>
+<span class="chulapa">chulapa</span>’s classic default palette.</p>
 
 <h2 id="font-awesome" aria-label="Font Awesome">Font Awesome<a href="#font-awesome" class="chulapa-heading-anchor" title="Permalink to Font Awesome"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Font Awesome</span></a></h2>
 
 <p>Set <code class="language-plaintext highlighter-rouge">fa_version: 6</code> or <code class="language-plaintext highlighter-rouge">fa_version: 7</code> to keep using Font Awesome Free icons
-in <code class="language-plaintext highlighter-rouge">project_links</code>, <code class="language-plaintext highlighter-rouge">author.links</code> and <code class="language-plaintext highlighter-rouge">footer.links</code>. If your Chulapa
+in <code class="language-plaintext highlighter-rouge">project_links</code>, <code class="language-plaintext highlighter-rouge">author.links</code> and <code class="language-plaintext highlighter-rouge">footer.links</code>. If your <span class="chulapa">chulapa</span>
 configuration sets neither <code class="language-plaintext highlighter-rouge">fa_version</code> nor a Kit key, set <code class="language-plaintext highlighter-rouge">fa_version: 7</code>,
-the version Chulapa loaded by default. An omitted or unsupported version
+the version <span class="chulapa">chulapa</span> loaded by default. An omitted or unsupported version
 leaves Bootstrap Icons enabled and displays labels for Font Awesome links.
 Keep <code class="language-plaintext highlighter-rouge">fa_kit_code</code> if you use a hosted Kit. It takes
 precedence over <code class="language-plaintext highlighter-rouge">fa_version</code>, and the Kit settings determine the version
@@ -1019,7 +1225,7 @@ metadata audit will decide.</li>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#legacy-vars-names" class="nav-link">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a></li><li class="nav-item d-block"><a href="#skins" class="nav-link">Skins</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
                 </nav>
               </div>
             </dialog>

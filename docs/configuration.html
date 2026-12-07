@@ -12,8 +12,8 @@
     <title>Configuration · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/configuration">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/configuration">
-    <meta name="description" content="This page lists the _config.yml settings and front matter keys that chulapa2 implements so far. The Status column compares each key with chulapa:">
-    <meta property="og:description" content="This page lists the _config.yml settings and front matter keys that chulapa2 implements so far. The Status column compares each key with chulapa:">
+    <meta name="description" content="This page lists the site settings that chulapa2 reads from _config.yml. Restart jekyll serve after changing them. Page settings are in Front matter and layouts, colors and fonts in Theming and skins, and metadata in SEO, feeds and structured data.">
+    <meta property="og:description" content="This page lists the site settings that chulapa2 reads from _config.yml. Restart jekyll serve after changing them. Page settings are in Front matter and layouts, colors and fonts in Theming and skins, and metadata in SEO, feeds and structured data.">
     <meta property="og:title" content="Configuration · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Configuration",
-            "description": "This page lists the _config.yml settings and front matter keys that chulapa2 implements so far. The Status column compares each key with chulapa:",
+            "description": "This page lists the site settings that chulapa2 reads from _config.yml. Restart jekyll serve after changing them. Page settings are in Front matter and layouts, colors and fonts in Theming and skins, and metadata in SEO, feeds and structured data.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/configuration#breadcrumb" }
           },
           {
@@ -64,7 +64,10 @@
             "name": "Reference",
             "hasPart": [
               { "@id": "https://dieghernan.github.io/chulapa2/docs/configuration" },
-              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" }
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/front-matter" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/includes" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" }
             ]
           }
         ]
@@ -128,9 +131,6 @@
                     <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
                   </div>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
-                </li>
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
@@ -189,7 +189,7 @@
           <div class="row justify-content-center">
             <div class="col-12">
               <h1 class="p-name fs-5xl">Configuration</h1><hr class="mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Every <code>_config.yml</code> option and front matter key</p>
+              <p class="chulapa-subtitle p-summary fs-2xl">Every <code>_config.yml</code> setting</p>
             </div>
           </div>
         </div>
@@ -213,12 +213,12 @@
 <div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Reference</p>
-    <p class="mb-0">Page 1 of 2</p>
+    <p class="mb-0">Page 1 of 5</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="1" max="2" aria-label="Reference progress, Page 1 of 2">1 of 2</progress>
+      <progress class="chulapa-series-progress" value="1" max="5" aria-label="Reference progress, Page 1 of 5">1 of 5</progress>
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/theming" title="Theming and skins">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Theming and skins</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/front-matter" title="Front matter and layouts">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Front matter and layouts</span></a>
       </nav>
     </div>
     <details class="chulapa-series-index mt-2">
@@ -226,114 +226,23 @@
       <nav aria-label="Reference">
         <ol class="mb-0 ps-6">
         <li><span class="chulapa-series-item fw-bold" aria-current="page">Configuration <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
         <li><a class="chulapa-series-item" href="/chulapa2/docs/theming">Theming and skins</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/includes">Public includes</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
         </ol>
       </nav>
     </details>
   </div>
 </div>
 <!-- /chulapa-search-skip -->
-<p>This page lists the <code class="language-plaintext highlighter-rouge">_config.yml</code> settings and front matter keys that
-<span class="chulapa">chulapa2</span> implements so far. The Status column compares each key with
-chulapa:</p>
+<p>This page lists the site settings that <span class="chulapa">chulapa2</span>
+reads from <code class="language-plaintext highlighter-rouge">_config.yml</code>. Restart <code class="language-plaintext highlighter-rouge">jekyll serve</code> after changing them. Page
+settings are in <a href="front-matter">Front matter and layouts</a>, colors and fonts
+in <a href="theming">Theming and skins</a>, and metadata in
+<a href="seo-and-feeds">SEO, feeds and structured data</a>.</p>
 
-<ul>
-  <li><strong>chulapa</strong>: works as in chulapa.</li>
-  <li><strong>Extended</strong>: works as in chulapa and accepts more values.</li>
-  <li><strong>New</strong>: added in <span class="chulapa">chulapa2</span>.</li>
-  <li><strong>Renamed</strong>: prefer the new spelling. See <a href="#renamed-yaml-keys">renamed YAML keys</a>.</li>
-</ul>
-
-<p><a href="#retired-chulapa-options">Retired chulapa options</a> lists the keys that
-<span class="chulapa">chulapa2</span> drops on purpose. Keys that <span class="chulapa">chulapa2</span> does not implement yet are
-listed in the <a href="migrating-from-chulapa#not-available-yet">migration guide</a>
-and tracked in the <a href="https://github.com/dieghernan/chulapa2/issues/3">roadmap</a>.
-Update this reference whenever a change adds, extends or retires a key.</p>
-
-<h2 id="renamed-yaml-keys" aria-label="Renamed YAML keys">Renamed YAML keys<a href="#renamed-yaml-keys" class="chulapa-heading-anchor" title="Permalink to Renamed YAML keys"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Renamed YAML keys</span></a></h2>
-
-<p>Use the preferred spelling in new configuration. The Chulapa names in the
-right column remain supported as fallbacks. For the archive flag, an explicit
-<code class="language-plaintext highlighter-rouge">false</code> takes precedence over the old key. An empty Google Fonts list clears the
-old list, and an empty header image or alt text clears its old value.</p>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Scope</th>
-      <th>Preferred in <span class="chulapa">chulapa2</span></th>
-      <th>Chulapa fallback</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Site</td>
-      <td><code class="language-plaintext highlighter-rouge">google_fonts</code></td>
-      <td><code class="language-plaintext highlighter-rouge">googlefonts</code></td>
-    </tr>
-    <tr>
-      <td>Site</td>
-      <td><code class="language-plaintext highlighter-rouge">x_handle</code></td>
-      <td><code class="language-plaintext highlighter-rouge">twitter_site</code></td>
-    </tr>
-    <tr>
-      <td>Site or page</td>
-      <td><code class="language-plaintext highlighter-rouge">lang</code></td>
-      <td><code class="language-plaintext highlighter-rouge">locale</code></td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td><code class="language-plaintext highlighter-rouge">header_image</code></td>
-      <td><code class="language-plaintext highlighter-rouge">header_img</code></td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td><code class="language-plaintext highlighter-rouge">header_image_alt</code></td>
-      <td><code class="language-plaintext highlighter-rouge">header_img_alt</code></td>
-    </tr>
-    <tr>
-      <td>Archive page</td>
-      <td><code class="language-plaintext highlighter-rouge">include_undated</code></td>
-      <td><code class="language-plaintext highlighter-rouge">include_missdates</code></td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_title</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_title</code></td>
-    </tr>
-    <tr>
-      <td>Site or page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_image</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_image</code></td>
-    </tr>
-    <tr>
-      <td>Site or page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_image_alt</code>, <code class="language-plaintext highlighter-rouge">social_image_width</code>, <code class="language-plaintext highlighter-rouge">social_image_height</code>, <code class="language-plaintext highlighter-rouge">social_image_type</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_image_alt</code>, <code class="language-plaintext highlighter-rouge">og_image_width</code>, <code class="language-plaintext highlighter-rouge">og_image_height</code>, <code class="language-plaintext highlighter-rouge">og_image_type</code></td>
-    </tr>
-    <tr>
-      <td>Site or page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_locale</code>, <code class="language-plaintext highlighter-rouge">social_locale_alternates</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_locale</code>, <code class="language-plaintext highlighter-rouge">og_locale_alternate</code></td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_type</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_type</code></td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td><code class="language-plaintext highlighter-rouge">social_article_author</code>, <code class="language-plaintext highlighter-rouge">social_article_section</code></td>
-      <td><code class="language-plaintext highlighter-rouge">og_article_author</code>, <code class="language-plaintext highlighter-rouge">og_article_section</code></td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h2 id="site-settings" aria-label="Site settings">Site settings<a href="#site-settings" class="chulapa-heading-anchor" title="Permalink to Site settings"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Site settings</span></a></h2>
-
-<p>Set these in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
-
-<h3 id="site-identity" aria-label="Site identity">Site identity<a href="#site-identity" class="chulapa-heading-anchor" title="Permalink to Site identity"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Site identity</span></a></h3>
+<h2 id="site-identity" aria-label="Site identity">Site identity<a href="#site-identity" class="chulapa-heading-anchor" title="Permalink to Site identity"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Site identity</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -341,7 +250,6 @@ old list, and an empty header image or alt text clears its old value.</p>
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
@@ -349,78 +257,88 @@ old list, and an empty header image or alt text clears its old value.</p>
       <td><code class="language-plaintext highlighter-rouge">title</code></td>
       <td> </td>
       <td>Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">baseurl</code></td>
-      <td> </td>
-      <td>Public origin and path. Layouts build asset and link URLs with <code class="language-plaintext highlighter-rouge">absolute_url</code>.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">lang</code></td>
-      <td><code class="language-plaintext highlighter-rouge">en-US</code></td>
-      <td>Site language for <code class="language-plaintext highlighter-rouge">&lt;html lang&gt;</code> and translated dates. <code class="language-plaintext highlighter-rouge">locale</code> is read when <code class="language-plaintext highlighter-rouge">lang</code> is unset.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">author</code></td>
-      <td> </td>
-      <td>Site author with <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">location</code>, <code class="language-plaintext highlighter-rouge">avatar</code> and <code class="language-plaintext highlighter-rouge">links</code>, as for the page <code class="language-plaintext highlighter-rouge">author</code>. Used when a page sets no author.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">author.x_handle</code></td>
-      <td> </td>
-      <td>Explicit X account of the author for <code class="language-plaintext highlighter-rouge">twitter:creator</code>. A page’s author takes precedence over the site author. Accepts a handle with or without <code class="language-plaintext highlighter-rouge">@</code>.</td>
-      <td>New</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">x_handle</code></td>
-      <td> </td>
-      <td>Account used by the X Card and the “Share on X” link. <code class="language-plaintext highlighter-rouge">twitter_site</code> is accepted as a fallback.</td>
-      <td>Extended</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">description</code></td>
       <td> </td>
-      <td>Default metadata description for the home page.</td>
-      <td>chulapa</td>
+      <td>Metadata description of the home page and the feeds.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">subtitle</code></td>
+      <td> </td>
+      <td>Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when <code class="language-plaintext highlighter-rouge">description</code> is unset.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">baseurl</code></td>
+      <td> </td>
+      <td>Public origin, such as <code class="language-plaintext highlighter-rouge">https://ana.github.io</code>, and path, such as <code class="language-plaintext highlighter-rouge">/blog</code>. Layouts build asset and link URLs from both.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lang</code></td>
+      <td><code class="language-plaintext highlighter-rouge">en-US</code></td>
+      <td>Site language for <code class="language-plaintext highlighter-rouge">&lt;html lang&gt;</code>, the feeds and translated dates.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">author</code></td>
+      <td> </td>
+      <td>Site author: <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">location</code>, <code class="language-plaintext highlighter-rouge">avatar</code>, <code class="language-plaintext highlighter-rouge">x_handle</code> and <code class="language-plaintext highlighter-rouge">links</code>, as for a <a href="front-matter#article-header">page author</a>. Used when a page sets no author.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">x_handle</code></td>
+      <td> </td>
+      <td>The site’s account on X, with or without <code class="language-plaintext highlighter-rouge">@</code>, for the X Card and the “Share on X” link.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">social_image</code></td>
       <td> </td>
-      <td>Default sharing image. <code class="language-plaintext highlighter-rouge">og_image</code> is accepted as a fallback. The associated <code class="language-plaintext highlighter-rouge">social_image_*</code> fields describe this image.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_locale</code>, <code class="language-plaintext highlighter-rouge">social_locale_alternates</code></td>
-      <td> </td>
-      <td>Default Open Graph locale and alternate locales. Accepts Chulapa’s <code class="language-plaintext highlighter-rouge">og_locale</code> and <code class="language-plaintext highlighter-rouge">og_locale_alternate</code> as fallbacks.</td>
-      <td>Extended</td>
+      <td>Default sharing image. See <a href="seo-and-feeds#sharing-metadata">sharing metadata</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">words_per_minute</code></td>
       <td><code class="language-plaintext highlighter-rouge">200</code></td>
-      <td>Reading speed for the reading time in the tag and category clouds.</td>
-      <td>chulapa</td>
+      <td>Reading speed for the reading times in the tag and category clouds and the feeds.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">publisher</code></td>
+      <td> </td>
+      <td>Publisher for structured data. See <a href="seo-and-feeds#structured-data">structured data</a>.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>When <code class="language-plaintext highlighter-rouge">author.name</code> is unset, the author card and footer use the GitHub owner
-name, and the footer then falls back to <code class="language-plaintext highlighter-rouge">title</code>.</p>
+<p>Without <code class="language-plaintext highlighter-rouge">author.name</code>, the footer shows <code class="language-plaintext highlighter-rouge">title</code>. With
+<a href="#plugins">jekyll-github-metadata</a>, the author card and footer use the
+repository owner’s name instead.</p>
 
-<h3 id="blog-pagination" aria-label="Blog pagination">Blog pagination<a href="#blog-pagination" class="chulapa-heading-anchor" title="Permalink to Blog pagination"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blog pagination</span></a></h3>
+<h2 id="plugins" aria-label="Plugins">Plugins<a href="#plugins" class="chulapa-heading-anchor" title="Permalink to Plugins"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Plugins</span></a></h2>
 
-<p><span class="chulapa">chulapa2</span> depends on <a href="https://jekyllrb.com/docs/pagination/">jekyll-paginate</a>
-and, for <code class="language-plaintext highlighter-rouge">sitemap.xml</code>, <a href="https://github.com/jekyll/jekyll-sitemap">jekyll-sitemap</a>,
-as chulapa did. List both under <code class="language-plaintext highlighter-rouge">plugins</code>. The theme also writes chulapa’s
-<code class="language-plaintext highlighter-rouge">/sitemap.txt</code>, one absolute URL per line, using a page’s <code class="language-plaintext highlighter-rouge">canonical_url</code> when
-it is absolute or root-relative. A page with <code class="language-plaintext highlighter-rouge">sitemap: false</code> stays out of
-both sitemaps.
-A site’s blog index, such as <code class="language-plaintext highlighter-rouge">blog/index.html</code>, writes chulapa’s pagination
-markup in a <code class="language-plaintext highlighter-rouge">&lt;nav class="chulapa-pagination"&gt;</code>, which the theme styles.</p>
+<p><span class="chulapa">chulapa2</span> works with these optional Jekyll plugins.
+List those you use under <code class="language-plaintext highlighter-rouge">plugins</code>, and in the <code class="language-plaintext highlighter-rouge">Gemfile</code>:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Plugin</th>
+      <th>Enables</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://jekyllrb.com/docs/pagination/">jekyll-paginate</a></td>
+      <td>Blog index pagination with <code class="language-plaintext highlighter-rouge">paginate</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/jekyll/jekyll-sitemap">jekyll-sitemap</a></td>
+      <td><code class="language-plaintext highlighter-rouge">sitemap.xml</code>, which the 404 page reads to suggest the closest page.</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/jekyll/github-metadata">jekyll-github-metadata</a></td>
+      <td>Fallbacks from the GitHub repository when a setting is missing: the owner’s name, profile and avatar for the author, footer, sharing image and publisher; the repository name for the feed title; and the repository description for the RSS description.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2 id="blog-pagination" aria-label="Blog pagination">Blog pagination<a href="#blog-pagination" class="chulapa-heading-anchor" title="Permalink to Blog pagination"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blog pagination</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -428,7 +346,6 @@ markup in a <code class="language-plaintext highlighter-rouge">&lt;nav class="ch
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
@@ -436,27 +353,27 @@ markup in a <code class="language-plaintext highlighter-rouge">&lt;nav class="ch
       <td><code class="language-plaintext highlighter-rouge">paginate</code></td>
       <td> </td>
       <td>Documents on each page of the blog index.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">paginate_path</code></td>
       <td> </td>
       <td>Path of the later pages, such as <code class="language-plaintext highlighter-rouge">/blog/page:num/</code>.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">paginator_maxnum</code></td>
       <td><code class="language-plaintext highlighter-rouge">3</code></td>
-      <td>Most page numbers in chulapa’s pagination, at least 2. Read by the page’s markup.</td>
-      <td>chulapa</td>
+      <td>Most page numbers shown, at least 2.</td>
     </tr>
   </tbody>
 </table></div>
 
-<h3 id="series" aria-label="Series">Series<a href="#series" class="chulapa-heading-anchor" title="Permalink to Series"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Series</span></a></h3>
+<p>Pagination needs a blog index page, such as <code class="language-plaintext highlighter-rouge">blog/index.html</code>, with the
+pagination markup in a <code class="language-plaintext highlighter-rouge">&lt;nav class="chulapa-pagination"&gt;</code>. Start from the
+<a href="https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html">documentation site’s blog index</a>.</p>
 
-<p>Reading series for the <code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code> include. Each key
-under <code class="language-plaintext highlighter-rouge">series</code> is a series ID.</p>
+<h2 id="series" aria-label="Series">Series<a href="#series" class="chulapa-heading-anchor" title="Permalink to Series"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Series</span></a></h2>
+
+<p>Reading series group pages in order. Each key under <code class="language-plaintext highlighter-rouge">series</code> is a series ID.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -464,44 +381,37 @@ under <code class="language-plaintext highlighter-rouge">series</code> is a seri
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">series.&lt;id&gt;.label</code></td>
       <td> </td>
-      <td>Visible name, with Markdown and HTML. A label without text hides the series. Accessible names use its text.</td>
-      <td>chulapa</td>
+      <td>Visible name, with Markdown and HTML. A label without text hides the series.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">series.&lt;id&gt;.part_label</code></td>
       <td><code class="language-plaintext highlighter-rouge">Part</code></td>
       <td>Counter prefix, as in “Part 2 of 4”.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">series.&lt;id&gt;.index_label</code></td>
       <td><code class="language-plaintext highlighter-rouge">Series index</code></td>
       <td>Label of the collapsed index.</td>
-      <td>chulapa</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>A page, post or collection document joins with <code class="language-plaintext highlighter-rouge">series: [{id, order}]</code> in
-its front matter, with an integer <code class="language-plaintext highlighter-rouge">order</code> unique in the series. Add
-<code class="language-plaintext highlighter-rouge">{% include snippets/series-chapters.html %}</code> where the
-navigation should show; <code class="language-plaintext highlighter-rouge">series_page</code> shows another document’s series and
-<code class="language-plaintext highlighter-rouge">series_id</code> only one of them. A series shows once it has two members.</p>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">series</span><span class="pi">:</span>
+  <span class="na">madrid</span><span class="pi">:</span>
+    <span class="na">label</span><span class="pi">:</span> <span class="s">Walking Madrid</span>
+    <span class="na">part_label</span><span class="pi">:</span> <span class="s">Walk</span>
+</code></pre></div></div>
 
-<h3 id="search" aria-label="Search">Search<a href="#search" class="chulapa-heading-anchor" title="Permalink to Search"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search</span></a></h3>
+<p>Pages join a series <a href="front-matter#series">in their front matter</a>. A series
+shows once it has two members.</p>
 
-<p>The site search uses MiniSearch or Fuse.js, loaded from jsDelivr at a fixed
-version only when a visitor opens it. A search icon in the navbar opens a
-dialog, also with Ctrl+K or ⌘+K; without JavaScript it links to the search
-page. Create a page with <code class="language-plaintext highlighter-rouge">layout: search</code> at <code class="language-plaintext highlighter-rouge">search.landing_page</code>. It reads
-<code class="language-plaintext highlighter-rouge">?q=</code>, so results can be linked.</p>
+<h2 id="search" aria-label="Search">Search<a href="#search" class="chulapa-heading-anchor" title="Permalink to Search"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -509,88 +419,64 @@ page. Create a page with <code class="language-plaintext highlighter-rouge">layo
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.provider</code></td>
       <td> </td>
-      <td><code class="language-plaintext highlighter-rouge">minisearch</code> (recommended), <code class="language-plaintext highlighter-rouge">fusejs</code> or <code class="language-plaintext highlighter-rouge">algolia</code> turns the search on. MiniSearch and Fuse.js require every word, match the word being typed as a prefix or allow typos, and ignore accents. Algolia queries an existing hosted index.</td>
-      <td>Extended</td>
+      <td><code class="language-plaintext highlighter-rouge">minisearch</code> (recommended), <code class="language-plaintext highlighter-rouge">fusejs</code> or <code class="language-plaintext highlighter-rouge">algolia</code> turns the search on.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.label</code></td>
       <td><code class="language-plaintext highlighter-rouge">Search</code></td>
       <td>Name of the navbar icon and placeholder of the search box.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.landing_page</code></td>
       <td><code class="language-plaintext highlighter-rouge">/search</code></td>
-      <td>Path of the search page.</td>
-      <td>chulapa</td>
+      <td>Path of the search page. Create it with <code class="language-plaintext highlighter-rouge">layout: search</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.maxwords</code></td>
       <td><code class="language-plaintext highlighter-rouge">30</code></td>
-      <td>Words of each page’s text in the local index used by Fuse.js and MiniSearch. Titles, subtitles, excerpts, tags and categories are always indexed.</td>
-      <td>chulapa</td>
+      <td>Words of each page’s text in the local index. Titles, subtitles, excerpts, tags and categories are always indexed.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.show_attrib</code></td>
       <td><code class="language-plaintext highlighter-rouge">true</code></td>
       <td><code class="language-plaintext highlighter-rouge">false</code> hides the search provider attribution.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">search.algolia_logo</code></td>
       <td><code class="language-plaintext highlighter-rouge">true</code></td>
-      <td><code class="language-plaintext highlighter-rouge">false</code> hides Algolia’s logo. Check your plan’s attribution requirements before hiding it.</td>
-      <td>chulapa</td>
+      <td><code class="language-plaintext highlighter-rouge">false</code> hides Algolia’s logo. Check your plan’s attribution requirements first.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">algolia.application_id</code>, <code class="language-plaintext highlighter-rouge">algolia.index_name</code>, <code class="language-plaintext highlighter-rouge">algolia.search_only_api_key</code></td>
+      <td> </td>
+      <td>The Algolia index that <code class="language-plaintext highlighter-rouge">provider: algolia</code> queries.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>With <code class="language-plaintext highlighter-rouge">search.provider: algolia</code>, set <code class="language-plaintext highlighter-rouge">algolia.application_id</code>,
-<code class="language-plaintext highlighter-rouge">algolia.index_name</code> and <code class="language-plaintext highlighter-rouge">algolia.search_only_api_key</code>. The user interface
-reads the existing Chulapa records, including their titles, HTML snippets
-and images. Keep <code class="language-plaintext highlighter-rouge">files_to_exclude</code>, <code class="language-plaintext highlighter-rouge">extensions_to_index</code>,
-<code class="language-plaintext highlighter-rouge">nodes_to_index</code> and <code class="language-plaintext highlighter-rouge">settings</code> in the indexing project’s configuration if
-it uses them. For an Algolia index with one record per section, set
-<code class="language-plaintext highlighter-rouge">attributeForDistinct: url</code> and <code class="language-plaintext highlighter-rouge">distinct: true</code> under <code class="language-plaintext highlighter-rouge">algolia.settings</code>
-to show only the most relevant section of each page.</p>
+<p>MiniSearch and Fuse.js search an index that the theme builds at
+<code class="language-plaintext highlighter-rouge">assets/search.json</code>. They require every word, match the word being typed as
+a prefix or allow typos, and ignore accents. They load from jsDelivr only
+when a visitor opens the search. Fuse.js loads from a <code class="language-plaintext highlighter-rouge">blob:</code> URL, so a site
+with a strict Content Security Policy adds <code class="language-plaintext highlighter-rouge">blob:</code> to <code class="language-plaintext highlighter-rouge">script-src</code>.</p>
 
-<p>The search dialog, search page, and inline search show up to four suggestions
-while the search box is empty. Fuse.js and MiniSearch use the first entries
-in the JSON index. Algolia uses the results of an empty query.</p>
-
-<p>Fuse.js is an ES module that the theme fetches with its integrity checked and
-imports from a <code class="language-plaintext highlighter-rouge">blob:</code> URL, so a site with a strict Content Security Policy
-adds <code class="language-plaintext highlighter-rouge">blob:</code> to <code class="language-plaintext highlighter-rouge">script-src</code> for Fuse.js.</p>
+<p>Algolia queries an index that you build and publish yourself. For an index
+with one record per section, set <code class="language-plaintext highlighter-rouge">attributeForDistinct: url</code> and
+<code class="language-plaintext highlighter-rouge">distinct: true</code> under <code class="language-plaintext highlighter-rouge">algolia.settings</code> to show only the best section of
+each page. Algolia searches are left out of Algolia Analytics.</p>
 
 <p>A page without a title, or with <code class="language-plaintext highlighter-rouge">include_on_search: false</code> or <code class="language-plaintext highlighter-rouge">robots:
-noindex</code>, stays out of the local index. Algolia indexes with its own
-configuration: this site lists the 404 and search pages in <code class="language-plaintext highlighter-rouge">files_to_exclude</code>.
-<code class="language-plaintext highlighter-rouge">{% include search/local.html %}</code> adds a
-search box to any page, such as the 404 page: it lists the first results and
-links to the search page. The <code class="language-plaintext highlighter-rouge">provider</code> parameter selects the engine, and
-<code class="language-plaintext highlighter-rouge">index</code> selects the JSON index. To add a standalone search page without
-<code class="language-plaintext highlighter-rouge">search.provider</code>, pass both parameters and use <code class="language-plaintext highlighter-rouge">mode="page"</code>.
-The local index stores titles and excerpts as text for search. An optional
-<code class="language-plaintext highlighter-rouge">title_html</code> field preserves code, emphasis and the Chulapa wordmark when
-displaying titles.</p>
+noindex</code>, stays out of the local index. To add a search box to a page, see
+<a href="includes#search-box"><code class="language-plaintext highlighter-rouge">search/local.html</code></a>. The
+<a href="search">search guide</a> sets it up step by step.</p>
 
-<h3 id="analytics" aria-label="Analytics">Analytics<a href="#analytics" class="chulapa-heading-anchor" title="Permalink to Analytics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Analytics</span></a></h3>
-
-<p>Analytics is opt-in. Set <code class="language-plaintext highlighter-rouge">gtag_id</code> to a Google Analytics 4 measurement ID
-such as <code class="language-plaintext highlighter-rouge">G-XXXXXXXXXX</code>. Set <code class="language-plaintext highlighter-rouge">goatcounter</code> to the complete HTTPS counting
-endpoint, such as <code class="language-plaintext highlighter-rouge">https://example.goatcounter.com/count</code>. Each setting
-enables its own tracker, and both can be used together. The Google tag
-also loads in local previews with an ID configured. GoatCounter loads
-only in Jekyll’s production environment.</p>
-
-<h3 id="navbar" aria-label="Navbar">Navbar<a href="#navbar" class="chulapa-heading-anchor" title="Permalink to Navbar"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Navbar</span></a></h3>
+<h2 id="navbar" aria-label="Navbar">Navbar<a href="#navbar" class="chulapa-heading-anchor" title="Permalink to Navbar"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Navbar</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -598,48 +484,42 @@ only in Jekyll’s production environment.</p>
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">navbar.brand.title</code></td>
       <td><code class="language-plaintext highlighter-rouge">title</code>, escaped</td>
-      <td>Brand text in the navbar and the mobile drawer. Accepts inline HTML, such as <code class="language-plaintext highlighter-rouge">&lt;span class="chulapa"&gt;…&lt;/span&gt;</code>.</td>
-      <td>chulapa</td>
+      <td>Brand text in the navbar and the mobile drawer. Accepts inline HTML.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">navbar.brand.img</code></td>
       <td> </td>
-      <td>Logo shown before the brand text, at 30 × 30 pixels.</td>
-      <td>chulapa</td>
+      <td>Logo shown before the brand text, at 30 × 30 pixels. Also the feeds’ icon.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">navbar.brand.url</code></td>
       <td><code class="language-plaintext highlighter-rouge">/</code></td>
       <td>Brand link.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">navbar.expand</code></td>
       <td><code class="language-plaintext highlighter-rouge">md</code></td>
-      <td><code class="language-plaintext highlighter-rouge">sm</code>, <code class="language-plaintext highlighter-rouge">md</code>, <code class="language-plaintext highlighter-rouge">lg</code>, <code class="language-plaintext highlighter-rouge">xl</code>, <code class="language-plaintext highlighter-rouge">always</code> or <code class="language-plaintext highlighter-rouge">never</code>: the navbar width at which the drawer becomes inline navigation.</td>
-      <td>chulapa</td>
+      <td><code class="language-plaintext highlighter-rouge">sm</code>, <code class="language-plaintext highlighter-rouge">md</code>, <code class="language-plaintext highlighter-rouge">lg</code>, <code class="language-plaintext highlighter-rouge">xl</code>, <code class="language-plaintext highlighter-rouge">always</code> or <code class="language-plaintext highlighter-rouge">never</code>: the width from which the links show in the bar instead of a drawer.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">navbar.nav</code></td>
       <td> </td>
       <td>Menu items, each with <code class="language-plaintext highlighter-rouge">title</code> and <code class="language-plaintext highlighter-rouge">url</code>, or <code class="language-plaintext highlighter-rouge">title</code> and a <code class="language-plaintext highlighter-rouge">child</code> list of <code class="language-plaintext highlighter-rouge">title</code> and <code class="language-plaintext highlighter-rouge">url</code> for a submenu.</td>
-      <td>chulapa</td>
     </tr>
   </tbody>
 </table></div>
 
 <p>When the expanded navbar runs out of room, its last items move into a
-“More” menu. The current page’s item and the color mode control stay in the
+“More” menu. The current page’s item and the color mode selector stay in the
 bar.</p>
 
-<h3 id="footer" aria-label="Footer">Footer<a href="#footer" class="chulapa-heading-anchor" title="Permalink to Footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footer</span></a></h3>
+<h2 id="footer" aria-label="Footer">Footer<a href="#footer" class="chulapa-heading-anchor" title="Permalink to Footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footer</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -647,135 +527,154 @@ bar.</p>
       <th>Key</th>
       <th>Default</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">footer.links</code></td>
       <td> </td>
-      <td>Links with <code class="language-plaintext highlighter-rouge">label</code>, <code class="language-plaintext highlighter-rouge">url</code> and an optional <code class="language-plaintext highlighter-rouge">icon</code>. Links without a <code class="language-plaintext highlighter-rouge">label</code> or <code class="language-plaintext highlighter-rouge">url</code> are skipped. A <code class="language-plaintext highlighter-rouge">url</code> with <code class="language-plaintext highlighter-rouge">@</code> and no <code class="language-plaintext highlighter-rouge">:</code> or <code class="language-plaintext highlighter-rouge">/</code> becomes a <code class="language-plaintext highlighter-rouge">mailto:</code> link.</td>
-      <td>chulapa</td>
+      <td>Links with <code class="language-plaintext highlighter-rouge">label</code>, <code class="language-plaintext highlighter-rouge">url</code> and an optional <a href="#icons"><code class="language-plaintext highlighter-rouge">icon</code></a>. Links without a <code class="language-plaintext highlighter-rouge">label</code> or <code class="language-plaintext highlighter-rouge">url</code> are skipped. A <code class="language-plaintext highlighter-rouge">url</code> with <code class="language-plaintext highlighter-rouge">@</code> and no <code class="language-plaintext highlighter-rouge">:</code> or <code class="language-plaintext highlighter-rouge">/</code> becomes a <code class="language-plaintext highlighter-rouge">mailto:</code> link.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">footer.copyright</code></td>
-      <td> </td>
-      <td>Copyright text. Accepts inline HTML.</td>
-      <td>chulapa</td>
+      <td>© year and author</td>
+      <td>Copyright line. Accepts inline HTML.</td>
     </tr>
   </tbody>
 </table></div>
 
-<h3 id="theme-and-fonts" aria-label="Theme and fonts">Theme and fonts<a href="#theme-and-fonts" class="chulapa-heading-anchor" title="Permalink to Theme and fonts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Theme and fonts</span></a></h3>
+<h2 id="appearance" aria-label="Appearance">Appearance<a href="#appearance" class="chulapa-heading-anchor" title="Permalink to Appearance"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Appearance</span></a></h2>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
       <th>Key</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">chulapa-skin</code></td>
-      <td>Main appearance: <code class="language-plaintext highlighter-rouge">skin</code>, <code class="language-plaintext highlighter-rouge">autothemer</code>, <code class="language-plaintext highlighter-rouge">highlight</code> and <code class="language-plaintext highlighter-rouge">vars</code>.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">chulapa-skin.vars</code></td>
-      <td>Explicit tokens. Also accepts Bootstrap 6 token names, custom properties starting with <code class="language-plaintext highlighter-rouge">--</code>, tokens scoped to one component class and shared <code class="language-plaintext highlighter-rouge">light-dark()</code> values. chulapa’s Sass names work as aliases.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">chulapa-skin.use-dual-mode</code></td>
-      <td>Adds the alternate appearance, named or generated from the skin, and the color mode control in the navbar.</td>
-      <td>New</td>
+      <td>Main appearance: <code class="language-plaintext highlighter-rouge">skin</code>, <code class="language-plaintext highlighter-rouge">autothemer</code>, <code class="language-plaintext highlighter-rouge">highlight</code>, <code class="language-plaintext highlighter-rouge">vars</code> and <code class="language-plaintext highlighter-rouge">use-dual-mode</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">chulapa-skin-dark</code></td>
-      <td>Alternate appearance: <code class="language-plaintext highlighter-rouge">skin</code>, <code class="language-plaintext highlighter-rouge">autothemer</code>, <code class="language-plaintext highlighter-rouge">highlight</code> and <code class="language-plaintext highlighter-rouge">vars</code>. Takes precedence over a generated one.</td>
-      <td>chulapa</td>
+      <td>Alternate appearance, with the same keys except <code class="language-plaintext highlighter-rouge">use-dual-mode</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">google_fonts</code></td>
       <td>List of Google Fonts stylesheets, each with a <code class="language-plaintext highlighter-rouge">url</code> starting with <code class="language-plaintext highlighter-rouge">https://fonts.googleapis.com/</code>.</td>
-      <td>Renamed</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>These custom properties can be set in <code class="language-plaintext highlighter-rouge">vars</code> or in CSS:</p>
+<p><a href="theming#skin-settings">Theming and skins</a> describes each key and the
+tokens accepted in <code class="language-plaintext highlighter-rouge">vars</code>.</p>
+
+<h2 id="icons" aria-label="Icons">Icons<a href="#icons" class="chulapa-heading-anchor" title="Permalink to Icons"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Icons</span></a></h2>
+
+<p><code class="language-plaintext highlighter-rouge">icon</code> values in <code class="language-plaintext highlighter-rouge">project_links</code>, <code class="language-plaintext highlighter-rouge">author.links</code> and <code class="language-plaintext highlighter-rouge">footer.links</code> take a
+<a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> class, such as
+<code class="language-plaintext highlighter-rouge">bi bi-github</code>.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>Property</th>
+      <th>Key</th>
       <th>Effect</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-hero-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-hero-color</code></td>
-      <td>Hero and splash colors. chulapa’s <code class="language-plaintext highlighter-rouge">hero-chulapa-bg-color</code> and <code class="language-plaintext highlighter-rouge">hero-chulapa-text-color</code> in <code class="language-plaintext highlighter-rouge">vars</code> map to them.</td>
-      <td>New</td>
+      <td><code class="language-plaintext highlighter-rouge">fa_version</code></td>
+      <td><code class="language-plaintext highlighter-rouge">6</code> or <code class="language-plaintext highlighter-rouge">7</code> also loads Font Awesome Free, for classes such as <code class="language-plaintext highlighter-rouge">fab fa-github</code> and <code class="language-plaintext highlighter-rouge">fa-solid fa-envelope</code>. Each version uses a fixed release with an integrity check.</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-landing-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-landing-color</code></td>
-      <td>Landing page colors. Without them, the landing page takes the hero’s colors. chulapa’s <code class="language-plaintext highlighter-rouge">landingpage-chulapa-bg-color</code> and <code class="language-plaintext highlighter-rouge">landingpage-chulapa-text-color</code> in <code class="language-plaintext highlighter-rouge">vars</code> map to them. Set both, so the text keeps its contrast.</td>
-      <td>New</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-fg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand</code> and their state variants</td>
-      <td>Navbar colors. chulapa’s <code class="language-plaintext highlighter-rouge">navbar-chulapa-*</code> options in <code class="language-plaintext highlighter-rouge">vars</code> map to them.</td>
-      <td>New</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-footer-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-color</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-link-color</code>, <code class="language-plaintext highlighter-rouge">--chulapa-footer-link-hover-color</code></td>
-      <td>Footer colors. chulapa’s <code class="language-plaintext highlighter-rouge">footer-chulapa-*</code> options in <code class="language-plaintext highlighter-rouge">vars</code> map to them.</td>
-      <td>New</td>
+      <td><code class="language-plaintext highlighter-rouge">fa_kit_code</code></td>
+      <td>Quoted identifier of a hosted Font Awesome Kit, for Free, Pro or custom icons. Takes precedence over <code class="language-plaintext highlighter-rouge">fa_version</code>. The Kit settings choose the version and icons.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>The <a href="theming#skin-settings">theming reference</a> describes each skin
-setting, the tokens accepted in <code class="language-plaintext highlighter-rouge">vars</code> and the legacy <code class="language-plaintext highlighter-rouge">vars</code> names.</p>
+<p>Without Font Awesome, links with Font Awesome classes show their label.
+Any other class, such as <code class="language-plaintext highlighter-rouge">icon-r-bloggers</code>, renders as
+<code class="language-plaintext highlighter-rouge">&lt;i class="icon-r-bloggers" aria-hidden="true"&gt;</code>, for icons styled in the
+site’s own CSS.</p>
+
+<h2 id="analytics" aria-label="Analytics">Analytics<a href="#analytics" class="chulapa-heading-anchor" title="Permalink to Analytics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Analytics</span></a></h2>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gtag_id</code></td>
+      <td>Google Analytics 4 measurement ID, such as <code class="language-plaintext highlighter-rouge">G-XXXXXXXXXX</code>. Also loads in local previews.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">goatcounter</code></td>
+      <td>Complete GoatCounter counting endpoint, such as <code class="language-plaintext highlighter-rouge">https://example.goatcounter.com/count</code>. Loads only in Jekyll’s production environment.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Each setting enables its own tracker, and both can be used together.</p>
+
+<h2 id="comments" aria-label="Comments">Comments<a href="#comments" class="chulapa-heading-anchor" title="Permalink to Comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Comments</span></a></h2>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">comments.provider</code></td>
+      <td><code class="language-plaintext highlighter-rouge">giscus</code> or <code class="language-plaintext highlighter-rouge">disqus</code>. Pages show comments with <code class="language-plaintext highlighter-rouge">show_comments: true</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">comments.disqus_shortname</code></td>
+      <td>The shortname from your Disqus embed hostname.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">comments.giscus_include</code></td>
+      <td>The include with the Giscus embed, relative to <code class="language-plaintext highlighter-rouge">_includes</code>. Default <code class="language-plaintext highlighter-rouge">custom/giscus.html</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
 
 <h3 id="giscus-appearance" aria-label="Giscus appearance">Giscus appearance<a href="#giscus-appearance" class="chulapa-heading-anchor" title="Permalink to Giscus appearance"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Giscus appearance</span></a></h3>
 
-<p>Configure Giscus with its <a href="https://giscus.app/">embed generator</a>, put the
-generated script in <code class="language-plaintext highlighter-rouge">_includes/custom/giscus.html</code> and set
-<code class="language-plaintext highlighter-rouge">comments.provider: giscus</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>. Set <code class="language-plaintext highlighter-rouge">show_comments: true</code> on
-the pages or posts that should display it. The site supplies the repository,
-category, page mapping, language and all other Giscus settings.</p>
-
-<p>To opt into the site’s colors and fonts, replace only the embed’s
-<code class="language-plaintext highlighter-rouge">data-theme</code> attribute:</p>
+<p>Giscus reads its settings from the embed that the
+<a href="https://giscus.app/">Giscus generator</a> writes. Put that script in
+<code class="language-plaintext highlighter-rouge">_includes/custom/giscus.html</code>, or in the include named by
+<code class="language-plaintext highlighter-rouge">comments.giscus_include</code>. To match the site’s colors and fonts,
+replace only its <code class="language-plaintext highlighter-rouge">data-theme</code> attribute:</p>
 
 <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>data-theme="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/assets/css/giscus-theme.css'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">absolute_url</span><span class="w"> </span><span class="cp">}}</span>"
 </code></pre></div></div>
 
-<p>Jekyll generates this stylesheet from the site’s skin settings. The
-<code class="language-plaintext highlighter-rouge">absolute_url</code> filter includes the site’s <code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">baseurl</code>, so Giscus
-loads it from the correct path. The theme selects the matching light or
-dark stylesheet for the site’s active mode and updates Giscus when the site’s
-mode changes. This also applies to sites with a single light or dark skin. The
+<p>Jekyll builds this stylesheet from the skin settings. The theme switches
+Giscus between its light and dark versions with the site’s color mode. The
 <a href="https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme">Giscus iframe requests the stylesheet</a>
-across origins, so serve it over HTTPS with CORS enabled.</p>
+across origins, so serve the site over HTTPS with CORS enabled, as GitHub
+Pages does.</p>
 
-<h3 id="disqus" aria-label="Disqus">Disqus<a href="#disqus" class="chulapa-heading-anchor" title="Permalink to Disqus"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Disqus</span></a></h3>
+<h3 id="disqus-appearance" aria-label="Disqus appearance">Disqus appearance<a href="#disqus-appearance" class="chulapa-heading-anchor" title="Permalink to Disqus appearance"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Disqus appearance</span></a></h3>
 
-<p>Set <code class="language-plaintext highlighter-rouge">comments.provider: disqus</code> and <code class="language-plaintext highlighter-rouge">comments.disqus_shortname</code> to the
-shortname from your Disqus embed hostname. Set <code class="language-plaintext highlighter-rouge">show_comments: true</code> on
-the pages or posts that should display it. Disqus receives the page’s
-absolute URL and its Jekyll document ID when available. It chooses the
-color scheme when the widget loads, using the site’s colors in Auto mode.</p>
+<p>Disqus receives the page’s absolute URL and its Jekyll document ID. It
+chooses its light or dark scheme from the site’s colors when the widget
+loads.</p>
 
-<h3 id="custom-files" aria-label="Custom files">Custom files<a href="#custom-files" class="chulapa-heading-anchor" title="Permalink to Custom files"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Custom files</span></a></h3>
+<h2 id="custom-files" aria-label="Custom files">Custom files<a href="#custom-files" class="chulapa-heading-anchor" title="Permalink to Custom files"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Custom files</span></a></h2>
 
-<p>Add these files to the site to extend every page built on <code class="language-plaintext highlighter-rouge">minimal</code>, such as
-<code class="language-plaintext highlighter-rouge">default</code>. They need no configuration.</p>
+<p>Add these files to extend every page. They need no configuration.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -783,7 +682,6 @@ color scheme when the widget loads, using the site’s colors in Auto mode.</p>
       <th>File</th>
       <th>Content</th>
       <th>Output</th>
-      <th>Status</th>
     </tr>
   </thead>
   <tbody>
@@ -791,611 +689,42 @@ color scheme when the widget loads, using the site’s colors in Auto mode.</p>
       <td><code class="language-plaintext highlighter-rouge">_includes/custom/custom_head_before_css.html</code></td>
       <td>HTML</td>
       <td>Inside <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>, before the stylesheets.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code></td>
       <td>HTML</td>
       <td>At the end of <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>, after the stylesheets.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">_includes/custom/custom_bottomscripts.html</code></td>
       <td>HTML</td>
       <td>At the end of <code class="language-plaintext highlighter-rouge">&lt;body&gt;</code>, after the theme scripts.</td>
-      <td>chulapa</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">_includes/custom/custom_article_footer.html</code></td>
       <td>HTML with Liquid</td>
-      <td>On <code class="language-plaintext highlighter-rouge">default</code> and the layouts built on it, at the end of the article, after the content and citation and before the footer components.</td>
-      <td>New</td>
+      <td>On <code class="language-plaintext highlighter-rouge">default</code> and the layouts built on it, after the article content and citation, before the footer components.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">assets/css/custom.scss</code> or <code class="language-plaintext highlighter-rouge">assets/css/custom.css</code></td>
       <td>Sass with empty front matter, or plain CSS</td>
       <td>Loaded after the theme stylesheet, <code class="language-plaintext highlighter-rouge">main.css</code>. Sass compiles with Dart Sass.</td>
-      <td>chulapa</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>Dart Sass also formats the theme stylesheets, <code class="language-plaintext highlighter-rouge">main.css</code> and the Giscus
-themes, with Jekyll’s <code class="language-plaintext highlighter-rouge">sass</code> options. The default <code class="language-plaintext highlighter-rouge">style: expanded</code> keeps
-them readable, with comments that name the skin and code highlighting in use. Set <code class="language-plaintext highlighter-rouge">style: compressed</code> for a smaller
-file. Jekyll also writes a source map for each one unless you set
-<code class="language-plaintext highlighter-rouge">sourcemap: never</code>.</p>
+<h2 id="stylesheet-output" aria-label="Stylesheet output">Stylesheet output<a href="#stylesheet-output" class="chulapa-heading-anchor" title="Permalink to Stylesheet output"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Stylesheet output</span></a></h2>
+
+<p>Dart Sass writes the theme stylesheets, <code class="language-plaintext highlighter-rouge">main.css</code> and the Giscus themes,
+with Jekyll’s <code class="language-plaintext highlighter-rouge">sass</code> options. The default <code class="language-plaintext highlighter-rouge">style: expanded</code> keeps them
+readable, with comments that name the skin and code highlighting in use.
+Set <code class="language-plaintext highlighter-rouge">style: compressed</code> for smaller files. Jekyll also writes a source map
+for each one unless you set <code class="language-plaintext highlighter-rouge">sourcemap: never</code>.</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">sass</span><span class="pi">:</span>
   <span class="na">style</span><span class="pi">:</span> <span class="s">compressed</span>
   <span class="na">sourcemap</span><span class="pi">:</span> <span class="s">never</span>
 </code></pre></div></div>
-
-<h2 id="page-front-matter" aria-label="Page front matter">Page front matter<a href="#page-front-matter" class="chulapa-heading-anchor" title="Permalink to Page front matter"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Page front matter</span></a></h2>
-
-<p>Set these per page, or for many pages with Jekyll’s
-<a href="https://jekyllrb.com/docs/configuration/front-matter-defaults/">front matter defaults</a>.</p>
-
-<h3 id="layouts" aria-label="Layouts">Layouts<a href="#layouts" class="chulapa-heading-anchor" title="Permalink to Layouts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Layouts</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Values</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">layout</code></td>
-      <td><code class="language-plaintext highlighter-rouge">default</code>, <code class="language-plaintext highlighter-rouge">landingpage</code>, <code class="language-plaintext highlighter-rouge">minimal</code>, <code class="language-plaintext highlighter-rouge">archive</code>, <code class="language-plaintext highlighter-rouge">indexcategory</code>, <code class="language-plaintext highlighter-rouge">cloudtag</code>, <code class="language-plaintext highlighter-rouge">cloudcategory</code>, <code class="language-plaintext highlighter-rouge">search</code></td>
-      <td><code class="language-plaintext highlighter-rouge">default</code> renders the header, the article and its options. <code class="language-plaintext highlighter-rouge">landingpage</code> is <code class="language-plaintext highlighter-rouge">default</code> on the hero’s colors, from the header to the footer. <code class="language-plaintext highlighter-rouge">minimal</code> renders only the navbar, the content and the footer. <code class="language-plaintext highlighter-rouge">archive</code>, <code class="language-plaintext highlighter-rouge">indexcategory</code>, <code class="language-plaintext highlighter-rouge">cloudtag</code> and <code class="language-plaintext highlighter-rouge">cloudcategory</code> add the documents by date, as index cards or as a tag or category cloud after the content of a <code class="language-plaintext highlighter-rouge">default</code> page. <code class="language-plaintext highlighter-rouge">search</code> adds the search box and every result after the content.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">include_collection</code></td>
-      <td>Comma-separated collection names</td>
-      <td>Limits an archive, index or cloud to those collections. Without it, the listing covers every collection and shows each entry’s collection.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">include_undated</code></td>
-      <td><code class="language-plaintext highlighter-rouge">true</code>, <code class="language-plaintext highlighter-rouge">false</code></td>
-      <td>With <code class="language-plaintext highlighter-rouge">true</code>, the archive also lists documents without a date in an “Undated” group at the <code class="language-plaintext highlighter-rouge">#NA</code> anchor.</td>
-      <td>Renamed</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">index_sort</code>, <code class="language-plaintext highlighter-rouge">index_sort_asc</code>, <code class="language-plaintext highlighter-rouge">index_items</code></td>
-      <td>Field name, <code class="language-plaintext highlighter-rouge">true</code>, number</td>
-      <td><code class="language-plaintext highlighter-rouge">indexcategory</code> sorts by the field (default <code class="language-plaintext highlighter-rouge">name</code>), descending unless <code class="language-plaintext highlighter-rouge">index_sort_asc</code>, and shows up to <code class="language-plaintext highlighter-rouge">index_items</code> cards (default 10).</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_header</code></td>
-      <td><code class="language-plaintext highlighter-rouge">true</code>, <code class="language-plaintext highlighter-rouge">false</code></td>
-      <td><code class="language-plaintext highlighter-rouge">false</code> hides the header in <code class="language-plaintext highlighter-rouge">default</code>. <code class="language-plaintext highlighter-rouge">true</code> adds the header to <code class="language-plaintext highlighter-rouge">minimal</code>.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">header_in_content</code></td>
-      <td><code class="language-plaintext highlighter-rouge">true</code></td>
-      <td>Layout front matter, not page front matter. A layout built on <code class="language-plaintext highlighter-rouge">minimal</code> that renders its own header sets it, so <code class="language-plaintext highlighter-rouge">minimal</code> does not add a second one when a page sets <code class="language-plaintext highlighter-rouge">show_header: true</code>. <code class="language-plaintext highlighter-rouge">default</code> sets it.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">lang</code> or <code class="language-plaintext highlighter-rouge">locale</code></td>
-      <td>Language tag</td>
-      <td>Overrides the site language for the page.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">robots</code></td>
-      <td>Robots directive, such as <code class="language-plaintext highlighter-rouge">noindex</code></td>
-      <td>Adds <code class="language-plaintext highlighter-rouge">&lt;meta name="robots"&gt;</code>, as chulapa’s 404 page uses.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h3 id="mathematical-notation" aria-label="Mathematical notation">Mathematical notation<a href="#mathematical-notation" class="chulapa-heading-anchor" title="Permalink to Mathematical notation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Mathematical notation</span></a></h3>
-
-<p>Set <code class="language-plaintext highlighter-rouge">mathjax: true</code> in a page’s front matter to render formulas with
-MathJax. In Markdown, use Kramdown’s <code class="language-plaintext highlighter-rouge">$$...$$</code> delimiters for math, as in
-Chulapa. Put the expression on its own line for display math. The theme
-loads MathJax only on pages that opt in.</p>
-
-<p>To manage your own MathJax loader, add it to
-<code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code> and omit the <code class="language-plaintext highlighter-rouge">mathjax</code> setting on
-those pages.</p>
-
-<h3 id="mermaid-diagrams" aria-label="Mermaid diagrams">Mermaid diagrams<a href="#mermaid-diagrams" class="chulapa-heading-anchor" title="Permalink to Mermaid diagrams"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Mermaid diagrams</span></a></h3>
-
-<p>Set <code class="language-plaintext highlighter-rouge">mermaid: true</code> in the page’s front matter and use a fenced
-<code class="language-plaintext highlighter-rouge">mermaid</code> block in Markdown. Add <code class="language-plaintext highlighter-rouge">accTitle</code> and <code class="language-plaintext highlighter-rouge">accDescr</code> to describe
-the diagram. See the <a href="https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/sink.md">components sink</a> for a flowchart.
-The theme loads Mermaid from jsDelivr when the page contains a diagram
-and uses Mermaid’s light or dark palette according to the active color
-mode. Diagram source remains visible if JavaScript is unavailable or
-rendering fails.</p>
-
-<h3 id="indieweb-and-microformats2" aria-label="IndieWeb and Microformats2">IndieWeb and Microformats2<a href="#indieweb-and-microformats2" class="chulapa-heading-anchor" title="Permalink to IndieWeb and Microformats2"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to IndieWeb and Microformats2</span></a></h3>
-
-<p>Default and landing pages expose their title, canonical URL, article body,
-available dates, photo and author as an <code class="language-plaintext highlighter-rouge">h-entry</code>. The archive, index and
-tag or category clouds use <code class="language-plaintext highlighter-rouge">h-feed</code> with the listed documents as entries.
-Each entry names its document’s author, or the site author, so parsers do
-not credit a guest post to the feed author.
-Custom list layouts can set <code class="language-plaintext highlighter-rouge">chulapa_microformats_feed: true</code> in layout front
-matter. A paginated blog built with the minimal layout can keep its own
-<code class="language-plaintext highlighter-rouge">h-feed</code> wrapper and the <code class="language-plaintext highlighter-rouge">snippets/microformats-url.html</code> include as in Chulapa.</p>
-
-<p>Visible author cards and hidden author metadata use <code class="language-plaintext highlighter-rouge">h-card</code>. The homepage
-advertises HTTP and HTTPS profiles from <code class="language-plaintext highlighter-rouge">author.url</code> and <code class="language-plaintext highlighter-rouge">author.links</code> with
-<code class="language-plaintext highlighter-rouge">rel="me"</code>. To enable Webmentions on an individual site, advertise its
-endpoint in the site’s <code class="language-plaintext highlighter-rouge">custom_head</code> hook.</p>
-
-<h3 id="search-and-social-metadata" aria-label="Search and social metadata">Search and social metadata<a href="#search-and-social-metadata" class="chulapa-heading-anchor" title="Permalink to Search and social metadata"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Search and social metadata</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">canonical_url</code></td>
-      <td>Overrides the page URL in the canonical link, sharing metadata, share links and citations. Accepts an absolute HTTP(S) URL or a path starting with <code class="language-plaintext highlighter-rouge">/</code> relative to the site. URL fragments are removed.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">seo_title</code></td>
-      <td>Replaces the browser title without changing the visible heading.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">description</code></td>
-      <td>Sets a plain-text metadata description. The home page falls back to the site description first. The next fallbacks are the page excerpt and subtitle.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_title</code></td>
-      <td>Overrides the browser title for sharing.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_image</code></td>
-      <td>Sharing image and thumbnail for cards, lists and local search. Sharing metadata falls back to <code class="language-plaintext highlighter-rouge">header_image</code>, the site sharing image or the site author’s avatar.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_image_alt</code>, <code class="language-plaintext highlighter-rouge">social_image_width</code>, <code class="language-plaintext highlighter-rouge">social_image_height</code>, <code class="language-plaintext highlighter-rouge">social_image_type</code></td>
-      <td>Describe the selected image. Site-level values apply to the site’s default image.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_type</code></td>
-      <td>Overrides the Open Graph type. Defaults to <code class="language-plaintext highlighter-rouge">article</code> for posts and <code class="language-plaintext highlighter-rouge">website</code> for other pages.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_article_author</code>, <code class="language-plaintext highlighter-rouge">social_article_section</code></td>
-      <td>Overrides the article author URL and section. Defaults to the author URL and first category when available.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">social_locale</code>, <code class="language-plaintext highlighter-rouge">social_locale_alternates</code></td>
-      <td>Locale and alternate locales in <code class="language-plaintext highlighter-rouge">language_TERRITORY</code> form. Hyphens are accepted. An empty alternate list clears the site default.</td>
-      <td>Extended</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>The home-page title includes its subtitle when set, unless <code class="language-plaintext highlighter-rouge">seo_title</code>
-overrides the title. Chulapa’s <code class="language-plaintext highlighter-rouge">og_*</code> names remain fallbacks for the
-corresponding <code class="language-plaintext highlighter-rouge">social_*</code> names. <code class="language-plaintext highlighter-rouge">og_locale_alternate</code> maps to
-<code class="language-plaintext highlighter-rouge">social_locale_alternates</code>. X cards use
-<code class="language-plaintext highlighter-rouge">summary_large_image</code> when a sharing image is available and <code class="language-plaintext highlighter-rouge">summary</code> otherwise.
-For republished content with a canonical override, set <code class="language-plaintext highlighter-rouge">sitemap: false</code> to
-exclude the copy. <code class="language-plaintext highlighter-rouge">jekyll-sitemap</code> lists actual published paths in <code class="language-plaintext highlighter-rouge">sitemap.xml</code>.</p>
-
-<h3 id="structured-data" aria-label="Structured data">Structured data<a href="#structured-data" class="chulapa-heading-anchor" title="Permalink to Structured data"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Structured data</span></a></h3>
-
-<p>The theme emits one Schema.org JSON-LD graph in the head. It describes the
-canonical page, the site on its home page, and the archive, category index
-and cloud layouts as <code class="language-plaintext highlighter-rouge">CollectionPage</code>. Their <code class="language-plaintext highlighter-rouge">ItemList</code> follows the visible
-entries and lists each cloud document at its first appearance. Posts get
-<code class="language-plaintext highlighter-rouge">BlogPosting</code>. A chapter’s <code class="language-plaintext highlighter-rouge">series</code> memberships add <code class="language-plaintext highlighter-rouge">CreativeWorkSeries</code>
-nodes for named series with at least two chapters in the build. Each node
-lists the chapters in <code class="language-plaintext highlighter-rouge">hasPart</code>, and the chapter refers back with <code class="language-plaintext highlighter-rouge">isPartOf</code>:
-from the <code class="language-plaintext highlighter-rouge">BlogPosting</code> on posts, from the <code class="language-plaintext highlighter-rouge">WebPage</code> elsewhere. A configured
-<code class="language-plaintext highlighter-rouge">breadcrumb_list</code> supplies the intermediate steps in a <code class="language-plaintext highlighter-rouge">BreadcrumbList</code>.
-Internal pages without a list use the home-to-page trail. The series panel and breadcrumb
-navigation can be hidden independently of their structured data.
-Pages with <code class="language-plaintext highlighter-rouge">robots: noindex</code> or <code class="language-plaintext highlighter-rouge">robots: none</code> skip the graph.</p>
-
-<p>Each entity has a stable <code class="language-plaintext highlighter-rouge">@id</code>. The page uses its canonical URL, and its
-parts add a fragment: <code class="language-plaintext highlighter-rouge">#article</code>, <code class="language-plaintext highlighter-rouge">#breadcrumb</code>, <code class="language-plaintext highlighter-rouge">#breadcrumb-1</code> and so
-on, and <code class="language-plaintext highlighter-rouge">#primaryimage</code>. Site-wide entities hang off the home URL:
-<code class="language-plaintext highlighter-rouge">#website</code>, <code class="language-plaintext highlighter-rouge">#publisher</code> and <code class="language-plaintext highlighter-rouge">#author</code> for the site author. A post author
-set in the front matter gets <code class="language-plaintext highlighter-rouge">#author</code> on the post’s URL. Posts refer to
-their author by <code class="language-plaintext highlighter-rouge">@id</code>, and the graph describes each person once.</p>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">schema_image</code></td>
-      <td>Representative post image URL or list of URLs. Falls back to the post’s <code class="language-plaintext highlighter-rouge">social_image</code>, <code class="language-plaintext highlighter-rouge">og_image</code> or <code class="language-plaintext highlighter-rouge">header_image</code> when no schema image is available. The first valid image is also the page’s <code class="language-plaintext highlighter-rouge">primaryImageOfPage</code>.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">author</code></td>
-      <td>Post author, with <code class="language-plaintext highlighter-rouge">name</code> and optional <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">avatar</code>, <code class="language-plaintext highlighter-rouge">location</code> and profile <code class="language-plaintext highlighter-rouge">links</code>. Use HTTP(S) profile URLs to identify the author in <code class="language-plaintext highlighter-rouge">sameAs</code>. A post without a page author uses the site author.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">tags</code>, <code class="language-plaintext highlighter-rouge">categories</code></td>
-      <td>Add <code class="language-plaintext highlighter-rouge">keywords</code> and <code class="language-plaintext highlighter-rouge">articleSection</code>, respectively, to a post’s structured data.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">last_modified_at</code></td>
-      <td>Adds the post’s modification date when set. The publication date comes from Jekyll’s post date.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">publisher</code></td>
-      <td>Optional site map for the publisher on the home page and posts. Set <code class="language-plaintext highlighter-rouge">type</code> to <code class="language-plaintext highlighter-rouge">Person</code> for an individual. It defaults to <code class="language-plaintext highlighter-rouge">Organization</code>. Without the map or its fields, <code class="language-plaintext highlighter-rouge">name</code> uses the site author or GitHub owner, and <code class="language-plaintext highlighter-rouge">url</code> uses the home page. Without any name, the graph has no publisher. An organization logo falls back to the site’s sharing image or author avatar. A person’s image falls back to the author avatar.</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>Use the <a href="https://search.google.com/test/rich-results">Rich Results Test</a>
-to check a published page for Google-supported types. The lists and series
-describe editorial content using Schema.org. Google requires supported
-content types for its <a href="https://developers.google.com/search/docs/appearance/structured-data/carousel">host carousel</a>.
-Google’s site-name feature applies to domains and subdomains, so a GitHub Pages project under
-a path such as <code class="language-plaintext highlighter-rouge">/chulapa2/</code> cannot have a separate Google site name.
-<a href="https://developers.google.com/search/docs/appearance/site-names">Google site name documentation</a></p>
-
-<h4 id="embedded-video" aria-label="Embedded video">Embedded video<a href="#embedded-video" class="chulapa-heading-anchor" title="Permalink to Embedded video"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Embedded video</span></a></h4>
-
-<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> and <code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> mark each rendered player
-as a Schema.org <code class="language-plaintext highlighter-rouge">VideoObject</code> with its media or embed URL. A player also
-gets JSON-LD when it has a <code class="language-plaintext highlighter-rouge">name</code>, an ISO 8601 <code class="language-plaintext highlighter-rouge">upload_date</code> and a valid
-<code class="language-plaintext highlighter-rouge">thumbnail_url</code>. YouTube can supply its standard thumbnail if no
-thumbnail URL is set. Use the video’s actual publication timestamp with its
-time zone when available. <code class="language-plaintext highlighter-rouge">description</code> and <code class="language-plaintext highlighter-rouge">duration</code> are optional.
-Express the duration in ISO 8601, such as <code class="language-plaintext highlighter-rouge">PT3M</code>.</p>
-
-<p>The object links to the page’s graph and uses the player URL for embeds or
-the media URL for <code class="language-plaintext highlighter-rouge">fileurl</code>. For Google video results, the video should be
-the main content on a dedicated watch page.
-<a href="https://developers.google.com/search/docs/appearance/structured-data/video">Google video guidance</a></p>
-
-<h4 id="validate-structured-data" aria-label="Validate structured data">Validate structured data<a href="#validate-structured-data" class="chulapa-heading-anchor" title="Permalink to Validate structured data"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Validate structured data</span></a></h4>
-
-<p>Run <code class="language-plaintext highlighter-rouge">npm run build</code> to build the site in <code class="language-plaintext highlighter-rouge">docs/</code>, and then
-<code class="language-plaintext highlighter-rouge">npm run validate:structured-data</code>. Pass a
-different build directory with <code class="language-plaintext highlighter-rouge">npm run validate:structured-data -- path</code>.
-The check also runs in CI. It checks JSON syntax and tests each Schema.org
-type and property’s applicable types against a versioned vocabulary
-download. The browser fixtures check the metadata the theme is expected to
-emit, including the fields used for breadcrumbs and videos.</p>
-
-<p>Use the <a href="https://validator.schema.org/">Schema Markup Validator</a> for a
-broader Schema.org review and the <a href="https://search.google.com/test/rich-results">Rich Results Test</a>
-to check Google’s eligibility rules for a representative page.</p>
-
-<h3 id="header" aria-label="Header">Header<a href="#header" class="chulapa-heading-anchor" title="Permalink to Header"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Header</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Default</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">header_type</code></td>
-      <td>none</td>
-      <td><code class="language-plaintext highlighter-rouge">base</code>, <code class="language-plaintext highlighter-rouge">post</code>, <code class="language-plaintext highlighter-rouge">image</code>, <code class="language-plaintext highlighter-rouge">hero</code> or <code class="language-plaintext highlighter-rouge">splash</code>. Without a supported value, <code class="language-plaintext highlighter-rouge">default</code> prints the title as a plain <code class="language-plaintext highlighter-rouge">&lt;h1&gt;</code>.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">title</code></td>
-      <td> </td>
-      <td>Header title. Accepts inline Markdown.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">subtitle</code></td>
-      <td> </td>
-      <td>Text below the title. Accepts inline Markdown.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">header_image</code></td>
-      <td> </td>
-      <td>Banner for <code class="language-plaintext highlighter-rouge">base</code> and <code class="language-plaintext highlighter-rouge">post</code>, centered image for <code class="language-plaintext highlighter-rouge">image</code>, background photo for <code class="language-plaintext highlighter-rouge">hero</code> and <code class="language-plaintext highlighter-rouge">splash</code>.</td>
-      <td>Renamed</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">header_image_alt</code></td>
-      <td>empty</td>
-      <td>Alternative text for <code class="language-plaintext highlighter-rouge">header_image</code>. An empty value marks the image as decorative.</td>
-      <td>Renamed</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">project_links</code></td>
-      <td> </td>
-      <td>Buttons with <code class="language-plaintext highlighter-rouge">label</code>, <code class="language-plaintext highlighter-rouge">url</code> and an optional <code class="language-plaintext highlighter-rouge">icon</code>. Shown in every header type.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h3 id="article-header-options" aria-label="Article header options">Article header options<a href="#article-header-options" class="chulapa-heading-anchor" title="Permalink to Article header options"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Article header options</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_breadcrumb</code></td>
-      <td>Shows the breadcrumb above the article.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">breadcrumb_list</code></td>
-      <td>Intermediate breadcrumb entries, each with <code class="language-plaintext highlighter-rouge">label</code> and <code class="language-plaintext highlighter-rouge">url</code>. Entries without a <code class="language-plaintext highlighter-rouge">url</code> are skipped.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_date</code></td>
-      <td>Shows <code class="language-plaintext highlighter-rouge">date</code> and, when set, <code class="language-plaintext highlighter-rouge">last_modified_at</code>, translated by page language.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_sociallinks</code></td>
-      <td>Shows the share links.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_author</code></td>
-      <td>Shows the author card beside the article.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">author</code></td>
-      <td>Page author with <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">location</code>, <code class="language-plaintext highlighter-rouge">avatar</code> and <code class="language-plaintext highlighter-rouge">links</code>. Each link has <code class="language-plaintext highlighter-rouge">url</code>, <code class="language-plaintext highlighter-rouge">label</code> and an optional <code class="language-plaintext highlighter-rouge">icon</code>. A link without <code class="language-plaintext highlighter-rouge">:</code> or <code class="language-plaintext highlighter-rouge">/</code> becomes a <code class="language-plaintext highlighter-rouge">mailto:</code> link. Overrides the site <code class="language-plaintext highlighter-rouge">author</code>.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<h3 id="tables-of-contents" aria-label="Tables of contents">Tables of contents<a href="#tables-of-contents" class="chulapa-heading-anchor" title="Permalink to Tables of contents"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Tables of contents</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Default</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_toc</code></td>
-      <td> </td>
-      <td>Adds a table of contents at the start of the article.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_sidetoc</code></td>
-      <td> </td>
-      <td>Adds a side table of contents with section highlighting: a column to the right of the article from <code class="language-plaintext highlighter-rouge">lg</code>, and an “On this page” bottom drawer below.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">h_min</code></td>
-      <td><code class="language-plaintext highlighter-rouge">2</code></td>
-      <td>Highest heading level in both tables.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">h_max</code></td>
-      <td><code class="language-plaintext highlighter-rouge">4</code></td>
-      <td>Lowest heading level in both tables.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>Kramdown’s <code class="language-plaintext highlighter-rouge">{:toc}</code> marker also works in the content. Content headings get
-permalinks without any setting.</p>
-
-<h3 id="article-footer" aria-label="Article footer">Article footer<a href="#article-footer" class="chulapa-heading-anchor" title="Permalink to Article footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Article footer</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_bottomnavs</code></td>
-      <td>Links to the previous and next documents of the collection.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_categories</code></td>
-      <td>Shows <code class="language-plaintext highlighter-rouge">categories</code> as badges.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_tags</code></td>
-      <td>Shows <code class="language-plaintext highlighter-rouge">tags</code> as badges.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">cloudcategory_url</code></td>
-      <td>Category cloud page the category badges link to. Without it, they are not links.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">cloudtag_url</code></td>
-      <td>Tag cloud page the tag badges link to. Without it, they are not links.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_related</code></td>
-      <td>Shows up to six related documents as cards in a carousel. Each card shows the document’s title and subtitle. Cards that all fit are centered; with a mouse, previous and next buttons show while some card does not fit.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">related_label</code></td>
-      <td>HTML shown above the related documents, such as <code class="language-plaintext highlighter-rouge">&lt;h2&gt;Related&lt;/h2&gt;</code>.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">show_random</code></td>
-      <td>Shows the same documents in a second carousel, in an order shuffled at build time.</td>
-      <td>Extended</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">random_label</code></td>
-      <td>HTML shown above the random documents.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>A related document shares tags with the page. Each shared tag scores one
-point and the same collection one more. Documents need 3 points.</p>
-
-<h3 id="citation" aria-label="Citation">Citation<a href="#citation" class="chulapa-heading-anchor" title="Permalink to Citation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Citation</span></a></h3>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Effect</th>
-      <th>Status</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">citation</code></td>
-      <td><code class="language-plaintext highlighter-rouge">true</code> or a map adds “How to cite this post” after the article in <code class="language-plaintext highlighter-rouge">default</code>: a simplified English APA reference and a BibTeX entry with a copy button. <code class="language-plaintext highlighter-rouge">false</code> turns it off, also when front matter defaults set it. Other values are ignored.</td>
-      <td>chulapa</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">google-scholar</code></td>
-      <td><code class="language-plaintext highlighter-rouge">true</code> adds Google Scholar’s <code class="language-plaintext highlighter-rouge">citation_*</code> meta tags to a citable page in <code class="language-plaintext highlighter-rouge">default</code> or a layout built on it.</td>
-      <td>chulapa</td>
-    </tr>
-  </tbody>
-</table></div>
-
-<p>The map takes CSL-style fields: <code class="language-plaintext highlighter-rouge">type</code> (<code class="language-plaintext highlighter-rouge">post-weblog</code> by default for posts,
-<code class="language-plaintext highlighter-rouge">webpage</code> otherwise, or <code class="language-plaintext highlighter-rouge">article-journal</code>), <code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">author</code>, <code class="language-plaintext highlighter-rouge">title</code>,
-<code class="language-plaintext highlighter-rouge">issued</code>, <code class="language-plaintext highlighter-rouge">container-title</code>, <code class="language-plaintext highlighter-rouge">volume</code>, <code class="language-plaintext highlighter-rouge">issue</code>, <code class="language-plaintext highlighter-rouge">page</code>, <code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">doi</code>.
-<code class="language-plaintext highlighter-rouge">citation.author</code> takes a name or list of names. A name is a string or a map
-with <code class="language-plaintext highlighter-rouge">given</code>, <code class="language-plaintext highlighter-rouge">family</code>, <code class="language-plaintext highlighter-rouge">literal</code> and the CSL particles. If the citation
-omits it, the theme uses the page’s <code class="language-plaintext highlighter-rouge">author.name</code> and then the site’s <code class="language-plaintext highlighter-rouge">author.name</code>.
-<code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">issued</code> and <code class="language-plaintext highlighter-rouge">url</code> fall back to the page title, date and address,
-and <code class="language-plaintext highlighter-rouge">container-title</code> to the site title for web entries. Google Scholar also
-reads <code class="language-plaintext highlighter-rouge">pdf-url</code>, <code class="language-plaintext highlighter-rouge">available-date</code>, <code class="language-plaintext highlighter-rouge">abstract</code>, <code class="language-plaintext highlighter-rouge">abstract-url</code>, <code class="language-plaintext highlighter-rouge">keyword</code>,
-<code class="language-plaintext highlighter-rouge">language</code>, <code class="language-plaintext highlighter-rouge">isbn</code>, <code class="language-plaintext highlighter-rouge">issn</code>, <code class="language-plaintext highlighter-rouge">eissn</code>, <code class="language-plaintext highlighter-rouge">pmid</code>, <code class="language-plaintext highlighter-rouge">container-title-short</code>,
-<code class="language-plaintext highlighter-rouge">collection-title</code>, <code class="language-plaintext highlighter-rouge">page-first</code> and <code class="language-plaintext highlighter-rouge">page-last</code>.</p>
-
-<h3 id="icons" aria-label="Icons">Icons<a href="#icons" class="chulapa-heading-anchor" title="Permalink to Icons"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Icons</span></a></h3>
-
-<p><code class="language-plaintext highlighter-rouge">icon</code> values in <code class="language-plaintext highlighter-rouge">project_links</code>, <code class="language-plaintext highlighter-rouge">author.links</code> and <code class="language-plaintext highlighter-rouge">footer.links</code> take a
-Bootstrap Icons class, such as <code class="language-plaintext highlighter-rouge">bi bi-github</code>. Set <code class="language-plaintext highlighter-rouge">fa_version: 6</code> or
-<code class="language-plaintext highlighter-rouge">fa_version: 7</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code> to also render Font Awesome Free classes
-such as <code class="language-plaintext highlighter-rouge">fab fa-github</code> and <code class="language-plaintext highlighter-rouge">fa-solid fa-envelope</code>. Each major version uses
-a fixed stylesheet release with an integrity check. When Font Awesome is
-disabled, Font Awesome links show their label.</p>
-
-<p>Set <code class="language-plaintext highlighter-rouge">fa_kit_code</code> to the quoted identifier of a hosted Font Awesome Kit to use its
-Free, Pro or custom icons in the same links. The theme loads the Kit’s
-JavaScript embed and gives it precedence over <code class="language-plaintext highlighter-rouge">fa_version</code>. Choose the
-Font Awesome version and included icons in the Kit settings.</p>
-
-<p>Any other class, such as <code class="language-plaintext highlighter-rouge">icon-r-bloggers</code>, renders as
-<code class="language-plaintext highlighter-rouge">&lt;i class="icon-r-bloggers" aria-hidden="true"&gt;</code>, so a site can style its own
-icons in its CSS.</p>
-
-<h3 id="callouts" aria-label="Callouts">Callouts<a href="#callouts" class="chulapa-heading-anchor" title="Permalink to Callouts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Callouts</span></a></h3>
-
-<p>Kramdown’s callout classes keep working on any block, for example
-<code class="language-plaintext highlighter-rouge">{: .callout-note}</code>. The other values are <code class="language-plaintext highlighter-rouge">callout-tip</code>, <code class="language-plaintext highlighter-rouge">callout-important</code>,
-<code class="language-plaintext highlighter-rouge">callout-warning</code> and <code class="language-plaintext highlighter-rouge">callout-caution</code>.</p>
-
-<h3 id="image-carousels" aria-label="Image carousels">Image carousels<a href="#image-carousels" class="chulapa-heading-anchor" title="Permalink to Image carousels"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Image carousels</span></a></h3>
-
-<p>The <code class="language-plaintext highlighter-rouge">snippets/carousel.html</code> include advances every 5000 milliseconds by
-default. Pass a positive <code class="language-plaintext highlighter-rouge">interval</code> in milliseconds to change the delay. Set
-<code class="language-plaintext highlighter-rouge">interval=0</code> for manual navigation, and enable <code class="language-plaintext highlighter-rouge">controls</code> or <code class="language-plaintext highlighter-rouge">indicators</code> to
-give readers buttons for changing slides.</p>
-
-<h2 id="retired-chulapa-options" aria-label="Retired chulapa options">Retired chulapa options<a href="#retired-chulapa-options" class="chulapa-heading-anchor" title="Permalink to Retired chulapa options"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Retired chulapa options</span></a></h2>
-
-<p>When <span class="chulapa">chulapa2</span> drops a chulapa key or layout on purpose, list it here with
-the reason and any replacement, and record the change in the
-<a href="migrating-from-chulapa">migration guide</a>.</p>
-
-<div class="table-responsive"><table class="table table-sm table-striped">
-  <thead>
-    <tr>
-      <th>Key</th>
-      <th>Reason</th>
-      <th>Replacement</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">fa5_kit_code</code></td>
-      <td>Chulapa’s deprecated name for a hosted Font Awesome Kit.</td>
-      <td>Move the Kit identifier to <code class="language-plaintext highlighter-rouge">fa_kit_code</code> and select Font Awesome 6 or later in the Kit settings.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">fa_v4_support</code></td>
-      <td>Chulapa’s opt-in compatibility stylesheet for Font Awesome 4.</td>
-      <td>Remove the key and update affected icon classes to Font Awesome 6 or 7, or use Bootstrap Icons.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">layout: cloudtag2</code>, <code class="language-plaintext highlighter-rouge">layout: cloudcategory2</code></td>
-      <td>chulapa added them in v2.0.0 to work around a Jekyll <code class="language-plaintext highlighter-rouge">group_by</code> issue, fixed two days later in <code class="language-plaintext highlighter-rouge">cloudtag</code> and <code class="language-plaintext highlighter-rouge">cloudcategory</code>. chulapa kept them as deprecated aliases.</td>
-      <td>Use <code class="language-plaintext highlighter-rouge">layout: cloudtag</code> or <code class="language-plaintext highlighter-rouge">layout: cloudcategory</code>. Without the change, Jekyll warns and renders the page without any layout.</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">layout: compress</code></td>
-      <td>chulapa’s <code class="language-plaintext highlighter-rouge">minimal</code> layout used it to minify the HTML. <span class="chulapa">chulapa2</span> emits readable HTML and drops minification. It was not documented as a public layout.</td>
-      <td>Use <code class="language-plaintext highlighter-rouge">layout: minimal</code> in a custom layout, or remove the line. Without the layout, Jekyll still renders the page.</td>
-    </tr>
-  </tbody>
-</table></div>
 
             </div>
           </article>
@@ -1413,7 +742,7 @@ the reason and any replacement, and record the change in the
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#site-settings" class="nav-link">Site settings</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#theme-and-fonts" class="nav-link">Theme and fonts</a></li><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus" class="nav-link">Disqus</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li></ul></li><li class="nav-item d-block"><a href="#page-front-matter" class="nav-link">Page front matter</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#layouts" class="nav-link">Layouts</a></li><li class="nav-item d-block"><a href="#mathematical-notation" class="nav-link">Mathematical notation</a></li><li class="nav-item d-block"><a href="#mermaid-diagrams" class="nav-link">Mermaid diagrams</a></li><li class="nav-item d-block"><a href="#indieweb-and-microformats2" class="nav-link">IndieWeb and Microformats2</a></li><li class="nav-item d-block"><a href="#search-and-social-metadata" class="nav-link">Search and social metadata</a></li><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#embedded-video" class="nav-link">Embedded video</a></li><li class="nav-item d-block"><a href="#validate-structured-data" class="nav-link">Validate structured data</a></li></ul></li><li class="nav-item d-block"><a href="#header" class="nav-link">Header</a></li><li class="nav-item d-block"><a href="#article-header-options" class="nav-link">Article header options</a></li><li class="nav-item d-block"><a href="#tables-of-contents" class="nav-link">Tables of contents</a></li><li class="nav-item d-block"><a href="#article-footer" class="nav-link">Article footer</a></li><li class="nav-item d-block"><a href="#citation" class="nav-link">Citation</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#image-carousels" class="nav-link">Image carousels</a></li></ul></li><li class="nav-item d-block"><a href="#retired-chulapa-options" class="nav-link">Retired chulapa options</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li></ul></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
                 </nav>
               </div>
             </dialog>
