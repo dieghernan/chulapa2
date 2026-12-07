@@ -1,13 +1,16 @@
-{%- comment -%} A chapter's plain title, or its file name without the extension. {%- endcomment -%}
+{%- comment -%}
+  A chapter's plain title, or its file name without the extension. With
+  html=true, a title keeps its inline HTML and Markdown.
+{%- endcomment -%}
 {%- assign series_title = include.chapter.title | markdownify | strip_html | strip -%}
 {%- if series_title == empty -%}
   {%- assign series_file = include.chapter.path | split: '/' | last -%}
   {%- if series_file contains '.' -%}{%- assign series_file = series_file | split: '.' | pop | join: '.' -%}{%- endif -%}
   {%- assign series_title = series_file | replace: '-', ' ' | replace: '_', ' ' | strip | default: include.chapter.url -%}
 {%- endif -%}
-{%- assign series_title_escaped = series_title | escape_once -%}
-{%- if include.branded -%}
-  {%- include snippets/brand-text.html text=series_title_escaped -%}
-{%- else -%}
-  {{- series_title_escaped -}}
+{%- assign series_title_html = series_title | escape_once -%}
+{%- if include.html and include.chapter.title -%}
+  {%- assign series_title_markup = include.chapter.title | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- if series_title_markup != empty -%}{%- assign series_title_html = series_title_markup -%}{%- endif -%}
 {%- endif -%}
+{{- series_title_html -}}

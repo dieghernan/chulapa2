@@ -1,5 +1,5 @@
 ---
-title: Use chulapa2 with AI tools
+title: 'Use <span class="chulapa">chulapa2</span> with AI tools'
 subtitle: Machine-readable docs and agent skills for language models and coding agents
 series:
   - id: how-to

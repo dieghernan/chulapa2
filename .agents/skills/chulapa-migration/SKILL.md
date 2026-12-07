@@ -79,7 +79,7 @@ List the site's layouts and includes that shadow theme files. For each
 override, list the theme includes it calls and check that they exist in
 `_includes` at the target revision. A removed include stops the build, and
 an override built on Chulapa's layout silently drops chulapa2 features such
-as the series panel. Record each override's features: series, tables of
+as the author microformats. Record each override's features: tables of
 contents, comments, microformats, and site hooks.
 
 Choose representative pages from the site's actual content. Always include

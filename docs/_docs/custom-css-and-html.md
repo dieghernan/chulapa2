@@ -53,13 +53,19 @@ Create any of these files in `_includes/custom/`:
 | `custom_bottomscripts.html` | At the end of `<body>`, after the theme's scripts. |
 | `custom_article_footer.html` | At the end of each article, before comments. |
 
-For example, a favicon and a search console verification tag go in
+For example, the favicons and a search console verification tag go in
 `custom_head.html`:
 
 ```liquid
-<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/icon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <meta name="google-site-verification" content="your-token">
 ```
+
+Put the icon files at the root of your site. Current browsers use the SVG,
+older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
+PNG.
 
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).

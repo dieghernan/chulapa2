@@ -28,6 +28,11 @@ Tutorials, how-to guides, reference and explanation describe
 legacy aliases, renamed keys and retired options belong only in
 `_docs/migrating-from-chulapa.md`. Other pages link to it at most once.
 
+The site's own sources follow the same rule. `_config.yml`, front matter,
+examples and demos use the <span class="chulapa">chulapa2</span> names, such
+as `google_fonts`, `header_image`, `social_image` and the CSS tokens in
+`vars`, never the legacy aliases that the migration guide lists.
+
 ## Place each page in Diátaxis
 
 Every page in `_docs/` joins one series, which is its Diátaxis section:
@@ -44,11 +49,12 @@ Pages that show Liquid examples set `render_with_liquid: false`.
 In rendered text, write `<span class="chulapa">chulapa2</span>` and
 `<span class="chulapa">chulapa</span>` so both names take the Chulapa
 typeface. This covers prose, headings, table cells and front matter that
-renders as HTML, such as `subtitle`.
+renders as HTML, such as `title` and `subtitle`. The theme strips the
+HTML from titles for the browser tab, metadata and feeds.
 
-Keep `title`, other metadata, accessible names and alternative text in
-plain text. Do not add spans inside code, URLs, file paths or identifiers
-such as `chulapa-skin` or `.chulapa-navbar`.
+Keep other metadata, such as `description` and `social_title`, accessible
+names and alternative text in plain text. Do not add spans inside code,
+URLs, file paths or identifiers such as `chulapa-skin` or `.chulapa-navbar`.
 
 ## Use callouts sparingly
 

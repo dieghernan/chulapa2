@@ -3,7 +3,7 @@ layout: landingpage
 title: A landing page
 subtitle: With image header
 header_type: image
-header_img: "https://picsum.photos/id/1015/1200/400"
+header_image: "https://picsum.photos/id/1015/1200/400"
 categories: [landing-page]
 tags: [example, demo,layout, guest-author, image]
 author:

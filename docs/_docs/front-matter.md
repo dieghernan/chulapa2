@@ -49,14 +49,15 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | Key | Default | Effect |
 | --- | --- | --- |
 | `header_type` | none | `base`, `post`, `image`, `hero` or `splash`. Without one, `default` shows the title as a plain heading. |
-| `title` | | Header title. Accepts inline Markdown. |
+| `title` | | Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text. |
 | `subtitle` | | Text below the title. Accepts inline Markdown. |
+| `excerpt` | first paragraph | Summary for blog cards, the subscription page, the feeds and the page description. A written excerpt accepts inline Markdown and HTML and shows whole. The first paragraph shows as plain text, cut to 50 words on cards and 32 on the subscription page. |
 | `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
 | `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
-The [component demo](../sink) shows each header type.
+The [demos](../demo) show each header type and layout.
 
 ## Article header
 
@@ -104,8 +105,10 @@ series:
 ```
 
 `order` is an integer, unique in the series. A page can join several
-series. `default` shows the series panel at the start of the article. To
-show it elsewhere, see [`snippets/series-chapters.html`](includes#series-navigation).
+series. To show the series panel, add
+[`snippets/series-chapters.html`](includes#series-navigation) to the
+content, usually at its start. The page joins the series in the structured
+data with or without the panel.
 
 ## Article footer
 

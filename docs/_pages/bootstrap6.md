@@ -8,7 +8,7 @@ show_sidetoc: true
 h_max: 3
 series:
   - id: demos
-    order: 3
+    order: 2
 ---
 
 {% include snippets/series-chapters.html %}

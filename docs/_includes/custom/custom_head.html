@@ -1,8 +1,14 @@
 {%- comment -%}
-  The site's custom_head hook. Catalog pages add their skin over main.css.
+  The site's custom_head hook. Every page links the favicons: an ICO for
+  older browsers, the SVG for current ones, the Apple touch icon and the web
+  app manifest with its PNG icons. Catalog pages add their skin over main.css.
   A dark skin opens in dark mode unless the visitor chose a mode: the script
   selects it through the color mode control and keeps that choice unsaved.
-{%- endcomment -%}
+{%- endcomment %}
+    <link rel="icon" href="{{ '/favicon.ico' | absolute_url }}" sizes="32x32">
+    <link rel="icon" href="{{ '/icon.svg' | absolute_url }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | absolute_url }}">
+    <link rel="manifest" href="{{ '/manifest.webmanifest' | absolute_url }}">
 {%- if page.collection == 'skins' and page.skin %}
   {%- include skins/resolve.html name=page.skin %}
     <link rel="stylesheet" href="{{ '/assets/css/skins/' | append: page.skin | append: '.css' | absolute_url }}">

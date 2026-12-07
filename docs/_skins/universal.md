@@ -3,7 +3,7 @@ layout: default
 title: Universal
 subtitle: Clean & Stylish
 excerpt: Universal, clean and stylish by Bootstrapious.
-header_img: /assets/img/site/texture-bw.png
+header_image: /assets/img/site/texture-bw.png
 date: 2022-03-07
 last_modified_at: 2026-12-06
 tags: [skin, bootstrap, dieghernan, header-splash, image]

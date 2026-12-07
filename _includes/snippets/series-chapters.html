@@ -46,10 +46,10 @@
         {%- if series_chapter.url == series_page.url -%}
           {%- assign series_part = forloop.index -%}
           {%- assign series_previous = series_before %}
-        <li><span class="chulapa-series-item fw-bold" aria-current="page">{% include snippets/series-chapter-title.html chapter=series_chapter branded=true %} <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %} <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         {%- else -%}
           {%- if series_part > 0 and series_next == nil -%}{%- assign series_next = series_chapter -%}{%- endif %}
-        <li><a class="chulapa-series-item" href="{{ series_chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=series_chapter branded=true %}</a></li>
+        <li><a class="chulapa-series-item" href="{{ series_chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %}</a></li>
         {%- endif -%}
         {%- assign series_before = series_chapter -%}
       {%- endfor -%}
@@ -69,20 +69,20 @@
       <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="{{ series_name }} previous and next">
         {%- if series_previous %}
         {%- capture series_previous_title %}{% include snippets/series-chapter-title.html chapter=series_previous %}{% endcapture %}
-        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: {% include snippets/brand-text.html text=series_previous_title %}</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: {{ series_previous_title }}</span></a>
         {%- else %}
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
         {%- endif %}
         {%- if series_next %}
         {%- capture series_next_title %}{% include snippets/series-chapter-title.html chapter=series_next %}{% endcapture %}
-        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {% include snippets/brand-text.html text=series_next_title %}</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {{ series_next_title }}</span></a>
         {%- else %}
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         {%- endif %}
       </nav>
     </div>
     <details class="chulapa-series-index mt-2">
-      <summary>{{ series_index_label | escape }}<span class="visually-hidden">: {% include snippets/brand-text.html text=series_name %}</span></summary>
+      <summary>{{ series_index_label | escape }}<span class="visually-hidden">: {{ series_name }}</span></summary>
       <nav aria-label="{{ series_name }}">
         <ol class="mb-0 ps-6">
         {{- series_items }}

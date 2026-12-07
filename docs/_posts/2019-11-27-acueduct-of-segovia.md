@@ -2,7 +2,7 @@
 title: "The Aqueduct of Segovia"
 subtitle: "20 centuries ago"
 header_type: splash
-header_img: "https://picsum.photos/id/1040/1024/768"
+header_image: "https://picsum.photos/id/1040/1024/768"
 categories: [picture]
 tags: [landscape, trips, downtown, project-links, wikipedia, image]
 project_links:

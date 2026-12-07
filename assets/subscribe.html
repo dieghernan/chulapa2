@@ -3,6 +3,7 @@ layout: minimal
 title: Subscribe
 permalink: /subscribe/
 sitemap: false
+include_on_search: false
 ---
 <main class="container py-5">
   <h1>Subscribe</h1>
@@ -22,15 +23,13 @@ sitemap: false
     {%- include snippets/canonical-url.html url=entry.url canonical=entry.canonical_url %}
     {%- assign entry_date = entry.date %}
     {%- if entry_date == site.time %}{%- assign entry_date = entry.last_modified_at %}{%- endif %}
-    {%- assign entry_title_html = entry.title | markdownify %}
-    {%- include snippets/feed-plain-text.html html=entry_title_html %}
+    {%- assign entry_title_html = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
     <li class="border-top py-3">
-      <h3 class="h5 mb-1"><a href="{{ canonical_url | escape }}">{{ feed_plain_text | escape }}</a></h3>
+      <h3 class="h5 mb-1"><a href="{{ canonical_url | escape }}">{{ entry_title_html }}</a></h3>
       <time datetime="{{ entry_date | date_to_xmlschema }}">{{ entry_date | date: "%Y-%m-%d" }}</time>
       {%- if entry.excerpt %}
-      {%- assign entry_excerpt_html = entry.excerpt | markdownify %}
-      {%- include snippets/feed-plain-text.html html=entry_excerpt_html %}
-      <p class="mb-0">{{ feed_plain_text | truncatewords: 32 | escape }}</p>
+      {%- include snippets/document-excerpt.html document=entry words=32 %}
+      <p class="mb-0">{{ excerpt_html }}</p>
       {%- endif %}
     </li>
     {%- endfor %}

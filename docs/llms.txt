@@ -31,5 +31,6 @@ The full text of the documentation is available at [{{ '/llms-full.txt' | absolu
 ## Optional
 
 - [Skin catalog]({{ '/skins' | absolute_url }}): Previews and settings of every bundled skin.
-- [Component demo]({{ '/sink' | absolute_url }}): Every editorial component, rendered.
+- [Demos]({{ '/demo' | absolute_url }}): One page for each layout, header type and feature, with its front matter.
+- [Components]({{ '/sink' | absolute_url }}): Every Markdown element and editorial component, rendered.
 - [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.

@@ -1,0 +1,57 @@
+---
+title: Project page
+subtitle: A hero header with project links, mathematics and comments
+excerpt: A hero header with project buttons, MathJax formulas and Giscus comments.
+categories: [layouts]
+tags: [layout-default, header-hero, project-links, mathjax, comments, date]
+header_type: hero
+date: 2026-11-28
+last_modified_at: 2026-12-05
+show_date: true
+show_comments: true
+mathjax: true
+project_links:
+  - label: Go to MathJax.org
+    url: https://www.mathjax.org/
+    icon: bi bi-calculator
+  - label: View the source
+    url: https://github.com/dieghernan/chulapa2
+    icon: bi bi-github
+---
+
+A `hero` header fills the top of the page with the primary color.
+`project_links` adds a button for each link, with an optional
+[Bootstrap Icons](https://icons.getbootstrap.com/) class.
+
+```yaml
+---
+title: Project page
+header_type: hero
+show_comments: true
+mathjax: true
+project_links:
+  - label: Go to MathJax.org
+    url: https://www.mathjax.org/
+    icon: bi bi-calculator
+  - label: View the source
+    url: https://github.com/dieghernan/chulapa2
+    icon: bi bi-github
+---
+```
+
+## Mathematics
+
+`mathjax: true` loads MathJax for this page. Write inline formulas between
+`$$` in a paragraph, such as $$e^{i\pi} + 1 = 0$$, and display formulas
+between `$$` on their own lines:
+
+$$
+\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
+$$
+
+## Comments
+
+`show_comments` adds the comments of the site's provider, here
+[Giscus](https://giscus.app/), after the article. Set the provider in
+`_config.yml` as the
+[comments guide]({{ '/docs/comments-and-analytics' | relative_url }}) explains.

@@ -8,7 +8,7 @@ render_with_liquid: false
 ---
 
 Write posts and pages in Markdown, and add these components where the text
-needs them. The [component demo](../sink) shows each one rendered.
+needs them. The [components page](../sink) shows each one rendered.
 
 ## Callouts
 
