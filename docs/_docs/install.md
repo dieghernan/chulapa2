@@ -8,9 +8,7 @@ render_with_liquid: false
 ---
 
 Use this guide when you already have a Jekyll site and build it with Bundler.
-For a first site from scratch, follow [Create a site](create-a-site). To move
-a chulapa site, follow [Migrate from chulapa](migrating-from-chulapa), which
-also covers the theme switch.
+For a first site from scratch, follow [Create a site](create-a-site).
 
 <span class="chulapa">chulapa2</span> needs Jekyll 4.3 or later, so it does not
 build in GitHub Pages' legacy environment. Publish with GitHub Actions or
@@ -109,7 +107,7 @@ the home page and a post or page. Restart the server after changing
 Layouts, includes and assets in your site replace the theme's files of the
 same name. If a page keeps an old design, look for copies left from a
 previous theme. See
-[Update layout overrides and includes](migrating-from-chulapa#update-layout-overrides-and-includes).
+[Avoid copying theme files](custom-css-and-html#avoid-copying-theme-files).
 {: .callout-warning}
 
 ## Publish

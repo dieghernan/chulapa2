@@ -3,7 +3,7 @@ title: Migrate from chulapa
 subtitle: 'Move an existing chulapa site to <span class="chulapa">chulapa2</span>'
 series:
   - id: how-to
-    order: 2
+    order: 10
 render_with_liquid: false
 ---
 
