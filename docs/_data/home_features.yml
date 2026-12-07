@@ -1,7 +1,7 @@
 # The feature cards on the home page.
 - icon: bi-palette
   title: 40+ skins
-  text: Pick a ready-made look, from Bootswatch classics to <span class="chulapa">chulapa</span>'s own designs, each with its light or dark counterpart.
+  text: Pick a ready-made look, from Bootswatch classics to original designs, each with its light or dark counterpart.
   url: /skins
   link: Browse the skins
 - icon: bi-magic

@@ -1,0 +1,80 @@
+---
+title: Add your own CSS and HTML
+subtitle: Extend the theme with a stylesheet and HTML hooks instead of copying its files
+series:
+  - id: how-to
+    order: 9
+render_with_liquid: false
+---
+
+<span class="chulapa">chulapa2</span> loads a few files from your site when
+they exist. Use them for styles, a favicon, a verification tag or a script,
+so theme updates keep reaching your site.
+
+## Add CSS
+
+Create `assets/css/custom.scss` with empty front matter, then your rules:
+
+```scss
+---
+---
+article img:not([class]) {
+  border-radius: 0;
+}
+```
+
+The theme loads it after its own stylesheet. A plain `assets/css/custom.css`
+without front matter works too.
+
+Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
+layer wins over every layer, so a broad rule such as `img { max-width: 95%; }`
+overrides utilities like `.w-100`. Scope rules to your content, as above, or
+put broad rules in Bootstrap's `custom` layer, which utilities still win:
+
+```scss
+@layer custom {
+  img {
+    max-width: 95%;
+  }
+}
+```
+
+To change colors and fonts, prefer `vars` in `_config.yml`: see
+[Generate a theme from your color](auto-themer).
+
+## Add HTML to every page
+
+Create any of these files in `_includes/custom/`:
+
+| File | Where its HTML goes |
+| --- | --- |
+| `custom_head_before_css.html` | In `<head>`, before the stylesheets. |
+| `custom_head.html` | At the end of `<head>`. |
+| `custom_bottomscripts.html` | At the end of `<body>`, after the theme's scripts. |
+| `custom_article_footer.html` | At the end of each article, before comments. |
+
+For example, a favicon and a search console verification tag go in
+`custom_head.html`:
+
+```liquid
+<link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<meta name="google-site-verification" content="your-token">
+```
+
+The files accept Liquid, so `relative_url` adds your site's path. Analytics
+has its own settings: see [Add comments and analytics](comments-and-analytics).
+
+## Avoid copying theme files
+
+A file in your site with the same path as a theme file replaces it, such as
+`_layouts/default.html` or `_includes/head.html`. The copy keeps working,
+but it stops receiving the theme's fixes and features. Use the hooks above
+when they cover your need. If you must copy a file, start from the current
+theme version and keep your changes small.
+
+## Check the result
+
+Restart `jekyll serve`, open a page and inspect its source: your HTML
+appears at the hook's position and `custom.css` loads after `main.css`.
+The [configuration reference](configuration#custom-files) lists the hooks
+and the Sass output options.
