@@ -268,10 +268,13 @@ mode and white text on themed table rows. Some of those pairs are below
 ### Bootswatch and Universal
 
 `cerulean`, `cyborg`, `flatly`, `darkly`, `journal`, `litera`, `lux`,
-`pulse`, `solar` and `united` adapt Bootswatch 4.6.2 as Chulapa bundled
-them, and `universal` adapts Chulapa's take on Bootstrapious' Universal.
-They keep the palette, typography, corner radii and filled button labels of
-Chulapa's build, with the Bootswatch MIT notice in the generated CSS. Links,
+`pulse`, `solar` and `united` adapt Bootswatch 5.3.8, whose palettes match
+the Bootswatch 4.6.2 build that Chulapa bundled, and `universal` adapts
+Chulapa's take on Bootstrapious' Universal. They keep the palette, corner
+radii and filled button labels of Chulapa's build and take Bootswatch 5's
+16px body text, or 17.6px in Litera, with the Bootswatch MIT notice in the
+generated CSS. Other Bootswatch 5 changes apply only where they improve
+contrast or the Bootstrap 6 integration. Links,
 navigation and inline code that measured below 4.5:1 take a readable color
 of the same hue: Chulapa's outline labels in United and Universal, Chulapa's
 link hover in Cerulean, Bootswatch's 70% black navbar links in Journal, dark
@@ -279,9 +282,8 @@ navbar text on Cerulean's blue and United's orange, as in Wandoo, and the
 lighter hover shades of the Flatly, Darkly and Pulse navbars. Darkly's link
 hover lightens instead of darkening. Cerulean drops Bootswatch's button
 gradients and text shadows, and Pulse's filled secondary button uses its
-lilac instead of white. Lux takes the light 300 body weight and 16px text of
-Bootswatch 5.3: Chulapa's build asked for weight 200 but loaded only 400 and
-600. Litera sets paragraphs in Georgia with rounded buttons, and its navbar
+lilac instead of white. Lux takes Bootswatch 5's light 300 body weight:
+Chulapa's build asked for weight 200 but loaded only 400 and 600. Litera sets paragraphs in Georgia with rounded buttons, and its navbar
 text turns dark on the blue. Cyborg keeps its oversized headings, scaled
 down on narrow screens. Solar's body gray, base0, measures 4.75:1, so text
 takes base1, muted text keeps base0, surfaces follow base02 and role text
