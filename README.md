@@ -4,17 +4,24 @@ An independent successor to chulapa, built with Jekyll 4 and Bootstrap 6.
 
 ## Develop locally
 
-Install Ruby 3.4 and run these commands from the repository root.
+The public site lives in `docs/` and builds against the theme in this
+repository, which `docs/Gemfile` loads through `chulapa2.gemspec`. Install
+Ruby 3.4 and run these commands from the `docs/` folder.
 
 ```sh
 bundle install
 bundle exec jekyll serve
 ```
 
-Open <http://localhost:4000/chulapa2/>. Jekyll rebuilds as you edit source files.
-Run `bundle exec jekyll build` to generate the site in `_site/`.
-To include drafts in the local preview, run
-`bundle exec jekyll serve --drafts --destination _site_test`.
+Open <http://localhost:4000/chulapa2/>. Jekyll rebuilds as you edit the
+site's files. Changes to the theme's layouts, includes and assets need a
+restart. Run `bundle exec jekyll build` to generate the site in
+`docs/_site/`.
+
+The development fixtures in `test/` build from the repository root with the
+root `Gemfile` and `test/_config.yml`. The root `_config.yml` is a
+configuration template for chulapa2 sites, with every option and its
+default.
 
 The browser loads the pinned Bootstrap 6 CSS and JavaScript from jsDelivr.
 Viewing the Bootstrap styles and interactive components requires access to
@@ -190,8 +197,8 @@ Set the Pages publishing source to GitHub Actions. In `_config.yml`, set
 `url` to the public origin, such as `https://example.com`, and `baseurl` to
 the site's path, such as `/chulapa2` for this repository. The
 [deployment workflow](.github/workflows/build-chulapa-gh-pages.yml) builds
-with Jekyll using the configured Pages base path and publishes
-`_site/` from `main`. It also pushes a copy of the same build to the
+`docs/` with Jekyll using the configured Pages base path and publishes
+`docs/_site/` from `main`. It also pushes a copy of the same build to the
 `gh-pages` branch.
 
 ## Typeface

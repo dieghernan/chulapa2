@@ -6,7 +6,7 @@ root = File.expand_path("..", __dir__)
 hooks = File.join(root, "test", "_hooks")
 
 config = Jekyll.configuration(
-  "config" => %w[_config.yml test/_config.yml].map { |file| File.join(root, file) },
+  "config" => %w[test/_config.yml].map { |file| File.join(root, file) },
   "source" => root,
   "destination" => File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "hooks"),
   "baseurl" => "/chulapa2/test/hooks",

@@ -1,14 +1,19 @@
+# Base configuration for the development fixtures. scripts/preview-test.mjs
+# layers each fixture site's own file on top of it. The root _config.yml is
+# the template for users' sites and the public site has docs/_config.yml, so
+# the fixtures read neither.
+title: chulapa2
+description: A Jekyll theme built on Bootstrap 6.
+lang: en
+baseurl: "/chulapa2"
 url: "http://127.0.0.1:4173"
 include:
   - _fixtures
 
-# Start the browser fixtures from Bootstrap defaults.
-chulapa-skin: false
-chulapa-skin-dark: false
-googlefonts: []
+plugins:
+  - jekyll-paginate
+  - jekyll-sitemap
 
-# The public site's exclusions, plus its home page and blog. Jekyll replaces exclude
-# instead of merging it, so keep this list in step with _config.yml.
 exclude:
   - .Rproj.user
   - "*.Rproj"
@@ -18,7 +23,10 @@ exclude:
   - .grok
   - .posit
   - AGENTS.md
+  - CLAUDE.md
+  - chulapa2.gemspec
   - development
+  - docs
   - README.md
   - node_modules
   - package.json
@@ -29,14 +37,21 @@ exclude:
   - skills-lock.json
   - test/browser
   - test/README.md
-  # The public site's home page; test/index.md replaces it.
-  - index.md
-  - _posts
-  - blog
   - test-results
   - _site_test
   - _site_playwright
   - _site
+
+# Dart Sass formats the theme stylesheets, assets/css/main.css and the Giscus
+# themes.
+sass:
+  style: expanded
+  sourcemap: never
+
+# Start the browser fixtures from Bootstrap defaults.
+chulapa-skin: false
+chulapa-skin-dark: false
+googlefonts: []
 
 # The fixtures keep their own footer wordmark, apart from the public site.
 footer:
@@ -98,9 +113,9 @@ defaults:
       cloudtag_url: /test/tags/
       cloudcategory_url: /test/categories/
       permalink: /test/posts/:title/
-  # The public component sinks use the site's kitchen-sink images.
+  # The kitchen sink galleries use the fixture images.
   - scope:
-      path: assets/img/kitchen-sink
+      path: test/assets/img/kitchen-sink
     values:
       image_col: kitchen-sink
   # Photos for the internal gallery snippets.

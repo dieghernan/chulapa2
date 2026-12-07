@@ -284,7 +284,7 @@ those pages.
 
 Set `mermaid: true` in the page’s front matter and use a fenced
 `mermaid` block in Markdown. Add `accTitle` and `accDescr` to describe
-the diagram. See the [components sink](../_pages/sink.md) for a flowchart.
+the diagram. See the [components sink](../docs/_pages/sink.md) for a flowchart.
 The theme loads Mermaid from jsDelivr when the page contains a diagram
 and uses Mermaid’s light or dark palette according to the active color
 mode. Diagram source remains visible if JavaScript is unavailable or
@@ -383,7 +383,8 @@ the main content on a dedicated watch page.
 
 #### Validate structured data
 
-Run `npm run build` and then `npm run validate:structured-data`. Pass a
+Run `npm run build` to build the site in `docs/`, and then
+`npm run validate:structured-data`. Pass a
 different build directory with `npm run validate:structured-data -- path`.
 The check also runs in CI. It checks JSON syntax and tests each Schema.org
 type and property's applicable types against a versioned vocabulary

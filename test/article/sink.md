@@ -35,9 +35,9 @@ show_sidetoc: true
 permalink: /test/article/sink/
 published: false
 gallery_alts:
-  /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
-  /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
-  /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
+  /test/assets/img/kitchen-sink/dunes.webp: Illustrated dunes
+  /test/assets/img/kitchen-sink/forest.webp: Illustrated green woodland
+  /test/assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 ---
 
 * Kramdown index

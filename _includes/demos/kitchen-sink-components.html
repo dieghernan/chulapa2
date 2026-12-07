@@ -61,7 +61,7 @@
     {%- assign landscapes = 'harbor,dunes,forest' | split: ',' %}
     {%- for landscape in landscapes %}
     <div class="carousel-item{% if forloop.first %} active{% endif %}">
-      {%- assign image = landscape | prepend: '/assets/img/kitchen-sink/' | append: '.webp' %}
+      {%- assign image = landscape | prepend: '/test/assets/img/kitchen-sink/' | append: '.webp' %}
       <img class="d-block w-100 rounded" src="{{ image | absolute_url }}" width="800" height="400"
            loading="lazy" alt="Illustrated {{ landscape }}">
     </div>

@@ -3,7 +3,7 @@ require "jekyll"
 root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
-config_files = %w[_config.yml test/_config.yml].map { |file| File.join(root, file) }
+config_files = %w[test/_config.yml].map { |file| File.join(root, file) }
 url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")

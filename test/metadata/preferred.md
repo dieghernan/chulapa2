@@ -7,7 +7,7 @@ excerpt: An excerpt that the description replaces.
 social_title: 'Sharing the *market*'
 og_title: Legacy sharing title
 canonical_url: '/test/metadata/original/?label=a%26b%2Bc&filter=one+two#fragment'
-social_image: /assets/img/kitchen-sink/harbor.webp
+social_image: /test/assets/img/kitchen-sink/harbor.webp
 og_image: https://example.com/legacy-image.jpg
 social_image_alt: 'An evening at the "market"'
 og_image_alt: Legacy image description

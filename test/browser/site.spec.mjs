@@ -106,7 +106,7 @@ test("uses the preferred metadata fields and shares the canonical URL", async ({
   await expect(markup.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
   for (const [field, content] of [
     ["og:url", canonical], ["og:title", "Sharing the market"], ["og:type", "article"],
-    ["og:image", `${base}/assets/img/kitchen-sink/harbor.webp`], ["og:image:alt", 'An evening at the "market"'],
+    ["og:image", `${base}/test/assets/img/kitchen-sink/harbor.webp`], ["og:image:alt", 'An evening at the "market"'],
     ["og:image:width", "1200"], ["og:image:height", "630"], ["og:image:type", "image/webp"],
     ["og:locale", "es_MX"], ["og:locale:alternate", "en_GB"],
     ["article:section", "Markets"], ["article:tag", "featured"],
@@ -238,7 +238,7 @@ test("emits structured data for posts with their own author and images", async (
   });
   expect(publisher).toEqual({
     "@type": "Person", "@id": article.publisher["@id"],
-    name: "Fixture Author", url: `${base}/`, image: `${base}/assets/img/kitchen-sink/harbor.webp`,
+    name: "Fixture Author", url: `${base}/`, image: `${base}/test/assets/img/kitchen-sink/harbor.webp`,
   });
   await expect(page.locator('head meta[property="article:author"]')).toHaveCount(0);
   await page.goto("test/tokens/test/posts/tapas/");

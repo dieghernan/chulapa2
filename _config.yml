@@ -1,190 +1,187 @@
-title: chulapa2
-description: A Jekyll theme built on Bootstrap 6.
-lang: en
-url: "https://dieghernan.github.io"
-baseurl: "/chulapa2"
+# chulapa2 configuration template
+#
+# Copy this file to your site and fill in what you need. Blank settings use
+# the theme defaults. Every option is described in the configuration
+# reference: development/configuration.md. The repository's own site
+# lives in docs/, and the development fixtures in test/ use
+# test/_config.yml, so neither reads this file.
 
+# Installation
+# Remote theme: append @TAG or @COMMIT to pin a version.
+remote_theme: dieghernan/chulapa2
+# Gem-based theme: remove remote_theme and set the theme instead.
+# theme: chulapa2
+
+# A. Site settings
+# A.1. Identity
+title               :     # Plain text: browser tab, metadata and the navbar brand fallback.
+description         :     # Default metadata description for the home page.
+url                 :     # Public origin, e.g. https://username.github.io
+baseurl             :     # Path of the site, e.g. /repository, or "" for a root site.
+lang                :     # default[en-US] Language tag. chulapa's locale also works.
+words_per_minute    :     # default[200] Reading time in the tag and category clouds.
+timezone            :     # e.g. Europe/Madrid
+
+# A.2. Author, sharing and structured data
 author:
-  name: dieghernan
-  url: https://github.com/dieghernan
-  avatar: https://github.com/dieghernan.png
+  name              :
+  url               :     # Profile URL or a site path, e.g. /about/
+  avatar            :     # A square image.
+  location          :
+  x_handle          :     # X account for twitter:creator, with or without @.
+  # links:
+  #   - url: https://github.com/username   # Or an email address.
+  #     icon: bi bi-github                 # Bootstrap Icons, or Font Awesome (see A.3).
+  #     label: GitHub
+x_handle            :     # X account for the X Card. chulapa's twitter_site also works.
+social_image        :     # Default sharing image. chulapa's og_image also works.
+# social_image_alt: A street in Madrid
+# social_image_width: 1200
+# social_image_height: 630
+# social_image_type: image/jpeg
+social_locale       :     # language_TERRITORY, e.g. en_US
+social_locale_alternates: [] # e.g. [es_ES, fr_FR]
+# Optional JSON-LD publisher. Without it, the publisher is the site author
+# or the GitHub owner, with the home page as its URL.
+# publisher:
+#   type: Organization    # Or Person.
+#   name:
+#   url:
+#   logo:                 # Organization only.
+#   image:                # Person only.
 
-# Keep the demo default under the legacy name so a consumer's google_fonts can override it.
-googlefonts:
-- url: https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap
-- url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap
+# A.3. Icons
+# Bootstrap Icons work without configuration. Font Awesome Free is opt-in.
+fa_version          :     # 6 or 7 to load Font Awesome Free.
+fa_kit_code         :     # A hosted Font Awesome Kit. Takes precedence over fa_version.
 
-chulapa-skin:
-  skin: auto
-  use-dual-mode: true
-  vars:
-    font-mono: "Fira Code, ui-monospace, monospace"
-navbar:
-  brand:
-    title: '<span class="chulapa">chulapa2</span>'
-  nav:
-    - title: Home
-      url: /
-    - title: Demo blog
-      url: /blog/
-    - title: Other demos
-      child:
-        - title: '<span class="chulapa">chulapa2</span> Reboot'
-          url: "/reboot"
-        - title: '<span class="chulapa">chulapa2</span> kitchen sink'
-          url: "/sink"
-        - title: '<i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink'
-          url: "/bootstrap6"
-    - title: About
-      url: /#about
-footer:
-  copyright: '&copy; 2026 dieghernan'
+# A.4. Analytics
+gtag_id             :     # Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX
+goatcounter         :     # Counting endpoint, e.g. https://example.goatcounter.com/count
 
-# Optional Font Awesome for configured icons. A hosted Kit takes precedence.
-# fa_kit_code: "YOURKITCODE"
-# fa_version: 7
-
-# The site search, with a dialog from the navbar and the page in _pages/search.md.
-# A.4. Search engines
+# A.5. Search
+# Create a page with layout: search at landing_page.
 search:
-  provider: minisearch
-  algolia_logo: true
+  provider          :     # minisearch (recommended), fusejs or algolia.
+  label             :     # default[Search]
+  landing_page      :     # default[/search]
+  maxwords          :     # default[30] Words of each page in the local index.
+  show_attrib       :     # default[true]
+  algolia_logo      :     # default[true] Check your plan before hiding it.
+# Algolia reads an existing index.
+# algolia:
+#   application_id:
+#   index_name:
+#   search_only_api_key:
 
-algolia:
-  application_id: KOIKA5PDQO
-  index_name: chulapa2
-  nodes_to_index: 'p,h2,h3,h4,li'
-  search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
-  files_to_exclude:
-  - _layouts/*.html
-  - _includes/*.html
-  - _pages/404.html
-  - _pages/search.md
-  - blog/*.html
-  - index.html
-  - index.md
-  - assets/**
-  extensions_to_index:
-  - html
-  - md
-  settings:
-    attributeForDistinct: url
-    distinct: true
-    removeWordsIfNoResults: allOptional
-    searchableAttributes:
-      - title
-      - headings
-      - unordered(content)
-      - unordered(subtitle)
-      - unordered(categories)
-      - unordered(collection)
-      - unordered(tags)
-    customRanking:
-      - desc(title)
-      - desc(content)
-      - desc(subtitle)
-    ignorePlurals:
-    - en
-    removeStopWords:
-    - en
-    unretrievableAttributes:
-    - custom_ranking
-    queryLanguages:
-    - en
-    alternativesAsExact:
-    - ignorePlurals
-    - singleWordSynonym
-    indexLanguages:
-    - en
-
-# Reading series for snippets/series-chapters.html: the public demo pages.
-series:
-  demos:
-    label: '<span class="chulapa">chulapa2</span> demos'
-    part_label: Demo
-    index_label: All demos
-
-# chulapa's blog pagination. Sites with a paginated blog index also set
-# paginate, paginate_path and optionally paginator_maxnum (default 3).
-# jekyll-sitemap writes sitemap.xml, which the 404 page's suggestion reads.
-plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
-
-paginate: 4
-paginate_path: "/blog/page:num/"
-paginator_maxnum: 3
-
-exclude:
-  - .Rproj.user
-  - "*.Rproj"
-  - .claude
-  - .agents
-  - .git
-  - .grok
-  - .posit
-  - AGENTS.md
-  - CLAUDE.md
-  - development
-  - README.md
-  - node_modules
-  - package.json
-  - package-lock.json
-  - playwright.config.mjs
-  - playwright-report
-  - scripts
-  - skills-lock.json
-  - test/browser
-  - test/README.md
-  - test/index.md
-  - test-results
-  - _site_test
-  - _site_playwright
-  - _site
-include:
-- _pages
-
+# A.6. Comments
+# Set show_comments: true on the pages that display them.
+# For giscus, put the script from https://giscus.app/ in
+# _includes/custom/giscus.html.
 comments:
-  provider: giscus
-  giscus_include: demos/giscus.html
+  provider          :     # giscus or disqus.
+  disqus_shortname  :
 
-# The public demos' internal galleries use the kitchen sink images.
+# B. Navigation
+# B.1. Navbar
+navbar:
+  expand            :     # default[md] sm, md, lg, xl, always or never.
+  brand:
+    title           :     # default[title] Accepts inline HTML.
+    url             :     # default[/]
+    img             :     # A small logo, shown at 30x30 px.
+  # nav:
+  #   - title: About
+  #     url: /about/
+  #   - title: More
+  #     child:
+  #       - title: Blog
+  #         url: /blog/
+
+# B.2. Footer
+footer:
+  copyright         :     # Accepts inline HTML.
+  # links:
+  #   - label: GitHub
+  #     icon: bi bi-github
+  #     url: https://github.com/username
+
+# C. Appearance
+# Skins, the Auto Themer and the tokens in vars: development/theming.md
+# C.1. Google Fonts
+# chulapa's googlefonts also works.
+google_fonts: []
+#  - url: https://fonts.googleapis.com/css2?family=Raleway&family=Rubik&display=swap
+
+# C.2. Main appearance
+chulapa-skin:
+  skin              :     # A bundled skin, e.g. gitdev.
+  autothemer        :     # true generates a palette from vars.primary.
+  highlight         :     # default[theme] Syntax highlighting palette.
+  use-dual-mode     :     # true adds the alternate appearance and the color mode control.
+  vars:
+    primary         :     # e.g. "#285d70"
+    # body-font-family: "Rubik, sans-serif"
+    # heading-font-family: "Raleway, sans-serif"
+
+# C.3. Alternate appearance, usually dark. Takes precedence over a generated
+# one and also shows the color mode control.
+# chulapa-skin-dark:
+#   skin: gitdev-dark
+#   autothemer:
+#   highlight:
+#   vars:
+
+# D. Content
+# D.1. Blog pagination, for a blog index such as /blog/index.html
+# paginate: 5
+# paginate_path: /blog/page:num/
+# paginator_maxnum: 3
+
+# D.2. Reading series. Pages join with series: [{id: first-steps, order: 1}]
+# and show it with {% include snippets/series-chapters.html %}.
+# series:
+#   first-steps:
+#     label: First steps
+#     part_label: Part        # default[Part]
+#     index_label: All parts  # default[Series index]
+
+# D.3. Front matter defaults. Page options: development/configuration.md
 defaults:
   - scope:
-      path: assets/img/kitchen-sink
+      path: ""
     values:
-      image_col: kitchen-sink
+      layout: default
   - scope:
       path: ""
       type: posts
     values:
-      layout: default
-      permalink: /blog/:year/:month/:day/:title.html
       header_type: post
       include_on_search: true
       include_on_feed: true
       show_date: true
-      show_related: true
-      related_label: <h2 class="fs-xl">Related posts</h2>
-      show_random: true
-      random_label: <h2 class="fs-xl">More posts</h2>
-      show_bottomnavs: true
+      show_author: true
       show_sociallinks: true
-      show_comments: true
       show_tags: true
       show_categories: true
-      show_author: true
-      # "How to cite this post" after every post, and Google Scholar's meta tags.
-      citation:
-        type: post-weblog
-      google-scholar: true
-      show_breadcrumb: true
-      breadcrumb_list:
-        - label: Blog
-          url: /blog/
+      show_bottomnavs: true
+      show_related: true
+      show_comments: true
+  # Group gallery images.
+  # - scope:
+  #     path: assets/img/gallery
+  #   values:
+  #     image_col: gallery
 
-# Dart Sass formats the theme stylesheets, assets/css/main.css and the Giscus
-# themes. Sites can set style: compressed for smaller CSS without comments.
+# E. Jekyll
+plugins:
+  - jekyll-remote-theme   # Not needed with the gem-based theme.
+  - jekyll-paginate       # Only with blog pagination.
+  - jekyll-sitemap        # Feeds the 404 page's suggestion.
+
+include:
+  - _pages
+
+# Dart Sass compiles the theme stylesheets and assets/css/custom.scss.
 sass:
-  style: expanded
-  sourcemap: never
+  style: compressed

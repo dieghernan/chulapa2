@@ -92,5 +92,6 @@ a new component, add its fixture page and targets to `componentPages`; the
 skin suite then runs one test per skin and page. Keep `sampleSkins` in
 `browser/skins.spec.mjs` covering every kind of skin when the catalog grows.
 
-The regular GitHub Pages build publishes `_site/`. The preview output,
-Playwright reports and this guide are excluded from that build.
+GitHub Pages publishes the site in `docs/`, which builds to `docs/_site/`
+with its own configuration and `Gemfile`. The fixtures, the preview output,
+Playwright reports and this guide stay out of that build.
