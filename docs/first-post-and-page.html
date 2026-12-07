@@ -12,8 +12,8 @@
     <title>Add a post, a page and an image · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/first-post-and-page">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/first-post-and-page">
-    <meta name="description" content="In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
-    <meta property="og:description" content="In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
+    <meta name="description" content="In this tutorial you add a blog post with a photo, write your About page, and create a new page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
+    <meta property="og:description" content="In this tutorial you add a blog post with a photo, write your About page, and create a new page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
     <meta property="og:title" content="Add a post, a page and an image · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Add a post, a page and an image",
-            "description": "In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.",
+            "description": "In this tutorial you add a blog post with a photo, write your About page, and create a new page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page#breadcrumb" }
           },
           {
@@ -230,10 +230,10 @@
   </div>
 </div>
 <!-- /chulapa-search-skip -->
-<p>In this tutorial you add a blog post with a photo, list your posts on the
-home page, and create an About page linked from the menu. You continue with
-the <code class="language-plaintext highlighter-rouge">my-site</code> repository from <a href="create-a-site">Create a site</a> and keep working
-in the browser.</p>
+<p>In this tutorial you add a blog post with a photo, write your About page,
+and create a new page linked from the menu. You continue with the <code class="language-plaintext highlighter-rouge">my-site</code>
+repository from <a href="create-a-site">Create a site</a> and keep working in the
+browser.</p>
 
 <h2 id="1-get-a-photo" aria-label="1. Get a photo">1. Get a photo<a href="#1-get-a-photo" class="chulapa-heading-anchor" title="Permalink to 1. Get a photo"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 1. Get a photo</span></a></h2>
 
@@ -255,27 +255,7 @@ folder onto the page. GitHub keeps the folders. Commit the upload.</p>
 
 <p><strong>Check:</strong> the repository shows <code class="language-plaintext highlighter-rouge">assets/img/madrid.jpg</code>.</p>
 
-<h2 id="3-set-the-post-defaults" aria-label="3. Set the post defaults">3. Set the post defaults<a href="#3-set-the-post-defaults" class="chulapa-heading-anchor" title="Permalink to 3. Set the post defaults"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Set the post defaults</span></a></h2>
-
-<p>Open <code class="language-plaintext highlighter-rouge">_config.yml</code> and select the pencil to edit it. Add a second entry to
-<code class="language-plaintext highlighter-rouge">defaults</code>, so every post gets the post header and shows its date:</p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
-      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
-    <span class="na">values</span><span class="pi">:</span>
-      <span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
-  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
-      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
-      <span class="na">type</span><span class="pi">:</span> <span class="s">posts</span>
-    <span class="na">values</span><span class="pi">:</span>
-      <span class="na">header_type</span><span class="pi">:</span> <span class="s">post</span>
-      <span class="na">show_date</span><span class="pi">:</span> <span class="kc">true</span>
-</code></pre></div></div>
-
-<p>Commit the change.</p>
-
-<h2 id="4-write-a-post" aria-label="4. Write a post">4. Write a post<a href="#4-write-a-post" class="chulapa-heading-anchor" title="Permalink to 4. Write a post"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 4. Write a post</span></a></h2>
+<h2 id="3-write-a-post" aria-label="3. Write a post">3. Write a post<a href="#3-write-a-post" class="chulapa-heading-anchor" title="Permalink to 3. Write a post"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Write a post</span></a></h2>
 
 <p>Create a file named <code class="language-plaintext highlighter-rouge">_posts/2026-12-07-an-evening-in-madrid.md</code>. Posts live
 in <code class="language-plaintext highlighter-rouge">_posts</code>, and their filename starts with the date. Use today’s date or an
@@ -309,51 +289,49 @@ Keep it, or the photo breaks on the published site.</li>
   <li><code class="language-plaintext highlighter-rouge">{: .caption}</code> turns the paragraph after the photo into its caption.</li>
 </ul>
 
-<p>Commit the file.</p>
+<p>Commit the file. The template’s settings give every post a header with its
+date, author, categories and tags.</p>
 
-<h2 id="5-list-the-posts-on-the-home-page" aria-label="5. List the posts on the home page">5. List the posts on the home page<a href="#5-list-the-posts-on-the-home-page" class="chulapa-heading-anchor" title="Permalink to 5. List the posts on the home page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 5. List the posts on the home page</span></a></h2>
+<h2 id="4-write-your-about-page" aria-label="4. Write your About page">4. Write your About page<a href="#4-write-your-about-page" class="chulapa-heading-anchor" title="Permalink to 4. Write your About page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 4. Write your About page</span></a></h2>
 
-<p>Open <code class="language-plaintext highlighter-rouge">index.md</code> and add these lines at the end:</p>
+<p>Open <code class="language-plaintext highlighter-rouge">_pages/about.md</code> and select the pencil icon. Keep the front matter
+between the two <code class="language-plaintext highlighter-rouge">---</code> lines and replace the text below it with your own:</p>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>## Latest posts
-
-<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/indexcards.html<span class="w"> </span><span class="na">cacheddocs</span><span class="o">=</span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Hi, I am Ana. I live in Madrid and write about the places I visit.
 </code></pre></div></div>
 
-<p>The include shows a card for each post, newest first, with its photo,
-title, subtitle, opening words and date. Commit the change.</p>
+<p>Commit the change.</p>
 
-<h2 id="6-create-the-about-page" aria-label="6. Create the About page">6. Create the About page<a href="#6-create-the-about-page" class="chulapa-heading-anchor" title="Permalink to 6. Create the About page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 6. Create the About page</span></a></h2>
+<h2 id="5-add-a-page-to-the-menu" aria-label="5. Add a page to the menu">5. Add a page to the menu<a href="#5-add-a-page-to-the-menu" class="chulapa-heading-anchor" title="Permalink to 5. Add a page to the menu"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 5. Add a page to the menu</span></a></h2>
 
-<p>Create a file named <code class="language-plaintext highlighter-rouge">about.md</code> and paste:</p>
+<p>Create a file named <code class="language-plaintext highlighter-rouge">_pages/projects.md</code> and paste:</p>
 
 <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
-<span class="na">title</span><span class="pi">:</span> <span class="s">About</span>
-<span class="na">permalink</span><span class="pi">:</span> <span class="s">/about/</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Projects</span>
+<span class="na">header_type</span><span class="pi">:</span> <span class="s">base</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s">/projects/</span>
 <span class="nn">---</span>
 
-Hi, I am Ana. I live in Madrid and write about the places I visit.
+The things I am building, from small experiments to finished work.
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">permalink</code> sets the page’s address: <code class="language-plaintext highlighter-rouge">/about/</code> on your site. Change the text
-to your own and commit the file.</p>
+<p><code class="language-plaintext highlighter-rouge">permalink</code> sets the page’s address: <code class="language-plaintext highlighter-rouge">/projects/</code> on your site. Commit the
+file.</p>
 
-<h2 id="7-add-the-menu" aria-label="7. Add the menu">7. Add the menu<a href="#7-add-the-menu" class="chulapa-heading-anchor" title="Permalink to 7. Add the menu"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 7. Add the menu</span></a></h2>
+<p>Open <code class="language-plaintext highlighter-rouge">_config.yml</code> and find <code class="language-plaintext highlighter-rouge">nav</code> under <code class="language-plaintext highlighter-rouge">navbar</code>. Add an entry for the new
+page after About, at the same indentation:</p>
 
-<p>Open <code class="language-plaintext highlighter-rouge">_config.yml</code> and add at the end:</p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">navbar</span><span class="pi">:</span>
-  <span class="na">nav</span><span class="pi">:</span>
-    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Home</span>
-      <span class="na">url</span><span class="pi">:</span> <span class="s">/</span>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="na">nav</span><span class="pi">:</span>
     <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">About</span>
       <span class="na">url</span><span class="pi">:</span> <span class="s">/about/</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Projects</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/projects/</span>
 </code></pre></div></div>
 
-<p>Write each <code class="language-plaintext highlighter-rouge">url</code> without <code class="language-plaintext highlighter-rouge">/my-site</code>: the theme adds the site’s path. Commit
-the change.</p>
+<p>Keep the other entries. Write each <code class="language-plaintext highlighter-rouge">url</code> without <code class="language-plaintext highlighter-rouge">/my-site</code>: the theme adds
+the site’s path. Commit the change.</p>
 
-<h2 id="8-check-your-site" aria-label="8. Check your site">8. Check your site<a href="#8-check-your-site" class="chulapa-heading-anchor" title="Permalink to 8. Check your site"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 8. Check your site</span></a></h2>
+<h2 id="6-check-your-site" aria-label="6. Check your site">6. Check your site<a href="#6-check-your-site" class="chulapa-heading-anchor" title="Permalink to 6. Check your site"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 6. Check your site</span></a></h2>
 
 <p>Open <strong>Actions</strong> and wait for the latest run to finish with a green check.
 Then open your site from <strong>Settings &gt; Pages</strong>.</p>
@@ -361,12 +339,12 @@ Then open your site from <strong>Settings &gt; Pages</strong>.</p>
 <p><strong>Check:</strong></p>
 
 <ul>
-  <li>The home page shows a <strong>Latest posts</strong> card for “An evening in Madrid”,
-with your photo and the date.</li>
+  <li>The home page shows “An evening in Madrid” as the first card, with your
+photo and the date.</li>
   <li>The card opens the post, with the photo as a banner, the date under the
 title, and the photo with its caption in the text.</li>
-  <li>The menu shows Home and About. On a narrow screen, open it with the menu
-button. About opens your About page.</li>
+  <li>The menu shows Projects after About. On a narrow screen, open it with the
+menu button. About shows your text, and Projects opens your new page.</li>
 </ul>
 
 <p>If the photo is missing, compare its path and filename in <code class="language-plaintext highlighter-rouge">assets/img</code> with
@@ -375,14 +353,14 @@ its filename starts with a date that is not in the future.</p>
 
 <h2 id="next-steps" aria-label="Next steps">Next steps<a href="#next-steps" class="chulapa-heading-anchor" title="Permalink to Next steps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Next steps</span></a></h2>
 
-<p>You have a blog with a post, a photo and an About page. From here:</p>
+<p>You have a blog with your own post, photo and pages. From here:</p>
 
 <ul>
   <li>Choose a look in the <a href="../skins">skin catalog</a>.</li>
   <li>Find every option for posts and pages in the
 <a href="front-matter">front matter reference</a>.</li>
-  <li>See the editorial components, such as galleries, video and callouts, in
-the <a href="../sink">component demo</a>.</li>
+  <li>Copy editorial components, such as galleries, video and callouts, from
+your site’s <strong>Components</strong> page and its source, <code class="language-plaintext highlighter-rouge">_pages/sink.md</code>.</li>
 </ul>
 
             </div>
@@ -401,7 +379,7 @@ the <a href="../sink">component demo</a>.</li>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#1-get-a-photo" class="nav-link">1. Get a photo</a></li><li class="nav-item d-block"><a href="#2-upload-the-photo" class="nav-link">2. Upload the photo</a></li><li class="nav-item d-block"><a href="#3-set-the-post-defaults" class="nav-link">3. Set the post defaults</a></li><li class="nav-item d-block"><a href="#4-write-a-post" class="nav-link">4. Write a post</a></li><li class="nav-item d-block"><a href="#5-list-the-posts-on-the-home-page" class="nav-link">5. List the posts on the home page</a></li><li class="nav-item d-block"><a href="#6-create-the-about-page" class="nav-link">6. Create the About page</a></li><li class="nav-item d-block"><a href="#7-add-the-menu" class="nav-link">7. Add the menu</a></li><li class="nav-item d-block"><a href="#8-check-your-site" class="nav-link">8. Check your site</a></li><li class="nav-item d-block"><a href="#next-steps" class="nav-link">Next steps</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#1-get-a-photo" class="nav-link">1. Get a photo</a></li><li class="nav-item d-block"><a href="#2-upload-the-photo" class="nav-link">2. Upload the photo</a></li><li class="nav-item d-block"><a href="#3-write-a-post" class="nav-link">3. Write a post</a></li><li class="nav-item d-block"><a href="#4-write-your-about-page" class="nav-link">4. Write your About page</a></li><li class="nav-item d-block"><a href="#5-add-a-page-to-the-menu" class="nav-link">5. Add a page to the menu</a></li><li class="nav-item d-block"><a href="#6-check-your-site" class="nav-link">6. Check your site</a></li><li class="nav-item d-block"><a href="#next-steps" class="nav-link">Next steps</a></li></ul>
                 </nav>
               </div>
             </dialog>

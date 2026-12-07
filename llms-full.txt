@@ -16,27 +16,28 @@ URL: https://dieghernan.github.io/chulapa2/docs/create-a-site
 In this tutorial you create a website with chulapa2 and publish
 it on GitHub Pages. You work in the browser on github.com, so you need no
 software on your computer, only a free [GitHub account](https://github.com/signup).
-It takes about 15 minutes.
+It takes about 10 minutes.
 
-A starter template that does most of these steps for you is planned. Follow
-[its progress](https://github.com/dieghernan/chulapa2/issues/179).
-{: .callout-note}
+You start from [chulapa2 101](https://github.com/dieghernan/chulapa2-101),
+a template repository with a ready-made blog: sample posts, an About page,
+archives, search and a page with every component.
 
 The examples use the GitHub account `ana`. Replace it with your own account
 name wherever it appears.
 
-## 1. Create a repository
+## 1. Create a repository from the template
 
-A repository holds your site's files. Open [New repository](https://github.com/new)
-and fill in:
+A repository holds your site's files. Open the
+[chulapa2 101 template](https://github.com/dieghernan/chulapa2-101),
+select **Use this template > Create a new repository** and fill in:
 
 - **Repository name:** `my-site`.
 - **Visibility:** Public.
-- **Add README:** on, so the repository starts with a file.
 
 Select **Create repository**.
 
-**Check:** the repository page shows `README.md`.
+**Check:** the repository page lists `_config.yml`, `_posts` and
+`index.html`.
 
 Your site is public. Leave out passwords, private photos and anything you
 would not share.
@@ -49,151 +50,71 @@ set **Source** to **GitHub Actions**.
 
 **Check:** the Source menu shows GitHub Actions.
 
-## 3. Add the `Gemfile`
+The template includes a workflow, `.github/workflows/pages.yml`, that tells
+GitHub Actions how to build and publish the site. It ran once when you
+created the repository and failed, because Pages was still off. The next
+step starts it again.
 
-The `Gemfile` lists the software that builds your site: Jekyll, the plugin
-that loads remote themes, and the sitemap plugin.
+## 3. Change the site details
 
-Go back to **Code** and select **Add file > Create new file**. Name the file
-`Gemfile` and paste:
+`_config.yml` holds your site's settings. Go back to **Code**, open
+`_config.yml` and select the pencil icon to edit it. Change these three
+lines at the start of section A:
 
-```ruby
-source "https://rubygems.org"
-
-gem "jekyll", "~> 4.4"
-
-group :jekyll_plugins do
-  gem "jekyll-remote-theme"
-  gem "jekyll-sitemap"
-end
+```yaml
+title               :     My first site
+description         :     Notes and stories from Madrid
 ```
+
+```yaml
+author:
+  name              :     Ana García
+```
+
+Keep the indentation: YAML uses it to group settings. Leave the other
+settings as they are. Blank settings use the theme defaults, and the
+[configuration reference](configuration) describes each one.
 
 Select **Commit changes** and confirm.
 
-## 4. Add the configuration
+The large heading of the home page comes from the `title` and `subtitle` at
+the top of `index.html`. Change them the same way when you like.
 
-`_config.yml` holds your site's settings. Create a new file named
-`_config.yml` and paste:
+## 4. Open your site
 
-```yaml
-title: My first site
-description: Notes and stories from Madrid
-url: https://ana.github.io
-remote_theme: dieghernan/chulapa2
-author:
-  name: Ana García
-
-plugins:
-  - jekyll-remote-theme
-  - jekyll-sitemap
-
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
-```
-
-Change `url` to your own account and `name` to your name. Keep the
-indentation: YAML uses it to group settings.
-
-- `remote_theme` loads chulapa2 from GitHub.
-- `defaults` gives every page the `default` layout, with the theme's
-  navigation bar, header and footer.
-
-Commit the file.
-
-## 5. Add the home page
-
-Create a file named `index.md` and paste:
-
-```markdown
----
-title: My first site
-subtitle: Notes and stories from Madrid
-header_type: hero
----
-
-Welcome to my website. I write about the places I visit.
-```
-
-The lines between the two `---` are the page's front matter. `header_type:
-hero` shows the title and subtitle in a large header.
-
-Commit the file.
-
-## 6. Add the publishing workflow
-
-A workflow tells GitHub Actions how to build and publish the site. Create a
-file named `.github/workflows/pages.yml`. Typing the slashes creates the
-folders. Paste:
-
-```yaml
-name: Deploy site to Pages
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.4"
-          bundler-cache: true
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
-        env:
-          JEKYLL_ENV: production
-      - uses: actions/upload-pages-artifact@v5
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
-```
-
-Commit the file. Every commit to `main` now publishes the site. The
-workflow passes the site's path, `/my-site`, to Jekyll, so links and styles
-work without setting `baseurl`.
-
-## 7. Open your site
-
-Open **Actions**. The workflow **Deploy site to Pages** runs for your last
+Open **Actions**. The workflow **Deploy site to Pages** runs for your
 commit. Wait until it shows a green check; it takes one or two minutes.
 
 Open the address shown in **Settings > Pages**, such as
 `https://ana.github.io/my-site/`.
 
-**Check:** the page shows "My first site" in a large header, your subtitle
-and the welcome sentence.
+**Check:** the home page shows "My first site" in the navigation bar and a
+card for each sample post. The footer shows your name.
+
+Every commit to `main` now publishes the site. The workflow passes the
+site's path, `/my-site`, to Jekyll, so links and styles work without
+setting `url` or `baseurl`.
 
 If the run fails, open it and read the failed step:
 
 - **Setup Pages** fails when Pages does not use GitHub Actions. Repeat
   [step 2](#2-turn-on-github-pages), then select **Re-run all jobs**.
 - **Run `bundle exec jekyll build`** reports a YAML error when the
-  indentation in `_config.yml` or the front matter is off. Compare the file
-  with the example, commit the fix and wait for the new run.
+  indentation in `_config.yml` is off. Compare the file with the example,
+  commit the fix and wait for the new run.
+
+## What the template contains
+
+| File or folder | Content |
+| --- | --- |
+| `_config.yml` | Site settings, the menu and the skin. |
+| `index.html` | The home page, with the latest posts. |
+| `_posts/` | The blog posts. |
+| `_pages/` | About, the archives, search, the 404 page and the component examples. |
+| `_includes/custom/`, `assets/css/custom.scss` | Empty files for your own HTML and CSS. |
+| `Gemfile`, `.github/workflows/pages.yml` | The software that builds the site, and the workflow that publishes it. |
+
+The template's README explains each file.
 
 ## Next steps
 
@@ -202,7 +123,7 @@ You have a published chulapa2 site. Continue with
 
 - Pick a look in the [skin catalog](../skins) and set it with
   `chulapa-skin` in `_config.yml`.
-- Add menu links, author details and more options from the
+- Change the menu, author details and more options from the
   [configuration reference](configuration).
 
 ---
@@ -214,10 +135,10 @@ Grow the site from the first tutorial
 Section: Tutorials
 URL: https://dieghernan.github.io/chulapa2/docs/first-post-and-page
 
-In this tutorial you add a blog post with a photo, list your posts on the
-home page, and create an About page linked from the menu. You continue with
-the `my-site` repository from [Create a site](create-a-site) and keep working
-in the browser.
+In this tutorial you add a blog post with a photo, write your About page,
+and create a new page linked from the menu. You continue with the `my-site`
+repository from [Create a site](create-a-site) and keep working in the
+browser.
 
 ## 1. Get a photo
 
@@ -239,28 +160,7 @@ folder onto the page. GitHub keeps the folders. Commit the upload.
 
 **Check:** the repository shows `assets/img/madrid.jpg`.
 
-## 3. Set the post defaults
-
-Open `_config.yml` and select the pencil to edit it. Add a second entry to
-`defaults`, so every post gets the post header and shows its date:
-
-```yaml
-defaults:
-  - scope:
-      path: ""
-    values:
-      layout: default
-  - scope:
-      path: ""
-      type: posts
-    values:
-      header_type: post
-      show_date: true
-```
-
-Commit the change.
-
-## 4. Write a post
+## 3. Write a post
 
 Create a file named `_posts/2026-12-07-an-evening-in-madrid.md`. Posts live
 in `_posts`, and their filename starts with the date. Use today's date or an
@@ -293,66 +193,64 @@ Take Metro line 10 to **Begoña** and walk along the Paseo de la Castellana.
   Keep it, or the photo breaks on the published site.
 - `{: .caption}` turns the paragraph after the photo into its caption.
 
-Commit the file.
+Commit the file. The template's settings give every post a header with its
+date, author, categories and tags.
 
-## 5. List the posts on the home page
+## 4. Write your About page
 
-Open `index.md` and add these lines at the end:
-
-```liquid
-## Latest posts
-
-{% include components/indexcards.html cacheddocs=site.posts %}
-```
-
-The include shows a card for each post, newest first, with its photo,
-title, subtitle, opening words and date. Commit the change.
-
-## 6. Create the About page
-
-Create a file named `about.md` and paste:
+Open `_pages/about.md` and select the pencil icon. Keep the front matter
+between the two `---` lines and replace the text below it with your own:
 
 ```markdown
----
-title: About
-permalink: /about/
----
-
 Hi, I am Ana. I live in Madrid and write about the places I visit.
 ```
 
-`permalink` sets the page's address: `/about/` on your site. Change the text
-to your own and commit the file.
+Commit the change.
 
-## 7. Add the menu
+## 5. Add a page to the menu
 
-Open `_config.yml` and add at the end:
+Create a file named `_pages/projects.md` and paste:
 
-```yaml
-navbar:
-  nav:
-    - title: Home
-      url: /
-    - title: About
-      url: /about/
+```markdown
+---
+title: Projects
+header_type: base
+permalink: /projects/
+---
+
+The things I am building, from small experiments to finished work.
 ```
 
-Write each `url` without `/my-site`: the theme adds the site's path. Commit
-the change.
+`permalink` sets the page's address: `/projects/` on your site. Commit the
+file.
 
-## 8. Check your site
+Open `_config.yml` and find `nav` under `navbar`. Add an entry for the new
+page after About, at the same indentation:
+
+```yaml
+  nav:
+    - title: About
+      url: /about/
+    - title: Projects
+      url: /projects/
+```
+
+Keep the other entries. Write each `url` without `/my-site`: the theme adds
+the site's path. Commit the change.
+
+## 6. Check your site
 
 Open **Actions** and wait for the latest run to finish with a green check.
 Then open your site from **Settings > Pages**.
 
 **Check:**
 
-- The home page shows a **Latest posts** card for "An evening in Madrid",
-  with your photo and the date.
+- The home page shows "An evening in Madrid" as the first card, with your
+  photo and the date.
 - The card opens the post, with the photo as a banner, the date under the
   title, and the photo with its caption in the text.
-- The menu shows Home and About. On a narrow screen, open it with the menu
-  button. About opens your About page.
+- The menu shows Projects after About. On a narrow screen, open it with the
+  menu button. About shows your text, and Projects opens your new page.
 
 If the photo is missing, compare its path and filename in `assets/img` with
 the post, including uppercase letters. If the post is missing, check that
@@ -360,13 +258,13 @@ its filename starts with a date that is not in the future.
 
 ## Next steps
 
-You have a blog with a post, a photo and an About page. From here:
+You have a blog with your own post, photo and pages. From here:
 
 - Choose a look in the [skin catalog](../skins).
 - Find every option for posts and pages in the
   [front matter reference](front-matter).
-- See the editorial components, such as galleries, video and callouts, in
-  the [component demo](../sink).
+- Copy editorial components, such as galleries, video and callouts, from
+  your site's **Components** page and its source, `_pages/sink.md`.
 
 ---
 
@@ -378,7 +276,8 @@ Section: How-to guides
 URL: https://dieghernan.github.io/chulapa2/docs/install
 
 Use this guide when you already have a Jekyll site and build it with Bundler.
-For a first site from scratch, follow [Create a site](create-a-site).
+For a first site, follow [Create a site](create-a-site), which starts from
+the [chulapa2 101 template](https://github.com/dieghernan/chulapa2-101).
 
 chulapa2 needs Jekyll 4.3 or later, so it does not
 build in GitHub Pages' legacy environment. Publish with GitHub Actions or
@@ -482,11 +381,67 @@ previous theme. See
 
 ## Publish
 
-In **Settings > Pages**, set the source to **GitHub Actions** and add the
-workflow from [Create a site](create-a-site#6-add-the-publishing-workflow).
+In **Settings > Pages**, set the source to **GitHub Actions**. Then add
+this workflow as `.github/workflows/pages.yml`:
+
+```yaml
+name: Deploy site to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        env:
+          JEKYLL_ENV: production
+      - uses: actions/upload-pages-artifact@v5
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
 It builds with your `Gemfile` and passes the repository path as `baseurl`.
-On other hosts, keep your deployment and set `url` and `baseurl` in
-`_config.yml`.
+With [jekyll-github-metadata](configuration#plugins), also pass your
+repository to the build step, so the plugin can read it:
+
+```yaml
+        env:
+          JEKYLL_ENV: production
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+The [chulapa2 101 template](https://github.com/dieghernan/chulapa2-101)
+uses this workflow. On other hosts, keep your deployment and set `url` and
+`baseurl` in `_config.yml`.
 
 ## Update the theme
 
@@ -1039,7 +994,7 @@ Then show them as a masonry grid or a carousel:
   [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
 
 For a single image with a caption, see
-[Add a post, a page and an image](first-post-and-page#4-write-a-post).
+[Add a post, a page and an image](first-post-and-page#3-write-a-post).
 
 ## Video and audio
 
@@ -1699,6 +1654,11 @@ Replace `theme: chulapa-jekyll` or `remote_theme: dieghernan/chulapa` in
 `_config.yml` with `remote_theme: dieghernan/chulapa2`, and remove the
 `chulapa-jekyll` gem. [Install the theme](install) lists the `Gemfile` and
 plugin settings for the remote theme and the gem, and how to pin a version.
+
+A site started from the [chulapa 101](https://github.com/dieghernan/chulapa-101)
+template can start again from its successor,
+[chulapa2 101](https://github.com/dieghernan/chulapa2-101):
+create a repository from it, then copy your posts, pages and images.
 
 ## Build with GitHub Actions
 

@@ -12,8 +12,8 @@
     <title>Install the theme · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/install">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/install">
-    <meta name="description" content="Use this guide when you already have a Jekyll site and build it with Bundler. For a first site from scratch, follow Create a site.">
-    <meta property="og:description" content="Use this guide when you already have a Jekyll site and build it with Bundler. For a first site from scratch, follow Create a site.">
+    <meta name="description" content="Use this guide when you already have a Jekyll site and build it with Bundler. For a first site, follow Create a site, which starts from the chulapa2 101 template.">
+    <meta property="og:description" content="Use this guide when you already have a Jekyll site and build it with Bundler. For a first site, follow Create a site, which starts from the chulapa2 101 template.">
     <meta property="og:title" content="Install the theme · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Install the theme",
-            "description": "Use this guide when you already have a Jekyll site and build it with Bundler. For a first site from scratch, follow Create a site.",
+            "description": "Use this guide when you already have a Jekyll site and build it with Bundler. For a first site, follow Create a site, which starts from the chulapa2 101 template.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/install#breadcrumb" }
           },
           {
@@ -247,7 +247,8 @@
 </div>
 <!-- /chulapa-search-skip -->
 <p>Use this guide when you already have a Jekyll site and build it with Bundler.
-For a first site from scratch, follow <a href="create-a-site">Create a site</a>.</p>
+For a first site, follow <a href="create-a-site">Create a site</a>, which starts from
+the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
 
 <p><span class="chulapa">chulapa2</span> needs Jekyll 4.3 or later, so it does not
 build in GitHub Pages’ legacy environment. Publish with GitHub Actions or
@@ -372,11 +373,65 @@ previous theme. See
 
 <h2 id="publish" aria-label="Publish">Publish<a href="#publish" class="chulapa-heading-anchor" title="Permalink to Publish"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Publish</span></a></h2>
 
-<p>In <strong>Settings &gt; Pages</strong>, set the source to <strong>GitHub Actions</strong> and add the
-workflow from <a href="create-a-site#6-add-the-publishing-workflow">Create a site</a>.
-It builds with your <code class="language-plaintext highlighter-rouge">Gemfile</code> and passes the repository path as <code class="language-plaintext highlighter-rouge">baseurl</code>.
-On other hosts, keep your deployment and set <code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">baseurl</code> in
-<code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
+<p>In <strong>Settings &gt; Pages</strong>, set the source to <strong>GitHub Actions</strong>. Then add
+this workflow as <code class="language-plaintext highlighter-rouge">.github/workflows/pages.yml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">name</span><span class="pi">:</span> <span class="s">Deploy site to Pages</span>
+
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">push</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">main</span><span class="pi">]</span>
+  <span class="na">workflow_dispatch</span><span class="pi">:</span>
+
+<span class="na">permissions</span><span class="pi">:</span>
+  <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
+  <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
+  <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
+
+<span class="na">concurrency</span><span class="pi">:</span>
+  <span class="na">group</span><span class="pi">:</span> <span class="s">pages</span>
+  <span class="na">cancel-in-progress</span><span class="pi">:</span> <span class="kc">false</span>
+
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">build</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v7</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">ruby/setup-ruby@v1</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">ruby-version</span><span class="pi">:</span> <span class="s2">"</span><span class="s">3.4"</span>
+          <span class="na">bundler-cache</span><span class="pi">:</span> <span class="kc">true</span>
+      <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">pages</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/configure-pages@v6</span>
+      <span class="pi">-</span> <span class="na">run</span><span class="pi">:</span> <span class="s">bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"</span>
+        <span class="na">env</span><span class="pi">:</span>
+          <span class="na">JEKYLL_ENV</span><span class="pi">:</span> <span class="s">production</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v5</span>
+
+  <span class="na">deploy</span><span class="pi">:</span>
+    <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
+        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v5</span>
+</code></pre></div></div>
+
+<p>It builds with your <code class="language-plaintext highlighter-rouge">Gemfile</code> and passes the repository path as <code class="language-plaintext highlighter-rouge">baseurl</code>.
+With <a href="configuration#plugins">jekyll-github-metadata</a>, also pass your
+repository to the build step, so the plugin can read it:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code>        <span class="na">env</span><span class="pi">:</span>
+          <span class="na">JEKYLL_ENV</span><span class="pi">:</span> <span class="s">production</span>
+          <span class="na">PAGES_REPO_NWO</span><span class="pi">:</span> <span class="s">${{ github.repository }}</span>
+          <span class="na">JEKYLL_GITHUB_TOKEN</span><span class="pi">:</span> <span class="s">${{ secrets.GITHUB_TOKEN }}</span>
+</code></pre></div></div>
+
+<p>The <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>
+uses this workflow. On other hosts, keep your deployment and set <code class="language-plaintext highlighter-rouge">url</code> and
+<code class="language-plaintext highlighter-rouge">baseurl</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
 
 <h2 id="update-the-theme" aria-label="Update the theme">Update the theme<a href="#update-the-theme" class="chulapa-heading-anchor" title="Permalink to Update the theme"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Update the theme</span></a></h2>
 

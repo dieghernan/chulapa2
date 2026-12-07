@@ -12,8 +12,8 @@
     <title>Create a site · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/create-a-site">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/create-a-site">
-    <meta name="description" content="In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 15 minutes.">
-    <meta property="og:description" content="In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 15 minutes.">
+    <meta name="description" content="In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 10 minutes.">
+    <meta property="og:description" content="In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 10 minutes.">
     <meta property="og:title" content="Create a site · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Create a site",
-            "description": "In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 15 minutes.",
+            "description": "In this tutorial you create a website with chulapa2 and publish it on GitHub Pages. You work in the browser on github.com, so you need no software on your computer, only a free GitHub account. It takes about 10 minutes.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/create-a-site#breadcrumb" }
           },
           {
@@ -233,28 +233,30 @@
 <p>In this tutorial you create a website with <span class="chulapa">chulapa2</span> and publish
 it on GitHub Pages. You work in the browser on github.com, so you need no
 software on your computer, only a free <a href="https://github.com/signup">GitHub account</a>.
-It takes about 15 minutes.</p>
+It takes about 10 minutes.</p>
 
-<p class="callout-note">A starter template that does most of these steps for you is planned. Follow
-<a href="https://github.com/dieghernan/chulapa2/issues/179">its progress</a>.</p>
+<p>You start from <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101</a>,
+a template repository with a ready-made blog: sample posts, an About page,
+archives, search and a page with every component.</p>
 
 <p>The examples use the GitHub account <code class="language-plaintext highlighter-rouge">ana</code>. Replace it with your own account
 name wherever it appears.</p>
 
-<h2 id="1-create-a-repository" aria-label="1. Create a repository">1. Create a repository<a href="#1-create-a-repository" class="chulapa-heading-anchor" title="Permalink to 1. Create a repository"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 1. Create a repository</span></a></h2>
+<h2 id="1-create-a-repository-from-the-template" aria-label="1. Create a repository from the template">1. Create a repository from the template<a href="#1-create-a-repository-from-the-template" class="chulapa-heading-anchor" title="Permalink to 1. Create a repository from the template"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 1. Create a repository from the template</span></a></h2>
 
-<p>A repository holds your site’s files. Open <a href="https://github.com/new">New repository</a>
-and fill in:</p>
+<p>A repository holds your site’s files. Open the
+<a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>,
+select <strong>Use this template &gt; Create a new repository</strong> and fill in:</p>
 
 <ul>
   <li><strong>Repository name:</strong> <code class="language-plaintext highlighter-rouge">my-site</code>.</li>
   <li><strong>Visibility:</strong> Public.</li>
-  <li><strong>Add README:</strong> on, so the repository starts with a file.</li>
 </ul>
 
 <p>Select <strong>Create repository</strong>.</p>
 
-<p><strong>Check:</strong> the repository page shows <code class="language-plaintext highlighter-rouge">README.md</code>.</p>
+<p><strong>Check:</strong> the repository page lists <code class="language-plaintext highlighter-rouge">_config.yml</code>, <code class="language-plaintext highlighter-rouge">_posts</code> and
+<code class="language-plaintext highlighter-rouge">index.html</code>.</p>
 
 <p class="callout-warning">Your site is public. Leave out passwords, private photos and anything you
 would not share.</p>
@@ -266,141 +268,48 @@ set <strong>Source</strong> to <strong>GitHub Actions</strong>.</p>
 
 <p><strong>Check:</strong> the Source menu shows GitHub Actions.</p>
 
-<h2 id="3-add-the-gemfile" aria-label="3. Add the Gemfile">3. Add the <code class="language-plaintext highlighter-rouge">Gemfile</code><a href="#3-add-the-gemfile" class="chulapa-heading-anchor" title="Permalink to 3. Add the Gemfile"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Add the Gemfile</span></a></h2>
+<p>The template includes a workflow, <code class="language-plaintext highlighter-rouge">.github/workflows/pages.yml</code>, that tells
+GitHub Actions how to build and publish the site. It ran once when you
+created the repository and failed, because Pages was still off. The next
+step starts it again.</p>
 
-<p>The <code class="language-plaintext highlighter-rouge">Gemfile</code> lists the software that builds your site: Jekyll, the plugin
-that loads remote themes, and the sitemap plugin.</p>
+<h2 id="3-change-the-site-details" aria-label="3. Change the site details">3. Change the site details<a href="#3-change-the-site-details" class="chulapa-heading-anchor" title="Permalink to 3. Change the site details"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Change the site details</span></a></h2>
 
-<p>Go back to <strong>Code</strong> and select <strong>Add file &gt; Create new file</strong>. Name the file
-<code class="language-plaintext highlighter-rouge">Gemfile</code> and paste:</p>
+<p><code class="language-plaintext highlighter-rouge">_config.yml</code> holds your site’s settings. Go back to <strong>Code</strong>, open
+<code class="language-plaintext highlighter-rouge">_config.yml</code> and select the pencil icon to edit it. Change these three
+lines at the start of section A:</p>
 
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">source</span> <span class="s2">"https://rubygems.org"</span>
-
-<span class="n">gem</span> <span class="s2">"jekyll"</span><span class="p">,</span> <span class="s2">"~&gt; 4.4"</span>
-
-<span class="n">group</span> <span class="ss">:jekyll_plugins</span> <span class="k">do</span>
-  <span class="n">gem</span> <span class="s2">"jekyll-remote-theme"</span>
-  <span class="n">gem</span> <span class="s2">"jekyll-sitemap"</span>
-<span class="k">end</span>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">title               </span><span class="pi">:</span>     <span class="s">My first site</span>
+<span class="na">description         </span><span class="pi">:</span>     <span class="s">Notes and stories from Madrid</span>
 </code></pre></div></div>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">author</span><span class="pi">:</span>
+  <span class="na">name              </span><span class="pi">:</span>     <span class="s">Ana García</span>
+</code></pre></div></div>
+
+<p>Keep the indentation: YAML uses it to group settings. Leave the other
+settings as they are. Blank settings use the theme defaults, and the
+<a href="configuration">configuration reference</a> describes each one.</p>
 
 <p>Select <strong>Commit changes</strong> and confirm.</p>
 
-<h2 id="4-add-the-configuration" aria-label="4. Add the configuration">4. Add the configuration<a href="#4-add-the-configuration" class="chulapa-heading-anchor" title="Permalink to 4. Add the configuration"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 4. Add the configuration</span></a></h2>
+<p>The large heading of the home page comes from the <code class="language-plaintext highlighter-rouge">title</code> and <code class="language-plaintext highlighter-rouge">subtitle</code> at
+the top of <code class="language-plaintext highlighter-rouge">index.html</code>. Change them the same way when you like.</p>
 
-<p><code class="language-plaintext highlighter-rouge">_config.yml</code> holds your site’s settings. Create a new file named
-<code class="language-plaintext highlighter-rouge">_config.yml</code> and paste:</p>
+<h2 id="4-open-your-site" aria-label="4. Open your site">4. Open your site<a href="#4-open-your-site" class="chulapa-heading-anchor" title="Permalink to 4. Open your site"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 4. Open your site</span></a></h2>
 
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">title</span><span class="pi">:</span> <span class="s">My first site</span>
-<span class="na">description</span><span class="pi">:</span> <span class="s">Notes and stories from Madrid</span>
-<span class="na">url</span><span class="pi">:</span> <span class="s">https://ana.github.io</span>
-<span class="na">remote_theme</span><span class="pi">:</span> <span class="s">dieghernan/chulapa2</span>
-<span class="na">author</span><span class="pi">:</span>
-  <span class="na">name</span><span class="pi">:</span> <span class="s">Ana García</span>
-
-<span class="na">plugins</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="s">jekyll-remote-theme</span>
-  <span class="pi">-</span> <span class="s">jekyll-sitemap</span>
-
-<span class="na">defaults</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
-      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
-    <span class="na">values</span><span class="pi">:</span>
-      <span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
-</code></pre></div></div>
-
-<p>Change <code class="language-plaintext highlighter-rouge">url</code> to your own account and <code class="language-plaintext highlighter-rouge">name</code> to your name. Keep the
-indentation: YAML uses it to group settings.</p>
-
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">remote_theme</code> loads <span class="chulapa">chulapa2</span> from GitHub.</li>
-  <li><code class="language-plaintext highlighter-rouge">defaults</code> gives every page the <code class="language-plaintext highlighter-rouge">default</code> layout, with the theme’s
-navigation bar, header and footer.</li>
-</ul>
-
-<p>Commit the file.</p>
-
-<h2 id="5-add-the-home-page" aria-label="5. Add the home page">5. Add the home page<a href="#5-add-the-home-page" class="chulapa-heading-anchor" title="Permalink to 5. Add the home page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 5. Add the home page</span></a></h2>
-
-<p>Create a file named <code class="language-plaintext highlighter-rouge">index.md</code> and paste:</p>
-
-<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
-<span class="na">title</span><span class="pi">:</span> <span class="s">My first site</span>
-<span class="na">subtitle</span><span class="pi">:</span> <span class="s">Notes and stories from Madrid</span>
-<span class="na">header_type</span><span class="pi">:</span> <span class="s">hero</span>
-<span class="nn">---</span>
-
-Welcome to my website. I write about the places I visit.
-</code></pre></div></div>
-
-<p>The lines between the two <code class="language-plaintext highlighter-rouge">---</code> are the page’s front matter. <code class="language-plaintext highlighter-rouge">header_type:
-hero</code> shows the title and subtitle in a large header.</p>
-
-<p>Commit the file.</p>
-
-<h2 id="6-add-the-publishing-workflow" aria-label="6. Add the publishing workflow">6. Add the publishing workflow<a href="#6-add-the-publishing-workflow" class="chulapa-heading-anchor" title="Permalink to 6. Add the publishing workflow"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 6. Add the publishing workflow</span></a></h2>
-
-<p>A workflow tells GitHub Actions how to build and publish the site. Create a
-file named <code class="language-plaintext highlighter-rouge">.github/workflows/pages.yml</code>. Typing the slashes creates the
-folders. Paste:</p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">name</span><span class="pi">:</span> <span class="s">Deploy site to Pages</span>
-
-<span class="na">on</span><span class="pi">:</span>
-  <span class="na">push</span><span class="pi">:</span>
-    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">main</span><span class="pi">]</span>
-  <span class="na">workflow_dispatch</span><span class="pi">:</span>
-
-<span class="na">permissions</span><span class="pi">:</span>
-  <span class="na">contents</span><span class="pi">:</span> <span class="s">read</span>
-  <span class="na">pages</span><span class="pi">:</span> <span class="s">write</span>
-  <span class="na">id-token</span><span class="pi">:</span> <span class="s">write</span>
-
-<span class="na">concurrency</span><span class="pi">:</span>
-  <span class="na">group</span><span class="pi">:</span> <span class="s">pages</span>
-  <span class="na">cancel-in-progress</span><span class="pi">:</span> <span class="kc">false</span>
-
-<span class="na">jobs</span><span class="pi">:</span>
-  <span class="na">build</span><span class="pi">:</span>
-    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
-    <span class="na">steps</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v7</span>
-      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">ruby/setup-ruby@v1</span>
-        <span class="na">with</span><span class="pi">:</span>
-          <span class="na">ruby-version</span><span class="pi">:</span> <span class="s2">"</span><span class="s">3.4"</span>
-          <span class="na">bundler-cache</span><span class="pi">:</span> <span class="kc">true</span>
-      <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">pages</span>
-        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/configure-pages@v6</span>
-      <span class="pi">-</span> <span class="na">run</span><span class="pi">:</span> <span class="s">bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"</span>
-        <span class="na">env</span><span class="pi">:</span>
-          <span class="na">JEKYLL_ENV</span><span class="pi">:</span> <span class="s">production</span>
-      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/upload-pages-artifact@v5</span>
-
-  <span class="na">deploy</span><span class="pi">:</span>
-    <span class="na">needs</span><span class="pi">:</span> <span class="s">build</span>
-    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
-    <span class="na">environment</span><span class="pi">:</span>
-      <span class="na">name</span><span class="pi">:</span> <span class="s">github-pages</span>
-      <span class="na">url</span><span class="pi">:</span> <span class="s">${{ steps.deployment.outputs.page_url }}</span>
-    <span class="na">steps</span><span class="pi">:</span>
-      <span class="pi">-</span> <span class="na">id</span><span class="pi">:</span> <span class="s">deployment</span>
-        <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/deploy-pages@v5</span>
-</code></pre></div></div>
-
-<p>Commit the file. Every commit to <code class="language-plaintext highlighter-rouge">main</code> now publishes the site. The
-workflow passes the site’s path, <code class="language-plaintext highlighter-rouge">/my-site</code>, to Jekyll, so links and styles
-work without setting <code class="language-plaintext highlighter-rouge">baseurl</code>.</p>
-
-<h2 id="7-open-your-site" aria-label="7. Open your site">7. Open your site<a href="#7-open-your-site" class="chulapa-heading-anchor" title="Permalink to 7. Open your site"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 7. Open your site</span></a></h2>
-
-<p>Open <strong>Actions</strong>. The workflow <strong>Deploy site to Pages</strong> runs for your last
+<p>Open <strong>Actions</strong>. The workflow <strong>Deploy site to Pages</strong> runs for your
 commit. Wait until it shows a green check; it takes one or two minutes.</p>
 
 <p>Open the address shown in <strong>Settings &gt; Pages</strong>, such as
 <code class="language-plaintext highlighter-rouge">https://ana.github.io/my-site/</code>.</p>
 
-<p><strong>Check:</strong> the page shows “My first site” in a large header, your subtitle
-and the welcome sentence.</p>
+<p><strong>Check:</strong> the home page shows “My first site” in the navigation bar and a
+card for each sample post. The footer shows your name.</p>
+
+<p>Every commit to <code class="language-plaintext highlighter-rouge">main</code> now publishes the site. The workflow passes the
+site’s path, <code class="language-plaintext highlighter-rouge">/my-site</code>, to Jekyll, so links and styles work without
+setting <code class="language-plaintext highlighter-rouge">url</code> or <code class="language-plaintext highlighter-rouge">baseurl</code>.</p>
 
 <p>If the run fails, open it and read the failed step:</p>
 
@@ -408,9 +317,48 @@ and the welcome sentence.</p>
   <li><strong>Setup Pages</strong> fails when Pages does not use GitHub Actions. Repeat
 <a href="#2-turn-on-github-pages">step 2</a>, then select <strong>Re-run all jobs</strong>.</li>
   <li><strong>Run <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code></strong> reports a YAML error when the
-indentation in <code class="language-plaintext highlighter-rouge">_config.yml</code> or the front matter is off. Compare the file
-with the example, commit the fix and wait for the new run.</li>
+indentation in <code class="language-plaintext highlighter-rouge">_config.yml</code> is off. Compare the file with the example,
+commit the fix and wait for the new run.</li>
 </ul>
+
+<h2 id="what-the-template-contains" aria-label="What the template contains">What the template contains<a href="#what-the-template-contains" class="chulapa-heading-anchor" title="Permalink to What the template contains"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What the template contains</span></a></h2>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>File or folder</th>
+      <th>Content</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_config.yml</code></td>
+      <td>Site settings, the menu and the skin.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">index.html</code></td>
+      <td>The home page, with the latest posts.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_posts/</code></td>
+      <td>The blog posts.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_pages/</code></td>
+      <td>About, the archives, search, the 404 page and the component examples.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">_includes/custom/</code>, <code class="language-plaintext highlighter-rouge">assets/css/custom.scss</code></td>
+      <td>Empty files for your own HTML and CSS.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Gemfile</code>, <code class="language-plaintext highlighter-rouge">.github/workflows/pages.yml</code></td>
+      <td>The software that builds the site, and the workflow that publishes it.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The template’s README explains each file.</p>
 
 <h2 id="next-steps" aria-label="Next steps">Next steps<a href="#next-steps" class="chulapa-heading-anchor" title="Permalink to Next steps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Next steps</span></a></h2>
 
@@ -420,7 +368,7 @@ with the example, commit the fix and wait for the new run.</li>
 <ul>
   <li>Pick a look in the <a href="../skins">skin catalog</a> and set it with
 <code class="language-plaintext highlighter-rouge">chulapa-skin</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</li>
-  <li>Add menu links, author details and more options from the
+  <li>Change the menu, author details and more options from the
 <a href="configuration">configuration reference</a>.</li>
 </ul>
 
@@ -440,7 +388,7 @@ with the example, commit the fix and wait for the new run.</li>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#1-create-a-repository" class="nav-link">1. Create a repository</a></li><li class="nav-item d-block"><a href="#2-turn-on-github-pages" class="nav-link">2. Turn on GitHub Pages</a></li><li class="nav-item d-block"><a href="#3-add-the-gemfile" class="nav-link">3. Add the <code class="language-plaintext highlighter-rouge">Gemfile</code></a></li><li class="nav-item d-block"><a href="#4-add-the-configuration" class="nav-link">4. Add the configuration</a></li><li class="nav-item d-block"><a href="#5-add-the-home-page" class="nav-link">5. Add the home page</a></li><li class="nav-item d-block"><a href="#6-add-the-publishing-workflow" class="nav-link">6. Add the publishing workflow</a></li><li class="nav-item d-block"><a href="#7-open-your-site" class="nav-link">7. Open your site</a></li><li class="nav-item d-block"><a href="#next-steps" class="nav-link">Next steps</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#1-create-a-repository-from-the-template" class="nav-link">1. Create a repository from the template</a></li><li class="nav-item d-block"><a href="#2-turn-on-github-pages" class="nav-link">2. Turn on GitHub Pages</a></li><li class="nav-item d-block"><a href="#3-change-the-site-details" class="nav-link">3. Change the site details</a></li><li class="nav-item d-block"><a href="#4-open-your-site" class="nav-link">4. Open your site</a></li><li class="nav-item d-block"><a href="#what-the-template-contains" class="nav-link">What the template contains</a></li><li class="nav-item d-block"><a href="#next-steps" class="nav-link">Next steps</a></li></ul>
                 </nav>
               </div>
             </dialog>
