@@ -137,6 +137,40 @@ test("the theme highlighter inherits each Auto Themer mode's colors", async ({ p
   expect(backgrounds.size).toBe(2);
 });
 
+test("the theme highlighter colors added and removed diff lines in each mode", async ({ page }) => {
+  await page.goto("test/themed/");
+  const { block } = codeSample(page);
+  await block.evaluate((pre) => {
+    for (const token of ["gd", "gi"]) {
+      const span = document.createElement("span");
+      span.className = token;
+      span.textContent = token === "gd" ? "- removed" : "+ added";
+      pre.append(span);
+    }
+  });
+  const themeMenu = colorMode(page);
+  for (const mode of ["light", "dark"]) {
+    await themeMenu.choose(mode);
+    const expected = await block.evaluate((pre) => {
+      const probe = document.createElement("span");
+      pre.append(probe);
+      const resolve = (token) => {
+        probe.style.color = `var(${token})`;
+        return getComputedStyle(probe).color;
+      };
+      const colors = { gd: resolve("--bs-danger-fg-emphasis"), gi: resolve("--bs-success-fg-emphasis") };
+      probe.remove();
+      return colors;
+    });
+    for (const token of ["gd", "gi"]) {
+      const line = block.locator(`.${token}`);
+      await expect(line, `${mode} ${token}`).toHaveCSS("color", expected[token]);
+      const [contrast] = await readContrasts(line);
+      expect(contrast.text, `${mode} ${token}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
 test("uses the theme palette for unset or unknown highlighters", async ({ page }) => {
   for (const url of ["./", "test/primary/"]) {
     await page.goto(url);

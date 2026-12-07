@@ -125,10 +125,10 @@ fonts.
 
 ## Syntax highlighting palettes
 
-`highlight` takes one of 71 palette names, case-insensitive. The
-[palette previews](syntax-highlighting) show each one, such as `github`,
-`github.dark`, `dracula`, `gruvbox.dark`, `nord.darker`, `solarized.light`
-and `stackoverflow.dark`.
+`highlight` takes `theme` or one of 71 fixed palette names,
+case-insensitive. The [palette previews](syntax-highlighting) show each
+one, such as `github`, `github.dark`, `dracula`, `gruvbox.dark`,
+`nord.darker`, `solarized.light` and `stackoverflow.dark`.
 
 - `theme`, the default, colors code with the skin's palette and follows the
   color mode and the Auto Themer.
