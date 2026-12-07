@@ -190,7 +190,8 @@ If the run fails, open it and read the failed step:
 
 ## Next steps
 
-You have a published <span class="chulapa">chulapa2</span> site. From here:
+You have a published <span class="chulapa">chulapa2</span> site. Continue with
+[Add a post, a page and an image](first-post-and-page), or:
 
 - Pick a look in the [skin catalog](../skins) and set it with
   `chulapa-skin` in `_config.yml`.
