@@ -1,0 +1,52 @@
+{%- comment -%}
+  The stylesheet a catalog page adds over the site's main.css to preview one
+  bundled skin with use-dual-mode: true. It mirrors the skin part of the
+  theme's css/auto-themer.css, without generation or vars. Tokens of the
+  site's own Auto Themer that the skin leaves unset stay in place.
+{%- endcomment -%}
+{%- include skins/resolve.html name=include.skin -%}
+{%- assign main_skin = resolved_skin -%}
+{%- assign main_skin_scheme = resolved_scheme -%}
+{%- assign main_skin_fonts = resolved_skin_fonts | strip -%}
+{%- include skins/resolve.html name=resolved_skin_variant -%}
+{%- assign dark_skin = resolved_skin -%}
+{%- assign generated_variant_scheme = nil -%}
+{%- if dark_skin == nil -%}
+  {%- assign dark_skin = main_skin -%}
+  {%- if main_skin_scheme == 'dark' -%}
+    {%- assign generated_variant_scheme = 'light' -%}
+  {%- else -%}
+    {%- assign generated_variant_scheme = 'dark' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign main_mode = 'light' -%}
+{%- assign alternate_mode = 'dark' -%}
+{%- if main_skin_scheme == 'dark' -%}
+  {%- assign main_mode = 'dark' -%}
+  {%- assign alternate_mode = 'light' -%}
+{%- endif -%}
+/* {{ include.skin }} */
+{%- if main_skin_fonts != empty %}
+@import url("{{ main_skin_fonts }}");
+{%- endif %}
+{%- assign stages = 'skin,base,explicit' | split: ',' -%}
+{%- assign slots = 'main,alternate' | split: ',' -%}
+{%- for stage in stages -%}
+  {%- for slot in slots -%}
+    {%- capture declarations -%}
+      {%- if slot == 'main' -%}
+        {%- include auto-themer/mode.css skin=main_skin stage=stage -%}
+      {%- else -%}
+        {%- include auto-themer/mode.css skin=dark_skin variant_scheme=generated_variant_scheme stage=stage skip_mode_colors=true -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign declarations = declarations | strip -%}
+    {%- unless declarations == empty -%}
+      {%- assign mode = main_mode -%}
+      {%- if slot == 'alternate' -%}{%- assign mode = alternate_mode -%}{%- endif %}
+:root:where([data-bs-theme="{{ mode }}"]) {
+  {{ declarations }}
+}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endfor %}

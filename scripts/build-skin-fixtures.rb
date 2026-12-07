@@ -8,7 +8,7 @@ url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md test/skins/preview.html]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|
@@ -20,6 +20,8 @@ end
 Jekyll::Hooks.register :pages, :post_render do |page|
   skin = page.site.config["chulapa-skin"]
   next unless skin.is_a?(Hash) && page.output.include?('id="site-header"')
+  # The catalog image shows the skin alone.
+  next if page.data["skin_preview_image"]
 
   current = skin["skin"]
   options = skins.map do |name|
@@ -103,6 +105,12 @@ skins.each do |skin|
   site.read
   site.pages.select! { |page| fixture_pages.include?(page.path) || page.path.start_with?("assets/") }
   site.pages.find { |page| page.path == "test/auto-themer/skin.html" }.data["permalink"] = "/"
+  # The catalog image takes the skin's title from its catalog page.
+  catalog_page = File.join(root, "docs/_skins/#{skin}.md")
+  if File.exist?(catalog_page)
+    front_matter = SafeYAML.load(File.read(catalog_page)[/\A---\s*\n(.*?)\n---/m, 1])
+    site.pages.find { |page| page.path == "test/skins/preview.html" }.data["title"] = front_matter["title"]
+  end
   # The sink's images and galleries and the index cards read the fixture photos.
   site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/assets/", "/test/_fixtures/") }
   site.docs_to_write.clear

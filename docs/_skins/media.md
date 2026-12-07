@@ -1,0 +1,22 @@
+---
+layout: default
+title: Media
+subtitle: Read, write, learn, share
+excerpt: Media, read, write, learn, share developed by dieghernan.
+date: 2025-02-21
+last_modified_at: 2026-10-20
+tags: [skin, bootstrap, dieghernan, header-splash]
+categories: [skins]
+skin: media
+social_image: /assets/img/skins/media.png
+skin_author: dieghernan
+series:
+  - id: skin-previews
+    order: 240
+---
+
+Developed by [dieghernan](https://github.com/dieghernan/).
+
+{% include catalog/skin-setup.md %}
+
+{% include catalog/skin-demo.html %}
