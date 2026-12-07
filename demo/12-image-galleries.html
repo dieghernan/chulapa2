@@ -12,8 +12,8 @@
     <title>Image galleries · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
-    <meta name="description" content="Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.">
-    <meta property="og:description" content="Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.">
+    <meta name="description" content="Masonry and carousel galleries from a folder or a list of URLs, by hand or on a timer, with an opt-in PhotoSwipe viewer.">
+    <meta property="og:description" content="Masonry and carousel galleries from a folder or a list of URLs, by hand or on a timer, with an opt-in PhotoSwipe viewer.">
     <meta property="og:title" content="Image galleries · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
             ],
             "inLanguage": "en",
             "name": "Image galleries",
-            "description": "Masonry and carousel galleries from a folder or a list of URLs, with an opt-in PhotoSwipe viewer.",
+            "description": "Masonry and carousel galleries from a folder or a list of URLs, by hand or on a timer, with an opt-in PhotoSwipe viewer.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/demo/12-image-galleries#breadcrumb" }
           },
           {
@@ -179,7 +179,7 @@
           <div class="row justify-content-center">
             <div class="col-12 lg:col-8">
               <h1 class="p-name fs-4xl">Image galleries</h1>
-              <p class="chulapa-subtitle p-summary fs-lg">Masonry and carousel galleries that open in PhotoSwipe</p>
+              <p class="chulapa-subtitle p-summary fs-lg">Masonry and carousel galleries, with and without PhotoSwipe</p>
               <hr class="mb-0">
             </div>
           </div>
@@ -302,6 +302,93 @@ that a front matter default gives to the images of a folder. With
     </div>
     <button class="btn-icon" type="button" data-bs-target="#chulapa-carousel-558" data-bs-slide="next" aria-label="Next image"><span class="carousel-icon-next" aria-hidden="true"></span></button>
   </div>
+</div>
+
+<h2 id="a-gallery-from-a-folder" aria-label="A gallery from a folder">A gallery from a folder<a href="#a-gallery-from-a-folder" class="chulapa-heading-anchor" title="Permalink to A gallery from a folder"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A gallery from a folder</span></a></h2>
+
+<p>Put the images in a folder and give them an <code class="language-plaintext highlighter-rouge">image_col</code> value with a front
+matter default in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s">assets/img/kitchen-sink</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">image_col</span><span class="pi">:</span> <span class="s">kitchen-sink</span>
+</code></pre></div></div>
+
+<p>Then pass that value as <code class="language-plaintext highlighter-rouge">internal</code>. <code class="language-plaintext highlighter-rouge">index_sort</code> orders the images:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
+  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image: Illustrated dunes">
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" aria-label="Open image: Illustrated green woodland">
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" aria-label="Open image: Illustrated harbor">
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" />
+  </a>
+</div>
+
+<h2 id="without-photoswipe" aria-label="Without PhotoSwipe">Without PhotoSwipe<a href="#without-photoswipe" class="chulapa-heading-anchor" title="Permalink to Without PhotoSwipe"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Without PhotoSwipe</span></a></h2>
+
+<p>Leave out <code class="language-plaintext highlighter-rouge">photoswipe</code> and the images stay on the page:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="chulapa-masonry my-5">
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+</div>
+
+<h2 id="a-carousel-moved-by-hand" aria-label="A carousel moved by hand">A carousel moved by hand<a href="#a-carousel-moved-by-hand" class="chulapa-heading-anchor" title="Permalink to A carousel moved by hand"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A carousel moved by hand</span></a></h2>
+
+<p><code class="language-plaintext highlighter-rouge">interval=0</code> stops the timer, so the slides change only with the buttons:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Landscape illustrations"</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">0</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Landscape illustrations" data-bs-autoplay="false">
+  <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 3">
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 2 of 3">
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" />
+    </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 3 of 3">
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" />
+    </div>
+  </div>
+  <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+    <button class="btn-icon" type="button" data-bs-target="#chulapa-carousel-107" data-bs-slide="prev" aria-label="Previous image"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
+    <button class="btn-icon" type="button" data-bs-target="#chulapa-carousel-107" data-bs-slide="next" aria-label="Next image"><span class="carousel-icon-next" aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<h2 id="a-random-selection" aria-label="A random selection">A random selection<a href="#a-random-selection" class="chulapa-heading-anchor" title="Permalink to A random selection"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A random selection</span></a></h2>
+
+<p><code class="language-plaintext highlighter-rouge">random=true</code> shuffles the images each time the site is built, and
+<code class="language-plaintext highlighter-rouge">index_items</code> keeps the first ones:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">random</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">index_items</span><span class="o">=</span><span class="mi">3</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+  </a>
 </div>
 
 <p><code class="language-plaintext highlighter-rouge">image_alts</code> maps each image to its alternative text. The
