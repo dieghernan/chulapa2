@@ -132,8 +132,8 @@ imports from a `blob:` URL, so a site with a strict Content Security Policy
 adds `blob:` to `script-src` for Fuse.js.
 
 A page without a title, or with `include_on_search: false` or `robots:
-noindex`, stays out of the local index. This site's Algolia indexing hook
-applies the same rules, and its `files_to_exclude` skips the search page.
+noindex`, stays out of the local index. Algolia indexes with its own
+configuration: this site lists the 404 and search pages in `files_to_exclude`.
 `{% include search/local.html %}` adds a
 search box to any page, such as the 404 page: it lists the first results and
 links to the search page. The `provider` parameter selects the engine, and
