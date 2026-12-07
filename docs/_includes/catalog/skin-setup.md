@@ -25,7 +25,7 @@ contrast for your custom colors.
 <h2 id="skin-selector">Select a skin</h2>
 <p>The selector stays at the top of the page. Pick a skin to open its preview.</p>
 
-<div class="sticky-top my-7" style="top: 4.5rem;">
+<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5">
     <div class="row align-items-center">
       <div class="col-auto">
@@ -42,6 +42,7 @@ contrast for your custom colors.
   </form>
 </div>
 
+{% include catalog/picker-style.html %}
 <script type="module">
   document.getElementById("skin-preview").addEventListener("change", (event) => {
     window.location.assign(event.currentTarget.value);

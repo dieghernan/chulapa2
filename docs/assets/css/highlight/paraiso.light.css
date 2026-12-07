@@ -1,0 +1,5 @@
+---
+# The paraiso.light palette over the site stylesheet, for the syntax highlighting page.
+layout: null
+---
+{% include catalog/highlight.css name="paraiso.light" %}

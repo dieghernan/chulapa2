@@ -1,0 +1,25 @@
+{%- comment -%}
+  The stylesheet the syntax highlighting page adds over the site's main.css
+  to preview one palette. It clears the site's own palette from the code
+  tokens, then applies the selected one with more specificity than both.
+{%- endcomment -%}
+/*
+{% include highlight/license.txt %}
+*/
+/* {{ include.name }} */
+:root:root .highlight :is(pre, code, span) {
+  color: inherit;
+  background-color: transparent;
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: inherit;
+}
+
+:root:root:root {
+  .highlight pre {
+    color: #24292f;
+    background-color: #f8f8f8;
+  }
+
+  {% include highlight/palette.css name=include.name %}
+}

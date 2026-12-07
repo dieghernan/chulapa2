@@ -1,0 +1,5 @@
+---
+# The rainbow_dash palette over the site stylesheet, for the syntax highlighting page.
+layout: null
+---
+{% include catalog/highlight.css name="rainbow_dash" %}
