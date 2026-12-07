@@ -50,7 +50,7 @@ Then show them as a masonry grid or a carousel:
   [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
 
 For a single image with a caption, see
-[Add a post, a page and an image](first-post-and-page#4-write-a-post).
+[Add a post, a page and an image](first-post-and-page#3-write-a-post).
 
 ## Video and audio
 

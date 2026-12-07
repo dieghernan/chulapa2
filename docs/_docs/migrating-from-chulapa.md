@@ -454,6 +454,11 @@ Replace `theme: chulapa-jekyll` or `remote_theme: dieghernan/chulapa` in
 `chulapa-jekyll` gem. [Install the theme](install) lists the `Gemfile` and
 plugin settings for the remote theme and the gem, and how to pin a version.
 
+A site started from the [<span class="chulapa">chulapa</span> 101](https://github.com/dieghernan/chulapa-101)
+template can start again from its successor,
+[<span class="chulapa">chulapa2</span> 101](https://github.com/dieghernan/chulapa2-101):
+create a repository from it, then copy your posts, pages and images.
+
 ## Build with GitHub Actions
 
 <span class="chulapa">chulapa2</span> needs Jekyll 4 and does not build in the legacy GitHub Pages
