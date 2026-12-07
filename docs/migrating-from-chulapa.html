@@ -30,7 +30,10 @@
             "@type": "WebPage",
             "@id": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa",
             "url": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa",
-            "isPartOf": { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-how-to" }
+            ],
             "inLanguage": "en",
             "name": "Migrate from chulapa",
             "description": "This page lists the changes that an existing chulapa site needs in chulapa2. It covers the features implemented so far and grows with each release.",
@@ -53,6 +56,22 @@
                 "position": 2,
                 "name": "Migrate from chulapa"
               }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-how-to",
+            "name": "How-to guides",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/install" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/choose-a-skin" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/auto-themer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/search" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/rich-content" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/custom-css-and-html" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa" }
             ]
           }
         ]
@@ -197,7 +216,38 @@
         <div class="row justify-content-center">
           <article class="col-12 lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <p>This page lists the changes that an existing chulapa site needs in
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">How-to guides</p>
+    <p class="mb-0">Guide 9 of 9</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="9" max="9" aria-label="How-to guides progress, Guide 9 of 9">9 of 9</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/custom-css-and-html" title="Add your own CSS and HTML"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Add your own CSS and HTML</span></a>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
+      <nav aria-label="How-to guides">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/install">Install the theme</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/navbar-and-footer">Set up the navbar and footer</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/search">Add site search</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Migrate from chulapa <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p>This page lists the changes that an existing chulapa site needs in
 <span class="chulapa">chulapa2</span>. It covers the features implemented so far and grows with
 each release.</p>
 
@@ -545,18 +595,10 @@ your GA4 measurement ID if you still need Google Analytics. See the
 
 <h2 id="switch-the-theme" aria-label="Switch the theme">Switch the theme<a href="#switch-the-theme" class="chulapa-heading-anchor" title="Permalink to Switch the theme"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Switch the theme</span></a></h2>
 
-<p><span class="chulapa">chulapa2</span> installs as a remote theme. Replace <code class="language-plaintext highlighter-rouge">theme: chulapa-jekyll</code> or
-<code class="language-plaintext highlighter-rouge">remote_theme: dieghernan/chulapa</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
-
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">remote_theme</span><span class="pi">:</span> <span class="s">dieghernan/chulapa2</span>
-<span class="na">plugins</span><span class="pi">:</span>
-  <span class="pi">-</span> <span class="s">jekyll-remote-theme</span>
-</code></pre></div></div>
-
-<p>Add <code class="language-plaintext highlighter-rouge">gem 'jekyll-remote-theme'</code> to the <code class="language-plaintext highlighter-rouge">Gemfile</code> and remove the
-<code class="language-plaintext highlighter-rouge">chulapa-jekyll</code> gem. <span class="chulapa">chulapa2</span> has no releases yet, so <code class="language-plaintext highlighter-rouge">dieghernan/chulapa2</code>
-follows <code class="language-plaintext highlighter-rouge">main</code>. Append <code class="language-plaintext highlighter-rouge">@</code> and a commit, such as
-<code class="language-plaintext highlighter-rouge">dieghernan/chulapa2@8c4213b</code>, to pin a revision.</p>
+<p>Replace <code class="language-plaintext highlighter-rouge">theme: chulapa-jekyll</code> or <code class="language-plaintext highlighter-rouge">remote_theme: dieghernan/chulapa</code> in
+<code class="language-plaintext highlighter-rouge">_config.yml</code> with <code class="language-plaintext highlighter-rouge">remote_theme: dieghernan/chulapa2</code>, and remove the
+<code class="language-plaintext highlighter-rouge">chulapa-jekyll</code> gem. <a href="install">Install the theme</a> lists the <code class="language-plaintext highlighter-rouge">Gemfile</code> and
+plugin settings for the remote theme and the gem, and how to pin a version.</p>
 
 <h2 id="build-with-github-actions" aria-label="Build with GitHub Actions">Build with GitHub Actions<a href="#build-with-github-actions" class="chulapa-heading-anchor" title="Permalink to Build with GitHub Actions"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Build with GitHub Actions</span></a></h2>
 

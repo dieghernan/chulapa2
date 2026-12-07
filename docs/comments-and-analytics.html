@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add comments and analytics · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/comments-and-analytics">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/comments-and-analytics">
+    <meta name="description" content="Comments and analytics are off until you configure them. Each service runs on its own servers: review its privacy terms and tell your visitors.">
+    <meta property="og:description" content="Comments and analytics are off until you configure them. Each service runs on its own servers: review its privacy terms and tell your visitors.">
+    <meta property="og:title" content="Add comments and analytics · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics",
+            "url": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-how-to" }
+            ],
+            "inLanguage": "en",
+            "name": "Add comments and analytics",
+            "description": "Comments and analytics are off until you configure them. Each service runs on its own servers: review its privacy terms and tell your visitors.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics#breadcrumb-2",
+                "position": 2,
+                "name": "Add comments and analytics"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-how-to",
+            "name": "How-to guides",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/install" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/choose-a-skin" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/auto-themer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/search" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/rich-content" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/custom-css-and-html" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" hidden>https://dieghernan.github.io/chulapa2/docs/comments-and-analytics</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">Add comments and analytics</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/comments-and-analytics"><span>Add comments and analytics</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">How-to guides</p>
+    <p class="mb-0">Guide 6 of 9</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="6" max="9" aria-label="How-to guides progress, Guide 6 of 9">6 of 9</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/search" title="Add site search"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Add site search</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/rich-content" title="Add rich content">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Add rich content</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
+      <nav aria-label="How-to guides">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/install">Install the theme</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/navbar-and-footer">Set up the navbar and footer</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/search">Add site search</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Add comments and analytics <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/migrating-from-chulapa">Migrate from chulapa</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p>Comments and analytics are off until you configure them. Each service runs
+on its own servers: review its privacy terms and tell your visitors.</p>
+
+<h2 id="add-giscus-comments" aria-label="Add Giscus comments">Add Giscus comments<a href="#add-giscus-comments" class="chulapa-heading-anchor" title="Permalink to Add Giscus comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add Giscus comments</span></a></h2>
+
+<p><a href="https://giscus.app/">Giscus</a> stores comments as GitHub Discussions, and
+readers sign in with GitHub to comment.</p>
+
+<ol>
+  <li>In a public repository, turn on Discussions and install the
+<a href="https://github.com/apps/giscus">giscus app</a>.</li>
+  <li>On <a href="https://giscus.app/">giscus.app</a>, choose the repository, the
+discussion category and how pages map to discussions. Copy the generated
+<code class="language-plaintext highlighter-rouge">&lt;script&gt;</code>.</li>
+  <li>Paste the script into <code class="language-plaintext highlighter-rouge">_includes/custom/giscus.html</code> in your site.</li>
+  <li>
+    <p>In <code class="language-plaintext highlighter-rouge">_config.yml</code>, select the provider:</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">comments</span><span class="pi">:</span>
+  <span class="na">provider</span><span class="pi">:</span> <span class="s">giscus</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Turn comments on where you want them. For every post, use <code class="language-plaintext highlighter-rouge">defaults</code>:</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+      <span class="na">type</span><span class="pi">:</span> <span class="s">posts</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">show_comments</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>    </div>
+
+    <p>If <code class="language-plaintext highlighter-rouge">defaults</code> already has an entry for posts, add <code class="language-plaintext highlighter-rouge">show_comments: true</code>
+to its <code class="language-plaintext highlighter-rouge">values</code>. For a single page, set <code class="language-plaintext highlighter-rouge">show_comments: true</code> in its
+front matter.</p>
+  </li>
+</ol>
+
+<p>To match the comments to the site’s colors, fonts and color mode, replace
+the <code class="language-plaintext highlighter-rouge">data-theme</code> attribute in <code class="language-plaintext highlighter-rouge">giscus.html</code> with:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>data-theme="<span class="cp">{{</span><span class="w"> </span><span class="s1">'/assets/css/giscus-theme.css'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">absolute_url</span><span class="w"> </span><span class="cp">}}</span>"
+</code></pre></div></div>
+
+<p>The theme generates that stylesheet and switches it with the site’s color
+mode. Giscus loads it from your published site, so it works once the site
+is online.</p>
+
+<h2 id="add-disqus-comments" aria-label="Add Disqus comments">Add Disqus comments<a href="#add-disqus-comments" class="chulapa-heading-anchor" title="Permalink to Add Disqus comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add Disqus comments</span></a></h2>
+
+<p>Use the shortname from your Disqus admin, the part before <code class="language-plaintext highlighter-rouge">.disqus.com</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">comments</span><span class="pi">:</span>
+  <span class="na">provider</span><span class="pi">:</span> <span class="s">disqus</span>
+  <span class="na">disqus_shortname</span><span class="pi">:</span> <span class="s">my-site</span>
+</code></pre></div></div>
+
+<p>Then turn comments on with <code class="language-plaintext highlighter-rouge">show_comments: true</code>, as for Giscus. Disqus
+picks its light or dark colors from the site when it loads.</p>
+
+<h2 id="count-visits" aria-label="Count visits">Count visits<a href="#count-visits" class="chulapa-heading-anchor" title="Permalink to Count visits"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Count visits</span></a></h2>
+
+<p>Set one or both trackers in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">goatcounter</span><span class="pi">:</span> <span class="s">https://my-site.goatcounter.com/count</span>
+<span class="na">gtag_id</span><span class="pi">:</span> <span class="s">G-XXXXXXXXXX</span>
+</code></pre></div></div>
+
+<ul>
+  <li><a href="https://www.goatcounter.com/">GoatCounter</a> needs the full counting
+address. It counts only in production builds, so local previews do not
+add visits.</li>
+  <li>Google Analytics needs a GA4 measurement ID, starting with <code class="language-plaintext highlighter-rouge">G-</code>. It also
+loads in local previews.</li>
+</ul>
+
+<h2 id="check-the-result" aria-label="Check the result">Check the result<a href="#check-the-result" class="chulapa-heading-anchor" title="Permalink to Check the result"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Check the result</span></a></h2>
+
+<p>Publish the site and open a post with comments. The comment box appears
+below the article. In GoatCounter or Google Analytics, your visit shows in
+the real-time view within a few minutes.</p>
+
+<p>If the comments do not appear, check <code class="language-plaintext highlighter-rouge">comments.provider</code>, the page’s
+<code class="language-plaintext highlighter-rouge">show_comments</code>, and the service’s own setup checks. Content blockers can
+also stop them. The <a href="configuration#giscus-appearance">configuration reference</a>
+covers both providers in detail.</p>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-giscus-comments" class="nav-link">Add Giscus comments</a></li><li class="nav-item d-block"><a href="#add-disqus-comments" class="nav-link">Add Disqus comments</a></li><li class="nav-item d-block"><a href="#count-visits" class="nav-link">Count visits</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>

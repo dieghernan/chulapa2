@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Set up the navbar and footer · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/navbar-and-footer">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/navbar-and-footer">
+    <meta name="description" content="The navbar and footer appear on every page. Both read their settings from _config.yml, under navbar and footer. Restart jekyll serve after changing them.">
+    <meta property="og:description" content="The navbar and footer appear on every page. Both read their settings from _config.yml, under navbar and footer. Restart jekyll serve after changing them.">
+    <meta property="og:title" content="Set up the navbar and footer · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer",
+            "url": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-how-to" }
+            ],
+            "inLanguage": "en",
+            "name": "Set up the navbar and footer",
+            "description": "The navbar and footer appear on every page. Both read their settings from _config.yml, under navbar and footer. Restart jekyll serve after changing them.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer#breadcrumb-2",
+                "position": 2,
+                "name": "Set up the navbar and footer"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-how-to",
+            "name": "How-to guides",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/install" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/choose-a-skin" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/auto-themer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/navbar-and-footer" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/search" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/rich-content" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/custom-css-and-html" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/navbar-and-footer" hidden>https://dieghernan.github.io/chulapa2/docs/navbar-and-footer</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">Set up the navbar and footer</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Add menu links, a logo and footer links</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/navbar-and-footer"><span>Set up the navbar and footer</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">How-to guides</p>
+    <p class="mb-0">Guide 4 of 9</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="4" max="9" aria-label="How-to guides progress, Guide 4 of 9">4 of 9</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/auto-themer" title="Generate a theme from your color"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Generate a theme from your color</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/search" title="Add site search">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Add site search</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
+      <nav aria-label="How-to guides">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/install">Install the theme</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Set up the navbar and footer <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/search">Add site search</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/rich-content">Add rich content</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/migrating-from-chulapa">Migrate from chulapa</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p>The navbar and footer appear on every page. Both read their settings from
+<code class="language-plaintext highlighter-rouge">_config.yml</code>, under <code class="language-plaintext highlighter-rouge">navbar</code> and <code class="language-plaintext highlighter-rouge">footer</code>. Restart <code class="language-plaintext highlighter-rouge">jekyll serve</code> after
+changing them.</p>
+
+<h2 id="add-menu-links" aria-label="Add menu links">Add menu links<a href="#add-menu-links" class="chulapa-heading-anchor" title="Permalink to Add menu links"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add menu links</span></a></h2>
+
+<p>List the links under <code class="language-plaintext highlighter-rouge">navbar.nav</code>, in the order they should appear:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">navbar</span><span class="pi">:</span>
+  <span class="na">nav</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Blog</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/blog/</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">About</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/about/</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">More</span>
+      <span class="na">child</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Archive</span>
+          <span class="na">url</span><span class="pi">:</span> <span class="s">/archive/</span>
+        <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Tags</span>
+          <span class="na">url</span><span class="pi">:</span> <span class="s">/tags/</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Write site paths without <code class="language-plaintext highlighter-rouge">baseurl</code>: the theme adds it. Full URLs, such as
+<code class="language-plaintext highlighter-rouge">https://github.com/ana</code>, work too.</li>
+  <li>An item with <code class="language-plaintext highlighter-rouge">child</code> opens a submenu.</li>
+  <li>A menu link does not create the page. Create it first, with a matching
+<code class="language-plaintext highlighter-rouge">permalink</code>.</li>
+</ul>
+
+<p>On narrow screens the links move into a drawer opened by the menu button.
+Set the width where they show in the bar with <code class="language-plaintext highlighter-rouge">navbar.expand</code>: <code class="language-plaintext highlighter-rouge">sm</code>, <code class="language-plaintext highlighter-rouge">md</code>
+(default), <code class="language-plaintext highlighter-rouge">lg</code>, <code class="language-plaintext highlighter-rouge">xl</code>, <code class="language-plaintext highlighter-rouge">always</code> or <code class="language-plaintext highlighter-rouge">never</code>. When the bar runs out of room,
+its last links move into a <strong>More</strong> menu.</p>
+
+<h2 id="change-the-brand" aria-label="Change the brand">Change the brand<a href="#change-the-brand" class="chulapa-heading-anchor" title="Permalink to Change the brand"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Change the brand</span></a></h2>
+
+<p>The brand on the left shows <code class="language-plaintext highlighter-rouge">title</code> and links to the home page. Replace it
+with your own text or add a logo:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">navbar</span><span class="pi">:</span>
+  <span class="na">brand</span><span class="pi">:</span>
+    <span class="na">title</span><span class="pi">:</span> <span class="s">Ana &lt;strong&gt;García&lt;/strong&gt;</span>
+    <span class="na">img</span><span class="pi">:</span> <span class="s">/assets/img/logo.png</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">title</code> accepts inline HTML. The logo shows at 30 × 30 pixels, so use a
+square image. Keep <code class="language-plaintext highlighter-rouge">title</code> in the main settings as plain text: browser tabs
+and search results use it.</p>
+
+<h2 id="add-footer-links" aria-label="Add footer links">Add footer links<a href="#add-footer-links" class="chulapa-heading-anchor" title="Permalink to Add footer links"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add footer links</span></a></h2>
+
+<p>List contact and profile links under <code class="language-plaintext highlighter-rouge">footer.links</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">footer</span><span class="pi">:</span>
+  <span class="na">links</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s">GitHub</span>
+      <span class="na">icon</span><span class="pi">:</span> <span class="s">bi bi-github</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">https://github.com/ana</span>
+    <span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s">Email</span>
+      <span class="na">icon</span><span class="pi">:</span> <span class="s">bi bi-envelope</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">ana@example.com</span>
+    <span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s">Feed</span>
+      <span class="na">icon</span><span class="pi">:</span> <span class="s">bi bi-rss</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/atom.xml</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">label</code> names the link for screen readers and when the icon is missing.</li>
+  <li><code class="language-plaintext highlighter-rouge">icon</code> takes a <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> class.
+For Font Awesome classes, such as <code class="language-plaintext highlighter-rouge">fab fa-github</code>, also set
+<code class="language-plaintext highlighter-rouge">fa_version: 7</code>. See the
+<a href="configuration#icons">icons reference</a>.</li>
+  <li>An email address needs no <code class="language-plaintext highlighter-rouge">mailto:</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">/atom.xml</code> is the theme’s feed.</li>
+</ul>
+
+<h2 id="change-the-copyright-line" aria-label="Change the copyright line">Change the copyright line<a href="#change-the-copyright-line" class="chulapa-heading-anchor" title="Permalink to Change the copyright line"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Change the copyright line</span></a></h2>
+
+<p>Without settings, the footer shows the year and <code class="language-plaintext highlighter-rouge">author.name</code>. Replace the
+whole line with <code class="language-plaintext highlighter-rouge">footer.copyright</code>, which accepts inline HTML:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">footer</span><span class="pi">:</span>
+  <span class="na">copyright</span><span class="pi">:</span> <span class="s">© 2026 Ana García. Text under &lt;a href="https://creativecommons.org/licenses/by/4.0/"&gt;CC BY 4.0&lt;/a&gt;.</span>
+</code></pre></div></div>
+
+<p>The theme does not change links inside <code class="language-plaintext highlighter-rouge">copyright</code>. For a page of your site,
+include <code class="language-plaintext highlighter-rouge">baseurl</code> in the path, such as <code class="language-plaintext highlighter-rouge">/my-site/about/</code>.</p>
+
+<h2 id="check-the-result" aria-label="Check the result">Check the result<a href="#check-the-result" class="chulapa-heading-anchor" title="Permalink to Check the result"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Check the result</span></a></h2>
+
+<p>Open a page at full width and on a narrow screen. Open every menu and
+submenu with the keyboard and follow each link, including the footer’s.
+The <a href="configuration#navbar">configuration reference</a> lists every navbar and
+footer key.</p>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-menu-links" class="nav-link">Add menu links</a></li><li class="nav-item d-block"><a href="#change-the-brand" class="nav-link">Change the brand</a></li><li class="nav-item d-block"><a href="#add-footer-links" class="nav-link">Add footer links</a></li><li class="nav-item d-block"><a href="#change-the-copyright-line" class="nav-link">Change the copyright line</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>

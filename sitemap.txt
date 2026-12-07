@@ -1,7 +1,15 @@
+https://dieghernan.github.io/chulapa2/docs/auto-themer
+https://dieghernan.github.io/chulapa2/docs/choose-a-skin
+https://dieghernan.github.io/chulapa2/docs/comments-and-analytics
 https://dieghernan.github.io/chulapa2/docs/configuration
 https://dieghernan.github.io/chulapa2/docs/create-a-site
+https://dieghernan.github.io/chulapa2/docs/custom-css-and-html
 https://dieghernan.github.io/chulapa2/docs/first-post-and-page
+https://dieghernan.github.io/chulapa2/docs/install
 https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa
+https://dieghernan.github.io/chulapa2/docs/navbar-and-footer
+https://dieghernan.github.io/chulapa2/docs/rich-content
+https://dieghernan.github.io/chulapa2/docs/search
 https://dieghernan.github.io/chulapa2/docs/theming
 https://dieghernan.github.io/chulapa2/blog/2015/01/04/first-post.html
 https://dieghernan.github.io/chulapa2/blog/2015/01/15/pirates.html
