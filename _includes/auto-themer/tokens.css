@@ -1,3 +1,4 @@
+{%- comment -%} chrome_names lists names as ",name," so that contains matches whole names only. {%- endcomment -%}
 {%- assign chrome_names = ',hero-chulapa-bg-color,hero-chulapa-text-color,landingpage-chulapa-bg-color,landingpage-chulapa-text-color,navbar-chulapa-bg-color,navbar-chulapa-text-color,navbar-chulapa-hover-color,navbar-chulapa-hover-bg-color,navbar-chulapa-active-color,navbar-chulapa-disabled-color,navbar-chulapa-brand-color,navbar-chulapa-brand-hover-color,footer-chulapa-bg-color,footer-chulapa-text-color,footer-chulapa-link-color,footer-chulapa-hover-color,' -%}
 {%- for option in include.vars -%}
   {%- assign option_key = option[0] | append: '' -%}
@@ -73,6 +74,7 @@
       {%- when 'blue', 'indigo', 'purple', 'pink', 'red', 'orange', 'yellow', 'green', 'teal', 'cyan' -%}
         {%- assign option_name = option_name | append: '-500' -%}
       {%- when 'enable-rounded' -%}
+        {%- comment -%} Bootstrap 6 radius scale: radius-0 is already 0 and radius-pill stays round. {%- endcomment -%}
         {%- if include.stage == 'explicit' and option[1] == false -%}
           {%- for radius_step in (1..9) %}
   --bs-radius-{{ radius_step }}: 0;
