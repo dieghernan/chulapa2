@@ -205,6 +205,8 @@ flowchart LR
 
 ## Galleries
 
+Select an image to open it full screen in PhotoSwipe.
+
 {% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
 
 {% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts label="Landscape illustrations" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
