@@ -69,6 +69,13 @@ Record:
 - Icon libraries, integrations (search, comments, analytics), and custom
   structured data.
 
+List the site's layouts and includes that shadow theme files. For each
+override, list the theme includes it calls and check that they exist in
+`_includes` at the target revision. A removed include stops the build, and
+an override built on Chulapa's layout silently drops chulapa2 features such
+as the series panel. Record each override's features: series, tables of
+contents, comments, microformats, and site hooks.
+
 Choose representative pages from the site's actual content. Always include
 these pages when the site has them. Chulapa did not distribute the blog index
 or the 404 page: sites copied them from templates in Chulapa's documentation.
@@ -77,7 +84,9 @@ or the 404 page: sites copied them from templates in Chulapa's documentation.
 - The **blog index** and a later pagination page, such as `/blog/page2/`.
 - The **search** page and the search entry point in the navbar.
 - The **404** page, opened at a missing URL.
-- A post, a collection document, and each archive or cloud page.
+- A post, a document from each collection, and each archive or cloud page.
+  Collection documents often keep site-owned Bootstrap 4 markup that posts
+  do not have.
 
 ## Step 2: Capture the baseline
 
@@ -85,6 +94,9 @@ Build the site before changing it, with its real `url` and `baseurl`, and run
 its existing tests. Record the commands, exit status, warnings, generated
 routes, canonical URLs, feed URLs and entry IDs, structured-data `@id`
 values, and the representative pages.
+
+Site tests often read `_site`. Point them at the temporary destination, or
+they test a stale build.
 
 Older Chulapa sites may not build on a current Ruby. Make the smallest change
 that lets the baseline build, such as declaring a standard library gem like
@@ -105,14 +117,14 @@ Review at least these Chulapa-specific points against the migration guide:
 | Area | What to check |
 | --- | --- |
 | Theme reference | Switch `theme` or `remote_theme` to `remote_theme: dieghernan/chulapa2` with `jekyll-remote-theme`, pinned to the target revision when it is not `main`. |
-| Build and deploy | chulapa2 needs Jekyll 4 and a GitHub Actions build. The legacy Pages build is not supported. |
+| Build and deploy | chulapa2 needs Jekyll 4. On GitHub Pages, build with GitHub Actions; the legacy Pages build is not supported. Other hosts that run `bundle exec jekyll build`, such as Netlify, keep working. |
 | Configuration | Renamed keys with fallbacks (optional) and retired keys (required). |
 | Search | Retired providers (`lunr`, `google`, `simplesearch`) and per-provider word limits. |
 | Comments and analytics | Retired comment providers, `analytics_id`, and `GT-` tag IDs. |
 | Icons | Font Awesome is opt-in through `fa_version` or `fa_kit_code`; `fa5_kit_code` and `fa_v4_support` change. If the site sets neither `fa_version` nor a kit key, set `fa_version: 7` (a required change). |
-| Copied templates | Blog index and 404 pages copied from Chulapa's documentation, including wrappers that relied on Chulapa's layouts for centering and spacing. |
+| Copied templates | Blog index and 404 pages copied from Chulapa's documentation, including wrappers that relied on Chulapa's layouts for centering and spacing. Check the file type: chulapa2's templates are HTML, and in a `.md` copy Kramdown turns indented lines into code blocks. |
 | Layouts | Retired layouts in front matter: `cloudtag2`, `cloudcategory2`, and `compress`. |
-| Site-owned code | Bootstrap 4 classes and spacing steps, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
+| Site-owned code | Bootstrap 4 classes and spacing steps, in HTML attributes and in Kramdown attribute lists such as `{: .alert .alert-info}`, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
 | Skins | `chulapa-skin`, `chulapa-skin-dark`, `vars`, and highlighting palettes. |
 
 Keep supported legacy keys unless the user asks to modernize them. Do not
@@ -133,9 +145,15 @@ and ask before replacing or dropping it.
 - **Overrides:** remove each site override that chulapa2 replaces, adapt
   those that use changed interfaces, and keep independent site features.
   Preserve the intent of each override, not its Chulapa implementation.
-- **Bootstrap:** migrate only site-owned markup, styles, and scripts. Check
-  the CSS and JavaScript selectors that depend on changed classes. Avoid
-  blind text replacement.
+  Rebuild an overridden layout from chulapa2's file at the target revision,
+  not by rebasing the old override: re-add each site feature, then check the
+  result against the feature list from Step 1.
+- **Bootstrap:** migrate only site-owned markup, styles, and scripts. Use
+  the class and spacing tables in the migration guide. Check the CSS and
+  JavaScript selectors that depend on changed classes. Avoid blind text
+  replacement. A class search cannot find classes that exist in both
+  versions with a different meaning, such as spacing steps (`mb-2`) and
+  `rounded-*`. Report them as visual drift for review.
 - **Icons:** hide decorative icons with `aria-hidden="true"` and give
   icon-only controls an accessible name.
 - **Public contracts:** keep URLs, permalinks, redirects, canonical URLs,
@@ -148,11 +166,13 @@ Build the migrated site under the same conditions as the baseline. Check for
 build failures, new warnings, missing layouts, includes, or assets, broken
 internal links, and invalid metadata. Treat a `Layout ... does not exist`
 warning as a migration error. Do not disable tests or checks to make the
-build pass.
+build pass. Run the site's own tests against the temporary destination.
 
 Compare the baseline and the migrated output by contract, not by identical
-HTML. Classify each difference as expected, authorized, pre-existing, a
-migration regression, or unresolved. Fix migration regressions before you
+HTML. Separate format changes, such as JSON-LD moving into an `@graph`, from
+contract changes before you classify a test failure. Classify each
+difference as expected, authorized, pre-existing, a migration regression,
+or unresolved. Fix migration regressions before you
 report the migration as verified.
 
 When browser tools are available, serve the site with its `baseurl` and
@@ -161,7 +181,10 @@ dark mode. Stylesheets and scripts use absolute URLs, so build this copy with
 `url` set to the local origin through an extra configuration file, such as
 `--config _config.yml,local.yml`. Otherwise the pages load the production
 assets. Local static servers may not serve the custom 404 page for missing
-URLs, so also open `/404.html` directly. Check:
+URLs, so also open `/404.html` directly. GitHub Pages serves `/about` from
+`about.html`, but simple servers such as `python -m http.server` do not. Use
+`.html` paths or a server that resolves them, so a 404 is not mistaken for a
+regression. Check:
 
 - Navigation, including the mobile menu and the search dialog.
 - Blog pagination links, the search results for a known word, and the 404
