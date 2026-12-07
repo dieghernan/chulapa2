@@ -117,14 +117,14 @@ Review at least these Chulapa-specific points against the migration guide:
 | Area | What to check |
 | --- | --- |
 | Theme reference | Switch `theme` or `remote_theme` to `remote_theme: dieghernan/chulapa2` with `jekyll-remote-theme`, pinned to the target revision when it is not `main`. |
-| Build and deploy | chulapa2 needs Jekyll 4 and a GitHub Actions build. The legacy Pages build is not supported. |
+| Build and deploy | chulapa2 needs Jekyll 4. On GitHub Pages, build with GitHub Actions; the legacy Pages build is not supported. Other hosts that run `bundle exec jekyll build`, such as Netlify, keep working. |
 | Configuration | Renamed keys with fallbacks (optional) and retired keys (required). |
 | Search | Retired providers (`lunr`, `google`, `simplesearch`) and per-provider word limits. |
 | Comments and analytics | Retired comment providers, `analytics_id`, and `GT-` tag IDs. |
 | Icons | Font Awesome is opt-in through `fa_version` or `fa_kit_code`; `fa5_kit_code` and `fa_v4_support` change. If the site sets neither `fa_version` nor a kit key, set `fa_version: 7` (a required change). |
 | Copied templates | Blog index and 404 pages copied from Chulapa's documentation, including wrappers that relied on Chulapa's layouts for centering and spacing. Check the file type: chulapa2's templates are HTML, and in a `.md` copy Kramdown turns indented lines into code blocks. |
 | Layouts | Retired layouts in front matter: `cloudtag2`, `cloudcategory2`, and `compress`. |
-| Site-owned code | Bootstrap 4 classes and spacing steps, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
+| Site-owned code | Bootstrap 4 classes and spacing steps, in HTML attributes and in Kramdown attribute lists such as `{: .alert .alert-info}`, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
 | Skins | `chulapa-skin`, `chulapa-skin-dark`, `vars`, and highlighting palettes. |
 
 Keep supported legacy keys unless the user asks to modernize them. Do not
