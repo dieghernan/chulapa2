@@ -144,11 +144,15 @@ comments:
 
 # The public demos' internal galleries use the kitchen sink images.
 defaults:
+  # Every page gets the default layout unless it names another.
+  - scope:
+      path: ""
+    values:
+      layout: default
   - scope:
       path: ""
       type: skins
     values:
-      layout: default
       header_type: hero
       show_date: true
       show_sociallinks: true
