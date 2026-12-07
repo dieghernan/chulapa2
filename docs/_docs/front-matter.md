@@ -49,7 +49,7 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | Key | Default | Effect |
 | --- | --- | --- |
 | `header_type` | none | `base`, `post`, `image`, `hero` or `splash`. Without one, `default` shows the title as a plain heading. |
-| `title` | | Header title. Accepts inline Markdown. |
+| `title` | | Header title, also shown in the breadcrumb, lists and series indexes. Accepts inline Markdown and HTML. The browser tab, metadata, feeds and citation use its plain text. |
 | `subtitle` | | Text below the title. Accepts inline Markdown. |
 | `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
 | `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |

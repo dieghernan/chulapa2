@@ -5,10 +5,9 @@
 {%- endcomment -%}
 {%- include snippets/citation-data.html -%}
 {%- if citation_enabled -%}
-{%- assign citation_title_escaped = citation_title | escape -%}
-{%- assign citation_container_escaped = citation_container | escape -%}
-{%- capture citation_display_title -%}{%- include snippets/brand-text.html text=citation_title_escaped -%}{%- endcapture -%}
-{%- capture citation_display_container -%}{%- include snippets/brand-text.html text=citation_container_escaped -%}{%- endcapture -%}
+{%- comment -%} The reference shows plain text, the same as the BibTeX entry readers copy. {%- endcomment -%}
+{%- assign citation_display_title = citation_title | escape -%}
+{%- assign citation_display_container = citation_container | escape -%}
 {%- capture citation_apa_authors -%}
   {%- for citation_apa_item in citation_apa_names -%}
     {%- unless forloop.first -%}

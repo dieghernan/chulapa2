@@ -49,11 +49,12 @@ Pages that show Liquid examples set `render_with_liquid: false`.
 In rendered text, write `<span class="chulapa">chulapa2</span>` and
 `<span class="chulapa">chulapa</span>` so both names take the Chulapa
 typeface. This covers prose, headings, table cells and front matter that
-renders as HTML, such as `subtitle`.
+renders as HTML, such as `title` and `subtitle`. The theme strips the
+HTML from titles for the browser tab, metadata and feeds.
 
-Keep `title`, other metadata, accessible names and alternative text in
-plain text. Do not add spans inside code, URLs, file paths or identifiers
-such as `chulapa-skin` or `.chulapa-navbar`.
+Keep other metadata, such as `description` and `social_title`, accessible
+names and alternative text in plain text. Do not add spans inside code,
+URLs, file paths or identifiers such as `chulapa-skin` or `.chulapa-navbar`.
 
 ## Use callouts sparingly
 

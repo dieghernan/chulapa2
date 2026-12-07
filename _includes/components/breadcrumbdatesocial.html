@@ -10,8 +10,13 @@
 <div class="row my-1 small">
           <div class="col{% if page.show_sociallinks %} lg:col-5{% else %} lg:col-8{% endif %} lg:offset-2">
             {%- if show_crumbs %}
-            {%- assign crumb_home_escaped = crumb_home | escape_once %}
-            {%- assign crumb_page_escaped = crumb_page | escape_once %}
+            {%- comment -%} The visible labels keep the inline HTML of the navbar brand and the page title. {%- endcomment %}
+            {%- assign crumb_home_html = crumb_home | escape_once %}
+            {%- assign crumb_brand_html = site.navbar.brand.title | strip %}
+            {%- if crumb_brand_html != empty %}{% assign crumb_home_html = crumb_brand_html %}{% endif %}
+            {%- assign crumb_page_html = crumb_page | escape_once %}
+            {%- assign crumb_title_html = page.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
+            {%- if crumb_title_html != empty %}{% assign crumb_page_html = crumb_title_html %}{% endif %}
             {%- comment -%} Bootstrap 6 makes .breadcrumb-link a flex container, which drops the space after the wordmark, so a span holds the label. {%- endcomment %}
             <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
               <ol class="breadcrumb">
@@ -21,10 +26,10 @@
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
                 {%- endfor %}
                 {%- else %}
-                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="{{ '/' | absolute_url | escape }}"><span>{% include snippets/brand-text.html text=crumb_home_escaped %}</span></a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="{{ '/' | absolute_url | escape }}"><span>{{ crumb_home_html }}</span></a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
                 {%- endif %}
-                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="{{ page.url | absolute_url | escape }}"><span>{% include snippets/brand-text.html text=crumb_page_escaped %}</span></a></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="{{ page.url | absolute_url | escape }}"><span>{{ crumb_page_html }}</span></a></li>
               </ol>
             </nav>
             {%- endif %}

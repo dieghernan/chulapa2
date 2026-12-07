@@ -107,7 +107,7 @@ noindex`, stays out of the local index. To add a search box to a page, see
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `navbar.brand.title` | `title`, escaped | Brand text in the navbar and the mobile drawer. Accepts inline HTML. |
+| `navbar.brand.title` | `title`, escaped | Brand text in the navbar, the mobile drawer and the breadcrumb's first link. Accepts inline HTML. |
 | `navbar.brand.img` | | Logo shown before the brand text, at 30 × 30 pixels. Also the feeds' icon. |
 | `navbar.brand.url` | `/` | Brand link. |
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |

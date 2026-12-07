@@ -69,7 +69,7 @@ chulapa_citable: true
           {%- comment %} Without the author column, the offset keeps the article centered next to the side table of contents. {% endcomment %}
           <article class="col-12 lg:col-8{% if page_sidetoc contains '<li' %}{% unless page.show_author %} lg:offset-2{% endunless %}{% endif %} py-5"{% if page_toc contains '<li' %} data-bs-spy="scroll" data-bs-target="#chulapa-toc"{% endif %}>
             {%- if page_header == empty and page.title %}
-            <h1 class="p-name">{{ page.title | escape }}</h1>
+            <h1 class="p-name">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
             {%- endif %}
             {%- if page_toc contains '<li' %}
             <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="Table of contents">
