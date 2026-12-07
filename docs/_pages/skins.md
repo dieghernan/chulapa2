@@ -4,6 +4,7 @@ title: <span class="chulapa">chulapa2</span> skins
 subtitle: Preview the bundled skins with the same sample content
 header_type: hero
 permalink: /skins
+include_on_search: true
 ---
 
 <span class="chulapa">chulapa2</span> bundles the skins of chulapa, from
