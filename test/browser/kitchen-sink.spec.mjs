@@ -280,3 +280,21 @@ test("runs the Bootstrap 6 additions: combobox, one-time code, datepicker, stren
   await expect(section.getByText("Enter an email address to subscribe.")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+// The public demo keeps chulapa's include path and ships no theme assets (#146).
+test("renders the public Bootstrap demo with remote sample photos", async ({ page }) => {
+  await page.route(/picsum\.photos/, (route) => route.abort());
+  await page.goto("test/snippets/bootstrapdemo/");
+  const demo = page.locator("#bootstrap-demo");
+  for (const heading of ["Navbars", "Buttons", "Typography", "Tables", "Forms", "Navs", "Indicators",
+    "Progress", "Containers", "Dialogs and overlays", "Helpers and utilities"]) {
+    await expect(demo.getByRole("heading", { level: 2, name: heading, exact: true })).toBeVisible();
+  }
+  const sources = await demo.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  expect(sources.length).toBeGreaterThan(0);
+  for (const source of sources) expect(source).toMatch(/^https:\/\/picsum\.photos\/seed\//);
+
+  const popover = demo.locator('[data-bs-toggle="popover"]').first();
+  await popover.click();
+  await expect(page.locator(".popover")).toBeVisible();
+});
