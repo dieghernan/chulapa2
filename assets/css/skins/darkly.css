@@ -1,0 +1,578 @@
+/* darkly */
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap");
+:root:where([data-bs-theme="dark"]) {
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      /*!
+ * Bootswatch Darkly 5.3.8, adapted for chulapa2.
+The MIT License (MIT)
+
+Copyright (c) 2013 Thomas Park
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+color-scheme: dark;
+--bs-bg-body: #222;
+--bs-fg-body: #fff;
+--bs-body-font-family: Lato, system-ui, sans-serif;
+--bs-heading-font-family: Lato, system-ui, sans-serif;
+/* Bootstrap's tertiary gray measures 4.06:1 on Darkly's body. */
+--bs-fg-3: color-mix(in oklch, var(--bs-fg-body) 55%, var(--bs-bg-body));
+--bs-primary-base: #375a7f;
+--bs-secondary-base: #444;
+--bs-success-base: #04bd8e;
+--bs-info-base: #3498db;
+--bs-warning-base: #f39c12;
+--bs-danger-base: #e74c3c;
+/* Bootswatch's green link. Chulapa darkened it on hover to 2.68:1, so
+   hover lightens it instead. */
+--bs-link-color: #04bd8e;
+--bs-link-hover-color: color-mix(in srgb, #04bd8e 60%, #fff);
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: white;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: black;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+/* Chulapa derived the navbar links from the background at 3.11:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #375a7f;
+--chulapa-skin-nav-fg: #cdd6df;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #5f7b99;
+--chulapa-footer-color: #cdd6df;
+--chulapa-footer-link-color: #ebeff2;
+--chulapa-footer-link-hover-color: #c7d1db;
+--chulapa-hero-color: #fff;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-success .btn-solid, .theme-success.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
+  --bs-btn-color: #738ca5;
+  --bs-btn-border-color: #738ca5;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
+  --bs-btn-color: #8f8f8f;
+  --bs-btn-border-color: #8f8f8f;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
+  --bs-btn-color: #e95e50;
+  --bs-btn-border-color: #e95e50;
+}
+}
+:root:where([data-bs-theme="light"]) {
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      /*!
+ * Bootswatch Flatly 5.3.8, adapted for chulapa2.
+The MIT License (MIT)
+
+Copyright (c) 2013 Thomas Park
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+color-scheme: light;
+--bs-fg-body: #212529;
+--bs-body-font-family: Lato, system-ui, sans-serif;
+--bs-heading-font-family: Lato, system-ui, sans-serif;
+--bs-primary-base: #2c3e50;
+--bs-secondary-base: #95a5a6;
+--bs-success-base: #18bc9c;
+--bs-info-base: #3598db;
+--bs-warning-base: #f39c12;
+--bs-danger-base: #d04536;
+/* Chulapa's readable green link and its darker hover. */
+--bs-link-color: #087e68;
+--bs-link-hover-color: #03362d;
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: black;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: black;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+/* Chulapa derived the navbar links from the background at 4.09:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #2c3e50;
+--chulapa-skin-nav-fg: #cacfd3;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #566573;
+--chulapa-footer-color: #cacfd3;
+--chulapa-footer-link-color: #eaecee;
+--chulapa-footer-link-hover-color: #c4c9ce;
+--chulapa-hero-bg: #fff;
+--chulapa-hero-color: #000;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-secondary .btn-solid, .theme-secondary.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-success .btn-solid, .theme-success.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
+  --bs-btn-color: #687374;
+  --bs-btn-border-color: #687374;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-success .btn-outline, .theme-success.btn-outline) {
+  --bs-btn-color: #11846d;
+  --bs-btn-border-color: #11846d;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
+  --bs-btn-color: #2a7aaf;
+  --bs-btn-border-color: #2a7aaf;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
+  --bs-btn-color: #9e650c;
+  --bs-btn-border-color: #9e650c;
+}
+}
+

@@ -1,0 +1,550 @@
+/* slate */
+:root:where([data-bs-theme="dark"]) {
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      /*!
+ * Bootswatch Slate 5.3.8, adapted for chulapa2.
+The MIT License (MIT)
+
+Copyright (c) 2013 Thomas Park
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+color-scheme: dark;
+--bs-bg-body: #272b30;
+--bs-fg-body: #aaa;
+/* Bootstrap's tertiary gray measures 3.63:1 on Slate's body. Muted text
+   takes Slate's #999. */
+--bs-fg-3: #999;
+--bs-primary-base: #3a3f44;
+--bs-secondary-base: #6f777c;
+--bs-success-base: #62c462;
+--bs-info-base: #5bc0de;
+--bs-warning-base: #f89406;
+--bs-danger-base: #ef6662;
+--bs-link-color: #fff;
+--bs-link-hover-color: #d9d9d9;
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: black;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: black;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+/* The slate primary and secondary mixed into the body gray at 3.99 and
+   4.48:1 on their tinted surfaces, and the primary callout title at
+   4.19:1. They mix into lighter grays. */
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #ccc);
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #ccc);
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #ddd);
+
+
+/* Chulapa derived the navbar links from the background at 4.06:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #3a3f44;
+--chulapa-skin-nav-fg: #cecfd0;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #656a6e;
+--chulapa-footer-color: #cecfd0;
+--chulapa-footer-link-color: #fff;
+--chulapa-footer-link-hover-color: #d9d9d9;
+--chulapa-hero-color: #fff;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+/* Slate's embossed headings. Its button and navbar gradients are not
+   reproduced. */
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  text-shadow: -1px -1px 0 rgb(0 0 0 / 0.3);
+}
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-success .btn-solid, .theme-success.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-disabled-color: #ffffff;
+}
+  
+
+
+
+
+
+
+  
+  
+  
+  
+  
+& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
+  --bs-btn-color: #939598;
+  --bs-btn-border-color: #939598;
+}
+  
+
+  
+  
+  
+  
+  
+& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
+  --bs-btn-color: #93999d;
+  --bs-btn-border-color: #93999d;
+}
+}
+:root:where([data-bs-theme="light"]) {
+  & :where(.chulapa-series-progress) {
+    --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
+  }--bs-control-checked-bg: var(--bs-primary-bg);
+--bs-control-active-bg: var(--bs-primary-bg);
+
+& :where(.switch) {
+  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
+}
+
+& :where(.btn-outline) {
+  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(:is(.btn-solid, .btn-outline):focus-visible) {
+  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+
+& :where(.chulapa-navbar .nav-link:focus-visible) {
+  outline-color: currentColor;
+}
+
+@supports (color: contrast-color(white)) {
+  & :where(:is(.btn-solid, .btn-outline):hover) {
+    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
+  }
+
+  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
+  }
+}
+
+      /*!
+ * Bootswatch Slate 5.3.8, adapted for chulapa2.
+The MIT License (MIT)
+
+Copyright (c) 2013 Thomas Park
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+*/
+color-scheme: dark;
+--bs-bg-body: #272b30;
+--bs-fg-body: #aaa;
+/* Bootstrap's tertiary gray measures 3.63:1 on Slate's body. Muted text
+   takes Slate's #999. */
+--bs-fg-3: #999;
+--bs-primary-base: #3a3f44;
+--bs-secondary-base: #6f777c;
+--bs-success-base: #62c462;
+--bs-info-base: #5bc0de;
+--bs-warning-base: #f89406;
+--bs-danger-base: #ef6662;
+--bs-link-color: #fff;
+--bs-link-hover-color: #d9d9d9;
+
+
+--bs-primary-bg: var(--bs-primary-base);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
+--bs-primary-border: var(--bs-primary-fg);
+--bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
+--bs-primary-contrast: white;
+
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+--bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
+--bs-secondary-border: var(--bs-secondary-fg);
+--bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
+--bs-secondary-contrast: black;
+
+--bs-success-bg: var(--bs-success-base);
+--bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
+--bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
+--bs-success-border: var(--bs-success-fg);
+--bs-success-focus-ring: var(--bs-success-fg-emphasis);
+--bs-success-contrast: black;
+
+--bs-warning-bg: var(--bs-warning-base);
+--bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
+--bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
+--bs-warning-border: var(--bs-warning-fg);
+--bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
+--bs-warning-contrast: black;
+
+--bs-danger-bg: var(--bs-danger-base);
+--bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
+--bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
+--bs-danger-border: var(--bs-danger-fg);
+--bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
+--bs-danger-contrast: black;
+
+--bs-info-bg: var(--bs-info-base);
+--bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
+--bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
+--bs-info-border: var(--bs-info-fg);
+--bs-info-focus-ring: var(--bs-info-fg-emphasis);
+--bs-info-contrast: black;
+
+
+@supports (color: contrast-color(white)) {
+  
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  
+  --bs-success-contrast: contrast-color(var(--bs-success-bg));
+  
+  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
+  
+  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
+  
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+  
+}
+
+
+
+/* Chulapa derived the navbar links from the background at 4.06:1. They
+   take its readable hover color, and hover turns white. */
+--chulapa-skin-nav-bg: #3a3f44;
+--chulapa-skin-nav-fg: #cecfd0;
+--chulapa-skin-nav-hover: #fff;
+--chulapa-skin-nav-active: #fff;
+--chulapa-skin-nav-brand: #fff;
+--chulapa-skin-nav-disabled: #656a6e;
+--chulapa-footer-color: #cecfd0;
+--chulapa-footer-link-color: #fff;
+--chulapa-footer-link-hover-color: #d9d9d9;
+--chulapa-hero-color: #fff;
+& :where(.chulapa-navbar) {
+  --bs-bg-1: var(--chulapa-skin-nav-bg);
+  --bs-navbar-color: var(--chulapa-skin-nav-fg);
+  --bs-navbar-brand-color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+  --bs-navbar-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-navbar-brand-hover-color: var(--chulapa-skin-nav-brand-hover, var(--chulapa-skin-nav-brand, var(--bs-navbar-hover-color)));
+  --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
+  --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
+  font-family: var(--bs-body-font-family);
+}
+
+& :where(.chulapa-navbar .drawer) {
+  --bs-drawer-bg: var(--chulapa-skin-nav-bg);
+  --bs-drawer-color: var(--chulapa-skin-nav-fg);
+}
+
+& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
+  --bs-btn-color: var(--chulapa-skin-nav-fg);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-close-color: var(--chulapa-skin-nav-fg);
+}
+
+
+
+
+/* Slate's embossed headings. Its button and navbar gradients are not
+   reproduced. */
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  text-shadow: -1px -1px 0 rgb(0 0 0 / 0.3);
+}
+
+
+color-scheme: light;
+/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
+--bs-bg-body: light-dark(
+  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
+);
+
+
+
+  
+--bs-bg-1: light-dark(
+  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-2: light-dark(
+  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-3: light-dark(
+  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
+);
+
+  
+--bs-bg-4: light-dark(
+  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
+);
+
+--bs-fg-body: light-dark(
+  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
+  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
+);
+
+--bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
+/* Skin heading colors suit the original scheme only. As in Bootstrap,
+   `inherit` takes the root's unset value, so headings inherit the text
+   color around them. This relies on the variant scope being the root
+   (#164). */
+--bs-heading-color: inherit;
+/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
+--bs-primary-fg: oklch(from var(--bs-primary-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-secondary-fg: oklch(from var(--bs-secondary-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-success-fg: oklch(from var(--bs-success-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-success-fg-emphasis: oklch(from var(--bs-success-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-warning-fg: oklch(from var(--bs-warning-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-danger-fg: oklch(from var(--bs-danger-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-info-fg: oklch(from var(--bs-info-base) min(l, 0.42) min(c, 0.14) h / 1);
+--bs-info-fg-emphasis: oklch(from var(--bs-info-base) min(l, 0.34) min(c, 0.14) h / 1);
+--bs-link-color: var(--bs-primary-fg);
+/* Bootstrap underlines links in every state, so hover needs its own color. */
+--bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-body);
+--chulapa-skin-nav-brand: initial;
+--chulapa-skin-nav-brand-hover: initial;
+--chulapa-skin-nav-disabled: initial;
+--chulapa-skin-nav-hover: var(--bs-link-hover-color);
+--chulapa-skin-nav-active: var(--bs-link-color);
+--chulapa-skin-nav-hover-bg: var(--bs-bg-2);
+--chulapa-footer-bg: initial;
+--chulapa-footer-color: initial;
+--chulapa-footer-link-color: initial;
+--chulapa-footer-link-hover-color: initial;
+--chulapa-footer-blend: initial;
+--chulapa-hero-bg: initial;
+--chulapa-hero-color: initial;
+
+& :where(.table thead) {
+  --bs-table-bg: var(--bs-bg-2);
+  --bs-table-color: var(--bs-fg-body);
+}
+}
+
