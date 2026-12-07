@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
+<loc>https://dieghernan.github.io/chulapa2/docs/configuration</loc>
+<lastmod>2026-12-07T13:33:19+00:00</lastmod>
+</url>
+<url>
+<loc>https://dieghernan.github.io/chulapa2/docs/create-a-site</loc>
+<lastmod>2026-12-07T13:33:19+00:00</lastmod>
+</url>
+<url>
+<loc>https://dieghernan.github.io/chulapa2/docs/first-post-and-page</loc>
+<lastmod>2026-12-07T13:33:19+00:00</lastmod>
+</url>
+<url>
+<loc>https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa</loc>
+<lastmod>2026-12-07T13:33:19+00:00</lastmod>
+</url>
+<url>
+<loc>https://dieghernan.github.io/chulapa2/docs/theming</loc>
+<lastmod>2026-12-07T13:33:19+00:00</lastmod>
+</url>
+<url>
 <loc>https://dieghernan.github.io/chulapa2/blog/2015/01/04/first-post.html</loc>
 <lastmod>2015-01-04T00:00:00+00:00</lastmod>
 </url>
@@ -218,6 +238,9 @@
 </url>
 <url>
 <loc>https://dieghernan.github.io/chulapa2/bootstrap6</loc>
+</url>
+<url>
+<loc>https://dieghernan.github.io/chulapa2/docs</loc>
 </url>
 <url>
 <loc>https://dieghernan.github.io/chulapa2/blog/</loc>

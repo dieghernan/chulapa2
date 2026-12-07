@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+  <head>
+    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- MIT License -->
+    <!-- Docs: https://dieghernan.github.io/chulapa2 -->
+    <!-- Repo: https://github.com/dieghernan/chulapa2 -->
+    <!-- Page build 2026-12-07 -->
+    <!-- Jekyll Version 4.4.1 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add a post, a page and an image · chulapa2</title>
+    <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/first-post-and-page">
+    <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/first-post-and-page">
+    <meta name="description" content="In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
+    <meta property="og:description" content="In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.">
+    <meta property="og:title" content="Add a post, a page and an image · chulapa2">
+    <meta property="og:site_name" content="chulapa2">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://github.com/dieghernan.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" type="application/atom+xml" href="https://dieghernan.github.io/chulapa2/atom.xml" title="Atom feed">
+    <link rel="alternate" type="application/rss+xml" href="https://dieghernan.github.io/chulapa2/rss.xml" title="RSS feed">
+    <link rel="alternate" type="application/feed+json" href="https://dieghernan.github.io/chulapa2/feed.json" title="JSON Feed">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page",
+            "url": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page",
+            "isPartOf": [
+              { "@id": "https://dieghernan.github.io/chulapa2/#website" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-tutorials" }
+            ],
+            "inLanguage": "en",
+            "name": "Add a post, a page and an image",
+            "description": "In this tutorial you add a blog post with a photo, list your posts on the home page, and create an About page linked from the menu. You continue with the my-site repository from Create a site and keep working in the browser.",
+            "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page#breadcrumb-1",
+                "position": 1,
+                "name": "Docs",
+                "item": "https://dieghernan.github.io/chulapa2/docs"
+              },
+              {
+                "@type": "ListItem",
+                "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page#breadcrumb-2",
+                "position": 2,
+                "name": "Add a post, a page and an image"
+              }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-tutorials",
+            "name": "Tutorials",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/create-a-site" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/first-post-and-page" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+          integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+  </head>
+  <body class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
+    <header class="sticky-top" id="site-header">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
+        <div class="container">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
+            <span><span class="chulapa">chulapa2</span></span>
+          </a>
+          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
+             aria-label="Search" title="Search"
+             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </a>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
+              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav text-start md:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/"><span>Home</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/docs"><span>Docs</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Demo blog</span></a>
+                </li>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-5"
+                          aria-controls="primary-submenu-5-items">
+                    <span>Other demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-5-items" aria-labelledby="primary-submenu-5">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/reboot"><span><span class="chulapa">chulapa2</span> Reboot</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class="chulapa">chulapa2</span> kitchen sink</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/bootstrap6"><span><i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink</span></a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/#about"><span>About</span></a>
+                </li>
+                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                          aria-label="Color mode">
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                    </button>
+                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                    </button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+        <div class="dialog-header">
+          <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+        </div>
+        <div class="dialog-body">
+          <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-index="/chulapa2/assets/search.json"
+               data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
+            <form role="search" action="/chulapa2/search" method="get">
+              <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
+              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+                     autocomplete="off" spellcheck="false" autofocus>
+            </form>
+            <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
+            <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+            <p class="chulapa-search-all mb-0" hidden><a href="/chulapa2/search">See all results</a></p>
+            <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="https://lucaong.github.io/minisearch/">MiniSearch</a></p>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
+      <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/first-post-and-page" hidden>https://dieghernan.github.io/chulapa2/docs/first-post-and-page</a>
+      <span class="p-author h-card" hidden>
+        <span class="p-name">dieghernan</span>
+        <a class="u-url" href="https://github.com/dieghernan">dieghernan</a>
+        <img class="u-photo" src="https://github.com/dieghernan.png" alt="">
+      </span>
+      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
+        <div class="container py-7">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <h1 class="p-name fs-5xl">Add a post, a page and an image</h1><hr class="mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Grow the site from the first tutorial</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="row my-1 small">
+          <div class="col lg:col-8 lg:offset-2">
+            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
+                <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
+                <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active px-0" href="https://dieghernan.github.io/chulapa2/docs/first-post-and-page"><span>Add a post, a page and an image</span></a></li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <article class="col-12 lg:col-8 lg:offset-2 py-5">
+            <div class="e-content">
+              <!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Tutorials</p>
+    <p class="mb-0">Tutorial 2 of 2</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="2" max="2" aria-label="Tutorials progress, Tutorial 2 of 2">2 of 2</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Tutorials previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/create-a-site" title="Create a site"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Create a site</span></a>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All tutorials<span class="visually-hidden">: Tutorials</span></summary>
+      <nav aria-label="Tutorials">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item" href="/chulapa2/docs/create-a-site">Create a site</a></li>
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Add a post, a page and an image <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+<p>In this tutorial you add a blog post with a photo, list your posts on the
+home page, and create an About page linked from the menu. You continue with
+the <code class="language-plaintext highlighter-rouge">my-site</code> repository from <a href="create-a-site">Create a site</a> and keep working
+in the browser.</p>
+
+<h2 id="1-get-a-photo" aria-label="1. Get a photo">1. Get a photo<a href="#1-get-a-photo" class="chulapa-heading-anchor" title="Permalink to 1. Get a photo"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 1. Get a photo</span></a></h2>
+
+<p>Use a photo of your own, or download
+<a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">this photo of Madrid at dusk</a>
+by Alejandro De Roa from Pexels. Pick a size about 1200 pixels wide: large
+originals make the page slow to load.</p>
+
+<p>Rename the file to <code class="language-plaintext highlighter-rouge">madrid.jpg</code>. Use lowercase letters and no spaces:
+filenames on the published site are case-sensitive.</p>
+
+<h2 id="2-upload-the-photo" aria-label="2. Upload the photo">2. Upload the photo<a href="#2-upload-the-photo" class="chulapa-heading-anchor" title="Permalink to 2. Upload the photo"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 2. Upload the photo</span></a></h2>
+
+<p>On your computer, create a folder named <code class="language-plaintext highlighter-rouge">assets</code>, a folder named <code class="language-plaintext highlighter-rouge">img</code>
+inside it, and move <code class="language-plaintext highlighter-rouge">madrid.jpg</code> into <code class="language-plaintext highlighter-rouge">img</code>.</p>
+
+<p>In the repository, select <strong>Add file &gt; Upload files</strong> and drag the <code class="language-plaintext highlighter-rouge">assets</code>
+folder onto the page. GitHub keeps the folders. Commit the upload.</p>
+
+<p><strong>Check:</strong> the repository shows <code class="language-plaintext highlighter-rouge">assets/img/madrid.jpg</code>.</p>
+
+<h2 id="3-set-the-post-defaults" aria-label="3. Set the post defaults">3. Set the post defaults<a href="#3-set-the-post-defaults" class="chulapa-heading-anchor" title="Permalink to 3. Set the post defaults"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Set the post defaults</span></a></h2>
+
+<p>Open <code class="language-plaintext highlighter-rouge">_config.yml</code> and select the pencil to edit it. Add a second entry to
+<code class="language-plaintext highlighter-rouge">defaults</code>, so every post gets the post header and shows its date:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+      <span class="na">type</span><span class="pi">:</span> <span class="s">posts</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">header_type</span><span class="pi">:</span> <span class="s">post</span>
+      <span class="na">show_date</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div></div>
+
+<p>Commit the change.</p>
+
+<h2 id="4-write-a-post" aria-label="4. Write a post">4. Write a post<a href="#4-write-a-post" class="chulapa-heading-anchor" title="Permalink to 4. Write a post"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 4. Write a post</span></a></h2>
+
+<p>Create a file named <code class="language-plaintext highlighter-rouge">_posts/2026-12-07-an-evening-in-madrid.md</code>. Posts live
+in <code class="language-plaintext highlighter-rouge">_posts</code>, and their filename starts with the date. Use today’s date or an
+earlier one: Jekyll leaves out posts dated in the future. Paste:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">An evening in Madrid</span>
+<span class="na">subtitle</span><span class="pi">:</span> <span class="s">Light trails below the Cuatro Torres</span>
+<span class="na">header_image</span><span class="pi">:</span> <span class="s">/assets/img/madrid.jpg</span>
+<span class="nn">---</span>
+
+Yesterday I walked to the north of the city to watch the sunset over the
+Cuatro Torres, the four tallest buildings in Madrid.
+
+<span class="p">![</span><span class="nv">The Cuatro Torres skyscrapers at dusk, above a motorway with light trails</span><span class="p">](</span><span class="sx">{{</span> <span class="nn">'/assets/img/madrid.jpg'</span> | relative_url }})
+
+The towers at dusk, from the motorway bridge.
+{: .caption}
+
+<span class="gu">## Getting there</span>
+
+Take Metro line 10 to <span class="gs">**Begoña**</span> and walk along the Paseo de la Castellana.
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">header_image</code> shows the photo as a banner above the title.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">![...](...)</code> line places the photo in the text. The words in square
+brackets describe it for readers who cannot see it.</li>
+  <li><code class="language-plaintext highlighter-rouge">relative_url</code> adds your site’s path, <code class="language-plaintext highlighter-rouge">/my-site</code>, to the photo’s address.
+Keep it, or the photo breaks on the published site.</li>
+  <li><code class="language-plaintext highlighter-rouge">{: .caption}</code> turns the paragraph after the photo into its caption.</li>
+</ul>
+
+<p>Commit the file.</p>
+
+<h2 id="5-list-the-posts-on-the-home-page" aria-label="5. List the posts on the home page">5. List the posts on the home page<a href="#5-list-the-posts-on-the-home-page" class="chulapa-heading-anchor" title="Permalink to 5. List the posts on the home page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 5. List the posts on the home page</span></a></h2>
+
+<p>Open <code class="language-plaintext highlighter-rouge">index.md</code> and add these lines at the end:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>## Latest posts
+
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>components/indexcards.html<span class="w"> </span><span class="na">cacheddocs</span><span class="o">=</span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p>The include shows a card for each post, newest first, with its photo,
+title, subtitle, opening words and date. Commit the change.</p>
+
+<h2 id="6-create-the-about-page" aria-label="6. Create the About page">6. Create the About page<a href="#6-create-the-about-page" class="chulapa-heading-anchor" title="Permalink to 6. Create the About page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 6. Create the About page</span></a></h2>
+
+<p>Create a file named <code class="language-plaintext highlighter-rouge">about.md</code> and paste:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">About</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s">/about/</span>
+<span class="nn">---</span>
+
+Hi, I am Ana. I live in Madrid and write about the places I visit.
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">permalink</code> sets the page’s address: <code class="language-plaintext highlighter-rouge">/about/</code> on your site. Change the text
+to your own and commit the file.</p>
+
+<h2 id="7-add-the-menu" aria-label="7. Add the menu">7. Add the menu<a href="#7-add-the-menu" class="chulapa-heading-anchor" title="Permalink to 7. Add the menu"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 7. Add the menu</span></a></h2>
+
+<p>Open <code class="language-plaintext highlighter-rouge">_config.yml</code> and add at the end:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">navbar</span><span class="pi">:</span>
+  <span class="na">nav</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">Home</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/</span>
+    <span class="pi">-</span> <span class="na">title</span><span class="pi">:</span> <span class="s">About</span>
+      <span class="na">url</span><span class="pi">:</span> <span class="s">/about/</span>
+</code></pre></div></div>
+
+<p>Write each <code class="language-plaintext highlighter-rouge">url</code> without <code class="language-plaintext highlighter-rouge">/my-site</code>: the theme adds the site’s path. Commit
+the change.</p>
+
+<h2 id="8-check-your-site" aria-label="8. Check your site">8. Check your site<a href="#8-check-your-site" class="chulapa-heading-anchor" title="Permalink to 8. Check your site"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 8. Check your site</span></a></h2>
+
+<p>Open <strong>Actions</strong> and wait for the latest run to finish with a green check.
+Then open your site from <strong>Settings &gt; Pages</strong>.</p>
+
+<p><strong>Check:</strong></p>
+
+<ul>
+  <li>The home page shows a <strong>Latest posts</strong> card for “An evening in Madrid”,
+with your photo and the date.</li>
+  <li>The card opens the post, with the photo as a banner, the date under the
+title, and the photo with its caption in the text.</li>
+  <li>The menu shows Home and About. On a narrow screen, open it with the menu
+button. About opens your About page.</li>
+</ul>
+
+<p>If the photo is missing, compare its path and filename in <code class="language-plaintext highlighter-rouge">assets/img</code> with
+the post, including uppercase letters. If the post is missing, check that
+its filename starts with a date that is not in the future.</p>
+
+<h2 id="next-steps" aria-label="Next steps">Next steps<a href="#next-steps" class="chulapa-heading-anchor" title="Permalink to Next steps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Next steps</span></a></h2>
+
+<p>You have a blog with a post, a photo and an About page. From here:</p>
+
+<ul>
+  <li>Choose a look in the <a href="../skins">skin catalog</a>.</li>
+  <li>Find every option for posts and pages in the
+<a href="configuration#page-front-matter">configuration reference</a>.</li>
+  <li>See the editorial components, such as galleries, video and callouts, in
+the <a href="../sink">component demo</a>.</li>
+</ul>
+
+            </div>
+          </article>
+          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+            <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
+              <button class="btn-solid theme-inverse rounded-pill" type="button"
+                      data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+                <i class="bi bi-list" aria-hidden="true"></i>On this page
+              </button>
+            </div>
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+              <div class="drawer-header">
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+              </div>
+              <div class="drawer-body">
+                <nav id="sidetoc" aria-label="Side table of contents">
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#1-get-a-photo" class="nav-link">1. Get a photo</a></li><li class="nav-item d-block"><a href="#2-upload-the-photo" class="nav-link">2. Upload the photo</a></li><li class="nav-item d-block"><a href="#3-set-the-post-defaults" class="nav-link">3. Set the post defaults</a></li><li class="nav-item d-block"><a href="#4-write-a-post" class="nav-link">4. Write a post</a></li><li class="nav-item d-block"><a href="#5-list-the-posts-on-the-home-page" class="nav-link">5. List the posts on the home page</a></li><li class="nav-item d-block"><a href="#6-create-the-about-page" class="nav-link">6. Create the About page</a></li><li class="nav-item d-block"><a href="#7-add-the-menu" class="nav-link">7. Add the menu</a></li><li class="nav-item d-block"><a href="#8-check-your-site" class="nav-link">8. Check your site</a></li><li class="nav-item d-block"><a href="#next-steps" class="nav-link">Next steps</a></li></ul>
+                </nav>
+              </div>
+            </dialog>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="chulapa-footer mt-auto py-3">
+      <div class="container text-center">
+        <p class="mt-2 mb-3">
+          &copy; 2026 dieghernan
+        </p>
+        <!-- Theme attribution -->
+        <p class="chulapa-footer-brand mb-0">
+          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+  </body>
+</html>
