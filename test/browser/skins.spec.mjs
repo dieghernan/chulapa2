@@ -377,6 +377,10 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
       await expect(body).not.toHaveCSS("background-color", primaryBackground);
       const bodyBackground = await body.evaluate((node) => getComputedStyle(node).backgroundColor);
       await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", bodyBackground);
+      // Skin heading colors are measured on the original scheme (#164).
+      for (const title of [heading, page.locator("main h2").first()]) {
+        expect((await readContrast(title)).text, `${skin} ${alternateScheme} heading`).toBeGreaterThanOrEqual(4.5);
+      }
       await audit(page, `${skin} automatic ${alternateScheme} (${mode})`);
     }
     await page.emulateMedia({ colorScheme: primaryScheme });
