@@ -159,6 +159,8 @@ defaults:
       show_sidetoc: true
       mermaid: true
       show_breadcrumb: true
+      include_on_search: false
+      include_on_feed: false
       breadcrumb_list:
         - label: Skins
           url: /skins
