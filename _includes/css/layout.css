@@ -327,7 +327,7 @@ body {
 }
 
 /* Without a photo, the hero is the landing surface unless set apart. */
-.chulapa-landing .chulapa-hero {
+.chulapa-landing .chulapa-hero:not(.chulapa-hero-photo) {
   --_hero-bg: var(--chulapa-hero-bg, var(--_landing-bg));
 }
 
