@@ -23,6 +23,8 @@ site.define_singleton_method(:includes_load_paths) { [site_includes, *theme_incl
 site.read
 site.pages.select! { |page| page.path == "test/markdown.md" || page.path.start_with?("assets/") }
 site.pages << Jekyll::Page.new(site, hooks, "assets/css", "custom.scss")
+# A home page without a title, whose header falls back to the site's (#192).
+site.pages << Jekyll::Page.new(site, hooks, "", "index.html")
 site.static_files.select! { |file| file.relative_path.start_with?("/assets/") }
 site.posts.docs.clear
 site.render

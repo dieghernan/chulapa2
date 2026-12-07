@@ -1,6 +1,15 @@
 {%- assign header_type = include.headertype | default: page.header_type %}
 {%- assign supported_headers = 'base,post,image,hero,splash' | split: ',' %}
-{%- if page.title and supported_headers contains header_type %}
+{%- assign header_title = page.title %}
+{%- assign header_subtitle = page.subtitle %}
+{%- comment -%} A home page without a title shows the site's own, so _config.yml alone names a new site. {%- endcomment %}
+{%- if header_title == nil or header_title == '' %}
+  {%- if page.url == '/' or paginator %}
+    {%- assign header_title = site.title %}
+    {%- assign header_subtitle = page.subtitle | default: site.description %}
+  {%- endif %}
+{%- endif %}
+{%- if header_title and header_title != '' and supported_headers contains header_type %}
   {%- assign is_hero = false %}
   {%- if header_type == 'hero' or header_type == 'splash' %}{% assign is_hero = true %}{% endif %}
   {%- include snippets/document-images.html document=page %}
@@ -25,10 +34,10 @@
   <div class="container {% if is_hero %}py-7{% else %}pt-7{% endif %}">
     <div class="row justify-content-center">
       <div class="col-12{% unless is_hero %} lg:col-8{% endunless %}">
-        <h1 class="p-name {% if header_type == 'splash' %}fs-6xl{% elsif is_hero %}fs-5xl{% else %}fs-4xl{% endif %}">{{ page.title | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</h1>
-        {%- if page.subtitle %}
+        <h1 class="p-name {% if header_type == 'splash' %}fs-6xl{% elsif is_hero %}fs-5xl{% else %}fs-4xl{% endif %}">{{ header_title | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</h1>
+        {%- if header_subtitle %}
         {%- if is_hero %}<hr class="mx-auto my-5">{% endif %}
-        <p class="chulapa-subtitle p-summary {% if header_type == 'splash' %}fs-3xl{% elsif is_hero %}fs-2xl{% else %}fs-lg{% endif %}">{{ page.subtitle | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
+        <p class="chulapa-subtitle p-summary {% if header_type == 'splash' %}fs-3xl{% elsif is_hero %}fs-2xl{% else %}fs-lg{% endif %}">{{ header_subtitle | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
         {%- endif %}
         {%- if header_projects.size > 0 and is_hero %}
         <div class="btn-group-vertical {% if header_type == 'splash' %}mt-12{% else %}mt-3{% endif %}" role="group">
