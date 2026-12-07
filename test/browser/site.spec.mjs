@@ -329,7 +329,7 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   const toggle = navbar.getByRole("button", { name: "Toggle navigation" });
   const submenu = navbar.getByRole("button", { name: "Examples" });
   await expect(brand).toHaveAttribute("href", /\/chulapa2\/test\/tokens\/test\/minimal\/$/);
-  await expect(brand.locator("img")).toHaveAttribute("src", /\/chulapa2\/test\/tokens\/assets\/img\/kitchen-sink\/harbor\.webp$/);
+  await expect(brand.locator("img")).toHaveAttribute("src", /\/chulapa2\/test\/tokens\/test\/assets\/img\/kitchen-sink\/harbor\.webp$/);
   await expect(toggle).toBeVisible();
   await toggle.press("Enter");
   const drawer = page.getByRole("dialog", { name: await brand.innerText(), exact: true });
