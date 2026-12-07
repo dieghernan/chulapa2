@@ -157,6 +157,8 @@ paginator_maxnum: 3
 
 exclude:
   - _algolia_api_key
+  - AGENTS.md
+  - CLAUDE.md
 include:
 - _pages
 

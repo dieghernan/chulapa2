@@ -136,7 +136,8 @@ Visual continuity is more important than pixel-perfect reproduction.
 
 Render the project name as `<span class="chulapa">chulapa2</span>` wherever
 the project's own visible site HTML mentions it, including branding in the
-navbar, drawer, and footer. Keep `.chulapa` in the distributed CSS and
+navbar, drawer, and footer. Style the predecessor's name the same way,
+as `<span class="chulapa">chulapa</span>`. Keep `.chulapa` in the distributed CSS and
 enable the Chulapa typeface's ligatures. Use plain text in site metadata,
 document titles, and attribute values. Keep `site.title` in plain text and
 put the navbar's display markup in `navbar.brand.title`.

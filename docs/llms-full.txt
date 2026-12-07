@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+include_on_search: false
+# The full text of the documentation for language models, in the order of
+# llms.txt. _plugins/docs-markdown.rb keeps each page's Markdown source.
+sections: tutorials,how-to,reference,explanation
+---
+{%- assign brand_open = '<span class="chulapa">' -%}
+# chulapa2 documentation
+
+> chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6.
+
+Source: {{ '/docs' | absolute_url }}
+{%- include snippets/series-documents.html %}
+{%- assign section_ids = page.sections | split: ',' %}
+{%- for section_id in section_ids %}
+{%- include snippets/series-ordered-chapters.html id=section_id %}
+{%- for doc in series_chapters %}
+
+---
+
+# {{ doc.title | remove: brand_open | strip_html }}
+
+{{ doc.subtitle | remove: brand_open | strip_html }}
+
+Section: {{ site.series[section_id].label | strip_html }}
+URL: {{ doc.url | absolute_url }}
+
+{{ doc.markdown | replace: '<span class="chulapa">chulapa2</span>', 'chulapa2' | replace: '<span class="chulapa">chulapa</span>', 'chulapa' | strip }}
+{%- endfor %}
+{%- endfor %}

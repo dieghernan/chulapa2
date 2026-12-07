@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Reboot elements
-subtitle: The Markdown elements that chulapa's reboot styled, from its kitchen sink
+subtitle: The Markdown elements that <span class="chulapa">chulapa</span>'s reboot styled, from its kitchen sink
 header_type: base
 permalink: /reboot
 series:
@@ -11,7 +11,7 @@ series:
 
 {% include snippets/series-chapters.html %}
 
-Each section repeats an example from chulapa's
+Each section repeats an example from <span class="chulapa">chulapa</span>'s
 [Kitchen Sink](https://dieghernan.github.io/chulapa/demo/15-kitchen-sink)
 or its documentation, to compare the rendering of the elements that
 `_sass/chulapa/_reboot.scss` styled.
