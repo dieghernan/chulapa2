@@ -1,4 +1,5 @@
 ---
+layout: default
 title: <span class="chulapa">chulapa2</span> skins
 subtitle: Preview the bundled skins with the same sample content
 header_type: hero
@@ -20,7 +21,7 @@ and interactive examples, and use the skin selector there to switch skins.
   <div class="col-12 sm:col-6 md:col-4">
     <div class="card h-100">
       <a href="{{ doc.url | relative_url }}">
-        <img class="card-img-top" src="{{ doc.social_image | replace: '.png', '.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="{{ doc.title | strip_html | escape }} skin preview">
+        <img class="card-img-top img-fluid" src="{{ doc.social_image | replace: '.png', '.webp' | relative_url }}" width="960" height="540" loading="lazy" alt="{{ doc.title | strip_html | escape }} skin preview">
       </a>
       <div class="card-body text-center">
         <p class="card-title fw-bold mb-1">{{ doc.title }}</p>
