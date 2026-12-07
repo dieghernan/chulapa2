@@ -1,15 +1,20 @@
 ---
 title: Migrate from chulapa
-subtitle: 'Move an existing chulapa site to <span class="chulapa">chulapa2</span>'
+subtitle: 'Move an existing <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>'
 series:
   - id: how-to
-    order: 10
+    order: 11
 render_with_liquid: false
 ---
 
-This page lists the changes that an existing chulapa site needs in
+This page lists the changes that an existing <span class="chulapa">chulapa</span> site needs in
 <span class="chulapa">chulapa2</span>. It covers the features implemented so far and grows with
 each release.
+
+A coding agent can do the migration for you with the `chulapa-migration`
+skill. It plans the changes, applies them on a branch and checks the result
+against this guide. See [Install the agent skills](ai-tools#install-the-agent-skills).
+{: .callout-tip}
 
 ## Breaking changes at a glance
 
@@ -32,44 +37,62 @@ Most sites need only the first three items. Each links to its fix.
    [Update custom HTML](#update-custom-html).
 8. Rebuild layout and include overrides from <span class="chulapa">chulapa2</span>'s files. See
    [Update layout overrides and includes](#update-layout-overrides-and-includes).
-9. Rename the chulapa classes in custom CSS. See
+9. Rename the <span class="chulapa">chulapa</span> classes in custom CSS. See
    [Update custom CSS](#update-custom-css).
 10. Move retired comment providers and Universal Analytics to their
     replacements. See [Comments](#comments) and [Analytics](#analytics).
 
 ## Renamed YAML keys
 
-The [configuration reference](configuration#renamed-yaml-keys) maps each
-preferred key to its Chulapa fallback.
+Some keys have new names. The <span class="chulapa">chulapa</span> names still work as fallbacks, so
+renaming them is optional. Use the new names in new configuration.
+
+| Scope | <span class="chulapa">chulapa2</span> | <span class="chulapa">chulapa</span> fallback |
+| --- | --- | --- |
+| Site | `google_fonts` | `googlefonts` |
+| Site | `x_handle` | `twitter_site` |
+| Site or page | `lang` | `locale` |
+| Page | `header_image` | `header_img` |
+| Page | `header_image_alt` | `header_img_alt` |
+| Archive page | `include_undated` | `include_missdates` |
+| Page | `social_title` | `og_title` |
+| Site or page | `social_image` | `og_image` |
+| Site or page | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | `og_image_alt`, `og_image_width`, `og_image_height`, `og_image_type` |
+| Site or page | `social_locale`, `social_locale_alternates` | `og_locale`, `og_locale_alternate` |
+| Page | `social_type` | `og_type` |
+| Page | `social_article_author`, `social_article_section` | `og_article_author`, `og_article_section` |
+
+When both names are set, the new one wins. An explicit
+`include_undated: false` overrides `include_missdates`. An empty
+`google_fonts` list, header image or alt text clears the old value.
 
 ## What keeps working
 
-These settings and front matter keys behave as in chulapa:
+These settings and front matter keys behave as in <span class="chulapa">chulapa</span>:
 
 - `chulapa-skin` and `chulapa-skin-dark`, including the original skin
-  names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 Chulapa
+  names, `skin: auto`, `autothemer`, `highlight` and `vars`. All 71 <span class="chulapa">chulapa</span>
   [highlighting palette names](theming#syntax-highlighting-palettes) work.
-  A color mode that a visitor chose on the chulapa site still applies.
+  A color mode that a visitor chose on the <span class="chulapa">chulapa</span> site still applies.
 - The legacy `vars` names for fonts, text, colors and corners, such as
   `font-family-base`, `font-size-base`, `headings-color`, `text-muted` and
   `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
-  `navbar-chulapa-*` and `footer-chulapa-*` colors. The
-  [theming reference](theming#configure-tokens) lists them, and the
-  names that no longer have an effect.
+  `navbar-chulapa-*` and `footer-chulapa-*` colors. See
+  [Legacy `vars` names](#legacy-vars-names).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and
   `header_in_content: true` for custom layouts that render their own header.
-  As in chulapa, `landingpage` paints the page in the hero's colors. Its
+  As in <span class="chulapa">chulapa</span>, `landingpage` paints the page in the hero's colors. Its
   secondary text, borders, inline code and callout titles now mix the text
   color into that surface, so they stay readable on dark colors. Code
   blocks, alerts and badges keep the page's color mode, as they did.
 - The `archive` and `indexcategory` layouts, with `include_collection`,
   `include_undated`, `index_sort`, `index_sort_asc` and `index_items`, and
-  the `components/simplelist.html` include. The archive keeps chulapa's
+  the `components/simplelist.html` include. The archive keeps <span class="chulapa">chulapa</span>'s
   `#years` and per-year anchors, and the undated group keeps its `#NA`
   anchor, now titled "Undated". Undated documents appear only with
-  `include_undated`, as chulapa documented.
+  `include_undated`, as <span class="chulapa">chulapa</span> documented.
   Their JSON-LD lists use the same entries and order as the page.
 - The `components/indexcards.html` include, with `cacheddocs` and
   `cachedlimit`, through `include` or jekyll-include-cache's
@@ -77,7 +100,7 @@ These settings and front matter keys behave as in chulapa:
   background, and the badges link to the clouds only when the document
   sets `cloudtag_url` or `cloudcategory_url`.
 - Collection documents without a `date`. Jekyll dates them with the build
-  time, which chulapa showed as their date and sorted as the newest.
+  time, which <span class="chulapa">chulapa</span> showed as their date and sorted as the newest.
   <span class="chulapa">chulapa2</span> treats that date as none: article headers, index cards, simple
   lists, cloud entries and recommendations leave it out, and the archive,
   clouds and recommendations list those documents last.
@@ -85,9 +108,9 @@ These settings and front matter keys behave as in chulapa:
   `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
   that load `assets/js/better404/better404.js` to suggest the closest page
   from `sitemap.xml`. <span class="chulapa">chulapa2</span> depends on jekyll-paginate and
-  jekyll-sitemap, as chulapa did, and writes chulapa's `/sitemap.txt`. The
+  jekyll-sitemap, as <span class="chulapa">chulapa</span> did, and writes <span class="chulapa">chulapa</span>'s `/sitemap.txt`. The
   markup that
-  these pages copied from chulapa needs the changes in
+  these pages copied from <span class="chulapa">chulapa</span> needs the changes in
   [Blog index and 404 pages](#blog-index-and-404-pages).
 - The copy button on code blocks, from
   `assets/js/clipboard/chulapa_clipboard.js`. Bootstrap 6's tooltip shows
@@ -96,14 +119,14 @@ These settings and front matter keys behave as in chulapa:
 - The `citation` and `google-scholar` front matter, with the same fields,
   APA reference, BibTeX entry and Google Scholar tags. The APA reference
   puts a comma before the ampersand with two authors, as APA 7 does, which
-  chulapa left out. BibTeX values keep balanced braces, such as `{R}` to
-  protect capitalization, which chulapa escaped; unbalanced braces are still
+  <span class="chulapa">chulapa</span> left out. BibTeX values keep balanced braces, such as `{R}` to
+  protect capitalization, which <span class="chulapa">chulapa</span> escaped; unbalanced braces are still
   escaped. The BibTeX disclosure uses a chevron that turns when it opens,
   like the series index.
 - Series navigation: the `series` configuration, the `series` front matter
   and the `snippets/series-chapters.html` include with `series_page` and
   `series_id`. With `--unpublished`, unpublished chapters now count, since
-  Jekyll builds them; chulapa left them out. Previous and next share one
+  Jekyll builds them; <span class="chulapa">chulapa</span> left them out. Previous and next share one
   width, the step that does not apply shows as a disabled button, and the
   index uses a turning chevron instead of the browser's triangle. Series
   membership also emits JSON-LD on chapter pages. The public demo pages
@@ -123,13 +146,13 @@ These settings and front matter keys behave as in chulapa:
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
   the image and `<figcaption class="caption">`. The caption then takes the
-  image's width and starts at its left edge at any image size; chulapa
+  image's width and starts at its left edge at any image size; <span class="chulapa">chulapa</span>
   misaligned it when the image was narrower than 95% of the column. Custom
   CSS for `p.caption` or for the image's paragraph must target
   `.chulapa-figure` and `figcaption.caption` instead. Other patterns, such as
   a caption before its image or an image with a class, stay as written.
 - Blockquotes without a class look like Bootstrap's `.blockquote`: a
-  border at the start and body-size text instead of chulapa's shaded box
+  border at the start and body-size text instead of <span class="chulapa">chulapa</span>'s shaded box
   with larger text. Skins that style blockquotes keep their own rules.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
@@ -139,7 +162,7 @@ These settings and front matter keys behave as in chulapa:
   `show_sidetoc` keeps its option and changes its look. From `lg`, the list
   shows in a column to the right of the article and stays in view while the
   page scrolls, with long titles cut at two lines. Below `lg`, a floating
-  "On this page" pill opens it as a bottom drawer, in place of chulapa's
+  "On this page" pill opens it as a bottom drawer, in place of <span class="chulapa">chulapa</span>'s
   translucent tab at the left edge. Both use the page colors instead of the
   navbar colors, and mark the current section with a bar on a guide line.
 - Permalinks on content headings, now generated at build time.
@@ -163,8 +186,8 @@ These settings and front matter keys behave as in chulapa:
   `assets/search.json`, built by the `search/documents.json` include, and
   the libraries load from jsDelivr at a fixed version. The
   `search/local.html` include and its `mode`, `provider` and `index`
-  parameters work as in chulapa, and `search/fusejs.html` calls it. The
-  theme loads `assets/js/chulapa_search.js`. chulapa's per-engine store,
+  parameters work as in <span class="chulapa">chulapa</span>, and `search/fusejs.html` calls it. The
+  theme loads `assets/js/chulapa_search.js`. <span class="chulapa">chulapa</span>'s per-engine store,
   script and stylesheet files are not included: a copied search page that
   loads them uses the `search` layout instead.
   The search now opens in a dialog from a navbar icon on every page; the
@@ -178,7 +201,7 @@ These settings and front matter keys behave as in chulapa:
   indexing workflow.
 - The `cloudtag` and `cloudcategory` layouts, `include_collection`,
   `words_per_minute` and the `components/collection-documents.html`
-  include. Cloud links keep chulapa's fragments, including the older
+  include. Cloud links keep <span class="chulapa">chulapa</span>'s fragments, including the older
   hyphenated ones where they are unique. The cloud emits `CollectionPage`
   and `ItemList` JSON-LD and exposes its listed documents as Microformats2
   `h-entry` items within an `h-feed`.
@@ -215,6 +238,82 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration) for each setting and the
 [theming reference](theming#skin-settings) for skin options.
 
+## Legacy `vars` names
+
+<span class="chulapa">chulapa</span>'s `vars` took Sass variable names. <span class="chulapa">chulapa2</span>
+sets CSS tokens, named in the [theming reference](theming#configure-tokens),
+and maps the common Sass names to them:
+
+| <span class="chulapa">chulapa</span> `vars` | <span class="chulapa">chulapa2</span> token |
+| --- | --- |
+| `primary`, `secondary`, `success`, `info`, `warning`, `danger` | `primary-base` and the other `*-base` tokens |
+| `body-bg`, `body-color`, `text-muted` | `bg-body`, `fg-body`, `fg-3` |
+| `font-family-base`, `font-family-monospace` | `body-font-family`, `font-mono` |
+| `font-size-base`, `line-height-base` | `body-font-size`, `body-line-height` |
+| `headings-font-family`, `headings-font-weight`, `headings-color` | `heading-font-family`, `heading-font-weight`, `heading-color` |
+| `blue`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `green`, `teal`, `cyan` | The 500 step of the scale, such as `green-500` |
+| `hero-chulapa-bg-color`, `hero-chulapa-text-color` | `--chulapa-hero-bg`, `--chulapa-hero-color` |
+| `landingpage-chulapa-bg-color`, `landingpage-chulapa-text-color` | `--chulapa-landing-bg`, `--chulapa-landing-color` |
+| `navbar-chulapa-bg-color`, `navbar-chulapa-text-color` | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` |
+| `navbar-chulapa-hover-color`, `navbar-chulapa-hover-bg-color` | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` |
+| `navbar-chulapa-active-color`, `navbar-chulapa-disabled-color` | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` |
+| `navbar-chulapa-brand-color`, `navbar-chulapa-brand-hover-color` | `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` |
+| `footer-chulapa-bg-color`, `footer-chulapa-text-color` | `--chulapa-footer-bg`, `--chulapa-footer-color` |
+| `footer-chulapa-link-color`, `footer-chulapa-hover-color` | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` |
+
+A token name wins over its legacy alias. As in <span class="chulapa">chulapa</span>, the navbar and
+footer colors a site leaves out follow their background. Without a skin, a
+`navbar-chulapa-*` option puts the navbar on the primary color, <span class="chulapa">chulapa</span>'s
+default. Hover backgrounds appear only in skins that use them.
+
+These names build without effect:
+
+- `blockquote-chulapa-*`, `thead-*`, `pre-*`, `pagination-*`,
+  `footnote-*`, `indexcards-chulapa-*`, `chulapa-toc-bg`,
+  `cactus-btn-text` and `landingpage-card-bg`. Style these components in
+  custom CSS through their `.chulapa-*` classes or the Bootstrap 6 tokens
+  they use, such as `--bs-table-*`.
+- `light` and `dark`. Bootstrap 6 has no such theme colors; set the
+  surface and text tokens, such as `bg-1` and `fg-body`.
+- `border-radius`. Set the `radius-*` tokens.
+- `enable-responsive-font-sizes`. Bootstrap 6 sizes the headings.
+- `navbar-chulapa-toggler-*` and `footer-chulapa-icon-*`. The toggler
+  follows the navbar text color and the footer icons follow the footer
+  link color.
+- `carousel-control-color` and `carousel-indicator-active-bg`. Bootstrap 6
+  carousels have no matching tokens.
+
+Sass variables also fed compile-time utilities, contrast functions and
+plugin styles. CSS tokens cannot reproduce those: use Bootstrap 6's native
+styles or custom CSS.
+
+## Skins
+
+Every <span class="chulapa">chulapa</span> skin name works. The skins keep their palettes, fonts and
+corner radii, with these changes:
+
+- Bootswatch skins adapt Bootswatch 5.3.8, whose palettes match the 4.6.2
+  build that <span class="chulapa">chulapa</span> bundled. They take Bootswatch 5's 16px body text, or
+  17.6px in Litera.
+- Colors below 4.5:1 for text take a readable color of the same hue, such
+  as the outline labels in United and Universal, the navbar text in
+  Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
+  text in Minty and Solar.
+- Lux uses its light 300 body weight: <span class="chulapa">chulapa</span>'s build asked for 200 but
+  loaded only 400 and 600.
+- Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
+  Solar and Cyborg their solid table rows and alerts. Materia keeps its
+  elevated navbar and raised buttons, without Material's underlined inputs
+  and ripples.
+- TopHat skins keep <span class="chulapa">chulapa</span>'s palette overrides and fonts. `hootstrap`
+  maps to TopHat's Hollar.
+- Sketchy is not bundled.
+- A skin without a dark counterpart gets a generated one with
+  `use-dual-mode`.
+
+The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
+records each skin's details.
+
 ## Web fonts
 
 Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
@@ -250,7 +349,7 @@ permalink: /search
 Keep `search.landing_page` and `permalink` in step. A site that set
 `landing_page: /search.html` can use `permalink: /search.html`.
 
-Chulapa's `google` and `simplesearch` providers are retired. To use the shared
+<span class="chulapa">chulapa</span>'s `google` and `simplesearch` providers are retired. To use the shared
 <span class="chulapa">chulapa2</span> interface, keep the existing search URL in `search.landing_page`
 and set the page's `layout: search` with a matching `permalink`. Remove any
 copied provider includes and scripts. See the
@@ -274,12 +373,12 @@ results from the index.
 ## Search and sharing metadata
 
 Use the `social_*` fields for sharing metadata and `x_handle` for the site's
-account on X. Chulapa's `og_*` fields and `twitter_site` still work as
+account on X. <span class="chulapa">chulapa</span>'s `og_*` fields and `twitter_site` still work as
 fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
-See the [metadata reference](configuration#search-and-social-metadata)
-for the fields and their defaults.
+See [sharing metadata](seo-and-feeds#sharing-metadata) for the fields and
+their defaults.
 
-Chulapa inferred the X Card's author account from `author.links`. In <span class="chulapa">chulapa2</span>,
+<span class="chulapa">chulapa</span> inferred the X Card's author account from `author.links`. In <span class="chulapa">chulapa2</span>,
 set `author.x_handle` explicitly in the page front matter or on the site author
 in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
 the site account (`twitter:site`).
@@ -291,24 +390,24 @@ Use `author.name` for a page author. If your front matter used a plain
 ### Structured data
 
 Keep `schema_image` for post images and the `publisher` map when you have an
-explicit publisher. The [structured data reference](configuration#structured-data)
+explicit publisher. The [structured data reference](seo-and-feeds#structured-data)
 describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
 
-chulapa emitted one `<script type="application/ld+json">` per entity.
+<span class="chulapa">chulapa</span> emitted one `<script type="application/ld+json">` per entity.
 <span class="chulapa">chulapa2</span> emits a single script with an `@graph` array, and adds the
 `WebSite` entity only on the home page. Tests or scripts that read the old
 shape need to flatten `@graph` and find entities by `@id` or `@type`.
 
-The graph keeps chulapa's identifiers, so search engines can match entities
+The graph keeps <span class="chulapa">chulapa</span>'s identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
 matter is the exception: <span class="chulapa">chulapa2</span> identifies it on the post's URL, while
-chulapa used the author's own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
+<span class="chulapa">chulapa</span> used the author's own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
 adds `author` to pages other than posts. Series chapters now also point to
-their series with `isPartOf`. A copy of the Chulapa documentation's
+their series with `isPartOf`. A copy of the <span class="chulapa">chulapa</span> documentation's
 `custom/series-jsonld.html` hook relied on variables that
 `snippets/series-data.html` no longer sets, such as `series_entity_id`, and
 emits `"@id": null`. Rebuild it from the series nodes in the head, which use
@@ -317,7 +416,7 @@ use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_ancho
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
-See the [video metadata reference](configuration#embedded-video).
+See the [video metadata reference](seo-and-feeds#videos).
 
 ## Comments
 
@@ -329,7 +428,7 @@ the generated stylesheet URL, including the site’s base path. See
 
 For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
 preserve existing threads. The integration converts the site’s color
-values to RGB for the Disqus embed. See [Disqus](configuration#disqus).
+values to RGB for the Disqus embed. See [Disqus appearance](configuration#disqus-appearance).
 
 Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
 If you want to keep one of them, move its embed into a site-owned include,
@@ -342,7 +441,7 @@ in [issue #116](https://github.com/dieghernan/chulapa2/issues/116).
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
 <span class="chulapa">chulapa2</span> expects a GA4 web stream measurement ID beginning with `G-` in
-`gtag_id`. If Chulapa used a Google tag ID beginning with `GT-`, copy the
+`gtag_id`. If <span class="chulapa">chulapa</span> used a Google tag ID beginning with `GT-`, copy the
 measurement ID from your GA4 web stream and use it in `gtag_id`. If you used
 Universal Analytics `analytics_id`, remove that key and set `gtag_id` to
 your GA4 measurement ID if you still need Google Analytics. See the
@@ -371,21 +470,19 @@ See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/RE
 - HTML minification and the `compress` layout. <span class="chulapa">chulapa2</span> emits readable
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. Remove the `compress_html` settings
-  from `_config.yml`. See the
-  [configuration reference](configuration#retired-chulapa-options).
+  from `_config.yml`.
 - The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
   holds both color modes.
 - The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
   typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
-- The `vars` names `carousel-control-color` and
-  `carousel-indicator-active-bg`. Bootstrap 6 carousels have no matching
-  tokens, so these settings have no effect.
+- Legacy `vars` names without a CSS token. See
+  [Legacy `vars` names](#legacy-vars-names).
 
 ## Update layout overrides and includes
 
 A site that copies a theme layout or include into its own `_layouts/` or
 `_includes/` replaces the theme's version. Jekyll builds the copy as it is,
-so it keeps chulapa's markup and misses <span class="chulapa">chulapa2</span>'s fixes and features.
+so it keeps <span class="chulapa">chulapa</span>'s markup and misses <span class="chulapa">chulapa2</span>'s fixes and features.
 Delete overrides you no longer need. Rebuild the rest from the <span class="chulapa">chulapa2</span> file
 and re-add only your site's changes. The
 `_includes/custom/custom_article_footer.html` hook covers content added at
@@ -398,7 +495,7 @@ render. A missing include drops the feature without a build error.
 These public includes are gone, and an override that includes one stops the
 build:
 
-| chulapa | <span class="chulapa">chulapa2</span> |
+| <span class="chulapa">chulapa</span> | <span class="chulapa">chulapa2</span> |
 | --- | --- |
 | `components/heading-anchors.html` | `snippets/heading-permalinks.html` with `html=content` |
 | `components/content.html` | `snippets/heading-permalinks.html` with `html=content` |
@@ -413,7 +510,7 @@ build:
 includes needs the Bootstrap 6 equivalents. Apply the
 [Bootstrap 5 migration guide](https://getbootstrap.com/docs/5.3/migration/)
 first, then the [Bootstrap 6 migration guide](https://getbootstrap.com/docs/6.0/guides/migration/).
-Common changes in chulapa content:
+Common changes in <span class="chulapa">chulapa</span> content:
 
 | Bootstrap 4 | Bootstrap 6 |
 | --- | --- |
@@ -443,7 +540,7 @@ steps of the same size:
 
 ### Blog index and 404 pages
 
-chulapa did not distribute a blog index or a 404 page. Its documentation
+<span class="chulapa">chulapa</span> did not distribute a blog index or a 404 page. Its documentation
 provided templates that sites copied into their own pages. <span class="chulapa">chulapa2</span>
 publishes updated templates at
 [`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
@@ -452,14 +549,14 @@ Replace an unmodified copy with the <span class="chulapa">chulapa2</span> templa
 matter. To adapt a customized copy, keep `.chulapa-pagination` on the
 pagination's `<nav>` and update the copied markup:
 
-| chulapa | <span class="chulapa">chulapa2</span> |
+| <span class="chulapa">chulapa</span> | <span class="chulapa">chulapa2</span> |
 | --- | --- |
 | `fa fa-step-backward`, `fa-chevron-left`, `fa-chevron-right`, `fa-step-forward` | `bi bi-skip-start-fill`, `bi-chevron-left`, `bi-chevron-right`, `bi-skip-end-fill` |
 | `sr-only` | `visually-hidden` |
 | `col-md-8 offset-md-2` | `md:col-8 md:offset-2` |
 | `tabindex="-1"` on the first page link | Remove it, so keyboard users can reach it. |
 | `alert alert-warning` on the 404 suggestion | `alert theme-warning fg-body`. Bootstrap 6's warning text is below 4.5:1 on its surface. |
-| A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; <span class="chulapa">chulapa2</span>'s does not. |
+| A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. <span class="chulapa">chulapa</span>'s `minimal` layout centered it; <span class="chulapa">chulapa2</span>'s does not. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
 | The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
 
@@ -471,7 +568,7 @@ indentation.
 The <span class="chulapa">chulapa2</span> templates show the result. better404.js reads the
 `sitemap.xml` that jekyll-sitemap
 writes; without one it suggests the home page.
-Unlike chulapa's row spread across the column, the pagination is a compact
+Unlike <span class="chulapa">chulapa</span>'s row spread across the column, the pagination is a compact
 centered group, and its links take the skin's control radius. The theme's
 CSS does this, so the copied `justify-content-around`, `flex-grow-1` and
 `rounded-0` classes can stay.
@@ -479,7 +576,7 @@ CSS does this, so the copied `justify-content-around`, `flex-grow-1` and
 ### Alerts and callouts in Markdown
 
 For editorial notices in Markdown, use <span class="chulapa">chulapa2</span>'s `.callout-*` classes instead
-of Bootstrap `.alert`. They preserve Chulapa's Kramdown syntax and provide a
+of Bootstrap `.alert`. They preserve <span class="chulapa">chulapa</span>'s Kramdown syntax and provide a
 named, styled callout:
 
 ```markdown
@@ -500,9 +597,9 @@ The `jekyll-algolia` plugin is deprecated and no longer maintained.
 ```
 
 The callout classes, such as `.callout-note`, need no renaming. Their colors
-follow GitHub's alerts, as in chulapa's development version: note info, tip
+follow GitHub's alerts, as in <span class="chulapa">chulapa</span>'s development version: note info, tip
 success, important primary, warning warning and caution danger. Up to
-chulapa v2.3.0, important used the danger color and caution the primary color.
+<span class="chulapa">chulapa</span> v2.3.0, important used the danger color and caution the primary color.
 Callouts use the body text size, a surface and border tinted from the skin's
 role color, an inner accent band as in Bootstrap 6's documentation instead of
 the title bar, links in the title color, and Bootstrap Icons instead of Font
@@ -511,10 +608,10 @@ optional.
 
 ## Update custom CSS
 
-<span class="chulapa">chulapa2</span> names its own classes `.chulapa-<name>`. These chulapa classes
+<span class="chulapa">chulapa2</span> names its own classes `.chulapa-<name>`. These <span class="chulapa">chulapa</span> classes
 are renamed:
 
-| chulapa | <span class="chulapa">chulapa2</span> |
+| <span class="chulapa">chulapa</span> | <span class="chulapa">chulapa2</span> |
 | --- | --- |
 | `.navbar-chulapa` | `.chulapa-navbar` |
 | `.footer-chulapa` | `.chulapa-footer` |
@@ -526,7 +623,7 @@ are renamed:
 | `.splash-chulapa` | `.chulapa-hero.chulapa-splash` |
 | `.splash-chulapa-image` | `.chulapa-splash.chulapa-hero-photo` |
 
-Page subtitles use `.chulapa-subtitle`, as in chulapa, without `.lead`.
+Page subtitles use `.chulapa-subtitle`, as in <span class="chulapa">chulapa</span>, without `.lead`.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming).
@@ -554,22 +651,22 @@ article img:not([class]) {
 }
 ```
 
-<span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at chulapa's
-`assets/css/main.css` path, including the code highlighting that chulapa
+<span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at <span class="chulapa">chulapa</span>'s
+`assets/css/main.css` path, including the code highlighting that <span class="chulapa">chulapa</span>
 published separately at `assets/css/highlighter.css`. A custom layout or
 script that links or replaces `highlighter.css`, or uses its `csshigh` id,
 no longer finds it. `custom.css` still loads after `main.css`.
 
-If you left `highlight` unset in Chulapa, <span class="chulapa">chulapa2</span> uses the active skin's
+If you left `highlight` unset in <span class="chulapa">chulapa</span>, <span class="chulapa">chulapa2</span> uses the active skin's
 colors for syntax highlighting. Set `chulapa-skin.highlight: default` to keep
-Chulapa's classic default palette.
+<span class="chulapa">chulapa</span>'s classic default palette.
 
 ## Font Awesome
 
 Set `fa_version: 6` or `fa_version: 7` to keep using Font Awesome Free icons
-in `project_links`, `author.links` and `footer.links`. If your Chulapa
+in `project_links`, `author.links` and `footer.links`. If your <span class="chulapa">chulapa</span>
 configuration sets neither `fa_version` nor a Kit key, set `fa_version: 7`,
-the version Chulapa loaded by default. An omitted or unsupported version
+the version <span class="chulapa">chulapa</span> loaded by default. An omitted or unsupported version
 leaves Bootstrap Icons enabled and displays labels for Font Awesome links.
 Keep `fa_kit_code` if you use a hosted Kit. It takes
 precedence over `fa_version`, and the Kit settings determine the version

@@ -34,6 +34,12 @@ user names a tag or commit:
   <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/configuration.md>
 - Theming reference:
   <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/theming.md>
+- Front matter and layouts reference:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/front-matter.md>
+- Public includes reference:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/includes.md>
+- SEO, feeds and structured data reference:
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/seo-and-feeds.md>
 
 For another revision, replace `main` in each URL with that tag or commit.
 Without web access, clone `https://github.com/dieghernan/chulapa2` at the

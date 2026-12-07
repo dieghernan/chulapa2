@@ -157,6 +157,6 @@ You have a blog with a post, a photo and an About page. From here:
 
 - Choose a look in the [skin catalog](../skins).
 - Find every option for posts and pages in the
-  [configuration reference](configuration#page-front-matter).
+  [front matter reference](front-matter).
 - See the editorial components, such as galleries, video and callouts, in
   the [component demo](../sink).

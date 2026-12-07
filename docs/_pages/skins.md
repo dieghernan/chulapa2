@@ -7,7 +7,7 @@ permalink: /skins
 include_on_search: true
 ---
 
-<span class="chulapa">chulapa2</span> bundles the skins of chulapa, from
+<span class="chulapa">chulapa2</span> bundles the skins of <span class="chulapa">chulapa</span>, from
 [Bootswatch](https://bootswatch.com/), [TopHat](https://themesguide.github.io/top-hat/dist/)
 and other contributors. Each image shows the same sample content, so you can
 compare colors, typography and components. Open a preview for the settings

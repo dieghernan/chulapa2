@@ -178,7 +178,7 @@ flowchart LR
 
 ## Map
 
-A Leaflet map, as in Chulapa's skin demo. Its tiles and markers keep
+A Leaflet map, as in <span class="chulapa">chulapa</span>'s skin demo. Its tiles and markers keep
 Leaflet's square corners.
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"

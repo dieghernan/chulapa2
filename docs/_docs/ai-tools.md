@@ -1,0 +1,53 @@
+---
+title: Use chulapa2 with AI tools
+subtitle: Machine-readable docs and agent skills for language models and coding agents
+series:
+  - id: how-to
+    order: 10
+render_with_liquid: false
+---
+
+<span class="chulapa">chulapa2</span> publishes its documentation in a form
+that language models read well, and an agent skill for coding agents. Give
+them to your assistant so its answers follow the current documentation.
+Always review an agent's changes against the documentation.
+
+## Give a model the documentation
+
+The documentation follows the [llms.txt](https://llmstxt.org/) convention:
+
+| File | Content |
+| --- | --- |
+| [`llms.txt`](../llms.txt) | An index of every documentation page, with links and descriptions. |
+| [`llms-full.txt`](../llms-full.txt) | The full text of the documentation in one Markdown file. |
+
+Paste the address of `llms-full.txt` into a chat, or attach the file, and ask
+your question. Tools that browse can start from `llms.txt` and open only the
+pages they need.
+
+## Install the agent skills
+
+A skill is a step-by-step playbook that a coding agent, such as Claude
+Code, Codex or GitHub Copilot, follows for one task. Install a
+<span class="chulapa">chulapa2</span> skill with the
+[Skills CLI](https://github.com/vercel-labs/skills), from your site's
+folder:
+
+```sh
+npx skills add dieghernan/chulapa2 --skill chulapa-migration
+```
+
+The command copies the skill's `SKILL.md` into your agent's configuration.
+Then describe the task, such as "Plan the migration of this site to
+chulapa2". The skill's description tells the agent when it applies.
+
+| Skill | Use it to |
+| --- | --- |
+| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It follows the [migration guide](migrating-from-chulapa). |
+
+Without the CLI, point your agent at the skill's `SKILL.md` address and
+describe what you want to do.
+
+For your own HTML written for an older Bootstrap, use
+[Bootstrap's agent skills](https://getbootstrap.com/docs/6.0/getting-started/ai/),
+such as `bootstrap-v5-v6-migration`.
