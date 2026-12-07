@@ -261,3 +261,18 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
   await expect(hero).toHaveCSS("background-color", "rgb(24, 38, 55)");
   await expect(hero).toHaveCSS("color", "rgb(244, 232, 209)");
 });
+
+test("keeps the photo's colors on project links of a landing page (#186)", async ({ page }) => {
+  await page.goto("test/gitdev/test/headers/landing-photo/", { waitUntil: "domcontentloaded" });
+  const hero = page.locator(".chulapa-hero.chulapa-hero-photo");
+  const project = hero.getByRole("link", { name: "View the landing page without a photo" });
+  for (const dark of [false, true]) {
+    if (dark) await selectDarkMode(page);
+    await expect(hero).toHaveCSS("background-color", "rgb(32, 32, 32)");
+    await project.hover();
+    await expect(project).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(project).toHaveCSS("color", "rgb(32, 32, 32)");
+    expect((await readContrast(project)).text).toBeGreaterThanOrEqual(4.5);
+    await page.mouse.move(0, 0);
+  }
+});
