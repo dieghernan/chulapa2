@@ -39,8 +39,27 @@ Most sites need only the first three items. Each links to its fix.
 
 ## Renamed YAML keys
 
-The [configuration reference](configuration#renamed-yaml-keys) maps each
-preferred key to its Chulapa fallback.
+Some keys have new names. The chulapa names still work as fallbacks, so
+renaming them is optional. Use the new names in new configuration.
+
+| Scope | <span class="chulapa">chulapa2</span> | chulapa fallback |
+| --- | --- | --- |
+| Site | `google_fonts` | `googlefonts` |
+| Site | `x_handle` | `twitter_site` |
+| Site or page | `lang` | `locale` |
+| Page | `header_image` | `header_img` |
+| Page | `header_image_alt` | `header_img_alt` |
+| Archive page | `include_undated` | `include_missdates` |
+| Page | `social_title` | `og_title` |
+| Site or page | `social_image` | `og_image` |
+| Site or page | `social_image_alt`, `social_image_width`, `social_image_height`, `social_image_type` | `og_image_alt`, `og_image_width`, `og_image_height`, `og_image_type` |
+| Site or page | `social_locale`, `social_locale_alternates` | `og_locale`, `og_locale_alternate` |
+| Page | `social_type` | `og_type` |
+| Page | `social_article_author`, `social_article_section` | `og_article_author`, `og_article_section` |
+
+When both names are set, the new one wins. An explicit
+`include_undated: false` overrides `include_missdates`. An empty
+`google_fonts` list, header image or alt text clears the old value.
 
 ## What keeps working
 
@@ -53,9 +72,8 @@ These settings and front matter keys behave as in chulapa:
 - The legacy `vars` names for fonts, text, colors and corners, such as
   `font-family-base`, `font-size-base`, `headings-color`, `text-muted` and
   `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
-  `navbar-chulapa-*` and `footer-chulapa-*` colors. The
-  [theming reference](theming#configure-tokens) lists them, and the
-  names that no longer have an effect.
+  `navbar-chulapa-*` and `footer-chulapa-*` colors. See
+  [Legacy `vars` names](#legacy-vars-names).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and
@@ -215,6 +233,82 @@ These settings and front matter keys behave as in chulapa:
 See the [configuration reference](configuration) for each setting and the
 [theming reference](theming#skin-settings) for skin options.
 
+## Legacy `vars` names
+
+chulapa's `vars` took Sass variable names. <span class="chulapa">chulapa2</span>
+sets CSS tokens, named in the [theming reference](theming#configure-tokens),
+and maps the common Sass names to them:
+
+| chulapa `vars` | <span class="chulapa">chulapa2</span> token |
+| --- | --- |
+| `primary`, `secondary`, `success`, `info`, `warning`, `danger` | `primary-base` and the other `*-base` tokens |
+| `body-bg`, `body-color`, `text-muted` | `bg-body`, `fg-body`, `fg-3` |
+| `font-family-base`, `font-family-monospace` | `body-font-family`, `font-mono` |
+| `font-size-base`, `line-height-base` | `body-font-size`, `body-line-height` |
+| `headings-font-family`, `headings-font-weight`, `headings-color` | `heading-font-family`, `heading-font-weight`, `heading-color` |
+| `blue`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`, `green`, `teal`, `cyan` | The 500 step of the scale, such as `green-500` |
+| `hero-chulapa-bg-color`, `hero-chulapa-text-color` | `--chulapa-hero-bg`, `--chulapa-hero-color` |
+| `landingpage-chulapa-bg-color`, `landingpage-chulapa-text-color` | `--chulapa-landing-bg`, `--chulapa-landing-color` |
+| `navbar-chulapa-bg-color`, `navbar-chulapa-text-color` | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` |
+| `navbar-chulapa-hover-color`, `navbar-chulapa-hover-bg-color` | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` |
+| `navbar-chulapa-active-color`, `navbar-chulapa-disabled-color` | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` |
+| `navbar-chulapa-brand-color`, `navbar-chulapa-brand-hover-color` | `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` |
+| `footer-chulapa-bg-color`, `footer-chulapa-text-color` | `--chulapa-footer-bg`, `--chulapa-footer-color` |
+| `footer-chulapa-link-color`, `footer-chulapa-hover-color` | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` |
+
+A token name wins over its legacy alias. As in chulapa, the navbar and
+footer colors a site leaves out follow their background. Without a skin, a
+`navbar-chulapa-*` option puts the navbar on the primary color, chulapa's
+default. Hover backgrounds appear only in skins that use them.
+
+These names build without effect:
+
+- `blockquote-chulapa-*`, `thead-*`, `pre-*`, `pagination-*`,
+  `footnote-*`, `indexcards-chulapa-*`, `chulapa-toc-bg`,
+  `cactus-btn-text` and `landingpage-card-bg`. Style these components in
+  custom CSS through their `.chulapa-*` classes or the Bootstrap 6 tokens
+  they use, such as `--bs-table-*`.
+- `light` and `dark`. Bootstrap 6 has no such theme colors; set the
+  surface and text tokens, such as `bg-1` and `fg-body`.
+- `border-radius`. Set the `radius-*` tokens.
+- `enable-responsive-font-sizes`. Bootstrap 6 sizes the headings.
+- `navbar-chulapa-toggler-*` and `footer-chulapa-icon-*`. The toggler
+  follows the navbar text color and the footer icons follow the footer
+  link color.
+- `carousel-control-color` and `carousel-indicator-active-bg`. Bootstrap 6
+  carousels have no matching tokens.
+
+Sass variables also fed compile-time utilities, contrast functions and
+plugin styles. CSS tokens cannot reproduce those: use Bootstrap 6's native
+styles or custom CSS.
+
+## Skins
+
+Every chulapa skin name works. The skins keep their palettes, fonts and
+corner radii, with these changes:
+
+- Bootswatch skins adapt Bootswatch 5.3.8, whose palettes match the 4.6.2
+  build that chulapa bundled. They take Bootswatch 5's 16px body text, or
+  17.6px in Litera.
+- Colors below 4.5:1 for text take a readable color of the same hue, such
+  as the outline labels in United and Universal, the navbar text in
+  Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
+  text in Minty and Solar.
+- Lux uses its light 300 body weight: chulapa's build asked for 200 but
+  loaded only 400 and 600.
+- Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
+  Solar and Cyborg their solid table rows and alerts. Materia keeps its
+  elevated navbar and raised buttons, without Material's underlined inputs
+  and ripples.
+- TopHat skins keep chulapa's palette overrides and fonts. `hootstrap`
+  maps to TopHat's Hollar.
+- Sketchy is not bundled.
+- A skin without a dark counterpart gets a generated one with
+  `use-dual-mode`.
+
+The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
+records each skin's details.
+
 ## Web fonts
 
 Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
@@ -276,8 +370,8 @@ results from the index.
 Use the `social_*` fields for sharing metadata and `x_handle` for the site's
 account on X. Chulapa's `og_*` fields and `twitter_site` still work as
 fallbacks. Keep `canonical_url`, `seo_title` and `description` as before.
-See the [metadata reference](configuration#search-and-social-metadata)
-for the fields and their defaults.
+See [sharing metadata](seo-and-feeds#sharing-metadata) for the fields and
+their defaults.
 
 Chulapa inferred the X Card's author account from `author.links`. In <span class="chulapa">chulapa2</span>,
 set `author.x_handle` explicitly in the page front matter or on the site author
@@ -291,7 +385,7 @@ Use `author.name` for a page author. If your front matter used a plain
 ### Structured data
 
 Keep `schema_image` for post images and the `publisher` map when you have an
-explicit publisher. The [structured data reference](configuration#structured-data)
+explicit publisher. The [structured data reference](seo-and-feeds#structured-data)
 describes the graph generated in the head and the inputs it uses. The
 default trail runs from home to the current page. Use `breadcrumb_list` to
 declare a more specific trail, even when the layout hides breadcrumbs.
@@ -317,7 +411,7 @@ use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_ancho
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
-See the [video metadata reference](configuration#embedded-video).
+See the [video metadata reference](seo-and-feeds#videos).
 
 ## Comments
 
@@ -329,7 +423,7 @@ the generated stylesheet URL, including the site’s base path. See
 
 For Disqus, keep the same shortname, page URLs and Jekyll document IDs to
 preserve existing threads. The integration converts the site’s color
-values to RGB for the Disqus embed. See [Disqus](configuration#disqus).
+values to RGB for the Disqus embed. See [Disqus appearance](configuration#disqus-appearance).
 
 Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
 If you want to keep one of them, move its embed into a site-owned include,
@@ -371,15 +465,13 @@ See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/RE
 - HTML minification and the `compress` layout. <span class="chulapa">chulapa2</span> emits readable
   HTML. If a custom layout sets `layout: compress`, change it to
   `layout: minimal` or remove the line. Remove the `compress_html` settings
-  from `_config.yml`. See the
-  [configuration reference](configuration#retired-chulapa-options).
+  from `_config.yml`.
 - The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
   holds both color modes.
 - The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
   typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
-- The `vars` names `carousel-control-color` and
-  `carousel-indicator-active-bg`. Bootstrap 6 carousels have no matching
-  tokens, so these settings have no effect.
+- Legacy `vars` names without a CSS token. See
+  [Legacy `vars` names](#legacy-vars-names).
 
 ## Update layout overrides and includes
 

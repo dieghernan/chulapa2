@@ -75,11 +75,12 @@ the configuration supplies no primary. It derives neutral surfaces and
 status colors from the primary, while named skins and explicit tokens
 take precedence. Existing `skin: auto` configurations also enable generation. See the
 [theming architecture](https://dieghernan.github.io/chulapa2/docs/theming) for precedence, inheritance,
-component-level overrides and migration aliases.
+component-level overrides, and the
+[migration guide](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa#legacy-vars-names) for legacy `vars` names.
 
 ## Load fonts
 
-Declare Google Fonts stylesheet URLs in the top-level `google_fonts` list (see [renamed YAML keys](https://dieghernan.github.io/chulapa2/docs/configuration#renamed-yaml-keys)).
+Declare Google Fonts stylesheet URLs in the top-level `google_fonts` list (see [renamed YAML keys](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa#renamed-yaml-keys)).
 Use the family tokens under `vars` to apply the loaded fonts.
 
 ```yaml

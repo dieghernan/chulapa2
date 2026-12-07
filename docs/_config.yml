@@ -45,8 +45,6 @@ navbar:
           url: "/sink"
         - title: '<i class="bi bi-bootstrap-fill" aria-hidden="true"></i> Bootstrap 6 kitchen sink'
           url: "/bootstrap6"
-    - title: About
-      url: /#about
 footer:
   copyright: '&copy; 2026 dieghernan'
 
