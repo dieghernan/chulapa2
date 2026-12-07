@@ -350,19 +350,10 @@ your GA4 measurement ID if you still need Google Analytics. See the
 
 ## Switch the theme
 
-<span class="chulapa">chulapa2</span> installs as a remote theme. Replace `theme: chulapa-jekyll` or
-`remote_theme: dieghernan/chulapa` in `_config.yml`:
-
-```yaml
-remote_theme: dieghernan/chulapa2
-plugins:
-  - jekyll-remote-theme
-```
-
-Add `gem 'jekyll-remote-theme'` to the `Gemfile` and remove the
-`chulapa-jekyll` gem. <span class="chulapa">chulapa2</span> has no releases yet, so `dieghernan/chulapa2`
-follows `main`. Append `@` and a commit, such as
-`dieghernan/chulapa2@8c4213b`, to pin a revision.
+Replace `theme: chulapa-jekyll` or `remote_theme: dieghernan/chulapa` in
+`_config.yml` with `remote_theme: dieghernan/chulapa2`, and remove the
+`chulapa-jekyll` gem. [Install the theme](install) lists the `Gemfile` and
+plugin settings for the remote theme and the gem, and how to pin a version.
 
 ## Build with GitHub Actions
 
