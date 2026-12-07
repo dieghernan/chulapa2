@@ -27,9 +27,8 @@ sitemap: false
       <h3 class="h5 mb-1"><a href="{{ canonical_url | escape }}">{{ entry_title_html }}</a></h3>
       <time datetime="{{ entry_date | date_to_xmlschema }}">{{ entry_date | date: "%Y-%m-%d" }}</time>
       {%- if entry.excerpt %}
-      {%- assign entry_excerpt_html = entry.excerpt | markdownify %}
-      {%- include snippets/feed-plain-text.html html=entry_excerpt_html %}
-      <p class="mb-0">{{ feed_plain_text | truncatewords: 32 | escape }}</p>
+      {%- include snippets/document-excerpt.html document=entry words=32 %}
+      <p class="mb-0">{{ excerpt_html }}</p>
       {%- endif %}
     </li>
     {%- endfor %}

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Sets excerpt_html to a document's summary for a list. An excerpt written in
+  the front matter keeps its inline Markdown and HTML, whole. Jekyll's
+  automatic excerpt, or the content when there is none, becomes plain text
+  cut to include.words, because cutting HTML could leave tags unclosed.
+  Liquid sees both excerpts as strings: the automatic one is rendered HTML
+  that starts with a block element, such as <p>.
+{%- endcomment -%}
+{%- assign excerpt_html = '' -%}
+{%- assign excerpt_source = include.document.excerpt | strip -%}
+{%- assign excerpt_start = excerpt_source | split: '>' | first | split: ' ' | first | downcase -%}
+{%- assign excerpt_blocks = '<p,<blockquote,<ul,<ol,<dl,<h1,<h2,<h3,<h4,<h5,<h6,<div,<figure,<table,<pre,<hr,<section,<aside' | split: ',' -%}
+{%- if excerpt_source != empty and excerpt_blocks contains excerpt_start -%}
+  {%- assign excerpt_html = excerpt_source | strip_html | strip | truncatewords: include.words -%}
+{%- elsif excerpt_source != empty -%}
+  {%- assign excerpt_html = excerpt_source | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+{%- else -%}
+  {%- assign excerpt_html = include.document.content | strip_html | strip | truncatewords: include.words -%}
+{%- endif -%}

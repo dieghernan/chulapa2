@@ -17,7 +17,8 @@
   {%- for post in card_docs limit: card_limit %}
   {%- include snippets/document-images.html document=post %}
   {%- assign card_image = resolved_document_image %}
-  {%- assign card_excerpt = post.excerpt | default: post.content | strip_html | strip | truncatewords: 50 %}
+  {%- include snippets/document-excerpt.html document=post words=50 %}
+  {%- assign card_excerpt = excerpt_html %}
   <li class="card chulapa-indexcard h-entry">
     {%- comment -%} Name each entry's author, so parsers do not credit a guest post to the feed author. {%- endcomment %}
     {%- include snippets/author-microformats.html author=post.author indent='    ' %}
