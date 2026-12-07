@@ -43,7 +43,7 @@ set **Source** to **GitHub Actions**.
 
 **Check:** the Source menu shows GitHub Actions.
 
-## 3. Add the Gemfile
+## 3. Add the `Gemfile`
 
 The `Gemfile` lists the software that builds your site: Jekyll, the plugin
 that loads remote themes, and the sitemap plugin.
@@ -185,7 +185,7 @@ If the run fails, open it and read the failed step:
 
 - **Setup Pages** fails when Pages does not use GitHub Actions. Repeat
   [step 2](#2-turn-on-github-pages), then select **Re-run all jobs**.
-- **Run bundle exec jekyll build** reports a YAML error when the
+- **Run `bundle exec jekyll build`** reports a YAML error when the
   indentation in `_config.yml` or the front matter is off. Compare the file
   with the example, commit the fix and wait for the new run.
 

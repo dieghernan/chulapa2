@@ -1,6 +1,6 @@
 ---
 title: Configuration
-subtitle: Every _config.yml option and front matter key
+subtitle: Every <code>_config.yml</code> option and front matter key
 series:
   - id: reference
     order: 1
