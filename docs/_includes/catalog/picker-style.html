@@ -1,0 +1,9 @@
+{%- comment -%}
+  Keeps the headings after a sticky catalog picker, on the skin previews
+  and the highlighting palettes, clear of it when a link jumps to them.
+{%- endcomment %}
+<style>
+  .catalog-picker ~ :is(h2, h3) {
+    scroll-margin-block-start: 6rem;
+  }
+</style>

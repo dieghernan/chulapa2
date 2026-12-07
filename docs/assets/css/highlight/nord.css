@@ -1,0 +1,5 @@
+---
+# The nord palette over the site stylesheet, for the syntax highlighting page.
+layout: null
+---
+{% include catalog/highlight.css name="nord" %}
