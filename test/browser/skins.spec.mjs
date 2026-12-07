@@ -355,17 +355,17 @@ test("keeps TopHat blockquotes on the page surface in both modes", async ({ page
   }
 });
 
-// The maintainer skins that shaded quotes in Chulapa keep a box with padding
-// and rounded corners. It wraps the whole quote, so the source of a Markdown
-// quote and of Bootstrap's figure.blockquote sits inside it.
-const shadedQuotes = ["butterfly-dark", "butterfly-dim", "listen", "twitter", "twitter-dim", "twitter-lights-out"];
-test("draws the shaded quote box around the whole quote and its source", async ({ page }) => {
+// The maintainer skins that shaded quotes in Chulapa draw them like every
+// other skin: no surface, Bootstrap's start border, and the same look for a
+// Markdown quote and Bootstrap's figure.blockquote.
+const formerlyShaded = ["butterfly-dark", "butterfly-dim", "listen", "twitter", "twitter-dim", "twitter-lights-out"];
+test("draws quotes without a surface in the skins that shaded them in Chulapa", async ({ page }) => {
   await offline(page);
   const read = (box) => box.evaluate((element) => {
     const style = getComputedStyle(element);
-    return [style.backgroundColor, style.paddingTop, style.paddingInlineStart, style.borderTopLeftRadius, style.borderInlineStartWidth];
+    return [style.backgroundColor, style.paddingInlineStart, style.borderInlineStartWidth];
   });
-  for (const skin of shadedQuotes) {
+  for (const skin of formerlyShaded) {
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
     const markdown = page.locator("main article blockquote:not([class]):not(blockquote *, .blockquote *)");
     const figure = page.locator("main article figure.blockquote");
@@ -375,15 +375,9 @@ test("draws the shaded quote box around the whole quote and its source", async (
       await page.setViewportSize({ width, height: 900 });
       const label = `${skin} at ${width}px`;
       const [markdownStyle, figureStyle] = await Promise.all([read(markdown), read(figure)]);
-      expect(markdownStyle[0], label).not.toBe("rgba(0, 0, 0, 0)");
-      expect(markdownStyle[1], label).not.toBe("0px");
-      expect(markdownStyle[4], label).toBe("0px");
+      expect(markdownStyle, label).toEqual(["rgba(0, 0, 0, 0)", "16px", "4px"]);
       expect(figureStyle, label).toEqual(markdownStyle);
-      await expect(figure.locator("> blockquote"), label).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
       for (const box of [markdown, figure]) {
-        const outer = await box.boundingBox();
-        const source = await box.locator(".blockquote-footer").boundingBox();
-        expect(source.y + source.height, label).toBeLessThanOrEqual(outer.y + outer.height);
         expect((await readContrast(box.locator("p:not(.blockquote-footer)").first())).text, label).toBeGreaterThanOrEqual(4.5);
         expect((await readContrast(box.locator(".blockquote-footer"))).text, label).toBeGreaterThanOrEqual(4.5);
       }

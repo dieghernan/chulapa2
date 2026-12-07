@@ -32,8 +32,6 @@ color-scheme: light;
 {% include skins/navbar.css %}
 {% include skins/twitter-common.css %}
 
-{% include skins/quote-surface.css bg='rgb(209.8, 235, 252)' color='rgb(5.8, 31, 48)' %}
-
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;
   --bs-table-color: black;
