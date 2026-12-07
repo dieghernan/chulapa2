@@ -70,4 +70,5 @@
       --bs-link-hover-color: var(--bs-link-color);
     {% endif -%}
     {%- include auto-themer/tokens.css vars=include.vars stage='explicit' skip_mode_colors=include.skip_mode_colors -%}
+    {%- include auto-themer/legacy-chrome.css vars=include.vars skin=include.skin -%}
 {%- endcase -%}

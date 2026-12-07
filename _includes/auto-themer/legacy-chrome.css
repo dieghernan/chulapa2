@@ -1,0 +1,71 @@
+{%- comment -%}
+  chulapa derived the navbar, footer and their interaction states from the
+  configured backgrounds. When a site sets navbar-chulapa-* or
+  footer-chulapa-* options, fill the colors it leaves out: black or white,
+  whichever reads better on the background. Without a skin, chulapa's
+  navbar sat on the primary color, and these options assume it.
+
+  contrast-color() picks the color where browsers support it. Elsewhere,
+  OKLCH lightness 0.56 sits just below the black and white crossover, so
+  both choices near it stay above 4.5:1 on neutral backgrounds.
+
+  legacy_values lists the configured names as ",name," so that contains
+  matches whole names only.
+{%- endcomment -%}
+{%- assign has_skin = false -%}
+{%- if include.skin -%}{%- assign has_skin = true -%}{%- endif -%}
+{%- assign legacy_nav = false -%}
+{%- assign legacy_values = '' -%}
+{%- for option in include.vars -%}
+  {%- assign legacy_key = option[0] | append: '' -%}
+  {%- capture legacy_value -%}{%- assign legacy_raw = option[1] -%}{%- include auto-themer/token-value.html value=legacy_raw -%}{%- endcapture -%}
+  {%- if legacy_value == empty -%}{%- continue -%}{%- endif -%}
+  {%- assign legacy_marker = legacy_key | remove_first: '--' | prepend: ',' | append: ',' -%}
+  {%- assign legacy_values = legacy_values | append: legacy_marker -%}
+  {%- if legacy_key contains 'navbar-chulapa-' -%}{%- assign legacy_nav = true -%}{%- endif -%}
+{%- endfor -%}
+{%- if legacy_nav -%}
+  {%- assign nav_bg = false -%}
+  {%- if legacy_values contains ',navbar-chulapa-bg-color,' or legacy_values contains ',chulapa-skin-nav-bg,' -%}
+    {%- assign nav_bg = true -%}
+  {%- endif -%}
+  {%- unless nav_bg or has_skin %}
+  --chulapa-skin-nav-bg: var(--bs-primary-bg);
+  {% endunless -%}
+  {%- unless has_skin and nav_bg == false %}
+  --chulapa-legacy-nav-contrast: oklch(from var(--chulapa-skin-nav-bg) clamp(0, (0.56 - l) * 1000, 1) 0 0);
+  @supports (color: contrast-color(white)) {
+    --chulapa-legacy-nav-contrast: contrast-color(var(--chulapa-skin-nav-bg));
+  }
+    {%- assign nav_roles = 'text:fg,hover:hover,active:active,brand:brand' | split: ',' -%}
+    {%- for nav_role in nav_roles -%}
+      {%- assign nav_pair = nav_role | split: ':' -%}
+      {%- assign nav_legacy = ',navbar-chulapa-' | append: nav_pair[0] | append: '-color,' -%}
+      {%- assign nav_token = ',chulapa-skin-nav-' | append: nav_pair[1] | append: ',' -%}
+      {%- unless legacy_values contains nav_legacy or legacy_values contains nav_token %}
+  --chulapa-skin-nav-{{ nav_pair[1] }}: var(--chulapa-legacy-nav-contrast);
+      {% endunless -%}
+    {%- endfor -%}
+    {%- unless legacy_values contains ',navbar-chulapa-brand-hover-color,' or legacy_values contains ',chulapa-skin-nav-brand-hover,' %}
+  --chulapa-skin-nav-brand-hover: var(--chulapa-skin-nav-brand);
+    {% endunless -%}
+    {%- unless legacy_values contains ',navbar-chulapa-disabled-color,' or legacy_values contains ',chulapa-skin-nav-disabled,' %}
+  --chulapa-skin-nav-disabled: color-mix(in srgb, var(--chulapa-legacy-nav-contrast) 40%, var(--chulapa-skin-nav-bg));
+    {% endunless -%}
+  {%- endunless -%}
+  {%- unless has_skin -%}
+    {% include skins/navbar.css %}
+  {%- endunless -%}
+{%- endif -%}
+{%- if legacy_values contains ',footer-chulapa-bg-color,' or legacy_values contains ',chulapa-footer-bg,' %}
+  --chulapa-legacy-footer-contrast: oklch(from var(--chulapa-footer-bg) clamp(0, (0.56 - l) * 1000, 1) 0 0);
+  @supports (color: contrast-color(white)) {
+    --chulapa-legacy-footer-contrast: contrast-color(var(--chulapa-footer-bg));
+  }
+  {%- unless legacy_values contains ',footer-chulapa-text-color,' or legacy_values contains ',chulapa-footer-color,' %}
+  --chulapa-footer-color: var(--chulapa-legacy-footer-contrast);
+  {% endunless -%}
+  {%- unless legacy_values contains ',footer-chulapa-link-color,' or legacy_values contains ',chulapa-footer-link-color,' %}
+  --chulapa-footer-link-color: var(--chulapa-legacy-footer-contrast);
+  {% endunless -%}
+{%- endif -%}

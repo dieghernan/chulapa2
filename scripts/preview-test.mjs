@@ -22,6 +22,7 @@ const builds = [
   [["test/_primary.yml", "test/_explicit-primary.yml"], "/test/explicit-primary", []],
   [["test/_primary.yml", "test/_dual.yml"], "/test/dual", ["--unpublished"]],
   [["test/_explicit-dark.yml"], "/test/explicit-dark", []],
+  [["test/_legacy-vars.yml"], "/test/legacy-vars", []],
   [["test/_gitdev.yml"], "/test/gitdev", ["--unpublished"]],
   [["test/_gitdev-dual.yml"], "/test/gitdev-dual", []],
   [["test/_gitdev-alternate.yml"], "/test/gitdev-alternate", []],

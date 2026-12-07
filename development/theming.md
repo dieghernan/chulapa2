@@ -147,9 +147,47 @@ Prefer the Bootstrap name. The migration aliases include legacy semantic
 colors such as `primary → primary-base` and `success → success-base`, plus
 `body-bg → bg-body`, `body-color → fg-body`, `font-family-base →
 body-font-family`, `font-family-monospace → font-mono`, `headings-font-family →
-heading-font-family` and `headings-font-weight → heading-font-weight`. A
+heading-font-family`, `headings-font-weight → heading-font-weight`,
+`headings-color → heading-color`, `font-size-base → body-font-size`,
+`line-height-base → body-line-height` and `text-muted → fg-3`. The color
+names `blue`, `indigo`, `purple`, `pink`, `red`, `orange`, `yellow`,
+`green`, `teal` and `cyan` set the 500 step of their scale, such as
+`green-500`. `enable-rounded: false` sets every `radius-*` token to `0`. A
 fully prefixed name wins over its bare equivalent, which wins over an alias.
-Other Bootstrap 4 Sass names need migration to a token used by Bootstrap 6.
+
+chulapa's navbar and footer options map to custom properties that the skins
+also set, so a configured value replaces the skin's:
+
+| chulapa option | chulapa2 property |
+| --- | --- |
+| `navbar-chulapa-bg-color` | `--chulapa-skin-nav-bg` |
+| `navbar-chulapa-text-color` | `--chulapa-skin-nav-fg` |
+| `navbar-chulapa-hover-color`, `navbar-chulapa-hover-bg-color` | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` |
+| `navbar-chulapa-active-color`, `navbar-chulapa-disabled-color` | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` |
+| `navbar-chulapa-brand-color`, `navbar-chulapa-brand-hover-color` | `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` |
+| `footer-chulapa-bg-color`, `footer-chulapa-text-color` | `--chulapa-footer-bg`, `--chulapa-footer-color` |
+| `footer-chulapa-link-color`, `footer-chulapa-hover-color` | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` |
+
+As in chulapa, the colors a site leaves out follow its backgrounds. A
+navbar or footer background sets the missing text, link, brand and state
+colors to black or white, whichever reads better on it. Without a skin, a
+`navbar-chulapa-*` option puts the navbar on the primary color, which was
+chulapa's default. Hover backgrounds appear only in skins that use them.
+
+Other Bootstrap 4 and chulapa Sass names build without effect:
+
+- `blockquote-chulapa-*`, `thead-*`, `pre-*`, `pagination-*`,
+  `footnote-*`, `indexcards-chulapa-*`, `chulapa-toc-bg`,
+  `cactus-btn-text` and `landingpage-card-bg`. Style these components in
+  site CSS through their `.chulapa-*` classes or the Bootstrap 6 tokens
+  they use, such as `--bs-table-*`.
+- `light` and `dark`. Bootstrap 6 has no such theme colors; set the
+  surface and text tokens, such as `bg-1` and `fg-body`.
+- `border-radius`. Set the `radius-*` tokens.
+- `enable-responsive-font-sizes`. Bootstrap 6 sizes the headings.
+- `navbar-chulapa-toggler-*` and `footer-chulapa-icon-*`. The toggler
+  follows the navbar text color and the footer icons follow the footer
+  link color.
 
 ## Load font families
 
