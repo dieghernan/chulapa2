@@ -8,6 +8,32 @@ This draft lists the changes that an existing chulapa site needs in
 chulapa2. It covers only implemented features. chulapa2 is pre-release, so
 the official guide comes later.
 
+## Breaking changes at a glance
+
+Most sites need only the first three items. Each links to its fix.
+
+1. [Switch the theme](#switch-the-theme) to `remote_theme: dieghernan/chulapa2`.
+2. [Build with Jekyll 4](#build-with-github-actions), not the legacy GitHub
+   Pages build.
+3. Set `fa_version: 7` to keep Font Awesome icons. See
+   [Font Awesome](#font-awesome).
+4. Change `layout: cloudtag2` and `cloudcategory2`, and remove `compress`.
+   See [Retired features](#retired-features).
+5. Change the retired search providers `lunr`, `google` and
+   `simplesearch`, and add a search page. See
+   [Search provider migration](#search-provider-migration).
+6. Replace copied blog index and 404 templates. See
+   [Blog index and 404 pages](#blog-index-and-404-pages).
+7. Update Bootstrap 4 classes in your pages and includes, including
+   Kramdown attributes such as `{: .alert .alert-info}`. See
+   [Update custom HTML](#update-custom-html).
+8. Rebuild layout and include overrides from chulapa2's files. See
+   [Update layout overrides and includes](#update-layout-overrides-and-includes).
+9. Rename the chulapa classes in custom CSS. See
+   [Update custom CSS](#update-custom-css).
+10. Move retired comment providers and Universal Analytics to their
+    replacements. See [Comments](#comments) and [Analytics](#analytics).
+
 ## Renamed YAML keys
 
 The [configuration reference](configuration.md#renamed-yaml-keys) maps each
@@ -338,7 +364,8 @@ follows `main`. Append `@` and a commit, such as
 ## Build with GitHub Actions
 
 chulapa2 needs Jekyll 4 and does not build in the legacy GitHub Pages
-environment. Set the Pages publishing source to GitHub Actions. Set `url`
+environment. Set the Pages publishing source to GitHub Actions. Other hosts
+that run `bundle exec jekyll build`, such as Netlify, keep working. Set `url`
 to the public origin and `baseurl` to the site's path in `_config.yml`.
 See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
 
@@ -349,7 +376,8 @@ See [Deploy to GitHub Pages](../README.md#deploy-to-github-pages).
   without any layout.
 - HTML minification and the `compress` layout. chulapa2 emits readable
   HTML. If a custom layout sets `layout: compress`, change it to
-  `layout: minimal` or remove the line. See the
+  `layout: minimal` or remove the line. Remove the `compress_html` settings
+  from `_config.yml`. See the
   [configuration reference](configuration.md#retired-chulapa-options).
 - The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
   holds both color modes.
