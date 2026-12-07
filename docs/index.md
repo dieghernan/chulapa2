@@ -49,7 +49,7 @@ project_links:
 <section class="my-8 text-center" aria-labelledby="coming-from-chulapa">
   <h2 id="coming-from-chulapa">Coming from <span class="chulapa">chulapa</span>?</h2>
   <p>Most sites only change the theme reference and the build workflow. Your content, front matter and skin settings keep working.</p>
-  <a class="btn-solid theme-primary btn-lg" href="https://github.com/dieghernan/chulapa2/blob/main/development/migrating-from-chulapa.md">Read the migration guide</a>
+  <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Read the migration guide</a>
 </section>
 
 <p class="text-center fs-sm fg-secondary mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>

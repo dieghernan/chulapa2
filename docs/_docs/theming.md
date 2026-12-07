@@ -1,10 +1,12 @@
 ---
-published: false
+title: Theming and skins
+subtitle: Skins, the Auto Themer, color modes and theme tokens
+diataxis: reference
+order: 3
+render_with_liquid: false
 ---
 
-# Theming architecture
-
-chulapa2 uses the CDN distribution of Bootstrap **6.0.0-alpha.2**. Token
+<span class="chulapa">chulapa2</span> uses the CDN distribution of Bootstrap **6.0.0-alpha.2**. Token
 names and scopes in this document refer to that release. Use the distributed
 CSS as the final reference when the live Bootstrap 6 documentation describes
 a newer alpha. [Pinned Bootstrap CSS][bootstrap-dist] · [CSS variables][bootstrap-vars] · [Theme][bootstrap-theme]
@@ -19,7 +21,7 @@ mixed status colors from the primary, and set a few defaults for code,
 carousel controls and contrast. Typography, dimensions and most component
 settings were explicit Sass overrides. [Chulapa build][legacy-build] · [Chulapa Auto Themer][legacy-auto] · [Chulapa component defaults][legacy-vars]
 
-| Capability in chulapa | Bootstrap 6 in chulapa2 |
+| Capability in chulapa | Bootstrap 6 in <span class="chulapa">chulapa2</span> |
 | --- | --- |
 | Primary, secondary and status palettes | Auto Themer derives the primary, secondary, success, warning, danger and info families from the primary input. Set a different semantic base or override a single role such as `success-bg`. |
 | Page background, text, muted text and surfaces | Auto Themer tints `bg-body`, `fg-body` and `bg-1` through `bg-4`. Set those tokens or `fg-3` to customize them directly. Skin defaults can define their own surfaces. |
@@ -62,8 +64,8 @@ The CSS cascade applies these stages in order.
 6. Downstream CSS loaded afterward.
 
 Bootstrap alpha.2 declares its root defaults outside a cascade layer. Putting
-chulapa2 root overrides in a named layer would make them lose to those
-defaults. Instead, the four chulapa2 stages emit separate unlayered rules in
+<span class="chulapa">chulapa2</span> root overrides in a named layer would make them lose to those
+defaults. Instead, the four <span class="chulapa">chulapa2</span> stages emit separate unlayered rules in
 source order. The existing explicit-mode and system-preference conditions
 match the same elements as before. `:where()` keeps the rules at `:root`
 specificity so a later unlayered `:root` or component class can override them
@@ -99,7 +101,7 @@ An omitted or unsupported main value uses `theme`. The alternate appearance
 inherits the main highlighter when its value is omitted or unsupported. The
 site compiles only the selected palettes into `assets/css/main.css`.
 
-The [palette catalog](../_includes/highlight/catalog.html) lists all 71 Chulapa names,
+The [palette catalog](https://github.com/dieghernan/chulapa2/blob/main/_includes/highlight/catalog.html) lists all 71 Chulapa names,
 including `dracula`, `gruvbox.dark`, `nord.darker`, `solarized.light`, and
 `stackoverflow.dark`. Some palettes use their original token colors and can
 have lower contrast than the adaptive palette. Set `highlight: default` to
@@ -158,7 +160,7 @@ fully prefixed name wins over its bare equivalent, which wins over an alias.
 chulapa's navbar and footer options map to custom properties that the skins
 also set, so a configured value replaces the skin's:
 
-| chulapa option | chulapa2 property |
+| chulapa option | <span class="chulapa">chulapa2</span> property |
 | --- | --- |
 | `navbar-chulapa-bg-color` | `--chulapa-skin-nav-bg` |
 | `navbar-chulapa-text-color` | `--chulapa-skin-nav-fg` |
@@ -268,11 +270,11 @@ Each name resolves through one catalog entry to a CSS fragment and its font
 stylesheet. The fragments keep the authored base colors and set Bootstrap
 tokens for typography, semantic colors and rendered components, including
 the footer and hero surfaces described in the
-[skin migration guide](skin-migration.md).
+[skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md).
 
 ### TopHat
 
-See the [skin migration guide](skin-migration.md) for differences in component
+See the [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md) for differences in component
 markup, legacy variables and migration checks.
 
 The catalog also includes `deeply`, `electro`, `graymor`, `hootstrap`, `lymcha`,
@@ -341,7 +343,7 @@ Sketchy is not bundled.
 Flatly and Darkly are a named pair: dual mode picks Darkly from Flatly and
 Flatly from Darkly. The others generate their alternate variant.
 
-See the [test guide](../test/README.md#skin-checks) for the contrast suite
+See the [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks) for the contrast suite
 and the skin gallery.
 
 ## Generator and intentional overrides
@@ -360,7 +362,7 @@ and the skin gallery.
   border aliases because their dependencies resolve on the same root.
   Only the scoped preview redeclares those aliases.
 - An explicit primary also updates the solid primary background when
-  generation is off, preserving the existing chulapa2 behavior. Other
+  generation is off, preserving the existing <span class="chulapa">chulapa2</span> behavior. Other
   native base tokens with independent Bootstrap roles can be paired with
   explicit derived values or automatic generation.
 - GitDev retains authored styling. Explicit YAML and downstream CSS can
