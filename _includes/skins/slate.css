@@ -17,7 +17,7 @@ color-scheme: dark;
 --bs-link-color: #fff;
 --bs-link-hover-color: #d9d9d9;
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,black,black,black,black' %}
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
 {% unless include.variant_scheme %}
 /* The slate primary and secondary mixed into the body gray at 3.99 and
    4.48:1 on their tinted surfaces, and the primary callout title at
