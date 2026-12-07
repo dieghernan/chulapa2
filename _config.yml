@@ -2,9 +2,9 @@
 #
 # Copy this file to your site and fill in what you need. Blank settings use
 # the theme defaults. Every option is described in the configuration
-# reference: development/configuration.md. The repository's own site
-# lives in docs/, and the development fixtures in test/ use
-# test/_config.yml, so neither reads this file.
+# reference: https://dieghernan.github.io/chulapa2/docs/configuration
+# The repository's own site lives in docs/, and the development fixtures in
+# test/ use test/_config.yml, so neither reads this file.
 
 # Installation
 # Remote theme: append @TAG or @COMMIT to pin a version.
@@ -107,7 +107,7 @@ footer:
   #     url: https://github.com/username
 
 # C. Appearance
-# Skins, the Auto Themer and the tokens in vars: development/theming.md
+# Skins, the Auto Themer and the tokens in vars: https://dieghernan.github.io/chulapa2/docs/theming
 # C.1. Google Fonts
 # chulapa's googlefonts also works.
 google_fonts: []
@@ -146,7 +146,7 @@ chulapa-skin:
 #     part_label: Part        # default[Part]
 #     index_label: All parts  # default[Series index]
 
-# D.3. Front matter defaults. Page options: development/configuration.md
+# D.3. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/configuration
 defaults:
   - scope:
       path: ""

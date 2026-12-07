@@ -4,6 +4,8 @@
 # documentation.
 
 # Based on https://github.com/actions/starter-workflows/blob/main/pages/jekyll.yml
+# The Create a site tutorial (docs/_docs/create-a-site.md) shows a smaller copy
+# of this workflow: update its action versions together with these.
 name: Deploy Chulapa 2 site to Pages
 
 on:

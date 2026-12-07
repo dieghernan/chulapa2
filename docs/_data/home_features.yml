@@ -1,0 +1,25 @@
+# The feature cards on the home page.
+- icon: bi-palette
+  title: 40+ skins
+  text: Pick a ready-made look, from Bootswatch classics to <span class="chulapa">chulapa</span>'s own designs, each with its light or dark counterpart.
+  url: /skins
+  link: Browse the skins
+- icon: bi-magic
+  title: Auto Themer
+  text: Set one primary color and get a coherent palette with accessible contrast in light and dark modes.
+- icon: bi-circle-half
+  title: Light and dark modes
+  text: Visitors choose light, dark or their system setting, and the choice follows them across pages.
+- icon: bi-bootstrap
+  title: Bootstrap 6
+  text: Native components, design tokens and color modes, with no jQuery and no legacy build.
+  url: /bootstrap6
+  link: See the Bootstrap 6 demo
+- icon: bi-layout-text-window
+  title: Layouts for everything
+  text: Blogs, landing pages, archives, tag clouds, series and search, with galleries, maps, video and diagrams.
+  url: /sink
+  link: Explore the components
+- icon: bi-universal-access
+  title: Accessible by default
+  text: Semantic HTML, keyboard navigation and contrast checked in every skin by automated browser tests.

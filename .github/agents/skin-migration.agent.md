@@ -29,7 +29,7 @@ configuration. Update it with a fast-forward pull before reading it.
    [chulapa tracking issue](https://github.com/dieghernan/chulapa/issues/235)
    as checkbox items. Leave chulapa's code unchanged.
 7. When a change adds, extends or retires a `_config.yml` setting or front
-   matter key, update the [configuration reference](../../development/configuration.md)
+   matter key, update the [configuration reference](../../docs/_docs/configuration.md)
    and its Status column. List retired chulapa keys with the reason and any
    replacement.
 8. When a change adds user-facing text fixed in English, such as visible

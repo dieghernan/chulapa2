@@ -29,7 +29,7 @@ the CDN.
 
 ## Migrate from chulapa
 
-See the [migration draft](development/migrating-from-chulapa.md) for the
+See the [migration guide](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa) for the
 settings that keep working and the HTML and CSS changes a chulapa site needs.
 
 ## Run the browser tests
@@ -65,7 +65,7 @@ To generate a palette from the separate configuration, set its
 `autothemer` flag to `true`. It uses its own `vars.primary` or the Bootstrap
 default. To share a custom primary between both configurations, set the
 same `vars.primary` in each. See the
-[supported skin settings](development/theming.md#skin-settings).
+[supported skin settings](https://dieghernan.github.io/chulapa2/docs/theming#skin-settings).
 
 Use native CSS values in `vars`, including quoted hex colors, font stacks,
 dimensions and CSS functions. A Bootstrap token such as `primary-base`
@@ -74,12 +74,12 @@ with or without generation. Auto Themer uses Bootstrap's primary when
 the configuration supplies no primary. It derives neutral surfaces and
 status colors from the primary, while named skins and explicit tokens
 take precedence. Existing `skin: auto` configurations also enable generation. See the
-[theming architecture](development/theming.md) for precedence, inheritance,
+[theming architecture](https://dieghernan.github.io/chulapa2/docs/theming) for precedence, inheritance,
 component-level overrides and migration aliases.
 
 ## Load fonts
 
-Declare Google Fonts stylesheet URLs in the top-level `google_fonts` list (see [renamed YAML keys](development/configuration.md#renamed-yaml-keys)).
+Declare Google Fonts stylesheet URLs in the top-level `google_fonts` list (see [renamed YAML keys](https://dieghernan.github.io/chulapa2/docs/configuration#renamed-yaml-keys)).
 Use the family tokens under `vars` to apply the loaded fonts.
 
 ```yaml
@@ -136,7 +136,7 @@ The brand uses the site title and home URL when its settings are omitted.
 ## Choose a bundled skin
 
 Use the original Chulapa names for the 16 maintainer-authored and 12 TopHat
-skins. See the [skin catalog and contrast checks](development/theming.md#bundled-skins).
+skins. See the [skin catalog and contrast checks](https://dieghernan.github.io/chulapa2/docs/theming#bundled-skins).
 
 ```yaml
 chulapa-skin:
@@ -169,7 +169,7 @@ chulapa-skin-dark:
   highlight: github.dark
 ```
 
-All 71 [highlighting palettes](development/theming.md#syntax-highlighting-palettes)
+All 71 [highlighting palettes](https://dieghernan.github.io/chulapa2/docs/theming#syntax-highlighting-palettes)
 from Chulapa are available. If the main appearance has an omitted or unsupported
 value, it uses `theme`, which adapts syntax colors to the active skin. The
 alternate appearance inherits the main highlighter when its value is omitted or

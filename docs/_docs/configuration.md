@@ -1,21 +1,24 @@
 ---
-published: false
+title: Configuration
+subtitle: Every <code>_config.yml</code> option and front matter key
+series:
+  - id: reference
+    order: 1
+render_with_liquid: false
 ---
 
-# Configuration reference
-
-This draft lists the `_config.yml` settings and front matter keys that
-chulapa2 implements so far. The Status column compares each key with
+This page lists the `_config.yml` settings and front matter keys that
+<span class="chulapa">chulapa2</span> implements so far. The Status column compares each key with
 chulapa:
 
 - **chulapa**: works as in chulapa.
 - **Extended**: works as in chulapa and accepts more values.
-- **New**: added in chulapa2.
+- **New**: added in <span class="chulapa">chulapa2</span>.
 - **Renamed**: prefer the new spelling. See [renamed YAML keys](#renamed-yaml-keys).
 
 [Retired chulapa options](#retired-chulapa-options) lists the keys that
-chulapa2 drops on purpose. Keys that chulapa2 does not implement yet are
-listed in the [migration guide](migrating-from-chulapa.md#not-available-yet)
+<span class="chulapa">chulapa2</span> drops on purpose. Keys that <span class="chulapa">chulapa2</span> does not implement yet are
+listed in the [migration guide](migrating-from-chulapa#not-available-yet)
 and tracked in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 Update this reference whenever a change adds, extends or retires a key.
 
@@ -26,7 +29,7 @@ right column remain supported as fallbacks. For the archive flag, an explicit
 `false` takes precedence over the old key. An empty Google Fonts list clears the
 old list, and an empty header image or alt text clears its old value.
 
-| Scope | Preferred in chulapa2 | Chulapa fallback |
+| Scope | Preferred in <span class="chulapa">chulapa2</span> | Chulapa fallback |
 | --- | --- | --- |
 | Site | `google_fonts` | `googlefonts` |
 | Site | `x_handle` | `twitter_site` |
@@ -65,7 +68,7 @@ name, and the footer then falls back to `title`.
 
 ### Blog pagination
 
-chulapa2 depends on [jekyll-paginate](https://jekyllrb.com/docs/pagination/)
+<span class="chulapa">chulapa2</span> depends on [jekyll-paginate](https://jekyllrb.com/docs/pagination/)
 and, for `sitemap.xml`, [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap),
 as chulapa did. List both under `plugins`. The theme also writes chulapa's
 `/sitemap.txt`, one absolute URL per line, using a page's `canonical_url` when
@@ -192,7 +195,7 @@ These custom properties can be set in `vars` or in CSS:
 | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg`, `--chulapa-skin-nav-brand` and their state variants | Navbar colors. chulapa's `navbar-chulapa-*` options in `vars` map to them. | New |
 | `--chulapa-footer-bg`, `--chulapa-footer-color`, `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer colors. chulapa's `footer-chulapa-*` options in `vars` map to them. | New |
 
-The [theming reference](theming.md#skin-settings) describes each skin
+The [theming reference](theming#skin-settings) describes each skin
 setting, the tokens accepted in `vars` and the legacy `vars` names.
 
 ### Giscus appearance
@@ -284,7 +287,7 @@ those pages.
 
 Set `mermaid: true` in the page’s front matter and use a fenced
 `mermaid` block in Markdown. Add `accTitle` and `accDescr` to describe
-the diagram. See the [components sink](../docs/_pages/sink.md) for a flowchart.
+the diagram. See the [components sink](https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/sink.md) for a flowchart.
 The theme loads Mermaid from jsDelivr when the page contains a diagram
 and uses Mermaid’s light or dark palette according to the active color
 mode. Diagram source remains visible if JavaScript is unavailable or
@@ -498,13 +501,13 @@ give readers buttons for changing slides.
 
 ## Retired chulapa options
 
-When chulapa2 drops a chulapa key or layout on purpose, list it here with
+When <span class="chulapa">chulapa2</span> drops a chulapa key or layout on purpose, list it here with
 the reason and any replacement, and record the change in the
-[migration guide](migrating-from-chulapa.md).
+[migration guide](migrating-from-chulapa).
 
 | Key | Reason | Replacement |
 | --- | --- | --- |
 | `fa5_kit_code` | Chulapa's deprecated name for a hosted Font Awesome Kit. | Move the Kit identifier to `fa_kit_code` and select Font Awesome 6 or later in the Kit settings. |
 | `fa_v4_support` | Chulapa's opt-in compatibility stylesheet for Font Awesome 4. | Remove the key and update affected icon classes to Font Awesome 6 or 7, or use Bootstrap Icons. |
 | `layout: cloudtag2`, `layout: cloudcategory2` | chulapa added them in v2.0.0 to work around a Jekyll `group_by` issue, fixed two days later in `cloudtag` and `cloudcategory`. chulapa kept them as deprecated aliases. | Use `layout: cloudtag` or `layout: cloudcategory`. Without the change, Jekyll warns and renders the page without any layout. |
-| `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. chulapa2 emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |
+| `layout: compress` | chulapa's `minimal` layout used it to minify the HTML. <span class="chulapa">chulapa2</span> emits readable HTML and drops minification. It was not documented as a public layout. | Use `layout: minimal` in a custom layout, or remove the line. Without the layout, Jekyll still renders the page. |

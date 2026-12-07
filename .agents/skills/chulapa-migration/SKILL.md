@@ -29,11 +29,11 @@ Read these references at the target chulapa2 revision. Use `main` unless the
 user names a tag or commit:
 
 - Migration guide:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/migrating-from-chulapa.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/migrating-from-chulapa.md>
 - Configuration reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/configuration.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/configuration.md>
 - Theming reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/development/theming.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/theming.md>
 
 For another revision, replace `main` in each URL with that tag or commit.
 Without web access, clone `https://github.com/dieghernan/chulapa2` at the
