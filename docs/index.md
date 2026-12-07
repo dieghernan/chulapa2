@@ -1,32 +1,55 @@
 ---
-layout: minimal
-title: <span class="chulapa">chulapa2</span>
+layout: landingpage
+title: '<span class="chulapa">chulapa2</span>'
+subtitle: Blogs, portfolios and personal sites on Bootstrap 6
+excerpt: The successor to chulapa, with 40+ skins, an Auto Themer and native light and dark modes.
+header_type: splash
+header_image: /assets/img/site/home.webp
+header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
+social_image: /assets/img/site/home-social.jpg
+social_image_alt: The Cuatro Torres skyscrapers in Madrid at dusk, above a motorway with light trails.
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
+include_on_search: true
+project_links:
+  - url: https://github.com/dieghernan/chulapa2
+    icon: bi bi-github
+    label: View source
+  - url: /skins
+    icon: bi bi-palette
+    label: Browse the skins
 ---
 
-<main class="container py-5" markdown="1">
+<p class="callout-warning" role="note" aria-label="Warning"><strong>Prototype.</strong> <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the <a href="https://github.com/dieghernan/chulapa2/issues/3">roadmap</a>.</p>
 
-# <span class="chulapa">chulapa2</span>
+<p class="fs-lg text-center my-8"><span class="chulapa">chulapa2</span> is the independent successor to <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>. It keeps the Chulapa typeface, the skins and the layouts, and rebuilds everything else on Bootstrap 6, modern CSS and vanilla JavaScript.</p>
 
-A Jekyll theme built with Bootstrap 6.
+{%- assign features = site.data.home_features %}
+<section class="my-8" aria-labelledby="features">
+  <h2 class="text-center mb-6" id="features">What you get</h2>
+  <div class="row g-6">
+    {%- for feature in features %}
+    <div class="col-12 sm:col-6 lg:col-4">
+      <article class="card h-100">
+        <div class="card-body">
+          <p class="fs-3xl fg-primary mb-3"><i class="bi {{ feature.icon }}" aria-hidden="true"></i></p>
+          <h3 class="card-title h5">{{ feature.title }}</h3>
+          <p class="card-text">{{ feature.text }}</p>
+          {%- if feature.url %}
+          <a href="{{ feature.url | relative_url }}">{{ feature.link }}</a>
+          {%- endif %}
+        </div>
+      </article>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
 
-<p class="alert theme-warning d-flex gap-3 mb-6" role="note">
-  <i class="bi bi-exclamation-triangle-fill flex-shrink-0" aria-hidden="true"></i>
-  <span><strong>Prototype.</strong> Built on the Bootstrap 6 alpha; layouts and options may change.</span>
-</p>
+<section class="my-8 text-center" aria-labelledby="coming-from-chulapa">
+  <h2 id="coming-from-chulapa">Coming from <span class="chulapa">chulapa</span>?</h2>
+  <p>Most sites only change the theme reference and the build workflow. Your content, front matter and skin settings keep working.</p>
+  <a class="btn-solid theme-primary btn-lg" href="https://github.com/dieghernan/chulapa2/blob/main/development/migrating-from-chulapa.md">Read the migration guide</a>
+</section>
 
-## About
-
-<span class="chulapa">chulapa2</span> is the independent successor to [chulapa](https://dieghernan.github.io/chulapa/).
-It keeps the Chulapa typeface and rebuilds the theme for Bootstrap 6.
-
-[Source on GitHub](https://github.com/dieghernan/chulapa2) ·
-[Roadmap](https://github.com/dieghernan/chulapa2/issues/3) ·
-[chulapa documentation](https://dieghernan.github.io/chulapa/docs)
-
-## Demos
-
-- [Content styles]({{ '/reboot' | relative_url }}): how Markdown content looks, with images, tables, quotes and code.
-- [Components]({{ '/sink' | relative_url }}): every chulapa feature rebuilt so far.
-- [Bootstrap 6 kitchen sink]({{ '/bootstrap6' | relative_url }}): Bootstrap 6 components in the theme.
-
-</main>
+<p class="text-center fs-sm fg-secondary mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
