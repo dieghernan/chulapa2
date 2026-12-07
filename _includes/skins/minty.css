@@ -1,0 +1,59 @@
+/*!
+ * Bootswatch Minty 5.3.8, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+/* Minty's #888 body measures 3.54:1 on white, and less on tinted
+   surfaces and callouts. Text takes Minty's heading gray. */
+--bs-fg-body: #5a5a5a;
+--bs-heading-font-family: Montserrat, system-ui, sans-serif;
+--bs-primary-base: #78c2ad;
+--bs-secondary-base: #f3969a;
+--bs-success-base: #56cc9d;
+--bs-info-base: #6cc3d5;
+--bs-warning-base: #ffce67;
+--bs-danger-base: #ff7851;
+/* Minty's mint measures 2.08:1 as text on white. Links take Chulapa's
+   readable outline label of the same hue. */
+--bs-link-color: #4e7e70;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, #000);
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,black' %}
+{% unless include.variant_scheme %}
+/* Role text and callout titles mixed into the gray body measured below
+   4.5:1 on tinted alerts. They mix into black instead, as in Litera. */
+--bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #000);
+--bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #000);
+--bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #000);
+--bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, #000);
+--bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #000);
+--bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, #000);
+--bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #000);
+--bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, #000);
+--bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, #000);
+--bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, #000);
+--bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, #000);
+--bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, #000);
+{% endunless %}
+
+/* Chulapa drew white navbar text on the mint at 2.08:1. The links take a
+   dark shade of the mint, and hover, active and brand turn black. */
+--chulapa-skin-nav-bg: #78c2ad;
+--chulapa-skin-nav-fg: #1e302b;
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #3c6156;
+--chulapa-footer-color: #1e302b;
+--chulapa-footer-link-color: #000;
+--chulapa-footer-link-hover-color: #1e302b;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+& :where(.chulapa-navbar, .btn, legend) {
+  font-family: var(--bs-heading-font-family);
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='primary:#4e7e70,secondary:#9e6264,success:#347a5e,info:#417580,warning:#8c7139,danger:#b25439' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

@@ -1,0 +1,51 @@
+/*!
+ * Bootswatch Yeti 5.3.8, adapted for chulapa2.
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+--bs-fg-body: #222;
+--bs-body-font-family: "Open Sans", system-ui, sans-serif;
+--bs-heading-font-family: "Open Sans", system-ui, sans-serif;
+--bs-heading-font-weight: 300;
+{% for step in (1..9) %}
+--bs-radius-{{ step }}: 0;
+{% endfor %}
+--bs-primary-base: #008cba;
+--bs-secondary-base: #ccc;
+--bs-success-base: #43ac6a;
+--bs-info-base: #5bc0de;
+--bs-warning-base: #e99002;
+--bs-danger-base: #d93b21;
+/* Yeti's blue measures 3.85:1 as text on white. Links take Chulapa's
+   readable outline label of the same hue. */
+--bs-link-color: #007ea7;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,white,black' %}
+
+/* Chulapa drew white and light blue navbar text on the blue, below
+   3.85:1. The links take a dark shade of the blue, and hover, active and
+   brand turn black. */
+--chulapa-skin-nav-bg: #008cba;
+--chulapa-skin-nav-fg: #00151c;
+--chulapa-skin-nav-hover: #000;
+--chulapa-skin-nav-active: #000;
+--chulapa-skin-nav-brand: #000;
+--chulapa-skin-nav-disabled: #00465d;
+--chulapa-footer-color: #00151c;
+--chulapa-footer-link-color: #000;
+--chulapa-footer-link-hover-color: #00151c;
+--chulapa-hero-color: #000;
+{% include skins/navbar.css %}
+
+& :where(.chulapa-navbar) {
+  font-weight: 300;
+}
+
+& :where(table, .nav, .breadcrumb, .alert, .list-group) {
+  font-size: 0.875em;
+}
+
+{% unless include.variant_scheme %}
+{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff' outlines='primary:#007ea7,secondary:#707070,success:#328150,info:#3b7d90,warning:#a36501' vars=include.vars variant_scheme=include.variant_scheme %}
+{% endunless %}

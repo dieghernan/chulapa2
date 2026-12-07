@@ -119,6 +119,42 @@
     "active/solid-danger/text": 4.28,
     "active/solid-info/text": 3.44
   },
+  "materia": {
+    "normal/solid-primary/text": 3.12,
+    "normal/solid-success/text": 2.78,
+    "hover/solid-primary/text": 3.52,
+    "hover/solid-success/text": 3.16,
+    "focus/solid-primary/text": 3.12,
+    "focus/solid-success/text": 2.78,
+    "active/solid-primary/text": 3.52,
+    "active/solid-success/text": 3.16
+  },
+  "minty": {
+    "normal/solid-primary/text": 2.08,
+    "normal/solid-secondary/text": 2.18,
+    "normal/solid-success/text": 2.0,
+    "normal/solid-warning/text": 1.47,
+    "normal/solid-danger/text": 2.61,
+    "normal/solid-info/text": 2.02,
+    "hover/solid-primary/text": 2.38,
+    "hover/solid-secondary/text": 2.52,
+    "hover/solid-success/text": 2.27,
+    "hover/solid-warning/text": 1.7,
+    "hover/solid-danger/text": 3.02,
+    "hover/solid-info/text": 2.31,
+    "focus/solid-primary/text": 2.08,
+    "focus/solid-secondary/text": 2.18,
+    "focus/solid-success/text": 2.0,
+    "focus/solid-warning/text": 1.47,
+    "focus/solid-danger/text": 2.61,
+    "focus/solid-info/text": 2.02,
+    "active/solid-primary/text": 2.38,
+    "active/solid-secondary/text": 2.52,
+    "active/solid-success/text": 2.27,
+    "active/solid-warning/text": 1.7,
+    "active/solid-danger/text": 3.02,
+    "active/solid-info/text": 2.31
+  },
   "pulse": {
     "normal/solid-success/text": 2.59,
     "normal/solid-warning/text": 2.12,
@@ -136,6 +172,24 @@
     "active/solid-warning/text": 2.43,
     "active/solid-danger/text": 4.16,
     "active/solid-info/text": 3.44
+  },
+  "slate": {
+    "normal/solid-success/text": 2.19,
+    "normal/solid-warning/text": 2.28,
+    "normal/solid-danger/text": 3.11,
+    "normal/solid-info/text": 2.09,
+    "hover/solid-success/text": 2.49,
+    "hover/solid-warning/text": 2.61,
+    "hover/solid-danger/text": 3.59,
+    "hover/solid-info/text": 2.39,
+    "focus/solid-success/text": 2.19,
+    "focus/solid-warning/text": 2.28,
+    "focus/solid-danger/text": 3.11,
+    "focus/solid-info/text": 2.09,
+    "active/solid-success/text": 2.49,
+    "active/solid-warning/text": 2.61,
+    "active/solid-danger/text": 3.59,
+    "active/solid-info/text": 2.39
   },
   "solar": {
     "normal/solid-primary/text": 3.21,
@@ -184,5 +238,19 @@
     "focus/solid-primary/text": 3.99,
     "focus/solid-info/text": 3.04,
     "active/solid-info/text": 3.39
+  },
+  "yeti": {
+    "normal/solid-success/text": 2.86,
+    "normal/solid-warning/text": 2.48,
+    "normal/solid-info/text": 2.09,
+    "hover/solid-success/text": 3.25,
+    "hover/solid-warning/text": 2.85,
+    "hover/solid-info/text": 2.39,
+    "focus/solid-success/text": 2.86,
+    "focus/solid-warning/text": 2.48,
+    "focus/solid-info/text": 2.09,
+    "active/solid-success/text": 3.25,
+    "active/solid-warning/text": 2.85,
+    "active/solid-info/text": 2.39
   }
 }

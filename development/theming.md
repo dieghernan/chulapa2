@@ -268,7 +268,8 @@ mode and white text on themed table rows. Some of those pairs are below
 ### Bootswatch and Universal
 
 `cerulean`, `cyborg`, `flatly`, `darkly`, `journal`, `litera`, `lux`,
-`pulse`, `solar` and `united` adapt Bootswatch 5.3.8, whose palettes match
+`materia`, `minty`, `pulse`, `slate`, `solar`, `united` and `yeti` adapt
+Bootswatch 5.3.8, whose palettes match
 the Bootswatch 4.6.2 build that Chulapa bundled, and `universal` adapts
 Chulapa's take on Bootstrapious' Universal. They keep the palette, corner
 radii and filled button labels of Chulapa's build and take Bootswatch 5's
@@ -289,6 +290,15 @@ down on narrow screens. Solar's body gray, base0, measures 4.75:1, so text
 takes base1, muted text keeps base0, surfaces follow base02 and role text
 mixes toward base2. Litera, Solar and Cyborg drop Bootswatch's solid table
 rows and alerts and Solar and Cyborg their button gradients.
+
+Minty's `#888` body measures 3.54:1, so text takes its heading gray, and role
+text and callout titles mix toward black. Minty, Yeti and Materia draw dark
+navbar text on their light primaries, with black hover, active and brand,
+where Chulapa drew white or light text below 4.5:1. Slate keeps its embossed
+headings and muted `#999` text, and drops its button and navbar gradients.
+Materia is simplified: it keeps the palette, Roboto, the elevated navbar and
+raised uppercase buttons, without Material's underlined inputs and ripples.
+Sketchy is not bundled.
 
 Flatly and Darkly are a named pair: dual mode picks Darkly from Flatly and
 Flatly from Darkly. The others generate their alternate variant.

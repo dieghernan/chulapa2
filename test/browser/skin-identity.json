@@ -15,15 +15,19 @@
   "listen": "#1ed760",
   "litera": "#4582ec",
   "lux": "#1a1a1a",
+  "materia": "#2196f3",
   "media": "#242424",
+  "minty": "#78c2ad",
   "navi": "#457aff",
   "pear": "#1abc9c",
   "pulse": "#593196",
+  "slate": "#3a3f44",
   "solar": "#b58900",
   "towards": "#355876",
   "twitter": "#1d9bf0",
   "twitter-dim": "#1d9bf0",
   "twitter-lights-out": "#1d9bf0",
   "united": "#e95420",
-  "universal": "#986dbd"
+  "universal": "#986dbd",
+  "yeti": "#008cba"
 }
