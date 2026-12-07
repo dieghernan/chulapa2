@@ -59,6 +59,9 @@ Visitors compare prices and stay for a second round.
 </figure>
 
 > A Markdown quote sits on the page surface, as in the original skins.
+>
+> A market guide
+> {: .blockquote-footer}
 
 <figure class="figure">
   <img class="figure-img img-fluid rounded" src="https://picsum.photos/id/289/800/500" width="800" height="500" alt="A test photograph">

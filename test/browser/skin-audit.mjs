@@ -131,11 +131,11 @@ const sinkTargets = {
   "kramdown-toc": (page) => page.locator("#markdown-toc a").first(),
   "content-link": (page) => page.locator("main article").getByRole("link", { name: "the shared tables" }),
   // Bootstrap colors these with the tertiary gray, --bs-fg-3.
-  "blockquote-footer": (page) => page.locator(".blockquote-footer"),
+  "blockquote-footer": (page) => page.locator("article figure.blockquote .blockquote-footer"),
   "figure-caption": (page) => page.locator(".figure-caption"),
   "caption": (page) => page.locator("article .chulapa-figure > figcaption"),
   "blockquote-text": (page) => page.locator("article .blockquote p"),
-  "markdown-quote-text": (page) => page.locator("article blockquote:not([class]) p"),
+  "markdown-quote-text": (page) => page.locator("article blockquote:not([class], .blockquote *) > p:not(.blockquote-footer)"),
   "table-header": (page) => page.locator("article .table thead th").first(),
   "table-striped-cell": (page) => page.locator("article .table tbody td").first(),
   // The citation block's muted lead-in, link and BibTeX disclosure.
