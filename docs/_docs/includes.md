@@ -137,9 +137,9 @@ Enter. Use it on pages such as the 404 page. It needs
 ```
 
 `snippets/datetranslate.html` writes a date with its English day and month
-names in Spanish (`es`), French (`fr`), German (`de`) or Italian (`it`).
-`lang` defaults to the site language. Other languages keep the date as
-given.
+names in the language `lang`, which defaults to the site language. The names
+come from the [interface dictionary](configuration#interface-language) of
+that language. A language without them keeps the date as given.
 
 `{% include snippets/heading-permalinks.html html=content %}` adds a
 permalink to each heading in `content`. Use it in a custom layout that does

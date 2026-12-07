@@ -1,0 +1,149 @@
+# chulapa2's interface strings in Spanish. See en.yml for how dictionaries
+# work and how a site changes them.
+
+skip_to_content: Saltar al contenido
+heading_permalink: Enlace permanente a %heading%
+author: Autoría
+table_of_contents: Índice
+comments: Comentarios
+
+navbar:
+  label: Principal
+  toggle: Mostrar u ocultar la navegación
+  close: Cerrar el menú
+  more: Más
+
+color_mode:
+  label: Modo de color
+  state: "Modo de color: %mode%"
+  light: Tema claro
+  dark: Tema oscuro
+  primary: Tema principal
+  alternate: Tema alternativo
+  system: Tema del sistema
+
+sidetoc:
+  toggle: En esta página
+  close: Cerrar el índice
+  label: Índice lateral
+
+search:
+  label: Buscar
+  close: Cerrar la búsqueda
+  results: Resultados de la búsqueda
+  see_all: Ver todos los resultados
+  powered_by: Con la tecnología de %engine%
+  algolia: Búsqueda con Algolia
+  suggested: Resultados sugeridos
+  none: No hay resultados para «%query%»
+  one: 1 resultado
+  other: "%count% resultados"
+  unavailable: La búsqueda no está disponible en este momento.
+
+breadcrumb:
+  label: Ruta de navegación
+  home: Inicio
+
+share:
+  x: Compartir en X
+  bluesky: Compartir en Bluesky
+  facebook: Compartir en Facebook
+  whatsapp: Compartir en WhatsApp
+  linkedin: Compartir en LinkedIn
+
+updated: actualizado
+updated_first_published: "Actualizado; primera publicación:"
+
+copy_code:
+  button: Copiar el código
+  copied: ¡Copiado!
+  copied_spoken: Código copiado en el portapapeles
+  failed: No se pudo copiar
+  failed_spoken: No se pudo copiar el código
+
+series:
+  part: Parte
+  index: Índice de la serie
+  position: "%part% %number% de %total%"
+  progress: "%number% de %total%"
+  progress_label: "Progreso de %series%, %position%"
+  nav: "%series%: anterior y siguiente"
+  previous: Anterior
+  next: Siguiente
+
+terms:
+  tags: Etiquetas
+  categories: Categorías
+  categories_and_tags: Categorías y etiquetas
+  back_to_tags: Volver a las etiquetas
+  back_to_categories: Volver a las categorías
+  reading_time: de lectura
+
+adjacent:
+  label: Páginas contiguas
+  previous: Anterior
+  next: Siguiente
+  previous_title: "Anterior: %title%"
+  next_title: "Siguiente: %title%"
+
+recommendations:
+  related: Artículos relacionados
+  random: Artículos al azar
+  previous_related: Artículos relacionados anteriores
+  next_related: Artículos relacionados siguientes
+  previous_random: Artículos al azar anteriores
+  next_random: Artículos al azar siguientes
+
+archive:
+  years: Años
+  back_to_years: Volver a los años
+
+footer:
+  links: Enlaces del pie de página
+  powered_by: Creado con %theme%
+  theme: el tema de Jekyll %name%
+
+feeds:
+  atom: Feed Atom
+  rss: Feed RSS
+  json: Feed JSON
+
+carousel:
+  label: Imágenes
+  slide: Imagen %number% de %total%
+  show: Mostrar la imagen %number%
+  previous: Imagen anterior
+  next: Imagen siguiente
+  pause: Pausar la presentación
+  play: Reproducir la presentación
+
+gallery:
+  open: "Abrir la imagen: %alt%"
+  open_number: Abrir la imagen %number%
+  viewer: Galería de imágenes
+  close: Cerrar
+  zoom: Ampliar
+  previous: Anterior
+  next: Siguiente
+  error: No se puede cargar la imagen.
+
+video:
+  default: Vídeo
+  from: Vídeo de %provider%
+
+spotify:
+  track: Canción de Spotify
+  album: Álbum de Spotify
+  playlist: Lista de reproducción de Spotify
+  open: Abrir %title%
+
+callouts:
+  note: Nota
+  tip: Consejo
+  important: Importante
+  warning: Advertencia
+  caution: Precaución
+
+date:
+  days: [lunes, martes, miércoles, jueves, viernes, sábado, domingo]
+  months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]

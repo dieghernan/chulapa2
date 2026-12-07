@@ -32,7 +32,7 @@
     {%- assign menu_expand = ' md:ms-auto' -%}
     {%- assign search_order = ' md:order-last' -%}
 {%- endcase %}
-<nav class="chulapa-navbar navbar{{ nav_expand }} bg-1 border-bottom" aria-label="Primary">
+<nav class="chulapa-navbar navbar{{ nav_expand }} bg-1 border-bottom" aria-label="{{ ui.navbar.label | default: ui_en.navbar.label | escape }}">
   <div class="container">
     <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="{{ brand_url | absolute_url | escape }}">
       {%- if site.navbar.brand.img %}
@@ -53,13 +53,14 @@
     </a>
     {%- endif %}
     {%- if nav_items.size > 0 or show_color_mode_selector %}
-    <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+    <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="{{ ui.navbar.toggle | default: ui_en.navbar.toggle | escape }}">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
     </button>
-    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+            data-more-label="{{ ui.navbar.more | default: ui_en.navbar.more | escape }}">
       <div class="drawer-header">
         <h2 class="drawer-title" id="primary-menu-title"><span>{{ brand_title }}</span></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.navbar.close | default: ui_en.navbar.close | escape }}"></button>
       </div>
       <div class="drawer-body">
         <ul class="navbar-nav text-start{{ menu_expand }}">
@@ -105,7 +106,7 @@
 <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
   <div class="dialog-header">
     <h2 class="dialog-title fs-md" id="chulapa-search-title">{{ search_label | escape }}</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="{{ ui.search.close | default: ui_en.search.close | escape }}"></button>
   </div>
   <div class="dialog-body">
 {% include search/local.html mode='dialog' indent='    ' %}

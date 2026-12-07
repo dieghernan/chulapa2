@@ -1,4 +1,6 @@
-{%- assign crumb_site = site.title | strip_html | strip | default: 'Home' -%}
+{%- include snippets/ui.html -%}
+{%- assign crumb_fallback = ui.breadcrumb.home | default: ui_en.breadcrumb.home -%}
+{%- assign crumb_site = site.title | strip_html | strip | default: crumb_fallback -%}
 {%- assign crumb_home = site.navbar.brand.title | strip_html | strip | default: crumb_site -%}
 {%- assign crumb_page = page.title | markdownify | strip_html | strip | default: crumb_site -%}
 {%- assign crumb_items = '' | split: ',' -%}

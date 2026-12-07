@@ -1,0 +1,149 @@
+# chulapa2's interface strings in French. See en.yml for how dictionaries
+# work and how a site changes them.
+
+skip_to_content: Aller au contenu
+heading_permalink: Lien permanent vers %heading%
+author: Auteur
+table_of_contents: Table des matières
+comments: Commentaires
+
+navbar:
+  label: Principale
+  toggle: Afficher ou masquer la navigation
+  close: Fermer le menu
+  more: Plus
+
+color_mode:
+  label: Mode de couleur
+  state: "Mode de couleur : %mode%"
+  light: Thème clair
+  dark: Thème sombre
+  primary: Thème principal
+  alternate: Thème alternatif
+  system: Thème du système
+
+sidetoc:
+  toggle: Sur cette page
+  close: Fermer la table des matières
+  label: Table des matières latérale
+
+search:
+  label: Rechercher
+  close: Fermer la recherche
+  results: Résultats de la recherche
+  see_all: Voir tous les résultats
+  powered_by: Propulsé par %engine%
+  algolia: Recherche par Algolia
+  suggested: Résultats suggérés
+  none: Aucun résultat pour « %query% »
+  one: 1 résultat
+  other: "%count% résultats"
+  unavailable: La recherche n’est pas disponible pour le moment.
+
+breadcrumb:
+  label: Fil d’Ariane
+  home: Accueil
+
+share:
+  x: Partager sur X
+  bluesky: Partager sur Bluesky
+  facebook: Partager sur Facebook
+  whatsapp: Partager sur WhatsApp
+  linkedin: Partager sur LinkedIn
+
+updated: mis à jour
+updated_first_published: "Mis à jour ; première publication :"
+
+copy_code:
+  button: Copier le code
+  copied: Copié !
+  copied_spoken: Code copié dans le presse-papiers
+  failed: Impossible de copier
+  failed_spoken: Impossible de copier le code
+
+series:
+  part: Partie
+  index: Sommaire de la série
+  position: "%part% %number% sur %total%"
+  progress: "%number% sur %total%"
+  progress_label: "Progression de %series%, %position%"
+  nav: "%series% : précédent et suivant"
+  previous: Précédent
+  next: Suivant
+
+terms:
+  tags: Étiquettes
+  categories: Catégories
+  categories_and_tags: Catégories et étiquettes
+  back_to_tags: Revenir aux étiquettes
+  back_to_categories: Revenir aux catégories
+  reading_time: de lecture
+
+adjacent:
+  label: Pages voisines
+  previous: Précédent
+  next: Suivant
+  previous_title: "Précédent : %title%"
+  next_title: "Suivant : %title%"
+
+recommendations:
+  related: Articles similaires
+  random: Articles au hasard
+  previous_related: Articles similaires précédents
+  next_related: Articles similaires suivants
+  previous_random: Articles au hasard précédents
+  next_random: Articles au hasard suivants
+
+archive:
+  years: Années
+  back_to_years: Revenir aux années
+
+footer:
+  links: Liens du pied de page
+  powered_by: Propulsé par %theme%
+  theme: le thème Jekyll %name%
+
+feeds:
+  atom: Flux Atom
+  rss: Flux RSS
+  json: Flux JSON
+
+carousel:
+  label: Images
+  slide: Image %number% sur %total%
+  show: Afficher l’image %number%
+  previous: Image précédente
+  next: Image suivante
+  pause: Mettre le diaporama en pause
+  play: Lancer le diaporama
+
+gallery:
+  open: "Ouvrir l’image : %alt%"
+  open_number: Ouvrir l’image %number%
+  viewer: Galerie d’images
+  close: Fermer
+  zoom: Zoomer
+  previous: Précédent
+  next: Suivant
+  error: Impossible de charger l’image.
+
+video:
+  default: Vidéo
+  from: Vidéo de %provider%
+
+spotify:
+  track: Titre Spotify
+  album: Album Spotify
+  playlist: Playlist Spotify
+  open: Ouvrir %title%
+
+callouts:
+  note: Remarque
+  tip: Astuce
+  important: Important
+  warning: Avertissement
+  caution: Attention
+
+date:
+  days: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
+  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]

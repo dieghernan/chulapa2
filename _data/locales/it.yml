@@ -1,0 +1,149 @@
+# chulapa2's interface strings in Italian. See en.yml for how dictionaries
+# work and how a site changes them.
+
+skip_to_content: Vai al contenuto
+heading_permalink: Link permanente a %heading%
+author: Autore
+table_of_contents: Indice
+comments: Commenti
+
+navbar:
+  label: Principale
+  toggle: Mostra o nascondi la navigazione
+  close: Chiudi il menu
+  more: Altro
+
+color_mode:
+  label: Modalità colore
+  state: "Modalità colore: %mode%"
+  light: Tema chiaro
+  dark: Tema scuro
+  primary: Tema principale
+  alternate: Tema alternativo
+  system: Tema di sistema
+
+sidetoc:
+  toggle: In questa pagina
+  close: Chiudi l’indice
+  label: Indice laterale
+
+search:
+  label: Cerca
+  close: Chiudi la ricerca
+  results: Risultati della ricerca
+  see_all: Vedi tutti i risultati
+  powered_by: Con la tecnologia di %engine%
+  algolia: Ricerca di Algolia
+  suggested: Risultati suggeriti
+  none: Nessun risultato per «%query%»
+  one: 1 risultato
+  other: "%count% risultati"
+  unavailable: La ricerca non è disponibile al momento.
+
+breadcrumb:
+  label: Percorso di navigazione
+  home: Home
+
+share:
+  x: Condividi su X
+  bluesky: Condividi su Bluesky
+  facebook: Condividi su Facebook
+  whatsapp: Condividi su WhatsApp
+  linkedin: Condividi su LinkedIn
+
+updated: aggiornato
+updated_first_published: "Aggiornato; prima pubblicazione:"
+
+copy_code:
+  button: Copia il codice
+  copied: Copiato!
+  copied_spoken: Codice copiato negli appunti
+  failed: Impossibile copiare
+  failed_spoken: Impossibile copiare il codice
+
+series:
+  part: Parte
+  index: Indice della serie
+  position: "%part% %number% di %total%"
+  progress: "%number% di %total%"
+  progress_label: "Avanzamento di %series%, %position%"
+  nav: "%series%: precedente e successivo"
+  previous: Precedente
+  next: Successivo
+
+terms:
+  tags: Tag
+  categories: Categorie
+  categories_and_tags: Categorie e tag
+  back_to_tags: Torna ai tag
+  back_to_categories: Torna alle categorie
+  reading_time: di lettura
+
+adjacent:
+  label: Pagine adiacenti
+  previous: Precedente
+  next: Successivo
+  previous_title: "Precedente: %title%"
+  next_title: "Successivo: %title%"
+
+recommendations:
+  related: Articoli correlati
+  random: Articoli casuali
+  previous_related: Articoli correlati precedenti
+  next_related: Articoli correlati successivi
+  previous_random: Articoli casuali precedenti
+  next_random: Articoli casuali successivi
+
+archive:
+  years: Anni
+  back_to_years: Torna agli anni
+
+footer:
+  links: Link del piè di pagina
+  powered_by: Realizzato con %theme%
+  theme: il tema Jekyll %name%
+
+feeds:
+  atom: Feed Atom
+  rss: Feed RSS
+  json: Feed JSON
+
+carousel:
+  label: Immagini
+  slide: Immagine %number% di %total%
+  show: Mostra l’immagine %number%
+  previous: Immagine precedente
+  next: Immagine successiva
+  pause: Metti in pausa la presentazione
+  play: Avvia la presentazione
+
+gallery:
+  open: "Apri l’immagine: %alt%"
+  open_number: Apri l’immagine %number%
+  viewer: Galleria di immagini
+  close: Chiudi
+  zoom: Ingrandisci
+  previous: Precedente
+  next: Successiva
+  error: Impossibile caricare l’immagine.
+
+video:
+  default: Video
+  from: Video da %provider%
+
+spotify:
+  track: Brano di Spotify
+  album: Album di Spotify
+  playlist: Playlist di Spotify
+  open: Apri %title%
+
+callouts:
+  note: Nota
+  tip: Suggerimento
+  important: Importante
+  warning: Avvertenza
+  caution: Attenzione
+
+date:
+  days: [lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica]
+  months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]

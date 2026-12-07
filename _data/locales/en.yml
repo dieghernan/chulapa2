@@ -1,0 +1,158 @@
+# chulapa2's interface strings in English, the fallback for every language.
+# A page uses the dictionary of its language (page.lang, else site.lang),
+# by primary subtag: es-ES reads _data/locales/es.yml. A key missing from
+# that dictionary falls back to this file.
+#
+# A site changes a string, or adds a language, with a file of the same name
+# in its own _data/locales/. Jekyll merges it key by key over the theme's,
+# so the file only needs the keys it changes.
+#
+# Words between percent signs, such as %count%, are replaced with values.
+
+skip_to_content: Skip to content
+heading_permalink: Permalink to %heading%
+author: Author
+table_of_contents: Table of contents
+comments: Comments
+
+navbar:
+  label: Primary
+  toggle: Toggle navigation
+  close: Close menu
+  more: More
+
+color_mode:
+  label: Color mode
+  state: "Color mode: %mode%"
+  light: Light theme
+  dark: Dark theme
+  primary: Primary theme
+  alternate: Alternate theme
+  system: System theme
+
+sidetoc:
+  toggle: On this page
+  close: Close the table of contents
+  label: Side table of contents
+
+search:
+  label: Search
+  close: Close search
+  results: Search results
+  see_all: See all results
+  powered_by: Powered by %engine%
+  algolia: Search by Algolia
+  suggested: Suggested results
+  none: No results for “%query%”
+  one: 1 result
+  other: "%count% results"
+  unavailable: Search is not available right now.
+
+breadcrumb:
+  label: Breadcrumb
+  home: Home
+
+share:
+  x: Share on X
+  bluesky: Share on Bluesky
+  facebook: Share on Facebook
+  whatsapp: Share on WhatsApp
+  linkedin: Share on LinkedIn
+
+updated: updated
+updated_first_published: "Updated, first published"
+
+copy_code:
+  button: Copy code to clipboard
+  copied: Copied!
+  copied_spoken: Code copied to clipboard
+  failed: Unable to copy
+  failed_spoken: Unable to copy code
+
+series:
+  part: Part
+  index: Series index
+  position: "%part% %number% of %total%"
+  progress: "%number% of %total%"
+  progress_label: "%series% progress, %position%"
+  nav: "%series% previous and next"
+  previous: Previous
+  next: Next
+
+terms:
+  tags: Tags
+  categories: Categories
+  categories_and_tags: Categories and tags
+  back_to_tags: Back to the tags
+  back_to_categories: Back to the categories
+  reading_time: reading time
+
+adjacent:
+  label: Adjacent pages
+  previous: Previous
+  next: Next
+  previous_title: "Previous: %title%"
+  next_title: "Next: %title%"
+
+recommendations:
+  related: Related articles
+  random: Random articles
+  previous_related: Previous related articles
+  next_related: Next related articles
+  previous_random: Previous random articles
+  next_random: Next random articles
+
+archive:
+  years: Years
+  back_to_years: Back to the years
+
+footer:
+  links: Footer links
+  powered_by: Powered by %theme%
+  theme: "%name% Jekyll Theme"
+
+feeds:
+  atom: Atom feed
+  rss: RSS feed
+  json: JSON Feed
+
+carousel:
+  label: Images
+  slide: Image %number% of %total%
+  show: Show image %number%
+  previous: Previous image
+  next: Next image
+  pause: Pause slideshow
+  play: Play slideshow
+
+gallery:
+  open: "Open image: %alt%"
+  open_number: Open image %number%
+  viewer: Image gallery
+  close: Close
+  zoom: Zoom
+  previous: Previous
+  next: Next
+  error: The image cannot be loaded.
+
+video:
+  default: Video
+  from: Video from %provider%
+
+spotify:
+  track: Spotify track
+  album: Spotify album
+  playlist: Spotify playlist
+  open: Open %title%
+
+callouts:
+  note: Note
+  tip: Tip
+  important: Important
+  warning: Warning
+  caution: Caution
+
+# Day and month names, Monday and January first, as written inside a date.
+date:
+  days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]

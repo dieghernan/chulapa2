@@ -21,7 +21,8 @@
 {%- unless search_provider == 'fusejs' or search_provider == 'minisearch' or search_provider == 'algolia' and search_algolia_ready -%}
   {%- assign search_provider = '' -%}
 {%- endunless -%}
-{%- assign search_label = site.search.label | default: 'Search' | strip -%}
+{%- include snippets/ui.html -%}
+{%- assign search_label = site.search.label | default: ui.search.label | default: ui_en.search.label | strip -%}
 {%- assign search_url = site.search.landing_page | default: '/search' | strip -%}
 {%- assign search_fuse_url = 'https://cdn.jsdelivr.net/npm/fuse.js@7.5.0/dist/fuse.min.mjs' -%}
 {%- assign search_fuse_integrity = 'sha384-q0aLEO7RBzlrypvGA6+2CLbdnwCONRgCmmkPYWRTu5isFkLs7tLZshJIZhY5b1Rk' -%}

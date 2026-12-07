@@ -12,6 +12,14 @@
 {%- endcomment -%}
 {%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
 {%- if gallery_images -%}
+  {%- include snippets/ui.html -%}
+  {%- assign gallery_open = ui.gallery.open | default: ui_en.gallery.open -%}
+  {%- assign gallery_open_number = ui.gallery.open_number | default: ui_en.gallery.open_number -%}
+  {%- assign carousel_text = ui.carousel -%}
+  {%- assign carousel_text_en = ui_en.carousel -%}
+  {%- assign carousel_slide = carousel_text.slide | default: carousel_text_en.slide -%}
+  {%- assign carousel_show = carousel_text.show | default: carousel_text_en.show -%}
+  {%- assign carousel_pause = carousel_text.pause | default: carousel_text_en.pause | escape -%}
   {%- assign carousel_interval = include.interval | default: 5000 -%}
   {%- assign carousel_autoplay = true -%}
   {%- if carousel_interval == 0 or carousel_interval == '0' -%}
@@ -23,13 +31,19 @@
   id="{{ carousel_id }}"
   role="region"
   aria-roledescription="carousel"
-  aria-label="{{ include.label | default: 'Images' | escape }}"
+  aria-label="{{ include.label | default: carousel_text.label | default: carousel_text_en.label | escape }}"
   data-bs-autoplay="{{ carousel_autoplay }}"
 {%- if carousel_autoplay %}
   data-bs-interval="{{ carousel_interval }}"
 {%- endif %}
 {%- if include.photoswipe == true %}
   data-photoswipe-gallery="carousel"
+  data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
+  data-viewer-close="{{ ui.gallery.close | default: ui_en.gallery.close | escape }}"
+  data-viewer-zoom="{{ ui.gallery.zoom | default: ui_en.gallery.zoom | escape }}"
+  data-viewer-previous="{{ ui.gallery.previous | default: ui_en.gallery.previous | escape }}"
+  data-viewer-next="{{ ui.gallery.next | default: ui_en.gallery.next | escape }}"
+  data-viewer-error="{{ ui.gallery.error | default: ui_en.gallery.error | escape }}"
 {%- endif %}
 >
   <div class="carousel-inner">
@@ -39,13 +53,13 @@
       class="carousel-item{% if forloop.first %} active{% endif %}"
       role="group"
       aria-roledescription="slide"
-      aria-label="Image {{ forloop.index }} of {{ forloop.length }}"
+      aria-label="{{ carousel_slide | replace: '%number%', forloop.index | replace: '%total%', forloop.length | escape }}"
     >
       {%- if include.photoswipe == true %}
       <a
         class="chulapa-photoswipe-item d-block"
         href="{{ image | absolute_url | escape }}"
-        aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
+        aria-label="{% if image_alt != '' %}{{ gallery_open | replace: '%alt%', image_alt | escape }}{% else %}{{ gallery_open_number | replace: '%number%', forloop.index | escape }}{% endif %}"
       >
         <img
           class="chulapa-carousel-img"
@@ -67,20 +81,20 @@
   </div>
   <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
     {%- if include.controls %}
-    <button class="btn-icon" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev" aria-label="Previous image"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
+    <button class="btn-icon" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev" aria-label="{{ carousel_text.previous | default: carousel_text_en.previous | escape }}"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
     {%- endif %}
     {%- if carousel_autoplay %}
-    <button class="btn-icon carousel-control-play-pause" type="button" data-bs-target="#{{ carousel_id }}" aria-label="Pause slideshow" data-bs-pause-label="Pause slideshow" data-bs-play-label="Play slideshow"><span class="carousel-icon-pause" aria-hidden="true"></span><span class="carousel-icon-play" aria-hidden="true"></span></button>
+    <button class="btn-icon carousel-control-play-pause" type="button" data-bs-target="#{{ carousel_id }}" aria-label="{{ carousel_pause }}" data-bs-pause-label="{{ carousel_pause }}" data-bs-play-label="{{ carousel_text.play | default: carousel_text_en.play | escape }}"><span class="carousel-icon-pause" aria-hidden="true"></span><span class="carousel-icon-play" aria-hidden="true"></span></button>
     {%- endif %}
     {%- if include.indicators %}
     <div class="carousel-indicators">
       {%- for image in gallery_images %}
-      <button type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide-to="{{ forloop.index0 }}" aria-label="Show image {{ forloop.index }}"{% if forloop.first %} class="active" aria-current="true"{% endif %}></button>
+      <button type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide-to="{{ forloop.index0 }}" aria-label="{{ carousel_show | replace: '%number%', forloop.index | escape }}"{% if forloop.first %} class="active" aria-current="true"{% endif %}></button>
       {%- endfor %}
     </div>
     {%- endif %}
     {%- if include.controls %}
-    <button class="btn-icon" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next" aria-label="Next image"><span class="carousel-icon-next" aria-hidden="true"></span></button>
+    <button class="btn-icon" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next" aria-label="{{ carousel_text.next | default: carousel_text_en.next | escape }}"><span class="carousel-icon-next" aria-hidden="true"></span></button>
     {%- endif %}
   </div>
 </div>

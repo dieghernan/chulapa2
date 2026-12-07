@@ -367,9 +367,12 @@ function render(box, query, results, total = results.length) {
     entry.innerHTML = `<article><h2 class="fs-lg mb-2">${title}</h2>${details}</article>`;
     return entry;
   }));
-  if (!query) status.textContent = results.length ? "Suggested results" : "";
-  else if (results.length === 0) status.textContent = `No results for “${query}”`;
-  else status.textContent = total === 1 ? "1 result" : `${total} results`;
+  // search/local.html writes the messages in the page's language.
+  const text = box.dataset;
+  if (!query) status.textContent = results.length ? text.statusSuggested || "Suggested results" : "";
+  else if (results.length === 0) status.textContent = (text.statusNone || "No results for “%query%”").replace("%query%", query);
+  else if (total === 1) status.textContent = text.statusOne || "1 result";
+  else status.textContent = (text.statusOther || "%count% results").replace("%count%", total.toLocaleString(document.documentElement.lang || undefined));
   if (all) {
     const link = all.querySelector("a");
     const target = new URL(link.href);
@@ -417,7 +420,7 @@ for (const box of boxes) {
     } catch (error) {
       if (isCurrent()) {
         if (!query) render(box, "", []);
-        else status.textContent = "Search is not available right now.";
+        else status.textContent = box.dataset.statusUnavailable || "Search is not available right now.";
       }
       console.error(error);
     }

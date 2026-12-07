@@ -1,6 +1,7 @@
+{%- include snippets/ui.html -%}
 <div class="container text-center">
         {%- if site.footer.links.size > 0 %}
-        <nav aria-label="Footer links">
+        <nav aria-label="{{ ui.footer.links | default: ui_en.footer.links | escape }}">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-3 mb-2">
             {%- for link in site.footer.links %}
             {%- assign target = link.url | strip %}
@@ -30,6 +31,8 @@
         </p>
         <!-- Theme attribution -->
         <p class="chulapa-footer-brand mb-0">
-          Powered by <a href="https://dieghernan.github.io/chulapa2/"><span class="chulapa">chulapa2</span> Jekyll Theme</a>
+          {%- assign footer_theme = ui.footer.theme | default: ui_en.footer.theme | escape | replace: '%name%', '<span class="chulapa">chulapa2</span>' %}
+          {%- capture footer_theme_link %}<a href="https://dieghernan.github.io/chulapa2/">{{ footer_theme }}</a>{% endcapture %}
+          {{ ui.footer.powered_by | default: ui_en.footer.powered_by | escape | replace: '%theme%', footer_theme_link }}
         </p>
       </div>{%- comment -%} The caller indents the first line and ends the last one. {%- endcomment -%}

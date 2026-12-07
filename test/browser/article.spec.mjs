@@ -68,17 +68,34 @@ for (const width of [390, 1280]) {
 test("translates the date and uses the configured site author", async ({ baseURL, page }) => {
   await page.goto("test/article/es/");
   await expect(page.locator("time")).toHaveText("14 ago 2026");
-  const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+  const crumbs = page.getByRole("navigation", { name: "Ruta de navegación" });
   await expect(crumbs.getByRole("link")).toHaveText(["chulapa2", "Un artículo en español"]);
-  const author = page.getByRole("complementary", { name: "Author" });
+  const author = page.getByRole("complementary", { name: "Autoría" });
   await expect(author.getByRole("link", { name: "Fixture Author" }))
     .toHaveAttribute("href", new URL("test/article/", baseURL).toString());
-  await expect(page.getByRole("link", { name: /^Share on/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^Compartir en/ })).toHaveCount(0);
+});
+
+test("writes the theme's interface text in the page language", async ({ page }) => {
+  await page.goto("test/article/es/");
+  await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeAttached();
+  await expect(page.getByRole("navigation", { name: "Principal" })).toBeAttached();
+  await expect(page.getByRole("list", { name: "Etiquetas" }).getByRole("listitem")).toHaveText(["madrid"]);
+  await expect(page.getByRole("heading", { name: "Código" }).getByRole("link"))
+    .toHaveAttribute("title", "Enlace permanente a Código");
+  const note = page.locator(".callout-note");
+  expect(await note.evaluate((element) => getComputedStyle(element, "::before").content)).toContain("Nota");
+  await expect(page.locator('link[type="application/atom+xml"]')).toHaveAttribute("title", "Feed Atom");
+
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copiar el código" }).click();
+  await expect(page.getByRole("tooltip")).toHaveText("¡Copiado!");
+  await expect(page.getByText("Código copiado en el portapapeles")).toBeAttached();
 });
 
 test("uses GitHub owner profile and avatar when site author leaves them unset", async ({ page }) => {
   await page.goto("test/author-github-fallback/test/article/es/");
-  const author = page.getByRole("complementary", { name: "Author" });
+  const author = page.getByRole("complementary", { name: "Autoría" });
   await expect(author.getByRole("link", { name: "Fixture Author" }))
     .toHaveAttribute("href", "https://github.com/fixture-owner");
   await expect(author.locator("img"))

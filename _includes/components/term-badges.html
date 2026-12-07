@@ -5,7 +5,7 @@
 {%- if include.terms.size > 0 -%}
 <div class="d-flex align-items-baseline gap-2">
             <i class="bi {{ include.icon }} small" aria-hidden="true"></i>
-            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="{{ include.label }}">
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" data-chulapa-terms="{{ include.field }}" aria-label="{{ include.label | escape }}">
               {%- for term in include.terms %}
               {%- include snippets/cloud-fragment.html label=term field=include.field %}
               {%- if term_cloud != empty %}

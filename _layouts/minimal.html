@@ -1,4 +1,4 @@
-{%- include snippets/page-language.html -%}
+{%- include snippets/ui.html -%}
 {%- include snippets/theme-options.html -%}
 {%- comment -%} Keep an authored main landmark and its ID as the skip target. {%- endcomment -%}
 {%- assign main_parts = content | split: '<main' -%}
@@ -24,7 +24,7 @@
 <html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   {% include head.html %}
   <body class="d-flex flex-column min-vh-100">
-    <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">Skip to content</a>
+    <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">{{ ui.skip_to_content | default: ui_en.skip_to_content }}</a>
     <header class="sticky-top" id="site-header">
 {%- capture site_navbar -%}{% include navbar.html %}{%- endcapture %}
 {% include snippets/indent-markup.html html=site_navbar prefix='      ' %}

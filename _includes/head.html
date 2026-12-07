@@ -38,9 +38,10 @@
     {%- include snippets/citation-scholar.html %}
     {%- endif %}
     {%- include snippets/head-metadata.html %}
-    <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="Atom feed">
-    <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="RSS feed">
-    <link rel="alternate" type="application/feed+json" href="{{ '/feed.json' | absolute_url | escape }}" title="JSON Feed">
+    {%- include snippets/ui.html %}
+    <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="{{ ui.feeds.atom | default: ui_en.feeds.atom | escape }}">
+    <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="{{ ui.feeds.rss | default: ui_en.feeds.rss | escape }}">
+    <link rel="alternate" type="application/feed+json" href="{{ '/feed.json' | absolute_url | escape }}" title="{{ ui.feeds.json | default: ui_en.feeds.json | escape }}">
     {%- if metadata_page_path == '/' %}
       {%- assign profile_links = site.author.links | map: 'url' | push: site.author.url | compact | uniq %}
       {%- for profile in profile_links %}

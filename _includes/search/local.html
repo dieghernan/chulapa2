@@ -41,6 +41,11 @@
 {%- endif -%}
 {%- capture search_markup -%}
 <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="{{ search_provider }}" data-mode="{{ search_mode }}"
+     data-status-suggested="{{ ui.search.suggested | default: ui_en.search.suggested | escape }}"
+     data-status-none="{{ ui.search.none | default: ui_en.search.none | escape }}"
+     data-status-one="{{ ui.search.one | default: ui_en.search.one | escape }}"
+     data-status-other="{{ ui.search.other | default: ui_en.search.other | escape }}"
+     data-status-unavailable="{{ ui.search.unavailable | default: ui_en.search.unavailable | escape }}"
      {% if search_provider == 'algolia' -%}
      data-index="{{ search_algolia_index | escape }}" data-app="{{ search_algolia_app | escape }}"
      data-search-key="{{ search_algolia_key | escape }}" data-site-root="{{ '/' | absolute_url | escape }}"{% else -%}
@@ -53,19 +58,21 @@
            autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
   </form>
   <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
-  <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
+  <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="{{ ui.search.results | default: ui_en.search.results | escape }}"></ol>
   {%- if search_mode != 'page' %}
-  <p class="chulapa-search-all mb-0" hidden><a href="{{ search_url | relative_url | escape }}">See all results</a></p>
+  <p class="chulapa-search-all mb-0" hidden><a href="{{ search_url | relative_url | escape }}">{{ ui.search.see_all | default: ui_en.search.see_all | escape }}</a></p>
   {%- endif %}
   {%- unless site.search.show_attrib == false %}
   {%- if search_provider == 'algolia' %}
   {%- unless site.search.algolia_logo == false %}
   <p class="chulapa-search-attribution text-end mb-0">
-    <a href="https://www.algolia.com/?utm_source=instantsearch.js&amp;utm_medium=website&amp;utm_campaign=poweredby" aria-label="Search by Algolia">{% include search/algolia-logo.svg %}</a>
+    <a href="https://www.algolia.com/?utm_source=instantsearch.js&amp;utm_medium=website&amp;utm_campaign=poweredby" aria-label="{{ ui.search.algolia | default: ui_en.search.algolia | escape }}">{% include search/algolia-logo.svg %}</a>
   </p>
   {%- endunless %}
   {%- else %}
-  <p class="chulapa-search-attribution small fg-2 text-end mb-0">Powered by <a href="{{ search_engine_url }}">{{ search_engine_name }}</a></p>
+  {%- capture search_engine_link %}<a href="{{ search_engine_url }}">{{ search_engine_name }}</a>{% endcapture %}
+  {%- assign search_powered_by = ui.search.powered_by | default: ui_en.search.powered_by | escape | replace: '%engine%', search_engine_link %}
+  <p class="chulapa-search-attribution small fg-2 text-end mb-0">{{ search_powered_by }}</p>
   {%- endif %}
   {%- endunless %}
 </div>

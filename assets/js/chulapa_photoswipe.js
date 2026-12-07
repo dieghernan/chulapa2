@@ -136,9 +136,16 @@ function initializePhotoSwipe(root = document) {
         Object.assign(dataSource[index], dimensions, { pendingDimensions: false });
 
         const reduced = view.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        // The gallery carries the viewer's labels in the page's language.
+        const text = gallery.dataset;
         const viewer = new PhotoSwipe({
           dataSource,
           index,
+          closeTitle: text.viewerClose || "Close",
+          zoomTitle: text.viewerZoom || "Zoom",
+          arrowPrevTitle: text.viewerPrevious || "Previous",
+          arrowNextTitle: text.viewerNext || "Next",
+          errorMsg: text.viewerError || "The image cannot be loaded.",
           returnFocus: false,
           showHideAnimationType: reduced ? "none" : "zoom",
           zoomAnimationDuration: reduced ? 0 : 333,
@@ -179,7 +186,7 @@ function initializePhotoSwipe(root = document) {
 
         viewer.init();
         viewer.element.setAttribute("aria-modal", "true");
-        viewer.element.setAttribute("aria-label", "Image gallery");
+        viewer.element.setAttribute("aria-label", text.viewerLabel || "Image gallery");
       } catch (error) {
         release();
         console.warn("Unable to open PhotoSwipe; opening the original image", error);

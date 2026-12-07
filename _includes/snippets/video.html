@@ -72,12 +72,15 @@
   <meta itemprop="duration" content="{{ video_duration | escape }}">
   {%- endunless %}
   {%- if include.fileurl %}
-    {%- assign video_name = include.name | strip | default: 'Video' %}
+    {%- include snippets/ui.html %}
+    {%- assign video_default_name = ui.video.default | default: ui_en.video.default %}
+    {%- assign video_name = include.name | strip | default: video_default_name %}
   <video class="d-block w-100 ratio-16x9 rounded-5" itemprop="contentUrl" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
     <a href="{{ video_url | escape }}">{{ video_name | escape }}</a>
   </video>
   {%- else %}
-    {%- assign video_default_name = 'Video from ' | append: video_provider %}
+    {%- include snippets/ui.html %}
+    {%- assign video_default_name = ui.video.from | default: ui_en.video.from | replace: '%provider%', video_provider %}
     {%- assign video_name = include.name | strip | default: video_default_name %}
   <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>

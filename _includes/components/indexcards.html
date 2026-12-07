@@ -12,6 +12,8 @@
 {%- endcomment -%}
 {%- assign card_docs = include.cacheddocs -%}
 {%- assign card_limit = include.cachedlimit | default: card_docs.size -%}
+{%- include snippets/ui.html -%}
+{%- assign card_updated_label = ui.updated_first_published | default: ui_en.updated_first_published | escape -%}
 {%- if card_docs.size > 0 -%}
 <ul class="list-unstyled d-flex flex-column gap-3 chulapa-indexcards">
   {%- for post in card_docs limit: card_limit %}
@@ -44,12 +46,12 @@
       <div class="card-footer bg-transparent border-0 pt-0">
         {%- if card_dated %}
         <p class="small fst-italic text-end mb-2">
-          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">Updated, first published </span>{% endif -%}
+          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">{{ card_updated_label }} </span>{% endif -%}
           <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time>
         </p>
         {%- endif %}
         {%- if post.categories.size > 0 or post.tags.size > 0 %}
-        <ul class="list-unstyled d-flex flex-wrap gap-1 mb-0" aria-label="Categories and tags">
+        <ul class="list-unstyled d-flex flex-wrap gap-1 mb-0" aria-label="{{ ui.terms.categories_and_tags | default: ui_en.terms.categories_and_tags | escape }}">
           {%- for category in post.categories %}
           {%- include snippets/cloud-fragment.html label=category field='categories' %}
           <li>{% if post.cloudcategory_url %}<a class="badge theme-secondary p-category" href="{{ cloud_fragment_id | url_encode | prepend: '#' | prepend: post.cloudcategory_url | absolute_url | uri_escape | escape }}">{{ category | escape }}</a>{% else %}<span class="badge theme-secondary p-category">{{ category | escape }}</span>{% endif %}</li>

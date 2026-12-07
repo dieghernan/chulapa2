@@ -369,6 +369,18 @@ test("runs a standalone include without site-wide search", async ({ page }) => {
   await expect(box.getByRole("link", { name: "Tapas from the custom index" })).toBeVisible();
 });
 
+test("writes the search messages in the page language", async ({ page }) => {
+  await page.goto("test/search-es/");
+  const box = page.locator("main [data-chulapa-search]");
+  await expect(box.getByText("Con la tecnología de Fuse.js")).toBeVisible();
+  const input = box.getByRole("searchbox", { name: "Buscar" });
+  await input.fill("tapas");
+  await expect(box.getByRole("status")).toHaveText("1 resultado");
+  await expect(box.getByRole("list", { name: "Resultados de la búsqueda" })).toBeVisible();
+  await input.fill("qwxz");
+  await expect(box.getByRole("status")).toHaveText("No hay resultados para «qwxz»");
+});
+
 test("opens the search page without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
