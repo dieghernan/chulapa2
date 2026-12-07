@@ -182,6 +182,14 @@ test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) =
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
 
+test("keeps the space after the wordmark in the breadcrumb", async ({ page }) => {
+  await page.goto("test/breadcrumb/wordmark/");
+  const current = page.getByRole("navigation", { name: "Breadcrumb" }).locator('[aria-current="page"] a');
+  await expect(current.locator(".chulapa")).toHaveText("chulapa2");
+  // Bootstrap 6's flex link would drop the space before "components".
+  expect(await current.evaluate((link) => link.innerText)).toMatch(/^chulapa2 components sink$/i);
+});
+
 const longEntry = "From the city centre by metro, bus, commuter train or a long walk along the river";
 const tocEntries = ["Opening hours", "Weekdays", "Weekends", "Food stalls", "Tapas", "Getting there", longEntry];
 
