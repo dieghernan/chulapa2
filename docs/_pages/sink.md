@@ -20,6 +20,72 @@ series:
     order: 1
 ---
 
+
+{%- assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "skin" %}
+{%- assign all_skins = "none" -%}
+{%- for doc in catalog_skins %}
+  {%- assign all_skins = all_skins | append: "," | append: doc.skin -%}
+{% endfor %}
+{%- assign all_skins = all_skins | split: ',' %}
+{%- assign current_skin = site.chulapa-skin.skin | default: "none" %}
+{%- assign current_skin_label = site.chulapa-skin.skin | default: "" %}
+
+Pick a skin to preview it on the page below. The selector changes only
+this page. To use a skin on your site, copy the setting it shows into
+`_config.yml`, as [Theming and skins]({{ "./docs/theming#skin-settings" | relative_url }})
+explains.
+
+<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
+  <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <label for="skin-palette" class="col-form-label-sm">Skin preview</label>
+      </div>
+      <div class="col-auto flex-fill">
+        <select class="form-control form-control-sm" id="skin-palette">
+          {%- for skin in all_skins %}
+          <option value="{{ skin }}"{% if skin == current_skin %} selected{% endif %}>{{ skin }}</option>
+          {%- endfor %}
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+<output form="skin-preview" for="skin-palette" class="d-block">
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
+  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name">{{ current_skin_label }}</span></code></pre></div></div>
+</output>
+
+If no value is provided, <span class="chulapa">chulapa2</span> uses the 
+[Bootstrap 6 color system](https://getbootstrap.com/docs/6.0/customize/color/),
+than can be further customized with `autothemer` and `vars`.
+
+{% include catalog/picker-style.html %}
+<link rel="stylesheet" id="skin-palette-css" disabled>
+<script>
+  (() => {
+    const select = document.getElementById("skin-palette");
+    const stylesheet = document.getElementById("skin-palette-css");
+    const name = document.getElementById("skin-palette-name");
+    const base = "{{ '/assets/css/skins/' | relative_url }}";
+    select.addEventListener("change", () => {
+      const palette = select.value;
+      if (palette === "none") {
+        stylesheet.disabled = true;
+        name.textContent = '';
+        return;
+      }
+      name.textContent = palette;
+      stylesheet.href = `${base}${palette}.css`;
+      stylesheet.disabled = false;
+    });
+  })();
+</script>
+
+
+
 This page renders each element that Markdown and the theme's includes
 produce, in the current skin. Switch the color mode in the navbar to check
 both. The [rich content guide]({{ '/docs/rich-content' | relative_url }}) explains how to add them.
@@ -243,3 +309,8 @@ Leaflet's square corners.
 </script>
 
 <small>Street photo by [@katerinatomislav](https://unsplash.com/@katerinatomislav) on [Unsplash](https://unsplash.com/photos/uBy-FkvMP8c).</small>
+
+## Kramdown ToC
+
+* TOC
+{:toc}
