@@ -72,6 +72,10 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await expect(results.locator("p")).toHaveText(/…$/);
   await expect(results.locator("p a")).toHaveCount(0);
   await expect(results.locator("img")).toHaveAttribute("src", /\/test\/search-algolia\/assets\/img\/kitchen-sink\/harbor\.webp$/);
+  // Fixed dimensions and async decoding for the thumbnail (#203).
+  for (const [name, value] of [["width", "120"], ["height", "80"], ["loading", "lazy"], ["decoding", "async"]]) {
+    await expect(results.locator("img")).toHaveAttribute(name, value);
+  }
   await expect(results).not.toContainText("unexpected()");
   expect(searchRequests[2]).toMatchObject({ query: "tapas", hitsPerPage: 50 });
 
