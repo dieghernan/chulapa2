@@ -5,18 +5,19 @@ permalink: /subscribe/
 sitemap: false
 include_on_search: false
 ---
+{%- include snippets/ui.html %}
 <main class="container py-5">
-  <h1>Subscribe</h1>
-  <p>Add a feed URL to your feed reader to follow new posts.</p>
+  <h1>{{ ui.feeds.subscribe | default: ui_en.feeds.subscribe | escape }}</h1>
+  <p>{{ ui.feeds.subscribe_intro | default: ui_en.feeds.subscribe_intro | escape }}</p>
   <ul class="list-unstyled d-flex flex-wrap gap-2 mb-4">
-    <li><a class="btn-solid theme-primary" href="{{ '/atom.xml' | relative_url | escape }}">Atom feed</a></li>
-    <li><a class="btn-outline theme-primary" href="{{ '/rss.xml' | relative_url | escape }}">RSS feed</a></li>
-    <li><a class="btn-outline theme-primary" href="{{ '/feed.json' | relative_url | escape }}">JSON Feed</a></li>
+    <li><a class="btn-solid theme-primary" href="{{ '/atom.xml' | relative_url | escape }}">{{ ui.feeds.atom | default: ui_en.feeds.atom | escape }}</a></li>
+    <li><a class="btn-outline theme-primary" href="{{ '/rss.xml' | relative_url | escape }}">{{ ui.feeds.rss | default: ui_en.feeds.rss | escape }}</a></li>
+    <li><a class="btn-outline theme-primary" href="{{ '/feed.json' | relative_url | escape }}">{{ ui.feeds.json | default: ui_en.feeds.json | escape }}</a></li>
   </ul>
-  <h2>Recent entries</h2>
+  <h2>{{ ui.feeds.recent | default: ui_en.feeds.recent | escape }}</h2>
   {%- include snippets/feed-entries.html %}
   {%- if alldocs.size == 0 %}
-  <p>No entries yet.</p>
+  <p>{{ ui.feeds.empty | default: ui_en.feeds.empty | escape }}</p>
   {%- else %}
   <ul class="list-unstyled">
     {%- for entry in alldocs limit: 20 %}

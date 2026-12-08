@@ -392,6 +392,23 @@ set `author.x_handle` explicitly in the page front matter or on the site author
 in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
 the site account (`twitter:site`).
 
+`title_separator` still joins the parts of the browser title, but its
+default is now `·` instead of `|`. Set `title_separator: "|"` to keep
+<span class="chulapa">chulapa</span>'s titles. On the home page the title adds the page's
+`subtitle`, or else the site's, after the page's own `title` when it has
+one; <span class="chulapa">chulapa</span> always used the site's title and subtitle there.
+
+A page without `description` takes its excerpt, then its subtitle. The home
+page takes the site `description` before its excerpt. <span class="chulapa">chulapa</span> put the
+subtitle before the excerpt and fell back to the first paragraph of the
+content; set `description` where the excerpt does not fit.
+
+<span class="chulapa">chulapa2</span> no longer writes `<meta name="author">`, `copyright` or
+`thumbnail`, nor a default `robots` tag or `twitter:description`. The JSON-LD
+graph, `article:author` and the author's `h-card` identify the author, the
+footer shows the copyright, `og:image` names the sharing image, and X reads
+`og:description`. Pages without `robots` remain indexable.
+
 Use `author.name` for a page author. If your front matter used a plain
 `author: "Name"` value, move it to `author.name` for the whole page or to
 `citation.author` for the citation widget and Google Scholar.
@@ -422,6 +439,10 @@ their series with `isPartOf`. A copy of the <span class="chulapa">chulapa</span>
 emits `"@id": null`. Rebuild it from the series nodes in the head, which use
 the same `#series-<id>` identifiers. To build the identifier in the hook,
 use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor`.
+
+The article header keeps its Microformats2 classes, such as `p-name`,
+`p-summary` and `dt-published`, but the breadcrumb drops its Schema.org
+microdata. The `BreadcrumbList` in the JSON-LD graph replaces it.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -695,8 +716,6 @@ classes, or use Bootstrap Icons.
 
 ## Not available yet
 
-- Microformats2 and Schema.org markup in the article header, which the
-  metadata audit will decide.
 - A RubyGems package of <span class="chulapa">chulapa2</span>.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).

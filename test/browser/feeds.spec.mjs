@@ -71,6 +71,8 @@ test("advertises all three feeds and links to them from the subscription page", 
   await page.goto(preview + "subscribe/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1, name: "Subscribe" })).toBeVisible();
+  await expect(main.getByRole("heading", { level: 2, name: "Recent entries" })).toBeVisible();
+  for (const name of ["Atom feed", "RSS feed", "JSON Feed"]) await expect(main.getByRole("link", { name, exact: true })).toBeVisible();
   await expect(main.getByRole("heading", { level: 3 })).toHaveText([
     "A map of the market stalls", "Tapas near the markets",
   ]);

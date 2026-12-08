@@ -115,6 +115,10 @@ feeds:
   json: JSON-Feed
   guest_author: Gastautor
   unknown_author: Unbekannter Autor
+  subscribe: "Abonnieren"
+  subscribe_intro: "Füge eine Feed-URL zu deinem Feedreader hinzu, um neuen Beiträgen zu folgen."
+  recent: "Neueste Einträge"
+  empty: "Noch keine Einträge."
 
 carousel:
   label: Bilder

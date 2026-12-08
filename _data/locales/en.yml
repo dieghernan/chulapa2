@@ -123,6 +123,10 @@ feeds:
   json: JSON Feed
   guest_author: Guest author
   unknown_author: Unknown author
+  subscribe: "Subscribe"
+  subscribe_intro: "Add a feed URL to your feed reader to follow new posts."
+  recent: "Recent entries"
+  empty: "No entries yet."
 
 carousel:
   label: Images

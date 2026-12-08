@@ -2,6 +2,8 @@
 # chulapa-* variable names (#59). The light appearance pairs a skin with a
 # named primary color, as chulapa-jekyll-gem does; the dark appearance has
 # no skin, so its navbar sits on the primary color as it did in chulapa.
+# chulapa's documented title separator.
+title_separator: "|"
 chulapa-skin:
   skin: academia
   autothemer: true

@@ -115,6 +115,10 @@ feeds:
   json: Flux JSON
   guest_author: Auteur invité
   unknown_author: Auteur inconnu
+  subscribe: "S’abonner"
+  subscribe_intro: "Ajoutez l’URL d’un flux à votre lecteur de flux pour suivre les nouvelles publications."
+  recent: "Entrées récentes"
+  empty: "Aucune entrée pour le moment."
 
 carousel:
   label: Images

@@ -125,3 +125,10 @@ test("picks readable navbar text on mid-tone legacy backgrounds", async ({ page 
     expect((await readContrast(sample)).text, `${background} fallback`).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+test("joins browser titles with chulapa's title_separator", async ({ page }) => {
+  await page.goto("test/legacy-vars/");
+  await expect(page).toHaveTitle("chulapa2 | A theme for Jekyll");
+  await page.goto("test/legacy-vars/subscribe/");
+  await expect(page).toHaveTitle("Subscribe | chulapa2");
+});
