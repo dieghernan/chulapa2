@@ -269,10 +269,33 @@
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started" aria-label="Get started">Get started<a href="#get-started" class="chulapa-heading-anchor" title="Permalink to Get started"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Get started</span></a></h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
-  <div class="d-flex flex-wrap justify-content-center gap-3">
-    <a class="btn-solid theme-primary btn-lg" href="/chulapa2/docs/create-a-site">Create a site</a>
-    <a class="btn-outline theme-primary btn-lg" href="/chulapa2/docs">Read the docs</a>
+  <div class="d-flex justify-content-center flex-column sm:flex-row sm:align-items-stretch my-6 sm:my-4 gap-4">
+    <a class="btn-solid theme-primary btn-lg col sm:col-auto align-self-center " href="/chulapa2/docs/create-a-site"><i class="bi bi-window-plus" aria-hidden="true"></i> Create a site</a>
+    <a class="btn-outline theme-primary btn-lg col sm:col-auto align-self-center " href="/chulapa2/docs"><i class="bi bi-book" aria-hidden="true"></i> Read the docs</a>
+    <div class="btn-group col sm:col-auto align-self-center ">
+      <button type="button" class="btn-solid theme-accent theme-subtle" data-bs-toggle="menu" aria-expanded="false">
+        <i class="bi bi-rocket-takeoff" aria-hidden="true"></i> AI &amp; Agents <span class="bi bi-chevron-expand" aria-hidden="true"></span><span class="visually-hidden">Toggle menu</span>
+      </button>
+      <div class="menu" style="--bs-menu-min-width: 240px;">
+        <a class="menu-item d-block" href="/chulapa2/docs/ai-tools">
+          <span class="chulapa">chulapa2</span> &amp; AI tools
+        </a>
+        <hr class="menu-divider" />
+        <a class="menu-item" href="https://chatgpt.com/?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
+          Ask ChatGPT <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+        </a>
+        <a class="menu-item" href="https://claude.ai/new?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
+          Ask Claude <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+        </a>
+        <hr class="menu-divider" />
+        <a class="menu-item" href="https://dieghernan.github.io/chulapa2/llms.txt" target="_blank" rel="noopener noreferrer">
+          View llms.txt
+          <i class="bi bi-file-earmark-text ms-auto" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
   </div>
+  
   <p class="fs-sm fg-secondary mt-5">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>? <a href="/chulapa2/docs/migrating-from-chulapa">Migrate your site</a>.</p>
 </section>
 
