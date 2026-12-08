@@ -86,7 +86,8 @@
           <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
@@ -108,7 +109,8 @@
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode">
+                          aria-label="Color mode"
+                          data-state-label="Color mode: %mode%">
                     <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
@@ -136,6 +138,11 @@
         </div>
         <div class="dialog-body">
           <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
                data-index="/chulapa2/assets/search.json"
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">

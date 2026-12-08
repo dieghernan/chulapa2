@@ -105,7 +105,8 @@
           <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
@@ -127,7 +128,8 @@
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode">
+                          aria-label="Color mode"
+                          data-state-label="Color mode: %mode%">
                     <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
@@ -155,6 +157,11 @@
         </div>
         <div class="dialog-body">
           <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
                data-index="/chulapa2/assets/search.json"
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">
@@ -190,7 +197,7 @@
       <div class="container">
         <div class="row my-1 small">
           <div class="col lg:col-8 lg:offset-2">
-            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+            <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/docs">Docs</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
@@ -270,7 +277,7 @@ in <a href="theming">Theming and skins</a>, and metadata in
     <tr>
       <td><code class="language-plaintext highlighter-rouge">lang</code></td>
       <td><code class="language-plaintext highlighter-rouge">en-US</code></td>
-      <td>Site language for <code class="language-plaintext highlighter-rouge">&lt;html lang&gt;</code>, the feeds and translated dates.</td>
+      <td>Site language for <code class="language-plaintext highlighter-rouge">&lt;html lang&gt;</code>, the feeds, the <a href="#interface-language">interface strings</a> and translated dates.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">author</code></td>
@@ -386,12 +393,12 @@ pagination markup in a <code class="language-plaintext highlighter-rouge">&lt;na
     <tr>
       <td><code class="language-plaintext highlighter-rouge">series.&lt;id&gt;.part_label</code></td>
       <td><code class="language-plaintext highlighter-rouge">Part</code></td>
-      <td>Counter prefix, as in “Part 2 of 4”.</td>
+      <td>Counter prefix, as in “Part 2 of 4”. Defaults to the <a href="#interface-language">interface language</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">series.&lt;id&gt;.index_label</code></td>
       <td><code class="language-plaintext highlighter-rouge">Series index</code></td>
-      <td>Label of the collapsed index.</td>
+      <td>Label of the collapsed index. Defaults to the interface language.</td>
     </tr>
   </tbody>
 </table></div>
@@ -666,6 +673,34 @@ Pages does.</p>
 chooses its light or dark scheme from the site’s colors when the widget
 loads.</p>
 
+<h2 id="interface-language" aria-label="Interface language">Interface language<a href="#interface-language" class="chulapa-heading-anchor" title="Permalink to Interface language"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Interface language</span></a></h2>
+
+<p>The text the theme adds to pages, such as “Skip to content”, button labels,
+search messages, callout titles and day and month names, follows the page
+language: <code class="language-plaintext highlighter-rouge">lang</code> in the front matter, else <code class="language-plaintext highlighter-rouge">lang</code> here. The theme reads it
+from a dictionary per language in <code class="language-plaintext highlighter-rouge">_data/locales/</code>, chosen by the first part
+of the language tag, so <code class="language-plaintext highlighter-rouge">es-ES</code> uses <code class="language-plaintext highlighter-rouge">es.yml</code>. It ships English (<code class="language-plaintext highlighter-rouge">en</code>),
+Spanish (<code class="language-plaintext highlighter-rouge">es</code>), French (<code class="language-plaintext highlighter-rouge">fr</code>), German (<code class="language-plaintext highlighter-rouge">de</code>) and Italian (<code class="language-plaintext highlighter-rouge">it</code>). Other
+languages show the English text.</p>
+
+<p>To change a string or add a language, create the dictionary with the same
+name in your site’s <code class="language-plaintext highlighter-rouge">_data/locales/</code> folder. Jekyll merges it key by key over
+the theme’s, so it only needs the keys you change. A key the dictionary
+leaves out falls back to English.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># _data/locales/en.yml</span>
+<span class="na">skip_to_content</span><span class="pi">:</span> <span class="s">Jump to the article</span>
+<span class="na">search</span><span class="pi">:</span>
+  <span class="na">none</span><span class="pi">:</span> <span class="s">Nothing matches “%query%”</span>
+</code></pre></div></div>
+
+<p>Words between percent signs, such as <code class="language-plaintext highlighter-rouge">%query%</code>, are replaced with values.
+Day and month names, under <code class="language-plaintext highlighter-rouge">date</code>, need all seven days, Monday first, and
+all twelve months; otherwise dates stay in English.
+The theme’s
+<a href="https://github.com/dieghernan/chulapa2/blob/main/_data/locales/en.yml"><code class="language-plaintext highlighter-rouge">en.yml</code></a>
+lists every key and placeholder.</p>
+
 <h2 id="custom-files" aria-label="Custom files">Custom files<a href="#custom-files" class="chulapa-heading-anchor" title="Permalink to Custom files"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Custom files</span></a></h2>
 
 <p>Add these files to extend every page. They need no configuration.</p>
@@ -736,7 +771,7 @@ for each one unless you set <code class="language-plaintext highlighter-rouge">s
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li></ul></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li></ul></li><li class="nav-item d-block"><a href="#interface-language" class="nav-link">Interface language</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
                 </nav>
               </div>
             </dialog>
@@ -761,6 +796,11 @@ for each one unless you set <code class="language-plaintext highlighter-rouge">s
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
-    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copy code to clipboard"
+            data-copied="Copied!"
+            data-copied-spoken="Code copied to clipboard"
+            data-failed="Unable to copy"
+            data-failed-spoken="Unable to copy code"></script>
   </body>
 </html>

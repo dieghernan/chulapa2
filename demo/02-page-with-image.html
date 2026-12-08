@@ -95,7 +95,8 @@
           <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
@@ -117,7 +118,8 @@
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode">
+                          aria-label="Color mode"
+                          data-state-label="Color mode: %mode%">
                     <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
@@ -145,6 +147,11 @@
         </div>
         <div class="dialog-body">
           <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
                data-index="/chulapa2/assets/search.json"
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">
@@ -184,7 +191,7 @@
       <div class="container">
         <div class="row my-1 small">
           <div class="col lg:col-5 lg:offset-2">
-            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+            <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/demo">Demos</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
@@ -251,13 +258,13 @@ previous and next documents of the collection.</p>
             <div class="d-flex flex-column gap-2">
               <div class="d-flex align-items-baseline gap-2">
             <i class="bi bi-folder2-open small" aria-hidden="true"></i>
-            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Categories">
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" data-chulapa-terms="categories" aria-label="Categories">
               <li><a class="badge theme-secondary p-category" href="https://dieghernan.github.io/chulapa2/demo/categories#layouts" rel="tag">layouts</a></li>
             </ul>
           </div>
               <div class="d-flex align-items-baseline gap-2">
             <i class="bi bi-tag small" aria-hidden="true"></i>
-            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" aria-label="Tags">
+            <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0" data-chulapa-terms="tags" aria-label="Tags">
               <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#layout-default" rel="tag">layout-default</a></li>
               <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#header-base" rel="tag">header-base</a></li>
               <li><a class="badge theme-primary p-category" href="https://dieghernan.github.io/chulapa2/demo/tags#image" rel="tag">image</a></li>
@@ -285,6 +292,11 @@ previous and next documents of the collection.</p>
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
-    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copy code to clipboard"
+            data-copied="Copied!"
+            data-copied-spoken="Code copied to clipboard"
+            data-failed="Unable to copy"
+            data-failed-spoken="Unable to copy code"></script>
   </body>
 </html>

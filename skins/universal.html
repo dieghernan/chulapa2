@@ -148,7 +148,8 @@
           <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
-          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title">
+          <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+                  data-more-label="More">
             <div class="drawer-header">
               <h2 class="drawer-title" id="primary-menu-title"><span><span class="chulapa">chulapa2</span></span></h2>
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
@@ -170,7 +171,8 @@
                 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode">
+                          aria-label="Color mode"
+                          data-state-label="Color mode: %mode%">
                     <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
@@ -198,6 +200,11 @@
         </div>
         <div class="dialog-body">
           <div class="chulapa-search d-flex flex-column gap-4" data-chulapa-search="minisearch" data-mode="dialog"
+               data-status-suggested="Suggested results"
+               data-status-none="No results for “%query%”"
+               data-status-one="1 result"
+               data-status-other="%count% results"
+               data-status-unavailable="Search is not available right now."
                data-index="/chulapa2/assets/search.json"
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">
@@ -238,7 +245,7 @@
       <div class="container">
         <div class="row my-1 small">
           <div class="col lg:col-5 lg:offset-2">
-            <nav class="chulapa-breadcrumb" aria-label="breadcrumb">
+            <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a class="breadcrumb-link px-0" href="https://dieghernan.github.io/chulapa2/skins">Skins</a></li>
                 <li class="breadcrumb-divider mx-3" aria-hidden="true"></li>
@@ -2890,7 +2897,7 @@ contrast for your custom colors.</p>
 
 <h3 id="image-gallery" aria-label="Image gallery">Image gallery<a href="#image-gallery" class="chulapa-heading-anchor" title="Permalink to Image gallery"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Image gallery</span></a></h3>
 <p>Open any image to try PhotoSwipe.</p>
-<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
+<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image 1">
     <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="" loading="lazy" />
   </a>
@@ -2903,7 +2910,7 @@ contrast for your custom colors.</p>
 </div>
 
 <h3 id="image-carousel" aria-label="Image carousel">Image carousel<a href="#image-carousel" class="chulapa-heading-anchor" title="Permalink to Image carousel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Image carousel</span></a></h3>
-<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Images" data-bs-autoplay="false" data-photoswipe-gallery="carousel">
+<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Images" data-bs-autoplay="false" data-photoswipe-gallery="carousel" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
   <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 3">
       <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image 1">
         <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="" loading="lazy" />
@@ -3078,7 +3085,12 @@ for more components in the site’s own skin.</p>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_photoswipe.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
-    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
+            data-label="Copy code to clipboard"
+            data-copied="Copied!"
+            data-copied-spoken="Code copied to clipboard"
+            data-failed="Unable to copy"
+            data-failed-spoken="Unable to copy code"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_mermaid.js"></script>
   </body>
 </html>
