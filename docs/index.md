@@ -48,13 +48,48 @@ project_links:
   </div>
 </section>
 
+{%- assign ai_prompt = "Read https://dieghernan.github.io/chulapa2/llms.txt so I can ask questions about chulapa2." | url_encode %}
+
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
-  <div class="d-flex flex-wrap justify-content-center gap-3">
-    <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/create-a-site" | relative_url }}">Create a site</a>
-    <a class="btn-outline theme-primary btn-lg" href="{{ "/docs" | relative_url }}">Read the docs</a>
+  <div class="d-flex justify-content-center flex-column sm:flex-row sm:align-items-stretch my-6 sm:my-4 gap-4">
+    <a class="btn-solid theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs/create-a-site" | relative_url }}"><i class="bi bi-window-plus" aria-hidden="true"></i> Create a site</a>
+    <a class="btn-outline theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Read the docs</a>
+    <div class="btn-group col sm:col-auto align-self-center ">
+      <button type="button" class="btn-solid theme-accent theme-subtle" data-bs-toggle="menu" aria-expanded="false">
+        <i class="bi bi-rocket-takeoff" aria-hidden="true"></i> AI & Agents <span class="bi bi-chevron-expand" aria-hidden="true"></span><span class="visually-hidden">Toggle menu</span>
+      </button>
+      <div class="menu" style="--bs-menu-min-width: 240px;">
+        <a class="menu-item d-block" 
+          href="{{ "/docs/ai-tools" | relative_url }}">
+          <span class="chulapa">chulapa2</span> & AI tools
+        </a>
+        <hr class="menu-divider">
+        <a class="menu-item" 
+          href="https://chatgpt.com/?q={{ ai_prompt }}" 
+          target="_blank" 
+          rel="noopener noreferrer">
+          Ask ChatGPT <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+        </a>
+        <a class="menu-item" 
+          href="https://claude.ai/new?q={{ ai_prompt }}" 
+          target="_blank" 
+          rel="noopener noreferrer">
+          Ask Claude <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+        </a>
+        <hr class="menu-divider">
+        <a class="menu-item"
+          href="https://dieghernan.github.io/chulapa2/llms.txt"
+          target="_blank" 
+          rel="noopener noreferrer">
+          View llms.txt
+          <i class="bi bi-file-earmark-text ms-auto" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
   </div>
+  
   <p class="fs-sm fg-secondary mt-5">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>? <a href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Migrate your site</a>.</p>
 </section>
 
