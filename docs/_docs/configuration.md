@@ -19,7 +19,8 @@ in [Theming and skins](theming), and metadata in
 | --- | --- | --- |
 | `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. |
 | `description` | | Metadata description of the home page and the feeds. |
-| `subtitle` | | Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
+| `title_separator` | `·` | Joins the page title and `title`, or the home page's title and subtitle, in the browser tab and sharing title. |
+| `subtitle` | | Short tagline. The home page's browser title adds it when the page has no subtitle. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
 | `url` and `baseurl` | | Public origin, such as `https://ana.github.io`, and path, such as `/blog`. Layouts build asset and link URLs from both. |
 | `lang` | `en-US` | Site language for `<html lang>`, the feeds, the [interface strings](#interface-language) and translated dates. |
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |

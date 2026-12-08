@@ -4,13 +4,17 @@
 {%- assign metadata_page_title = page.title | markdownify | strip_html | normalize_whitespace -%}
 {%- assign metadata_page_path = page.url | strip_index -%}
 {%- assign metadata_subtitle = page.subtitle | markdownify | strip_html | normalize_whitespace -%}
+{%- if metadata_page_path == '/' and metadata_subtitle == empty -%}
+  {%- assign metadata_subtitle = site.subtitle | markdownify | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- assign metadata_separator = site.title_separator | default: '·' | strip | default: '·' | prepend: ' ' | append: ' ' -%}
 {%- assign metadata_title = page.seo_title | markdownify | strip_html | normalize_whitespace -%}
 {%- if metadata_title == empty -%}
   {%- assign metadata_title = metadata_page_title | default: metadata_site_title -%}
   {%- if metadata_page_path == '/' and metadata_title != empty and metadata_subtitle != empty and metadata_title != metadata_subtitle -%}
-    {%- assign metadata_title = metadata_title | append: ' · ' | append: metadata_subtitle -%}
+    {%- assign metadata_title = metadata_title | append: metadata_separator | append: metadata_subtitle -%}
   {%- elsif metadata_page_title != empty and metadata_site_title != empty and metadata_page_title != metadata_site_title -%}
-    {%- assign metadata_title = metadata_page_title | append: ' · ' | append: metadata_site_title -%}
+    {%- assign metadata_title = metadata_page_title | append: metadata_separator | append: metadata_site_title -%}
   {%- endif -%}
 {%- endif -%}
 {%- assign metadata_social_title = page.social_title | default: page.og_title | markdownify | strip_html | normalize_whitespace | default: metadata_title -%}

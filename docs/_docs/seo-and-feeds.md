@@ -16,10 +16,13 @@ JSON-LD graph. It works without settings and improves with the keys below.
 | Key | Effect |
 | --- | --- |
 | `seo_title` | Replaces the browser title without changing the visible heading. |
-| `description` | Plain-text description. Without it, the home page uses the site `description`, and other pages their excerpt and then their subtitle. |
+| `description` | Plain-text description. Without it, the home page uses the site `description`, and other pages their excerpt and then their subtitle. The home page falls back to the site `subtitle` last. |
 | `canonical_url` | The page's preferred address, for republished content. An absolute HTTP(S) URL or a site path starting with `/`. Used in the canonical link, sharing tags, share links, citations and feeds. |
 
-The home page title adds its subtitle unless `seo_title` is set.
+Other pages add the site `title` to their own title, and the home page title
+adds its subtitle, or else the site `subtitle`.
+[`title_separator`](configuration#site-identity) joins them. `seo_title`
+replaces the whole browser title.
 
 ## Sharing metadata
 
