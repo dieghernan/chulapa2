@@ -155,8 +155,8 @@ citation:
 Without them, `author` comes from the page's or the site's `author.name`,
 `title`, `issued` and `url` from the page, and `container-title` from the
 site title. `language` defaults to the page language when it is not
-English, and goes to BibTeX and Google Scholar. The citation text stays in
-English, with the title marked in the page language. Google Scholar also
+English, and goes to Google Scholar as written, such as `es-ES`. The
+citation text stays in English, with the title marked in that language. Google Scholar also
 reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 `isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
 `collection-title`, `page-first` and `page-last`.

@@ -1,5 +1,6 @@
 ---
 layout: default
+show_comments: true
 title: Una página en español
 lang: es
 permalink: /es/

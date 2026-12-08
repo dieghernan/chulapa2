@@ -123,8 +123,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   protect capitalization, which <span class="chulapa">chulapa</span> escaped; unbalanced braces are still
   escaped. The BibTeX disclosure uses a chevron that turns when it opens,
   like the series index. A page in a language other than English now gives its
-  language to BibTeX and Google Scholar even without `citation.language`,
-  which <span class="chulapa">chulapa</span> required for Scholar.
+  language to Google Scholar even without `citation.language`, which
+  <span class="chulapa">chulapa</span> required.
 - Series navigation: the `series` configuration, the `series` front matter
   and the `snippets/series-chapters.html` include with `series_page` and
   `series_id`. With `--unpublished`, unpublished chapters now count, since

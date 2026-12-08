@@ -11,5 +11,5 @@ citation: true
 ---
 
 A page in Spanish on an English site. The citation block stays in English,
-marks the title as Spanish and gives the work's language to BibTeX and Google
-Scholar. The container is the site title, in the site's language.
+marks the title as Spanish and gives the work's language to Google Scholar.
+The container is the site title, in the site's language.

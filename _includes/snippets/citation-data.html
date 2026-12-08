@@ -17,9 +17,10 @@
 
 {%- comment -%}
   The work's language: citation.language, else the page language unless it
-  is English, so English pages keep their entries as they were. The visible
-  reference marks the title and container with citation_text_lang, which is
-  empty for English pages.
+  is English, so English pages keep their tags as they were. Google Scholar
+  and the visible reference's title use it. citation_text_lang, the page
+  language unless English, marks a container from the page. BibTeX gets no
+  language: biblatex's langid needs a babel name, not a language tag.
 {%- endcomment -%}
 {%- include snippets/page-language.html -%}
 {%- assign citation_page_primary = page_language | downcase | split: '-' | first -%}

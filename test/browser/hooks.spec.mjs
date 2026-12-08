@@ -53,4 +53,7 @@ test("merges a site's partial dictionaries over the theme's by key", async ({ pa
   await page.goto("test/hooks/es/");
   await expect(page.getByRole("link", { name: "Ir al artículo" })).toBeAttached();
   await expect(page.getByRole("navigation", { name: "Principal" })).toBeAttached();
+  // The comment widgets' messages come from the same dictionaries.
+  const html = await (await page.request.get(page.url())).text();
+  expect(html).toContain('<noscript>Activa JavaScript para ver los <a href="https://disqus.com/?ref_noscript">comentarios con Disqus</a>.</noscript>');
 });
