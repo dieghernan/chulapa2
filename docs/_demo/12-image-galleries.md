@@ -27,7 +27,8 @@ gallery_alts:
 Two includes turn a list of images into a gallery. Pass `external` with a
 comma-separated list of URLs, or `internal` with a value of `image_col`
 that a front matter default gives to the images of a folder. With
-`photoswipe=true`, a click opens the image in a full-screen viewer.
+`photoswipe=true`, a click opens the image in a full-screen viewer, with
+its alternative text as a caption.
 
 ## Masonry
 

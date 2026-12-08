@@ -28,7 +28,7 @@ shows one at a time, with a pause button. Both take:
 | --- | --- | --- |
 | `internal` | | The site's images whose `image_col` front matter default has this value. See [Add rich content](rich-content#image-galleries-and-carousels). |
 | `external` | | Comma-separated image URLs, used instead of `internal`. |
-| `image_alts` | | Map of alternative texts keyed by image path or URL, such as `page.gallery_alts`. An empty value marks the image as decorative. |
+| `image_alts` | | Map of alternative texts keyed by image path or URL, such as `page.gallery_alts`. An empty value marks the image as decorative. PhotoSwipe shows the text as a caption. |
 | `index_sort` | `modified_time` | Field to sort `internal` images by, such as `basename`. |
 | `index_sort_asc` | `false` | `true` sorts in ascending order. |
 | `random` | `false` | `true` shuffles the images when the site is built. |

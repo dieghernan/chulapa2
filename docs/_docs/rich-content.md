@@ -77,6 +77,8 @@ Then show them as a masonry grid or a carousel:
   `interval=0` to change slides only by hand.
 - `photoswipe=true` on either include opens the images full screen in
   [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
+  The viewer shows each image's alternative text from `image_alts` as a
+  caption below it.
 
 For a single image with a caption, see
 [Add a post, a page and an image](first-post-and-page#3-write-a-post).
