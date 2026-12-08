@@ -2,6 +2,11 @@
 layout: default
 title: <span class="chulapa">chulapa2</span> skins
 subtitle: Preview the bundled skins with the same sample content
+social_image: /assets/img/site/skins-card.jpg
+social_image_alt: "chulapa2 skins: Pick your look. 40+ skins in light and dark, or a palette from your color."
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
 header_type: hero
 permalink: /skins
 include_on_search: true

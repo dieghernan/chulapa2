@@ -1,6 +1,11 @@
 ---
 title: Documentation
 subtitle: Learn, use and customize <span class="chulapa">chulapa2</span>
+social_image: /assets/img/site/docs-card.jpg
+social_image_alt: "chulapa2 documentation: Learn, use and customize. Tutorials, how-to guides, reference and explanation."
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
 header_type: hero
 permalink: /docs
 include_on_search: true
