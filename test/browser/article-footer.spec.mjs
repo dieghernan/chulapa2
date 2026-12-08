@@ -150,14 +150,21 @@ test("adds no footer row to pages without the options", async ({ page }) => {
   await expect(page.locator("main > .container > .row")).toHaveCount(1);
 });
 
-test("shows related documents in a carousel of text cards (#33, #136)", async ({ page }) => {
+test("shows related documents in a carousel of text cards (#33, #136, #205)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(post("opening-hours"));
   const related = page.getByRole("navigation", { name: "Related articles" });
   const cards = related.locator(".carousel-item .card");
-  // Cards hold only the title and subtitle: no image, icon or date.
-  await expect(cards.filter({ hasText: "Lunch at San Miguel" })).toHaveCount(1);
-  await expect(related.locator(".carousel-inner").locator("img, i, time, .card-img-top, .card-footer")).toHaveCount(0);
+  // Cards hold the title, an excerpt and footers with icons and dates.
+  await expect(cards.first().filter({ hasText: "A guide to Madrid" })).toHaveCount(1);
+  await expect(cards.first().filter({ hasText: "Article footer fixture" })).toHaveCount(1);
+  await expect(cards.last().filter({ hasText: "near the market" })).toHaveCount(1);
+  await expect(cards.last().filter({ hasText: "..." })).toHaveCount(1);
+  await expect(related.locator(".carousel-inner").locator(".card-title")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".card-text")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".card-subtitle")).toHaveCount(0);
+  await expect(related.locator(".carousel-inner").locator(".bi-calendar")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".card-footer")).toHaveCount(5);
   // The whole card follows its title link.
   await expect(cards.first().locator("a.stretched-link")).toHaveCount(1);
 
