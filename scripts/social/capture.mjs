@@ -1,0 +1,54 @@
+// Captures scripts/social/social-card.html as an image. See README.md.
+//
+//   node scripts/social/capture.mjs <output> [width]x[height] [field=value ...]
+//
+// The output's extension picks JPEG or PNG. The size defaults to 1200x630.
+import { chromium } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname, join, resolve, sep } from "node:path";
+
+const [output, ...rest] = process.argv.slice(2);
+if (!output) {
+  console.error("Usage: node scripts/social/capture.mjs <output.jpg|output.png> [1200x630] [field=value ...]");
+  process.exit(1);
+}
+const size = /^\d+x\d+$/.test(rest[0] ?? "") ? rest.shift() : "1200x630";
+const [width, height] = size.split("x").map(Number);
+const query = new URLSearchParams(rest.map((field) => {
+  const at = field.indexOf("=");
+  if (at < 1) throw new Error(`Expected field=value, got "${field}"`);
+  return [field.slice(0, at), field.slice(at + 1)];
+}));
+
+// Browsers block fonts on file:// pages, so serve the repository root.
+const root = resolve(import.meta.dirname, "../..");
+const types = { ".html": "text/html", ".otf": "font/otf", ".ttf": "font/ttf", ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp" };
+const server = createServer(async (request, response) => {
+  const path = resolve(join(root, decodeURIComponent(new URL(request.url, "http://localhost").pathname)));
+  if (!path.startsWith(root + sep)) return response.writeHead(403).end();
+  try {
+    const body = await readFile(path);
+    response.writeHead(200, { "content-type": types[extname(path).toLowerCase()] ?? "application/octet-stream" }).end(body);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await page.goto(`http://127.0.0.1:${server.address().port}/scripts/social/social-card.html?${query}`);
+  await page.evaluate(() => window.cardReady);
+  const missing = await page.evaluate(() => [...document.fonts]
+    .filter((font) => font.status !== "loaded").map((font) => font.family));
+  if (missing.length) throw new Error(`Fonts not loaded: ${missing.join(", ")}`);
+  const type = /\.png$/i.test(output) ? "png" : "jpeg";
+  await page.screenshot({ path: output, type, ...(type === "jpeg" ? { quality: 85 } : {}) });
+  console.log(`Wrote ${output} (${width}x${height})`);
+} finally {
+  await browser.close();
+  server.close();
+}
