@@ -60,7 +60,7 @@
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
-                    {%- if card_excerpt != empty %}
+                    {%- if document_excerpt != empty %}
                     <p class="card-text small mb-0">{{ document_excerpt }}</p>
                     {%- endif %}
                   </div>
