@@ -1,5 +1,7 @@
 {%- comment -%}
-  Hidden h-entry photo and dates for the page. It outputs nothing when the
+  Hidden h-entry photo and dates for the page. The photo is a data element,
+  which Microformats parsers read like an image but browsers do not
+  download. It outputs nothing when the
   page has none. indent: the whitespace before the include, so the lines
   after the first line up with it.
 {%- endcomment -%}
@@ -7,7 +9,7 @@
 {%- assign entry_photo = resolved_document_image | default: site.social_image | default: site.og_image | strip -%}
 {%- capture entry_microformats -%}
 {%- if entry_photo != empty %}
-<img class="u-photo u-featured" src="{{ entry_photo | absolute_url | escape }}" alt="" hidden>
+<data class="u-photo u-featured" value="{{ entry_photo | absolute_url | escape }}" hidden></data>
 {%- endif %}
 {%- if page.date and page.date != site.time %}
 <data class="dt-published" value="{{ page.date | date_to_xmlschema }}" hidden></data>

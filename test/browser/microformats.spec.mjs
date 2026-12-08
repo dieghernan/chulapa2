@@ -56,3 +56,19 @@ test("indents the hidden page microformats without blank lines", async ({ reques
     for (const line of lines) expect(line, url).toMatch(/^ {6}<(a|img|data|span) |^ {8}<|^ {6}<\/span>$/);
   }
 });
+
+test("marks hidden photos as data so browsers do not download them", async ({ baseURL, page }) => {
+  const images = [];
+  page.on("request", (request) => { if (request.resourceType() === "image") images.push(request.url()); });
+  await page.goto("test/metadata/preferred/");
+  const featured = page.locator("main.h-entry > .u-photo.u-featured");
+  await expect(featured).toHaveJSProperty("tagName", "DATA");
+  await expect(featured).toHaveAttribute("value", baseURL + "test/assets/img/kitchen-sink/harbor.webp");
+  await page.waitForLoadState("load");
+  expect(images.filter((url) => url.endsWith("/harbor.webp"))).toEqual([]);
+
+  await page.goto("test/snippets/indexcards/");
+  const avatars = page.locator(".p-author.h-card .u-photo");
+  expect(await avatars.count()).toBeGreaterThan(0);
+  expect(await avatars.evaluateAll((items) => items.every((item) => item.tagName === "DATA" && item.value))).toBe(true);
+});
