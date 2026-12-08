@@ -28,6 +28,38 @@ if (blocks.length) {
       return { diagram, fallback, source };
     });
 
+    // Mermaid derives its palette from hex colors, so the skin's tokens are
+    // resolved in the current mode and painted to read them as sRGB.
+    const pixel = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+    const probe = document.createElement("span");
+    probe.hidden = true;
+    function token(name) {
+      probe.style.color = `var(${name})`;
+      pixel.clearRect(0, 0, 1, 1);
+      pixel.fillStyle = getComputedStyle(probe).color;
+      pixel.fillRect(0, 0, 1, 1);
+      const [red, green, blue] = pixel.getImageData(0, 0, 1, 1).data;
+      return `#${[red, green, blue].map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+    }
+    function palette(mode) {
+      const container = blocks[0].closest("main") ?? document.body;
+      container.append(probe);
+      const colors = {
+        darkMode: mode === "dark",
+        fontFamily: getComputedStyle(container).fontFamily,
+        background: token("--bs-bg-body"),
+        primaryColor: token("--bs-primary-bg-subtle"),
+        primaryTextColor: token("--bs-fg-body"),
+        primaryBorderColor: token("--bs-primary-fg"),
+        secondaryColor: token("--bs-bg-2"),
+        tertiaryColor: token("--bs-bg-1"),
+        lineColor: token("--bs-fg-1"),
+        textColor: token("--bs-fg-body"),
+      };
+      probe.remove();
+      return colors;
+    }
+
     let renderedMode;
     let rendering = false;
     let nextId = 0;
@@ -43,7 +75,8 @@ if (blocks.length) {
           startOnLoad: false,
           securityLevel: "strict",
           suppressErrorRendering: true,
-          theme: renderedMode === "dark" ? "dark" : "default",
+          theme: "base",
+          themeVariables: palette(renderedMode),
           look: "classic",
         });
 

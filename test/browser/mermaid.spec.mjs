@@ -30,12 +30,20 @@ test("rerenders Mermaid for explicit and system modes and keeps the source on re
     contentType: "text/javascript",
     body: `
       let theme;
+      let colors;
       export default {
-        initialize(config) { theme = config.theme; },
+        initialize(config) {
+          if (config.theme !== "base") throw new Error("Expected the base theme");
+          colors = config.themeVariables;
+          theme = colors.darkMode ? "dark" : "default";
+        },
         async render(id, source) {
           if (!source.includes("accTitle: Publishing workflow")) throw new Error("Missing diagram source");
           if (theme === "default" && window.failMermaidRender) throw new Error("Diagram render failed");
-          return { svg: '<svg id="' + id + '" viewBox="0 0 640 100" data-theme="' + theme + '"></svg>' };
+          return {
+            svg: '<svg id="' + id + '" viewBox="0 0 640 100" data-theme="' + theme +
+              '" data-background="' + colors.background + '" data-border="' + colors.primaryBorderColor + '"></svg>',
+          };
         },
       };
     `,
@@ -46,9 +54,21 @@ test("rerenders Mermaid for explicit and system modes and keeps the source on re
   const modes = colorMode(page);
   await expect(svg).toHaveAttribute("data-theme", "default");
   await expect(page.locator(sourceBlock)).toHaveCount(0);
+  // The palette comes from the skin's tokens in the active mode, as hex.
+  const bodyHex = () => page.locator("body").evaluate((body) => {
+    const pixel = new OffscreenCanvas(1, 1).getContext("2d");
+    pixel.fillStyle = getComputedStyle(body).backgroundColor;
+    pixel.fillRect(0, 0, 1, 1);
+    return `#${[...pixel.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+  });
+  await expect(svg).toHaveAttribute("data-background", await bodyHex());
+  await expect(svg).toHaveAttribute("data-border", /^#[0-9a-f]{6}$/);
+  const lightBorder = await svg.getAttribute("data-border");
 
   await modes.choose("dark");
   await expect(svg).toHaveAttribute("data-theme", "dark");
+  await expect(svg).toHaveAttribute("data-background", await bodyHex());
+  await expect(svg).not.toHaveAttribute("data-border", lightBorder);
   await page.reload();
   await expect(svg).toHaveAttribute("data-theme", "dark");
   await page.emulateMedia({ colorScheme: "dark" });
