@@ -191,8 +191,17 @@ Review the preview before publishing.
 
 For multiple blocks, use a `div` with the callout class and
 `markdown="1"`. Each callout shows a Bootstrap Icon and a title in the page
-language: English, Spanish, French, German or Italian. Screen readers
-announce the title, so `role="note"` and `aria-label` are optional.
+language. Screen readers announce the title, so `role="note"` and
+`aria-label` are optional.
+
+## Interface language
+
+Everything the theme writes, such as labels, buttons, search messages,
+callout titles and dates, follows the page language: `lang` in the front
+matter, else the site's. The theme ships dictionaries for English, Spanish,
+French, German and Italian in `_data/locales`. A site changes a string, or
+adds a language, with only the keys it needs in its own
+`_data/locales/<lang>.yml`. Missing keys fall back to English.
 
 ## Deploy to GitHub Pages
 

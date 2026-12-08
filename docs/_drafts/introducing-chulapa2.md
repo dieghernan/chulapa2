@@ -104,6 +104,10 @@ reference and building with GitHub Actions. The
 - **Light, dark and system modes** with a selector in the navbar, for every
   skin.
 - **43 skins checked for contrast** in both modes, at phone and desktop widths.
+- **An interface in your language.** Labels, buttons, search messages and
+  dates follow each page's language: English, Spanish, French, German or
+  Italian out of the box. A site changes any string, or adds a language, in
+  `_data/locales`.
 - **Search without external services**, with MiniSearch, and Atom, RSS and
   JSON feeds out of the box.
 - **New documentation**, organized as tutorials, how-to guides, reference and

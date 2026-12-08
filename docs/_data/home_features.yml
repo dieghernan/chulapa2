@@ -7,9 +7,11 @@
 - icon: bi-magic
   title: Auto Themer
   text: Set one primary color and get a coherent palette with accessible contrast in light and dark modes.
-- icon: bi-circle-half
-  title: Light and dark modes
-  text: Visitors choose light, dark or their system setting, and the choice follows them across pages.
+- icon: bi-translate
+  title: Your language
+  text: Labels, search and dates follow each page's language. Five languages ship with the theme, and you can add your own.
+  url: /docs/configuration#interface-language
+  link: Set the interface language
 - icon: bi-bootstrap
   title: Bootstrap 6
   text: Native components, design tokens and color modes, with no jQuery and no legacy build.
