@@ -213,7 +213,107 @@
         <div class="row justify-content-center">
           <article class="col-12 lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <p>This page renders each element that Markdown and the theme’s includes
+              <p>Pick a skin to preview it on the page below. The selector changes only
+this page. To use a skin on your site, copy the setting it shows into
+<code class="language-plaintext highlighter-rouge">_config.yml</code>, as <a href="/chulapa2/docs/theming#skin-settings">Theming and skins</a>
+explains.</p>
+
+<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
+  <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
+    <div class="row align-items-center">
+      <div class="col-auto">
+        <label for="skin-palette" class="col-form-label-sm">Skin preview</label>
+      </div>
+      <div class="col-auto flex-fill">
+        <select class="form-control form-control-sm" id="skin-palette">
+          <option value="none" selected="">none</option>
+          <option value="academia">academia</option>
+          <option value="butterfly">butterfly</option>
+          <option value="butterfly-dark">butterfly-dark</option>
+          <option value="butterfly-dim">butterfly-dim</option>
+          <option value="cerulean">cerulean</option>
+          <option value="chulapa">chulapa</option>
+          <option value="cyborg">cyborg</option>
+          <option value="darkly">darkly</option>
+          <option value="deeply">deeply</option>
+          <option value="electro">electro</option>
+          <option value="flatly">flatly</option>
+          <option value="focal">focal</option>
+          <option value="gitdev">gitdev</option>
+          <option value="gitdev-dark">gitdev-dark</option>
+          <option value="graymor">graymor</option>
+          <option value="hootstrap">hootstrap</option>
+          <option value="journal">journal</option>
+          <option value="listen">listen</option>
+          <option value="litera">litera</option>
+          <option value="lux">lux</option>
+          <option value="lymcha">lymcha</option>
+          <option value="materia">materia</option>
+          <option value="media">media</option>
+          <option value="mickie">mickie</option>
+          <option value="minco">minco</option>
+          <option value="minty">minty</option>
+          <option value="monotone">monotone</option>
+          <option value="navi">navi</option>
+          <option value="pear">pear</option>
+          <option value="preptor">preptor</option>
+          <option value="pulse">pulse</option>
+          <option value="skeeblu">skeeblu</option>
+          <option value="slate">slate</option>
+          <option value="solar">solar</option>
+          <option value="sunset">sunset</option>
+          <option value="towards">towards</option>
+          <option value="twitter">twitter</option>
+          <option value="twitter-dim">twitter-dim</option>
+          <option value="twitter-lights-out">twitter-lights-out</option>
+          <option value="united">united</option>
+          <option value="universal">universal</option>
+          <option value="wandoo">wandoo</option>
+          <option value="yeti">yeti</option>
+        </select>
+      </div>
+    </div>
+  </form>
+</div>
+
+<output form="skin-preview" for="skin-palette" class="d-block">
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
+  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
+</output>
+
+<p>If no value is provided, <span class="chulapa">chulapa2</span> uses the 
+<a href="https://getbootstrap.com/docs/6.0/customize/color/">Bootstrap 6 color system</a>,
+than can be further customized with <code class="language-plaintext highlighter-rouge">autothemer</code> and <code class="language-plaintext highlighter-rouge">vars</code>.</p>
+
+<style>
+  .catalog-picker ~ :is(h2, h3) {
+    scroll-margin-block-start: 6rem;
+  }
+</style>
+
+<link rel="stylesheet" id="skin-palette-css" disabled="" />
+
+<script>
+  (() => {
+    const select = document.getElementById("skin-palette");
+    const stylesheet = document.getElementById("skin-palette-css");
+    const name = document.getElementById("skin-palette-name");
+    const base = "/chulapa2/assets/css/skins/";
+    select.addEventListener("change", () => {
+      const palette = select.value;
+      if (palette === "none") {
+        stylesheet.disabled = true;
+        name.textContent = '';
+        return;
+      }
+      name.textContent = palette;
+      stylesheet.href = `${base}${palette}.css`;
+      stylesheet.disabled = false;
+    });
+  })();
+</script>
+
+<p>This page renders each element that Markdown and the theme’s includes
 produce, in the current skin. Switch the color mode in the navbar to check
 both. The <a href="/chulapa2/docs/rich-content">rich content guide</a> explains how to add them.</p>
 
@@ -561,6 +661,35 @@ Leaflet’s square corners.</p>
 </script>
 
 <p><small>Street photo by <a href="https://unsplash.com/@katerinatomislav">@katerinatomislav</a> on <a href="https://unsplash.com/photos/uBy-FkvMP8c">Unsplash</a>.</small></p>
+
+<h2 id="kramdown-toc" aria-label="Kramdown ToC">Kramdown ToC<a href="#kramdown-toc" class="chulapa-heading-anchor" title="Permalink to Kramdown ToC"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Kramdown ToC</span></a></h2>
+
+<ul id="markdown-toc">
+  <li><a href="#headings-and-text" id="markdown-toc-headings-and-text">Headings and text</a>    <ul>
+      <li><a href="#a-third-level-heading" id="markdown-toc-a-third-level-heading">A third-level heading</a>        <ul>
+          <li><a href="#a-fourth-level-heading" id="markdown-toc-a-fourth-level-heading">A fourth-level heading</a></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><a href="#images" id="markdown-toc-images">Images</a></li>
+  <li><a href="#blockquotes" id="markdown-toc-blockquotes">Blockquotes</a></li>
+  <li><a href="#callouts" id="markdown-toc-callouts">Callouts</a></li>
+  <li><a href="#lists" id="markdown-toc-lists">Lists</a></li>
+  <li><a href="#tables" id="markdown-toc-tables">Tables</a></li>
+  <li><a href="#code" id="markdown-toc-code">Code</a></li>
+  <li><a href="#horizontal-rule" id="markdown-toc-horizontal-rule">Horizontal rule</a></li>
+  <li><a href="#disclosures" id="markdown-toc-disclosures">Disclosures</a></li>
+  <li><a href="#card" id="markdown-toc-card">Card</a></li>
+  <li><a href="#footnotes" id="markdown-toc-footnotes">Footnotes</a></li>
+  <li><a href="#mathematics" id="markdown-toc-mathematics">Mathematics</a></li>
+  <li><a href="#diagrams" id="markdown-toc-diagrams">Diagrams</a></li>
+  <li><a href="#series-navigation" id="markdown-toc-series-navigation">Series navigation</a></li>
+  <li><a href="#media" id="markdown-toc-media">Media</a></li>
+  <li><a href="#galleries" id="markdown-toc-galleries">Galleries</a></li>
+  <li><a href="#map" id="markdown-toc-map">Map</a></li>
+  <li><a href="#kramdown-toc" id="markdown-toc-kramdown-toc">Kramdown ToC</a></li>
+</ul>
 <div class="footnotes" role="doc-endnotes">
   <ol>
     <li id="fn:preview">
@@ -591,7 +720,7 @@ Leaflet’s square corners.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-third-level-heading" class="nav-link">A third-level heading</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-fourth-level-heading" class="nav-link">A fourth-level heading</a></li></ul></li></ul></li><li class="nav-item d-block"><a href="#images" class="nav-link">Images</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#horizontal-rule" class="nav-link">Horizontal rule</a></li><li class="nav-item d-block"><a href="#disclosures" class="nav-link">Disclosures</a></li><li class="nav-item d-block"><a href="#card" class="nav-link">Card</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-third-level-heading" class="nav-link">A third-level heading</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-fourth-level-heading" class="nav-link">A fourth-level heading</a></li></ul></li></ul></li><li class="nav-item d-block"><a href="#images" class="nav-link">Images</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#horizontal-rule" class="nav-link">Horizontal rule</a></li><li class="nav-item d-block"><a href="#disclosures" class="nav-link">Disclosures</a></li><li class="nav-item d-block"><a href="#card" class="nav-link">Card</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li><li class="nav-item d-block"><a href="#kramdown-toc" class="nav-link">Kramdown ToC</a></li></ul>
                 </nav>
               </div>
             </dialog>
