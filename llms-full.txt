@@ -1170,6 +1170,15 @@ Put the icon files at the root of your site. Current browsers use the SVG,
 older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.
 
+Some mobile browsers, such as Chrome on Android, tint their toolbar with
+the page's `theme-color`. The theme uses the navbar background and updates
+it when the visitor changes the color mode. To pick another color, add your
+own tag to `custom_head.html`:
+
+```html
+<meta name="theme-color" content="#285d70">
+```
+
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).
 
@@ -1560,6 +1569,9 @@ corner radii, with these changes:
 - Sketchy is not bundled.
 - A skin without a dark counterpart gets a generated one with
   `use-dual-mode`.
+- The browser toolbar tint, `theme-color`, follows the navbar background
+  in each color mode, instead of `vars.primary`. A `theme-color` tag in
+  `_includes/custom/custom_head.html` still takes precedence.
 
 The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
 records each skin's details.
@@ -2359,7 +2371,7 @@ reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 | Key | Effect |
 | --- | --- |
 | `mathjax` | `true` loads [MathJax](https://www.mathjax.org/) and renders formulas between `$$`. |
-| `mermaid` | `true` renders fenced `mermaid` blocks as [Mermaid](https://mermaid.js.org/) diagrams, in the active color mode. |
+| `mermaid` | `true` renders fenced `mermaid` blocks as [Mermaid](https://mermaid.js.org/) diagrams, in the skin's colors and the active color mode. |
 
 Both load only on pages that set them. A diagram whose script fails shows
 its source. [Add rich content](rich-content#diagrams) has examples.

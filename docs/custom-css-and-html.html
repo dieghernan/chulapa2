@@ -322,6 +322,14 @@ put broad rules in Bootstrap’s <code class="language-plaintext highlighter-rou
 older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.</p>
 
+<p>Some mobile browsers, such as Chrome on Android, tint their toolbar with
+the page’s <code class="language-plaintext highlighter-rouge">theme-color</code>. The theme uses the navbar background and updates
+it when the visitor changes the color mode. To pick another color, add your
+own tag to <code class="language-plaintext highlighter-rouge">custom_head.html</code>:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"theme-color"</span> <span class="na">content=</span><span class="s">"#285d70"</span><span class="nt">&gt;</span>
+</code></pre></div></div>
+
 <p>The files accept Liquid, so <code class="language-plaintext highlighter-rouge">relative_url</code> adds your site’s path. Analytics
 has its own settings: see <a href="comments-and-analytics">Add comments and analytics</a>.</p>
 
