@@ -40,8 +40,11 @@ await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width, height } });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`http://127.0.0.1:${server.address().port}/scripts/social/social-card.html?${query}`);
   await page.evaluate(() => window.cardReady);
+  if (errors.length) throw new Error(errors.join("; "));
   const missing = await page.evaluate(() => [...document.fonts]
     .filter((font) => font.status !== "loaded").map((font) => font.family));
   if (missing.length) throw new Error(`Fonts not loaded: ${missing.join(", ")}`);

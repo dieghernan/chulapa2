@@ -60,7 +60,10 @@
     }
     const image = document.querySelector(".photo img");
     image.style.objectPosition = value("position");
-    image.src = value("photo");
+    // Only a path or an HTTP(S) address may supply the photograph.
+    const photo = new URL(value("photo"), location.href);
+    if (photo.protocol !== "http:" && photo.protocol !== "https:") throw new Error(`Unsupported photo URL: ${photo.href}`);
+    image.src = photo.href;
     // capture.mjs waits for this before taking the screenshot.
     window.cardReady = Promise.all([image.decode(), ...["400 1em Chulapa", "600 1em Inter", "800 1em 'Inter Tight'"]
       .map((font) => document.fonts.load(font))]);
