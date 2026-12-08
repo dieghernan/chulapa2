@@ -182,6 +182,7 @@ defaults:
       path: ""
     values:
       layout: default
+      header_type: base
   - scope:
       path: ""
       type: docs
