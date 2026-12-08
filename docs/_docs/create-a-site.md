@@ -45,15 +45,15 @@ set **Source** to **GitHub Actions**.
 **Check:** the Source menu shows GitHub Actions.
 
 The template includes a workflow, `.github/workflows/pages.yml`, that tells
-GitHub Actions how to build and publish the site. It ran once when you
-created the repository and failed, because Pages was still off. The next
-step starts it again.
+GitHub Actions how to build and publish the site. It skipped the commit that
+created the repository, while Pages was still off, so your next commit
+publishes the site.
 
 ## 3. Change the site details
 
 `_config.yml` holds your site's settings. Go back to **Code**, open
 `_config.yml` and select the pencil icon to edit it. Change these three
-lines at the start of section A:
+lines under **1. Getting started**:
 
 ```yaml
 title               :     My first site
@@ -71,8 +71,9 @@ settings as they are. Blank settings use the theme defaults, and the
 
 Select **Commit changes** and confirm.
 
-The large heading of the home page comes from the `title` and `subtitle` at
-the top of `index.html`. Change them the same way when you like.
+The large heading of the home page shows the new `title` and
+`description`. To give the home page a heading of its own, add `title` and
+`subtitle` at the top of `index.html`.
 
 ## 4. Open your site
 

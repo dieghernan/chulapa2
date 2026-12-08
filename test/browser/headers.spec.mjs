@@ -276,3 +276,11 @@ test("keeps the photo's colors on project links of a landing page (#186)", async
     await page.mouse.move(0, 0);
   }
 });
+
+test("a home page without a title shows the site's title and description (#192)", async ({ page }) => {
+  await page.goto("test/hooks/");
+  const header = page.locator("header.chulapa-header");
+  await expect(header.getByRole("heading", { level: 1 })).toHaveText("chulapa2");
+  await expect(header.locator(".chulapa-subtitle")).toHaveText("A Jekyll theme built on Bootstrap 6.");
+  await expect(page).toHaveTitle(/^chulapa2\b/);
+});
