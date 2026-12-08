@@ -4,16 +4,19 @@
   first. Rendered by components/collection-documents.html with
   field='tags' or field='categories'.
 {%- endcomment -%}
+{%- include snippets/ui.html -%}
 {%- if include.field == 'categories' -%}
   {%- assign cloud_theme = 'secondary' -%}
   {%- assign cloud_icon = 'bi-folder2-open' -%}
   {%- assign cloud_kind = 'category' -%}
-  {%- assign cloud_name = 'Categories' -%}
+  {%- assign cloud_name = ui.terms.categories | default: ui_en.terms.categories -%}
+  {%- assign cloud_back = ui.terms.back_to_categories | default: ui_en.terms.back_to_categories -%}
 {%- else -%}
   {%- assign cloud_theme = 'primary' -%}
   {%- assign cloud_icon = 'bi-tag-fill' -%}
   {%- assign cloud_kind = 'tag' -%}
-  {%- assign cloud_name = 'Tags' -%}
+  {%- assign cloud_name = ui.terms.tags | default: ui_en.terms.tags -%}
+  {%- assign cloud_back = ui.terms.back_to_tags | default: ui_en.terms.back_to_tags -%}
 {%- endif -%}
 {%- include snippets/cloud-data.html field=include.field -%}
 {%- assign cloud_mid = cloud_counts.first | plus: cloud_counts.last | divided_by: 2 -%}
@@ -24,7 +27,7 @@
 {%- endfor -%}
 {%- assign words_per_minute = site.words_per_minute | default: 200 -%}
 {%- if cloud_labels.size > 0 %}
-<nav class="d-flex flex-wrap gap-2 pt-12" id="{{ include.field }}" aria-label="{{ cloud_name }}">
+<nav class="d-flex flex-wrap gap-2 pt-12" id="{{ include.field }}" aria-label="{{ cloud_name | escape }}">
   {%- for label in cloud_labels %}
   {%- assign cloud_fragment_id = cloud_fragment_ids[forloop.index0] %}
   {%- assign cloud_size = cloud_counts[forloop.index0] | minus: cloud_mid | times: 0.025 | plus: 1 %}
@@ -53,7 +56,7 @@
   {% include components/cloud-entry.html document=document showcol=showcol words_per_minute=words_per_minute %}
   {%- endfor %}
   <div class="text-end">
-    <a class="btn-icon" href="#{{ include.field }}" aria-label="Back to the {{ cloud_name | downcase }}"><i class="bi bi-chevron-up" aria-hidden="true"></i></a>
+    <a class="btn-icon" href="#{{ include.field }}" aria-label="{{ cloud_back | escape }}"><i class="bi bi-chevron-up" aria-hidden="true"></i></a>
   </div>
 </section>
 {%- endfor %}

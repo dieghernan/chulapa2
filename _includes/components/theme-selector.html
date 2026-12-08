@@ -2,6 +2,7 @@
   {%- include snippets/theme-options.html -%}
 {%- endif -%}
 {% if show_color_mode_selector %}
+{% include snippets/ui.html %}
 {% comment %}
   Icons follow each appearance's scheme. Labels name the scheme, or the role
   when both appearances share one.
@@ -12,28 +13,29 @@
 {% assign alternate_mode_icon = 'bi-sun-fill' %}
 {% if alternate_scheme == 'dark' %}{% assign alternate_mode_icon = 'bi-moon-stars-fill' %}{% endif %}
 {% if main_mode == alternate_scheme %}
-  {% assign main_mode_label = 'Primary theme' %}
-  {% assign alternate_mode_label = 'Alternate theme' %}
+  {% assign main_mode_label = ui.color_mode.primary | default: ui_en.color_mode.primary %}
+  {% assign alternate_mode_label = ui.color_mode.alternate | default: ui_en.color_mode.alternate %}
 {% else %}
-  {% assign main_mode_label = main_mode | capitalize | append: ' theme' %}
-  {% assign alternate_mode_label = alternate_scheme | capitalize | append: ' theme' %}
+  {% assign main_mode_label = ui.color_mode[main_mode] | default: ui_en.color_mode[main_mode] %}
+  {% assign alternate_mode_label = ui.color_mode[alternate_scheme] | default: ui_en.color_mode[alternate_scheme] %}
 {% endif %}
 <li class="nav-item position-relative" id="site-color-mode-control" hidden>
   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-          aria-label="Color mode">
+          aria-label="{{ ui.color_mode.label | default: ui_en.color_mode.label | escape }}"
+          data-state-label="{{ ui.color_mode.state | default: ui_en.color_mode.state | escape }}">
     <span class="bi {{ main_mode_icon }}" id="site-color-mode-icon" aria-hidden="true"></span>
     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
   </button>
   <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
     <button type="button" class="menu-item" data-color-mode="{{ main_mode }}" aria-pressed="false">
-      <span class="bi {{ main_mode_icon }}" aria-hidden="true"></span> {{ main_mode_label }}
+      <span class="bi {{ main_mode_icon }}" aria-hidden="true"></span> {{ main_mode_label | escape }}
     </button>
     <button type="button" class="menu-item" data-color-mode="{{ alternate_mode }}" aria-pressed="false">
-      <span class="bi {{ alternate_mode_icon }}" aria-hidden="true"></span> {{ alternate_mode_label }}
+      <span class="bi {{ alternate_mode_icon }}" aria-hidden="true"></span> {{ alternate_mode_label | escape }}
     </button>
     <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
-      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+      <span class="bi bi-circle-half" aria-hidden="true"></span> {{ ui.color_mode.system | default: ui_en.color_mode.system | escape }}
     </button>
   </div>
 </li>

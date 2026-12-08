@@ -18,7 +18,12 @@
     <script type="module" src="{{ '/assets/js/chulapa_search.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains '<pre' %}
-    <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}"></script>
+    <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}" data-chulapa-clipboard
+            data-label="{{ ui.copy_code.button | default: ui_en.copy_code.button | escape }}"
+            data-copied="{{ ui.copy_code.copied | default: ui_en.copy_code.copied | escape }}"
+            data-copied-spoken="{{ ui.copy_code.copied_spoken | default: ui_en.copy_code.copied_spoken | escape }}"
+            data-failed="{{ ui.copy_code.failed | default: ui_en.copy_code.failed | escape }}"
+            data-failed-spoken="{{ ui.copy_code.failed_spoken | default: ui_en.copy_code.failed_spoken | escape }}"></script>
     {%- endif %}
     {%- if page.mermaid == true and content contains 'mermaid' %}
     <script type="module" src="{{ '/assets/js/chulapa_mermaid.js' | absolute_url }}"></script>

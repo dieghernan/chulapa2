@@ -21,7 +21,7 @@ in [Theming and skins](theming), and metadata in
 | `description` | | Metadata description of the home page and the feeds. |
 | `subtitle` | | Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
 | `url` and `baseurl` | | Public origin, such as `https://ana.github.io`, and path, such as `/blog`. Layouts build asset and link URLs from both. |
-| `lang` | `en-US` | Site language for `<html lang>`, the feeds and translated dates. |
+| `lang` | `en-US` | Site language for `<html lang>`, the feeds, the [interface strings](#interface-language) and translated dates. |
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
 | `x_handle` | | The site's account on X, with or without `@`, for the X Card and the "Share on X" link. |
 | `social_image` | | Default sharing image. See [sharing metadata](seo-and-feeds#sharing-metadata). |
@@ -62,8 +62,8 @@ Reading series group pages in order. Each key under `series` is a series ID.
 | Key | Default | Effect |
 | --- | --- | --- |
 | `series.<id>.label` | | Visible name, with Markdown and HTML. A label without text hides the series. |
-| `series.<id>.part_label` | `Part` | Counter prefix, as in "Part 2 of 4". |
-| `series.<id>.index_label` | `Series index` | Label of the collapsed index. |
+| `series.<id>.part_label` | `Part` | Counter prefix, as in "Part 2 of 4". Defaults to the [interface language](#interface-language). |
+| `series.<id>.index_label` | `Series index` | Label of the collapsed index. Defaults to the interface language. |
 
 ```yaml
 series:
@@ -191,6 +191,35 @@ Pages does.
 Disqus receives the page's absolute URL and its Jekyll document ID. It
 chooses its light or dark scheme from the site's colors when the widget
 loads.
+
+## Interface language
+
+The text the theme adds to pages, such as "Skip to content", button labels,
+search messages, callout titles and day and month names, follows the page
+language: `lang` in the front matter, else `lang` here. The theme reads it
+from a dictionary per language in `_data/locales/`, chosen by the first part
+of the language tag, so `es-ES` uses `es.yml`. It ships English (`en`),
+Spanish (`es`), French (`fr`), German (`de`) and Italian (`it`). Other
+languages show the English text.
+
+To change a string or add a language, create the dictionary with the same
+name in your site's `_data/locales/` folder. Jekyll merges it key by key over
+the theme's, so it only needs the keys you change. A key the dictionary
+leaves out falls back to English.
+
+```yaml
+# _data/locales/en.yml
+skip_to_content: Jump to the article
+search:
+  none: Nothing matches “%query%”
+```
+
+Words between percent signs, such as `%query%`, are replaced with values.
+Day and month names, under `date`, need all seven days, Monday first, and
+all twelve months; otherwise dates stay in English.
+The theme's
+[`en.yml`](https://github.com/dieghernan/chulapa2/blob/main/_data/locales/en.yml)
+lists every key and placeholder.
 
 ## Custom files
 

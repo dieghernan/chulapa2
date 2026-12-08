@@ -1,0 +1,8 @@
+---
+layout: default
+title: Uma página em português
+lang: pt-BR
+permalink: /pt/
+---
+
+The site adds a Portuguese dictionary with one key.

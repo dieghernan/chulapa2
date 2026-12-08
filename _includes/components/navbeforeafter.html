@@ -4,14 +4,21 @@
   button on hover. Enabled by show_bottomnavs.
 {%- endcomment -%}
 {%- if page.previous.url or page.next.url -%}
-<nav class="chulapa-post-nav" aria-label="Adjacent pages">
+{%- include snippets/ui.html -%}
+{%- assign adjacent_text = ui.adjacent -%}
+{%- assign adjacent_text_en = ui_en.adjacent -%}
+{%- assign adjacent_previous = adjacent_text.previous | default: adjacent_text_en.previous | escape -%}
+{%- assign adjacent_next = adjacent_text.next | default: adjacent_text_en.next | escape -%}
+{%- assign adjacent_previous_title = adjacent_text.previous_title | default: adjacent_text_en.previous_title | escape | split: '%title%' -%}
+{%- assign adjacent_next_title = adjacent_text.next_title | default: adjacent_text_en.next_title | escape | split: '%title%' -%}
+<nav class="chulapa-post-nav" aria-label="{{ adjacent_text.label | default: adjacent_text_en.label | escape }}">
           <ul class="row g-3 list-unstyled mb-0">
             {%- if page.previous.url %}
             {%- assign previous_title = page.previous.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
             <li class="col-6">
               <a class="btn-solid theme-primary w-100 justify-content-start rounded-start rounded-end-0" href="{{ page.previous.url | absolute_url | escape }}" rel="prev">
                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                <span class="text-truncate">{% if previous_title != empty %}<span class="visually-hidden">Previous: </span>{{ previous_title }}{% else %}Previous{% endif %}</span>
+                <span class="text-truncate">{% if previous_title != empty %}<span class="visually-hidden">{{ adjacent_previous_title[0] }}</span>{{ previous_title }}{% if adjacent_previous_title[1] %}<span class="visually-hidden">{{ adjacent_previous_title[1] }}</span>{% endif %}{% else %}{{ adjacent_previous }}{% endif %}</span>
               </a>
             </li>
             {%- endif %}
@@ -19,7 +26,7 @@
             {%- assign next_title = page.next.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
             <li class="col-6 ms-auto">
               <a class="btn-solid theme-primary w-100 justify-content-end rounded-start-0 rounded-end" href="{{ page.next.url | absolute_url | escape }}" rel="next">
-                <span class="text-truncate">{% if next_title != empty %}<span class="visually-hidden">Next: </span>{{ next_title }}{% else %}Next{% endif %}</span>
+                <span class="text-truncate">{% if next_title != empty %}<span class="visually-hidden">{{ adjacent_next_title[0] }}</span>{{ next_title }}{% if adjacent_next_title[1] %}<span class="visually-hidden">{{ adjacent_next_title[1] }}</span>{% endif %}{% else %}{{ adjacent_next }}{% endif %}</span>
                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
               </a>
             </li>

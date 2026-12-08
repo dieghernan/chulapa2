@@ -6,20 +6,22 @@
   passes the generated list as include.toc and places this column in the
   article's row.
 {%- endcomment -%}
+{%- include snippets/ui.html -%}
+{%- assign sidetoc_title = ui.sidetoc.toggle | default: ui_en.sidetoc.toggle | escape -%}
 <div class="chulapa-sidetoc lg:col-2 print:d-none">
             <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
               <button class="btn-solid theme-inverse rounded-pill" type="button"
                       data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
-                <i class="bi bi-list" aria-hidden="true"></i>On this page
+                <i class="bi bi-list" aria-hidden="true"></i>{{ sidetoc_title }}
               </button>
             </div>
             <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
               <div class="drawer-header">
-                <h2 class="drawer-title" id="chulapa-sidetoc-title">On this page</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close the table of contents"></button>
+                <h2 class="drawer-title" id="chulapa-sidetoc-title">{{ sidetoc_title }}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.sidetoc.close | default: ui_en.sidetoc.close | escape }}"></button>
               </div>
               <div class="drawer-body">
-                <nav id="sidetoc" aria-label="Side table of contents">
+                <nav id="sidetoc" aria-label="{{ ui.sidetoc.label | default: ui_en.sidetoc.label | escape }}">
                   {{ include.toc }}
                 </nav>
               </div>

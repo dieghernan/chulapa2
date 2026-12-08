@@ -1,0 +1,13 @@
+{%- comment -%}
+  Loads the interface strings for the page's language from _data/locales:
+    {% include snippets/ui.html %}
+  Sets ui, the dictionary of the language's primary subtag (es-ES reads
+  es.yml), and ui_en, the English one. Use a string with an English
+  fallback for keys the dictionary lacks:
+    {{ ui.search.label | default: ui_en.search.label }}
+  Sets page_language too.
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign ui_language = include.lang | default: page_language | downcase | split: '-' | first -%}
+{%- assign ui_en = site.data.locales.en -%}
+{%- assign ui = site.data.locales[ui_language] | default: ui_en -%}

@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
   spec.metadata["plugin_type"] = "theme"
 
   spec.files = Dir.chdir(__dir__) do
-    Dir.glob("{_includes,_layouts,_sass,assets}/**/*").select { |file| File.file?(file) }
+    Dir.glob("{_data,_includes,_layouts,_sass,assets}/**/*").select { |file| File.file?(file) }
       .reject { |file| file.start_with?("_includes/demos/") } + %w[LICENSE README.md]
   end
 

@@ -8,7 +8,7 @@
   showcol (default true), divider (default true) and heading_level
   (default 2).
 {%- endcomment -%}
-{%- include snippets/page-language.html -%}
+{%- include snippets/ui.html -%}
 {%- assign list_docs = include.cacheddocs -%}
 {%- assign list_limit = include.cachedlimit | default: list_docs.size -%}
 {%- assign list_format = include.date_format | default: '%A, %d, %B %Y' -%}
@@ -33,7 +33,7 @@
           {%- if post.date and post.date != site.time %}
           {%- assign row_date = post.date | date: list_format %}
           <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=row_date lang=page_language %}</time>
-          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">updated</span>{% endif %}
+          {%- if post.last_modified_at %}<i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">{{ ui.updated | default: ui_en.updated | escape }}</span>{% endif %}
           {%- endif %}
           {%- if list_showcol and post.collection %}
           <span class="badge border p-category">{{ post.collection }}</span>

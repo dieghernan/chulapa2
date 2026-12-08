@@ -43,3 +43,14 @@ test("adds nothing without hooks or a custom stylesheet", async ({ request }) =>
   expect(html).not.toMatch(/\n\s*\n\s*<\/body>/);
   expect(html).not.toMatch(/\n\s*\n\s*<\/article>/);
 });
+
+test("merges a site's partial dictionaries over the theme's by key", async ({ page }) => {
+  // A new language with one key falls back to English for the rest.
+  await page.goto("test/hooks/pt/");
+  await expect(page.getByRole("link", { name: "Ir para o conteúdo" })).toBeAttached();
+  await expect(page.getByRole("navigation", { name: "Primary" })).toBeAttached();
+  // A changed key keeps the rest of the theme's Spanish dictionary.
+  await page.goto("test/hooks/es/");
+  await expect(page.getByRole("link", { name: "Ir al artículo" })).toBeAttached();
+  await expect(page.getByRole("navigation", { name: "Principal" })).toBeAttached();
+});

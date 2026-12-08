@@ -6,18 +6,21 @@
   such a document with the build time, so that date counts as none. The year and
   anchor ids (#years, #2026) match chulapa's, so existing links keep working.
 {%- endcomment -%}
-{%- include snippets/page-language.html -%}
+{%- include snippets/ui.html -%}
+{%- assign archive_back = ui.archive.back_to_years | default: ui_en.archive.back_to_years | escape -%}
+{%- assign archive_undated_label = ui.archive.undated | default: ui_en.archive.undated | escape -%}
+{%- assign archive_documents = ui.archive.documents | default: ui_en.archive.documents | escape -%}
 {%- include snippets/archive-data.html -%}
 {%- if archive_years.size > 0 or archive_undated.size > 0 %}
-<nav class="chulapa-archive-years row g-3 gx-8 pt-5" id="years" aria-label="Years">
+<nav class="chulapa-archive-years row g-3 gx-8 pt-5" id="years" aria-label="{{ ui.archive.years | default: ui_en.archive.years | escape }}">
   {%- for year in archive_years %}
   <div class="col-12 sm:col-6">
-    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#{{ year.name }}">{{ year.name }} <span class="badge theme-primary rounded-pill">{{ year.items.size }}<span class="visually-hidden"> documents</span></span></a>
+    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#{{ year.name }}">{{ year.name }} <span class="badge theme-primary rounded-pill">{{ year.items.size }}<span class="visually-hidden"> {{ archive_documents }}</span></span></a>
   </div>
   {%- endfor %}
   {%- if archive_undated.size > 0 %}
   <div class="col-12 sm:col-6">
-    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#NA">Undated <span class="badge theme-primary rounded-pill">{{ archive_undated.size }}<span class="visually-hidden"> documents</span></span></a>
+    <a class="d-flex justify-content-between align-items-center border-bottom py-1" href="#NA">{{ archive_undated_label }} <span class="badge theme-primary rounded-pill">{{ archive_undated.size }}<span class="visually-hidden"> {{ archive_documents }}</span></span></a>
   </div>
   {%- endif %}
 </nav>
@@ -30,14 +33,14 @@
   {% include components/simplelist.html cacheddocs=month.items date_format='%A, %d' showcol=showcol divider=false heading_level=4 %}
   <hr class="w-50 mx-auto">
   {%- endfor %}
-  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">Back to the years</span></a></p>
+  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">{{ archive_back }}</span></a></p>
 </section>
 {%- endfor %}
 {%- if archive_undated.size > 0 %}
 <section class="chulapa-archive mt-5" id="NA" aria-labelledby="NA-title">
-  <h2 class="border-bottom" id="NA-title">Undated</h2>
+  <h2 class="border-bottom" id="NA-title">{{ archive_undated_label }}</h2>
   {% include components/simplelist.html cacheddocs=archive_undated showcol=showcol divider=false heading_level=3 %}
-  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">Back to the years</span></a></p>
+  <p class="text-end mb-0"><a class="chulapa-archive-top" href="#years"><i class="bi bi-chevron-up fs-lg" aria-hidden="true"></i><span class="visually-hidden">{{ archive_back }}</span></a></p>
 </section>
 {%- endif %}
 {%- endif -%}

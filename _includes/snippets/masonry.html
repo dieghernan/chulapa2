@@ -7,10 +7,19 @@
 {%- endcomment -%}
 {%- include snippets/gallery-images.html internal=include.internal external=include.external index_sort=include.index_sort index_sort_asc=include.index_sort_asc random=include.random index_items=include.index_items -%}
 {%- if gallery_images -%}
+  {%- include snippets/ui.html -%}
+  {%- assign gallery_open = ui.gallery.open | default: ui_en.gallery.open -%}
+  {%- assign gallery_open_number = ui.gallery.open_number | default: ui_en.gallery.open_number -%}
 <div
   class="chulapa-masonry my-5"
 {%- if include.photoswipe == true %}
   data-photoswipe-gallery="masonry"
+  data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
+  data-viewer-close="{{ ui.gallery.close | default: ui_en.gallery.close | escape }}"
+  data-viewer-zoom="{{ ui.gallery.zoom | default: ui_en.gallery.zoom | escape }}"
+  data-viewer-previous="{{ ui.gallery.previous | default: ui_en.gallery.previous | escape }}"
+  data-viewer-next="{{ ui.gallery.next | default: ui_en.gallery.next | escape }}"
+  data-viewer-error="{{ ui.gallery.error | default: ui_en.gallery.error | escape }}"
 {%- endif %}
 >
   {%- for image in gallery_images %}
@@ -19,7 +28,7 @@
   <a
     class="chulapa-photoswipe-item d-block"
     href="{{ image | absolute_url | escape }}"
-    aria-label="{% if image_alt != '' %}Open image: {{ image_alt | escape }}{% else %}Open image {{ forloop.index }}{% endif %}"
+    aria-label="{% if image_alt != '' %}{{ gallery_open | replace: '%alt%', image_alt | escape }}{% else %}{{ gallery_open_number | replace: '%number%', forloop.index | escape }}{% endif %}"
   >
     <img
       class="chulapa-masonry-img"

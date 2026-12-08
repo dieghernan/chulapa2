@@ -1,26 +1,21 @@
 {%- comment -%}
   Public include kept from Chulapa: {% include snippets/datetranslate.html date=formatted lang="es" %}
-  Translates English day and month names, full or abbreviated, into Spanish,
-  French, German or Italian. Translated dates are in lower case, except for
-  German nouns; English and other languages keep the date as given.
+  Translates English day and month names, full or abbreviated, into the
+  names under date: in the language's dictionary, _data/locales/<lang>.yml.
+  The theme's dictionaries write them in lower case, except for German nouns.
+  English and languages without day and month names keep the date as given.
 {%- endcomment -%}
 {%- assign date_text = include.date -%}
-{%- assign date_lang = include.lang | default: site.locale | default: site.lang | default: 'en' | downcase | slice: 0, 2 -%}
+{%- include snippets/page-language.html -%}
+{%- assign date_lang = include.lang | default: page_language | downcase | split: '-' | first -%}
 {%- assign date_days = nil -%}
-{%- case date_lang -%}
-  {%- when 'es' -%}
-    {%- assign date_days = 'lunes,martes,miércoles,jueves,viernes,sábado,domingo' | split: ',' -%}
-    {%- assign date_months = 'enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre' | split: ',' -%}
-  {%- when 'fr' -%}
-    {%- assign date_days = 'lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche' | split: ',' -%}
-    {%- assign date_months = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ',' -%}
-  {%- when 'de' -%}
-    {%- assign date_days = 'Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag' | split: ',' -%}
-    {%- assign date_months = 'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember' | split: ',' -%}
-  {%- when 'it' -%}
-    {%- assign date_days = 'lunedì,martedì,mercoledì,giovedì,venerdì,sabato,domenica' | split: ',' -%}
-    {%- assign date_months = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ',' -%}
-{%- endcase -%}
+{%- unless date_lang == 'en' -%}
+  {%- assign date_names = site.data.locales[date_lang].date -%}
+  {%- if date_names.days.size == 7 and date_names.months.size == 12 -%}
+    {%- assign date_days = date_names.days -%}
+    {%- assign date_months = date_names.months -%}
+  {%- endif -%}
+{%- endunless -%}
 {%- if date_days -%}
   {%- assign date_en_days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ',' -%}
   {%- assign date_en_months = 'january,february,march,april,may,june,july,august,september,october,november,december' | split: ',' -%}

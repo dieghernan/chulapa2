@@ -21,8 +21,13 @@
     <h
   {%- endfor -%}
 {%- endcapture -%}
-{%- assign anchor_label_prefix = '<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to ' -%}
-{%- assign anchor_body = anchor_label_prefix | append: '%heading%</span>' -%}
+{%- include snippets/ui.html -%}
+{%- assign anchor_label_parts = ui.heading_permalink | default: ui_en.heading_permalink | escape | split: '%heading%' -%}
+{%- assign anchor_label_start = anchor_label_parts[0] | default: '' -%}
+{%- assign anchor_label_end = anchor_label_parts[1] | default: '' -%}
+{%- assign anchor_label_prefix = '<i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">' | append: anchor_label_start -%}
+{%- assign anchor_label_suffix = anchor_label_end | append: '</span>' -%}
+{%- assign anchor_body = anchor_label_prefix | append: '%heading%' | append: anchor_label_suffix -%}
 {%- capture anchored_html -%}
   {%- include vendor/anchor_headings.html html=heading_html headerAttrs='data-chulapa-heading-label' anchorClass='chulapa-heading-anchor' anchorBody=anchor_body -%}
 {%- endcapture -%}
@@ -35,8 +40,8 @@
 {%- assign anchor_start = 'class="chulapa-heading-anchor">' -%}
 {%- for heading_part in heading_parts offset: 1 -%}
   {%- assign anchor_html = heading_part | split: anchor_start -%}
-  {%- assign heading_label = anchor_html[1] | split: '</a>' | first | remove_first: anchor_label_prefix | remove_first: '</span>' | escape_once -%}
-  {%- assign link_label = heading_label | prepend: 'Permalink to ' -%}
+  {%- assign heading_label = anchor_html[1] | split: '</a>' | first | remove_first: anchor_label_prefix | remove_first: anchor_label_suffix | escape_once -%}
+  {%- assign link_label = heading_label | prepend: anchor_label_start | append: anchor_label_end -%}
   {%- capture anchor_title -%}class="chulapa-heading-anchor" title="{{ link_label }}">{%- endcapture -%}
   {%- assign preceding_index = forloop.index0 -%}
   {%- assign heading_open = heading_parts[preceding_index] | split: '<h' | last -%}

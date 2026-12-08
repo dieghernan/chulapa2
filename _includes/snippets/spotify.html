@@ -13,11 +13,12 @@
     {%- else -%}{%- assign spotify_height = nil -%}
   {%- endcase -%}
   {%- if spotify_height -%}
-    {%- assign spotify_default_title = 'Spotify ' | append: spotify_type -%}
+    {%- include snippets/ui.html -%}
+    {%- assign spotify_default_title = ui.spotify[spotify_type] | default: ui_en.spotify[spotify_type] -%}
     {%- assign spotify_title = include.title | strip | default: spotify_default_title -%}
     {%- assign spotify_path = spotify_id | url_encode | prepend: '/' | prepend: spotify_type -%}
 <iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/{{ spotify_path }}" title="{{ spotify_title | escape }}" height="{{ spotify_height }}" loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="visually-hidden-focusable"><a href="https://open.spotify.com/{{ spotify_path }}">Open {{ spotify_title | escape }}</a></p>
+<p class="visually-hidden-focusable"><a href="https://open.spotify.com/{{ spotify_path }}">{{ ui.spotify.open | default: ui_en.spotify.open | replace: '%title%', spotify_title | escape }}</a></p>
   {%- endif -%}
 {%- endif -%}

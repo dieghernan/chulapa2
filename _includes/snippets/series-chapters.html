@@ -5,7 +5,8 @@
   - series_page: the document to show (default page).
   - series_id: show only that series.
   _config.yml names each series under series: <id>: label, with optional
-  part_label (default Part) and index_label (default Series index). A
+  part_label and index_label, which replace the dictionary's series.part
+  and series.index (Part and Series index in English). A
   document joins with series: [{id, order}], an integer order unique in the
   series; the part number follows the sorted order. A series shows once it
   has two published members; duplicate orders keep the URL order and leave
@@ -13,6 +14,9 @@
 {%- endcomment -%}
 {%- assign series_page = include.series_page | default: page -%}
 {%- if series_page.series and site.series -%}
+  {%- include snippets/ui.html -%}
+  {%- assign series_text = ui.series -%}
+  {%- assign series_text_en = ui_en.series -%}
   {%- include snippets/series-documents.html -%}
   {%- include snippets/series-memberships.html memberships=series_page.series -%}
   {%- assign series_page_memberships = series_memberships -%}
@@ -23,8 +27,8 @@
     {%- include snippets/series-data.html id=series_membership.id -%}
     {%- if series_label_check == empty -%}{%- continue -%}{%- endif -%}
     {%- assign series_name = series_label_text | escape_once -%}
-    {%- assign series_part_label = series_config.part_label | default: '' | strip | default: 'Part' -%}
-    {%- assign series_index_label = series_config.index_label | default: '' | strip | default: 'Series index' -%}
+    {%- assign series_part_label = series_config.part_label | default: '' | strip | default: series_text.part | default: series_text_en.part -%}
+    {%- assign series_index_label = series_config.index_label | default: '' | strip | default: series_text.index | default: series_text_en.index -%}
 
     {%- include snippets/series-ordered-chapters.html id=series_membership.id -%}
     {%- if series_chapters.size < 2 -%}{%- continue -%}{%- endif -%}
@@ -56,7 +60,14 @@
     {%- endcapture -%}
     {%- if series_part == 0 -%}{%- continue -%}{%- endif -%}
     {%- assign series_shown = series_shown | plus: 1 -%}
-    {%- capture series_position -%}{{ series_part_label }} {{ series_part }} of {{ series_chapters.size }}{%- endcapture %}
+    {%- assign series_number = series_part | append: '' -%}
+    {%- assign series_total = series_chapters.size | append: '' -%}
+    {%- assign series_position = series_text.position | default: series_text_en.position | replace: '%part%', series_part_label | replace: '%number%', series_number | replace: '%total%', series_total -%}
+    {%- assign series_progress = series_text.progress | default: series_text_en.progress | replace: '%number%', series_number | replace: '%total%', series_total -%}
+    {%- assign series_progress_label = series_text.progress_label | default: series_text_en.progress_label | escape | replace: '%series%', series_name | replace: '%position%', series_position | escape_once -%}
+    {%- assign series_nav_label = series_text.nav | default: series_text_en.nav | escape | replace: '%series%', series_name -%}
+    {%- assign series_previous_text = series_text.previous | default: series_text_en.previous | escape -%}
+    {%- assign series_next_text = series_text.next | default: series_text_en.next | escape %}
   <div class="chulapa-series">
     {%- assign series_warnings = series_warnings | strip %}
     {%- if series_warnings != empty %}
@@ -65,19 +76,19 @@
     <p class="fw-bold mb-0">{{ series_label_html }}</p>
     <p class="mb-0">{{ series_position | escape }}</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="{{ series_part }}" max="{{ series_chapters.size }}" aria-label="{{ series_name }} progress, {{ series_position | escape }}">{{ series_part }} of {{ series_chapters.size }}</progress>
-      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="{{ series_name }} previous and next">
+      <progress class="chulapa-series-progress" value="{{ series_part }}" max="{{ series_chapters.size }}" aria-label="{{ series_progress_label }}">{{ series_progress | escape }}</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="{{ series_nav_label }}">
         {%- if series_previous %}
         {%- capture series_previous_title %}{% include snippets/series-chapter-title.html chapter=series_previous %}{% endcapture %}
-        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: {{ series_previous_title }}</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>{{ series_previous_text }}<span class="visually-hidden">: {{ series_previous_title }}</span></a>
         {%- else %}
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>{{ series_previous_text }}</button>
         {%- endif %}
         {%- if series_next %}
         {%- capture series_next_title %}{% include snippets/series-chapter-title.html chapter=series_next %}{% endcapture %}
-        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {{ series_next_title }}</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">{{ series_next_text }}<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {{ series_next_title }}</span></a>
         {%- else %}
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>{{ series_next_text }}<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         {%- endif %}
       </nav>
     </div>
