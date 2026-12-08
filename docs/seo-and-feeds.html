@@ -257,7 +257,7 @@ JSON-LD graph. It works without settings and improves with the keys below.</p>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">description</code></td>
-      <td>Plain-text description. Without it, the home page uses the site <code class="language-plaintext highlighter-rouge">description</code>, and other pages their excerpt and then their subtitle.</td>
+      <td>Plain-text description. Without it, the home page uses the site <code class="language-plaintext highlighter-rouge">description</code>, and other pages their excerpt and then their subtitle. The home page falls back to the site <code class="language-plaintext highlighter-rouge">subtitle</code> last.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">canonical_url</code></td>
@@ -266,7 +266,10 @@ JSON-LD graph. It works without settings and improves with the keys below.</p>
   </tbody>
 </table></div>
 
-<p>The home page title adds its subtitle unless <code class="language-plaintext highlighter-rouge">seo_title</code> is set.</p>
+<p>Other pages add the site <code class="language-plaintext highlighter-rouge">title</code> to their own title, and the home page title
+adds its subtitle, or else the site <code class="language-plaintext highlighter-rouge">subtitle</code>.
+<a href="configuration#site-identity"><code class="language-plaintext highlighter-rouge">title_separator</code></a> joins them. <code class="language-plaintext highlighter-rouge">seo_title</code>
+replaces the whole browser title.</p>
 
 <h2 id="sharing-metadata" aria-label="Sharing metadata">Sharing metadata<a href="#sharing-metadata" class="chulapa-heading-anchor" title="Permalink to Sharing metadata"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Sharing metadata</span></a></h2>
 

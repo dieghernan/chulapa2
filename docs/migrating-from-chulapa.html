@@ -745,6 +745,25 @@ set <code class="language-plaintext highlighter-rouge">author.x_handle</code> ex
 in <code class="language-plaintext highlighter-rouge">_config.yml</code> to emit <code class="language-plaintext highlighter-rouge">twitter:creator</code>. Use <code class="language-plaintext highlighter-rouge">x_handle</code> at the site root for
 the site account (<code class="language-plaintext highlighter-rouge">twitter:site</code>).</p>
 
+<p><code class="language-plaintext highlighter-rouge">title_separator</code> still joins the parts of the browser title, but its
+default is now <code class="language-plaintext highlighter-rouge">·</code> instead of <code class="language-plaintext highlighter-rouge">|</code>. Set <code class="language-plaintext highlighter-rouge">title_separator: "|"</code> to keep
+<span class="chulapa">chulapa</span>’s titles. On the home page the title adds the page’s
+<code class="language-plaintext highlighter-rouge">subtitle</code>, or else the site’s, after the page’s own <code class="language-plaintext highlighter-rouge">title</code> when it has
+one; <span class="chulapa">chulapa</span> always used the site’s title and subtitle there.</p>
+
+<p>A page without <code class="language-plaintext highlighter-rouge">description</code> takes its excerpt, then its subtitle. The home
+page takes the site <code class="language-plaintext highlighter-rouge">description</code> before its excerpt, and the site
+<code class="language-plaintext highlighter-rouge">subtitle</code> last. <span class="chulapa">chulapa</span> prefixed the page’s subtitle to the excerpt, as
+“Subtitle - excerpt”, used the excerpt before the site description on the
+home page, and fell back to the first paragraph of the content. Set
+<code class="language-plaintext highlighter-rouge">description</code> where the excerpt does not fit.</p>
+
+<p><span class="chulapa">chulapa2</span> no longer writes <code class="language-plaintext highlighter-rouge">&lt;meta name="author"&gt;</code>, <code class="language-plaintext highlighter-rouge">copyright</code> or
+<code class="language-plaintext highlighter-rouge">thumbnail</code>, nor a default <code class="language-plaintext highlighter-rouge">robots</code> tag or <code class="language-plaintext highlighter-rouge">twitter:description</code>. The JSON-LD
+graph, <code class="language-plaintext highlighter-rouge">article:author</code> and the author’s <code class="language-plaintext highlighter-rouge">h-card</code> identify the author, the
+footer shows the copyright, <code class="language-plaintext highlighter-rouge">og:image</code> names the sharing image, and X reads
+<code class="language-plaintext highlighter-rouge">og:description</code>. Pages without <code class="language-plaintext highlighter-rouge">robots</code> remain indexable.</p>
+
 <p>Use <code class="language-plaintext highlighter-rouge">author.name</code> for a page author. If your front matter used a plain
 <code class="language-plaintext highlighter-rouge">author: "Name"</code> value, move it to <code class="language-plaintext highlighter-rouge">author.name</code> for the whole page or to
 <code class="language-plaintext highlighter-rouge">citation.author</code> for the citation widget and Google Scholar.</p>
@@ -775,6 +794,10 @@ their series with <code class="language-plaintext highlighter-rouge">isPartOf</c
 emits <code class="language-plaintext highlighter-rouge">"@id": null</code>. Rebuild it from the series nodes in the head, which use
 the same <code class="language-plaintext highlighter-rouge">#series-&lt;id&gt;</code> identifiers. To build the identifier in the hook,
 use <code class="language-plaintext highlighter-rouge">'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor</code>.</p>
+
+<p>The article header keeps its Microformats2 classes, such as <code class="language-plaintext highlighter-rouge">p-name</code>,
+<code class="language-plaintext highlighter-rouge">p-summary</code> and <code class="language-plaintext highlighter-rouge">dt-published</code>, but the breadcrumb drops its Schema.org
+microdata. The <code class="language-plaintext highlighter-rouge">BreadcrumbList</code> in the JSON-LD graph replaces it.</p>
 
 <p>Video includes mark each player as a <code class="language-plaintext highlighter-rouge">VideoObject</code>. Supply the video’s
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -1214,8 +1237,6 @@ classes, or use Bootstrap Icons.</p>
 <h2 id="not-available-yet" aria-label="Not available yet">Not available yet<a href="#not-available-yet" class="chulapa-heading-anchor" title="Permalink to Not available yet"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Not available yet</span></a></h2>
 
 <ul>
-  <li>Microformats2 and Schema.org markup in the article header, which the
-metadata audit will decide.</li>
   <li>A RubyGems package of <span class="chulapa">chulapa2</span>.</li>
 </ul>
 

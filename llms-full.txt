@@ -1647,6 +1647,25 @@ set `author.x_handle` explicitly in the page front matter or on the site author
 in `_config.yml` to emit `twitter:creator`. Use `x_handle` at the site root for
 the site account (`twitter:site`).
 
+`title_separator` still joins the parts of the browser title, but its
+default is now `·` instead of `|`. Set `title_separator: "|"` to keep
+chulapa's titles. On the home page the title adds the page's
+`subtitle`, or else the site's, after the page's own `title` when it has
+one; chulapa always used the site's title and subtitle there.
+
+A page without `description` takes its excerpt, then its subtitle. The home
+page takes the site `description` before its excerpt, and the site
+`subtitle` last. chulapa prefixed the page's subtitle to the excerpt, as
+"Subtitle - excerpt", used the excerpt before the site description on the
+home page, and fell back to the first paragraph of the content. Set
+`description` where the excerpt does not fit.
+
+chulapa2 no longer writes `<meta name="author">`, `copyright` or
+`thumbnail`, nor a default `robots` tag or `twitter:description`. The JSON-LD
+graph, `article:author` and the author's `h-card` identify the author, the
+footer shows the copyright, `og:image` names the sharing image, and X reads
+`og:description`. Pages without `robots` remain indexable.
+
 Use `author.name` for a page author. If your front matter used a plain
 `author: "Name"` value, move it to `author.name` for the whole page or to
 `citation.author` for the citation widget and Google Scholar.
@@ -1677,6 +1696,10 @@ their series with `isPartOf`. A copy of the chulapa documentation's
 emits `"@id": null`. Rebuild it from the series nodes in the head, which use
 the same `#series-<id>` identifiers. To build the identifier in the hook,
 use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_anchor`.
+
+The article header keeps its Microformats2 classes, such as `p-name`,
+`p-summary` and `dt-published`, but the breadcrumb drops its Schema.org
+microdata. The `BreadcrumbList` in the JSON-LD graph replaces it.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -1950,8 +1973,6 @@ classes, or use Bootstrap Icons.
 
 ## Not available yet
 
-- Microformats2 and Schema.org markup in the article header, which the
-  metadata audit will decide.
 - A RubyGems package of chulapa2.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
@@ -1977,7 +1998,8 @@ in [Theming and skins](theming), and metadata in
 | --- | --- | --- |
 | `title` | | Plain-text site name for the browser tab, metadata, breadcrumb and the navbar brand fallback. |
 | `description` | | Metadata description of the home page and the feeds. |
-| `subtitle` | | Short tagline. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
+| `title_separator` | `·` | Joins the page title and `title`, or the home page's title and subtitle, in the browser tab and sharing title. |
+| `subtitle` | | Short tagline. The home page's browser title adds it when the page has no subtitle. The Atom and RSS feeds add it to their title, and RSS uses it as its description when `description` is unset. |
 | `url` and `baseurl` | | Public origin, such as `https://ana.github.io`, and path, such as `/blog`. Layouts build asset and link URLs from both. |
 | `lang` | `en-US` | Site language for `<html lang>`, the feeds, the [interface strings](#interface-language) and translated dates. |
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
@@ -2818,10 +2840,13 @@ JSON-LD graph. It works without settings and improves with the keys below.
 | Key | Effect |
 | --- | --- |
 | `seo_title` | Replaces the browser title without changing the visible heading. |
-| `description` | Plain-text description. Without it, the home page uses the site `description`, and other pages their excerpt and then their subtitle. |
+| `description` | Plain-text description. Without it, the home page uses the site `description`, and other pages their excerpt and then their subtitle. The home page falls back to the site `subtitle` last. |
 | `canonical_url` | The page's preferred address, for republished content. An absolute HTTP(S) URL or a site path starting with `/`. Used in the canonical link, sharing tags, share links, citations and feeds. |
 
-The home page title adds its subtitle unless `seo_title` is set.
+Other pages add the site `title` to their own title, and the home page title
+adds its subtitle, or else the site `subtitle`.
+[`title_separator`](configuration#site-identity) joins them. `seo_title`
+replaces the whole browser title.
 
 ## Sharing metadata
 
