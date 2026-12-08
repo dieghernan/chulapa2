@@ -215,6 +215,8 @@ search:
 ```
 
 Words between percent signs, such as `%query%`, are replaced with values.
+Day and month names, under `date`, need all seven days, Monday first, and
+all twelve months; otherwise dates stay in English.
 The theme's
 [`en.yml`](https://github.com/dieghernan/chulapa2/blob/main/_data/locales/en.yml)
 lists every key and placeholder.

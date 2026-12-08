@@ -346,6 +346,14 @@ const statusDefaults = {
   statusUnavailable: "Search is not available right now.",
 };
 const message = (box, key) => box.dataset[key] || statusDefaults[key];
+// Numbers follow the page language; a lang the browser rejects uses its default.
+const formatCount = (count) => {
+  try {
+    return count.toLocaleString(document.documentElement.lang || undefined);
+  } catch {
+    return count.toLocaleString();
+  }
+};
 
 const resultLimit = (box) => box.dataset.mode === "page" ? 50 : 8;
 
@@ -380,7 +388,7 @@ function render(box, query, results, total = results.length) {
   if (!query) status.textContent = results.length ? message(box, "statusSuggested") : "";
   else if (results.length === 0) status.textContent = message(box, "statusNone").replace("%query%", () => query);
   else if (total === 1) status.textContent = message(box, "statusOne");
-  else status.textContent = message(box, "statusOther").replace("%count%", total.toLocaleString(document.documentElement.lang || undefined));
+  else status.textContent = message(box, "statusOther").replace("%count%", formatCount(total));
   if (all) {
     const link = all.querySelector("a");
     const target = new URL(link.href);
