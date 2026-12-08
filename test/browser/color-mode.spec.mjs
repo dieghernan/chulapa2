@@ -231,7 +231,7 @@ test("tints the browser toolbar with the navbar in each mode", async ({ page }) 
     const pixel = new OffscreenCanvas(1, 1).getContext("2d");
     pixel.fillStyle = getComputedStyle(navbar).backgroundColor;
     pixel.fillRect(0, 0, 1, 1);
-    return `#${[...pixel.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+    return `#${Array.from(pixel.getImageData(0, 0, 1, 1).data.slice(0, 3), (value) => value.toString(16).padStart(2, "0")).join("")}`;
   });
   await expect(themeColor).toHaveCount(1);
   const light = await navbarColor();

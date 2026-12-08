@@ -59,7 +59,7 @@ test("rerenders Mermaid for explicit and system modes and keeps the source on re
     const pixel = new OffscreenCanvas(1, 1).getContext("2d");
     pixel.fillStyle = getComputedStyle(body).backgroundColor;
     pixel.fillRect(0, 0, 1, 1);
-    return `#${[...pixel.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+    return `#${Array.from(pixel.getImageData(0, 0, 1, 1).data.slice(0, 3), (value) => value.toString(16).padStart(2, "0")).join("")}`;
   });
   await expect(svg).toHaveAttribute("data-background", await bodyHex());
   await expect(svg).toHaveAttribute("data-border", /^#[0-9a-f]{6}$/);
