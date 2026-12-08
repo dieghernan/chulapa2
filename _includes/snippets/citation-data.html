@@ -15,14 +15,28 @@
   {%- capture citation_title -%}{%- include snippets/citation-title.html value=page.title -%}{%- endcapture -%}
 {%- endif -%}
 
+{%- comment -%}
+  The work's language: citation.language, else the page language unless it
+  is English, so English pages keep their entries as they were. The visible
+  reference marks the title and container with citation_text_lang, which is
+  empty for English pages.
+{%- endcomment -%}
+{%- include snippets/page-language.html -%}
+{%- assign citation_page_primary = page_language | downcase | split: '-' | first -%}
+{%- assign citation_text_lang = '' -%}
+{%- unless citation_page_primary == 'en' -%}{%- assign citation_text_lang = page_language -%}{%- endunless -%}
+{%- assign citation_language = page.citation.language | strip | default: citation_text_lang -%}
+
 {%- comment -%} BibTeX's entry type, and the visible reference's type. {%- endcomment -%}
 {%- assign citation_container_source = page.citation['container-title'] -%}
 {%- capture citation_container -%}{%- include snippets/citation-title.html value=citation_container_source -%}{%- endcapture -%}
 {%- assign citation_type = 'misc' -%}
+{%- assign citation_container_is_site = false -%}
 {%- if page.citation.type == 'article-journal' -%}
   {%- assign citation_type = 'article' -%}
 {%- elsif citation_container == empty -%}
   {%- capture citation_container -%}{%- include snippets/citation-title.html value=site.title -%}{%- endcapture -%}
+  {%- assign citation_container_is_site = true -%}
 {%- endif -%}
 {%- assign citation_apa_type = page.citation.type | strip -%}
 {%- if citation_apa_type == empty and page.collection == 'posts' -%}{%- assign citation_apa_type = 'post-weblog' -%}{%- endif -%}

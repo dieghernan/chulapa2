@@ -8,6 +8,21 @@
 {%- comment -%} The reference shows plain text, the same as the BibTeX entry readers copy. {%- endcomment -%}
 {%- assign citation_display_title = citation_title | escape -%}
 {%- assign citation_display_container = citation_container | escape -%}
+{%- comment -%}
+  The block is in English. The title keeps the page's language, and the
+  container the page's or, when it is the site title, the site's.
+{%- endcomment -%}
+{%- unless citation_text_lang == empty -%}
+  {%- capture citation_display_title %}<span lang="{{ citation_text_lang | escape }}">{{ citation_display_title }}</span>{% endcapture -%}
+{%- endunless -%}
+{%- assign citation_container_lang = citation_text_lang -%}
+{%- if citation_container_is_site -%}
+  {%- assign citation_container_lang = site.lang | default: site.locale | default: 'en-US' | strip | replace: '_', '-' -%}
+{%- endif -%}
+{%- assign citation_container_primary = citation_container_lang | downcase | split: '-' | first -%}
+{%- unless citation_container_lang == empty or citation_container_primary == 'en' -%}
+  {%- capture citation_display_container %}<span lang="{{ citation_container_lang | escape }}">{{ citation_display_container }}</span>{% endcapture -%}
+{%- endunless -%}
 {%- capture citation_apa_authors -%}
   {%- for citation_apa_item in citation_apa_names -%}
     {%- unless forloop.first -%}
@@ -70,6 +85,7 @@
 {% endif %}{% if citation_issue != empty %}  <span class="na">number</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_issue -%} }</span>,
 {% endif %}{% if citation_bib_pages != empty %}  <span class="na">pages</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_bib_pages -%} }</span>,
 {% endif %}{% endif %}{% if citation_doi != empty %}  <span class="na">doi</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_doi -%} }</span>,
+{% endif %}{% if citation_language != empty %}  <span class="na">language</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_language -%} }</span>,
 {% endif %}{% if citation_url != empty %}  <span class="na">url</span> = <span class="s">{ {{- citation_url | escape -}} }</span>,
 {% endif %}}</code></pre>
                   </div>

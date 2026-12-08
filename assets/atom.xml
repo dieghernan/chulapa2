@@ -58,6 +58,7 @@ sitemap: false
   {%- include snippets/document-images.html document=document -%}
   {%- assign entry_image = resolved_document_image -%}
   {%- assign entry_tags = document.tags | sort -%}
+  {%- assign entry_language = document.lang | default: document.locale | strip | replace: '_', '-' -%}
   {%- comment -%} Relative content links resolve against the original document, even when its canonical URL differs. {%- endcomment -%}
   {%- assign entry_base = canonical_path | absolute_url | uri_escape -%}
   {%- capture item_html -%}
@@ -70,7 +71,7 @@ sitemap: false
     <p>{{ feed_reading_minutes }} min.</p>
     {{ document.content | markdownify }}
   {%- endcapture %}
-  <entry>
+  <entry{% if entry_language != empty and entry_language != feed_language %} xml:lang="{{ entry_language | xml_escape }}"{% endif %}>
     <title type="text">{{ feed_plain_text | xml_escape }}</title>
     <link href="{{ canonical_url | xml_escape }}" rel="alternate" type="text/html" title="{{ feed_plain_text | xml_escape }}" />
     {% if document.date != site.time -%}

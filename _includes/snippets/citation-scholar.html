@@ -19,11 +19,14 @@
     {%- endif %}
     <meta name="citation_publication_date" content="{{ scholar_date }}">
   {%- endif -%}
+  {%- if citation_language != empty %}
+    <meta name="citation_language" content="{{ citation_language | escape }}">
+  {%- endif -%}
   {%- if citation_url != empty %}
     <meta name="citation_fulltext_html_url" content="{{ citation_url | escape }}">
   {%- endif -%}
   {%- comment -%} Fields passed through as entered: citation key, then tag name. {%- endcomment -%}
-  {%- assign scholar_fields = 'pdf-url:pdf_url,available-date:online_date,abstract-url:abstract_html_url,abstract:abstract,keyword:keywords,language:language,isbn:isbn,issn:issn,eissn:eissn,pmid:pmid,container-title-short:journal_abbrev,collection-title:series_title' | split: ',' -%}
+  {%- assign scholar_fields = 'pdf-url:pdf_url,available-date:online_date,abstract-url:abstract_html_url,abstract:abstract,keyword:keywords,isbn:isbn,issn:issn,eissn:eissn,pmid:pmid,container-title-short:journal_abbrev,collection-title:series_title' | split: ',' -%}
   {%- for scholar_field in scholar_fields -%}
     {%- assign scholar_field_names = scholar_field | split: ':' -%}
     {%- assign scholar_field_key = scholar_field_names[0] -%}

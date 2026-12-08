@@ -154,10 +154,12 @@ citation:
 
 Without them, `author` comes from the page's or the site's `author.name`,
 `title`, `issued` and `url` from the page, and `container-title` from the
-site title. Google Scholar also reads `pdf-url`, `available-date`,
-`abstract`, `abstract-url`, `keyword`, `language`, `isbn`, `issn`, `eissn`,
-`pmid`, `container-title-short`, `collection-title`, `page-first` and
-`page-last`.
+site title. `language` defaults to the page language when it is not
+English, and goes to BibTeX and Google Scholar. The citation text stays in
+English, with the title marked in the page language. Google Scholar also
+reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
+`isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
+`collection-title`, `page-first` and `page-last`.
 
 ## Math and diagrams
 
@@ -173,7 +175,7 @@ its source. [Add rich content](rich-content#diagrams) has examples.
 
 | Key | Effect |
 | --- | --- |
-| `lang` | Language tag, such as `es-ES`, overriding the site language for the page. |
+| `lang` | Language tag, such as `es-ES`, overriding the site language for the page. It sets `<html lang>`, the [interface language](configuration#interface-language), dates, sharing and structured data metadata, the [citation](#citation) language and the page's entry in the Atom and JSON feeds. |
 | `include_on_search` | `false` keeps the page out of the site search. |
 | `include_on_feed` | `true` adds a dated document to the [feeds](seo-and-feeds#feeds). |
 | `sitemap` | `false` keeps the page out of the sitemaps. |

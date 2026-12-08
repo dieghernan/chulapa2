@@ -7,6 +7,10 @@ author: Auteur
 table_of_contents: Table des matières
 comments: Commentaires
 
+disqus:
+  noscript: "Activez JavaScript pour voir les %link%."
+  link: commentaires gérés par Disqus
+
 navbar:
   label: Principale
   toggle: Afficher ou masquer la navigation

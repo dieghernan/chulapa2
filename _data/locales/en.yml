@@ -15,6 +15,10 @@ author: Author
 table_of_contents: Table of contents
 comments: Comments
 
+disqus:
+  noscript: "Please enable JavaScript to view the %link%."
+  link: comments powered by Disqus
+
 navbar:
   label: Primary
   toggle: Toggle navigation

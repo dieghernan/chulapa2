@@ -3,6 +3,7 @@ layout: default
 title: A map of the market stalls
 date: 2026-05-20
 include_on_feed: true
+lang: en-GB
 canonical_url: /test/notes/market-map/?label=a%26b&view=full
 header_image: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
 header_img: /test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg
