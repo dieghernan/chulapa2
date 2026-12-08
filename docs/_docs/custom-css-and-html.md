@@ -67,6 +67,15 @@ Put the icon files at the root of your site. Current browsers use the SVG,
 older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.
 
+Some mobile browsers, such as Chrome on Android, tint their toolbar with
+the page's `theme-color`. The theme uses the navbar background and updates
+it when the visitor changes the color mode. To pick another color, add your
+own tag to `custom_head.html`:
+
+```html
+<meta name="theme-color" content="#285d70">
+```
+
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).
 

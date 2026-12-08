@@ -14,6 +14,10 @@ test("places chulapa's custom hooks around the theme stylesheets and scripts", a
   expect(position("custom.css")).toBeLessThan(position("custom_head"));
   expect(order.at(-1)).toBe("custom_head");
 
+  // A theme-color tag written by the site replaces the navbar tint.
+  await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#285d70");
+
   // custom.scss compiles with Dart Sass and loads after the theme.
   const stylesheet = page.locator('link[href$="/assets/css/custom.css"]');
   expect(loaded.has(await stylesheet.getAttribute("href"))).toBe(true);

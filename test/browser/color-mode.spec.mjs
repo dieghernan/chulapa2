@@ -222,3 +222,23 @@ test.describe("without JavaScript", () => {
     await expect(body).toHaveCSS("background-color", primaryBackground);
   });
 });
+
+test("tints the browser toolbar with the navbar in each mode", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("test/themed/");
+  const themeColor = page.locator('meta[name="theme-color"]');
+  const navbarColor = () => page.locator("#site-header .chulapa-navbar").evaluate((navbar) => {
+    const pixel = new OffscreenCanvas(1, 1).getContext("2d");
+    pixel.fillStyle = getComputedStyle(navbar).backgroundColor;
+    pixel.fillRect(0, 0, 1, 1);
+    return `#${Array.from(pixel.getImageData(0, 0, 1, 1).data.slice(0, 3), (value) => value.toString(16).padStart(2, "0")).join("")}`;
+  });
+  await expect(themeColor).toHaveCount(1);
+  const light = await navbarColor();
+  await expect(themeColor).toHaveAttribute("content", light);
+
+  await colorMode(page).choose("dark");
+  const dark = await navbarColor();
+  expect(dark).not.toBe(light);
+  await expect(themeColor).toHaveAttribute("content", dark);
+});

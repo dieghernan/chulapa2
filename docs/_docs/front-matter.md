@@ -166,7 +166,7 @@ reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 | Key | Effect |
 | --- | --- |
 | `mathjax` | `true` loads [MathJax](https://www.mathjax.org/) and renders formulas between `$$`. |
-| `mermaid` | `true` renders fenced `mermaid` blocks as [Mermaid](https://mermaid.js.org/) diagrams, in the active color mode. |
+| `mermaid` | `true` renders fenced `mermaid` blocks as [Mermaid](https://mermaid.js.org/) diagrams, in the skin's colors and the active color mode. |
 
 Both load only on pages that set them. A diagram whose script fails shows
 its source. [Add rich content](rich-content#diagrams) has examples.
