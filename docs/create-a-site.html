@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-07 -->
+    <!-- Page build 2026-12-08 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -261,15 +261,15 @@ set <strong>Source</strong> to <strong>GitHub Actions</strong>.</p>
 <p><strong>Check:</strong> the Source menu shows GitHub Actions.</p>
 
 <p>The template includes a workflow, <code class="language-plaintext highlighter-rouge">.github/workflows/pages.yml</code>, that tells
-GitHub Actions how to build and publish the site. It ran once when you
-created the repository and failed, because Pages was still off. The next
-step starts it again.</p>
+GitHub Actions how to build and publish the site. It skipped the commit that
+created the repository, while Pages was still off, so your next commit
+publishes the site.</p>
 
 <h2 id="3-change-the-site-details" aria-label="3. Change the site details">3. Change the site details<a href="#3-change-the-site-details" class="chulapa-heading-anchor" title="Permalink to 3. Change the site details"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to 3. Change the site details</span></a></h2>
 
 <p><code class="language-plaintext highlighter-rouge">_config.yml</code> holds your site’s settings. Go back to <strong>Code</strong>, open
 <code class="language-plaintext highlighter-rouge">_config.yml</code> and select the pencil icon to edit it. Change these three
-lines at the start of section A:</p>
+lines under <strong>1. Getting started</strong>:</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">title               </span><span class="pi">:</span>     <span class="s">My first site</span>
 <span class="na">description         </span><span class="pi">:</span>     <span class="s">Notes and stories from Madrid</span>
