@@ -25,6 +25,7 @@
 {%- endif -%}
 {%- assign recommendation_keys = recommendation_keys | sort | reverse -%}
 {%- include snippets/ui.html -%}
+{%- include snippets/page-language.html -%}
 {%- if include.mode == 'random' -%}
   {%- assign recommendation_keys = recommendation_keys | sample: recommendation_keys.size -%}
   {%- assign recommendation_label = page.random_label -%}
@@ -53,14 +54,22 @@
               {%- for recommendation_key in recommendation_keys limit: 6 %}
               {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
               {%- assign document = recommendation_docs[recommendation_index] %}
+              {%- include snippets/document-excerpt.html document=document words=15 %}
+              {%- assign document_excerpt = excerpt_html %}
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
-                    {%- if document.subtitle %}
-                    <p class="card-text small mb-0">{{ document.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+                    {%- if card_excerpt != empty %}
+                    <p class="card-text small mb-0">{{ document_excerpt }}</p>
                     {%- endif %}
                   </div>
+                  {%- if document.date and document.date != site.time and document.show_date != false %}
+                  {%- assign recommendation_date = document.date | date: '%B %Y' %}
+                  <div class="card-footer bg-transparent small">
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
+                  </div>
+                  {%- endif %}
                 </div>
               </li>
               {%- endfor %}
