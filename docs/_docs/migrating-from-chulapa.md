@@ -316,6 +316,9 @@ corner radii, with these changes:
 - Sketchy is not bundled.
 - A skin without a dark counterpart gets a generated one with
   `use-dual-mode`.
+- The browser toolbar tint, `theme-color`, follows the navbar background
+  in each color mode, instead of `vars.primary`. A `theme-color` tag in
+  `_includes/custom/custom_head.html` still takes precedence.
 
 The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
 records each skin's details.
