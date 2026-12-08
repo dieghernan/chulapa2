@@ -1031,6 +1031,31 @@ details:not(.accordion-item)[open] > summary::before {
   border-radius: 0.5rem;
 }
 
+/* PhotoSwipe shows each image's description centered below it, clear of the
+   counter and buttons at the top. A dark backing keeps white text legible
+   if a long description reaches the image. */
+.pswp__caption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  inline-size: fit-content;
+  max-inline-size: min(48rem, 100% - 2rem);
+  margin-inline: auto;
+  padding: var(--bs-spacer-2) var(--bs-spacer-3);
+  border-radius: 0.5rem 0.5rem 0 0;
+  background-color: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pswp__caption[hidden] {
+  display: none;
+}
+
 /* Chulapa's Kramdown callouts, such as {: .callout-note}. Each type takes
    the color role of GitHub's alerts: note info, tip success, important
    primary, warning warning and caution danger, as in chulapa after v2.3.0.

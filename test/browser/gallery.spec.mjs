@@ -118,8 +118,23 @@ test("opens opt-in masonry images with keyboard and restores focus", async ({ pa
   expect(photoSwipeRequests).toContain(`${photoSwipeCdn}photoswipe.esm.min.js`);
   expect(photoSwipeRequests).toContain(`${photoSwipeCdn}photoswipe.css`);
 
+  // The description shows below the image, once for screen readers.
+  const caption = viewer.locator(".pswp__caption");
+  await expect(caption).toBeVisible();
+  await expect(caption).toHaveText("A view of Madrid");
+  await expect(caption).toHaveAttribute("aria-hidden", "true");
+  const currentImage = viewer.locator('.pswp__item[aria-hidden="false"] img.pswp__img:not(.pswp__img--placeholder)');
+  await expect.poll(async () => (await caption.boundingBox()).y - (await currentImage.boundingBox()).y - (await currentImage.boundingBox()).height).toBeGreaterThanOrEqual(-1);
+
   await page.keyboard.press("ArrowLeft");
   await expect(viewer.locator(".pswp__counter")).toHaveText("5 / 6");
+  // A decorative image has no caption.
+  await expect(caption).toBeHidden();
+  await page.keyboard.press("ArrowRight");
+  await expect(caption).toHaveText("A view of Madrid");
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.locator(".pswp__counter")).toHaveText("1 / 6");
+  await expect(caption).toHaveText("A nighttime view of Madrid");
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
   await expect(trigger).toBeFocused();
