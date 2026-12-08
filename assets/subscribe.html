@@ -5,7 +5,7 @@ permalink: /subscribe/
 sitemap: false
 include_on_search: false
 ---
-{%- include snippets/ui.html %}
+{%- include snippets/ui.html -%}
 <main class="container py-5">
   <h1>{{ ui.feeds.subscribe | default: ui_en.feeds.subscribe | escape }}</h1>
   <p>{{ ui.feeds.subscribe_intro | default: ui_en.feeds.subscribe_intro | escape }}</p>

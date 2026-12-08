@@ -399,9 +399,11 @@ default is now `·` instead of `|`. Set `title_separator: "|"` to keep
 one; <span class="chulapa">chulapa</span> always used the site's title and subtitle there.
 
 A page without `description` takes its excerpt, then its subtitle. The home
-page takes the site `description` before its excerpt. <span class="chulapa">chulapa</span> put the
-subtitle before the excerpt and fell back to the first paragraph of the
-content; set `description` where the excerpt does not fit.
+page takes the site `description` before its excerpt, and the site
+`subtitle` last. <span class="chulapa">chulapa</span> prefixed the page's subtitle to the excerpt, as
+"Subtitle - excerpt", used the excerpt before the site description on the
+home page, and fell back to the first paragraph of the content. Set
+`description` where the excerpt does not fit.
 
 <span class="chulapa">chulapa2</span> no longer writes `<meta name="author">`, `copyright` or
 `thumbnail`, nor a default `robots` tag or `twitter:description`. The JSON-LD

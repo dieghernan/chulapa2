@@ -14,6 +14,8 @@ config = Jekyll.configuration(
   "url" => ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173"),
   # The site's own dictionaries; the theme's come from the root _data below.
   "data_dir" => "test/_hooks/_data",
+  # A site tagline, which the home page's browser title adds.
+  "subtitle" => "A theme for hooks",
   # Disqus, for the comment strings of the language pages.
   "comments" => { "provider" => "disqus", "disqus_shortname" => "fixture" },
   "unpublished" => true,

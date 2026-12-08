@@ -282,5 +282,6 @@ test("a home page without a title shows the site's title and description (#192)"
   const header = page.locator("header.chulapa-header");
   await expect(header.getByRole("heading", { level: 1 })).toHaveText("chulapa2");
   await expect(header.locator(".chulapa-subtitle")).toHaveText("A Jekyll theme built on Bootstrap 6.");
-  await expect(page).toHaveTitle(/^chulapa2\b/);
+  // The browser title adds the site subtitle when the page has none.
+  await expect(page).toHaveTitle("chulapa2 · A theme for hooks");
 });
