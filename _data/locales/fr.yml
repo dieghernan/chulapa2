@@ -113,6 +113,8 @@ feeds:
   atom: Flux Atom
   rss: Flux RSS
   json: Flux JSON
+  guest_author: Auteur invité
+  unknown_author: Auteur inconnu
 
 carousel:
   label: Images

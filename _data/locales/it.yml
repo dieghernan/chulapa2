@@ -113,6 +113,8 @@ feeds:
   atom: Feed Atom
   rss: Feed RSS
   json: Feed JSON
+  guest_author: Autore ospite
+  unknown_author: Autore sconosciuto
 
 carousel:
   label: Immagini
