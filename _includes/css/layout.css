@@ -665,6 +665,7 @@ body {
   flex-shrink: 0;
   inline-size: clamp(4rem, 20%, 7.5rem);
   max-inline-size: none;
+  block-size: auto;
   margin-block: 0;
   margin-inline: auto 0;
   aspect-ratio: 3 / 2;
