@@ -1,6 +1,8 @@
 @font-face {
   font-family: Chulapa;
-  src: url("../fonts/chulapa/Chulapa-Bold.otf") format("opentype");
+  src:
+    url("../fonts/chulapa/Chulapa-Bold.woff2") format("woff2"),
+    url("../fonts/chulapa/Chulapa-Bold.otf") format("opentype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;

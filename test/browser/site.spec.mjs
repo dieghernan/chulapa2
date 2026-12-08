@@ -37,6 +37,9 @@ test("loads Bootstrap from the CDN and renders Markdown with the Chulapa font", 
     const fonts = await document.fonts.load('700 1rem "Chulapa"');
     return fonts.some((font) => font.status === "loaded");
   })).toBe(true);
+  // Browsers take the WOFF2 file; the OpenType file stays at chulapa's path.
+  const fontFiles = [...loaded].filter((url) => url.includes("/fonts/chulapa/"));
+  expect(fontFiles.map((url) => url.split("/").pop())).toEqual(["Chulapa-Bold.woff2"]);
 
   const attribution = page.getByRole("contentinfo").getByRole("link", { name: "chulapa2 Jekyll Theme" });
   await expect(attribution).toHaveAttribute("href", "https://dieghernan.github.io/chulapa2/");
