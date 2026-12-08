@@ -1766,7 +1766,8 @@ See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/RE
 - The separate dark stylesheet `assets/css/dark/main.css`. `main.css`
   holds both color modes.
 - The font file `assets/fonts/Chulapa/Chulapa-Bold_vmod.otf`. The
-  typeface is at `assets/fonts/chulapa/Chulapa-Bold.otf`.
+  typeface is at `assets/fonts/chulapa/Chulapa-Bold.woff2`, with
+  `Chulapa-Bold.otf` beside it.
 - Legacy `vars` names without a CSS token. See
   [Legacy `vars` names](#legacy-vars-names).
 
