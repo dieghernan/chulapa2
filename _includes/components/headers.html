@@ -20,14 +20,14 @@
   {%- unless header_image == empty %}
   {%- if header_type == 'image' %}
   <div class="container">
-    <img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}"
+    <img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
          alt="{{ resolved_header_image_alt | escape }}">
   </div>
   {%- elsif is_hero %}
-  <img class="chulapa-hero-img" src="{{ header_image | absolute_url | escape_once }}"
+  <img class="chulapa-hero-img" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
        alt="{{ resolved_header_image_alt | escape }}">
   {%- else %}
-  <img class="chulapa-header-banner" src="{{ header_image | absolute_url | escape_once }}"
+  <img class="chulapa-header-banner" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
        alt="{{ resolved_header_image_alt | escape }}">
   {%- endif %}
   {%- endunless %}

@@ -109,6 +109,8 @@ for (const width of [390, 1280]) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(photo).toHaveAttribute("src", /\/chulapa2\/test\/dual\/test\/_fixtures\/juan-gomez-XO3v5IAeAR4-unsplash\.jpg$/);
     await expect.poll(() => photo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    // The header photo is above the fold, so the browser fetches it first.
+    await expect(photo).toHaveAttribute("fetchpriority", "high");
     const intrinsicRatio = await photo.evaluate((image) => image.naturalWidth / image.naturalHeight);
     const bounds = await photo.boundingBox();
     expect(bounds.width / bounds.height).toBeCloseTo(intrinsicRatio, 2);

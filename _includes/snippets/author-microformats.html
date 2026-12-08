@@ -1,7 +1,8 @@
 {%- comment -%}
   A hidden p-author h-card for include.author, or the site author.
   It starts on a new line at indent, the whitespace of the surrounding
-  markup, and outputs nothing without an author name. Trim the whitespace
+  markup, and outputs nothing without an author name. The avatar is a data
+  element, so the hidden card downloads no image. Trim the whitespace
   before the include tag, so an empty card leaves no blank line.
 {%- endcomment -%}
 {%- include snippets/author-identity.html author=include.author -%}
@@ -14,7 +15,7 @@
   <a class="u-url" href="{{ identity_url | absolute_url | escape }}">{{ identity_name | escape }}</a>
   {%- endif %}
   {%- if identity_avatar != empty %}
-  <img class="u-photo" src="{{ identity_avatar | absolute_url | escape }}" alt="">
+  <data class="u-photo" value="{{ identity_avatar | absolute_url | escape }}"></data>
   {%- endif %}
   {%- if identity_author.location %}
   <span class="p-region">{{ identity_author.location | escape }}</span>
