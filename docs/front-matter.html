@@ -613,10 +613,12 @@ point and the same collection one more. Documents need 3 points.</p>
 
 <p>Without them, <code class="language-plaintext highlighter-rouge">author</code> comes from the page’s or the site’s <code class="language-plaintext highlighter-rouge">author.name</code>,
 <code class="language-plaintext highlighter-rouge">title</code>, <code class="language-plaintext highlighter-rouge">issued</code> and <code class="language-plaintext highlighter-rouge">url</code> from the page, and <code class="language-plaintext highlighter-rouge">container-title</code> from the
-site title. Google Scholar also reads <code class="language-plaintext highlighter-rouge">pdf-url</code>, <code class="language-plaintext highlighter-rouge">available-date</code>,
-<code class="language-plaintext highlighter-rouge">abstract</code>, <code class="language-plaintext highlighter-rouge">abstract-url</code>, <code class="language-plaintext highlighter-rouge">keyword</code>, <code class="language-plaintext highlighter-rouge">language</code>, <code class="language-plaintext highlighter-rouge">isbn</code>, <code class="language-plaintext highlighter-rouge">issn</code>, <code class="language-plaintext highlighter-rouge">eissn</code>,
-<code class="language-plaintext highlighter-rouge">pmid</code>, <code class="language-plaintext highlighter-rouge">container-title-short</code>, <code class="language-plaintext highlighter-rouge">collection-title</code>, <code class="language-plaintext highlighter-rouge">page-first</code> and
-<code class="language-plaintext highlighter-rouge">page-last</code>.</p>
+site title. <code class="language-plaintext highlighter-rouge">language</code> defaults to the page language when it is not
+English, and goes to Google Scholar as written, such as <code class="language-plaintext highlighter-rouge">es-ES</code>. The
+citation text stays in English, with the title marked in that language. Google Scholar also
+reads <code class="language-plaintext highlighter-rouge">pdf-url</code>, <code class="language-plaintext highlighter-rouge">available-date</code>, <code class="language-plaintext highlighter-rouge">abstract</code>, <code class="language-plaintext highlighter-rouge">abstract-url</code>, <code class="language-plaintext highlighter-rouge">keyword</code>,
+<code class="language-plaintext highlighter-rouge">isbn</code>, <code class="language-plaintext highlighter-rouge">issn</code>, <code class="language-plaintext highlighter-rouge">eissn</code>, <code class="language-plaintext highlighter-rouge">pmid</code>, <code class="language-plaintext highlighter-rouge">container-title-short</code>,
+<code class="language-plaintext highlighter-rouge">collection-title</code>, <code class="language-plaintext highlighter-rouge">page-first</code> and <code class="language-plaintext highlighter-rouge">page-last</code>.</p>
 
 <h2 id="math-and-diagrams" aria-label="Math and diagrams">Math and diagrams<a href="#math-and-diagrams" class="chulapa-heading-anchor" title="Permalink to Math and diagrams"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Math and diagrams</span></a></h2>
 
@@ -654,7 +656,7 @@ its source. <a href="rich-content#diagrams">Add rich content</a> has examples.</
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">lang</code></td>
-      <td>Language tag, such as <code class="language-plaintext highlighter-rouge">es-ES</code>, overriding the site language for the page.</td>
+      <td>Language tag, such as <code class="language-plaintext highlighter-rouge">es-ES</code>, overriding the site language for the page. It sets <code class="language-plaintext highlighter-rouge">&lt;html lang&gt;</code>, the <a href="configuration#interface-language">interface language</a>, dates, sharing and structured data metadata, the <a href="#citation">citation</a> language and the page’s entry in the Atom and JSON feeds.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">include_on_search</code></td>

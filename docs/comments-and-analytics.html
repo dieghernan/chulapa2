@@ -294,6 +294,12 @@ the <code class="language-plaintext highlighter-rouge">data-theme</code> attribu
 mode. Giscus loads it from your published site, so it works once the site
 is online.</p>
 
+<p>To show Giscus in each page’s language, replace its <code class="language-plaintext highlighter-rouge">data-lang</code> attribute
+with the first part of the page’s language tag, such as <code class="language-plaintext highlighter-rouge">es</code> for <code class="language-plaintext highlighter-rouge">es-ES</code>:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code>data-lang="<span class="cp">{{</span><span class="w"> </span><span class="nv">page_language</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">split</span><span class="p">:</span><span class="w"> </span><span class="s1">'-'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">first</span><span class="w"> </span><span class="cp">}}</span>"
+</code></pre></div></div>
+
 <h2 id="add-disqus-comments" aria-label="Add Disqus comments">Add Disqus comments<a href="#add-disqus-comments" class="chulapa-heading-anchor" title="Permalink to Add Disqus comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add Disqus comments</span></a></h2>
 
 <p>Use the shortname from your Disqus admin, the part before <code class="language-plaintext highlighter-rouge">.disqus.com</code>:</p>

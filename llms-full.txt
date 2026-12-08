@@ -904,6 +904,13 @@ The theme generates that stylesheet and switches it with the site's color
 mode. Giscus loads it from your published site, so it works once the site
 is online.
 
+To show Giscus in each page's language, replace its `data-lang` attribute
+with the first part of the page's language tag, such as `es` for `es-ES`:
+
+```liquid
+data-lang="{{ page_language | split: '-' | first }}"
+```
+
 ## Add Disqus comments
 
 Use the shortname from your Disqus admin, the part before `.disqus.com`:
@@ -1359,7 +1366,9 @@ These settings and front matter keys behave as in chulapa:
   chulapa left out. BibTeX values keep balanced braces, such as `{R}` to
   protect capitalization, which chulapa escaped; unbalanced braces are still
   escaped. The BibTeX disclosure uses a chevron that turns when it opens,
-  like the series index.
+  like the series index. A page in a language other than English now gives its
+  language to Google Scholar even without `citation.language`, which
+  chulapa required.
 - Series navigation: the `series` configuration, the `series` front matter
   and the `snippets/series-chapters.html` include with `series_page` and
   `series_id`. With `--unpublished`, unpublished chapters now count, since
@@ -2338,10 +2347,12 @@ citation:
 
 Without them, `author` comes from the page's or the site's `author.name`,
 `title`, `issued` and `url` from the page, and `container-title` from the
-site title. Google Scholar also reads `pdf-url`, `available-date`,
-`abstract`, `abstract-url`, `keyword`, `language`, `isbn`, `issn`, `eissn`,
-`pmid`, `container-title-short`, `collection-title`, `page-first` and
-`page-last`.
+site title. `language` defaults to the page language when it is not
+English, and goes to Google Scholar as written, such as `es-ES`. The
+citation text stays in English, with the title marked in that language. Google Scholar also
+reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
+`isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
+`collection-title`, `page-first` and `page-last`.
 
 ## Math and diagrams
 
@@ -2357,7 +2368,7 @@ its source. [Add rich content](rich-content#diagrams) has examples.
 
 | Key | Effect |
 | --- | --- |
-| `lang` | Language tag, such as `es-ES`, overriding the site language for the page. |
+| `lang` | Language tag, such as `es-ES`, overriding the site language for the page. It sets `<html lang>`, the [interface language](configuration#interface-language), dates, sharing and structured data metadata, the [citation](#citation) language and the page's entry in the Atom and JSON feeds. |
 | `include_on_search` | `false` keeps the page out of the site search. |
 | `include_on_feed` | `true` adds a dated document to the [feeds](seo-and-feeds#feeds). |
 | `sitemap` | `false` keeps the page out of the sitemaps. |
@@ -2860,7 +2871,9 @@ explicit `date`. Without one, it joins the feeds only with
 `last_modified_at`, which becomes its feed date. Each entry names its
 document's `author`, or the site author. The feed title is the site
 `title`, its description the site `description`, and its icon
-`navbar.brand.img`.
+`navbar.brand.img`. The feeds take the site language. An entry whose
+`lang` differs gives its own language in Atom and JSON Feed. RSS has no
+field for it.
 
 ## Structured data
 
