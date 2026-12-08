@@ -54,6 +54,13 @@ The theme generates that stylesheet and switches it with the site's color
 mode. Giscus loads it from your published site, so it works once the site
 is online.
 
+To show Giscus in each page's language, replace its `data-lang` attribute
+with the first part of the page's language tag, such as `es` for `es-ES`:
+
+```liquid
+data-lang="{{ page_language | split: '-' | first }}"
+```
+
 ## Add Disqus comments
 
 Use the shortname from your Disqus admin, the part before `.disqus.com`:

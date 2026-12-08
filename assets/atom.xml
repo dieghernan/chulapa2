@@ -41,15 +41,17 @@ sitemap: false
   {% if og_image -%}
   <logo>{{ og_image | absolute_url | xml_escape }}</logo>
   {% endif -%}
+  {%- comment %} Entries without an author name one in the feed's language. {% endcomment %}
+  {%- include snippets/ui.html lang=feed_language %}
   {% for document in alldocs %}
   {%- include snippets/canonical-url.html url=document.url canonical=document.canonical_url -%}
   {%- include snippets/author-identity.html author=document.author -%}
   {%- assign entry_author_name = identity_name -%}
   {%- if entry_author_name == empty -%}
     {%- if resolved_page_author -%}
-      {%- assign entry_author_name = "Guest author" -%}
+      {%- assign entry_author_name = ui.feeds.guest_author | default: ui_en.feeds.guest_author -%}
     {%- else -%}
-      {%- assign entry_author_name = "Unknown author" -%}
+      {%- assign entry_author_name = ui.feeds.unknown_author | default: ui_en.feeds.unknown_author -%}
     {%- endif -%}
   {%- endif -%}
   {%- include snippets/feed-reading-time.html html=document.content -%}
@@ -58,6 +60,10 @@ sitemap: false
   {%- include snippets/document-images.html document=document -%}
   {%- assign entry_image = resolved_document_image -%}
   {%- assign entry_tags = document.tags | sort -%}
+  {%- assign entry_language = document.lang | default: document.locale | strip | replace: '_', '-' -%}
+  {%- comment -%} Language tags ignore case. {%- endcomment -%}
+  {%- assign entry_language_key = entry_language | downcase -%}
+  {%- assign feed_language_key = feed_language | downcase -%}
   {%- comment -%} Relative content links resolve against the original document, even when its canonical URL differs. {%- endcomment -%}
   {%- assign entry_base = canonical_path | absolute_url | uri_escape -%}
   {%- capture item_html -%}
@@ -70,7 +76,7 @@ sitemap: false
     <p>{{ feed_reading_minutes }} min.</p>
     {{ document.content | markdownify }}
   {%- endcapture %}
-  <entry>
+  <entry{% if entry_language != empty and entry_language_key != feed_language_key %} xml:lang="{{ entry_language | xml_escape }}"{% endif %}>
     <title type="text">{{ feed_plain_text | xml_escape }}</title>
     <link href="{{ canonical_url | xml_escape }}" rel="alternate" type="text/html" title="{{ feed_plain_text | xml_escape }}" />
     {% if document.date != site.time -%}

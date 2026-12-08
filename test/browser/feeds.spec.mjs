@@ -23,6 +23,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
         root: doc.documentElement.localName,
         self: doc.querySelector('link[rel="self"]')?.getAttribute("href"),
         guidPermalinks: Array.from(doc.querySelectorAll("item > guid"), (guid) => guid.getAttribute("isPermaLink")),
+        entryLanguages: Array.from(doc.querySelectorAll("entry"), (entry) => entry.getAttribute("xml:lang")),
         entries: Array.from(doc.querySelectorAll("entry, item"), (entry) => ({
           title: entry.querySelector("title").textContent,
           id: entry.querySelector("id, guid").textContent,
@@ -31,6 +32,8 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
       };
     }, await response.text());
     expect(xml.root).toBe(root);
+    // An entry in a language other than the site's says so in Atom.
+    if (root === "feed") expect(xml.entryLanguages).toEqual(["en-GB", null]);
     expect(xml.self).toBe(home + file);
     if (root === "rss") expect(xml.guidPermalinks).toEqual(["true", "true"]);
     expect(xml.entries).toEqual([
@@ -53,6 +56,8 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
   expect(feed.items[0].image).toBe(home + "test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg");
   expect(feed.items[1].authors).toEqual([{ name: "Fixture Author", url: home + "test/article/" }]);
   expect(feed.items[1]).not.toHaveProperty("image");
+  expect(feed.items[0].language).toBe("en-GB");
+  expect(feed.items[1]).not.toHaveProperty("language");
 });
 
 test("advertises all three feeds and links to them from the subscription page", async ({ baseURL, page, request }) => {

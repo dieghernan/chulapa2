@@ -15,6 +15,10 @@ author: Author
 table_of_contents: Table of contents
 comments: Comments
 
+disqus:
+  noscript: "Please enable JavaScript to view the %link%."
+  link: comments powered by Disqus
+
 navbar:
   label: Primary
   toggle: Toggle navigation
@@ -117,6 +121,8 @@ feeds:
   atom: Atom feed
   rss: RSS feed
   json: JSON Feed
+  guest_author: Guest author
+  unknown_author: Unknown author
 
 carousel:
   label: Images

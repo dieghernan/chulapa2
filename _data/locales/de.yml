@@ -7,6 +7,10 @@ author: Autor
 table_of_contents: Inhaltsverzeichnis
 comments: Kommentare
 
+disqus:
+  noscript: "Aktiviere JavaScript, um die %link% zu sehen."
+  link: Kommentare von Disqus
+
 navbar:
   label: Hauptnavigation
   toggle: Navigation ein- oder ausblenden
@@ -109,6 +113,8 @@ feeds:
   atom: Atom-Feed
   rss: RSS-Feed
   json: JSON-Feed
+  guest_author: Gastautor
+  unknown_author: Unbekannter Autor
 
 carousel:
   label: Bilder

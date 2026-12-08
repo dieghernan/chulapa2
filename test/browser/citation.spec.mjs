@@ -84,6 +84,33 @@ test("cites a post from its date, title and site author when the page author is 
   ]);
 });
 
+test("gives a cited page's language to Google Scholar and the reference", async ({ page }) => {
+  await page.goto("test/article/citation-es/");
+  const block = page.getByRole("region", { name: "How to cite this post" });
+  await expect(block).toHaveAttribute("lang", "en");
+  // The title keeps the page's language; the site title, the site's.
+  await expect(reference(page).locator("[lang]")).toHaveCount(1);
+  await expect(reference(page).locator('[lang="es-ES"]')).toHaveText("Horarios de los mercados");
+  // BibTeX has no field for a language tag: biblatex's langid needs a babel name.
+  await expect(block.locator("pre code")).not.toContainText("lang");
+  expect(await scholar(page)).toContainEqual(["citation_language", "es-ES"]);
+  // The page's other metadata takes the same language.
+  await expect(page.locator("html")).toHaveAttribute("lang", "es-ES");
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "es_ES");
+  const graph = JSON.parse(await page.locator('head script[type="application/ld+json"]').textContent())["@graph"];
+  expect(graph.filter((node) => node.inLanguage).map((node) => node.inLanguage)).toEqual(["es-ES"]);
+
+  // citation.language names the work's language on any page.
+  await page.goto("test/article/citation-language/");
+  // The title takes the work's language; the site title stays in English.
+  await expect(reference(page).locator("[lang]")).toHaveCount(1);
+  await expect(reference(page).locator('[lang="fr"]')).toHaveText("Hours of the city markets");
+
+  // English pages keep their Scholar tags without a language.
+  await page.goto("test/posts/tapas/");
+  expect((await scholar(page)).map(([name]) => name)).not.toContain("citation_language");
+});
+
 test("cites a page without a date, and stays off with citation: false", async ({ page }) => {
   await page.goto("test/article/citation-webpage/");
   const url = page.url();

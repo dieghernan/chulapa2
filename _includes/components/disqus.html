@@ -6,5 +6,7 @@
      data-page-url="{{ disqus_page_url | escape }}"{% unless disqus_page_id == empty %}
      data-page-id="{{ disqus_page_id | escape }}"{% endunless %}></div>
 <script type="module" src="{{ '/assets/js/chulapa_disqus.js' | absolute_url }}"></script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+{%- include snippets/ui.html %}
+{%- capture disqus_link %}<a href="https://disqus.com/?ref_noscript">{{ ui.disqus.link | default: ui_en.disqus.link | escape }}</a>{% endcapture %}
+<noscript>{{ ui.disqus.noscript | default: ui_en.disqus.noscript | escape | replace: '%link%', disqus_link }}</noscript>
 {%- endunless -%}

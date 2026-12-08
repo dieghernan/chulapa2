@@ -8,6 +8,22 @@
 {%- comment -%} The reference shows plain text, the same as the BibTeX entry readers copy. {%- endcomment -%}
 {%- assign citation_display_title = citation_title | escape -%}
 {%- assign citation_display_container = citation_container | escape -%}
+{%- comment -%}
+  The block is in English. The title takes the work's language, and the
+  container the page's or, when it is the site title, the site's.
+{%- endcomment -%}
+{%- assign citation_title_primary = citation_language | downcase | split: '-' | first -%}
+{%- unless citation_language == empty or citation_title_primary == 'en' -%}
+  {%- capture citation_display_title %}<span lang="{{ citation_language | escape }}">{{ citation_display_title }}</span>{% endcapture -%}
+{%- endunless -%}
+{%- assign citation_container_lang = citation_text_lang -%}
+{%- if citation_container_is_site -%}
+  {%- assign citation_container_lang = site.lang | default: site.locale | default: 'en-US' | strip | replace: '_', '-' -%}
+{%- endif -%}
+{%- assign citation_container_primary = citation_container_lang | downcase | split: '-' | first -%}
+{%- unless citation_container_lang == empty or citation_container_primary == 'en' -%}
+  {%- capture citation_display_container %}<span lang="{{ citation_container_lang | escape }}">{{ citation_display_container }}</span>{% endcapture -%}
+{%- endunless -%}
 {%- capture citation_apa_authors -%}
   {%- for citation_apa_item in citation_apa_names -%}
     {%- unless forloop.first -%}

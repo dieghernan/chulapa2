@@ -7,6 +7,10 @@ author: Autoría
 table_of_contents: Índice
 comments: Comentarios
 
+disqus:
+  noscript: "Activa JavaScript para ver los %link%."
+  link: comentarios con Disqus
+
 navbar:
   label: Principal
   toggle: Mostrar u ocultar la navegación
@@ -109,6 +113,8 @@ feeds:
   atom: Feed Atom
   rss: Feed RSS
   json: Feed JSON
+  guest_author: Autoría invitada
+  unknown_author: Autoría desconocida
 
 carousel:
   label: Imágenes
