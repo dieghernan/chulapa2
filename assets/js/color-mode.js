@@ -48,7 +48,7 @@
           icon.className = choice.querySelector(".bi").className;
           // theme-selector.html writes the label in the page's language.
           const state = trigger.dataset.stateLabel || "Color mode: %mode%";
-          trigger.setAttribute("aria-label", state.replace("%mode%", choice.textContent.trim()));
+          trigger.setAttribute("aria-label", state.replace("%mode%", () => choice.textContent.trim()));
         }
       }
     }

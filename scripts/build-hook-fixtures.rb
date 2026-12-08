@@ -12,6 +12,8 @@ config = Jekyll.configuration(
   "baseurl" => "/chulapa2/test/hooks",
   # scripts/preview-test.mjs passes the URL for the configured test port.
   "url" => ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173"),
+  # The site's own dictionaries; the theme's come from the root _data below.
+  "data_dir" => "test/_hooks/_data",
   "unpublished" => true,
   "quiet" => true
 )
@@ -21,10 +23,16 @@ site_includes = File.join(hooks, "_includes")
 theme_includes = site.includes_load_paths
 site.define_singleton_method(:includes_load_paths) { [site_includes, *theme_includes] }
 site.read
+# Jekyll merges a theme's _data under the site's, key by key.
+theme_data = Jekyll::DataReader.new(site).read("_data")
+site.data = Jekyll::Utils.deep_merge_hashes(theme_data, site.data)
 site.pages.select! { |page| page.path == "test/markdown.md" || page.path.start_with?("assets/") }
 site.pages << Jekyll::Page.new(site, hooks, "assets/css", "custom.scss")
 # A home page without a title, whose header falls back to the site's (#192).
 site.pages << Jekyll::Page.new(site, hooks, "", "index.html")
+# Pages that read partial site dictionaries (#36).
+site.pages << Jekyll::Page.new(site, hooks, "", "pt.md")
+site.pages << Jekyll::Page.new(site, hooks, "", "es.md")
 site.static_files.select! { |file| file.relative_path.start_with?("/assets/") }
 site.posts.docs.clear
 site.render

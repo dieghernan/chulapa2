@@ -1135,13 +1135,14 @@ details:not(.accordion-item)[open] > summary::before {
 
 {%- comment %}
   Titles come from the dictionaries in _data/locales: English for every
-  page, then each other language for the pages written in it.
+  page, then each other language for the pages written in it. The :lang()
+  rules win by specificity, so the sort only keeps the output stable.
 {% endcomment %}
 {%- assign callout_locales = site.data.locales | sort %}
 {%- for locale in callout_locales %}
 {%- if locale[0] == 'en' %}{% assign callout_lang = '' %}{% else %}{% capture callout_lang %}:lang({{ locale[0] }}){% endcapture %}{% endif %}
 {%- for callout in locale[1].callouts %}
-.callout-{{ callout[0] }}{{ callout_lang }} { --chulapa-callout-title: "{{ callout[1] | replace: '\', '\\' | replace: '"', '\\"' }}"; }
+.callout-{{ callout[0] }}{{ callout_lang }} { --chulapa-callout-title: "{{ callout[1] | strip_newlines | replace: '\', '\\' | replace: '"', '\\"' }}"; }
 {%- endfor %}
 {%- endfor %}
 

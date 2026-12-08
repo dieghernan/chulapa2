@@ -6,7 +6,8 @@
   English and languages without day and month names keep the date as given.
 {%- endcomment -%}
 {%- assign date_text = include.date -%}
-{%- assign date_lang = include.lang | default: site.locale | default: site.lang | default: 'en' | downcase | slice: 0, 2 -%}
+{%- include snippets/page-language.html -%}
+{%- assign date_lang = include.lang | default: page_language | downcase | split: '-' | first -%}
 {%- assign date_days = nil -%}
 {%- unless date_lang == 'en' -%}
   {%- assign date_names = site.data.locales[date_lang].date -%}

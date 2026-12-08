@@ -105,6 +105,8 @@ recommendations:
 archive:
   years: Years
   back_to_years: Back to the years
+  undated: Undated
+  documents: documents
 
 footer:
   links: Footer links

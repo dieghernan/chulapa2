@@ -97,6 +97,8 @@ recommendations:
 archive:
   years: Années
   back_to_years: Revenir aux années
+  undated: Sans date
+  documents: documents
 
 footer:
   links: Liens du pied de page

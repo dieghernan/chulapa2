@@ -97,6 +97,8 @@ recommendations:
 archive:
   years: Jahre
   back_to_years: Zurück zu den Jahren
+  undated: Ohne Datum
+  documents: Dokumente
 
 footer:
   links: Links in der Fußzeile

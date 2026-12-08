@@ -378,7 +378,7 @@ function render(box, query, results, total = results.length) {
     return entry;
   }));
   if (!query) status.textContent = results.length ? message(box, "statusSuggested") : "";
-  else if (results.length === 0) status.textContent = message(box, "statusNone").replace("%query%", query);
+  else if (results.length === 0) status.textContent = message(box, "statusNone").replace("%query%", () => query);
   else if (total === 1) status.textContent = message(box, "statusOne");
   else status.textContent = message(box, "statusOther").replace("%count%", total.toLocaleString(document.documentElement.lang || undefined));
   if (all) {
