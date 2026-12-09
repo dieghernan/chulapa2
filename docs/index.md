@@ -53,11 +53,11 @@ project_links:
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
-  <div class="d-flex justify-content-center flex-column sm:flex-row sm:align-items-stretch my-6 sm:my-4 gap-4">
-    <a class="btn-solid theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs/create-a-site" | relative_url }}"><i class="bi bi-window-plus" aria-hidden="true"></i> Create a site</a>
-    <a class="btn-outline theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Read the docs</a>
+  <div class="d-flex justify-content-center flex-column sm:flex-row sm:align-items-stretch my-6 sm:my-4 gap-2">
+    <a class="btn-solid theme-info btn-lg col sm:col-auto align-self-center " href="{{ "/docs/create-a-site" | relative_url }}"><i class="bi bi-window-plus" aria-hidden="true"></i> Create a site</a>
+    <a class="btn-solid theme-accent btn-lg col sm:col-auto align-self-center " href="{{ "/docs" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Read the docs</a>
     <div class="btn-group col sm:col-auto align-self-center ">
-      <button type="button" class="btn-solid theme-accent theme-subtle btn-lg" data-bs-toggle="menu" aria-expanded="false">
+      <button type="button" class="btn-solid theme-inverse btn-lg" data-bs-toggle="menu" aria-expanded="false">
         <i class="bi bi-rocket-takeoff" aria-hidden="true"></i> AI & Agents <span class="bi bi-chevron-expand" aria-hidden="true"></span><span class="visually-hidden">Toggle menu</span>
       </button>
       <div class="menu" style="--bs-menu-min-width: 240px;">

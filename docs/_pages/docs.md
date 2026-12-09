@@ -23,29 +23,48 @@ sections:
     text: How and why <span class="chulapa">chulapa2</span> works as it does.
 ---
 
-The documentation follows [Diátaxis](https://diataxis.fr/): tutorials to
-learn, how-to guides for a task, reference for the details and explanation
-for the reasons behind the design.
-
-<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
+The documentation follows [Diátaxis](https://diataxis.fr/):
 
 {%- include snippets/series-documents.html %}
+<div class="row row-cols-1 md:row-cols-2 g-4">
 {%- for section in page.sections %}
 {%- include snippets/series-ordered-chapters.html id=section.id %}
 {%- assign section_docs = series_chapters %}
+{% case section.id %}
+  {% when 'tutorials' %}
+    {% assign icon = "bi-mortarboard" %}
+  {% when 'how-to' %}
+    {% assign icon = "bi-tools" %}
+  {% when 'reference' %}
+    {% assign icon = "bi-book" %}
+  {% else %}
+    {% assign icon = "bi-lightbulb" %}
+{% endcase %}
 {%- if section_docs.size > 0 %}
-
-<section aria-labelledby="{{ section.id }}">
-  <h2 id="{{ section.id }}">{{ site.series[section.id].label }}</h2>
-  <p class="fg-secondary">{{ section.text }}</p>
-  <div class="list-group mb-8">
-    {%- for doc in section_docs %}
-    <a class="list-group-item list-group-item-action" href="{{ doc.url | relative_url }}">
-      <span class="d-block fw-bold">{{ doc.title }}</span>
-      <span class="d-block fs-sm fg-secondary">{{ doc.subtitle }}</span>
-    </a>
-    {%- endfor %}
+  <div class="col">
+    <div class="card border-0">
+      <div class="card-body px-0">
+        <div class="accordion accordion-flush theme-accent hover-lift">
+          <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
+          <summary class="accordion-header flex-wrap">
+          <span class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></span>
+            <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg><span class="w-100 fg-secondary mt-3">{{ section.text }}</span>
+          </summary>
+          <div class="accordion-body list-group list-group-flush bg-subtle-accent">
+          {%- for doc in section_docs %}
+            <a class="list-group-item list-group-item-action" href="{{ doc.url | relative_url }}">
+            <span class="d-block fw-bold fg-body">{{ doc.title }}</span>
+            <span class="d-block fs-sm fg-secondary">{{ doc.subtitle }}</span>
+            </a>
+          {%- endfor %}
+          </div>
+          </details>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
 {%- endif %}
 {%- endfor %}
+</div>
+
+<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
