@@ -20,6 +20,8 @@ and other contributors. Each image shows the same sample content, so you can
 compare colors, typography and components. Open a preview for the settings
 and interactive examples, and use the skin selector there to switch skins.
 
+<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
+
 {% assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "date" | reverse %}
 
 <p class="fs-lg"><strong>{{ catalog_skins.size }}</strong> skins available.</p>

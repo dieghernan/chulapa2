@@ -27,6 +27,8 @@ The documentation follows [Diátaxis](https://diataxis.fr/): tutorials to
 learn, how-to guides for a task, reference for the details and explanation
 for the reasons behind the design.
 
+<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
+
 {%- include snippets/series-documents.html %}
 {%- for section in page.sections %}
 {%- include snippets/series-ordered-chapters.html id=section.id %}

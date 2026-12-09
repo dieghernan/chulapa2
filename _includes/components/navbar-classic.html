@@ -103,7 +103,7 @@
 </nav>
 {%- if search_provider != '' %}
 {%- unless page.layout == 'search' %}
-<dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+<dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
   <div class="dialog-header">
     <h2 class="dialog-title fs-md" id="chulapa-search-title">{{ search_label | escape }}</h2>
     <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="{{ ui.search.close | default: ui_en.search.close | escape }}"></button>

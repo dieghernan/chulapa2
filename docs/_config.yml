@@ -31,6 +31,7 @@ google_fonts:
 
 chulapa-skin:
   highlight: theme
+  autothemer: false
   use-dual-mode: true
   vars:
     font-mono: "Fira Code, ui-monospace, monospace"
@@ -57,7 +58,7 @@ footer:
 # A.4. Search engines
 search:
   provider: minisearch
-  maxwords: 600
+  maxwords: 1500
   algolia_logo: true
 
 algolia:
