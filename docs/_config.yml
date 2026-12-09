@@ -7,8 +7,10 @@ ignore_theme_config: true
 title: chulapa2
 description: A Jekyll theme built on Bootstrap 6.
 lang: en
+social_locale: en_US
 url: "https://dieghernan.github.io"
 baseurl: "/chulapa2"
+x_handle: dhernangomez
 
 author:
   name: dieghernan

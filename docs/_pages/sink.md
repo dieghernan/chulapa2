@@ -74,6 +74,12 @@ which can be further customized through `autothemer` and `vars`.
     const name = document.getElementById("skin-palette-name");
     const base = "{{ '/assets/css/skins/' | relative_url }}";
 
+    const notifyThemeChange = () => {
+      document.dispatchEvent(new Event("chulapa:themechange"));
+    };
+
+    stylesheet.addEventListener("load", notifyThemeChange);
+
     select.addEventListener("change", () => {
       const skin = select.value;
       const url = new URL(window.location.href);
@@ -82,6 +88,7 @@ which can be further customized through `autothemer` and `vars`.
         stylesheet.disabled = true;
         name.textContent = "";
         url.searchParams.delete("skin");
+        notifyThemeChange();
       } else {
         name.textContent = skin;
         stylesheet.href = `${base}${skin}.css`;
