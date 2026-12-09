@@ -15,18 +15,26 @@ include_on_search: true
 sections:
   - id: tutorials
     text: Step-by-step lessons for your first site.
+    sub: Learning
+    diaxtasis: "Acquisition &middot; Action"
   - id: how-to
     text: Directions for a specific task.
-  - id: reference
-    text: Every option, key and token.
+    sub: Goals
+    diaxtasis: "Application &middot; Action"
   - id: explanation
     text: How and why <span class="chulapa">chulapa2</span> works as it does.
+    sub: Understanding
+    diaxtasis: "Acquisition &middot; Cognition"
+  - id: reference
+    text: Every option, key and token.
+    sub: Information
+    diaxtasis: "Application &middot; Cognition"
 ---
 
-The documentation follows [Diátaxis](https://diataxis.fr/):
+Our documentation follows [Diátaxis](https://diataxis.fr/).
 
 {%- include snippets/series-documents.html %}
-<div class="row row-cols-1 md:row-cols-2 g-4">
+<div class="row row-cols-1 md:row-cols-2 g-6">
 {%- for section in page.sections %}
 {%- include snippets/series-ordered-chapters.html id=section.id %}
 {%- assign section_docs = series_chapters %}
@@ -42,15 +50,17 @@ The documentation follows [Diátaxis](https://diataxis.fr/):
 {% endcase %}
 {%- if section_docs.size > 0 %}
   <div class="col">
-    <div class="card border-0">
-      <div class="card-body px-0">
-        <div class="accordion accordion-flush hover-lift">
-          <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
-          <summary class="accordion-header flex-wrap">
-          <span class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></span>
-            <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg><span class="w-100 fg-secondary mt-3">{{ section.text }}</span>
-          </summary>
-          <div class="accordion-body list-group list-group-flush">
+    <div class="accordion accordion-flush theme-accent hover-lift">
+      <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
+        <summary class="accordion-header flex-wrap">
+          <div class="w-100 fg-secondary small text-center mb-6 fs-xs text-uppercase fw-light" style="letter-spacing: 0.08em;">{{ section.diaxtasis }}</div>
+          <div class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></div>
+          <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+          <div class="w-100 fg-body my-3 text-uppercase fw-light" style="letter-spacing: 0.08em;">{{ section.sub }}</div>
+          <div class="w-100 fg-secondary mt-6">{{ section.text }}</div>
+        </summary>
+        <div class="accordion-body p-0">
+          <div class="list-group list-group-flush">
           {%- for doc in section_docs %}
             <a class="list-group-item list-group-item-action" href="{{ doc.url | relative_url }}">
             <span class="d-block fw-bold fg-body">{{ doc.title }}</span>
@@ -58,13 +68,12 @@ The documentation follows [Diátaxis](https://diataxis.fr/):
             </a>
           {%- endfor %}
           </div>
-          </details>
         </div>
-      </div>
+      </details>
     </div>
   </div>
 {%- endif %}
 {%- endfor %}
 </div>
 
-<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
+<p class="small fs-xs fg-secondary fst-italic mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
