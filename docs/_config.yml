@@ -47,8 +47,17 @@ navbar:
       url: /skins
     - title: Demos
       url: /demo
+    - title: Source code
+      url: 'https://github.com/dieghernan/chulapa2'
 footer:
   copyright: '&copy; 2026 dieghernan'
+  links:
+  - label: GitHub
+    icon: bi bi-github
+    url: https://github.com/dieghernan/
+  - label: Blog
+    icon: bi bi-journal-text
+    url: https://dieghernan.github.io/
 
 # Optional Font Awesome for configured icons. A hosted Kit takes precedence.
 # fa_kit_code: "YOURKITCODE"
