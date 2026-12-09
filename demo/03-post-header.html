@@ -156,8 +156,13 @@
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">
               <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
-              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+              <label class="form-control form-adorn">
+                <div class="form-adorn-icon" aria-hidden="true">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <input class="form-ghost" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
                      autocomplete="off" spellcheck="false" autofocus>
+              </label>
             </form>
             <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
             <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
@@ -298,16 +303,16 @@ this one shares <code class="language-plaintext highlighter-rouge">layout-defaul
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/10-related-and-random">Related and random</a></p>
-                    <p class="card-text small mb-0">Two carousels of documents that share tags</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/04-hero-project">Project page</a></p>
+                    <p class="card-text small mb-0">A hero header with project links, mathematics and comments</p>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/14-citation">How to cite a page</a></p>
-                    <p class="card-text small mb-0">An APA reference and a BibTeX entry</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/10-related-and-random">Related and random</a></p>
+                    <p class="card-text small mb-0">Two carousels of documents that share tags</p>
                   </div>
                 </div>
               </li>
@@ -322,6 +327,14 @@ this one shares <code class="language-plaintext highlighter-rouge">layout-defaul
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/02-page-with-image">Page with an image</a></p>
+                    <p class="card-text small mb-0">A base header with a banner and share links</p>
+                  </div>
+                </div>
+              </li>
+              <li class="carousel-item">
+                <div class="card chulapa-related h-100">
+                  <div class="card-body">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/06-guest-author">A guest author</a></p>
                     <p class="card-text small mb-0">A splash header and an author of its own</p>
                   </div>
@@ -330,16 +343,8 @@ this one shares <code class="language-plaintext highlighter-rouge">layout-defaul
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/09-image-header">Image header</a></p>
-                    <p class="card-text small mb-0">A centered image above the title</p>
-                  </div>
-                </div>
-              </li>
-              <li class="carousel-item">
-                <div class="card chulapa-related h-100">
-                  <div class="card-body">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/02-page-with-image">Page with an image</a></p>
-                    <p class="card-text small mb-0">A base header with a banner and share links</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/demo/14-citation">How to cite a page</a></p>
+                    <p class="card-text small mb-0">An APA reference and a BibTeX entry</p>
                   </div>
                 </div>
               </li>

@@ -167,8 +167,13 @@
                data-engine="https://cdn.jsdelivr.net/npm/minisearch@7.2.0/dist/umd/index.js" data-integrity="sha384-KuHy7eg9MqWBVrMXJC0WN6q4d3+KBquZ3Htgex79A4REptrDvGOXfAgZ0VOJ1Mdx">
             <form role="search" action="/chulapa2/search" method="get">
               <label class="visually-hidden" for="chulapa-search-dialog-input">Search</label>
-              <input class="form-control" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
+              <label class="form-control form-adorn">
+                <div class="form-adorn-icon" aria-hidden="true">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <input class="form-ghost" type="search" name="q" id="chulapa-search-dialog-input" placeholder="Search…"
                      autocomplete="off" spellcheck="false" autofocus>
+              </label>
             </form>
             <p class="chulapa-search-status small fg-2 mb-0" role="status" id="chulapa-search-dialog-status"></p>
             <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="Search results"></ol>
@@ -393,14 +398,14 @@ matter default in <code class="language-plaintext highlighter-rouge">_config.yml
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
-  </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
     <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
   </a>
 </div>
 
