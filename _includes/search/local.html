@@ -54,8 +54,13 @@
      data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}{% endif %}>
   <form role="search" action="{{ search_url | relative_url | escape }}" method="get">
     <label class="visually-hidden" for="{{ search_id }}-input">{{ search_label | escape }}</label>
-    <input class="form-control" type="search" name="q" id="{{ search_id }}-input" placeholder="{{ search_label | escape }}…"
+    <label class="form-control form-adorn">
+      <div class="form-adorn-icon" aria-hidden="true">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </div>
+      <input class="form-ghost" type="search" name="q" id="{{ search_id }}-input" placeholder="{{ search_label | escape }}…"
            autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
+    </label>
   </form>
   <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
   <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="{{ ui.search.results | default: ui_en.search.results | escape }}"></ol>
