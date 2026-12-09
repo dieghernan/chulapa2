@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-08 -->
+    <!-- Page build 2026-12-09 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -152,7 +152,7 @@
           </dialog>
         </div>
       </nav>
-      <dialog class="dialog dialog-lg sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+      <dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
         <div class="dialog-header">
           <h2 class="dialog-title fs-md" id="chulapa-search-title">Search</h2>
           <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close search"></button>
@@ -226,7 +226,7 @@ explains.</p>
       </div>
       <div class="col-auto flex-fill">
         <select class="form-control form-control-sm" id="skin-palette">
-          <option value="none" selected="">none</option>
+          <option value="none" selected="">&lt;none&gt;</option>
           <option value="academia">academia</option>
           <option value="butterfly">butterfly</option>
           <option value="butterfly-dark">butterfly-dark</option>
@@ -281,9 +281,9 @@ explains.</p>
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
 </output>
 
-<p>If no value is provided, <span class="chulapa">chulapa2</span> uses the 
-<a href="https://getbootstrap.com/docs/6.0/customize/color/">Bootstrap 6 color system</a>,
-than can be further customized with <code class="language-plaintext highlighter-rouge">autothemer</code> and <code class="language-plaintext highlighter-rouge">vars</code>.</p>
+<p>If no skin is selected, <span class="chulapa">chulapa2</span> uses <a href="https://getbootstrap.com/docs/6.0/customize/color/">Bootstrap 
+6’s default color system</a>,
+which can be further customized through <code class="language-plaintext highlighter-rouge">autothemer</code> and <code class="language-plaintext highlighter-rouge">vars</code>.</p>
 
 <style>
   .catalog-picker ~ :is(h2, h3) {
@@ -299,17 +299,32 @@ than can be further customized with <code class="language-plaintext highlighter-
     const stylesheet = document.getElementById("skin-palette-css");
     const name = document.getElementById("skin-palette-name");
     const base = "/chulapa2/assets/css/skins/";
+
     select.addEventListener("change", () => {
-      const palette = select.value;
-      if (palette === "none") {
+      const skin = select.value;
+      const url = new URL(window.location.href);
+
+      if (skin === "none") {
         stylesheet.disabled = true;
-        name.textContent = '';
-        return;
+        name.textContent = "";
+        url.searchParams.delete("skin");
+      } else {
+        name.textContent = skin;
+        stylesheet.href = `${base}${skin}.css`;
+        stylesheet.disabled = false;
+        url.searchParams.set("skin", skin);
       }
-      name.textContent = palette;
-      stylesheet.href = `${base}${palette}.css`;
-      stylesheet.disabled = false;
+
+      window.history.replaceState(window.history.state, "", url);
     });
+
+    // Restore the skin from the URL.
+    const skin = new URLSearchParams(window.location.search).get("skin");
+
+    if (skin && Array.from(select.options).some(option => option.value === skin)) {
+      select.value = skin;
+      select.dispatchEvent(new Event("change"));
+    }
   })();
 </script>
 
@@ -317,64 +332,19 @@ than can be further customized with <code class="language-plaintext highlighter-
 produce, in the current skin. Switch the color mode in the navbar to check
 both. The <a href="/chulapa2/docs/rich-content">rich content guide</a> explains how to add them.</p>
 
-<h2 id="headings-and-text" aria-label="Headings and text">Headings and text<a href="#headings-and-text" class="chulapa-heading-anchor" title="Permalink to Headings and text"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Headings and text</span></a></h2>
+<h2 id="typography-and-markdown" aria-label="Typography and Markdown">Typography and Markdown<a href="#typography-and-markdown" class="chulapa-heading-anchor" title="Permalink to Typography and Markdown"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Typography and Markdown</span></a></h2>
+
+<h3 id="headings-and-text" aria-label="Headings and text">Headings and text<a href="#headings-and-text" class="chulapa-heading-anchor" title="Permalink to Headings and text"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Headings and text</span></a></h3>
 
 <p>Paragraphs keep a comfortable measure. Text can be <strong>bold</strong>, <em>italic</em>,
 <del>struck through</del>, <code class="language-plaintext highlighter-rouge">inline code</code>, <kbd>Ctrl</kbd> + <kbd>K</kbd>,
-<mark>highlighted</mark> or a <a href="#images">link to the next section</a>.</p>
-
-<h3 id="a-third-level-heading" aria-label="A third-level heading">A third-level heading<a href="#a-third-level-heading" class="chulapa-heading-anchor" title="Permalink to A third-level heading"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A third-level heading</span></a></h3>
+<mark>highlighted</mark> or a <a href="#images-and-figures">link to the images section</a>.</p>
 
 <h4 id="a-fourth-level-heading" aria-label="A fourth-level heading">A fourth-level heading<a href="#a-fourth-level-heading" class="chulapa-heading-anchor" title="Permalink to A fourth-level heading"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A fourth-level heading</span></a></h4>
 
 <p>Every heading gets a permalink on hover or focus.</p>
 
-<h2 id="images" aria-label="Images">Images<a href="#images" class="chulapa-heading-anchor" title="Permalink to Images"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images</span></a></h2>
-
-<figure class="chulapa-figure"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /><figcaption class="caption">A Markdown image followed by a line with <code class="language-plaintext highlighter-rouge">{: .caption}</code> becomes a figure
-with a caption.</figcaption></figure>
-
-<figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings" />
-  <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
-</figure>
-
-<h2 id="blockquotes" aria-label="Blockquotes">Blockquotes<a href="#blockquotes" class="chulapa-heading-anchor" title="Permalink to Blockquotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blockquotes</span></a></h2>
-
-<blockquote>
-  <p>Preview the article at the width your readers are likely to use.</p>
-
-  <blockquote>
-    <p>A nested quote keeps its indent without a second border.</p>
-  </blockquote>
-</blockquote>
-
-<blockquote>
-  <p>Read the article aloud once before publishing it.</p>
-
-  <p class="blockquote-footer">The editorial checklist</p>
-</blockquote>
-
-<figure class="blockquote">
-  <blockquote>
-    <p>Check the preview with a keyboard before signing off.</p>
-  </blockquote>
-  <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
-</figure>
-
-<h2 id="callouts" aria-label="Callouts">Callouts<a href="#callouts" class="chulapa-heading-anchor" title="Permalink to Callouts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Callouts</span></a></h2>
-
-<p class="callout-note" role="note" aria-label="Note">Review the <a href="#lists">opening hours</a> before you go.</p>
-
-<p class="callout-tip" role="note" aria-label="Tip">Arrive early to <a href="#tables">find a table</a>.</p>
-
-<p class="callout-important" role="note" aria-label="Important">Some stalls <a href="#tables">close on Mondays</a>.</p>
-
-<p class="callout-warning" role="note" aria-label="Warning">Card payments may need a <a href="#tables">minimum amount</a>.</p>
-
-<p class="callout-caution" role="note" aria-label="Caution">Do not leave <a href="#lists">bags</a> unattended.</p>
-
-<h2 id="lists" aria-label="Lists">Lists<a href="#lists" class="chulapa-heading-anchor" title="Permalink to Lists"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Lists</span></a></h2>
+<h3 id="lists" aria-label="Lists">Lists<a href="#lists" class="chulapa-heading-anchor" title="Permalink to Lists"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Lists</span></a></h3>
 
 <ol>
   <li>Write the draft.</li>
@@ -401,7 +371,75 @@ with a caption.</figcaption></figure>
   <dd>A build you can inspect before publication.</dd>
 </dl>
 
-<h2 id="tables" aria-label="Tables">Tables<a href="#tables" class="chulapa-heading-anchor" title="Permalink to Tables"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Tables</span></a></h2>
+<h3 id="blockquotes" aria-label="Blockquotes">Blockquotes<a href="#blockquotes" class="chulapa-heading-anchor" title="Permalink to Blockquotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blockquotes</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#quotes-with-a-source">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Blockquotes documentation
+  </a>
+</p>
+
+<blockquote>
+  <p>Preview the article at the width your readers are likely to use.</p>
+
+  <blockquote>
+    <p>A nested quote keeps its indent without a second border.</p>
+  </blockquote>
+</blockquote>
+
+<blockquote>
+  <p>Read the article aloud once before publishing it.</p>
+
+  <p class="blockquote-footer">The editorial checklist</p>
+</blockquote>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gt">
+&gt; Preview the article at the width your readers are likely to use.</span>
+<span class="gt">&gt;</span>
+<span class="gt">&gt; &gt; A nested quote keeps its indent without a second border.</span>
+<span class="gt">
+&gt; Read the article aloud once before publishing it.</span>
+<span class="gt">&gt;</span>
+<span class="gt">&gt; The editorial checklist</span>
+<span class="gt">&gt; {: .blockquote-footer}</span>
+
+</code></pre></div>  </div>
+</details>
+
+<figure class="blockquote">
+  <blockquote>
+    <p>Check the preview with a keyboard before signing off.</p>
+  </blockquote>
+  <figcaption class="blockquote-footer">Alex Rivera, <cite>Sample editorial checklist</cite></figcaption>
+</figure>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="nt">&lt;figure</span> <span class="na">class=</span><span class="s">"blockquote"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;blockquote&gt;</span>
+    <span class="nt">&lt;p&gt;</span>Check the preview with a keyboard before signing off.<span class="nt">&lt;/p&gt;</span>
+  <span class="nt">&lt;/blockquote&gt;</span>
+  <span class="nt">&lt;figcaption</span> <span class="na">class=</span><span class="s">"blockquote-footer"</span><span class="nt">&gt;</span>Alex Rivera, <span class="nt">&lt;cite&gt;</span>Sample editorial checklist<span class="nt">&lt;/cite&gt;&lt;/figcaption&gt;</span>
+<span class="nt">&lt;/figure&gt;</span>
+
+</code></pre></div>  </div>
+</details>
+
+<h3 id="horizontal-rules" aria-label="Horizontal rules">Horizontal rules<a href="#horizontal-rules" class="chulapa-heading-anchor" title="Permalink to Horizontal rules"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Horizontal rules</span></a></h3>
+
+<p>The paragraph above the rule.</p>
+
+<hr />
+
+<p>The paragraph below the rule.</p>
+
+<h3 id="tables" aria-label="Tables">Tables<a href="#tables" class="chulapa-heading-anchor" title="Permalink to Tables"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Tables</span></a></h3>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -457,150 +495,291 @@ with a caption.</figcaption></figure>
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
-      <th>Stall</th>
-      <th>Speciality</th>
-      <th>Note</th>
+      <th>#</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
+      <th>Heading</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">north-corner</code></td>
-      <td><code class="language-plaintext highlighter-rouge">seasonal-fruit-and-vegetables-from-the-valley</code></td>
-      <td>Opens before the bakery and closes after the last delivery</td>
+      <td>1</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">south-arcade</code></td>
-      <td><code class="language-plaintext highlighter-rouge">cured-meats-cheese-and-preserves-in-jars</code></td>
-      <td>Shares its tables with the café on rainy mornings</td>
+      <td>2</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
+      <td>Cell</td>
     </tr>
   </tbody>
 </table></div>
 
-<h2 id="code" aria-label="Code">Code<a href="#code" class="chulapa-heading-anchor" title="Permalink to Code"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Code</span></a></h2>
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+| Stall | Opens | Closes |
+| --- | --- | --- |
+| Fruit | 08:00 | 14:00 |
+| Bakery | 07:30 | 13:30 |
+
+| Check | Status | Time |
+| :--- | :---: | ---: |
+| Links | Done | 2 min |
+| Mobile view | Done | 5 min |
+| Keyboard | Pending | 4 min |
+
+Wide tables scroll sideways on narrow screens:
+
+| # | Heading | Heading | Heading | Heading | Heading | Heading | Heading | Heading |
+|---|---------|---------|---------|---------|---------|---------|---------|---------|
+| 1 | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    |
+| 2 | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    |
+| 3 | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    | Cell    |
+
+</code></pre></div>  </div>
+</details>
+
+<h3 id="code" aria-label="Code">Code<a href="#code" class="chulapa-heading-anchor" title="Permalink to Code"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Code</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/theming#syntax-highlighting-palettes">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Syntax highlighting documentation
+  </a> · <a href="/chulapa2/docs/syntax-highlighting">
+    <i class="bi bi-palette" aria-hidden="true"></i>
+    Syntax highlighting palettes
+  </a>
+</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
 <span class="na">show_toc</span><span class="pi">:</span> <span class="kc">true</span>
 <span class="na">mermaid</span><span class="pi">:</span> <span class="kc">true</span>
 </code></pre></div></div>
 
-<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">puts</span> <span class="s2">"The market opens at 08:00"</span>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Number the guides.</span>
+<span class="kd">const</span> <span class="nx">guides</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">Install</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Publish</span><span class="dl">"</span><span class="p">];</span>
+<span class="nx">guides</span><span class="p">.</span><span class="nf">forEach</span><span class="p">((</span><span class="nx">title</span><span class="p">,</span> <span class="nx">index</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`</span><span class="p">${</span><span class="nx">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">}</span><span class="s2">. </span><span class="p">${</span><span class="nx">title</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+<span class="p">});</span>
 </code></pre></div></div>
 
-<h2 id="horizontal-rule" aria-label="Horizontal rule">Horizontal rule<a href="#horizontal-rule" class="chulapa-heading-anchor" title="Permalink to Horizontal rule"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Horizontal rule</span></a></h2>
+<h3 id="footnotes" aria-label="Footnotes">Footnotes<a href="#footnotes" class="chulapa-heading-anchor" title="Permalink to Footnotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footnotes</span></a></h3>
 
-<p>The paragraph above the rule.</p>
-
-<hr />
-
-<p>The paragraph below the rule.</p>
-
-<h2 id="disclosures" aria-label="Disclosures">Disclosures<a href="#disclosures" class="chulapa-heading-anchor" title="Permalink to Disclosures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Disclosures</span></a></h2>
-
-<details>
-  <summary>Additional information</summary>
-  <p>The native <code>&lt;details&gt;</code> element opens without JavaScript.</p>
-</details>
-
-<h2 id="card" aria-label="Card">Card<a href="#card" class="chulapa-heading-anchor" title="Permalink to Card"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Card</span></a></h2>
-
-<div class="card mb-5">
-  <img class="card-img-top" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=800&amp;h=200&amp;q=80" alt="" />
-  <div class="card-body">
-    <h3>A card heading</h3>
-    <p class="mb-0">Cards keep their own spacing.</p>
-  </div>
-</div>
-
-<h2 id="footnotes" aria-label="Footnotes">Footnotes<a href="#footnotes" class="chulapa-heading-anchor" title="Permalink to Footnotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footnotes</span></a></h2>
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#footnotes">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Footnotes documentation
+  </a>
+</p>
 
 <p>Preview the draft locally,<sup id="fnref:preview"><a href="#fn:preview" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> check its public URL after deployment,<sup id="fnref:canonical"><a href="#fn:canonical" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>
 and sign off after a keyboard pass.<sup id="fnref:keyboard"><a href="#fn:keyboard" class="footnote" rel="footnote" role="doc-noteref">3</a></sup></p>
 
-<h2 id="mathematics" aria-label="Mathematics">Mathematics<a href="#mathematics" class="chulapa-heading-anchor" title="Permalink to Mathematics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Mathematics</span></a></h2>
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:preview">
+      <p>A local preview shows your current files before they reach the public site. <a href="#fnref:preview" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:canonical">
+      <p>The canonical URL is the preferred public address for a page. <a href="#fnref:canonical" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+    <li id="fn:keyboard">
+      <p>Test Tab and Enter on links and controls, and check that focus is visible. <a href="#fnref:keyboard" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+    </li>
+  </ol>
+</div>
 
-<p>For a right triangle, the Pythagorean theorem states that \(a^2 + b^2 = c^2\).</p>
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
 
-\[\int_0^1 x\,dx = \frac{1}{2}.\]
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+Preview the draft locally,[^preview] check its public URL after deployment,[^canonical]
+and sign off after a keyboard pass.[^keyboard]
 
-<h2 id="diagrams" aria-label="Diagrams">Diagrams<a href="#diagrams" class="chulapa-heading-anchor" title="Permalink to Diagrams"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Diagrams</span></a></h2>
+<span class="p">[</span><span class="ss">^preview</span><span class="p">]:</span> <span class="sx">A</span> local preview shows your current files before they reach the public site.
+<span class="p">[</span><span class="ss">^canonical</span><span class="p">]:</span> <span class="sx">The</span> canonical URL is the preferred public address for a page.
+<span class="p">[</span><span class="ss">^keyboard</span><span class="p">]:</span> <span class="sx">Test</span> Tab and Enter on links and controls, and check that focus is visible.
 
-<pre><code class="language-mermaid">flowchart LR
-  accTitle: Planning a market visit
-  accDescr: Check the opening hours, then browse the stalls and find a table.
-  A[Check the hours] --&gt;|Market is open| B[Browse the stalls]
-  B --&gt; C[Find a table]
-</code></pre>
+</code></pre></div>  </div>
+</details>
 
-<h2 id="series-navigation" aria-label="Series navigation">Series navigation<a href="#series-navigation" class="chulapa-heading-anchor" title="Permalink to Series navigation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Series navigation</span></a></h2>
+<h2 id="editorial-components" aria-label="Editorial components">Editorial components<a href="#editorial-components" class="chulapa-heading-anchor" title="Permalink to Editorial components"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Editorial components</span></a></h2>
 
-<!-- chulapa-search-skip -->
-<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series">
-    <p class="fw-bold mb-0">Component pages</p>
-    <p class="mb-0">Page 1 of 2</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="1" max="2" aria-label="Component pages progress, Page 1 of 2">1 of 2</progress>
-      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Component pages previous and next">
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled=""><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/bootstrap6" title="Bootstrap 6 kitchen sink">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Bootstrap 6 kitchen sink</span></a>
-      </nav>
+<h3 id="callouts" aria-label="Callouts">Callouts<a href="#callouts" class="chulapa-heading-anchor" title="Permalink to Callouts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Callouts</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#callouts">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Callouts documentation
+  </a>
+</p>
+
+<p class="callout-note" role="note" aria-label="Note">Review the <a href="#lists">opening hours</a> before you go.</p>
+
+<p class="callout-tip" role="note" aria-label="Tip">Arrive early to <a href="#tables">find a table</a>.</p>
+
+<p class="callout-important" role="note" aria-label="Important">Some stalls <a href="#tables">close on Mondays</a>.</p>
+
+<p class="callout-warning" role="note" aria-label="Warning">Card payments may need a <a href="#tables">minimum amount</a>.</p>
+
+<p class="callout-caution" role="note" aria-label="Caution">Do not leave <a href="#lists">bags</a> unattended.</p>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+Review the <span class="p">[</span><span class="nv">opening hours</span><span class="p">](</span><span class="sx">#lists</span><span class="p">)</span> before you go.
+{: .callout-note role="note" aria-label="Note"}
+
+Arrive early to <span class="p">[</span><span class="nv">find a table</span><span class="p">](</span><span class="sx">#tables</span><span class="p">)</span>.
+{: .callout-tip role="note" aria-label="Tip"}
+
+Some stalls <span class="p">[</span><span class="nv">close on Mondays</span><span class="p">](</span><span class="sx">#tables</span><span class="p">)</span>.
+{: .callout-important role="note" aria-label="Important"}
+
+Card payments may need a <span class="p">[</span><span class="nv">minimum amount</span><span class="p">](</span><span class="sx">#tables</span><span class="p">)</span>.
+{: .callout-warning role="note" aria-label="Warning"}
+
+Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p">](</span><span class="sx">#lists</span><span class="p">)</span> unattended.
+{: .callout-caution role="note" aria-label="Caution"}
+
+</code></pre></div>  </div>
+</details>
+
+<h3 id="cards" aria-label="Cards">Cards<a href="#cards" class="chulapa-heading-anchor" title="Permalink to Cards"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Cards</span></a></h3>
+
+<div class="card card-subtle theme-accent">
+    <div class="card-header">Featured</div>
+    <img class="card-img" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=800&amp;h=200&amp;q=80" alt="" />
+    <div class="card-body">
+      <h4 class="card-title">Special title treatment</h4>
+      <p class="card-text">With some random text.</p>
     </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All component pages<span class="visually-hidden">: Component pages</span></summary>
-      <nav aria-label="Component pages">
-        <ol class="mb-0 ps-6">
-        <li><span class="chulapa-series-item fw-bold" aria-current="page">Components <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        <li><a class="chulapa-series-item" href="/chulapa2/bootstrap6">Bootstrap 6 kitchen sink</a></li>
-        </ol>
-      </nav>
-    </details>
+    <div class="card-footer fg-2">2 days ago</div>
   </div>
-</div>
-<!-- /chulapa-search-skip -->
 
-<h2 id="media" aria-label="Media">Media<a href="#media" class="chulapa-heading-anchor" title="Permalink to Media"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Media</span></a></h2>
+<h2 id="images-and-media" aria-label="Images and media">Images and media<a href="#images-and-media" class="chulapa-heading-anchor" title="Permalink to Images and media"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and media</span></a></h2>
 
-<div class="my-5" itemscope="" itemtype="https://schema.org/VideoObject" itemid="https://www.youtube-nocookie.com/embed/1hXYuWTWVww#video">
-  <meta itemprop="name" content="Menorca - Isla Bonita" />
-  <link itemprop="thumbnailUrl" href="https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg" />
-  <meta itemprop="uploadDate" content="2019-07-27T19:44:00+00:00" />
-  <meta itemprop="description" content="Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone." />
-  <meta itemprop="duration" content="PT2M52S" />
-  <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="https://www.youtube-nocookie.com/embed/1hXYuWTWVww" title="Menorca - Isla Bonita" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen=""></iframe>
-</div>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "@id": "https://www.youtube-nocookie.com/embed/1hXYuWTWVww#video",
-    "isPartOf": { "@id": "https://dieghernan.github.io/chulapa2/sink" },
-    "name": "Menorca - Isla Bonita",
-    "thumbnailUrl": "https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg",
-    "uploadDate": "2019-07-27T19:44:00+00:00",
-    "embedUrl": "https://www.youtube-nocookie.com/embed/1hXYuWTWVww",
-    "description": "Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone.",
-    "duration": "PT2M52S"
-  }
-</script>
+<h3 id="images-and-figures" aria-label="Images and figures">Images and figures<a href="#images-and-figures" class="chulapa-heading-anchor" title="Permalink to Images and figures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and figures</span></a></h3>
 
-<iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/51UMKmK4msZFxtUhOu06zs">Open Belief by John Mayer on Spotify</a></p>
+<figure class="chulapa-figure"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /><figcaption class="caption">A Markdown image followed by a line with <code class="language-plaintext highlighter-rouge">{: .caption}</code> becomes a figure
+with a caption.</figcaption></figure>
 
-<h2 id="galleries" aria-label="Galleries">Galleries<a href="#galleries" class="chulapa-heading-anchor" title="Permalink to Galleries"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Galleries</span></a></h2>
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+A Markdown image followed by a line with <span class="sb">`{: .caption}`</span> becomes a figure
+with a caption.
+{: .caption}
+
+</code></pre></div>  </div>
+</details>
+
+<figure class="figure">
+  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings" />
+  <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
+</figure>
+
+<p><small>Street photo by <a href="https://unsplash.com/@katerinatomislav">@katerinatomislav</a> on <a href="https://unsplash.com/photos/uBy-FkvMP8c">Unsplash</a>.</small></p>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;figure</span> <span class="na">class=</span><span class="s">"figure"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;img</span> <span class="na">class=</span><span class="s">"figure-img img-fluid rounded"</span> <span class="na">src=</span><span class="s">"https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span> <span class="na">width=</span><span class="s">"1200"</span> <span class="na">height=</span><span class="s">"800"</span> <span class="na">alt=</span><span class="s">"A narrow cobbled street in Madrid lined with tall historic buildings"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;figcaption</span> <span class="na">class=</span><span class="s">"figure-caption"</span><span class="nt">&gt;</span>Bootstrap's figure, written in HTML.<span class="nt">&lt;/figcaption&gt;</span>
+<span class="nt">&lt;/figure&gt;</span>
+</code></pre></div>  </div>
+</details>
+
+<h3 id="galleries" aria-label="Galleries">Galleries<a href="#galleries" class="chulapa-heading-anchor" title="Permalink to Galleries"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Galleries</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#image-galleries-and-carousels">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Galleries documentation
+  </a> · <a href="/chulapa2/docs/includes#galleries">
+    <i class="bi bi-sliders" aria-hidden="true"></i>
+    Galleries options
+  </a>
+</p>
+
+<h4 id="masonry" aria-label="Masonry">Masonry<a href="#masonry" class="chulapa-heading-anchor" title="Permalink to Masonry"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Masonry</span></a></h4>
 
 <p>Select an image to open it full screen in PhotoSwipe.</p>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
-  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image: Illustrated dunes">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1015/1200/800" aria-label="Open image 1">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1015/1200/800" alt="" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" aria-label="Open image: Illustrated green woodland">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1016/800/600" aria-label="Open image 2">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1016/800/600" alt="" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" aria-label="Open image: Illustrated harbor">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1018/600/800" aria-label="Open image 3">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1018/600/800" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1019/800/800" aria-label="Open image 4">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1019/800/800" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1036/600/800" aria-label="Open image 5">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1036/600/800" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1039/800/1200" aria-label="Open image 6">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1039/800/1200" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/10/600/600" aria-label="Open image 7">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/10/600/600" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/20/800/1000" aria-label="Open image 8">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/20/800/1000" alt="" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/30/900/1200" aria-label="Open image 9">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/30/900/1200" alt="" loading="lazy" />
   </a>
 </div>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">externalgallery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/600,https://picsum.photos/id/1018/600/800,https://picsum.photos/id/1019/800/800,https://picsum.photos/id/1036/600/800,https://picsum.photos/id/1039/800/1200,https://picsum.photos/seed/10/600/600,https://picsum.photos/seed/20/800/1000,https://picsum.photos/seed/30/900/1200"</span><span class="w"> </span><span class="cp">%}</span>
+
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">externalgallery</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>  </div>
+
+</details>
+
+<h4 id="carousel" aria-label="Carousel">Carousel<a href="#carousel" class="chulapa-heading-anchor" title="Permalink to Carousel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Carousel</span></a></h4>
 
 <div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Landscape illustrations" data-bs-autoplay="true" data-bs-interval="4000" data-photoswipe-gallery="carousel" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
   <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 3">
@@ -629,7 +808,147 @@ and sign off after a keyboard pass.<sup id="fnref:keyboard"><a href="#fn:keyboar
   </div>
 </div>
 
-<h2 id="map" aria-label="Map">Map<a href="#map" class="chulapa-heading-anchor" title="Permalink to Map"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Map</span></a></h2>
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># In _config.yml</span>
+<span class="na">defaults</span><span class="pi">:</span>
+    
+    <span class="s">...</span>
+
+  <span class="s">- scope</span><span class="err">:</span>
+      <span class="na">path</span><span class="pi">:</span> <span class="s">assets/img/kitchen-sink</span>
+    <span class="na">values</span><span class="pi">:</span>
+      <span class="na">image_col</span><span class="pi">:</span> <span class="s">kitchen-sink</span>
+
+</code></pre></div>  </div>
+
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%-</span><span class="w"> </span><span class="nt">comment</span><span class="w"> </span><span class="cp">-%}</span><span class="c">
+Internal galleries must be defined first in _config.yml.
+</span><span class="cp">{%-</span><span class="w"> </span><span class="nt">endcomment</span><span class="w"> </span><span class="cp">-%}</span>
+
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Landscape illustrations"</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>  </div>
+
+</details>
+
+<h3 id="video-and-audio" aria-label="Video and audio">Video and audio<a href="#video-and-audio" class="chulapa-heading-anchor" title="Permalink to Video and audio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video and audio</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#video-and-audio">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Video and audio documentation
+  </a> · <a href="/chulapa2/docs/includes#video-and-audio">
+    <i class="bi bi-sliders" aria-hidden="true"></i>
+    Video and audio options
+  </a>
+</p>
+
+<div class="my-5" itemscope="" itemtype="https://schema.org/VideoObject" itemid="https://www.youtube-nocookie.com/embed/1hXYuWTWVww#video">
+  <meta itemprop="name" content="Menorca - Isla Bonita" />
+  <link itemprop="thumbnailUrl" href="https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg" />
+  <meta itemprop="uploadDate" content="2019-07-27T19:44:00+00:00" />
+  <meta itemprop="description" content="Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone." />
+  <meta itemprop="duration" content="PT2M52S" />
+  <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="https://www.youtube-nocookie.com/embed/1hXYuWTWVww" title="Menorca - Isla Bonita" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen=""></iframe>
+</div>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": "https://www.youtube-nocookie.com/embed/1hXYuWTWVww#video",
+    "isPartOf": { "@id": "https://dieghernan.github.io/chulapa2/sink" },
+    "name": "Menorca - Isla Bonita",
+    "thumbnailUrl": "https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg",
+    "uploadDate": "2019-07-27T19:44:00+00:00",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/1hXYuWTWVww",
+    "description": "Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone.",
+    "duration": "PT2M52S"
+  }
+</script>
+
+<iframe class="chulapa-spotify d-block w-100 rounded-5 border-0 my-5" src="https://open.spotify.com/embed/track/51UMKmK4msZFxtUhOu06zs" title="Belief by John Mayer on Spotify" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+<p class="visually-hidden-focusable"><a href="https://open.spotify.com/track/51UMKmK4msZFxtUhOu06zs">Open Belief by John Mayer on Spotify</a></p>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/video.html<span class="w"> </span><span class="na">provider</span><span class="o">=</span><span class="s2">"youtube"</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"1hXYuWTWVww"</span><span class="w">
+   </span><span class="na">name</span><span class="o">=</span><span class="s2">"Menorca - Isla Bonita"</span><span class="w">
+   </span><span class="na">description</span><span class="o">=</span><span class="s2">"Aerial footage of Menorca, filmed in 2019 with a Mavic Pro drone."</span><span class="w">
+   </span><span class="na">thumbnail_url</span><span class="o">=</span><span class="s2">"https://img.youtube.com/vi/1hXYuWTWVww/hqdefault.jpg"</span><span class="w">
+   </span><span class="na">upload_date</span><span class="o">=</span><span class="s2">"2019-07-27T12:44:00-07:00"</span><span class="w">
+   </span><span class="na">duration</span><span class="o">=</span><span class="s2">"PT2M52S"</span><span class="w"> </span><span class="cp">%}</span>
+
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/spotify.html<span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"51UMKmK4msZFxtUhOu06zs"</span><span class="w"> </span><span class="na">title</span><span class="o">=</span><span class="s2">"Belief by John Mayer on Spotify"</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>  </div>
+
+</details>
+
+<h2 id="scientific-and-technical-content" aria-label="Scientific and technical content">Scientific and technical content<a href="#scientific-and-technical-content" class="chulapa-heading-anchor" title="Permalink to Scientific and technical content"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Scientific and technical content</span></a></h2>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/front-matter#citation">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Citation documentation
+  </a>
+</p>
+
+<h3 id="mathematics" aria-label="Mathematics">Mathematics<a href="#mathematics" class="chulapa-heading-anchor" title="Permalink to Mathematics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Mathematics</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#math">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Math documentation
+  </a>
+</p>
+
+<p>For a right triangle, the Pythagorean theorem states that \(a^2 + b^2 = c^2\).</p>
+
+\[\int_0^1 x\,dx = \frac{1}{2}.\]
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>For a right triangle, the Pythagorean theorem states that $$a^2 + b^2 = c^2$$.
+
+$$
+<span class="se">\i</span>nt_0^1 x<span class="se">\,</span>dx = <span class="se">\f</span>rac{1}{2}.
+$$
+
+</code></pre></div>  </div>
+</details>
+
+<h3 id="diagrams" aria-label="Diagrams">Diagrams<a href="#diagrams" class="chulapa-heading-anchor" title="Permalink to Diagrams"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Diagrams</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/rich-content#diagrams">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Diagrams documentation
+  </a>
+</p>
+
+<pre><code class="language-mermaid">flowchart LR
+  accTitle: Planning a market visit
+  accDescr: Check the opening hours, then browse the stalls and find a table.
+  A[Check the hours] --&gt;|Market is open| B[Browse the stalls]
+  B --&gt; C[Find a table]
+</code></pre>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">flowchart LR
+  accTitle: Planning a market visit
+  accDescr: Check the opening hours, then browse the stalls and find a table.
+  A[Check the hours] --&gt;|Market is open| B[Browse the stalls]
+  B --&gt; C[Find a table]</span>
+<span class="p">```</span>
+</code></pre></div>  </div>
+</details>
+
+<h3 id="interactive-maps" aria-label="Interactive maps">Interactive maps<a href="#interactive-maps" class="chulapa-heading-anchor" title="Permalink to Interactive maps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Interactive maps</span></a></h3>
 
 <p>A Leaflet map, as in <span class="chulapa">chulapa</span>’s skin demo. Its tiles and markers keep
 Leaflet’s square corners.</p>
@@ -660,49 +979,136 @@ Leaflet’s square corners.</p>
   });
 </script>
 
-<p><small>Street photo by <a href="https://unsplash.com/@katerinatomislav">@katerinatomislav</a> on <a href="https://unsplash.com/photos/uBy-FkvMP8c">Unsplash</a>.</small></p>
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
 
-<h2 id="kramdown-toc" aria-label="Kramdown ToC">Kramdown ToC<a href="#kramdown-toc" class="chulapa-heading-anchor" title="Permalink to Kramdown ToC"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Kramdown ToC</span></a></h2>
+  <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"</span>
+  <span class="na">integrity=</span><span class="s">"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="</span> <span class="na">crossorigin=</span><span class="s">"anonymous"</span><span class="nt">&gt;</span>
+<span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"sink-leaflet-map"</span> <span class="na">class=</span><span class="s">"leaflet-container my-3"</span> <span class="na">style=</span><span class="s">"height: 22rem"</span> <span class="na">role=</span><span class="s">"region"</span> <span class="na">aria-label=</span><span class="s">"Leaflet map"</span> <span class="na">hidden</span><span class="nt">&gt;&lt;/div&gt;</span>
+<span class="nt">&lt;p&gt;&lt;span</span> <span class="na">id=</span><span class="s">"sink-leaflet-status"</span> <span class="na">role=</span><span class="s">"status"</span><span class="nt">&gt;&lt;/span&gt;&lt;a</span> <span class="na">href=</span><span class="s">"https://www.openstreetmap.org/#map=13/40.4153/-3.7074"</span><span class="nt">&gt;</span>Open the map on OpenStreetMap<span class="nt">&lt;/a&gt;&lt;/p&gt;</span>
+<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"</span>
+  <span class="na">integrity=</span><span class="s">"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="</span> <span class="na">crossorigin=</span><span class="s">"anonymous"</span> <span class="na">defer</span><span class="nt">&gt;&lt;/script&gt;</span>
+<span class="nt">&lt;script&gt;</span>
+  <span class="nb">document</span><span class="p">.</span><span class="nf">addEventListener</span><span class="p">(</span><span class="dl">"</span><span class="s2">DOMContentLoaded</span><span class="dl">"</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">container</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">"</span><span class="s2">sink-leaflet-map</span><span class="dl">"</span><span class="p">);</span>
+    <span class="c1">// Leaflet needs its stylesheet to position and clip the map tiles.</span>
+    <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nb">window</span><span class="p">.</span><span class="nx">L</span> <span class="o">||</span> <span class="nf">getComputedStyle</span><span class="p">(</span><span class="nx">container</span><span class="p">).</span><span class="nx">overflowX</span> <span class="o">!==</span> <span class="dl">"</span><span class="s2">hidden</span><span class="dl">"</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+    <span class="nx">container</span><span class="p">.</span><span class="nx">hidden</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="kd">const</span> <span class="nx">map</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nf">map</span><span class="p">(</span><span class="nx">container</span><span class="p">,</span> <span class="p">{</span> <span class="na">scrollWheelZoom</span><span class="p">:</span> <span class="kc">false</span> <span class="p">}).</span><span class="nf">setView</span><span class="p">([</span><span class="mf">40.4153</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.7074</span><span class="p">],</span> <span class="mi">13</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">tiles</span> <span class="o">=</span> <span class="nx">L</span><span class="p">.</span><span class="nx">tileLayer</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://tile.openstreetmap.org/{z}/{x}/{y}.png</span><span class="dl">"</span><span class="p">,</span> <span class="p">{</span>
+      <span class="na">attribution</span><span class="p">:</span> <span class="dl">'</span><span class="s1">&amp;copy; &lt;a href="https://www.openstreetmap.org/copyright"&gt;OpenStreetMap&lt;/a&gt; contributors</span><span class="dl">'</span>
+    <span class="p">});</span>
+    <span class="kd">let</span> <span class="nx">loadedTile</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    <span class="nx">tiles</span><span class="p">.</span><span class="nf">once</span><span class="p">(</span><span class="dl">"</span><span class="s2">tileload</span><span class="dl">"</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span> <span class="nx">loadedTile</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span> <span class="p">});</span>
+    <span class="nx">tiles</span><span class="p">.</span><span class="nf">once</span><span class="p">(</span><span class="dl">"</span><span class="s2">load</span><span class="dl">"</span><span class="p">,</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+      <span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">loadedTile</span><span class="p">)</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">"</span><span class="s2">sink-leaflet-status</span><span class="dl">"</span><span class="p">).</span><span class="nx">textContent</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">Map imagery could not be loaded. </span><span class="dl">"</span><span class="p">;</span>
+    <span class="p">});</span>
+    <span class="nx">tiles</span><span class="p">.</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">);</span>
+    <span class="nx">L</span><span class="p">.</span><span class="nf">marker</span><span class="p">([</span><span class="mf">40.4153</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.7074</span><span class="p">]).</span><span class="nf">addTo</span><span class="p">(</span><span class="nx">map</span><span class="p">).</span><span class="nf">bindPopup</span><span class="p">(</span><span class="dl">"</span><span class="s2">Plaza Mayor</span><span class="dl">"</span><span class="p">).</span><span class="nf">openPopup</span><span class="p">();</span>
+  <span class="p">});</span>
+<span class="nt">&lt;/script&gt;</span>
+
+</code></pre></div>  </div>
+
+</details>
+
+<h2 id="content-navigation" aria-label="Content navigation">Content navigation<a href="#content-navigation" class="chulapa-heading-anchor" title="Permalink to Content navigation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Content navigation</span></a></h2>
+
+<h3 id="table-of-contents" aria-label="Table of contents">Table of contents<a href="#table-of-contents" class="chulapa-heading-anchor" title="Permalink to Table of contents"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Table of contents</span></a></h3>
 
 <ul id="markdown-toc">
-  <li><a href="#headings-and-text" id="markdown-toc-headings-and-text">Headings and text</a>    <ul>
-      <li><a href="#a-third-level-heading" id="markdown-toc-a-third-level-heading">A third-level heading</a>        <ul>
+  <li><a href="#typography-and-markdown" id="markdown-toc-typography-and-markdown">Typography and Markdown</a>    <ul>
+      <li><a href="#headings-and-text" id="markdown-toc-headings-and-text">Headings and text</a>        <ul>
           <li><a href="#a-fourth-level-heading" id="markdown-toc-a-fourth-level-heading">A fourth-level heading</a></li>
         </ul>
       </li>
+      <li><a href="#lists" id="markdown-toc-lists">Lists</a></li>
+      <li><a href="#blockquotes" id="markdown-toc-blockquotes">Blockquotes</a></li>
+      <li><a href="#horizontal-rules" id="markdown-toc-horizontal-rules">Horizontal rules</a></li>
+      <li><a href="#tables" id="markdown-toc-tables">Tables</a></li>
+      <li><a href="#code" id="markdown-toc-code">Code</a></li>
+      <li><a href="#footnotes" id="markdown-toc-footnotes">Footnotes</a></li>
     </ul>
   </li>
-  <li><a href="#images" id="markdown-toc-images">Images</a></li>
-  <li><a href="#blockquotes" id="markdown-toc-blockquotes">Blockquotes</a></li>
-  <li><a href="#callouts" id="markdown-toc-callouts">Callouts</a></li>
-  <li><a href="#lists" id="markdown-toc-lists">Lists</a></li>
-  <li><a href="#tables" id="markdown-toc-tables">Tables</a></li>
-  <li><a href="#code" id="markdown-toc-code">Code</a></li>
-  <li><a href="#horizontal-rule" id="markdown-toc-horizontal-rule">Horizontal rule</a></li>
-  <li><a href="#disclosures" id="markdown-toc-disclosures">Disclosures</a></li>
-  <li><a href="#card" id="markdown-toc-card">Card</a></li>
-  <li><a href="#footnotes" id="markdown-toc-footnotes">Footnotes</a></li>
-  <li><a href="#mathematics" id="markdown-toc-mathematics">Mathematics</a></li>
-  <li><a href="#diagrams" id="markdown-toc-diagrams">Diagrams</a></li>
-  <li><a href="#series-navigation" id="markdown-toc-series-navigation">Series navigation</a></li>
-  <li><a href="#media" id="markdown-toc-media">Media</a></li>
-  <li><a href="#galleries" id="markdown-toc-galleries">Galleries</a></li>
-  <li><a href="#map" id="markdown-toc-map">Map</a></li>
-  <li><a href="#kramdown-toc" id="markdown-toc-kramdown-toc">Kramdown ToC</a></li>
+  <li><a href="#editorial-components" id="markdown-toc-editorial-components">Editorial components</a>    <ul>
+      <li><a href="#callouts" id="markdown-toc-callouts">Callouts</a></li>
+      <li><a href="#cards" id="markdown-toc-cards">Cards</a></li>
+    </ul>
+  </li>
+  <li><a href="#images-and-media" id="markdown-toc-images-and-media">Images and media</a>    <ul>
+      <li><a href="#images-and-figures" id="markdown-toc-images-and-figures">Images and figures</a></li>
+      <li><a href="#galleries" id="markdown-toc-galleries">Galleries</a>        <ul>
+          <li><a href="#masonry" id="markdown-toc-masonry">Masonry</a></li>
+          <li><a href="#carousel" id="markdown-toc-carousel">Carousel</a></li>
+        </ul>
+      </li>
+      <li><a href="#video-and-audio" id="markdown-toc-video-and-audio">Video and audio</a></li>
+    </ul>
+  </li>
+  <li><a href="#scientific-and-technical-content" id="markdown-toc-scientific-and-technical-content">Scientific and technical content</a>    <ul>
+      <li><a href="#mathematics" id="markdown-toc-mathematics">Mathematics</a></li>
+      <li><a href="#diagrams" id="markdown-toc-diagrams">Diagrams</a></li>
+      <li><a href="#interactive-maps" id="markdown-toc-interactive-maps">Interactive maps</a></li>
+    </ul>
+  </li>
+  <li><a href="#content-navigation" id="markdown-toc-content-navigation">Content navigation</a>    <ul>
+      <li><a href="#table-of-contents" id="markdown-toc-table-of-contents">Table of contents</a></li>
+      <li><a href="#series-navigation" id="markdown-toc-series-navigation">Series navigation</a></li>
+    </ul>
+  </li>
 </ul>
-<div class="footnotes" role="doc-endnotes">
-  <ol>
-    <li id="fn:preview">
-      <p>A local preview shows your current files before they reach the public site. <a href="#fnref:preview" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
-    <li id="fn:canonical">
-      <p>The canonical URL is the preferred public address for a page. <a href="#fnref:canonical" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
-    <li id="fn:keyboard">
-      <p>Test Tab and Enter on links and controls, and check that focus is visible. <a href="#fnref:keyboard" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
-    </li>
-  </ol>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">*</span> Placeholder
+{:toc}
+
+</code></pre></div>  </div>
+
+</details>
+
+<h3 id="series-navigation" aria-label="Series navigation">Series navigation<a href="#series-navigation" class="chulapa-heading-anchor" title="Permalink to Series navigation"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Series navigation</span></a></h3>
+
+<p class="fs-xs mt-3">
+  <a href="/chulapa2/docs/includes#series-navigation">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Series navigation documentation
+  </a>
+</p>
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Component pages</p>
+    <p class="mb-0">Page 1 of 2</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="2" aria-label="Component pages progress, Page 1 of 2">1 of 2</progress>
+      <nav class="chulapa-series-nav d-grid grid-cols-2 gap-1" aria-label="Component pages previous and next">
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled=""><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/bootstrap6" title="Bootstrap 6 kitchen sink">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Bootstrap 6 kitchen sink</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All component pages<span class="visually-hidden">: Component pages</span></summary>
+      <nav aria-label="Component pages">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold" aria-current="page">Components <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item" href="/chulapa2/bootstrap6">Bootstrap 6 kitchen sink</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
 </div>
+<!-- /chulapa-search-skip -->
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/series-chapters.html<span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>  </div>
+
+</details>
 
             </div>
           </article>
@@ -720,7 +1126,7 @@ Leaflet’s square corners.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-third-level-heading" class="nav-link">A third-level heading</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#a-fourth-level-heading" class="nav-link">A fourth-level heading</a></li></ul></li></ul></li><li class="nav-item d-block"><a href="#images" class="nav-link">Images</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#horizontal-rule" class="nav-link">Horizontal rule</a></li><li class="nav-item d-block"><a href="#disclosures" class="nav-link">Disclosures</a></li><li class="nav-item d-block"><a href="#card" class="nav-link">Card</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li><li class="nav-item d-block"><a href="#media" class="nav-link">Media</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#map" class="nav-link">Map</a></li><li class="nav-item d-block"><a href="#kramdown-toc" class="nav-link">Kramdown ToC</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#typography-and-markdown" class="nav-link">Typography and Markdown</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#horizontal-rules" class="nav-link">Horizontal rules</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li></ul></li><li class="nav-item d-block"><a href="#editorial-components" class="nav-link">Editorial components</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#cards" class="nav-link">Cards</a></li></ul></li><li class="nav-item d-block"><a href="#images-and-media" class="nav-link">Images and media</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#images-and-figures" class="nav-link">Images and figures</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li></ul></li><li class="nav-item d-block"><a href="#scientific-and-technical-content" class="nav-link">Scientific and technical content</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#interactive-maps" class="nav-link">Interactive maps</a></li></ul></li><li class="nav-item d-block"><a href="#content-navigation" class="nav-link">Content navigation</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#table-of-contents" class="nav-link">Table of contents</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li></ul></li></ul>
                 </nav>
               </div>
             </dialog>
