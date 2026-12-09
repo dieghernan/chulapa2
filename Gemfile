@@ -13,3 +13,5 @@ end
 
 # Hard dependencies
 gem 'wdm', '>= 0.1.0', platforms: :windows
+
+gem "bigdecimal", "~> 4.1"
