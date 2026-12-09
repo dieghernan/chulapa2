@@ -54,6 +54,9 @@
       {%- endfor %}
     {%- endif %}
     {%- include snippets/head-jsonld.html %}
+    <!-- Preload Chulapa Bold font -->
+    <link rel="preload" href="{{ '/assets/fonts/chulapa/Chulapa-Bold.woff2' | absolute_url }}" 
+          as="font" type="font/woff2" crossorigin="anonymous">
     {%- if show_color_mode_selector %}
     <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>
     {%- endif %}
