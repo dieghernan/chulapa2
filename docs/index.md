@@ -57,7 +57,7 @@ project_links:
     <a class="btn-solid theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs/create-a-site" | relative_url }}"><i class="bi bi-window-plus" aria-hidden="true"></i> Create a site</a>
     <a class="btn-outline theme-primary btn-lg col sm:col-auto align-self-center " href="{{ "/docs" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Read the docs</a>
     <div class="btn-group col sm:col-auto align-self-center ">
-      <button type="button" class="btn-solid theme-accent theme-subtle" data-bs-toggle="menu" aria-expanded="false">
+      <button type="button" class="btn-solid theme-accent theme-subtle btn-lg" data-bs-toggle="menu" aria-expanded="false">
         <i class="bi bi-rocket-takeoff" aria-hidden="true"></i> AI & Agents <span class="bi bi-chevron-expand" aria-hidden="true"></span><span class="visually-hidden">Toggle menu</span>
       </button>
       <div class="menu" style="--bs-menu-min-width: 240px;">
