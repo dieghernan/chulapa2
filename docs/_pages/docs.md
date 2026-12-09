@@ -15,15 +15,26 @@ include_on_search: true
 sections:
   - id: tutorials
     text: Step-by-step lessons for your first site.
+    diaxtasis: Learning
+    axis: Acquisition
+    nrow: 1
   - id: how-to
     text: Directions for a specific task.
-  - id: reference
-    text: Every option, key and token.
+    diaxtasis: Goals
+    axis: Application
+    nrow: 1
   - id: explanation
     text: How and why <span class="chulapa">chulapa2</span> works as it does.
+    diaxtasis: Understanding
+    axis: '<i class="bi bi-arrow-up" aria-hidden="true"></i> Action'
+  - id: reference
+    text: Every option, key and token.
+    diaxtasis: Information
+    axis: 'Cognition <i class="bi bi-arrow-down" aria-hidden="true"></i>'
 ---
 
-The documentation follows [Diátaxis](https://diataxis.fr/):
+Our documentation follows [Diátaxis](https://diataxis.fr/).
+{: .callout-note role="note" aria-label="Note"}
 
 {%- include snippets/series-documents.html %}
 <div class="row row-cols-1 md:row-cols-2 g-4">
@@ -43,12 +54,29 @@ The documentation follows [Diátaxis](https://diataxis.fr/):
 {%- if section_docs.size > 0 %}
   <div class="col">
     <div class="card border-0">
-      <div class="card-body px-0">
+      <div class="card-body px-0 md:py-0">
+        {% if section.nrow == 1 %}
+        <div class="d-none md:d-block">
+        <div class="text-center fs-sm fg-secondary">{{ section.axis }}</div>
+        </div>
+        {% else %}
+        <div class="d-none md:d-flex">
+        {% if section.id == "explanation" %}
+        <div class="flex-grow-1 fg-secondary pe-4 align-self-center"><hr></div>
+        {% endif %}
+        <div class="fs-sm fg-secondary align-self-center">{{ section.axis }}</div>
+        {% if section.id == "reference" %}
+        <div class="flex-grow-1 fg-secondary ps-4 align-self-center"><hr></div>
+        {% endif %}
+        </div>
+        {% endif %}
         <div class="accordion accordion-flush hover-lift">
           <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
           <summary class="accordion-header flex-wrap">
-          <span class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></span>
-            <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg><span class="w-100 fg-secondary mt-3">{{ section.text }}</span>
+          <div class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></div>
+          <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+          <div class="w-100 fg-accent text-uppercase fw-light fs-sm mt-3" style="letter-spacing: 0.1em;">{{ section.diaxtasis }}</div>
+          <div class="w-100 fg-secondary mt-3">{{ section.text }}</div>
           </summary>
           <div class="accordion-body list-group list-group-flush">
           {%- for doc in section_docs %}
@@ -67,4 +95,4 @@ The documentation follows [Diátaxis](https://diataxis.fr/):
 {%- endfor %}
 </div>
 
-<small>Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</small>
+<p class="small fs-xs fst-italic fg-3 mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
