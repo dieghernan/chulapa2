@@ -44,13 +44,13 @@ The documentation follows [Diátaxis](https://diataxis.fr/):
   <div class="col">
     <div class="card border-0">
       <div class="card-body px-0">
-        <div class="accordion accordion-flush theme-accent hover-lift">
+        <div class="accordion accordion-flush hover-lift">
           <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
           <summary class="accordion-header flex-wrap">
           <span class="d-block"><h2 class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2></span>
             <svg class="accordion-icon fg-body" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg><span class="w-100 fg-secondary mt-3">{{ section.text }}</span>
           </summary>
-          <div class="accordion-body list-group list-group-flush bg-subtle-accent">
+          <div class="accordion-body list-group list-group-flush">
           {%- for doc in section_docs %}
             <a class="list-group-item list-group-item-action" href="{{ doc.url | relative_url }}">
             <span class="d-block fw-bold fg-body">{{ doc.title }}</span>
