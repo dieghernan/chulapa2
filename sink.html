@@ -88,7 +88,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
-    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
     <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
             integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" crossorigin="anonymous"></script>
     <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
@@ -245,54 +245,56 @@ explains.</p>
         <label for="skin-palette" class="col-form-label-sm">Skin preview</label>
       </div>
       <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="skin-palette">
-          <option value="none" selected="">&lt;none&gt;</option>
-          <option value="academia">academia</option>
-          <option value="butterfly">butterfly</option>
-          <option value="butterfly-dark">butterfly-dark</option>
-          <option value="butterfly-dim">butterfly-dim</option>
-          <option value="cerulean">cerulean</option>
-          <option value="chulapa">chulapa</option>
-          <option value="cyborg">cyborg</option>
-          <option value="darkly">darkly</option>
-          <option value="deeply">deeply</option>
-          <option value="electro">electro</option>
-          <option value="flatly">flatly</option>
-          <option value="focal">focal</option>
-          <option value="gitdev">gitdev</option>
-          <option value="gitdev-dark">gitdev-dark</option>
-          <option value="graymor">graymor</option>
-          <option value="hootstrap">hootstrap</option>
-          <option value="journal">journal</option>
-          <option value="listen">listen</option>
-          <option value="litera">litera</option>
-          <option value="lux">lux</option>
-          <option value="lymcha">lymcha</option>
-          <option value="materia">materia</option>
-          <option value="media">media</option>
-          <option value="mickie">mickie</option>
-          <option value="minco">minco</option>
-          <option value="minty">minty</option>
-          <option value="monotone">monotone</option>
-          <option value="navi">navi</option>
-          <option value="pear">pear</option>
-          <option value="preptor">preptor</option>
-          <option value="pulse">pulse</option>
-          <option value="skeeblu">skeeblu</option>
-          <option value="slate">slate</option>
-          <option value="solar">solar</option>
-          <option value="sunset">sunset</option>
-          <option value="towards">towards</option>
-          <option value="twitter">twitter</option>
-          <option value="twitter-dim">twitter-dim</option>
-          <option value="twitter-lights-out">twitter-lights-out</option>
-          <option value="united">united</option>
-          <option value="universal">universal</option>
-          <option value="wandoo">wandoo</option>
-          <option value="yeti">yeti</option>
+        <select class="form-control form-control-sm" id="skin-palette" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css">
+          <option value="current" data-skin="">Current site skin</option>
+          <option value="none">Bootstrap defaults</option>
+          <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css">academia</option>
+          <option value="butterfly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css">butterfly</option>
+          <option value="butterfly-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css">butterfly-dark</option>
+          <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css">butterfly-dim</option>
+          <option value="cerulean" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css">cerulean</option>
+          <option value="chulapa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css">chulapa</option>
+          <option value="cyborg" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css">cyborg</option>
+          <option value="darkly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css">darkly</option>
+          <option value="deeply" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css">deeply</option>
+          <option value="electro" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css">electro</option>
+          <option value="flatly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css">flatly</option>
+          <option value="focal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css">focal</option>
+          <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css">gitdev</option>
+          <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css">gitdev-dark</option>
+          <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css">graymor</option>
+          <option value="hootstrap" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hootstrap.css">hootstrap</option>
+          <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css">journal</option>
+          <option value="listen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css">listen</option>
+          <option value="litera" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css">litera</option>
+          <option value="lux" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css">lux</option>
+          <option value="lymcha" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css">lymcha</option>
+          <option value="materia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css">materia</option>
+          <option value="media" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/media.css">media</option>
+          <option value="mickie" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css">mickie</option>
+          <option value="minco" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css">minco</option>
+          <option value="minty" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css">minty</option>
+          <option value="monotone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css">monotone</option>
+          <option value="navi" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css">navi</option>
+          <option value="pear" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css">pear</option>
+          <option value="preptor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css">preptor</option>
+          <option value="pulse" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css">pulse</option>
+          <option value="skeeblu" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css">skeeblu</option>
+          <option value="slate" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css">slate</option>
+          <option value="solar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css">solar</option>
+          <option value="sunset" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css">sunset</option>
+          <option value="towards" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css">towards</option>
+          <option value="twitter" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css">twitter</option>
+          <option value="twitter-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css">twitter-dim</option>
+          <option value="twitter-lights-out" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css">twitter-lights-out</option>
+          <option value="united" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css">united</option>
+          <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css">universal</option>
+          <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css">wandoo</option>
+          <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css">yeti</option>
         </select>
       </div>
     </div>
+    <div id="skin-preview-status" role="status"></div>
   </form>
 </div>
 
@@ -301,9 +303,8 @@ explains.</p>
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
 </output>
 
-<p>If no skin is selected, <span class="chulapa">chulapa2</span> uses <a href="https://getbootstrap.com/docs/6.0/customize/color/">Bootstrap 
-6’s default color system</a>,
-which can be further customized through <code class="language-plaintext highlighter-rouge">autothemer</code> and <code class="language-plaintext highlighter-rouge">vars</code>.</p>
+<p>Choose <strong>Current site skin</strong> to restore the Docs appearance or <strong>Bootstrap defaults</strong>
+to preview the components without a skin.</p>
 
 <style>
   .catalog-picker ~ :is(h2, h3) {
@@ -317,49 +318,7 @@ which can be further customized through <code class="language-plaintext highligh
   }
 </style>
 
-<link rel="stylesheet" id="skin-palette-css" disabled="" />
-
-<script>
-  (() => {
-    const select = document.getElementById("skin-palette");
-    const stylesheet = document.getElementById("skin-palette-css");
-    const name = document.getElementById("skin-palette-name");
-    const base = "/chulapa2/assets/css/skins/";
-
-    const notifyThemeChange = () => {
-      document.dispatchEvent(new Event("chulapa:themechange"));
-    };
-
-    stylesheet.addEventListener("load", notifyThemeChange);
-
-    select.addEventListener("change", () => {
-      const skin = select.value;
-      const url = new URL(window.location.href);
-
-      if (skin === "none") {
-        stylesheet.disabled = true;
-        name.textContent = "";
-        url.searchParams.delete("skin");
-        notifyThemeChange();
-      } else {
-        name.textContent = skin;
-        stylesheet.href = `${base}${skin}.css`;
-        stylesheet.disabled = false;
-        url.searchParams.set("skin", skin);
-      }
-
-      window.history.replaceState(window.history.state, "", url);
-    });
-
-    // Restore the skin from the URL.
-    const skin = new URLSearchParams(window.location.search).get("skin");
-
-    if (skin && Array.from(select.options).some(option => option.value === skin)) {
-      select.value = skin;
-      select.dispatchEvent(new Event("change"));
-    }
-  })();
-</script>
+<script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/skin-preview.js"></script>
 
 <p>This page renders each element that Markdown and the theme’s includes
 produce, in the current skin. Switch the color mode in the navbar to check
