@@ -44,6 +44,9 @@ shows one at a time, with a pause button. Both take:
 | `controls` | `false` | `true` adds previous and next buttons. |
 | `indicators` | `false` | `true` adds a button for each image. |
 
+The [gallery demos](../demo/12-image-galleries) show folders, external URLs
+and PhotoSwipe.
+
 ## Video and audio
 
 ```liquid
@@ -71,6 +74,9 @@ data parameters. It always loads the player on activation.
 `type` is `track` (default), `album` or `playlist`, and `title` names the
 player.
 
+See the [video and audio demo](../demo/13-video-and-audio) for working
+YouTube and Spotify examples.
+
 ## Series navigation
 
 ```liquid
@@ -80,6 +86,8 @@ player.
 Shows the [series](front-matter#series) a page belongs to: its position,
 previous and next links and a collapsible index. Put it where the panel
 should appear, usually at the start of the content.
+
+The [rich content series](../demo/11-mermaid-diagrams) starts with this panel.
 
 | Parameter | Default | Effect |
 | --- | --- | --- |

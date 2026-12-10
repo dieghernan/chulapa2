@@ -48,4 +48,4 @@ chulapa_header_actions: home-actions.html
   <p class="fs-sm fg-secondary mt-5">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>? <a href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Migrate your site</a>.</p>
 </section>
 
-<p class="text-center fs-sm fg-secondary mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
+{% include photo-credit.html id="madrid-motorway" %}

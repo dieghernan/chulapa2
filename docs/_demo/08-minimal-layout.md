@@ -15,6 +15,7 @@ header_image_alt: ""
     <div class="md:col-6">
       <h2 class="fs-3xl">Your own layout</h2>
       <p class="fs-lg">The <code>minimal</code> layout keeps the navbar and the footer and leaves everything between them to you. <code>show_header: true</code> adds the page header, here a <code>splash</code> header with a photo.</p>
+      <p>See the <a href="{{ '/docs/front-matter' | relative_url }}#layouts">layout reference</a>.</p>
     </div>
     <div class="md:col-6">
 <pre class="highlight"><code>---
@@ -52,5 +53,5 @@ header_image: https://images.unsplash.com/photo-1773731914131-9a1b29fda396
       </div>
     </div>
   </div>
-  <p class="small mt-5 mb-0">Header photo by <a href="https://unsplash.com/@vaalenzuelaf">Ignacio Valenzuela</a> on <a href="https://unsplash.com/photos/bMsvKf0UhFk">Unsplash</a>.</p>
+  {% include photo-credit.html id="minimal-layout" %}
 </div>

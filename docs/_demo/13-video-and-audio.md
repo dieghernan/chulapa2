@@ -12,11 +12,15 @@ series:
 
 {% include snippets/series-chapters.html %}
 
+See the [video and audio guide]({{ '/docs/rich-content' | relative_url }}#video-and-audio)
+and the [include parameters]({{ '/docs/includes' | relative_url }}#video-and-audio).
+
 ## Video
 
-`snippets/video.html` embeds a YouTube or Vimeo video at the width of the
-article. With a `name`, `description`, `thumbnail_url` and `upload_date`, it
-also describes the video to search engines.
+`snippets/video.html` embeds a video at the width of the article. This
+YouTube preview loads the player on activation. The
+[video metadata reference]({{ '/docs/seo-and-feeds' | relative_url }}#videos)
+shows which fields to supply for structured data.
 
 ```liquid
 {% raw %}{% include snippets/video.html provider="youtube" id="1hXYuWTWVww"

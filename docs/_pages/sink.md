@@ -23,9 +23,9 @@ masonry_alts:
   https://picsum.photos/id/1019/800/800: A line of surf under dark storm clouds
   https://picsum.photos/id/1036/600/800: A yellow tent in the snow beneath jagged mountains
   https://picsum.photos/id/1039/800/1200: A waterfall dropping into a mossy gorge below an evergreen forest
-  https://picsum.photos/seed/10/600/600: A gray coyote looking toward the camera at the edge of a forest
-  https://picsum.photos/seed/20/800/1000: A close-up of the ports along the bottom edge of a phone
-  https://picsum.photos/seed/30/900/1200: A cyclist riding past dry grass and hills
+  https://picsum.photos/id/718/600/600: A gray coyote looking toward the camera at the edge of a forest
+  https://picsum.photos/id/160/800/1000: A close-up of the ports along the bottom edge of a phone
+  https://picsum.photos/id/839/900/1200: A cyclist riding past dry grass and hills
 series:
   - id: demos
     order: 1
@@ -420,7 +420,7 @@ A cobbled street in Madrid.
   <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
 </figure>
 
-<small>Street photo by [@katerinatomislav](https://unsplash.com/@katerinatomislav) on [Unsplash](https://unsplash.com/photos/uBy-FkvMP8c).</small>
+{% include photo-credit.html id="components-street" %}
 
 <details markdown="1" class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
@@ -453,6 +453,8 @@ Select an image to open it full screen in PhotoSwipe.
   {%- for image in page.masonry_alts -%}{{ image[0] }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
 {%- endcapture %}
 {% include snippets/masonry.html external=masonry_images image_alts=page.masonry_alts photoswipe=true %}
+
+{% include photo-credit.html id="components-masonry" %}
 
 <details markdown="1" class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>

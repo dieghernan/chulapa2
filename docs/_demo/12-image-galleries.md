@@ -30,6 +30,27 @@ that a front matter default gives to the images of a folder. With
 `photoswipe=true`, a click opens the image in a full-screen viewer, with
 its alternative text as a caption.
 
+See the [gallery guide]({{ '/docs/rich-content' | relative_url }}#image-galleries-and-carousels)
+and the [include parameters]({{ '/docs/includes' | relative_url }}#galleries).
+
+Add `gallery_alts` to the page's front matter. For the external examples,
+assign `madrid` in the page body before the first include.
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View gallery setup</summary>
+
+```yaml
+gallery_alts:
+{% for image in page.gallery_alts %}  {{ image[0] | jsonify }}: {{ image[1] | jsonify }}
+{% endfor -%}
+```
+
+```liquid
+{% raw %}{% assign madrid = {% endraw %}{{ madrid | jsonify }}{% raw %} %}{% endraw %}
+```
+
+</details>
+
 ## Masonry
 
 ```liquid
@@ -49,7 +70,8 @@ its alternative text as a caption.
 ## A gallery from a folder
 
 Put the images in a folder and give them an `image_col` value with a front
-matter default in `_config.yml`:
+matter default in `_config.yml`. If `defaults` is already present, append
+this entry to its list.
 
 ```yaml
 defaults:
@@ -98,14 +120,4 @@ Leave out `photoswipe` and the images stay on the page:
 
 {% include snippets/masonry.html external=madrid image_alts=page.gallery_alts random=true index_items=3 photoswipe=true %}
 
-`image_alts` maps each image to its alternative text. The
-[includes reference]({{ '/docs/includes' | relative_url }}#galleries) lists
-every parameter.
-
-<small>Photos on Unsplash by
-[Eleazar Glez](https://unsplash.com/photos/pmaJyVpgKko),
-[wilson montoya](https://unsplash.com/photos/cOMdSEnUDUE),
-[Robert Katzki](https://unsplash.com/photos/W__NdkpmyJY),
-[Victor Rosario](https://unsplash.com/photos/-rPlDAh7cA0),
-[sara russo](https://unsplash.com/photos/2Ha3DYObY2M) and
-[inma santiago](https://unsplash.com/photos/OKJ0tTBF4Bw).</small>
+{% include photo-credit.html id="madrid-gallery" %}

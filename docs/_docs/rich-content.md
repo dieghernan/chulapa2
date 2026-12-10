@@ -80,6 +80,7 @@ Then show them as a masonry grid or a carousel:
   The viewer shows each image's alternative text from `image_alts` as a
   caption below it.
 
+See the [gallery demos](../demo/12-image-galleries) for working examples.
 For a single image with a caption, see
 [Add a post, a page and an image](first-post-and-page#3-write-a-post).
 
@@ -101,6 +102,8 @@ If the video is the main content of the page, use `nolazy=true` on
 iframe players load lazily. `name` labels the player for screen readers.
 Spotify's `type` is `track`, `album` or `playlist`.
 
+Try the [YouTube and Spotify demo](../demo/13-video-and-audio).
+
 ## Diagrams
 
 Set `mermaid: true` in the front matter and write a
@@ -116,7 +119,8 @@ flowchart LR
 ````
 
 `accTitle` and `accDescr` describe the diagram to screen readers. The
-diagram follows the color mode.
+diagram follows the color mode. The [Mermaid demo](../demo/11-mermaid-diagrams)
+shows both a flowchart and a sequence diagram with their source.
 
 ## Math
 
@@ -130,7 +134,8 @@ e^{i\pi} + 1 = 0
 $$
 ```
 
-A formula on its own lines shows as a centered block.
+A formula on its own lines shows as a centered block. See both forms in
+the [math demo](../demo/04-hero-project#mathematics).
 
 ## Footnotes
 

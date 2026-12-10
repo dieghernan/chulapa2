@@ -21,6 +21,7 @@ author:
 
 Every `author` key except `name` is optional. Without `avatar` and
 `location`, the card shows the name and the links.
+See the [author settings]({{ '/docs/front-matter' | relative_url }}#article-header).
 
 ```yaml
 ---

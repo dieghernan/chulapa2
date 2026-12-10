@@ -23,7 +23,8 @@ sections:
     text: Look up settings, front matter and Liquid includes.
 ---
 
-Our documentation follows [Diátaxis](https://diataxis.fr/).
+Our documentation follows [Diátaxis](https://diataxis.fr/). Explore the
+[demos]({{ '/demo' | relative_url }}) for working examples.
 
 {%- include snippets/series-documents.html %}
 <div class="row row-cols-1 md:row-cols-2 g-6">
@@ -71,4 +72,4 @@ Our documentation follows [Diátaxis](https://diataxis.fr/).
 {%- endfor %}
 </div>
 
-<p class="mt-10 fst-italic small fs-xs fg-secondary">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
+{% include photo-credit.html id="madrid-motorway" %}

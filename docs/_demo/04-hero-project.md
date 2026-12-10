@@ -22,6 +22,7 @@ project_links:
 A `hero` header fills the top of the page with the primary color.
 `project_links` adds a button for each link, with an optional
 [Bootstrap Icons](https://icons.getbootstrap.com/) class.
+See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
 
 ```yaml
 ---
@@ -41,13 +42,21 @@ project_links:
 
 ## Mathematics
 
-`mathjax: true` loads MathJax for this page. Write inline formulas between
-`$$` in a paragraph, such as $$e^{i\pi} + 1 = 0$$, and display formulas
-between `$$` on their own lines:
+`mathjax: true` loads MathJax for this page. The
+[math guide]({{ '/docs/rich-content' | relative_url }}#math) shows how to
+write inline and display formulas.
+
+{% capture math_source %}
+Euler's identity $$e^{i\pi} + 1 = 0$$ is an inline formula.
 
 $$
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
 $$
+{% endcapture %}
+
+{{ math_source | strip }}
+
+{% include demo-source.html code=math_source label="View formula source" %}
 
 ## Comments
 

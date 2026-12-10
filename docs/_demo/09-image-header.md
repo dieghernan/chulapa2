@@ -13,6 +13,8 @@ An `image` header centers `header_image` above the title, for a logo or an
 illustration. An image with its own background, or a transparent one, looks
 right in both color modes.
 
+See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
+
 ```yaml
 ---
 title: Image header

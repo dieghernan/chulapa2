@@ -123,6 +123,8 @@ They also get JSON-LD with a `name`, an ISO 8601 `upload_date` and a
 `thumbnail_url`. YouTube supplies its thumbnail when none is set.
 `description` and `duration`, such as `PT3M`, are optional.
 
+See the [YouTube demo](../demo/13-video-and-audio#video) for a complete example.
+
 ### Check the graph
 
 Use the [Schema Markup Validator](https://validator.schema.org/) for the
