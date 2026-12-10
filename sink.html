@@ -304,6 +304,12 @@ which can be further customized through <code class="language-plaintext highligh
   }
 </style>
 
+<style>
+  .components-section-anchor {
+    scroll-margin-block-start: 6rem;
+  }
+</style>
+
 <link rel="stylesheet" id="skin-palette-css" disabled="" />
 
 <script>
@@ -450,6 +456,8 @@ both. The <a href="/chulapa2/docs/rich-content">rich content guide</a> explains 
 
 </code></pre></div>  </div>
 </details>
+
+<p><span class="components-section-anchor d-block" id="horizontal-rule"></span></p>
 
 <h3 id="horizontal-rules" aria-label="Horizontal rules">Horizontal rules<a href="#horizontal-rules" class="chulapa-heading-anchor" title="Permalink to Horizontal rules"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Horizontal rules</span></a></h3>
 
@@ -696,6 +704,15 @@ Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p"
 </code></pre></div>  </div>
 </details>
 
+<h3 id="disclosures" aria-label="Disclosures">Disclosures<a href="#disclosures" class="chulapa-heading-anchor" title="Permalink to Disclosures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Disclosures</span></a></h3>
+
+<details>
+  <summary>Additional information</summary>
+  <p>This disclosure opens and closes without JavaScript.</p>
+</details>
+
+<p><span class="components-section-anchor d-block" id="card"></span></p>
+
 <h3 id="cards" aria-label="Cards">Cards<a href="#cards" class="chulapa-heading-anchor" title="Permalink to Cards"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Cards</span></a></h3>
 
 <div class="card card-subtle theme-accent">
@@ -710,17 +727,22 @@ Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p"
 
 <h2 id="images-and-media" aria-label="Images and media">Images and media<a href="#images-and-media" class="chulapa-heading-anchor" title="Permalink to Images and media"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and media</span></a></h2>
 
+<p><span class="components-section-anchor d-block" id="images"></span></p>
+
 <h3 id="images-and-figures" aria-label="Images and figures">Images and figures<a href="#images-and-figures" class="chulapa-heading-anchor" title="Permalink to Images and figures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and figures</span></a></h3>
 
-<figure class="chulapa-figure"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /><figcaption class="caption">A Markdown image followed by a line with <code class="language-plaintext highlighter-rouge">{: .caption}</code> becomes a figure
-with a caption.</figcaption></figure>
+<p>Put the caption in a paragraph after the image. Add <code class="language-plaintext highlighter-rouge">{: .caption}</code> on the
+next line.</p>
+
+<figure class="chulapa-figure"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /><figcaption class="caption">A cobbled street in Madrid.</figcaption></figure>
 
 <details class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
   <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
-A Markdown image followed by a line with <span class="sb">`{: .caption}`</span> becomes a figure
-with a caption.
+<span class="p">![</span><span class="nv">A narrow cobbled street in Madrid lined with tall historic buildings</span><span class="p">](</span><span class="sx">https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</span><span class="p">)</span>
+
+A cobbled street in Madrid.
 {: .caption}
 
 </code></pre></div>  </div>
@@ -760,41 +782,55 @@ with a caption.
 <p>Select an image to open it full screen in PhotoSwipe.</p>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1015/1200/800" aria-label="Open image 1">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1015/1200/800" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1015/1200/800" aria-label="Open image: A blue fjord between steep, rocky mountains">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1015/1200/800" alt="A blue fjord between steep, rocky mountains" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1016/800/600" aria-label="Open image 2">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1016/800/600" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1016/800/600" aria-label="Open image: Orange sunlight on a rugged sandstone ridge">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1016/800/600" alt="Orange sunlight on a rugged sandstone ridge" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1018/600/800" aria-label="Open image 3">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1018/600/800" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1018/600/800" aria-label="Open image: A narrow road winding below green cliffs">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1018/600/800" alt="A narrow road winding below green cliffs" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1019/800/800" aria-label="Open image 4">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1019/800/800" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1019/800/800" aria-label="Open image: A line of surf under dark storm clouds">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1019/800/800" alt="A line of surf under dark storm clouds" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1036/600/800" aria-label="Open image 5">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1036/600/800" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1036/600/800" aria-label="Open image: A yellow tent in the snow beneath jagged mountains">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1036/600/800" alt="A yellow tent in the snow beneath jagged mountains" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1039/800/1200" aria-label="Open image 6">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1039/800/1200" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1039/800/1200" aria-label="Open image: A waterfall dropping into a mossy gorge below an evergreen forest">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/id/1039/800/1200" alt="A waterfall dropping into a mossy gorge below an evergreen forest" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/10/600/600" aria-label="Open image 7">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/10/600/600" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/10/600/600" aria-label="Open image: A gray coyote looking toward the camera at the edge of a forest">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/10/600/600" alt="A gray coyote looking toward the camera at the edge of a forest" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/20/800/1000" aria-label="Open image 8">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/20/800/1000" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/20/800/1000" aria-label="Open image: A close-up of the ports along the bottom edge of a phone">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/20/800/1000" alt="A close-up of the ports along the bottom edge of a phone" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/30/900/1200" aria-label="Open image 9">
-    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/30/900/1200" alt="" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/seed/30/900/1200" aria-label="Open image: A cyclist riding past dry grass and hills">
+    <img class="chulapa-masonry-img" src="https://picsum.photos/seed/30/900/1200" alt="A cyclist riding past dry grass and hills" loading="lazy" />
   </a>
 </div>
 
 <details class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
-  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">externalgallery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/600,https://picsum.photos/id/1018/600/800,https://picsum.photos/id/1019/800/800,https://picsum.photos/id/1036/600/800,https://picsum.photos/id/1039/800/1200,https://picsum.photos/seed/10/600/600,https://picsum.photos/seed/20/800/1000,https://picsum.photos/seed/30/900/1200"</span><span class="w"> </span><span class="cp">%}</span>
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># In the page's front matter</span>
+<span class="na">masonry_alts</span><span class="pi">:</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1015/1200/800"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">blue</span><span class="nv"> </span><span class="s">fjord</span><span class="nv"> </span><span class="s">between</span><span class="nv"> </span><span class="s">steep,</span><span class="nv"> </span><span class="s">rocky</span><span class="nv"> </span><span class="s">mountains"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1016/800/600"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Orange</span><span class="nv"> </span><span class="s">sunlight</span><span class="nv"> </span><span class="s">on</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">rugged</span><span class="nv"> </span><span class="s">sandstone</span><span class="nv"> </span><span class="s">ridge"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1018/600/800"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">narrow</span><span class="nv"> </span><span class="s">road</span><span class="nv"> </span><span class="s">winding</span><span class="nv"> </span><span class="s">below</span><span class="nv"> </span><span class="s">green</span><span class="nv"> </span><span class="s">cliffs"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1019/800/800"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">line</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">surf</span><span class="nv"> </span><span class="s">under</span><span class="nv"> </span><span class="s">dark</span><span class="nv"> </span><span class="s">storm</span><span class="nv"> </span><span class="s">clouds"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1036/600/800"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">yellow</span><span class="nv"> </span><span class="s">tent</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">snow</span><span class="nv"> </span><span class="s">beneath</span><span class="nv"> </span><span class="s">jagged</span><span class="nv"> </span><span class="s">mountains"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/id/1039/800/1200"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">waterfall</span><span class="nv"> </span><span class="s">dropping</span><span class="nv"> </span><span class="s">into</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">mossy</span><span class="nv"> </span><span class="s">gorge</span><span class="nv"> </span><span class="s">below</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">evergreen</span><span class="nv"> </span><span class="s">forest"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/seed/10/600/600"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">gray</span><span class="nv"> </span><span class="s">coyote</span><span class="nv"> </span><span class="s">looking</span><span class="nv"> </span><span class="s">toward</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">camera</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">edge</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">forest"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/seed/20/800/1000"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">close-up</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ports</span><span class="nv"> </span><span class="s">along</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">bottom</span><span class="nv"> </span><span class="s">edge</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">phone"</span>
+  <span class="s2">"</span><span class="s">https://picsum.photos/seed/30/900/1200"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">cyclist</span><span class="nv"> </span><span class="s">riding</span><span class="nv"> </span><span class="s">past</span><span class="nv"> </span><span class="s">dry</span><span class="nv"> </span><span class="s">grass</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">hills"</span>
+</code></pre></div>  </div>
 
-<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">externalgallery</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">capture</span><span class="w"> </span><span class="nv">masonry_images</span><span class="w"> </span><span class="cp">-%}</span>
+  <span class="cp">{%-</span><span class="w"> </span><span class="nt">for</span><span class="w"> </span><span class="nv">image</span><span class="w"> </span><span class="nt">in</span><span class="w"> </span><span class="nv">page</span><span class="p">.</span><span class="nv">masonry_alts</span><span class="w"> </span><span class="cp">-%}{{</span><span class="w"> </span><span class="nv">image</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="cp">}}{%</span><span class="w"> </span><span class="nt">unless</span><span class="w"> </span><span class="nb">forloop.last</span><span class="w"> </span><span class="cp">%}</span>,<span class="cp">{%</span><span class="w"> </span><span class="nt">endunless</span><span class="w"> </span><span class="cp">%}{%-</span><span class="w"> </span><span class="nt">endfor</span><span class="w"> </span><span class="cp">-%}</span>
+<span class="cp">{%-</span><span class="w"> </span><span class="nt">endcapture</span><span class="w"> </span><span class="cp">%}</span>
+<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">masonry_images</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">masonry_alts</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div>  </div>
 
 </details>
@@ -831,26 +867,27 @@ with a caption.
 <details class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
-  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># In _config.yml</span>
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># In _config.yml, add this entry to the existing defaults list.</span>
 <span class="na">defaults</span><span class="pi">:</span>
-    
-    <span class="s">...</span>
-
-  <span class="s">- scope</span><span class="err">:</span>
+  <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
       <span class="na">path</span><span class="pi">:</span> <span class="s">assets/img/kitchen-sink</span>
     <span class="na">values</span><span class="pi">:</span>
       <span class="na">image_col</span><span class="pi">:</span> <span class="s">kitchen-sink</span>
-
 </code></pre></div>  </div>
 
-  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%-</span><span class="w"> </span><span class="nt">comment</span><span class="w"> </span><span class="cp">-%}</span><span class="c">
-Internal galleries must be defined first in _config.yml.
-</span><span class="cp">{%-</span><span class="w"> </span><span class="nt">endcomment</span><span class="w"> </span><span class="cp">-%}</span>
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># In the page's front matter, describe each image in the gallery.</span>
+<span class="na">gallery_alts</span><span class="pi">:</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/dunes.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">dunes"</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/forest.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">green</span><span class="nv"> </span><span class="s">woodland"</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/harbor.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">harbor"</span>
+</code></pre></div>  </div>
 
-<span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Landscape illustrations"</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Landscape illustrations"</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div>  </div>
 
 </details>
+
+<p><span class="components-section-anchor d-block" id="media"></span></p>
 
 <h3 id="video-and-audio" aria-label="Video and audio">Video and audio<a href="#video-and-audio" class="chulapa-heading-anchor" title="Permalink to Video and audio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video and audio</span></a></h3>
 
@@ -968,6 +1005,8 @@ $$
 </code></pre></div>  </div>
 </details>
 
+<p><span class="components-section-anchor d-block" id="map"></span></p>
+
 <h3 id="interactive-maps" aria-label="Interactive maps">Interactive maps<a href="#interactive-maps" class="chulapa-heading-anchor" title="Permalink to Interactive maps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Interactive maps</span></a></h3>
 
 <p>A Leaflet map, as in <span class="chulapa">chulapa</span>’s skin demo. Its tiles and markers keep
@@ -1052,6 +1091,7 @@ Leaflet’s square corners.</p>
   </li>
   <li><a href="#editorial-components" id="markdown-toc-editorial-components">Editorial components</a>    <ul>
       <li><a href="#callouts" id="markdown-toc-callouts">Callouts</a></li>
+      <li><a href="#disclosures" id="markdown-toc-disclosures">Disclosures</a></li>
       <li><a href="#cards" id="markdown-toc-cards">Cards</a></li>
     </ul>
   </li>
@@ -1146,7 +1186,7 @@ Leaflet’s square corners.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#typography-and-markdown" class="nav-link">Typography and Markdown</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#horizontal-rules" class="nav-link">Horizontal rules</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li></ul></li><li class="nav-item d-block"><a href="#editorial-components" class="nav-link">Editorial components</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#cards" class="nav-link">Cards</a></li></ul></li><li class="nav-item d-block"><a href="#images-and-media" class="nav-link">Images and media</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#images-and-figures" class="nav-link">Images and figures</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li></ul></li><li class="nav-item d-block"><a href="#scientific-and-technical-content" class="nav-link">Scientific and technical content</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#interactive-maps" class="nav-link">Interactive maps</a></li></ul></li><li class="nav-item d-block"><a href="#content-navigation" class="nav-link">Content navigation</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#table-of-contents" class="nav-link">Table of contents</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li></ul></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#typography-and-markdown" class="nav-link">Typography and Markdown</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#headings-and-text" class="nav-link">Headings and text</a></li><li class="nav-item d-block"><a href="#lists" class="nav-link">Lists</a></li><li class="nav-item d-block"><a href="#blockquotes" class="nav-link">Blockquotes</a></li><li class="nav-item d-block"><a href="#horizontal-rules" class="nav-link">Horizontal rules</a></li><li class="nav-item d-block"><a href="#tables" class="nav-link">Tables</a></li><li class="nav-item d-block"><a href="#code" class="nav-link">Code</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li></ul></li><li class="nav-item d-block"><a href="#editorial-components" class="nav-link">Editorial components</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#disclosures" class="nav-link">Disclosures</a></li><li class="nav-item d-block"><a href="#cards" class="nav-link">Cards</a></li></ul></li><li class="nav-item d-block"><a href="#images-and-media" class="nav-link">Images and media</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#images-and-figures" class="nav-link">Images and figures</a></li><li class="nav-item d-block"><a href="#galleries" class="nav-link">Galleries</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li></ul></li><li class="nav-item d-block"><a href="#scientific-and-technical-content" class="nav-link">Scientific and technical content</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#mathematics" class="nav-link">Mathematics</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#interactive-maps" class="nav-link">Interactive maps</a></li></ul></li><li class="nav-item d-block"><a href="#content-navigation" class="nav-link">Content navigation</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#table-of-contents" class="nav-link">Table of contents</a></li><li class="nav-item d-block"><a href="#series-navigation" class="nav-link">Series navigation</a></li></ul></li></ul>
                 </nav>
               </div>
             </dialog>
