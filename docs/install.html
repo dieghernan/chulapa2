@@ -302,10 +302,13 @@ the repository on GitHub.</p>
 
 <ol>
   <li>
-    <p>Add the remote theme plugin to your <code class="language-plaintext highlighter-rouge">Gemfile</code>, in the <code class="language-plaintext highlighter-rouge">jekyll_plugins</code>
-group:</p>
+    <p>Add the remote theme plugin to the <code class="language-plaintext highlighter-rouge">jekyll_plugins</code> group in your
+<code class="language-plaintext highlighter-rouge">Gemfile</code>. Add <code class="language-plaintext highlighter-rouge">bigdecimal</code> as a top-level dependency for Ruby 3.4
+with Jekyll 4.4.1:</p>
 
-    <div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">group</span> <span class="ss">:jekyll_plugins</span> <span class="k">do</span>
+    <div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">gem</span> <span class="s2">"bigdecimal"</span><span class="p">,</span> <span class="s2">"~&gt; 4.1"</span>
+
+<span class="n">group</span> <span class="ss">:jekyll_plugins</span> <span class="k">do</span>
   <span class="n">gem</span> <span class="s2">"jekyll-remote-theme"</span>
   <span class="n">gem</span> <span class="s2">"jekyll-sitemap"</span>
 <span class="k">end</span>

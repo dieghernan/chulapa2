@@ -89,8 +89,9 @@ commit. Wait until it shows a green check; it takes one or two minutes.
 Open the address shown in **Settings > Pages**, such as
 `https://ana.github.io/my-site/`.
 
-**Check:** the home page shows "My first site" in the navigation bar and a
-card for each sample post. The footer shows your name.
+**Check:** the home page shows "My first site" in the navigation bar and
+cards for the five newest sample posts. Follow the pagination below the
+cards to see the other four. The footer shows your name.
 
 Every commit to `main` now publishes the site. The workflow passes the
 site's path, `/my-site`, to Jekyll, so links and styles work without
@@ -103,6 +104,9 @@ If the run fails, open it and read the failed step:
 - **Run `bundle exec jekyll build`** reports a YAML error when the
   indentation in `_config.yml` is off. Compare the file with the example,
   commit the fix and wait for the new run.
+- **`cannot load such file -- bigdecimal`** can affect older copies of the
+  template. See [Install the theme](install#install-as-a-remote-theme) for
+  the `Gemfile` entry to add.
 
 ## What the template contains
 
@@ -297,10 +301,13 @@ the repository on GitHub.
 
 ## Install as a remote theme
 
-1. Add the remote theme plugin to your `Gemfile`, in the `jekyll_plugins`
-   group:
+1. Add the remote theme plugin to the `jekyll_plugins` group in your
+   `Gemfile`. Add `bigdecimal` as a top-level dependency for Ruby 3.4
+   with Jekyll 4.4.1:
 
    ```ruby
+   gem "bigdecimal", "~> 4.1"
+
    group :jekyll_plugins do
      gem "jekyll-remote-theme"
      gem "jekyll-sitemap"

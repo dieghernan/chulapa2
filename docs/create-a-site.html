@@ -322,8 +322,9 @@ commit. Wait until it shows a green check; it takes one or two minutes.</p>
 <p>Open the address shown in <strong>Settings &gt; Pages</strong>, such as
 <code class="language-plaintext highlighter-rouge">https://ana.github.io/my-site/</code>.</p>
 
-<p><strong>Check:</strong> the home page shows “My first site” in the navigation bar and a
-card for each sample post. The footer shows your name.</p>
+<p><strong>Check:</strong> the home page shows “My first site” in the navigation bar and
+cards for the five newest sample posts. Follow the pagination below the
+cards to see the other four. The footer shows your name.</p>
 
 <p>Every commit to <code class="language-plaintext highlighter-rouge">main</code> now publishes the site. The workflow passes the
 site’s path, <code class="language-plaintext highlighter-rouge">/my-site</code>, to Jekyll, so links and styles work without
@@ -337,6 +338,9 @@ setting <code class="language-plaintext highlighter-rouge">url</code> or <code c
   <li><strong>Run <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code></strong> reports a YAML error when the
 indentation in <code class="language-plaintext highlighter-rouge">_config.yml</code> is off. Compare the file with the example,
 commit the fix and wait for the new run.</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">cannot load such file -- bigdecimal</code></strong> can affect older copies of the
+template. See <a href="install#install-as-a-remote-theme">Install the theme</a> for
+the <code class="language-plaintext highlighter-rouge">Gemfile</code> entry to add.</li>
 </ul>
 
 <h2 id="what-the-template-contains" aria-label="What the template contains">What the template contains<a href="#what-the-template-contains" class="chulapa-heading-anchor" title="Permalink to What the template contains"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What the template contains</span></a></h2>
