@@ -49,7 +49,7 @@ Our documentation follows [Diátaxis](https://diataxis.fr/).
     {%- assign icon = "bi-lightbulb" %}
 {%- endcase %}
 {%- if section_docs.size > 0 %}
-  <section class="col" aria-labelledby="{{ section.id }}>
+  <section class="col" aria-labelledby="{{ section.id }}">
     <div class="accordion accordion-flush theme-accent hover-lift">
       <details class="accordion-item" name="accordion-diaxtasis" {% if section.id == "tutorials" %}open{%- endif -%}>
         <summary class="accordion-header flex-wrap">
