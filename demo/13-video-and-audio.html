@@ -251,11 +251,15 @@
 </div>
 <!-- /chulapa-search-skip -->
 
+<p>See the <a href="/chulapa2/docs/rich-content#video-and-audio">video and audio guide</a>
+and the <a href="/chulapa2/docs/includes#video-and-audio">include parameters</a>.</p>
+
 <h2 id="video" aria-label="Video">Video<a href="#video" class="chulapa-heading-anchor" title="Permalink to Video"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video</span></a></h2>
 
-<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> embeds a YouTube or Vimeo video at the width of the
-article. With a <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">thumbnail_url</code> and <code class="language-plaintext highlighter-rouge">upload_date</code>, it
-also describes the video to search engines.</p>
+<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> embeds a video at the width of the article. This
+YouTube preview loads the player on activation. The
+<a href="/chulapa2/docs/seo-and-feeds#videos">video metadata reference</a>
+shows which fields to supply for structured data.</p>
 
 <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/video.html<span class="w"> </span><span class="na">provider</span><span class="o">=</span><span class="s2">"youtube"</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"1hXYuWTWVww"</span><span class="w">
    </span><span class="na">name</span><span class="o">=</span><span class="s2">"Menorca - Isla Bonita"</span><span class="w">

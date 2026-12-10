@@ -260,7 +260,8 @@ with <code class="language-plaintext highlighter-rouge">series</code> in each pa
 
 <p><code class="language-plaintext highlighter-rouge">mermaid: true</code> loads <a href="https://mermaid.js.org/">Mermaid</a> for the page. Each
 code block marked <code class="language-plaintext highlighter-rouge">mermaid</code> becomes a diagram in the skin’s colors, and
-redraws when the color mode changes.</p>
+redraws when the color mode changes. See the
+<a href="/chulapa2/docs/rich-content#diagrams">diagram guide</a>.</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">title</span><span class="pi">:</span> <span class="s">Mermaid diagrams</span>
@@ -279,6 +280,22 @@ redraws when the color mode changes.</p>
   C --&gt;|No| A
 </code></pre>
 
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View flowchart source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">flowchart LR
+  accTitle: Publishing a post
+  accDescr: Write a draft, preview it, and publish it when the review passes.
+  A[Write the draft] --&gt; B[Preview it]
+  B --&gt; C{Ready?}
+  C --&gt;|Yes| D[Publish]
+  C --&gt;|No| A</span>
+<span class="p">```</span>
+</code></pre></div>  </div>
+
+</details>
+
 <h2 id="sequence-diagram" aria-label="Sequence diagram">Sequence diagram<a href="#sequence-diagram" class="chulapa-heading-anchor" title="Permalink to Sequence diagram"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Sequence diagram</span></a></h2>
 
 <pre><code class="language-mermaid">sequenceDiagram
@@ -292,6 +309,25 @@ redraws when the color mode changes.</p>
   Actions-&gt;&gt;Pages: Deploy the site
   Pages--&gt;&gt;You: The site is live
 </code></pre>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View sequence diagram source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
+</span><span class="sb">sequenceDiagram
+  accTitle: Building the site
+  accDescr: GitHub Actions builds the site with Jekyll and publishes it on GitHub Pages.
+  participant You
+  participant Actions as GitHub Actions
+  participant Pages as GitHub Pages
+  You-&gt;&gt;Actions: Push a commit
+  Actions-&gt;&gt;Actions: Build with Jekyll
+  Actions-&gt;&gt;Pages: Deploy the site
+  Pages--&gt;&gt;You: The site is live</span>
+<span class="p">```</span>
+</code></pre></div>  </div>
+
+</details>
 
 <p>Give each diagram an <code class="language-plaintext highlighter-rouge">accTitle</code> and an <code class="language-plaintext highlighter-rouge">accDescr</code>, so screen readers can
 describe it.</p>

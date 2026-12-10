@@ -257,6 +257,32 @@ that a front matter default gives to the images of a folder. With
 <code class="language-plaintext highlighter-rouge">photoswipe=true</code>, a click opens the image in a full-screen viewer, with
 its alternative text as a caption.</p>
 
+<p>See the <a href="/chulapa2/docs/rich-content#image-galleries-and-carousels">gallery guide</a>
+and the <a href="/chulapa2/docs/includes#galleries">include parameters</a>.</p>
+
+<p>Add <code class="language-plaintext highlighter-rouge">gallery_alts</code> to the page’s front matter. For the external examples,
+assign <code class="language-plaintext highlighter-rouge">madrid</code> in the page body before the first include.</p>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View gallery setup</summary>
+
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">gallery_alts</span><span class="pi">:</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Cars</span><span class="nv"> </span><span class="s">driving</span><span class="nv"> </span><span class="s">through</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">lit</span><span class="nv"> </span><span class="s">tunnel"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">modern</span><span class="nv"> </span><span class="s">skyscraper</span><span class="nv"> </span><span class="s">against</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">blue-green</span><span class="nv"> </span><span class="s">sky"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">building</span><span class="nv"> </span><span class="s">covered</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">graffiti"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Blurred</span><span class="nv"> </span><span class="s">city</span><span class="nv"> </span><span class="s">lights</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">night</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">green</span><span class="nv"> </span><span class="s">buildings"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">A</span><span class="nv"> </span><span class="s">dark</span><span class="nv"> </span><span class="s">street</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">night</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">glowing</span><span class="nv"> </span><span class="s">streetlights"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">The</span><span class="nv"> </span><span class="s">corner</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">skyscraper</span><span class="nv"> </span><span class="s">against</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">night</span><span class="nv"> </span><span class="s">sky"</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/dunes.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">dunes"</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/forest.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">green</span><span class="nv"> </span><span class="s">woodland"</span>
+  <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/harbor.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">harbor"</span>
+</code></pre></div>  </div>
+
+  <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">madrid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div>  </div>
+
+</details>
+
 <h2 id="masonry" aria-label="Masonry">Masonry<a href="#masonry" class="chulapa-heading-anchor" title="Permalink to Masonry"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Masonry</span></a></h2>
 
 <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
@@ -333,7 +359,8 @@ its alternative text as a caption.</p>
 <h2 id="a-gallery-from-a-folder" aria-label="A gallery from a folder">A gallery from a folder<a href="#a-gallery-from-a-folder" class="chulapa-heading-anchor" title="Permalink to A gallery from a folder"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A gallery from a folder</span></a></h2>
 
 <p>Put the images in a folder and give them an <code class="language-plaintext highlighter-rouge">image_col</code> value with a front
-matter default in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
+matter default in <code class="language-plaintext highlighter-rouge">_config.yml</code>. If <code class="language-plaintext highlighter-rouge">defaults</code> is already present, append
+this entry to its list.</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">defaults</span><span class="pi">:</span>
   <span class="pi">-</span> <span class="na">scope</span><span class="pi">:</span>
@@ -406,28 +433,22 @@ matter default in <code class="language-plaintext highlighter-rouge">_config.yml
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
-  </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
     <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
   </a>
 </div>
 
-<p><code class="language-plaintext highlighter-rouge">image_alts</code> maps each image to its alternative text. The
-<a href="/chulapa2/docs/includes#galleries">includes reference</a> lists
-every parameter.</p>
-
-<p><small>Photos on Unsplash by
-<a href="https://unsplash.com/photos/pmaJyVpgKko">Eleazar Glez</a>,
-<a href="https://unsplash.com/photos/cOMdSEnUDUE">wilson montoya</a>,
-<a href="https://unsplash.com/photos/W__NdkpmyJY">Robert Katzki</a>,
-<a href="https://unsplash.com/photos/-rPlDAh7cA0">Victor Rosario</a>,
-<a href="https://unsplash.com/photos/2Ha3DYObY2M">sara russo</a> and
-<a href="https://unsplash.com/photos/OKJ0tTBF4Bw">inma santiago</a>.</small></p>
+<p class="photo-credit mt-5 fst-italic fs-xs fg-secondary">
+  Gallery photos by
+  <a class="fg-secondary" href="https://unsplash.com/photos/pmaJyVpgKko">Eleazar Glez</a>, <a class="fg-secondary" href="https://unsplash.com/photos/cOMdSEnUDUE">wilson montoya</a>, <a class="fg-secondary" href="https://unsplash.com/photos/W__NdkpmyJY">Robert Katzki</a>, <a class="fg-secondary" href="https://unsplash.com/photos/-rPlDAh7cA0">Victor Rosario</a>, <a class="fg-secondary" href="https://unsplash.com/photos/2Ha3DYObY2M">sara russo</a> and <a class="fg-secondary" href="https://unsplash.com/photos/OKJ0tTBF4Bw">inma santiago</a> on
+  Unsplash.
+</p>
 
             </div>
           </article>

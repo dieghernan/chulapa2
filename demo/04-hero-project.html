@@ -232,7 +232,8 @@
             <div class="e-content">
               <p>A <code class="language-plaintext highlighter-rouge">hero</code> header fills the top of the page with the primary color.
 <code class="language-plaintext highlighter-rouge">project_links</code> adds a button for each link, with an optional
-<a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> class.</p>
+<a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> class.
+See the <a href="/chulapa2/docs/front-matter#header">header settings</a>.</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">title</span><span class="pi">:</span> <span class="s">Project page</span>
@@ -251,11 +252,25 @@
 
 <h2 id="mathematics" aria-label="Mathematics">Mathematics<a href="#mathematics" class="chulapa-heading-anchor" title="Permalink to Mathematics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Mathematics</span></a></h2>
 
-<p><code class="language-plaintext highlighter-rouge">mathjax: true</code> loads MathJax for this page. Write inline formulas between
-<code class="language-plaintext highlighter-rouge">$$</code> in a paragraph, such as \(e^{i\pi} + 1 = 0\), and display formulas
-between <code class="language-plaintext highlighter-rouge">$$</code> on their own lines:</p>
+<p><code class="language-plaintext highlighter-rouge">mathjax: true</code> loads MathJax for this page. The
+<a href="/chulapa2/docs/rich-content#math">math guide</a> shows how to
+write inline and display formulas.</p>
+
+<p>Euler’s identity \(e^{i\pi} + 1 = 0\) is an inline formula.</p>
 
 \[\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}\]
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View formula source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Euler's identity $$e^{i<span class="se">\p</span>i} + 1 = 0$$ is an inline formula.
+
+$$
+<span class="se">\s</span>um_{n=1}^{<span class="se">\i</span>nfty} <span class="se">\f</span>rac{1}{n^2} = <span class="se">\f</span>rac{<span class="se">\p</span>i^2}{6}
+$$
+</code></pre></div>  </div>
+
+</details>
 
 <h2 id="comments" aria-label="Comments">Comments<a href="#comments" class="chulapa-heading-anchor" title="Permalink to Comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Comments</span></a></h2>
 
