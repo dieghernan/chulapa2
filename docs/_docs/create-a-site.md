@@ -83,8 +83,9 @@ commit. Wait until it shows a green check; it takes one or two minutes.
 Open the address shown in **Settings > Pages**, such as
 `https://ana.github.io/my-site/`.
 
-**Check:** the home page shows "My first site" in the navigation bar and a
-card for each sample post. The footer shows your name.
+**Check:** the home page shows "My first site" in the navigation bar and
+cards for the five newest sample posts. Follow the pagination below the
+cards to see the other four. The footer shows your name.
 
 Every commit to `main` now publishes the site. The workflow passes the
 site's path, `/my-site`, to Jekyll, so links and styles work without
@@ -97,6 +98,9 @@ If the run fails, open it and read the failed step:
 - **Run `bundle exec jekyll build`** reports a YAML error when the
   indentation in `_config.yml` is off. Compare the file with the example,
   commit the fix and wait for the new run.
+- **`cannot load such file -- bigdecimal`** can affect older copies of the
+  template. See [Install the theme](install#install-as-a-remote-theme) for
+  the `Gemfile` entry to add.
 
 ## What the template contains
 
