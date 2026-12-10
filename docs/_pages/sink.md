@@ -32,14 +32,6 @@ series:
 ---
 
 {%- assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "skin" %}
-{%- assign all_skins = "<none>" -%}
-{%- for doc in catalog_skins %}
-  {%- assign all_skins = all_skins | append: "," | append: doc.skin -%}
-{% endfor %}
-{%- assign all_skins = all_skins | split: ',' %}
-{%- assign current_skin = site.chulapa-skin.skin | default: "<none>" %}
-{%- assign current_skin_label = site.chulapa-skin.skin | default: "" %}
-
 Pick a skin to preview it on the page below. The selector changes only
 this page. To use a skin on your site, copy the setting it shows into
 `_config.yml`, as [Theming and skins]({{ "./docs/theming#skin-settings" | relative_url }})
@@ -52,28 +44,28 @@ explains.
         <label for="skin-palette" class="col-form-label-sm">Skin preview</label>
       </div>
       <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="skin-palette">
-          {%- for skin in all_skins %}
-          {%- if skin == "<none>" %}
-          <option value="none"{% if skin == current_skin %} selected{% endif %}>{{ skin | escape }}</option>        
-          {%- else %}
-          <option value="{{ skin }}"{% if skin == current_skin %} selected{% endif %}>{{ skin | escape }}</option>
-          {%- endif %}
+        <select class="form-control form-control-sm" id="skin-palette"
+                data-preview-base="{{ '/assets/css/preview-base.css' | absolute_url }}">
+          <option value="current" data-skin="{{ site.chulapa-skin.skin | escape }}">Current site skin</option>
+          <option value="none">Bootstrap defaults</option>
+          {%- for doc in catalog_skins %}
+          <option value="{{ doc.skin | escape }}"
+                  data-stylesheet="{{ '/assets/css/skins/' | append: doc.skin | append: '.css' | absolute_url }}">{{ doc.skin | escape }}</option>
           {%- endfor %}
         </select>
       </div>
     </div>
+    <div id="skin-preview-status" role="status"></div>
   </form>
 </div>
 
 <output form="skin-preview" for="skin-palette" class="d-block">
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
-  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name">{{ current_skin_label }}</span></code></pre></div></div>
+  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name">{{ site.chulapa-skin.skin | escape }}</span></code></pre></div></div>
 </output>
 
-If no skin is selected, <span class="chulapa">chulapa2</span> uses [Bootstrap 
-6’s default color system](https://getbootstrap.com/docs/6.0/customize/color/),
-which can be further customized through `autothemer` and `vars`.
+Choose **Current site skin** to restore the Docs appearance or **Bootstrap defaults**
+to preview the components without a skin.
 
 {% include catalog/picker-style.html %}
 <style>
@@ -81,48 +73,7 @@ which can be further customized through `autothemer` and `vars`.
     scroll-margin-block-start: 6rem;
   }
 </style>
-<link rel="stylesheet" id="skin-palette-css" disabled>
-<script>
-  (() => {
-    const select = document.getElementById("skin-palette");
-    const stylesheet = document.getElementById("skin-palette-css");
-    const name = document.getElementById("skin-palette-name");
-    const base = "{{ '/assets/css/skins/' | relative_url }}";
-
-    const notifyThemeChange = () => {
-      document.dispatchEvent(new Event("chulapa:themechange"));
-    };
-
-    stylesheet.addEventListener("load", notifyThemeChange);
-
-    select.addEventListener("change", () => {
-      const skin = select.value;
-      const url = new URL(window.location.href);
-
-      if (skin === "none") {
-        stylesheet.disabled = true;
-        name.textContent = "";
-        url.searchParams.delete("skin");
-        notifyThemeChange();
-      } else {
-        name.textContent = skin;
-        stylesheet.href = `${base}${skin}.css`;
-        stylesheet.disabled = false;
-        url.searchParams.set("skin", skin);
-      }
-
-      window.history.replaceState(window.history.state, "", url);
-    });
-
-    // Restore the skin from the URL.
-    const skin = new URLSearchParams(window.location.search).get("skin");
-
-    if (skin && Array.from(select.options).some(option => option.value === skin)) {
-      select.value = skin;
-      select.dispatchEvent(new Event("change"));
-    }
-  })();
-</script>
+<script type="module" src="{{ '/assets/js/skin-preview.js' | absolute_url }}"></script>
 
 This page renders each element that Markdown and the theme's includes
 produce, in the current skin. Switch the color mode in the navbar to check
