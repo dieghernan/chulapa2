@@ -38,7 +38,8 @@
             "url": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting",
             "isPartOf": [
               { "@id": "https://dieghernan.github.io/chulapa2/#website" },
-              { "@id": "https://dieghernan.github.io/chulapa2/#series-reference" }
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-reference" },
+              { "@id": "https://dieghernan.github.io/chulapa2/#series-appearance-previews" }
             ],
             "inLanguage": "en",
             "name": "Syntax highlighting palettes",
@@ -74,6 +75,16 @@
               { "@id": "https://dieghernan.github.io/chulapa2/docs/theming" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/includes" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" },
+              { "@id": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting" }
+            ]
+          },
+          {
+            "@type": "CreativeWorkSeries",
+            "@id": "https://dieghernan.github.io/chulapa2/#series-appearance-previews",
+            "name": "Appearance previews",
+            "hasPart": [
+              { "@id": "https://dieghernan.github.io/chulapa2/skins/demo" },
+              { "@id": "https://dieghernan.github.io/chulapa2/sink" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting" }
             ]
           }
@@ -235,7 +246,7 @@
           <article class="col-12 lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
               <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
+<div class="chulapa-series-indices chulapa-series-columns-2 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Reference</p>
     <p class="mb-0">Page 6 of 6</p>
@@ -255,6 +266,27 @@
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/theming">Theming and skins</a></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/includes">Public includes</a></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+  <div class="chulapa-series">
+    <p class="fw-bold mb-0">Appearance previews</p>
+    <p class="mb-0">Preview 3 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="3" max="3" aria-label="Appearance previews progress, Preview 3 of 3">3 of 3</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/sink" title="Components"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Components</span></a>
+        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All appearance previews<span class="visually-hidden">: Appearance previews</span></summary>
+      <nav aria-label="Appearance previews">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a></li>
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/sink">Components</a></li>
         <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         </ol>
       </nav>
@@ -361,6 +393,10 @@ explains.</p>
 to see both. The other palettes keep their own colors in both modes.</p>
 
 <style>
+  #skin-palette {
+    inline-size: auto;
+    min-inline-size: 0;
+  }
   .catalog-picker ~ :is(h2, h3) {
     scroll-margin-block-start: 6rem;
   }

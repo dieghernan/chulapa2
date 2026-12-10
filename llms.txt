@@ -42,6 +42,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 ## Optional
 
 - [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
+- [Bootstrap 6 showcase](https://dieghernan.github.io/chulapa2/skins/demo): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
 - [Demos](https://dieghernan.github.io/chulapa2/demo): One page for each layout, header type and feature, with its front matter.
 - [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and editorial component, rendered.
 - [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.
