@@ -538,10 +538,12 @@ move that content to the new
 override. The layout then keeps later theme fixes and
 features such as the author microformats.</li>
   <li>The <code class="language-plaintext highlighter-rouge">snippets/video.html</code>, <code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> and
-<code class="language-plaintext highlighter-rouge">snippets/spotify.html</code> includes. Video players now load as lazy iframes
-instead of a preview that loads YouTube on activation, so <code class="language-plaintext highlighter-rouge">nolazy</code> and
-<code class="language-plaintext highlighter-rouge">video_res</code> have no effect. <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">thumbnail_url</code>, <code class="language-plaintext highlighter-rouge">upload_date</code>,
-<code class="language-plaintext highlighter-rouge">description</code> and <code class="language-plaintext highlighter-rouge">duration</code> are still used for structured data.</li>
+<code class="language-plaintext highlighter-rouge">snippets/spotify.html</code> includes. YouTube still loads on activation.
+Keep <code class="language-plaintext highlighter-rouge">nolazy=true</code> on <code class="language-plaintext highlighter-rouge">video.html</code> to include the iframe in the initial
+HTML. <code class="language-plaintext highlighter-rouge">video_res</code> still selects the YouTube preview. Its default is
+<code class="language-plaintext highlighter-rouge">hqdefault</code> and <code class="language-plaintext highlighter-rouge">thumbnail_url</code> takes precedence when specified.
+<code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">thumbnail_url</code>, <code class="language-plaintext highlighter-rouge">upload_date</code>, <code class="language-plaintext highlighter-rouge">description</code> and <code class="language-plaintext highlighter-rouge">duration</code>
+are still used for structured data.</li>
   <li>The <code class="language-plaintext highlighter-rouge">snippets/masonry.html</code> and <code class="language-plaintext highlighter-rouge">snippets/carousel.html</code> includes, with
 <code class="language-plaintext highlighter-rouge">internal</code>, <code class="language-plaintext highlighter-rouge">external</code>, <code class="language-plaintext highlighter-rouge">index_sort</code>, <code class="language-plaintext highlighter-rouge">index_sort_asc</code>, <code class="language-plaintext highlighter-rouge">random</code>,
 <code class="language-plaintext highlighter-rouge">index_items</code> and, for the carousel, <code class="language-plaintext highlighter-rouge">interval</code>, <code class="language-plaintext highlighter-rouge">controls</code> and

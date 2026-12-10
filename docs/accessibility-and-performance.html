@@ -289,8 +289,9 @@ loads only for the features in its content. Search engines, PhotoSwipe,
 MathJax and Mermaid load only on the pages that use them, and search
 waits until a visitor opens it. <a href="architecture#javascript-on-demand">Architecture</a>
 describes the approach.</li>
-  <li><strong>Lazy media.</strong> Card and gallery images, video players and Spotify embeds
-load when they scroll into view.</li>
+  <li><strong>Lazy media.</strong> Card and gallery images, iframe players and Spotify
+embeds load lazily. YouTube shows a preview by default and waits for
+the reader to select Play before requesting the player.</li>
   <li><strong>Static output.</strong> Every page is a prebuilt file, with no server code or
 database between the visitor and the content.</li>
 </ul>

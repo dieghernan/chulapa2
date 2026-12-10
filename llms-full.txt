@@ -1053,9 +1053,12 @@ For a single image with a caption, see
 ```
 
 `provider` accepts `youtube`, `vimeo`, `dailymotion`, `google-drive` and
-`bilibili`. Players load when they scroll into view. `name` labels the
-player for screen readers. Spotify's `type` is `track`, `album` or
-`playlist`.
+`bilibili`. YouTube shows a preview and loads the player when the reader
+selects Play. The preview links directly to the video without JavaScript.
+If the video is the main content of the page, use `nolazy=true` on
+`snippets/video.html` to include the player in the initial HTML. Other
+iframe players load lazily. `name` labels the player for screen readers.
+Spotify's `type` is `track`, `album` or `playlist`.
 
 ## Diagrams
 
@@ -1485,10 +1488,12 @@ These settings and front matter keys behave as in chulapa:
   override. The layout then keeps later theme fixes and
   features such as the author microformats.
 - The `snippets/video.html`, `snippets/youtube.html` and
-  `snippets/spotify.html` includes. Video players now load as lazy iframes
-  instead of a preview that loads YouTube on activation, so `nolazy` and
-  `video_res` have no effect. `name`, `thumbnail_url`, `upload_date`,
-  `description` and `duration` are still used for structured data.
+  `snippets/spotify.html` includes. YouTube still loads on activation.
+  Keep `nolazy=true` on `video.html` to include the iframe in the initial
+  HTML. `video_res` still selects the YouTube preview. Its default is
+  `hqdefault` and `thumbnail_url` takes precedence when specified.
+  `name`, `thumbnail_url`, `upload_date`, `description` and `duration`
+  are still used for structured data.
 - The `snippets/masonry.html` and `snippets/carousel.html` includes, with
   `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
   `index_items` and, for the carousel, `interval`, `controls` and
@@ -2737,17 +2742,20 @@ shows one at a time, with a pause button. Both take:
 {% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" type="track" title="Belief by John Mayer on Spotify" %}
 ```
 
-`snippets/video.html` embeds a responsive player that loads when it
-scrolls into view:
+`snippets/video.html` embeds a responsive player. YouTube shows a preview
+and loads the player on activation. Other iframe players load lazily.
 
 | Parameter | Effect |
 | --- | --- |
 | `provider` and `id` | `youtube`, `vimeo`, `dailymotion`, `google-drive` or `bilibili`, and the video's ID on it. |
 | `fileurl` | A video file to play instead, such as an `.mp4`. Takes precedence over `provider`. |
 | `name` | The video's title, for screen readers and structured data. |
-| `thumbnail_url`, `upload_date`, `description`, `duration` | [Structured data](seo-and-feeds#videos) for the video. |
+| `nolazy` | For YouTube, boolean `true` includes the iframe in the initial HTML. The browser can still defer it through `loading="lazy"`. |
+| `video_res` | YouTube preview resolution, such as `maxresdefault`. The default is `hqdefault`. An explicit `thumbnail_url` takes precedence. |
+| `thumbnail_url`, `upload_date`, `description`, `duration` | [Structured data](seo-and-feeds#videos) for the video. YouTube also uses `thumbnail_url` for the preview. |
 
-`snippets/youtube.html` takes the same parameters without `provider`.
+`snippets/youtube.html` takes `id`, `name`, `video_res` and the structured
+data parameters. It always loads the player on activation.
 
 `snippets/spotify.html` embeds a Spotify player. `id` is the item's ID,
 `type` is `track` (default), `album` or `playlist`, and `title` names the
@@ -3319,8 +3327,9 @@ chulapa2 and the parts that depend on each site.
   MathJax and Mermaid load only on the pages that use them, and search
   waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
   describes the approach.
-- **Lazy media.** Card and gallery images, video players and Spotify embeds
-  load when they scroll into view.
+- **Lazy media.** Card and gallery images, iframe players and Spotify
+  embeds load lazily. YouTube shows a preview by default and waits for
+  the reader to select Play before requesting the player.
 - **Static output.** Every page is a prebuilt file, with no server code or
   database between the visitor and the content.
 

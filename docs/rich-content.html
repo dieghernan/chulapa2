@@ -346,9 +346,12 @@ caption below it.</li>
 </code></pre></div></div>
 
 <p><code class="language-plaintext highlighter-rouge">provider</code> accepts <code class="language-plaintext highlighter-rouge">youtube</code>, <code class="language-plaintext highlighter-rouge">vimeo</code>, <code class="language-plaintext highlighter-rouge">dailymotion</code>, <code class="language-plaintext highlighter-rouge">google-drive</code> and
-<code class="language-plaintext highlighter-rouge">bilibili</code>. Players load when they scroll into view. <code class="language-plaintext highlighter-rouge">name</code> labels the
-player for screen readers. Spotify’s <code class="language-plaintext highlighter-rouge">type</code> is <code class="language-plaintext highlighter-rouge">track</code>, <code class="language-plaintext highlighter-rouge">album</code> or
-<code class="language-plaintext highlighter-rouge">playlist</code>.</p>
+<code class="language-plaintext highlighter-rouge">bilibili</code>. YouTube shows a preview and loads the player when the reader
+selects Play. The preview links directly to the video without JavaScript.
+If the video is the main content of the page, use <code class="language-plaintext highlighter-rouge">nolazy=true</code> on
+<code class="language-plaintext highlighter-rouge">snippets/video.html</code> to include the player in the initial HTML. Other
+iframe players load lazily. <code class="language-plaintext highlighter-rouge">name</code> labels the player for screen readers.
+Spotify’s <code class="language-plaintext highlighter-rouge">type</code> is <code class="language-plaintext highlighter-rouge">track</code>, <code class="language-plaintext highlighter-rouge">album</code> or <code class="language-plaintext highlighter-rouge">playlist</code>.</p>
 
 <h2 id="diagrams" aria-label="Diagrams">Diagrams<a href="#diagrams" class="chulapa-heading-anchor" title="Permalink to Diagrams"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Diagrams</span></a></h2>
 

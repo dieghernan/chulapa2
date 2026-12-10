@@ -364,8 +364,8 @@ shows one at a time, with a pause button. Both take:</p>
 <span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/spotify.html<span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"51UMKmK4msZFxtUhOu06zs"</span><span class="w"> </span><span class="na">type</span><span class="o">=</span><span class="s2">"track"</span><span class="w"> </span><span class="na">title</span><span class="o">=</span><span class="s2">"Belief by John Mayer on Spotify"</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> embeds a responsive player that loads when it
-scrolls into view:</p>
+<p><code class="language-plaintext highlighter-rouge">snippets/video.html</code> embeds a responsive player. YouTube shows a preview
+and loads the player on activation. Other iframe players load lazily.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
@@ -388,13 +388,22 @@ scrolls into view:</p>
       <td>The video’s title, for screen readers and structured data.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">nolazy</code></td>
+      <td>For YouTube, boolean <code class="language-plaintext highlighter-rouge">true</code> includes the iframe in the initial HTML. The browser can still defer it through <code class="language-plaintext highlighter-rouge">loading="lazy"</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">video_res</code></td>
+      <td>YouTube preview resolution, such as <code class="language-plaintext highlighter-rouge">maxresdefault</code>. The default is <code class="language-plaintext highlighter-rouge">hqdefault</code>. An explicit <code class="language-plaintext highlighter-rouge">thumbnail_url</code> takes precedence.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">thumbnail_url</code>, <code class="language-plaintext highlighter-rouge">upload_date</code>, <code class="language-plaintext highlighter-rouge">description</code>, <code class="language-plaintext highlighter-rouge">duration</code></td>
-      <td><a href="seo-and-feeds#videos">Structured data</a> for the video.</td>
+      <td><a href="seo-and-feeds#videos">Structured data</a> for the video. YouTube also uses <code class="language-plaintext highlighter-rouge">thumbnail_url</code> for the preview.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p><code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> takes the same parameters without <code class="language-plaintext highlighter-rouge">provider</code>.</p>
+<p><code class="language-plaintext highlighter-rouge">snippets/youtube.html</code> takes <code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">name</code>, <code class="language-plaintext highlighter-rouge">video_res</code> and the structured
+data parameters. It always loads the player on activation.</p>
 
 <p><code class="language-plaintext highlighter-rouge">snippets/spotify.html</code> embeds a Spotify player. <code class="language-plaintext highlighter-rouge">id</code> is the item’s ID,
 <code class="language-plaintext highlighter-rouge">type</code> is <code class="language-plaintext highlighter-rouge">track</code> (default), <code class="language-plaintext highlighter-rouge">album</code> or <code class="language-plaintext highlighter-rouge">playlist</code>, and <code class="language-plaintext highlighter-rouge">title</code> names the
