@@ -14,4 +14,8 @@ series:
 
 {% include snippets/series-chapters.html %}
 
+Try the controls and compare their states in the current skin. For component
+behavior and API details, see the [Bootstrap 6 documentation](https://getbootstrap.com/docs/6.0/).
+
 {% include snippets/bootstrapdemo.html %}
+{% include catalog/bootstrap-demo-behavior.html %}

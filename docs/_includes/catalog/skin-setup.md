@@ -23,7 +23,8 @@ contrast for your custom colors.
 {%- assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "skin" %}
 
 <h2 id="skin-selector">Select a skin</h2>
-<p>The selector stays at the top of the page. Pick a skin to open its preview.</p>
+<p>Jump to the <a href="#bsd-navbars">Bootstrap examples</a>, then switch skins
+to compare the same section.</p>
 
 <div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5">
@@ -45,6 +46,18 @@ contrast for your custom colors.
 {% include catalog/picker-style.html %}
 <script type="module">
   document.getElementById("skin-preview").addEventListener("change", (event) => {
-    window.location.assign(event.currentTarget.value);
+    const select = event.currentTarget;
+    const pickerBottom = select.closest(".catalog-picker").getBoundingClientRect().bottom;
+    const headings = document.querySelectorAll(
+      "#prev-next-example, #series-example, #bootstrap-demo :is(h2, h3)[id]"
+    );
+    let section = "skin-selector";
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top > pickerBottom + 32) break;
+      section = heading.id;
+    }
+    const url = new URL(select.value, window.location.href);
+    url.hash = section;
+    window.location.assign(url);
   });
 </script>

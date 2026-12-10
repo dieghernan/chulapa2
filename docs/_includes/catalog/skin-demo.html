@@ -5,3 +5,10 @@
 
 <h2 id="series-example">Compare skins</h2>
 {% include snippets/bootstrapdemo.html series_example=page series_id="skin-previews" %}
+{% include catalog/bootstrap-demo-behavior.html %}
+
+<style>
+  [aria-labelledby="bsd-indicators"] button:has(> .badge.position-absolute.start-100) {
+    margin-inline-end: 1rem;
+  }
+</style>

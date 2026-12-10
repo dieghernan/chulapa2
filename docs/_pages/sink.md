@@ -46,7 +46,7 @@ explains.
       <div class="col-auto flex-fill">
         <select class="form-control form-control-sm" id="skin-palette"
                 data-preview-base="{{ '/assets/css/preview-base.css' | absolute_url }}">
-          <option value="current" data-skin="{{ site.chulapa-skin.skin | escape }}">Current site skin</option>
+          <option value="current">Current site skin</option>
           <option value="none">Bootstrap defaults</option>
           {%- for doc in catalog_skins %}
           <option value="{{ doc.skin | escape }}"
@@ -59,10 +59,10 @@ explains.
   </form>
 </div>
 
-<output form="skin-preview" for="skin-palette" class="d-block">
+<div id="skin-preview-config" hidden>
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
-  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name">{{ site.chulapa-skin.skin | escape }}</span></code></pre></div></div>
-</output>
+  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
+</div>
 
 Choose **Current site skin** to restore the Docs appearance or **Bootstrap defaults**
 to preview the components without a skin.
@@ -393,6 +393,9 @@ A cobbled street in Madrid.
   </a> · <a href="{{ 'docs/includes#galleries' | relative_url }}">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Galleries options
+  </a> · <a href="{{ '/demo/12-image-galleries' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Gallery setup and demo
   </a>
 </p>
 
@@ -470,6 +473,9 @@ gallery_alts:
   </a> · <a href="{{ 'docs/includes#video-and-audio' | relative_url }}">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Video and audio options
+  </a> · <a href="{{ '/demo/13-video-and-audio' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Video and audio demo
   </a>
 </p>
 
@@ -515,6 +521,9 @@ gallery_alts:
   <a href="{{ 'docs/rich-content#math' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Math documentation
+  </a> · <a href="{{ '/demo/04-hero-project' | relative_url }}#mathematics">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    MathJax demo
   </a>
 </p>
 
@@ -525,7 +534,13 @@ $$
 $$
 
 <details markdown="1" class="mt-3 mb-6">
-  <summary class="fs-xs">View source</summary>
+  <summary class="fs-xs">View MathJax setup and source</summary>
+
+Add this setting to the page's front matter:
+
+```yaml
+mathjax: true
+```
 
 ```markdown
 For a right triangle, the Pythagorean theorem states that $$a^2 + b^2 = c^2$$.
@@ -543,6 +558,9 @@ $$
   <a href="{{ 'docs/rich-content#diagrams' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Diagrams documentation
+  </a> · <a href="{{ '/demo/11-mermaid-diagrams' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Mermaid demo
   </a>
 </p>
 
@@ -555,7 +573,13 @@ flowchart LR
 ```
 
 <details markdown="1" class="mt-3 mb-6">
-  <summary class="fs-xs">View source</summary>
+  <summary class="fs-xs">View Mermaid setup and source</summary>
+
+Add this setting to the page's front matter:
+
+```yaml
+mermaid: true
+```
 
 ````markdown
 ```mermaid
