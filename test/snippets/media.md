@@ -9,11 +9,13 @@ published: false
 
 ## YouTube
 
-{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
+{% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" video_res="mqdefault" %}
 
 The `youtube.html` include gives the same player.
 
 {% include snippets/youtube.html id="1hXYuWTWVww" name="Menorca video" upload_date="2020-05-01T10:00:00Z" description="A visit to &lt;/script&gt; Menorca." duration="PT3M" %}
+
+{% include snippets/video.html provider="youtube" id="aqz-KE-bpKQ" name="Direct YouTube player" nolazy=true %}
 
 ## Other providers
 

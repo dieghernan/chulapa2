@@ -142,6 +142,8 @@ gallery:
 video:
   default: Video
   from: Video da %provider%
+  play: Riproduci %name%
+  watch_on_youtube: Guarda %name% su YouTube
 
 spotify:
   track: Brano di Spotify

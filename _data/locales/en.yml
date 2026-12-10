@@ -150,6 +150,8 @@ gallery:
 video:
   default: Video
   from: Video from %provider%
+  play: Play %name%
+  watch_on_youtube: Watch %name% on YouTube
 
 spotify:
   track: Spotify track
