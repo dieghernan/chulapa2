@@ -6,7 +6,7 @@ categories: [layouts]
 tags: [layout-default, header-image, image]
 header_type: image
 header_image: /assets/img/site/brand-color.png
-header_image_alt: The LA ligature of the Chulapa typeface
+header_image_alt: chulapa2 logo with an LA ligature and a superscript 2
 ---
 
 An `image` header centers `header_image` above the title, for a logo or an
@@ -20,6 +20,6 @@ See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
 title: Image header
 header_type: image
 header_image: /assets/img/site/brand-color.png
-header_image_alt: The LA ligature of the Chulapa typeface
+header_image_alt: chulapa2 logo with an LA ligature and a superscript 2
 ---
 ```
