@@ -68,8 +68,7 @@ footer:
 # The site search, with a dialog from the navbar and the page in _pages/search.md.
 # A.4. Search engines
 search:
-  provider: minisearch
-  maxwords: 1500
+  provider: algolia
   algolia_logo: true
 
 algolia:
@@ -77,18 +76,12 @@ algolia:
   index_name: chulapa2
   nodes_to_index: 'p,h2,h3,h4,li'
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
-  files_to_exclude:
-  - _layouts/*.html
-  - _includes/*.html
-  - _pages/404.html
-  - _pages/search.md
-  - blog/*.html
-  - index.html
-  - index.md
-  - assets/**
+  # The documentation site's Algolia hook applies the local search exclusions.
+  files_to_exclude: []
   extensions_to_index:
   - html
   - md
+  - markdown
   settings:
     attributeForDistinct: url
     distinct: true
