@@ -74,10 +74,15 @@ search:
 algolia:
   application_id: KOIKA5PDQO
   index_name: chulapa2
-  nodes_to_index: 'p,h2,h3,h4,li'
+  nodes_to_index: 'p,h2,h3,h4,li,tbody tr'
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
-  # The documentation site's Algolia hook applies the local search exclusions.
-  files_to_exclude: []
+  # Match the local search exclusions for the documentation site.
+  files_to_exclude:
+    - '_skins/**/*'
+    - '_pages/bootstrap6.md'
+    - '_pages/search.md'
+    - 'assets/subscribe.html'
+    - 'blog/index.html'
   extensions_to_index:
   - html
   - md
@@ -85,19 +90,20 @@ algolia:
   settings:
     attributeForDistinct: url
     distinct: true
-    removeWordsIfNoResults: allOptional
+    removeWordsIfNoResults: none
     searchableAttributes:
       - title
       - headings
-      - unordered(content)
       - unordered(subtitle)
+      - unordered(content)
       - unordered(categories)
       - unordered(collection)
       - unordered(tags)
     customRanking:
-      - desc(title)
-      - desc(content)
-      - desc(subtitle)
+      # For ties, prefer guides and demos, then use the section's position.
+      - desc(search_priority)
+      - desc(custom_ranking.heading)
+      - asc(custom_ranking.position)
     ignorePlurals:
     - en
     removeStopWords:
@@ -196,6 +202,7 @@ defaults:
       header_type: hero
       show_sidetoc: true
       include_on_search: true
+      search_priority: 2
       show_breadcrumb: true
       breadcrumb_list:
         - label: Docs
@@ -220,6 +227,7 @@ defaults:
       type: demo
     values:
       include_on_search: true
+      search_priority: 1
       include_on_feed: false
       show_bottomnavs: true
       show_tags: true
