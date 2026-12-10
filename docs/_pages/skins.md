@@ -26,7 +26,7 @@ and interactive examples, and use the skin selector there to switch skins.
 {%- for entry in site.data.skin_catalog -%}
   {%- assign catalog_skins = catalog_skins | push: entry[1] -%}
 {%- endfor -%}
-{%- assign catalog_skins = catalog_skins | sort: 'date' | reverse %}
+{%- assign catalog_skins = catalog_skins | sample: catalog_skins.size %}
 
 <p class="fs-lg"><strong>{{ catalog_skins.size }}</strong> skins available.</p>
 
