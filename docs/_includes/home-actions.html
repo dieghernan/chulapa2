@@ -1,0 +1,33 @@
+{%- assign ai_resource = 'https://dieghernan.github.io/chulapa2/llms.txt' -%}
+{%- assign ai_prompt = 'Read ' | append: ai_resource | append: ' so I can ask questions about chulapa2.' | url_encode -%}
+<nav class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-7" aria-label="Get started">
+  <a class="btn-solid theme-info btn-lg" href="{{ '/docs/create-a-site' | relative_url }}">
+    <i class="bi bi-window-plus" aria-hidden="true"></i> Create a site
+  </a>
+  <div class="btn-group">
+    <button class="btn-solid theme-inverse btn-lg" type="button"
+            data-bs-toggle="menu" aria-expanded="false" aria-controls="home-ai-menu">
+      <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+      AI &amp; Agents <i class="bi bi-chevron-expand" aria-hidden="true"></i>
+    </button>
+    <div class="menu" id="home-ai-menu" style="--bs-menu-min-width: 240px;">
+      <a class="menu-item d-block" href="{{ '/docs/ai-tools' | relative_url }}">
+        <span class="chulapa">chulapa2</span> &amp; AI tools
+      </a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="https://chatgpt.com/?q={{ ai_prompt }}" target="_blank" rel="noopener noreferrer">
+        Ask ChatGPT <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+      </a>
+      <a class="menu-item" href="https://claude.ai/new?q={{ ai_prompt }}" target="_blank" rel="noopener noreferrer">
+        Ask Claude <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+      </a>
+      <hr class="menu-divider">
+      <a class="menu-item" href="{{ ai_resource }}" target="_blank" rel="noopener noreferrer">
+        View llms.txt <i class="bi bi-file-earmark-text ms-auto" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+  <a class="btn-solid theme-accent btn-lg" href="{{ '/docs' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i> Read the docs
+  </a>
+</nav>
