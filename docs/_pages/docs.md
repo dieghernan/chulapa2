@@ -58,7 +58,7 @@ Our documentation follows [Diátaxis](https://diataxis.fr/).
                {{ section.diaxtasis }}
           </div>
           <div class="d-block">
-            <h2 id="{{ section.id }}" class="h4 fs-xl fg-body"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2>
+            <h2 id="{{ section.id }}" class="h4 fs-xl fg-body"><i class="bi {{ icon }} d-none md:d-inline" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2>
           </div>
           <svg class="accordion-icon d-none md:d-block fg-body" 
                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" 
