@@ -60,7 +60,7 @@ Our documentation follows [Diátaxis](https://diataxis.fr/).
           <div class="d-block">
             <h2 id="{{ section.id }}" class="h4 fs-xl fg-body"><i class="bi {{ icon }} d-none md:d-inline" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2>
           </div>
-          <svg class="accordion-icon d-none md:d-block fg-body" 
+          <svg class="accordion-icon fg-body" 
                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" 
                stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/>
           </svg>
