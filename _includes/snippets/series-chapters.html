@@ -50,10 +50,10 @@
         {%- if series_chapter.url == series_page.url -%}
           {%- assign series_part = forloop.index -%}
           {%- assign series_previous = series_before %}
-        <li><span class="chulapa-series-item fw-bold" aria-current="page">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %} <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %} <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         {%- else -%}
           {%- if series_part > 0 and series_next == nil -%}{%- assign series_next = series_chapter -%}{%- endif %}
-        <li><a class="chulapa-series-item" href="{{ series_chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %}</a></li>
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="{{ series_chapter.url | relative_url | escape }}">{% include snippets/series-chapter-title.html chapter=series_chapter html=true %}</a></li>
         {%- endif -%}
         {%- assign series_before = series_chapter -%}
       {%- endfor -%}
