@@ -246,7 +246,7 @@ explains.</p>
       </div>
       <div class="col-auto flex-fill">
         <select class="form-control form-control-sm" id="skin-palette" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css">
-          <option value="current" data-skin="">Current site skin</option>
+          <option value="current">Current site skin</option>
           <option value="none">Bootstrap defaults</option>
           <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css">academia</option>
           <option value="butterfly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css">butterfly</option>
@@ -298,16 +298,19 @@ explains.</p>
   </form>
 </div>
 
-<output form="skin-preview" for="skin-palette" class="d-block">
+<div id="skin-preview-config" hidden="">
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
-</output>
+</div>
 
 <p>Choose <strong>Current site skin</strong> to restore the Docs appearance or <strong>Bootstrap defaults</strong>
 to preview the components without a skin.</p>
 
 <style>
   .catalog-picker ~ :is(h2, h3) {
+    scroll-margin-block-start: 6rem;
+  }
+  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
 </style>
@@ -744,6 +747,9 @@ A cobbled street in Madrid.
   </a> · <a href="/chulapa2/docs/includes#galleries">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Galleries options
+  </a> · <a href="/chulapa2/demo/12-image-galleries">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Gallery setup and demo
   </a>
 </p>
 
@@ -874,6 +880,9 @@ A cobbled street in Madrid.
   </a> · <a href="/chulapa2/docs/includes#video-and-audio">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Video and audio options
+  </a> · <a href="/chulapa2/demo/13-video-and-audio">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Video and audio demo
   </a>
 </p>
 
@@ -942,6 +951,9 @@ A cobbled street in Madrid.
   <a href="/chulapa2/docs/rich-content#math">
     <i class="bi bi-book" aria-hidden="true"></i>
     Math documentation
+  </a> · <a href="/chulapa2/demo/04-hero-project#mathematics">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    MathJax demo
   </a>
 </p>
 
@@ -950,7 +962,12 @@ A cobbled street in Madrid.
 \[\int_0^1 x\,dx = \frac{1}{2}.\]
 
 <details class="mt-3 mb-6">
-  <summary class="fs-xs">View source</summary>
+  <summary class="fs-xs">View MathJax setup and source</summary>
+
+  <p>Add this setting to the page’s front matter:</p>
+
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">mathjax</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>  </div>
 
   <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>For a right triangle, the Pythagorean theorem states that $$a^2 + b^2 = c^2$$.
 
@@ -967,6 +984,9 @@ $$
   <a href="/chulapa2/docs/rich-content#diagrams">
     <i class="bi bi-book" aria-hidden="true"></i>
     Diagrams documentation
+  </a> · <a href="/chulapa2/demo/11-mermaid-diagrams">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Mermaid demo
   </a>
 </p>
 
@@ -978,7 +998,12 @@ $$
 </code></pre>
 
 <details class="mt-3 mb-6">
-  <summary class="fs-xs">View source</summary>
+  <summary class="fs-xs">View Mermaid setup and source</summary>
+
+  <p>Add this setting to the page’s front matter:</p>
+
+  <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">mermaid</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>  </div>
 
   <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">```</span><span class="nl">mermaid
 </span><span class="sb">flowchart LR

@@ -1,4 +1,5 @@
 const select = document.getElementById("skin-palette");
+const config = document.getElementById("skin-preview-config");
 const name = document.getElementById("skin-palette-name");
 const status = document.getElementById("skin-preview-status");
 const siteStylesheet = document.getElementById("maincss");
@@ -27,8 +28,7 @@ async function preview(skin) {
   status.textContent = "";
   if (skin === activeSkin) return;
 
-  const option = options.get(skin);
-  const { stylesheet } = option.dataset;
+  const { stylesheet } = options.get(skin).dataset;
   const urls = skin === "current" ? [siteStylesheet.href] : [select.dataset.previewBase];
   if (stylesheet) urls.push(stylesheet);
   const loading = urls.map(prepareStylesheet);
@@ -53,7 +53,8 @@ async function preview(skin) {
   activeSheets = nextSheets;
   activeSkin = skin;
   pendingSheets = [];
-  name.textContent = stylesheet ? skin : option.dataset.skin ?? "";
+  config.hidden = !stylesheet;
+  name.textContent = stylesheet ? skin : "";
 
   const url = new URL(window.location.href);
   if (skin === "current") url.searchParams.delete("skin");

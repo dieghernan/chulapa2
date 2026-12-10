@@ -135,6 +135,9 @@
     <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
     <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
+    <script>
+      document.getElementById("maincss").href = "https://dieghernan.github.io/chulapa2/assets/css/preview-base.css";
+    </script>
     <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css">
   </head>
   <body class="d-flex flex-column min-vh-100">
@@ -311,7 +314,8 @@ active and disabled states. A skin preview does not guarantee accessible
 contrast for your custom colors.</p>
 
 <h2 id="skin-selector" aria-label="Select a skin">Select a skin<a href="#skin-selector" class="chulapa-heading-anchor" title="Permalink to Select a skin"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Select a skin</span></a></h2>
-<p>The selector stays at the top of the page. Pick a skin to open its preview.</p>
+<p>Jump to the <a href="#bsd-navbars">Bootstrap examples</a>, then switch skins
+to compare the same section.</p>
 
 <div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5">
@@ -374,11 +378,26 @@ contrast for your custom colors.</p>
   .catalog-picker ~ :is(h2, h3) {
     scroll-margin-block-start: 6rem;
   }
+  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
+    scroll-margin-block-start: 6rem;
+  }
 </style>
 
 <script type="module">
   document.getElementById("skin-preview").addEventListener("change", (event) => {
-    window.location.assign(event.currentTarget.value);
+    const select = event.currentTarget;
+    const pickerBottom = select.closest(".catalog-picker").getBoundingClientRect().bottom;
+    const headings = document.querySelectorAll(
+      "#prev-next-example, #series-example, #bootstrap-demo :is(h2, h3)[id]"
+    );
+    let section = "skin-selector";
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top > pickerBottom + 32) break;
+      section = heading.id;
+    }
+    const url = new URL(select.value, window.location.href);
+    url.hash = section;
+    window.location.assign(url);
   });
 </script>
 
@@ -2926,6 +2945,20 @@ contrast for your custom colors.</p>
     for (const toast of demo.querySelectorAll(".toast")) Toast.getOrCreateInstance(toast, { autohide: false });
   }
 </script>
+
+<script>
+  document.addEventListener("submit", (event) => {
+    if (event.target.matches('[aria-labelledby="bsd-navbars"] form[role="search"]')) {
+      event.preventDefault();
+    }
+  });
+</script>
+
+<style>
+  [aria-labelledby="bsd-indicators"] button:has(> .badge.position-absolute.start-100) {
+    margin-inline-end: 1rem;
+  }
+</style>
 
             </div>
           </article>

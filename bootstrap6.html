@@ -245,6 +245,9 @@
 </div>
 <!-- /chulapa-search-skip -->
 
+<p>Try the controls and compare their states in the current skin. For component
+behavior and API details, see the <a href="https://getbootstrap.com/docs/6.0/">Bootstrap 6 documentation</a>.</p>
+
 <div id="bootstrap-demo" class="vstack gap-12">
   <!-- Navbars -->
   <section class="vstack gap-5" aria-labelledby="bsd-navbars">
@@ -2702,6 +2705,14 @@
     for (const trigger of demo.querySelectorAll('[data-bs-toggle="tooltip"]')) Tooltip.getOrCreateInstance(trigger);
     for (const toast of demo.querySelectorAll(".toast")) Toast.getOrCreateInstance(toast, { autohide: false });
   }
+</script>
+
+<script>
+  document.addEventListener("submit", (event) => {
+    if (event.target.matches('[aria-labelledby="bsd-navbars"] form[role="search"]')) {
+      event.preventDefault();
+    }
+  });
 </script>
 
             </div>
