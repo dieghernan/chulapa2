@@ -10,6 +10,9 @@
     {%- if content contains 'data-photoswipe-gallery="' %}
     <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains 'data-chulapa-youtube="' %}
+    <script type="module" src="{{ '/assets/js/ch_ytdefer/ch_ytdefer.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="chulapa-sidetoc"' %}
     <script type="module" src="{{ '/assets/js/sidetoc.js' | absolute_url }}"></script>
     {%- endif %}

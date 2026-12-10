@@ -223,10 +223,12 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   override. The layout then keeps later theme fixes and
   features such as the author microformats.
 - The `snippets/video.html`, `snippets/youtube.html` and
-  `snippets/spotify.html` includes. Video players now load as lazy iframes
-  instead of a preview that loads YouTube on activation, so `nolazy` and
-  `video_res` have no effect. `name`, `thumbnail_url`, `upload_date`,
-  `description` and `duration` are still used for structured data.
+  `snippets/spotify.html` includes. YouTube still loads on activation.
+  Keep `nolazy=true` on `video.html` to include the iframe in the initial
+  HTML. `video_res` still selects the YouTube preview. Its default is
+  `hqdefault` and `thumbnail_url` takes precedence when specified.
+  `name`, `thumbnail_url`, `upload_date`, `description` and `duration`
+  are still used for structured data.
 - The `snippets/masonry.html` and `snippets/carousel.html` includes, with
   `internal`, `external`, `index_sort`, `index_sort_asc`, `random`,
   `index_items` and, for the carousel, `interval`, `controls` and

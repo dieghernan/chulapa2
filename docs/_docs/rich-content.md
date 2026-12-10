@@ -94,9 +94,12 @@ For a single image with a caption, see
 ```
 
 `provider` accepts `youtube`, `vimeo`, `dailymotion`, `google-drive` and
-`bilibili`. Players load when they scroll into view. `name` labels the
-player for screen readers. Spotify's `type` is `track`, `album` or
-`playlist`.
+`bilibili`. YouTube shows a preview and loads the player when the reader
+selects Play. The preview links directly to the video without JavaScript.
+If the video is the main content of the page, use `nolazy=true` on
+`snippets/video.html` to include the player in the initial HTML. Other
+iframe players load lazily. `name` labels the player for screen readers.
+Spotify's `type` is `track`, `album` or `playlist`.
 
 ## Diagrams
 

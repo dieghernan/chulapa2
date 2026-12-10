@@ -3,9 +3,10 @@
   {% include snippets/video.html provider="youtube" id="1hXYuWTWVww" name="Menorca - Isla Bonita" %}
   {% include snippets/video.html fileurl="/assets/video/sample.mp4" name="Sample" %}
   fileurl takes precedence over provider, which accepts youtube, vimeo,
-  dailymotion, google-drive and bilibili. Players load lazily; nolazy and
-  video_res are accepted for compatibility and have no effect. Video metadata
-  uses name, thumbnail_url, upload_date, description and duration.
+  dailymotion, google-drive and bilibili. YouTube loads on activation unless
+  nolazy=true. A deferred preview uses thumbnail_url or video_res. Other
+  iframe players load lazily. Video metadata uses name, thumbnail_url,
+  upload_date, description and duration.
   An incomplete embed renders nothing.
 {%- endcomment -%}
 {%- assign video_file = include.fileurl | strip -%}
@@ -38,6 +39,8 @@
   {%- endcase -%}
 {%- endif -%}
 {%- if video_url -%}
+  {%- assign video_preview = false -%}
+  {%- if video_youtube_id and include.nolazy != true -%}{%- assign video_preview = true -%}{%- endif -%}
   {%- assign video_schema_id = video_url | split: '#' | first | append: '#video' -%}
   {%- assign video_schema_name = include.name | strip_html | normalize_whitespace -%}
   {%- assign video_description = include.description | strip_html | normalize_whitespace -%}
@@ -53,7 +56,11 @@
   {%- endif -%}
   {%- capture video_thumbnail -%}{%- include snippets/jsonld-url.html value=include.thumbnail_url -%}{%- endcapture -%}
   {%- if video_youtube_id and video_thumbnail == empty -%}
-    {%- assign video_thumbnail = 'https://i.ytimg.com/vi/' | append: video_youtube_id | append: '/hqdefault.jpg' -%}
+    {%- assign video_resolution = 'hqdefault' -%}
+    {%- if video_preview -%}
+      {%- assign video_resolution = include.video_res | strip | default: video_resolution | url_encode -%}
+    {%- endif -%}
+    {%- assign video_thumbnail = 'https://i.ytimg.com/vi/' | append: video_youtube_id | append: '/' | append: video_resolution | append: '.jpg' -%}
   {%- endif -%}
 <div class="my-5" itemscope itemtype="https://schema.org/VideoObject" itemid="{{ video_schema_id | escape }}">
   {%- unless video_schema_name == empty %}
@@ -82,8 +89,25 @@
     {%- include snippets/ui.html %}
     {%- assign video_default_name = ui.video.from | default: ui_en.video.from | replace: '%provider%', video_provider %}
     {%- assign video_name = include.name | strip | default: video_default_name %}
+    {%- if video_preview %}
+    {%- assign video_play_label = ui.video.play | default: ui_en.video.play | replace: '%name%', video_name %}
+    {%- assign video_watch_label = ui.video.watch_on_youtube | default: ui_en.video.watch_on_youtube | replace: '%name%', video_name %}
+  <link itemprop="embedUrl" href="{{ video_url | escape }}">
+  <div class="ratio-16x9 position-relative overflow-hidden rounded-5 bg-2"
+       data-chulapa-youtube="{{ video_url | escape }}" data-video-title="{{ video_name | escape }}"
+       data-play-label="{{ video_play_label | escape }}">
+    <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_thumbnail | escape_once }}" alt="" loading="lazy" decoding="async">
+    <a class="chulapa-youtube-activation d-flex position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center border-0 bg-transparent"
+       href="https://www.youtube.com/watch?v={{ video_youtube_id | escape }}" aria-label="{{ video_watch_label | escape }}">
+      <span class="btn-solid theme-inverse btn-lg rounded-pill">
+        <i class="bi bi-play-fill" aria-hidden="true"></i>
+      </span>
+    </a>
+  </div>
+    {%- else %}
   <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
+    {%- endif %}
   {%- endif %}
 </div>
   {%- if video_schema_name != empty and video_upload != empty and video_thumbnail != empty %}

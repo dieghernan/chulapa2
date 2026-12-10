@@ -44,8 +44,9 @@ your content. This page explains the choices built into
   MathJax and Mermaid load only on the pages that use them, and search
   waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
   describes the approach.
-- **Lazy media.** Card and gallery images, video players and Spotify embeds
-  load when they scroll into view.
+- **Lazy media.** Card and gallery images, iframe players and Spotify
+  embeds load lazily. YouTube shows a preview by default and waits for
+  the reader to select Play before requesting the player.
 - **Static output.** Every page is a prebuilt file, with no server code or
   database between the visitor and the content.
 

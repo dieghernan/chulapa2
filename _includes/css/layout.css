@@ -980,6 +980,12 @@ details:not(.accordion-item)[open] > summary::before {
   border-radius: 0.25rem;
 }
 
+.chulapa-youtube-activation:focus-visible .btn-solid {
+  outline: var(--bs-focus-ring-width) solid white;
+  outline-offset: 0.125rem;
+  box-shadow: 0 0 0 0.375rem black;
+}
+
 /* Spotify's player is a light document with transparent corners. Declare
    the frame light, as chulapa did, so dark skins do not paint an opaque
    backdrop behind those corners. */

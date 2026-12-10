@@ -142,6 +142,8 @@ gallery:
 video:
   default: Vidéo
   from: Vidéo de %provider%
+  play: Lire %name%
+  watch_on_youtube: Regarder %name% sur YouTube
 
 spotify:
   track: Titre Spotify
