@@ -16,6 +16,16 @@ gallery_alts:
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
   /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
   /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
+masonry_alts:
+  https://picsum.photos/id/1015/1200/800: A blue fjord between steep, rocky mountains
+  https://picsum.photos/id/1016/800/600: Orange sunlight on a rugged sandstone ridge
+  https://picsum.photos/id/1018/600/800: A narrow road winding below green cliffs
+  https://picsum.photos/id/1019/800/800: A line of surf under dark storm clouds
+  https://picsum.photos/id/1036/600/800: A yellow tent in the snow beneath jagged mountains
+  https://picsum.photos/id/1039/800/1200: A waterfall dropping into a mossy gorge below an evergreen forest
+  https://picsum.photos/seed/10/600/600: A gray coyote looking toward the camera at the edge of a forest
+  https://picsum.photos/seed/20/800/1000: A close-up of the ports along the bottom edge of a phone
+  https://picsum.photos/seed/30/900/1200: A cyclist riding past dry grass and hills
 series:
   - id: demos
     order: 1
@@ -66,6 +76,11 @@ If no skin is selected, <span class="chulapa">chulapa2</span> uses [Bootstrap
 which can be further customized through `autothemer` and `vars`.
 
 {% include catalog/picker-style.html %}
+<style>
+  .components-section-anchor {
+    scroll-margin-block-start: 6rem;
+  }
+</style>
 <link rel="stylesheet" id="skin-palette-css" disabled>
 <script>
   (() => {
@@ -200,6 +215,8 @@ Preview
 
 ```
 </details>
+
+<span class="components-section-anchor d-block" id="horizontal-rule"></span>
 
 ### Horizontal rules
 
@@ -346,6 +363,15 @@ Do not leave [bags](#lists) unattended.
 ```
 </details>
 
+### Disclosures
+
+<details>
+  <summary>Additional information</summary>
+  <p>This disclosure opens and closes without JavaScript.</p>
+</details>
+
+<span class="components-section-anchor d-block" id="card"></span>
+
 ### Cards
 
   <div class="card card-subtle theme-accent">
@@ -361,14 +387,18 @@ Do not leave [bags](#lists) unattended.
 
 ## Images and media
 
+<span class="components-section-anchor d-block" id="images"></span>
+
 ### Images and figures
 
-![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)
+Put the caption in a paragraph after the image. Add `{: .caption}` on the
+next line.
 
 {% capture example %}
 
-A Markdown image followed by a line with `{: .caption}` becomes a figure
-with a caption.
+![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)
+
+A cobbled street in Madrid.
 {: .caption}
 
 {% endcapture %}
@@ -419,18 +449,27 @@ with a caption.
 
 Select an image to open it full screen in PhotoSwipe.
 
-{% assign externalgallery = "https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/600,https://picsum.photos/id/1018/600/800,https://picsum.photos/id/1019/800/800,https://picsum.photos/id/1036/600/800,https://picsum.photos/id/1039/800/1200,https://picsum.photos/seed/10/600/600,https://picsum.photos/seed/20/800/1000,https://picsum.photos/seed/30/900/1200" %}
-
-{% include snippets/masonry.html external=externalgallery photoswipe=true %}
+{% capture masonry_images -%}
+  {%- for image in page.masonry_alts -%}{{ image[0] }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+{%- endcapture %}
+{% include snippets/masonry.html external=masonry_images image_alts=page.masonry_alts photoswipe=true %}
 
 <details markdown="1" class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
+```yaml
+# In the page's front matter
+masonry_alts:
+{% for image in page.masonry_alts %}  {{ image[0] | jsonify }}: {{ image[1] | jsonify }}
+{% endfor -%}
+```
+
 {% raw %}
 ```liquid
-{% assign externalgallery = "https://picsum.photos/id/1015/1200/800,https://picsum.photos/id/1016/800/600,https://picsum.photos/id/1018/600/800,https://picsum.photos/id/1019/800/800,https://picsum.photos/id/1036/600/800,https://picsum.photos/id/1039/800/1200,https://picsum.photos/seed/10/600/600,https://picsum.photos/seed/20/800/1000,https://picsum.photos/seed/30/900/1200" %}
-
-{% include snippets/masonry.html external=externalgallery photoswipe=true %}
+{% capture masonry_images -%}
+  {%- for image in page.masonry_alts -%}{{ image[0] }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+{%- endcapture %}
+{% include snippets/masonry.html external=masonry_images image_alts=page.masonry_alts photoswipe=true %}
 ```
 {% endraw %}
 
@@ -444,29 +483,30 @@ Select an image to open it full screen in PhotoSwipe.
   <summary class="fs-xs">View source</summary>
 
 ```yaml
-# In _config.yml
+# In _config.yml, add this entry to the existing defaults list.
 defaults:
-    
-    ...
-
   - scope:
       path: assets/img/kitchen-sink
     values:
       image_col: kitchen-sink
+```
 
+```yaml
+# In the page's front matter, describe each image in the gallery.
+gallery_alts:
+{% for image in page.gallery_alts %}  {{ image[0] | jsonify }}: {{ image[1] | jsonify }}
+{% endfor -%}
 ```
 
 {% raw %}
 ```liquid
-{%- comment -%}
-Internal galleries must be defined first in _config.yml.
-{%- endcomment -%}
-
 {% include snippets/carousel.html internal="kitchen-sink" image_alts=page.gallery_alts label="Landscape illustrations" index_sort="basename" index_sort_asc=true interval=4000 controls=true indicators=true photoswipe=true %}
 ```
 {% endraw %}
 
 </details>
+
+<span class="components-section-anchor d-block" id="media"></span>
 
 ### Video and audio
 
@@ -574,6 +614,8 @@ flowchart LR
 ```
 ````
 </details>
+
+<span class="components-section-anchor d-block" id="map"></span>
 
 ### Interactive maps
 
