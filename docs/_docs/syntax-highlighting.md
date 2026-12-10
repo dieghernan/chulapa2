@@ -4,6 +4,8 @@ subtitle: Preview every code highlighting palette
 series:
   - id: reference
     order: 6
+  - id: appearance-previews
+    order: 3
 ---
 
 {%- capture highlight_catalog -%}{%- include highlight/catalog.html -%}{%- endcapture -%}

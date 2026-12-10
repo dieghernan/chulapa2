@@ -78,8 +78,7 @@ algolia:
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
   # Match the local search exclusions for the documentation site.
   files_to_exclude:
-    - '_skins/**/*'
-    - '_pages/bootstrap6.md'
+    - '_pages/skin-preview.md'
     - '_pages/search.md'
     - 'assets/subscribe.html'
     - 'blog/index.html'
@@ -146,20 +145,16 @@ series:
     label: Explanation
     part_label: Page
     index_label: All explanation pages
-  skin-previews:
-    label: Skin previews
+  appearance-previews:
+    label: Appearance previews
     part_label: Preview
-    index_label: Browse all skin previews
+    index_label: All appearance previews
 
-# The documentation, listed at /docs, the skin catalog, one page per
-# bundled skin listed at /skins, and the layout and feature demos at /demo.
+# Documentation at /docs and layout and feature demos at /demo.
 collections:
   docs:
     output: true
     permalink: /docs/:name
-  skins:
-    output: true
-    permalink: /skins/:name
   demo:
     output: true
     permalink: /demo/:name
@@ -207,21 +202,6 @@ defaults:
       breadcrumb_list:
         - label: Docs
           url: /docs
-  - scope:
-      path: ""
-      type: skins
-    values:
-      header_type: hero
-      show_date: true
-      show_sociallinks: true
-      show_sidetoc: true
-      mermaid: true
-      show_breadcrumb: true
-      include_on_search: false
-      include_on_feed: false
-      breadcrumb_list:
-        - label: Skins
-          url: /skins
   - scope:
       path: ""
       type: demo

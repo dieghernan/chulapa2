@@ -1,63 +1,42 @@
-## Use this skin
-
-In `_config.yml`, set `skin` inside your existing `chulapa-skin` section. Keep
-any other settings, including your `vars` overrides:
-
-```yaml
-chulapa-skin:
-  skin: {{ page.skin }}
-  use-dual-mode: true
-```
-
-`use-dual-mode: true` adds the alternate appearance and the color mode control
-in the navbar, as on this page. Remove it to keep the skin's own mode only.
-Restart your local preview after changing `_config.yml`.
-
-## Customize and check
-
-Your existing `vars` overrides still apply. Check text, links, buttons and
-keyboard focus against the actual backgrounds on your site, including hover,
-active and disabled states. A skin preview does not guarantee accessible
-contrast for your custom colors.
-
-{%- assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "skin" %}
-
-<h2 id="skin-selector">Select a skin</h2>
-<p>Jump to the <a href="#bsd-navbars">Bootstrap examples</a>, then switch skins
-to compare the same section.</p>
-
+{% assign catalog_skins = site.data.skin_catalog | sort %}
+{%- if include.show_details -%}
+  {%- assign alternative_url = '/sink?skin=current' -%}
+  {%- assign alternative_label = 'Components' -%}
+{%- else -%}
+  {%- assign alternative_url = '/skins/demo?skin=current' -%}
+  {%- assign alternative_label = 'Bootstrap' -%}
+{%- endif %}
 <div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
-  <form class="theme-info theme-subtle theme-border p-4 rounded-5">
-    <div class="row align-items-center">
-      <div class="col-auto">
-        <label for="skin-preview" class="col-form-label-sm">Skin preview</label>
-      </div>
-      <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="skin-preview">
-          {%- for doc in catalog_skins %}
-          <option value="{{ doc.url | relative_url }}"{% if doc.skin == page.skin %} selected{% endif %}>{{ doc.skin }}</option>
-          {%- endfor %}
-        </select>
-      </div>
+  <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
+    <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
+      <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
+      <select class="form-control form-control-sm flex-grow-1" id="skin-palette"
+              data-preview-base="{{ '/assets/css/preview-base.css' | absolute_url }}"{% if include.show_details %} data-skin-details{% endif %}>
+        <option value="current"{% if include.show_details %} data-title="{{ page.title | escape }}" data-subtitle="{{ page.subtitle | escape }}"{% endif %}>Current site skin</option>
+        <option value="none"{% if include.show_details %} data-title="{{ page.title | escape }}" data-subtitle="Preview Bootstrap components with Bootstrap's default colors and styles"{% endif %}>Bootstrap defaults</option>
+        {%- for entry in catalog_skins %}
+        {%- assign slug = entry[0] -%}
+        {%- assign skin = entry[1] %}
+        <option value="{{ slug | escape }}"
+                data-stylesheet="{{ '/assets/css/skins/' | append: slug | append: '.css' | absolute_url }}"{% if include.show_details %}
+                data-title="{{ skin.title | strip_html | escape }}" data-subtitle="{{ skin.subtitle | escape }}"
+                data-author="{{ skin.author | escape }}" data-author-url="{{ skin.url | escape }}"
+                data-adapter="{{ skin.adapter | escape }}" data-adapter-url="{{ skin.adapter_url | escape }}"{% endif %}>{{ slug | escape }}</option>
+        {%- endfor %}
+      </select>
+      <a id="alternative-skin-preview" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="{{ alternative_url | relative_url | escape }}">
+        {{ alternative_label }} <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
+      </a>
     </div>
+    <div id="skin-preview-status" role="status"></div>
   </form>
 </div>
 
+<div id="skin-preview-config" hidden>
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
+  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span>{% if include.show_details %}
+  <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span>{% endif %}</code></pre></div></div>
+</div>
+
 {% include catalog/picker-style.html %}
-<script type="module">
-  document.getElementById("skin-preview").addEventListener("change", (event) => {
-    const select = event.currentTarget;
-    const pickerBottom = select.closest(".catalog-picker").getBoundingClientRect().bottom;
-    const headings = document.querySelectorAll(
-      "#prev-next-example, #series-example, #bootstrap-demo :is(h2, h3)[id]"
-    );
-    let section = "skin-selector";
-    for (const heading of headings) {
-      if (heading.getBoundingClientRect().top > pickerBottom + 32) break;
-      section = heading.id;
-    }
-    const url = new URL(select.value, window.location.href);
-    url.hash = section;
-    window.location.assign(url);
-  });
-</script>
+<script type="module" src="{{ '/assets/js/skin-preview.js' | absolute_url }}"></script>

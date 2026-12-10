@@ -2,14 +2,44 @@ const select = document.getElementById("skin-palette");
 const config = document.getElementById("skin-preview-config");
 const name = document.getElementById("skin-palette-name");
 const status = document.getElementById("skin-preview-status");
+const alternative = document.getElementById("alternative-skin-preview");
 const siteStylesheet = document.getElementById("maincss");
 const options = new Map(Array.from(select.options, option => [option.value, option]));
+const showDetails = select.hasAttribute("data-skin-details");
+const title = showDetails && document.querySelector(".chulapa-header h1");
+const subtitle = showDetails && document.querySelector(".chulapa-header .chulapa-subtitle");
+const credit = document.getElementById("skin-preview-credit");
+const author = document.getElementById("skin-preview-author");
+const adaptation = document.getElementById("skin-preview-adaptation");
+const adapter = document.getElementById("skin-preview-adapter");
 
 let activeSkin = "current";
 let activeSheets = [siteStylesheet];
 let pendingSheets = [];
 
-function prepareStylesheet(href) {
+function updateDetails(skin) {
+  const details = options.get(skin).dataset;
+  config.hidden = !details.stylesheet;
+  name.textContent = details.stylesheet ? skin : "";
+  const alternativeUrl = new URL(alternative.href);
+  alternativeUrl.searchParams.set("skin", skin);
+  alternative.href = alternativeUrl.href;
+  if (!showDetails) return;
+
+  title.textContent = details.title;
+  title.classList.toggle("chulapa", skin === "chulapa");
+  subtitle.textContent = details.subtitle;
+  credit.hidden = !details.author;
+  author.textContent = details.author ?? "";
+  if (details.authorUrl) author.href = details.authorUrl;
+  else author.removeAttribute("href");
+  adaptation.hidden = !details.adapter;
+  adapter.textContent = details.adapter ?? "";
+  if (details.adapterUrl) adapter.href = details.adapterUrl;
+  else adapter.removeAttribute("href");
+}
+
+function prepareStylesheet(href, signal) {
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.media = "not all";
@@ -17,12 +47,13 @@ function prepareStylesheet(href) {
   const loaded = new Promise((resolve, reject) => {
     link.addEventListener("load", resolve, { once: true });
     link.addEventListener("error", reject, { once: true });
+    signal?.addEventListener("abort", reject, { once: true });
   });
   activeSheets[0].before(link);
   return { link, loaded };
 }
 
-async function preview(skin) {
+async function preview(skin, signal) {
   pendingSheets.forEach(sheet => sheet.remove());
   pendingSheets = [];
   status.textContent = "";
@@ -31,7 +62,7 @@ async function preview(skin) {
   const { stylesheet } = options.get(skin).dataset;
   const urls = skin === "current" ? [siteStylesheet.href] : [select.dataset.previewBase];
   if (stylesheet) urls.push(stylesheet);
-  const loading = urls.map(prepareStylesheet);
+  const loading = urls.map(href => prepareStylesheet(href, signal));
   const nextSheets = loading.map(({ link }) => link);
   pendingSheets = nextSheets;
 
@@ -53,8 +84,7 @@ async function preview(skin) {
   activeSheets = nextSheets;
   activeSkin = skin;
   pendingSheets = [];
-  config.hidden = !stylesheet;
-  name.textContent = stylesheet ? skin : "";
+  updateDetails(skin);
 
   const url = new URL(window.location.href);
   if (skin === "current") url.searchParams.delete("skin");
@@ -65,8 +95,13 @@ async function preview(skin) {
 
 select.addEventListener("change", () => preview(select.value));
 
-const requested = new URLSearchParams(window.location.search).get("skin");
-if (options.has(requested)) {
-  select.value = requested;
-  preview(requested);
+updateDetails(activeSkin);
+const startup = window.skinPreviewStartup;
+if (startup && !startup.signal.aborted && options.has(startup.skin)) {
+  select.value = startup.skin;
+  try {
+    await preview(startup.skin, startup.signal);
+  } finally {
+    document.documentElement.removeAttribute("data-skin-preview-pending");
+  }
 }

@@ -27,8 +27,8 @@ produces it. Find the guides and reference in the
 
 - [Components]({{ '/sink' | relative_url }}): Markdown elements, callouts, tables, media,
   galleries and a map, rendered by the theme.
-- [Bootstrap 6 kitchen sink]({{ '/bootstrap6' | relative_url }}): Bootstrap's own components in the
-  current skin.
+- [Bootstrap 6 showcase]({{ '/skins/demo' | relative_url }}): Compare Bootstrap's own components
+  in the current site skin, with Bootstrap defaults or with a bundled skin.
 - [Search]({{ '/search' | relative_url }}): the site search, with MiniSearch.
 
 {% include photo-credit.html id="demos-header" %}

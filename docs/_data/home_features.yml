@@ -15,7 +15,7 @@
 - icon: bi-bootstrap
   title: Bootstrap 6
   text: Native components, design tokens and color modes, with no jQuery and no legacy build.
-  url: /bootstrap6
+  url: /skins/demo
   link: See the Bootstrap 6 demo
 - icon: bi-layout-text-window
   title: Layouts for everything

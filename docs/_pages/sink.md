@@ -3,6 +3,7 @@ title: Components
 subtitle: Every Markdown element and editorial component, rendered by <span class="chulapa">chulapa2</span>
 header_type: base
 permalink: /sink
+skin_preview: true
 show_sidetoc: true
 h_max: 3
 mathjax: true
@@ -29,51 +30,26 @@ masonry_alts:
 series:
   - id: demos
     order: 1
+  - id: appearance-previews
+    order: 2
 ---
 
-{%- assign catalog_skins = site.skins | where_exp: "item", "item.skin" | sort: "skin" %}
 Pick a skin to preview it on the page below. The selector changes only
 this page. To use a skin on your site, copy the setting it shows into
 `_config.yml`, as [Theming and skins]({{ "./docs/theming#skin-settings" | relative_url }})
 explains.
 
-<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
-  <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
-    <div class="row align-items-center">
-      <div class="col-auto">
-        <label for="skin-palette" class="col-form-label-sm">Skin preview</label>
-      </div>
-      <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="skin-palette"
-                data-preview-base="{{ '/assets/css/preview-base.css' | absolute_url }}">
-          <option value="current">Current site skin</option>
-          <option value="none">Bootstrap defaults</option>
-          {%- for doc in catalog_skins %}
-          <option value="{{ doc.skin | escape }}"
-                  data-stylesheet="{{ '/assets/css/skins/' | append: doc.skin | append: '.css' | absolute_url }}">{{ doc.skin | escape }}</option>
-          {%- endfor %}
-        </select>
-      </div>
-    </div>
-    <div id="skin-preview-status" role="status"></div>
-  </form>
-</div>
-
-<div id="skin-preview-config" hidden>
-<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
-  <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
-</div>
+{% include catalog/skin-setup.md %}
 
 Choose **Current site skin** to restore the Docs appearance or **Bootstrap defaults**
 to preview the components without a skin.
 
-{% include catalog/picker-style.html %}
 <style>
   .components-section-anchor {
     scroll-margin-block-start: 6rem;
   }
 </style>
-<script type="module" src="{{ '/assets/js/skin-preview.js' | absolute_url }}"></script>
+{% include snippets/series-chapters.html series_id="appearance-previews" %}
 
 This page renders each element that Markdown and the theme's includes
 produce, in the current skin. Switch the color mode in the navbar to check
@@ -686,14 +662,14 @@ Leaflet's square corners.
   </a>
 </p>
 
-{% include snippets/series-chapters.html %}
+{% include snippets/series-chapters.html series_id="demos" %}
 
 <details markdown="1" class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
 {% raw %}
 ```liquid
-{% include snippets/series-chapters.html %}
+{% include snippets/series-chapters.html series_id="demos" %}
 ```
 {% endraw %}
 

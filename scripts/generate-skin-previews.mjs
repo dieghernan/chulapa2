@@ -4,7 +4,7 @@
 // Extra arguments limit the run to those skins, for example:
 // npm run skins:previews -- academia cyborg
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -16,12 +16,10 @@ const basePath = "/chulapa2/test/skins";
 const site = "_site_previews";
 const output = join(root, "docs/assets/img/skins");
 
-// The catalog pages name the skins that need an image.
-const catalog = readdirSync(join(root, "docs/_skins"))
-  .filter((file) => file.endsWith(".md"))
-  .map((file) => readFileSync(join(root, "docs/_skins", file), "utf8").match(/^skin: *(\S+)/m)?.[1])
-  .filter(Boolean)
-  .sort();
+const catalog = JSON.parse(execFileSync("ruby", [
+  "-ryaml", "-rjson", "-e", "puts JSON.generate(YAML.safe_load_file(ARGV.fetch(0)).keys.sort)",
+  "docs/_data/skin_catalog.yml",
+], { cwd: root, encoding: "utf8" }));
 const requested = process.argv.slice(2);
 const unknown = requested.filter((skin) => !catalog.includes(skin));
 if (unknown.length) throw new Error(`Not in the catalog: ${unknown.join(", ")}`);

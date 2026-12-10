@@ -3,6 +3,7 @@ require "jekyll"
 root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
+preview_catalog = SafeYAML.load_file(File.join(root, "docs/_data/skin_catalog.yml"))
 config_files = %w[test/_config.yml].map { |file| File.join(root, file) }
 url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
@@ -105,12 +106,8 @@ skins.each do |skin|
   site.read
   site.pages.select! { |page| fixture_pages.include?(page.path) || page.path.start_with?("assets/") }
   site.pages.find { |page| page.path == "test/auto-themer/skin.html" }.data["permalink"] = "/"
-  # The catalog image takes the skin's title from its catalog page.
-  catalog_page = File.join(root, "docs/_skins/#{skin}.md")
-  if File.exist?(catalog_page)
-    front_matter = SafeYAML.load(File.read(catalog_page)[/\A---\s*\n(.*?)\n---/m, 1])
-    site.pages.find { |page| page.path == "test/skins/preview.html" }.data["title"] = front_matter["title"]
-  end
+  # Use the same title on the preview image and in the catalog.
+  site.pages.find { |page| page.path == "test/skins/preview.html" }.data["title"] = preview_catalog.fetch(skin).fetch("title")
   # The sink's images and galleries and the index cards read the fixture photos.
   site.static_files.select! { |file| file.relative_path.start_with?("/assets/", "/test/assets/", "/test/_fixtures/") }
   site.docs_to_write.clear

@@ -1,0 +1,31 @@
+{%- if page.skin_preview -%}
+  {%- capture skin_slugs -%}
+    {%- for entry in site.data.skin_catalog -%}
+      {{- entry[0] -}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+    <style>html[data-skin-preview-pending] { visibility: hidden; }</style>
+    <script>
+      (() => {
+        const skin = new URLSearchParams(location.search).get("skin");
+        const skins = {{ skin_slugs | split: ',' | jsonify }};
+        if (skin !== "none" && !skins.includes(skin)) return;
+
+        const root = document.documentElement;
+        const signal = AbortSignal.timeout(3000);
+        window.skinPreviewStartup = { skin, signal };
+        root.setAttribute("data-skin-preview-pending", "");
+        signal.addEventListener("abort", () => root.removeAttribute("data-skin-preview-pending"), { once: true });
+
+        const stylesheets = [{{ '/assets/css/preview-base.css' | absolute_url | jsonify }}];
+        if (skin !== "none") stylesheets.push({{ '/assets/css/skins/' | absolute_url | jsonify }} + skin + ".css");
+        for (const href of stylesheets) {
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "style";
+          link.href = href;
+          document.head.append(link);
+        }
+      })();
+    </script>
+{%- endif %}
