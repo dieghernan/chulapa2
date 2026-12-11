@@ -80,6 +80,9 @@ test("writes the theme's interface text in the page language", async ({ page }) 
   await page.goto("test/article/es/");
   await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeAttached();
   await expect(page.getByRole("navigation", { name: "Principal" })).toBeAttached();
+  const attribution = page.getByRole("contentinfo").locator(".chulapa-footer-brand");
+  await expect(attribution).toHaveText("Creado con chulapa2 Jekyll Theme");
+  await expect(attribution.getByRole("link", { name: "chulapa2 Jekyll Theme" })).toHaveAttribute("lang", "en");
   await expect(page.getByRole("list", { name: "Etiquetas" }).getByRole("listitem")).toHaveText(["madrid"]);
   await expect(page.getByRole("heading", { name: "Código" }).getByRole("link"))
     .toHaveAttribute("title", "Enlace permanente a Código");

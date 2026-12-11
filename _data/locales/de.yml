@@ -107,7 +107,6 @@ archive:
 footer:
   links: Links in der Fußzeile
   powered_by: Erstellt mit %theme%
-  theme: dem Jekyll-Theme %name%
 
 feeds:
   atom: Atom-Feed

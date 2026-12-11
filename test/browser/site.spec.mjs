@@ -370,12 +370,13 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   expect(alignment).toBe(true);
 
   const footer = page.getByRole("contentinfo");
+  const homeIcon = footer.getByRole("link", { name: "Fixture home" });
   await expect(footer.locator("strong")).toHaveText("Chulapa");
-  await expect(footer.getByRole("link", { name: "Fixture home" }))
+  await expect(homeIcon)
     .toHaveAttribute("href", /\/chulapa2\/test\/tokens\/$/);
   await expect(footer.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:fixture@example.com");
   // Footer icons: Bootstrap Icons render, Font Awesome falls back to the label.
-  await expect(footer.getByRole("link", { name: "Fixture home" }).locator(".bi-house-door")).toBeVisible();
+  await expect(homeIcon.locator(".bi-house-door")).toBeVisible();
   await expect(footer.getByRole("link", { name: "Email" }).locator("[data-chulapa-missing-icon]"))
     .toHaveText("Email");
   // A site-owned icon class renders as given, without Font Awesome (#145).
@@ -387,6 +388,20 @@ test("renders the minimal shell with a configured classic navbar and footer", as
   await expect(footer).toHaveCSS("background-color", "rgb(13, 17, 23)");
   await colorMode(page).choose("dark");
   await expect(footer).toHaveCSS("background-color", await navbarBackground());
+
+  const attribution = footer.locator(".chulapa-footer-brand");
+  const footerTextColor = await attribution.evaluate((element) => getComputedStyle(element).color);
+  const footerLinkColor = await attribution.getByRole("link").evaluate((element) => getComputedStyle(element).color);
+  await expect(homeIcon).toHaveCSS("color", footerTextColor);
+  await homeIcon.hover();
+  await expect(homeIcon).toHaveCSS("color", footerLinkColor);
+
+  const [links, copyright, credit] = await Promise.all([
+    footer.getByRole("navigation").boundingBox(),
+    footer.locator("p").first().boundingBox(),
+    attribution.boundingBox(),
+  ]);
+  expect(copyright.y - links.y - links.height).toBeGreaterThan(credit.y - copyright.y - copyright.height);
 });
 
 test("opens and dismisses the mobile drawer with the keyboard", async ({ page }) => {

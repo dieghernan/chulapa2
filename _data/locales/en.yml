@@ -115,7 +115,6 @@ archive:
 footer:
   links: Footer links
   powered_by: Powered by %theme%
-  theme: "%name% Jekyll Theme"
 
 feeds:
   atom: Atom feed

@@ -106,7 +106,12 @@
 }
 
 .chulapa-footer nav a:has(> :is(i, svg)) {
+  color: inherit;
   text-decoration: none;
+}
+
+.chulapa-footer nav a:has(> :is(i, svg)):is(:hover, :focus-visible) {
+  color: var(--_footer-link);
 }
 
 /* Center the icon glyphs without relying on either font's inline baseline. */

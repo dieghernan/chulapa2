@@ -107,7 +107,6 @@ archive:
 footer:
   links: Link del piè di pagina
   powered_by: Realizzato con %theme%
-  theme: il tema Jekyll %name%
 
 feeds:
   atom: Feed Atom
