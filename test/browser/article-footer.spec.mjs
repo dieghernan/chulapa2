@@ -160,16 +160,29 @@ test("adds no footer row to pages without the options", async ({ page }) => {
   await expect(page.locator("main > .container > .row")).toHaveCount(1);
 });
 
-test("shows related documents in a carousel of text cards (#33, #136)", async ({ page }) => {
+test("shows related documents in a carousel of text cards (#33, #136, #205)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(post("opening-hours"));
   const related = page.getByRole("navigation", { name: "Related articles" });
   const cards = related.locator(".carousel-item .card");
-  // Cards hold only the title and subtitle: no image, icon or date.
-  await expect(cards.filter({ hasText: "Lunch at San Miguel" })).toHaveCount(1);
-  await expect(related.locator(".carousel-inner").locator("img, i, time, .card-img-top, .card-footer")).toHaveCount(0);
+  const guide = cards.filter({ hasText: "A guide to Madrid" });
+  const lunch = cards.filter({ hasText: "Lunch at San Miguel" });
+  await expect(guide.locator(".card-subtitle")).toHaveText("Where to start and what to try");
+  await expect(guide.locator(".card-title em")).toHaveText("markets");
+  await expect(guide.locator(".card-subtitle em")).toHaveText("start");
+  await expect(guide.locator(".card-subtitle")).toHaveCSS("font-weight", "500");
+  await expect(lunch.locator(".card-subtitle")).toHaveCount(0);
+  await expect(guide.locator(".card-text")).toHaveText("Article footer fixture: previous and next links, categories, tags, related and random articles. Posts under...");
+  await expect(guide.locator(".card-text a, .card-text img")).toHaveCount(0);
+  await expect(cards.last().filter({ hasText: "near the market" })).toHaveCount(1);
+  await expect(cards.last().filter({ hasText: "..." })).toHaveCount(1);
+  await expect(related.locator(".carousel-inner").locator(".card-title")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".card-text")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".bi-calendar")).toHaveCount(5);
+  await expect(related.locator(".carousel-inner").locator(".card-footer")).toHaveCount(5);
   // The whole card follows its title link.
-  await expect(cards.first().locator("a.stretched-link")).toHaveCount(1);
+  await expect(guide.getByRole("link")).toHaveCount(1);
+  await expect(guide.locator("a.stretched-link")).toHaveCount(1);
 
   // Three cards fit a wide article column; the carousel stops at its ends.
   const previous = related.getByRole("button", { name: "Previous related articles" });

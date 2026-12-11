@@ -1,6 +1,7 @@
 {%- comment -%}
   Sets excerpt_html to a document's summary for a list. An excerpt written in
-  the front matter keeps its inline Markdown and HTML, whole. Jekyll's
+  the front matter keeps its inline Markdown and HTML, whole, unless
+  include.plain_text is true. Jekyll's
   automatic excerpt, or the content when there is none, becomes plain text
   cut to include.words, because cutting HTML could leave tags unclosed.
   Liquid sees both excerpts as strings: the automatic one is rendered HTML
@@ -13,7 +14,12 @@
 {%- if excerpt_source != empty and excerpt_blocks contains excerpt_start -%}
   {%- assign excerpt_html = excerpt_source | strip_html | strip | truncatewords: include.words -%}
 {%- elsif excerpt_source != empty -%}
-  {%- assign excerpt_html = excerpt_source | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- assign excerpt_html = excerpt_source | markdownify -%}
+  {%- if include.plain_text -%}
+    {%- assign excerpt_html = excerpt_html | strip_html | strip | truncatewords: include.words -%}
+  {%- else -%}
+    {%- assign excerpt_html = excerpt_html | remove: '<p>' | remove: '</p>' | strip -%}
+  {%- endif -%}
 {%- else -%}
   {%- assign excerpt_html = include.document.content | strip_html | strip | truncatewords: include.words -%}
 {%- endif -%}
