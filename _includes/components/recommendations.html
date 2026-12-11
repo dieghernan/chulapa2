@@ -4,9 +4,9 @@
   A document scores one point for each tag it shares with the page and one
   more when it belongs to the same collection. Documents scoring 3 or more
   are listed by score, then newest first. Jekyll dates an undated document
-  with the build time, which counts as no date, so it sorts last. The random mode shuffles the same documents
-  when the site is built. Cards show only the title and subtitle, so dated and
-  undated documents look the same (issue #136).
+  with the build time, which counts as no date, so it sorts last. Random mode
+  shuffles the same documents at build time. Cards show a title, optional
+  subtitle, short excerpt and publication month when available and enabled.
 {%- endcomment -%}
 {%- assign recommendation_keys = '' | split: ',' -%}
 {%- assign recommendation_docs = site.documents | where_exp: 'item', 'item.url != page.url' -%}
@@ -25,7 +25,6 @@
 {%- endif -%}
 {%- assign recommendation_keys = recommendation_keys | sort | reverse -%}
 {%- include snippets/ui.html -%}
-{%- include snippets/page-language.html -%}
 {%- if include.mode == 'random' -%}
   {%- assign recommendation_keys = recommendation_keys | sample: recommendation_keys.size -%}
   {%- assign recommendation_label = page.random_label -%}
@@ -54,12 +53,16 @@
               {%- for recommendation_key in recommendation_keys limit: 6 %}
               {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
               {%- assign document = recommendation_docs[recommendation_index] %}
-              {%- include snippets/document-excerpt.html document=document words=15 %}
+              {%- capture document_subtitle -%}{% include snippets/recommendation-label.html value=document.subtitle %}{%- endcapture %}
+              {%- include snippets/document-excerpt.html document=document words=15 plain_text=true %}
               {%- assign document_excerpt = excerpt_html %}
               <li class="carousel-item">
                 <div class="card card-translucent chulapa-related h-100">
                   <div class="card-body">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{{ document.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</a></p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{% include snippets/recommendation-label.html value=document.title %}</a></p>
+                    {%- if document_subtitle != empty %}
+                    <p class="card-subtitle small fw-medium mb-0">{{ document_subtitle }}</p>
+                    {%- endif %}
                     {%- if document_excerpt != empty %}
                     <p class="card-text small mb-0">{{ document_excerpt }}</p>
                     {%- endif %}

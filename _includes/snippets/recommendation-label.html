@@ -1,0 +1,20 @@
+{%- comment -%}
+  Keep inline formatting in a card label and unwrap links so the stretched
+  title link is the card's only link.
+{%- endcomment -%}
+{%- assign label_html = include.value | markdownify | remove: '<p>' | remove: '</p>' | strip -%}
+{%- assign label_fragments = label_html | prepend: ' ' | split: '<' -%}
+{%- for label_fragment in label_fragments -%}
+  {%- if forloop.first -%}
+    {{- label_fragment | lstrip -}}
+  {%- else -%}
+    {%- assign label_tag = label_fragment | split: '>' | first -%}
+    {%- assign label_tag_name = label_tag | normalize_whitespace | split: ' ' | first | downcase -%}
+    {%- if label_tag_name == 'a' or label_tag_name == '/a' -%}
+      {%- assign label_tag = label_tag | append: '>' -%}
+      {{- label_fragment | remove_first: label_tag -}}
+    {%- else -%}
+      <{{ label_fragment -}}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
