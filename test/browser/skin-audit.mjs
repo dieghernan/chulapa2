@@ -21,8 +21,9 @@ export function recordedExceptions(skin) {
   };
 }
 
-// The header project link is a solid primary button. The footer links use
-// the colors of the attribution link, so they inherit its exceptions.
+// The header project link is a solid primary button. Footer icons use the
+// footer text color at rest and the attribution link's normal color when
+// interactive. Text fallbacks use the attribution link's colors.
 export function componentExceptions(skin) {
   const recorded = recordedExceptions(skin);
   const inherited = {};
@@ -38,9 +39,14 @@ export function componentExceptions(skin) {
     // The tag cloud buttons are solid primary buttons.
     if (name === "solid-primary") inherited[`${state}/cloud-button/${metric}`] = ratio;
     if (name === "footer-attribution") {
-      inherited[`${state}/footer-icon-link/${metric}`] = ratio;
       inherited[`${state}/footer-icon-fallback/${metric}`] = ratio;
+      if (state === "normal") {
+        for (const interactive of ["hover", "focus", "active"]) {
+          inherited[`${interactive}/footer-icon-link/${metric}`] = ratio;
+        }
+      }
     }
+    if (name === "footer-copy" && state === "normal") inherited[`normal/footer-icon-link/${metric}`] = ratio;
   }
   return { ...recorded, ...inherited };
 }
