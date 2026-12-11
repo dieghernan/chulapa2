@@ -49,27 +49,25 @@
                 <button class="btn-icon btn-sm" type="button" data-bs-target="#chulapa-{{ include.mode | default: 'related' }}" data-bs-slide="next" aria-label="{{ recommendation_next | escape }}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
               </div>
             </div>
-            <ul class="carousel-inner list-unstyled mb-0">
+            <ul class="carousel-inner list-unstyled mb-0 gap-5">
               {%- for recommendation_key in recommendation_keys limit: 6 %}
               {%- assign recommendation_index = recommendation_key | split: '|' | last | plus: 0 %}
               {%- assign document = recommendation_docs[recommendation_index] %}
               {%- capture document_subtitle -%}{% include snippets/recommendation-label.html value=document.subtitle %}{%- endcapture %}
-              {%- include snippets/document-excerpt.html document=document words=15 plain_text=true %}
+              {%- include snippets/document-excerpt.html document=document words=20 plain_text=true %}
               {%- assign document_excerpt = excerpt_html %}
               <li class="carousel-item">
                 <div class="card card-translucent chulapa-related h-100">
-                  <div class="card-body">
+                  <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{% include snippets/recommendation-label.html value=document.title %}</a></p>
-                    {%- if document_subtitle != empty %}
-                    <p class="card-subtitle small fw-medium mb-0">{{ document_subtitle }}</p>
-                    {%- endif %}
-                    {%- if document_excerpt != empty %}
-                    <p class="card-text small mb-0">{{ document_excerpt }}</p>
+                    {%- assign card_text = document_subtitle | default: document_excerpt %}
+                    {%- if card_text != empty %}
+                    <p class="card-text small mb-0">{{ card_text }}</p>
                     {%- endif %}
                   </div>
                   {%- if document.date and document.date != site.time and document.show_date != false %}
                   {%- assign recommendation_date = document.date | date: '%B %Y' %}
-                  <div class="card-footer border-top-0 bg-transparent small">
+                  <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
                     <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=recommendation_date lang=page_language %}</time>
                   </div>
                   {%- endif %}
