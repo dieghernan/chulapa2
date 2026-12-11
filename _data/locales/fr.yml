@@ -107,7 +107,6 @@ archive:
 footer:
   links: Liens du pied de page
   powered_by: Propulsé par %theme%
-  theme: le thème Jekyll %name%
 
 feeds:
   atom: Flux Atom
