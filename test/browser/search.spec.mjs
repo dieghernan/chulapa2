@@ -423,6 +423,7 @@ test("keeps the search readable in both color modes", async ({ page }) => {
       ["mark", results.locator("mark").first()],
       ["attribution", page.getByText("Powered by Fuse.js")],
     ]) {
+      await expect(target, `${mode} ${label}`).toBeVisible();
       expect((await readContrast(target)).text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
     }
   }
