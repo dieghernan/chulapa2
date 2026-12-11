@@ -1,9 +1,10 @@
 on:
   push:
     branches:
-      - master
-      - main
+    - master
+    - main
   workflow_dispatch:
+
 
 name: jekyll-profile
 permissions:

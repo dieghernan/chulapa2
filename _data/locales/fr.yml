@@ -115,7 +115,8 @@ feeds:
   guest_author: Auteur invité
   unknown_author: Auteur inconnu
   subscribe: S’abonner
-  subscribe_intro: Ajoutez l’URL d’un flux à votre lecteur de flux pour suivre les nouvelles publications.
+  subscribe_intro: Ajoutez l’URL d’un flux à votre lecteur de flux pour suivre les
+    nouvelles publications.
   recent: Entrées récentes
   empty: Aucune entrée pour le moment.
 
@@ -159,4 +160,18 @@ callouts:
 
 date:
   days: [lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche]
-  months: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  months:
+    [
+      janvier,
+      février,
+      mars,
+      avril,
+      mai,
+      juin,
+      juillet,
+      août,
+      septembre,
+      octobre,
+      novembre,
+      décembre
+    ]

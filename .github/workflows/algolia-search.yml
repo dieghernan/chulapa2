@@ -3,6 +3,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
+
 name: algolia-search
 permissions:
   contents: read
@@ -17,10 +18,10 @@ jobs:
       JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       JEKYLL_ENV: production
     steps:
-      - uses: actions/checkout@v7
-      - name: Algolia Jekyll Action
-        uses: dieghernan/algolia-jekyll-action@v2.1
-        with:
-          ruby-version: 3.4
-          APIKEY: '${{ secrets.ALGOLIA_API_KEY }}'
-          jekyll_src: docs
+    - uses: actions/checkout@v7
+    - name: Algolia Jekyll Action
+      uses: dieghernan/algolia-jekyll-action@v2.1
+      with:
+        ruby-version: 3.4
+        APIKEY: '${{ secrets.ALGOLIA_API_KEY }}'
+        jekyll_src: docs

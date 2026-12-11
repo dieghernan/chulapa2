@@ -2,7 +2,7 @@ name: Clear GHA caches
 on:
   workflow_dispatch:
   schedule:
-    - cron:  '15 3 15 * *'
+  - cron: '15 3 15 * *'
 permissions:
   actions: write
 
@@ -11,4 +11,4 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: easimon/wipe-cache@main
+    - uses: easimon/wipe-cache@main

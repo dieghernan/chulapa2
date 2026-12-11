@@ -12,24 +12,24 @@ jobs:
   site:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      # The development fixtures use the root Gemfile, and the public site
-      # in docs/ uses its own.
-      - uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.4' # As in the root .ruby-version
-          bundler-cache: true
-          working-directory: docs
-      - run: bundle exec jekyll build
+    - uses: actions/checkout@v7
+    # The development fixtures use the root Gemfile, and the public site
+    # in docs/ uses its own.
+    - uses: ruby/setup-ruby@v1
+      with:
+        bundler-cache: true
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.4' # As in the root .ruby-version
+        bundler-cache: true
         working-directory: docs
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: npm
-      - run: npm ci
-      - run: npm run validate:structured-data
-      - run: npx playwright install --with-deps chromium
-      - run: npm test
+    - run: bundle exec jekyll build
+      working-directory: docs
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .node-version
+        cache: npm
+    - run: npm ci
+    - run: npm run validate:structured-data
+    - run: npx playwright install --with-deps chromium
+    - run: npm test

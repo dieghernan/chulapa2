@@ -14,7 +14,7 @@
 <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
                 {%- if author_avatar != empty %}
-                <span class="avatar avatar-xl"><img class="avatar-img u-photo" src="{{ author_avatar | absolute_url | escape }}" alt=""></span>
+                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="{{ author_avatar | absolute_url | escape }}" alt=""></span>
                 {%- endif %}
                 {%- if author_url != empty %}
                 <a class="fw-bold p-name u-url" href="{{ author_url | absolute_url | escape }}">{{ author_name | escape }}</a>

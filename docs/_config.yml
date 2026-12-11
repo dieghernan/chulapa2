@@ -14,12 +14,31 @@ x_handle: dhernangomez
 
 author:
   name: dieghernan
-  url: https://github.com/dieghernan
-  avatar: https://github.com/dieghernan.png
+  url: https://dieghernan.github.io/
+  avatar: https://dieghernan.github.io/assets/img/site/avatar.png
+  location: Madrid, Spain
+  links:
+  - url: https://dieghernan.github.io/
+    icon: bi bi-journal-text
+    label: Blog
+  - url: https://github.com/dieghernan/
+    icon: bi bi-github
+    label: My GitHub
+  - url: https://x.com/dhernangomez
+    icon: bi bi-twitter-x
+    label: My Twitter/X
+  - url: https://fosstodon.org/@dhernangomez
+    icon: bi bi-mastodon
+    label: My Mastodon
+  - url: https://bsky.app/profile/dieghernan.bsky.social
+    icon: bi bi-bluesky
+    label: My Bluesky
 
 # Sharing image for pages without their own, drawn with scripts/social/.
 social_image: /assets/img/site/home-card.jpg
-social_image_alt: "chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk."
+social_image_alt: >-
+  chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside
+  the Cuatro Torres skyscrapers in Madrid at dusk.
 social_image_width: 1200
 social_image_height: 630
 social_image_type: image/jpeg
@@ -41,34 +60,33 @@ navbar:
   brand:
     title: '<span class="chulapa">chulapa2</span>'
   nav:
-    - title: Blog
-      url: /blog/
-    - title: Docs
-      url: /docs
-    - title: Skins
-      url: /skins
-    - title: Demos
-      url: /demo
-    - title: Source code
-      url: 'https://github.com/dieghernan/chulapa2'
+  - title: Blog
+    url: /blog/
+  - title: Docs
+    url: /docs
+  - title: Skins
+    url: /skins
+  - title: Demos
+    url: /demo
+  - title: Source code
+    url: "https://github.com/dieghernan/chulapa2"
 footer:
-  copyright: '&copy; 2026 dieghernan'
-footer:
+  copyright: "&copy; 2026 dieghernan"
   links:
   - label: Blog
-    url:   https://dieghernan.github.io/
-    icon:  bi bi-journal-text
+    url: https://dieghernan.github.io/
+    icon: bi bi-journal-text
   - label: GitHub
-    icon:  bi bi-github
-    url:   https://github.com/dieghernan/
-  - url:   https://x.com/dhernangomez
-    icon:  bi bi-twitter-x
+    icon: bi bi-github
+    url: https://github.com/dieghernan/
+  - url: https://x.com/dhernangomez
+    icon: bi bi-twitter-x
     label: Twitter/X
-  - url:   https://fosstodon.org/@dhernangomez
-    icon:  bi bi-mastodon
+  - url: https://fosstodon.org/@dhernangomez
+    icon: bi bi-mastodon
     label: Mastodon
-  - url:   https://bsky.app/profile/dieghernan.bsky.social
-    icon:  bi bi-bluesky
+  - url: https://bsky.app/profile/dieghernan.bsky.social
+    icon: bi bi-bluesky
     label: Bluesky
 
 # Optional Font Awesome for configured icons. A hosted Kit takes precedence.
@@ -84,14 +102,14 @@ search:
 algolia:
   application_id: KOIKA5PDQO
   index_name: chulapa2
-  nodes_to_index: 'p,h2,h3,h4,li,tbody tr'
+  nodes_to_index: "p,h2,h3,h4,li,tbody tr"
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
   # Match the local search exclusions for the documentation site.
   files_to_exclude:
-    - '_pages/skin-preview.md'
-    - '_pages/search.md'
-    - 'assets/subscribe.html'
-    - 'blog/index.html'
+  - "_pages/skin-preview.md"
+  - "_pages/search.md"
+  - "assets/subscribe.html"
+  - "blog/index.html"
   extensions_to_index:
   - html
   - md
@@ -101,18 +119,18 @@ algolia:
     distinct: true
     removeWordsIfNoResults: none
     searchableAttributes:
-      - title
-      - headings
-      - unordered(subtitle)
-      - unordered(content)
-      - unordered(categories)
-      - unordered(collection)
-      - unordered(tags)
+    - title
+    - headings
+    - unordered(subtitle)
+    - unordered(content)
+    - unordered(categories)
+    - unordered(collection)
+    - unordered(tags)
     customRanking:
-      # For ties, prefer guides and demos, then use the section's position.
-      - desc(search_priority)
-      - desc(custom_ranking.heading)
-      - asc(custom_ranking.position)
+    # For ties, prefer guides and demos, then use the section's position.
+    - desc(search_priority)
+    - desc(custom_ranking.heading)
+    - asc(custom_ranking.position)
     ignorePlurals:
     - en
     removeStopWords:
@@ -173,17 +191,17 @@ collections:
 # paginate, paginate_path and optionally paginator_maxnum (default 3).
 # jekyll-sitemap writes sitemap.xml, which the 404 page's suggestion reads.
 plugins:
-  - jekyll-paginate
-  - jekyll-sitemap
+- jekyll-paginate
+- jekyll-sitemap
 
 paginate: 4
 paginate_path: "/blog/page:num/"
 paginator_maxnum: 3
 
 exclude:
-  - _algolia_api_key
-  - AGENTS.md
-  - CLAUDE.md
+- _algolia_api_key
+- AGENTS.md
+- CLAUDE.md
 include:
 - _pages
 
@@ -193,73 +211,73 @@ comments:
 
 # The public demos' internal galleries use the kitchen sink images.
 defaults:
-  # Every page gets the default layout unless it names another.
-  - scope:
-      path: ""
-    values:
-      layout: default
-      header_type: base
-  - scope:
-      path: ""
-      type: docs
-    values:
-      layout: docs-guide
-      header_type: hero
-      show_sidetoc: true
-      include_on_search: true
-      search_priority: 2
-      show_breadcrumb: true
-      breadcrumb_list:
-        - label: Docs
-          url: /docs
-  - scope:
-      path: ""
-      type: demo
-    values:
-      include_on_search: true
-      search_priority: 1
-      include_on_feed: false
-      show_bottomnavs: true
-      show_tags: true
-      show_categories: true
-      cloudtag_url: /demo/tags
-      cloudcategory_url: /demo/categories
-      show_breadcrumb: true
-      breadcrumb_list:
-        - label: Demos
-          url: /demo
-  - scope:
-      path: assets/img/kitchen-sink
-    values:
-      image_col: kitchen-sink
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: default
-      permalink: /blog/:year/:month/:day/:title.html
-      header_type: post
-      include_on_search: true
-      include_on_feed: true
-      show_date: true
-      show_related: true
-      related_label: <h2 class="fs-xl">Related posts</h2>
-      show_random: true
-      random_label: <h2 class="fs-xl">More posts</h2>
-      show_bottomnavs: true
-      show_sociallinks: true
-      show_comments: true
-      show_tags: true
-      show_categories: true
-      show_author: true
-      # "How to cite this post" after every post, and Google Scholar's meta tags.
-      citation:
-        type: post-weblog
-      google-scholar: true
-      show_breadcrumb: true
-      breadcrumb_list:
-        - label: Blog
-          url: /blog/
+# Every page gets the default layout unless it names another.
+- scope:
+    path: ""
+  values:
+    layout: default
+    header_type: base
+- scope:
+    path: ""
+    type: docs
+  values:
+    layout: docs-guide
+    header_type: hero
+    show_sidetoc: true
+    include_on_search: true
+    search_priority: 2
+    show_breadcrumb: true
+    breadcrumb_list:
+    - label: Docs
+      url: /docs
+- scope:
+    path: ""
+    type: demo
+  values:
+    include_on_search: true
+    search_priority: 1
+    include_on_feed: false
+    show_bottomnavs: true
+    show_tags: true
+    show_categories: true
+    cloudtag_url: /demo/tags
+    cloudcategory_url: /demo/categories
+    show_breadcrumb: true
+    breadcrumb_list:
+    - label: Demos
+      url: /demo
+- scope:
+    path: assets/img/kitchen-sink
+  values:
+    image_col: kitchen-sink
+- scope:
+    path: ""
+    type: posts
+  values:
+    layout: default
+    permalink: /blog/:year/:month/:day/:title.html
+    header_type: post
+    include_on_search: true
+    include_on_feed: true
+    show_date: true
+    show_related: true
+    related_label: <h2 class="fs-xl">Related posts</h2>
+    show_random: true
+    random_label: <h2 class="fs-xl">More posts</h2>
+    show_bottomnavs: true
+    show_sociallinks: true
+    show_comments: true
+    show_tags: true
+    show_categories: true
+    show_author: true
+    # "How to cite this post" after every post, and Google Scholar's meta tags.
+    citation:
+      type: post-weblog
+    google-scholar: true
+    show_breadcrumb: true
+    breadcrumb_list:
+    - label: Blog
+      url: /blog/
 
 # Dart Sass compiles the theme stylesheets, assets/css/main.css and the Giscus
 # themes. Compressed output drops the comments and halves the transfer size.
