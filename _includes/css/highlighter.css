@@ -12,6 +12,10 @@ Rouge palettes from chulapa's _sass/highlight directory.
 {%- unless supported_highlights contains alternate_highlight -%}
   {%- assign alternate_highlight = primary_highlight -%}
 {%- endunless -%}
+{%- if include.palette -%}
+  {%- assign primary_highlight = include.palette -%}
+  {%- assign alternate_highlight = include.palette -%}
+{%- endif -%}
 
 :root .highlight pre {
   color: #24292f;

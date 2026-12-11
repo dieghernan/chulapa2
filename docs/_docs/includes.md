@@ -44,6 +44,9 @@ shows one at a time, with a pause button. Both take:
 | `controls` | `false` | `true` adds previous and next buttons. |
 | `indicators` | `false` | `true` adds a button for each image. |
 
+The [gallery demos](../demo/12-image-galleries) show folders, external URLs
+and PhotoSwipe.
+
 ## Video and audio
 
 ```liquid
@@ -52,21 +55,27 @@ shows one at a time, with a pause button. Both take:
 {% include snippets/spotify.html id="51UMKmK4msZFxtUhOu06zs" type="track" title="Belief by John Mayer on Spotify" %}
 ```
 
-`snippets/video.html` embeds a responsive player that loads when it
-scrolls into view:
+`snippets/video.html` embeds a responsive player. YouTube shows a preview
+and loads the player on activation. Other iframe players load lazily.
 
 | Parameter | Effect |
 | --- | --- |
 | `provider` and `id` | `youtube`, `vimeo`, `dailymotion`, `google-drive` or `bilibili`, and the video's ID on it. |
 | `fileurl` | A video file to play instead, such as an `.mp4`. Takes precedence over `provider`. |
 | `name` | The video's title, for screen readers and structured data. |
-| `thumbnail_url`, `upload_date`, `description`, `duration` | [Structured data](seo-and-feeds#videos) for the video. |
+| `nolazy` | For YouTube, boolean `true` includes the iframe in the initial HTML. The browser can still defer it through `loading="lazy"`. |
+| `video_res` | YouTube preview resolution, such as `maxresdefault`. The default is `hqdefault`. An explicit `thumbnail_url` takes precedence. |
+| `thumbnail_url`, `upload_date`, `description`, `duration` | [Structured data](seo-and-feeds#videos) for the video. YouTube also uses `thumbnail_url` for the preview. |
 
-`snippets/youtube.html` takes the same parameters without `provider`.
+`snippets/youtube.html` takes `id`, `name`, `video_res` and the structured
+data parameters. It always loads the player on activation.
 
 `snippets/spotify.html` embeds a Spotify player. `id` is the item's ID,
 `type` is `track` (default), `album` or `playlist`, and `title` names the
 player.
+
+See the [video and audio demo](../demo/13-video-and-audio) for working
+YouTube and Spotify examples.
 
 ## Series navigation
 
@@ -77,6 +86,8 @@ player.
 Shows the [series](front-matter#series) a page belongs to: its position,
 previous and next links and a collapsible index. Put it where the panel
 should appear, usually at the start of the content.
+
+The [rich content series](../demo/11-mermaid-diagrams) starts with this panel.
 
 | Parameter | Default | Effect |
 | --- | --- | --- |

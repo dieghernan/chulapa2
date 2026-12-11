@@ -28,10 +28,13 @@ the repository on GitHub.
 
 ## Install as a remote theme
 
-1. Add the remote theme plugin to your `Gemfile`, in the `jekyll_plugins`
-   group:
+1. Add the remote theme plugin to the `jekyll_plugins` group in your
+   `Gemfile`. Add `bigdecimal` as a top-level dependency for Ruby 3.4
+   with Jekyll 4.4.1:
 
    ```ruby
+   gem "bigdecimal", "~> 4.1"
+
    group :jekyll_plugins do
      gem "jekyll-remote-theme"
      gem "jekyll-sitemap"

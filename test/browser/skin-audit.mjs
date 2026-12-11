@@ -21,17 +21,14 @@ export function recordedExceptions(skin) {
   };
 }
 
-// The header project link is a solid primary button, the previous and next
-// links share its interaction states, and the footer links use the colors of
-// the attribution link, so they inherit those recorded exceptions.
+// The header project link is a solid primary button. The footer links use
+// the colors of the attribution link, so they inherit its exceptions.
 export function componentExceptions(skin) {
   const recorded = recordedExceptions(skin);
   const inherited = {};
   for (const [key, ratio] of Object.entries(recorded)) {
     const [state, name, metric] = key.split("/");
     if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
-    // The previous and next links take the primary button colors except at rest.
-    if (name === "solid-primary" && state !== "normal") inherited[`${state}/post-nav-link/${metric}`] = ratio;
     // The blog pagination fills with the same colors on hover, focus, press
     // and on the current page.
     if (name === "solid-primary" && state !== "normal") {

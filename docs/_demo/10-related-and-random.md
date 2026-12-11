@@ -36,5 +36,6 @@ random_label: <h2 class="fs-xl">Shuffled at each build</h2>
 
 The labels take HTML, so choose the heading level that fits the page.
 
-<small>Header photo by [Alexis Magnone](https://unsplash.com/@alemagnone) on
-[Unsplash](https://unsplash.com/photos/qm3V6jOenV0).</small>
+See the [article footer settings]({{ '/docs/front-matter' | relative_url }}#article-footer).
+
+{% include photo-credit.html id="related-and-random" %}

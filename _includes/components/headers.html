@@ -39,7 +39,10 @@
         {%- if is_hero %}<hr class="mx-auto my-5">{% endif %}
         <p class="chulapa-subtitle p-summary {% if header_type == 'splash' %}fs-3xl{% elsif is_hero %}fs-2xl{% else %}fs-lg{% endif %}">{{ header_subtitle | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
         {%- endif %}
-        {%- if header_projects.size > 0 and is_hero %}
+        {%- if is_hero and page.chulapa_header_actions %}
+        {%- capture header_actions %}{% include {{ page.chulapa_header_actions }} %}{% endcapture %}
+{% include snippets/indent-markup.html html=header_actions prefix='        ' %}
+        {%- elsif header_projects.size > 0 and is_hero %}
         <div class="btn-group-vertical {% if header_type == 'splash' %}mt-12{% else %}mt-3{% endif %}" role="group">
           {%- for project in header_projects %}
           {%- if project.url and project.label %}

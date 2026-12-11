@@ -1,0 +1,17 @@
+{%- assign photo_credit = site.data.photo_credits[include.id] -%}
+<p class="photo-credit mt-5 fst-italic fs-xs fg-secondary">
+  {{ photo_credit.subject | default: 'Header photo' | escape }} by
+  {% for author in photo_credit.authors -%}
+    {%- unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless -%}
+    {%- if author.url -%}
+      <a class="fg-secondary" href="{{ author.url | escape }}">{{ author.name | escape }}</a>
+    {%- else -%}
+      {{ author.name | escape }}
+    {%- endif -%}
+  {%- endfor %} on
+  {% if photo_credit.source_url -%}
+    <a class="fg-secondary" href="{{ photo_credit.source_url | escape }}">{{ photo_credit.source | escape }}</a>
+  {%- else -%}
+    {{ photo_credit.source | escape }}
+  {%- endif %}.
+</p>

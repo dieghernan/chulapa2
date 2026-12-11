@@ -20,7 +20,8 @@ with `series` in each page's front matter.
 
 `mermaid: true` loads [Mermaid](https://mermaid.js.org/) for the page. Each
 code block marked `mermaid` becomes a diagram in the skin's colors, and
-redraws when the color mode changes.
+redraws when the color mode changes. See the
+[diagram guide]({{ '/docs/rich-content' | relative_url }}#diagrams).
 
 ```yaml
 ---
@@ -31,6 +32,7 @@ mermaid: true
 
 ## Flowchart
 
+{% capture flowchart_source %}
 ```mermaid
 flowchart LR
   accTitle: Publishing a post
@@ -40,9 +42,15 @@ flowchart LR
   C -->|Yes| D[Publish]
   C -->|No| A
 ```
+{% endcapture %}
+
+{{ flowchart_source | markdownify }}
+
+{% include demo-source.html code=flowchart_source label="View flowchart source" %}
 
 ## Sequence diagram
 
+{% capture sequence_source %}
 ```mermaid
 sequenceDiagram
   accTitle: Building the site
@@ -55,6 +63,11 @@ sequenceDiagram
   Actions->>Pages: Deploy the site
   Pages-->>You: The site is live
 ```
+{% endcapture %}
+
+{{ sequence_source | markdownify }}
+
+{% include demo-source.html code=sequence_source label="View sequence diagram source" %}
 
 Give each diagram an `accTitle` and an `accDescr`, so screen readers can
 describe it.

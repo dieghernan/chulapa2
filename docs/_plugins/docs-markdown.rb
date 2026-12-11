@@ -4,6 +4,9 @@
 # Jekyll converts it, so llms-full.txt can publish the text as written.
 # This plugin belongs to the documentation site, not to the theme.
 Jekyll::Hooks.register :site, :post_read do |site|
+  # Algolia extracts rendered sections. Its records do not need the raw copy.
+  next if defined?(Jekyll::Algolia::Site) && site.is_a?(Jekyll::Algolia::Site)
+
   docs = site.collections["docs"]
   next unless docs
 

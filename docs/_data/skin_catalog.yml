@@ -1,0 +1,346 @@
+pulse:
+  name: pulse
+  title: Pulse
+  subtitle: A trace of purple
+  author: Bootswatch
+  url: https://bootswatch.com/pulse/
+  date: '2026-10-20'
+  image: "/assets/img/skins/pulse.webp"
+litera:
+  name: litera
+  title: Litera
+  subtitle: The medium is the message
+  author: Bootswatch
+  url: https://bootswatch.com/litera/
+  date: '2026-10-20'
+  image: "/assets/img/skins/litera.webp"
+cerulean:
+  name: cerulean
+  title: Cerulean
+  subtitle: A calm blue sky
+  author: Bootswatch
+  url: https://bootswatch.com/cerulean/
+  date: '2026-10-20'
+  image: "/assets/img/skins/cerulean.webp"
+navi:
+  name: navi
+  title: Navi
+  subtitle: Finally we found each other
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-03-18'
+  image: "/assets/img/skins/navi.webp"
+yeti:
+  name: yeti
+  title: Yeti
+  subtitle: A friendly foundation
+  author: Bootswatch
+  url: https://bootswatch.com/yeti/
+  date: '2025-03-05'
+  image: "/assets/img/skins/yeti.webp"
+united:
+  name: united
+  title: United
+  subtitle: Ubuntu orange and unique font
+  author: Bootswatch
+  url: https://bootswatch.com/united/
+  date: '2025-03-04'
+  image: "/assets/img/skins/united.webp"
+butterfly-dim:
+  name: butterfly-dim
+  title: Butterfly Dim
+  subtitle: A dark Butterfly
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-03-03'
+  image: "/assets/img/skins/butterfly-dim.webp"
+butterfly-dark:
+  name: butterfly-dark
+  title: Butterfly Dark
+  subtitle: Night, night
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-03-02'
+  image: "/assets/img/skins/butterfly-dark.webp"
+butterfly:
+  name: butterfly
+  title: Butterfly
+  subtitle: As it should be
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-03-01'
+  image: "/assets/img/skins/butterfly.webp"
+listen:
+  name: listen
+  title: Listen
+  subtitle: A dark theme on spot
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-02-27'
+  image: "/assets/img/skins/listen.webp"
+slate:
+  name: slate
+  title: Slate
+  subtitle: Shades of gunmetal gray
+  author: Bootswatch
+  url: https://bootswatch.com/slate/
+  date: '2025-02-26'
+  image: "/assets/img/skins/slate.webp"
+solar:
+  name: solar
+  title: Solar
+  subtitle: A spin on Solarized
+  author: Bootswatch
+  url: https://bootswatch.com/solar/
+  date: '2025-02-25'
+  image: "/assets/img/skins/solar.webp"
+materia:
+  name: materia
+  title: Materia
+  subtitle: Material is the metaphor
+  author: Bootswatch
+  url: https://bootswatch.com/materia/
+  date: '2025-02-24'
+  image: "/assets/img/skins/materia.webp"
+flatly:
+  name: flatly
+  title: Flatly
+  subtitle: Flat and modern
+  author: Bootswatch
+  url: https://bootswatch.com/flatly/
+  date: '2025-02-23'
+  image: "/assets/img/skins/flatly.webp"
+darkly:
+  name: darkly
+  title: Darkly
+  subtitle: Flatly in night mode
+  author: Bootswatch
+  url: https://bootswatch.com/darkly/
+  date: '2025-02-22'
+  image: "/assets/img/skins/darkly.webp"
+media:
+  name: media
+  title: Media
+  subtitle: Read, write, learn, share
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-02-21'
+  image: "/assets/img/skins/media.webp"
+cyborg:
+  name: cyborg
+  title: Cyborg
+  subtitle: Jet black and electric blue
+  author: Bootswatch
+  url: https://bootswatch.com/cyborg/
+  date: '2025-02-21'
+  image: "/assets/img/skins/cyborg.webp"
+skeeblu:
+  name: skeeblu
+  title: Skeeblu
+  subtitle: A big, blue sky and no clouds in sight
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/skeeblu/
+  date: '2025-02-20'
+  image: "/assets/img/skins/skeeblu.webp"
+focal:
+  name: focal
+  title: Focal
+  subtitle: Stay focus
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2025-02-20'
+  image: "/assets/img/skins/focal.webp"
+mickie:
+  name: mickie
+  title: Mickie
+  subtitle: Like a precocious child that doesn't go away
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/mickie/
+  date: '2025-02-16'
+  image: "/assets/img/skins/mickie.webp"
+electro:
+  name: electro
+  title: Electro
+  subtitle: The intense, saturated blue theme with rounded buttons
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/electro/
+  date: '2025-02-14'
+  image: "/assets/img/skins/electro.webp"
+minco:
+  name: minco
+  title: Minco
+  subtitle: Unique and stylish with a readable font
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/minco/
+  date: '2025-02-11'
+  image: "/assets/img/skins/minco.webp"
+monotone:
+  name: monotone
+  title: Monotone
+  subtitle: Resigned to the monotony of one color
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/monotone/
+  date: '2025-02-10'
+  image: "/assets/img/skins/monotone.webp"
+gitdev-dark:
+  name: gitdev-dark
+  title: GitDev Dark
+  subtitle: I develop better in the shadows
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2022-03-20'
+  image: "/assets/img/skins/gitdev-dark.webp"
+gitdev:
+  name: gitdev
+  title: GitDev
+  subtitle: Happy Coding
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2022-03-20'
+  image: "/assets/img/skins/gitdev.webp"
+universal:
+  name: universal
+  title: Universal
+  subtitle: Clean & Stylish
+  author: Bootstrapious
+  date: '2022-03-07'
+  image: "/assets/img/skins/universal.webp"
+  adapter: dieghernan
+  adapter_url: https://github.com/dieghernan/
+  url: https://ondrejsvestka.cz/
+academia:
+  name: academia
+  title: Academia
+  subtitle: It purifies, it fixes, and it dignifies
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2021-03-20'
+  image: "/assets/img/skins/academia.webp"
+towards:
+  name: towards
+  title: Towards
+  subtitle: Data Science is great
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2021-02-14'
+  image: "/assets/img/skins/towards.webp"
+pear:
+  name: pear
+  title: Pear
+  subtitle: A juicy and fresh skin on nice greens
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2020-07-22'
+  image: "/assets/img/skins/pear.webp"
+twitter-lights-out:
+  name: twitter-lights-out
+  title: Twitter Lights Out
+  subtitle: Lights off, dream on
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2020-04-20'
+  image: "/assets/img/skins/twitter-lights-out.webp"
+twitter-dim:
+  name: twitter-dim
+  title: Twitter Dim
+  subtitle: A skin for night owls
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2020-03-20'
+  image: "/assets/img/skins/twitter-dim.webp"
+wandoo:
+  name: wandoo
+  title: Wandoo
+  subtitle: A pleasant theme with red primary color
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/wandoo/
+  date: '2020-03-07'
+  image: "/assets/img/skins/wandoo.webp"
+preptor:
+  name: preptor
+  title: Preptor
+  subtitle: A bright, hot pink theme in good taste.
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/preptor/
+  date: '2020-03-07'
+  image: "/assets/img/skins/preptor.webp"
+lymcha:
+  name: lymcha
+  title: Lymcha
+  subtitle: Like a sunny summer day in Northern Italy
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/lymcha/
+  date: '2020-03-07'
+  image: "/assets/img/skins/lymcha.webp"
+graymor:
+  name: graymor
+  title: Graymor
+  subtitle: Square corners with shades of gray and sea green
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/graymor/
+  date: '2020-03-07'
+  image: "/assets/img/skins/graymor.webp"
+twitter:
+  name: twitter
+  title: Twitter
+  subtitle: Fly high with a light skin
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2020-02-14'
+  image: "/assets/img/skins/twitter.webp"
+chulapa:
+  name: chulapa
+  title: <span class="chulapa">Chulapa</span>
+  subtitle: Get lost in Madrid
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2019-05-15'
+  image: "/assets/img/skins/chulapa.webp"
+sunset:
+  name: sunset
+  title: Sunset
+  subtitle: Hungover on the beach at sunrise
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/sunset/
+  date: '2019-03-07'
+  image: "/assets/img/skins/sunset.webp"
+minty:
+  name: minty
+  title: Minty
+  subtitle: A fresh feel
+  author: Bootswatch
+  url: https://bootswatch.com/minty/
+  date: '2015-03-05'
+  image: "/assets/img/skins/minty.webp"
+lux:
+  name: lux
+  title: LUX
+  subtitle: A touch of class
+  author: Bootswatch
+  url: https://bootswatch.com/lux/
+  date: '2015-03-05'
+  image: "/assets/img/skins/lux.webp"
+journal:
+  name: journal
+  title: Journal
+  subtitle: Crisp like a new sheet of paper
+  author: Bootswatch
+  url: https://bootswatch.com/journal/
+  date: '2015-03-05'
+  image: "/assets/img/skins/journal.webp"
+hootstrap:
+  name: hootstrap
+  title: Hootstrap
+  subtitle: It’s a hootin, hollarin ho-down y’all!
+  author: Themes.guide
+  url: https://bootstrap.themes.guide/hootstrap/
+  date: '2015-03-04'
+  image: "/assets/img/skins/hootstrap.webp"
+deeply:
+  name: deeply
+  title: Deeply
+  subtitle: A dark background theme with bold contrasting colors
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/deeply/
+  date: '2015-03-04'
+  image: "/assets/img/skins/deeply.webp"

@@ -39,5 +39,6 @@ random_label: <h2 class="fs-xl">More demos</h2>
 order shuffled at each build. Related documents share tags with the page:
 this one shares `layout-default` and `header-post` with other demos.
 
-<small>Header photo by [Alinson Torres](https://unsplash.com/@alinsontf) on
-[Unsplash](https://unsplash.com/photos/KCpE1EGGj6g).</small>
+See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
+
+{% include photo-credit.html id="post-header" %}

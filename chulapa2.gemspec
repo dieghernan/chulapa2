@@ -18,4 +18,5 @@ Gem::Specification.new do |spec|
   end
 
   spec.add_runtime_dependency "jekyll", "~> 4.3"
+  spec.add_runtime_dependency "bigdecimal", "~> 4.1"
 end

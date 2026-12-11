@@ -11,6 +11,7 @@ social_image_height: 630
 social_image_type: image/jpeg
 header_type: hero
 excerpt: Latest news
+include_on_search: false
 ---
 <div class="h-feed d-contents">
 {% include snippets/microformats-url.html %}
@@ -70,3 +71,11 @@ excerpt: Latest news
   </ul>
 </nav>
 {%- endif %}
+
+<div class="container pb-5 flex-fill">
+  <div class="row">
+    <div class="col-12 md:col-8 md:offset-2">
+      {% include photo-credit.html id="madrid-motorway" %}
+    </div>
+  </div>
+</div>

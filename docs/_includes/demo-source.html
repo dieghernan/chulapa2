@@ -1,0 +1,8 @@
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">{{ include.label | default: 'View source' | escape }}</summary>
+
+````markdown
+{{ include.code | strip }}
+````
+
+</details>

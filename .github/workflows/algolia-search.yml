@@ -1,14 +1,21 @@
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 name: algolia-search
 permissions:
   contents: read
+concurrency:
+  group: chulapa2-algolia-index
+  cancel-in-progress: false
 jobs:
   algolia-search:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      JEKYLL_ENV: production
     steps:
       - uses: actions/checkout@v7
       - name: Algolia Jekyll Action

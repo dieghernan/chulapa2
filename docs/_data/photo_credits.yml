@@ -1,0 +1,109 @@
+madrid-motorway:
+  source: Pexels
+  source_url: https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/
+  authors:
+    - name: Alejandro De Roa
+
+demos-header:
+  source: Pexels
+  source_url: https://www.pexels.com/photo/39529819/
+  authors:
+    - name: Irbaf photo
+      url: https://www.pexels.com/@irbaf-photo-26041271/
+
+page-with-image:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/De2f0Yqe78E
+  authors:
+    - name: Hameen Reynolds
+      url: https://unsplash.com/@hameen
+
+post-header:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/KCpE1EGGj6g
+  authors:
+    - name: Alinson Torres
+      url: https://unsplash.com/@alinsontf
+
+landing-page:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/_NLjXi1TvWU
+  authors:
+    - name: Pau Miquel Roura
+      url: https://unsplash.com/@paumiquelroura
+
+guest-author:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/JtvlCing_GU
+  authors:
+    - name: Pelayo Arbués
+      url: https://unsplash.com/@pelayoarbues
+
+minimal-layout:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/bMsvKf0UhFk
+  authors:
+    - name: Ignacio Valenzuela
+      url: https://unsplash.com/@vaalenzuelaf
+
+related-and-random:
+  source: Unsplash
+  source_url: https://unsplash.com/photos/qm3V6jOenV0
+  authors:
+    - name: Alexis Magnone
+      url: https://unsplash.com/@alemagnone
+
+components-street:
+  subject: Street photo
+  source: Unsplash
+  source_url: https://unsplash.com/photos/uBy-FkvMP8c
+  authors:
+    - name: "@katerinatomislav"
+      url: https://unsplash.com/@katerinatomislav
+
+components-masonry:
+  subject: Gallery photos
+  source: Unsplash via Lorem Picsum
+  authors:
+    - name: Alexey Topolyanskiy
+      url: https://unsplash.com/photos/-oWyJoSqBRM
+    - name: Philippe Wuyts
+      url: https://unsplash.com/photos/_h7aBovKia4
+    - name: Andrew Ridley
+      url: https://unsplash.com/photos/Kt5hRENuotI
+    - name: Patrick Fore
+      url: https://unsplash.com/photos/V6s1cmE39XM
+    - name: Wolfgang Lutz
+      url: https://unsplash.com/photos/yOujaSETXlo
+    - name: Andrew Coelho
+      url: https://unsplash.com/photos/VB-w_3dnyvI
+    - name: Josh Felise
+      url: https://unsplash.com/photos/mblYxasm0nk
+    - name: Thom
+      url: https://unsplash.com/photos/Zdcq3iKly6g
+    - name: Abigail Keenan
+      url: https://unsplash.com/photos/8jqna7aA-vs
+
+madrid-gallery:
+  subject: Gallery photos
+  source: Unsplash
+  authors:
+    - name: Eleazar Glez
+      url: https://unsplash.com/photos/pmaJyVpgKko
+    - name: wilson montoya
+      url: https://unsplash.com/photos/cOMdSEnUDUE
+    - name: Robert Katzki
+      url: https://unsplash.com/photos/W__NdkpmyJY
+    - name: Victor Rosario
+      url: https://unsplash.com/photos/-rPlDAh7cA0
+    - name: sara russo
+      url: https://unsplash.com/photos/2Ha3DYObY2M
+    - name: inma santiago
+      url: https://unsplash.com/photos/OKJ0tTBF4Bw
+
+introducing-chulapa2:
+  source: Unsplash
+  source_url: https://unsplash.com/es/fotos/cartel-del-tio-pepe-en-madrid-2NEQNkMsz04
+  authors:
+    - name: Davit Margaryan
+      url: https://unsplash.com/@davitmarg

@@ -12,13 +12,7 @@ social_image_width: 1200
 social_image_height: 630
 social_image_type: image/jpeg
 include_on_search: true
-project_links:
-  - url: https://github.com/dieghernan/chulapa2
-    icon: bi bi-github
-    label: View source
-  - url: /skins
-    icon: bi bi-palette
-    label: Browse the skins
+chulapa_header_actions: home-actions.html
 ---
 
 **Prototype.** <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
@@ -51,11 +45,7 @@ project_links:
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
-  <div class="d-flex flex-wrap justify-content-center gap-3">
-    <a class="btn-solid theme-primary btn-lg" href="{{ "/docs/create-a-site" | relative_url }}">Create a site</a>
-    <a class="btn-outline theme-primary btn-lg" href="{{ "/docs" | relative_url }}">Read the docs</a>
-  </div>
   <p class="fs-sm fg-secondary mt-5">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>? <a href="{{ "/docs/migrating-from-chulapa" | relative_url }}">Migrate your site</a>.</p>
 </section>
 
-<p class="text-center fs-sm fg-secondary mt-10">Header photo by <a href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Alejandro De Roa</a> on Pexels.</p>
+{% include photo-credit.html id="madrid-motorway" %}

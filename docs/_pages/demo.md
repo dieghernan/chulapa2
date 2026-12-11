@@ -18,15 +18,17 @@ index_items: 100
 include_on_search: true
 ---
 
-Each demo shows one layout or feature and the front matter that produces
-it. Browse them [by year]({{ '/demo/archive' | relative_url }}), [by tag]({{ '/demo/tags' | relative_url }}) or
-[by category]({{ '/demo/categories' | relative_url }}). For the components, see:
+Each demo shows a layout or feature, with the settings or code that
+produces it. Find the guides and reference in the
+[documentation]({{ '/docs' | relative_url }}), or browse the demos
+[by year]({{ '/demo/archive' | relative_url }}),
+[by tag]({{ '/demo/tags' | relative_url }}) or
+[by category]({{ '/demo/categories' | relative_url }}).
 
 - [Components]({{ '/sink' | relative_url }}): Markdown elements, callouts, tables, media,
   galleries and a map, rendered by the theme.
-- [Bootstrap 6 kitchen sink]({{ '/bootstrap6' | relative_url }}): Bootstrap's own components in the
-  current skin.
+- [Bootstrap 6 showcase]({{ '/skins/demo' | relative_url }}): Compare Bootstrap's own components
+  in the current site skin, with Bootstrap defaults or with a bundled skin.
 - [Search]({{ '/search' | relative_url }}): the site search, with MiniSearch.
 
-<small>Header photo by [Irbaf photo](https://www.pexels.com/@irbaf-photo-26041271/)
-on [Pexels](https://www.pexels.com/photo/39529819/).</small>
+{% include photo-credit.html id="demos-header" %}

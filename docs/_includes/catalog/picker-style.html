@@ -3,7 +3,14 @@
   and the highlighting palettes, clear of it when a link jumps to them.
 {%- endcomment %}
 <style>
+  #skin-palette {
+    inline-size: auto;
+    min-inline-size: 0;
+  }
   .catalog-picker ~ :is(h2, h3) {
+    scroll-margin-block-start: 6rem;
+  }
+  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
 </style>

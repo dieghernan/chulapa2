@@ -61,5 +61,6 @@ A link `url` without `:` or `/`, such as `octocat@example.com`, becomes an
 email link. The [next demo]({{ '/demo/07-guest-author-without-avatar' | relative_url }}) shows a card
 with only a name and links.
 
-<small>Header photo by [Pelayo Arbués](https://unsplash.com/@pelayoarbues) on
-[Unsplash](https://unsplash.com/photos/JtvlCing_GU).</small>
+See the [author settings]({{ '/docs/front-matter' | relative_url }}#article-header).
+
+{% include photo-credit.html id="guest-author" %}

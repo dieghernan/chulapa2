@@ -25,27 +25,32 @@ test("links to the previous and next posts", async ({ page }) => {
     .toBeVisible();
 });
 
-test("highlights previous and next with the exact primary on hover, as Chulapa did", async ({ page }) => {
+test("accents only the titles and chevrons of the previous and next links", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("test/skins/sunset/test/posts/opening-hours/");
   const nav = page.getByRole("navigation", { name: "Adjacent pages" });
   const [previous, next] = [nav.getByRole("link").first(), nav.getByRole("link").last()];
-  const primary = await page.evaluate(() => {
+  const accent = await page.evaluate(() => {
     const probe = document.createElement("span");
-    probe.className = "theme-primary";
-    probe.style.backgroundColor = "var(--bs-theme-bg)";
+    probe.style.color = "var(--bs-link-hover-color)";
     document.body.append(probe);
-    const color = getComputedStyle(probe).backgroundColor;
+    const color = getComputedStyle(probe).color;
     probe.remove();
     return color;
   });
   for (const link of [previous, next]) {
     await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await link.hover();
-    await expect(link).toHaveCSS("background-color", primary);
-    // Pressing keeps the same primary, without Bootstrap's darker shade.
+    // Hover the blank portion of the link to check that the hit area stays wide.
+    const width = await link.evaluate((element) => element.clientWidth);
+    const emptyEdge = link === previous ? width - 8 : 8;
+    await link.hover({ position: { x: emptyEdge, y: 8 } });
+    await expect(link.locator(".text-truncate")).toHaveCSS("color", accent);
+    await expect(link.locator(".bi")).toHaveCSS("color", accent);
+    await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(link).toHaveCSS("border-top-color", "rgba(0, 0, 0, 0)");
     await page.mouse.down();
-    await expect(link).toHaveCSS("background-color", primary);
+    await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(link).toHaveCSS("color", accent);
     // Release away from the link so the press does not follow it.
     await page.mouse.move(0, 0);
     await page.mouse.up();
@@ -54,9 +59,14 @@ test("highlights previous and next with the exact primary on hover, as Chulapa d
   await expect(previous).toHaveCSS("border-top-right-radius", "0px");
   await expect(next).toHaveCSS("border-top-left-radius", "0px");
   expect(Number.parseFloat(await previous.evaluate((link) => getComputedStyle(link).borderTopLeftRadius))).toBeGreaterThan(0);
+
+  await page.keyboard.press("Tab");
+  await next.focus();
+  await expect(next).toHaveCSS("outline-style", "solid");
+  expect(Number.parseFloat(await next.evaluate((link) => getComputedStyle(link).outlineWidth))).toBeGreaterThan(0);
 });
 
-test("keeps Deeply's primary links and GitDev Dark's white highlight", async ({ page }) => {
+test("keeps Deeply's primary links and uses GitDev Dark's link accent on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const link = () => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first();
   const token = (name) => page.evaluate((property) => {
@@ -73,8 +83,8 @@ test("keeps Deeply's primary links and GitDev Dark's white highlight", async ({ 
 
   await page.goto("test/skins/gitdev-dark/test/posts/opening-hours/");
   await link().hover();
-  await expect(link()).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(link()).toHaveCSS("color", await token("--bs-primary-base"));
+  await expect(link()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(link()).toHaveCSS("color", await token("--bs-link-hover-color"));
 });
 
 test("links categories and tags to their cloud sections as Chulapa did", async ({ page }) => {

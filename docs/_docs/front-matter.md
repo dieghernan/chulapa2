@@ -28,6 +28,10 @@ in `_config.yml`. Sharing and search engine keys are in
 Give every page a layout with a front matter default, as
 [Install the theme](install) shows.
 
+Compare the [default page](../demo/01-plain-page),
+[landing page](../demo/05-landing-page) and
+[minimal layout](../demo/08-minimal-layout) demos.
+
 ### Listing layouts
 
 `archive`, `indexcategory`, `cloudtag` and `cloudcategory` list the
@@ -57,7 +61,9 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
-The [demos](../demo) show each header type and layout.
+See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-header),
+[hero with project links](../demo/04-hero-project) and
+[centered image](../demo/09-image-header) demos.
 
 ## Article header
 
@@ -81,6 +87,9 @@ The [demos](../demo) show each header type and layout.
 | `location` | Place shown under the name. |
 | `x_handle` | Account on X for the X Card, with or without `@`. |
 | `links` | List of profile links, each with `url`, `label` and an optional `icon`. A `url` without `:` or `/` becomes a `mailto:` link. |
+
+Compare the [guest author card](../demo/06-guest-author) and the
+[card with only a name and links](../demo/07-guest-author-without-avatar).
 
 ## Tables of contents
 
@@ -128,6 +137,9 @@ data with or without the panel.
 A related document shares tags with the page. Each shared tag scores one
 point and the same collection one more. Documents need 3 points.
 
+The [related and random posts demo](../demo/10-related-and-random) shows both
+carousels and their front matter.
+
 ## Citation
 
 | Key | Effect |
@@ -160,6 +172,9 @@ citation text stays in English, with the title marked in that language. Google S
 reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 `isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
 `collection-title`, `page-first` and `page-last`.
+
+The [citation demo](../demo/14-citation) shows the rendered citation and
+BibTeX entry.
 
 ## Math and diagrams
 

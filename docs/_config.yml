@@ -7,8 +7,10 @@ ignore_theme_config: true
 title: chulapa2
 description: A Jekyll theme built on Bootstrap 6.
 lang: en
+social_locale: en_US
 url: "https://dieghernan.github.io"
 baseurl: "/chulapa2"
+x_handle: dhernangomez
 
 author:
   name: dieghernan
@@ -31,6 +33,7 @@ google_fonts:
 
 chulapa-skin:
   highlight: theme
+  autothemer: false
   use-dual-mode: true
   vars:
     font-mono: "Fira Code, ui-monospace, monospace"
@@ -46,8 +49,17 @@ navbar:
       url: /skins
     - title: Demos
       url: /demo
+    - title: Source code
+      url: 'https://github.com/dieghernan/chulapa2'
 footer:
   copyright: '&copy; 2026 dieghernan'
+  links:
+  - label: GitHub
+    icon: bi bi-github
+    url: https://github.com/dieghernan/
+  - label: Blog
+    icon: bi bi-journal-text
+    url: https://dieghernan.github.io/
 
 # Optional Font Awesome for configured icons. A hosted Kit takes precedence.
 # fa_kit_code: "YOURKITCODE"
@@ -56,43 +68,41 @@ footer:
 # The site search, with a dialog from the navbar and the page in _pages/search.md.
 # A.4. Search engines
 search:
-  provider: minisearch
-  maxwords: 600
+  provider: algolia
   algolia_logo: true
 
 algolia:
   application_id: KOIKA5PDQO
   index_name: chulapa2
-  nodes_to_index: 'p,h2,h3,h4,li'
+  nodes_to_index: 'p,h2,h3,h4,li,tbody tr'
   search_only_api_key: 7f1fe42bef3f03458cb3a911ebc7e0ac
+  # Match the local search exclusions for the documentation site.
   files_to_exclude:
-  - _layouts/*.html
-  - _includes/*.html
-  - _pages/404.html
-  - _pages/search.md
-  - blog/*.html
-  - index.html
-  - index.md
-  - assets/**
+    - '_pages/skin-preview.md'
+    - '_pages/search.md'
+    - 'assets/subscribe.html'
+    - 'blog/index.html'
   extensions_to_index:
   - html
   - md
+  - markdown
   settings:
     attributeForDistinct: url
     distinct: true
-    removeWordsIfNoResults: allOptional
+    removeWordsIfNoResults: none
     searchableAttributes:
       - title
       - headings
-      - unordered(content)
       - unordered(subtitle)
+      - unordered(content)
       - unordered(categories)
       - unordered(collection)
       - unordered(tags)
     customRanking:
-      - desc(title)
-      - desc(content)
-      - desc(subtitle)
+      # For ties, prefer guides and demos, then use the section's position.
+      - desc(search_priority)
+      - desc(custom_ranking.heading)
+      - asc(custom_ranking.position)
     ignorePlurals:
     - en
     removeStopWords:
@@ -135,20 +145,16 @@ series:
     label: Explanation
     part_label: Page
     index_label: All explanation pages
-  skin-previews:
-    label: Skin previews
+  appearance-previews:
+    label: Appearance previews
     part_label: Preview
-    index_label: Browse all skin previews
+    index_label: All appearance previews
 
-# The documentation, listed at /docs, the skin catalog, one page per
-# bundled skin listed at /skins, and the layout and feature demos at /demo.
+# Documentation at /docs and layout and feature demos at /demo.
 collections:
   docs:
     output: true
     permalink: /docs/:name
-  skins:
-    output: true
-    permalink: /skins/:name
   demo:
     output: true
     permalink: /demo/:name
@@ -191,30 +197,17 @@ defaults:
       header_type: hero
       show_sidetoc: true
       include_on_search: true
+      search_priority: 2
       show_breadcrumb: true
       breadcrumb_list:
         - label: Docs
           url: /docs
   - scope:
       path: ""
-      type: skins
-    values:
-      header_type: hero
-      show_date: true
-      show_sociallinks: true
-      show_sidetoc: true
-      mermaid: true
-      show_breadcrumb: true
-      include_on_search: false
-      include_on_feed: false
-      breadcrumb_list:
-        - label: Skins
-          url: /skins
-  - scope:
-      path: ""
       type: demo
     values:
       include_on_search: true
+      search_priority: 1
       include_on_feed: false
       show_bottomnavs: true
       show_tags: true

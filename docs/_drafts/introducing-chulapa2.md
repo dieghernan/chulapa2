@@ -164,5 +164,4 @@ Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issu
 and tell me what you think in the
 [issues](https://github.com/dieghernan/chulapa2/issues).
 
-<small>Header photo by [Davit Margaryan](https://unsplash.com/@davitmarg) on
-[Unsplash](https://unsplash.com/es/fotos/cartel-del-tio-pepe-en-madrid-2NEQnkMsz04).</small>
+{% include photo-credit.html id="introducing-chulapa2" %}
