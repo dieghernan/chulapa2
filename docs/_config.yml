@@ -53,13 +53,23 @@ navbar:
       url: 'https://github.com/dieghernan/chulapa2'
 footer:
   copyright: '&copy; 2026 dieghernan'
+footer:
   links:
-  - label: GitHub
-    icon: bi bi-github
-    url: https://github.com/dieghernan/
   - label: Blog
-    icon: bi bi-journal-text
-    url: https://dieghernan.github.io/
+    url:   https://dieghernan.github.io/
+    icon:  bi bi-journal-text
+  - label: GitHub
+    icon:  bi bi-github
+    url:   https://github.com/dieghernan/
+  - url:   https://x.com/dhernangomez
+    icon:  bi bi-twitter-x
+    label: Twitter/X
+  - url:   https://fosstodon.org/@dhernangomez
+    icon:  bi bi-mastodon
+    label: Mastodon
+  - url:   https://bsky.app/profile/dieghernan.bsky.social
+    icon:  bi bi-bluesky
+    label: Bluesky
 
 # Optional Font Awesome for configured icons. A hosted Kit takes precedence.
 # fa_kit_code: "YOURKITCODE"
