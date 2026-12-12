@@ -72,6 +72,13 @@ Record:
 - Build and deployment workflows, including post-build checks.
 - Configuration keys, front matter defaults, and site-owned layouts, includes,
   Sass, CSS, and JavaScript.
+
+Inventory scripts and workflows that read generated HTML. For example, a
+Webmention extractor may use the skip target or footer in a copied
+`minimal` layout to decide which links to send. Record the selected pages
+and eligible targets, then compare them after the migration. If deliveries
+are keyed by an HTML digest, check whether markup changes will trigger
+resends on deployment.
 - Icon libraries, integrations (search, comments, analytics), and custom
   structured data.
 
@@ -103,6 +110,11 @@ values, and the representative pages.
 
 Site tests often read `_site`. Point them at the temporary destination, or
 they test a stale build.
+
+On Windows, if ESLint reports line-ending errors on unchanged files, use
+`git ls-files --eol` to compare index and working-tree line endings. Rerun
+the baseline in a temporary LF checkout before attributing failures to the
+migration. Keep the project's lint rules.
 
 Older Chulapa sites may not build on a current Ruby. Make the smallest change
 that lets the baseline build, such as declaring a standard library gem like
@@ -143,7 +155,10 @@ and ask before replacing or dropping it.
   dependencies the target revision requires. Avoid broad updates.
 - **Configuration and front matter:** apply required replacements in
   `_config.yml`, front matter defaults, documents, and data files. Avoid
-  duplicate or conflicting values.
+  duplicate or conflicting values. If the site is adopting the current keys
+  throughout, search all site-owned Liquid consumers for renamed keys after
+  editing YAML. Check custom metadata includes for reads such as
+  `site.locale` and `site.og_image`.
 - **Copied templates:** replace an unmodified copy of Chulapa's blog index or
   404 template with the chulapa2 template named in the migration guide, and
   keep the site's front matter. Adapt a customized copy with the guide's
@@ -181,6 +196,10 @@ difference as expected, authorized, pre-existing, a migration regression,
 or unresolved. Fix migration regressions before you
 report the migration as verified.
 
+For custom structured data, parse each JSON-LD script on representative
+pages and compare entity values and `@id`s. Include standalone entities
+and entities inside `@graph` across multiple script blocks on the same page.
+
 When browser tools are available, serve the site with its `baseurl` and
 check the representative pages at mobile and desktop widths, in light and
 dark mode. Stylesheets and scripts use absolute URLs, so build this copy with
@@ -197,6 +216,11 @@ regression. Check:
   suggestion.
 - Icons, fonts, images, keyboard focus, and accessible names.
 - Integrations, custom JavaScript, console errors, and failed requests.
+- Interactive tools and iframe demos on the generated Jekyll site, alongside
+  the site's fixture tests. On narrow portrait screens, check that each
+  embed fills its column, keeps its intended ratio, and supports fullscreen
+  where offered. On short landscape screens, open a full-height tool's
+  controls and check that they remain usable.
 
 If browser tools are not available, report these checks as unverified.
 

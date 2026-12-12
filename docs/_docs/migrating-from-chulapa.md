@@ -563,7 +563,7 @@ Common changes in <span class="chulapa">chulapa</span> content:
 | `.text-white` on a button | Remove it. `.btn-solid` with a theme class sets the text color. |
 | `.float-md-right` | `.md:float-end` |
 | `.no-gutters` | `.g-0` |
-| `.embed-responsive .embed-responsive-16by9` | `.ratio .ratio-16x9` |
+| `.embed-responsive .embed-responsive-16by9` wrapper and `.embed-responsive-item` iframe | `d-block w-100 ratio-16x9` on the iframe |
 | `.rounded-sm`, `.rounded`, `.rounded-lg` | `.rounded-2`, `.rounded-3`, `.rounded-4`. Bootstrap 6's plain `.rounded` is 0.5rem. |
 
 Spacing utilities also changed scale. Map Bootstrap 4 steps to Bootstrap 6
@@ -576,6 +576,24 @@ steps of the same size:
 | `*-3` | 1rem | `*-5` |
 | `*-4` | 1.5rem | `*-7` |
 | `*-5` | 3rem | `*-12` |
+
+### Responsive iframes
+
+Remove the old responsive wrapper and put the width and aspect ratio on
+the iframe itself. Use `ratio-4x3` for a 4:3 embed such as a map. Keep
+`allowfullscreen` if the embedded page offers a fullscreen control.
+
+{% raw %}
+```html
+<iframe class="d-block w-100 ratio-4x3"
+        src="{{ '/demo/map/' | relative_url }}"
+        title="Interactive map" loading="lazy" allowfullscreen></iframe>
+```
+{% endraw %}
+
+Preview the built page at a narrow width with your site's base path. Check
+that the iframe fills its column, keeps its aspect ratio, and allows
+fullscreen if the embed supports it. See [Bootstrap's aspect ratio utilities](https://getbootstrap.com/docs/6.0/utilities/aspect-ratio/).
 
 ### Blog index and 404 pages
 
