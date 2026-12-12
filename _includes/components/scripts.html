@@ -20,7 +20,7 @@
     {%- if search_provider != '' or content contains 'data-chulapa-search="' %}
     <script type="module" src="{{ '/assets/js/chulapa_search.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains '<pre' %}
+    {%- if content contains '<pre' or content contains 'data-chulapa-copy="' %}
     <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}" data-chulapa-clipboard
             data-label="{{ ui.copy_code.button | default: ui_en.copy_code.button | escape }}"
             data-copied="{{ ui.copy_code.copied | default: ui_en.copy_code.copied | escape }}"

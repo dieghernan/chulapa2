@@ -24,7 +24,7 @@
                 data-adapter="{{ skin.adapter | escape }}" data-adapter-url="{{ skin.adapter_url | escape }}"{% endif %}>{{ slug | escape }}</option>
         {%- endfor %}
       </select>
-      <a id="alternative-skin-preview" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="{{ alternative_url | relative_url | escape }}">
+      <a id="alternative-skin-preview" data-skin-preview-link class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="{{ alternative_url | relative_url | escape }}">
         {{ alternative_label }} <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
       </a>
     </div>
@@ -37,6 +37,12 @@
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span>{% if include.show_details %}
   <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span>{% endif %}</code></pre></div></div>
 </div>
+
+{%- if include.variables %}
+<p><a data-skin-preview-link href="{{ '/sink' | relative_url }}">See this skin on Components</a></p>
+{%- else %}
+<p><a data-skin-preview-link href="{{ '/variables' | relative_url }}">Inspect this skin's variables</a></p>
+{%- endif %}
 
 {% include catalog/picker-style.html %}
 <script type="module" src="{{ '/assets/js/skin-preview.js' | absolute_url }}"></script>

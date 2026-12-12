@@ -5,7 +5,7 @@ series:
   - id: reference
     order: 6
   - id: appearance-previews
-    order: 3
+    order: 4
 ---
 
 {%- capture highlight_catalog -%}{%- include highlight/catalog.html -%}{%- endcapture -%}
