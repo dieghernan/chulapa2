@@ -1008,8 +1008,8 @@ Common changes in <span class="chulapa">chulapa</span> content:</p>
       <td><code class="language-plaintext highlighter-rouge">.g-0</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">.embed-responsive .embed-responsive-16by9</code></td>
-      <td><code class="language-plaintext highlighter-rouge">.ratio .ratio-16x9</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.embed-responsive .embed-responsive-16by9</code> wrapper and <code class="language-plaintext highlighter-rouge">.embed-responsive-item</code> iframe</td>
+      <td><code class="language-plaintext highlighter-rouge">d-block w-100 ratio-16x9</code> on the iframe</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">.rounded-sm</code>, <code class="language-plaintext highlighter-rouge">.rounded</code>, <code class="language-plaintext highlighter-rouge">.rounded-lg</code></td>
@@ -1057,6 +1057,23 @@ steps of the same size:</p>
     </tr>
   </tbody>
 </table></div>
+
+<h3 id="responsive-iframes" aria-label="Responsive iframes">Responsive iframes<a href="#responsive-iframes" class="chulapa-heading-anchor" title="Permalink to Responsive iframes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Responsive iframes</span></a></h3>
+
+<p>Remove the old responsive wrapper and put the width and aspect ratio on
+the iframe itself. Use <code class="language-plaintext highlighter-rouge">ratio-4x3</code> for a 4:3 embed such as a map. Keep
+<code class="language-plaintext highlighter-rouge">allowfullscreen</code> if the embedded page offers a fullscreen control.</p>
+
+<p>{% raw %}</p>
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;iframe</span> <span class="na">class=</span><span class="s">"d-block w-100 ratio-4x3"</span>
+        <span class="na">src=</span><span class="s">"{{ '/demo/map/' | relative_url }}"</span>
+        <span class="na">title=</span><span class="s">"Interactive map"</span> <span class="na">loading=</span><span class="s">"lazy"</span> <span class="na">allowfullscreen</span><span class="nt">&gt;&lt;/iframe&gt;</span>
+</code></pre></div></div>
+<p>{% endraw %}</p>
+
+<p>Preview the built page at a narrow width with your site’s base path. Check
+that the iframe fills its column, keeps its aspect ratio, and allows
+fullscreen if the embed supports it. See <a href="https://getbootstrap.com/docs/6.0/utilities/aspect-ratio/">Bootstrap’s aspect ratio utilities</a>.</p>
 
 <h3 id="blog-index-and-404-pages" aria-label="Blog index and 404 pages">Blog index and 404 pages<a href="#blog-index-and-404-pages" class="chulapa-heading-anchor" title="Permalink to Blog index and 404 pages"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Blog index and 404 pages</span></a></h3>
 
@@ -1288,7 +1305,7 @@ classes, or use Bootstrap Icons.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#legacy-vars-names" class="nav-link">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a></li><li class="nav-item d-block"><a href="#skins" class="nav-link">Skins</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#legacy-vars-names" class="nav-link">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a></li><li class="nav-item d-block"><a href="#skins" class="nav-link">Skins</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#responsive-iframes" class="nav-link">Responsive iframes</a></li><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
                 </nav>
               </div>
             </dialog>
