@@ -19,7 +19,7 @@ function colorBytes(color) {
 
 function toHex(bytes) {
   const length = bytes[3] === 255 ? 3 : 4;
-  return "#" + [...bytes.slice(0, length)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+  return "#" + Array.from(bytes.slice(0, length), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
 function luminance(bytes) {
@@ -34,24 +34,39 @@ function contrast(first, second) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
+function readValue(token, property) {
+  const component = components.get(token);
+  if (component) return getComputedStyle(component).getPropertyValue(property);
+
+  // Resolve functions such as light-dark() on a real CSS property.
+  probe.style.setProperty(property, `var(${token})`);
+  const style = getComputedStyle(probe);
+  const value = style.getPropertyValue(token).trim() ? style.getPropertyValue(property) : "";
+  probe.style.removeProperty(property);
+  return value;
+}
+
+function updateDisforaPair(pair) {
+  const [background, foreground] = pair.querySelectorAll("[data-skin-value]");
+  const ratio = pair.querySelector("[data-disfora-contrast]");
+  ratio.textContent = "";
+  if ([background, foreground].some(value => !/^#[\da-f]{6}$/.test(value.textContent))) return;
+  const bg = luminance(colorBytes(background.textContent));
+  let fg = luminance(colorBytes(foreground.textContent));
+  if (contrast(bg, fg) < 4.5) {
+    fg = contrast(bg, 0) > contrast(bg, 1) ? 0 : 1;
+    foreground.textContent = fg === 0 ? "#000000" : "#ffffff";
+  }
+  ratio.textContent = `${contrast(bg, fg).toFixed(2)}:1`;
+}
+
 function refresh() {
   mode.textContent = root.dataset.bsTheme === "dark" ? "Dark" : "Light";
   const resolved = new Map();
   for (const output of values) {
     const { skinValue: token, cssProperty: property } = output.dataset;
     const key = `${token}:${property}`;
-    if (!resolved.has(key)) {
-      const component = components.get(token);
-      if (component) {
-        resolved.set(key, getComputedStyle(component).getPropertyValue(property));
-      } else {
-        // Resolve functions such as light-dark() on a real CSS property.
-        probe.style.setProperty(property, `var(${token})`);
-        const style = getComputedStyle(probe);
-        resolved.set(key, style.getPropertyValue(token).trim() ? style.getPropertyValue(property) : "");
-        probe.style.removeProperty(property);
-      }
-    }
+    if (!resolved.has(key)) resolved.set(key, readValue(token, property));
 
     const value = resolved.get(key);
     const isColor = property === "background-color";
@@ -60,19 +75,7 @@ function refresh() {
     if (swatch) swatch.style.backgroundColor = value;
   }
 
-  for (const pair of pairs) {
-    const [background, foreground] = pair.querySelectorAll("[data-skin-value]");
-    const ratio = pair.querySelector("[data-disfora-contrast]");
-    ratio.textContent = "";
-    if ([background, foreground].some(value => !/^#[\da-f]{6}$/.test(value.textContent))) continue;
-    const bg = luminance(colorBytes(background.textContent));
-    let fg = luminance(colorBytes(foreground.textContent));
-    if (contrast(bg, fg) < 4.5) {
-      fg = contrast(bg, 0) > contrast(bg, 1) ? 0 : 1;
-      foreground.textContent = fg === 0 ? "#000000" : "#ffffff";
-    }
-    ratio.textContent = `${contrast(bg, fg).toFixed(2)}:1`;
-  }
+  for (const pair of pairs) updateDisforaPair(pair);
 
   for (const button of explorer.querySelectorAll("[data-copy-skin]")) {
     const value = button.querySelector("code").textContent;
