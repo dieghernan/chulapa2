@@ -7,6 +7,10 @@
       {%- include {{ giscus_include }} -%}
     {%- when 'disqus' -%}
       {%- include components/disqus.html pageid=page.id pageurl=page.url -%}
+    {%- when 'disfora' -%}
+      {%- include components/disfora.html -%}
+    {%- when 'custom' -%}
+      {%- include custom/comments.html -%}
   {%- endcase -%}
 {%- endcapture -%}
 {%- assign comments_widget = comments_widget | strip -%}

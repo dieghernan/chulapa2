@@ -165,7 +165,7 @@ Each setting enables its own tracker, and both can be used together.
 
 | Key | Effect |
 | --- | --- |
-| `comments.provider` | `giscus` or `disqus`. Pages show comments with `show_comments: true`. |
+| `comments.provider` | `giscus`, `disqus`, `disfora` or `custom`. Pages show comments with `show_comments: true`. |
 | `comments.disqus_shortname` | The shortname from your Disqus embed hostname. |
 | `comments.giscus_include` | The include with the Giscus embed, relative to `_includes`. Default `custom/giscus.html`. |
 
@@ -192,6 +192,31 @@ Pages does.
 Disqus receives the page's absolute URL and its Jekyll document ID. It
 chooses its light or dark scheme from the site's colors when the widget
 loads.
+
+### Disfora options
+
+Set these options under `comments.disfora` in `_config.yml`.
+
+| Key | Effect |
+| --- | --- |
+| `verification_token` | Public token for the verification meta tag on the site's homepage. Leave blank for an already verified site or another verification method. |
+| `ratings` | Add star ratings above comments. Default `false`. A page can set `disfora_ratings: true` or `false` to override it. |
+| `floating_button` | Show the floating sign-in and account button. Default `false`. The comment box offers its own sign-in prompt. |
+| `floating_button_position` | `bottom-right` (default) or `bottom-left`. Applies when the floating button is on. |
+| `lang` | Optional widget language code, such as `es`. By default Disfora reads the page's `lang` attribute. |
+
+Disfora uses the page's absolute permalink, including the site's
+`baseurl`, to identify the thread. To keep a thread when a permalink
+changes, set `disfora_page_url` in the page front matter to its previous
+absolute URL. A site-relative path starting with `/` also works. This
+setting is independent of the page's SEO canonical URL.
+
+### Custom comments
+
+With `comments.provider: custom`, the theme renders the site-owned
+`_includes/custom/comments.html` where comments normally appear. An empty
+include leaves the section absent. See the
+[custom provider example](comments-and-analytics#add-a-custom-comment-provider).
 
 ## Interface language
 

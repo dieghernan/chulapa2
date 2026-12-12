@@ -133,6 +133,8 @@ data with or without the panel.
 | `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. |
 | `random_label` | HTML above the random documents. |
 | `show_comments` | Shows the [comments](configuration#comments) of the site's provider. |
+| `disfora_ratings` | With Disfora enabled, overrides the site's [star ratings setting](configuration#disfora-options) for this page. |
+| `disfora_page_url` | With Disfora enabled, overrides the [thread URL](configuration#disfora-options) for this page. |
 
 A related document shares tags with the page. Each shared tag scores one
 point and the same collection one more. Documents need 3 points.

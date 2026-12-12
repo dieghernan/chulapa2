@@ -78,9 +78,16 @@ search:
 # Set show_comments: true on the pages that display them.
 # For giscus, put the script from https://giscus.app/ in
 # _includes/custom/giscus.html.
+# For custom, put the embed in _includes/custom/comments.html.
 comments:
-  provider          :     # giscus or disqus.
+  provider          :     # giscus, disqus, disfora or custom.
   disqus_shortname  :
+  # disfora:
+  #   verification_token:  # Public token for the domain's homepage meta tag.
+  #   ratings: false
+  #   floating_button: false
+  #   floating_button_position: bottom-right
+  #   lang:                # Blank follows the page language.
 
 # B. Navigation
 # B.1. Navbar

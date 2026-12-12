@@ -1,0 +1,15 @@
+{%- assign disfora = site.comments.disfora -%}
+{%- assign disfora_ratings = disfora.ratings -%}
+{%- if page.disfora_ratings != nil -%}
+  {%- assign disfora_ratings = page.disfora_ratings -%}
+{%- endif -%}
+{%- capture disfora_page_url -%}
+  {%- include snippets/resolve-canonical-url.html url=page.url canonical=page.disfora_page_url -%}
+{%- endcapture -%}
+{%- assign disfora_lang = disfora.lang | strip -%}
+{%- assign disfora_position = disfora.floating_button_position | strip -%}
+<div {% if disfora_ratings == true %}id="disfora-widget"{% else %}data-disfora-comments{% endif %} data-page-url="{{ disfora_page_url | escape }}"></div>
+            <script src="https://disfora.com/public/disfora.js" async
+                    data-floating-button="{% if disfora.floating_button == true %}true{% else %}false{% endif %}"{% if disfora.floating_button == true and disfora_position == 'bottom-left' %}
+                    data-position="bottom-left"{% endif %}{% if disfora_lang != empty %}
+                    data-lang="{{ disfora_lang | escape }}"{% endif %}></script>
