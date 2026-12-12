@@ -67,10 +67,15 @@ Put the icon files at the root of your site. Current browsers use the SVG,
 older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.
 
-Some mobile browsers, such as Chrome on Android, tint their toolbar with
-the page's `theme-color`. The theme uses the navbar background and updates
-it when the visitor changes the color mode. To pick another color, add your
-own tag to `custom_head.html`:
+Some mobile browsers, such as Chrome on Android, use the page's
+`theme-color` to tint their toolbar. With JavaScript enabled, the theme
+adds this tag after reading the navbar's rendered background. It updates
+the tag when the active color mode changes. View Source and tools that
+only read the initial HTML won't see the automatic tag.
+
+To supply a color in the initial HTML, add your own tag to
+`custom_head.html`. The theme leaves your tag in place as the color mode
+changes:
 
 ```html
 <meta name="theme-color" content="#285d70">
