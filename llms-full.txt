@@ -859,7 +859,7 @@ Security Policy.
 
 # Add comments and analytics
 
-Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
+Set up a comment provider and count visits with GoatCounter or Google Analytics
 
 Section: How-to guides
 URL: https://dieghernan.github.io/chulapa2/docs/comments-and-analytics
@@ -931,6 +931,60 @@ comments:
 Then turn comments on with `show_comments: true`, as for Giscus. Disqus
 picks its light or dark colors from the site when it loads.
 
+## Add Disfora comments
+
+1. Create a [Disfora](https://disfora.com/) project for your site's public
+   domain. In the project's settings, open **Verify** to get your public
+   verification token.
+2. Select Disfora in `_config.yml`. If you verify with a meta tag, add the
+   token from the dashboard:
+
+   ```yaml
+   comments:
+     provider: disfora
+     disfora:
+       verification_token: "copy-your-token-here"
+   ```
+
+3. Set `show_comments: true` on a page or in the defaults for your posts.
+   Publish the site, complete the domain verification in Disfora and open a
+   post on the verified domain. The widget needs that domain to render.
+
+Disfora checks the meta tag on the domain's homepage. For a GitHub Pages
+project site at `username.github.io/project/`, put the tag on
+`username.github.io/` or use another verification method available for your
+domain. See the [Disfora installation guide](https://disfora.com/docs/install#verify).
+
+The widget follows the page language and detects the color mode from its
+background. To match your skin, copy the colors, fonts and radii from
+the [skin variables explorer](../variables#disfora) into
+[Disfora Styles](https://disfora.com/docs/styles). The
+[configuration reference](configuration#disfora-options) covers the optional
+star ratings, sign-in button and thread URL.
+
+Disfora hosts the comments. Review its [privacy policy](https://disfora.com/privacy)
+and manage guest access, moderation and other site-wide features in your project.
+
+## Add a custom comment provider
+
+Set `comments.provider: custom` in `_config.yml`, add your provider's embed
+to `_includes/custom/comments.html` and set `show_comments: true` on the
+pages that should display it. An empty include leaves the comment area
+absent. Jekyll loads the same include with a gem or remote theme.
+
+For a quick check, put this feedback link in `_includes/custom/comments.html`
+and replace the example address with yours:
+
+```liquid
+{% assign subject = page.title | strip_html | uri_escape %}
+<a href="mailto:feedback@example.org?subject={{ subject | escape }}">Send feedback</a>
+```
+
+Replace the link with your comment provider's embed when you're ready.
+The include can read Liquid variables such as `page.url` and
+`page_language`. Review the provider's privacy terms and check keyboard
+access and both color modes on your published site.
+
 ## Count visits
 
 Set one or both trackers in `_config.yml`:
@@ -953,9 +1007,9 @@ below the article. In GoatCounter or Google Analytics, your visit shows in
 the real-time view within a few minutes.
 
 If the comments do not appear, check `comments.provider`, the page's
-`show_comments`, and the service's own setup checks. Content blockers can
-also stop them. The [configuration reference](configuration#giscus-appearance)
-covers both providers in detail.
+`show_comments` and the service's setup checks. Content blockers can
+also stop them. See the [configuration reference](configuration#comments)
+for the settings for each provider.
 
 ---
 
@@ -2162,7 +2216,7 @@ Each setting enables its own tracker, and both can be used together.
 
 | Key | Effect |
 | --- | --- |
-| `comments.provider` | `giscus` or `disqus`. Pages show comments with `show_comments: true`. |
+| `comments.provider` | `giscus`, `disqus`, `disfora` or `custom`. Pages show comments with `show_comments: true`. |
 | `comments.disqus_shortname` | The shortname from your Disqus embed hostname. |
 | `comments.giscus_include` | The include with the Giscus embed, relative to `_includes`. Default `custom/giscus.html`. |
 
@@ -2189,6 +2243,31 @@ Pages does.
 Disqus receives the page's absolute URL and its Jekyll document ID. It
 chooses its light or dark scheme from the site's colors when the widget
 loads.
+
+### Disfora options
+
+Set these options under `comments.disfora` in `_config.yml`.
+
+| Key | Effect |
+| --- | --- |
+| `verification_token` | Public token for the verification meta tag on the site's homepage. Leave blank for an already verified site or another verification method. |
+| `ratings` | Add star ratings above comments. Default `false`. A page can set `disfora_ratings: true` or `false` to override it. |
+| `floating_button` | Show the floating sign-in and account button. Default `false`. The comment box offers its own sign-in prompt. |
+| `floating_button_position` | `bottom-right` (default) or `bottom-left`. Applies when the floating button is on. |
+| `lang` | Optional widget language code, such as `es`. By default Disfora reads the page's `lang` attribute. |
+
+Disfora uses the page's absolute permalink, including the site's
+`baseurl`, to identify the thread. To keep a thread when a permalink
+changes, set `disfora_page_url` in the page front matter to its previous
+absolute URL. A site-relative path starting with `/` also works. This
+setting is independent of the page's SEO canonical URL.
+
+### Custom comments
+
+With `comments.provider: custom`, the theme renders the site-owned
+`_includes/custom/comments.html` where comments normally appear. An empty
+include leaves the section absent. See the
+[custom provider example](comments-and-analytics#add-a-custom-comment-provider).
 
 ## Interface language
 
@@ -2380,6 +2459,8 @@ data with or without the panel.
 | `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. |
 | `random_label` | HTML above the random documents. |
 | `show_comments` | Shows the [comments](configuration#comments) of the site's provider. |
+| `disfora_ratings` | With Disfora enabled, overrides the site's [star ratings setting](configuration#disfora-options) for this page. |
+| `disfora_page_url` | With Disfora enabled, overrides the [thread URL](configuration#disfora-options) for this page. |
 
 A related document shares tags with the page. Each shared tag scores one
 point and the same collection one more. Documents need 3 points.
@@ -2486,6 +2567,9 @@ The selector appears with `use-dual-mode: true` or a `chulapa-skin-dark`
 section, which takes precedence. Without either, the site has one
 appearance and loads no selector script. [Choose a skin](choose-a-skin)
 walks through the options.
+
+Open the [skin variables explorer](../variables) to inspect resolved colors,
+font stacks and spacing in the bundled skins before choosing overrides.
 
 ## What you can customize
 

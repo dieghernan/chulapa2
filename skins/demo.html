@@ -82,6 +82,7 @@
             "hasPart": [
               { "@id": "https://dieghernan.github.io/chulapa2/skins/demo" },
               { "@id": "https://dieghernan.github.io/chulapa2/sink" },
+              { "@id": "https://dieghernan.github.io/chulapa2/variables" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting" }
             ]
           }
@@ -246,7 +247,8 @@
         <div class="container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Bootstrap 6 showcase</h1><hr class="mx-auto my-5">
+              <h1 class="p-name fs-5xl">Bootstrap 6 showcase</h1>
+              <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Preview Bootstrap components in the current site skin</p>
             </div>
           </div>
@@ -271,9 +273,9 @@
 <div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Appearance previews</p>
-    <p class="mb-0">Preview 1 of 3</p>
+    <p class="mb-0">Preview 1 of 4</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="1" max="3" aria-label="Appearance previews progress, Preview 1 of 3">1 of 3</progress>
+      <progress class="chulapa-series-progress" value="1" max="4" aria-label="Appearance previews progress, Preview 1 of 4">1 of 4</progress>
       <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled=""><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
         <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/sink" title="Components">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Components</span></a>
@@ -285,6 +287,7 @@
         <ol class="mb-0 ps-6">
         <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Bootstrap 6 showcase <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/sink">Components</a></li>
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/variables">Skin variables</a></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/syntax-highlighting">Syntax highlighting palettes</a></li>
         </ol>
       </nav>
@@ -360,7 +363,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css" data-title="Wandoo" data-subtitle="A pleasant theme with red primary color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/wandoo/" data-adapter="" data-adapter-url="">wandoo</option>
         <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css" data-title="Yeti" data-subtitle="A friendly foundation" data-author="Bootswatch" data-author-url="https://bootswatch.com/yeti/" data-adapter="" data-adapter-url="">yeti</option>
       </select>
-      <a id="alternative-skin-preview" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="/chulapa2/sink?skin=current">
+      <a id="alternative-skin-preview" data-skin-preview-link="" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="/chulapa2/sink?skin=current">
         Components <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
       </a>
     </div>
@@ -373,6 +376,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span>
   <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span></code></pre></div></div>
 </div>
+<p><a data-skin-preview-link="" href="/chulapa2/variables">Inspect this skin's variables</a></p>
 
 <style>
   #skin-palette {
@@ -382,7 +386,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
   .catalog-picker ~ :is(h2, h3) {
     scroll-margin-block-start: 6rem;
   }
-  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
+  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
 </style>

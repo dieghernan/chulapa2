@@ -218,8 +218,9 @@
         <div class="container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Add comments and analytics</h1><hr class="mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics</p>
+              <h1 class="p-name fs-5xl">Add comments and analytics</h1>
+              <hr class="chulapa-hero-divider mx-auto my-5">
+              <p class="chulapa-subtitle p-summary fs-2xl">Set up a comment provider and count visits with GoatCounter or Google Analytics</p>
             </div>
           </div>
         </div>
@@ -338,6 +339,61 @@ with the first part of the page’s language tag, such as <code class="language-
 <p>Then turn comments on with <code class="language-plaintext highlighter-rouge">show_comments: true</code>, as for Giscus. Disqus
 picks its light or dark colors from the site when it loads.</p>
 
+<h2 id="add-disfora-comments" aria-label="Add Disfora comments">Add Disfora comments<a href="#add-disfora-comments" class="chulapa-heading-anchor" title="Permalink to Add Disfora comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add Disfora comments</span></a></h2>
+
+<ol>
+  <li>Create a <a href="https://disfora.com/">Disfora</a> project for your site’s public
+domain. In the project’s settings, open <strong>Verify</strong> to get your public
+verification token.</li>
+  <li>
+    <p>Select Disfora in <code class="language-plaintext highlighter-rouge">_config.yml</code>. If you verify with a meta tag, add the
+token from the dashboard:</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">comments</span><span class="pi">:</span>
+  <span class="na">provider</span><span class="pi">:</span> <span class="s">disfora</span>
+  <span class="na">disfora</span><span class="pi">:</span>
+    <span class="na">verification_token</span><span class="pi">:</span> <span class="s2">"</span><span class="s">copy-your-token-here"</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Set <code class="language-plaintext highlighter-rouge">show_comments: true</code> on a page or in the defaults for your posts.
+Publish the site, complete the domain verification in Disfora and open a
+post on the verified domain. The widget needs that domain to render.</li>
+</ol>
+
+<p>Disfora checks the meta tag on the domain’s homepage. For a GitHub Pages
+project site at <code class="language-plaintext highlighter-rouge">username.github.io/project/</code>, put the tag on
+<code class="language-plaintext highlighter-rouge">username.github.io/</code> or use another verification method available for your
+domain. See the <a href="https://disfora.com/docs/install#verify">Disfora installation guide</a>.</p>
+
+<p>The widget follows the page language and detects the color mode from its
+background. To match your skin, copy the colors, fonts and radii from
+the <a href="../variables#disfora">skin variables explorer</a> into
+<a href="https://disfora.com/docs/styles">Disfora Styles</a>. The
+<a href="configuration#disfora-options">configuration reference</a> covers the optional
+star ratings, sign-in button and thread URL.</p>
+
+<p>Disfora hosts the comments. Review its <a href="https://disfora.com/privacy">privacy policy</a>
+and manage guest access, moderation and other site-wide features in your project.</p>
+
+<h2 id="add-a-custom-comment-provider" aria-label="Add a custom comment provider">Add a custom comment provider<a href="#add-a-custom-comment-provider" class="chulapa-heading-anchor" title="Permalink to Add a custom comment provider"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add a custom comment provider</span></a></h2>
+
+<p>Set <code class="language-plaintext highlighter-rouge">comments.provider: custom</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>, add your provider’s embed
+to <code class="language-plaintext highlighter-rouge">_includes/custom/comments.html</code> and set <code class="language-plaintext highlighter-rouge">show_comments: true</code> on the
+pages that should display it. An empty include leaves the comment area
+absent. Jekyll loads the same include with a gem or remote theme.</p>
+
+<p>For a quick check, put this feedback link in <code class="language-plaintext highlighter-rouge">_includes/custom/comments.html</code>
+and replace the example address with yours:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">page</span><span class="p">.</span><span class="nv">title</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">strip_html</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">uri_escape</span><span class="w"> </span><span class="cp">%}</span>
+&lt;a href="mailto:feedback@example.org?subject=<span class="cp">{{</span><span class="w"> </span><span class="nv">subject</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">escape</span><span class="w"> </span><span class="cp">}}</span>"&gt;Send feedback&lt;/a&gt;
+</code></pre></div></div>
+
+<p>Replace the link with your comment provider’s embed when you’re ready.
+The include can read Liquid variables such as <code class="language-plaintext highlighter-rouge">page.url</code> and
+<code class="language-plaintext highlighter-rouge">page_language</code>. Review the provider’s privacy terms and check keyboard
+access and both color modes on your published site.</p>
+
 <h2 id="count-visits" aria-label="Count visits">Count visits<a href="#count-visits" class="chulapa-heading-anchor" title="Permalink to Count visits"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Count visits</span></a></h2>
 
 <p>Set one or both trackers in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
@@ -361,9 +417,9 @@ below the article. In GoatCounter or Google Analytics, your visit shows in
 the real-time view within a few minutes.</p>
 
 <p>If the comments do not appear, check <code class="language-plaintext highlighter-rouge">comments.provider</code>, the page’s
-<code class="language-plaintext highlighter-rouge">show_comments</code>, and the service’s own setup checks. Content blockers can
-also stop them. The <a href="configuration#giscus-appearance">configuration reference</a>
-covers both providers in detail.</p>
+<code class="language-plaintext highlighter-rouge">show_comments</code> and the service’s setup checks. Content blockers can
+also stop them. See the <a href="configuration#comments">configuration reference</a>
+for the settings for each provider.</p>
 
             </div>
           </article>
@@ -381,7 +437,7 @@ covers both providers in detail.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-giscus-comments" class="nav-link">Add Giscus comments</a></li><li class="nav-item d-block"><a href="#add-disqus-comments" class="nav-link">Add Disqus comments</a></li><li class="nav-item d-block"><a href="#count-visits" class="nav-link">Count visits</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-giscus-comments" class="nav-link">Add Giscus comments</a></li><li class="nav-item d-block"><a href="#add-disqus-comments" class="nav-link">Add Disqus comments</a></li><li class="nav-item d-block"><a href="#add-disfora-comments" class="nav-link">Add Disfora comments</a></li><li class="nav-item d-block"><a href="#add-a-custom-comment-provider" class="nav-link">Add a custom comment provider</a></li><li class="nav-item d-block"><a href="#count-visits" class="nav-link">Count visits</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
                 </nav>
               </div>
             </dialog>

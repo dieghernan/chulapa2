@@ -214,7 +214,8 @@
         <div class="container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Configuration</h1><hr class="mx-auto my-5">
+              <h1 class="p-name fs-5xl">Configuration</h1>
+              <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Every <code>_config.yml</code> setting</p>
             </div>
           </div>
@@ -668,7 +669,7 @@ site’s own CSS.</p>
   <tbody>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">comments.provider</code></td>
-      <td><code class="language-plaintext highlighter-rouge">giscus</code> or <code class="language-plaintext highlighter-rouge">disqus</code>. Pages show comments with <code class="language-plaintext highlighter-rouge">show_comments: true</code>.</td>
+      <td><code class="language-plaintext highlighter-rouge">giscus</code>, <code class="language-plaintext highlighter-rouge">disqus</code>, <code class="language-plaintext highlighter-rouge">disfora</code> or <code class="language-plaintext highlighter-rouge">custom</code>. Pages show comments with <code class="language-plaintext highlighter-rouge">show_comments: true</code>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">comments.disqus_shortname</code></td>
@@ -703,6 +704,54 @@ Pages does.</p>
 <p>Disqus receives the page’s absolute URL and its Jekyll document ID. It
 chooses its light or dark scheme from the site’s colors when the widget
 loads.</p>
+
+<h3 id="disfora-options" aria-label="Disfora options">Disfora options<a href="#disfora-options" class="chulapa-heading-anchor" title="Permalink to Disfora options"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Disfora options</span></a></h3>
+
+<p>Set these options under <code class="language-plaintext highlighter-rouge">comments.disfora</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">verification_token</code></td>
+      <td>Public token for the verification meta tag on the site’s homepage. Leave blank for an already verified site or another verification method.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ratings</code></td>
+      <td>Add star ratings above comments. Default <code class="language-plaintext highlighter-rouge">false</code>. A page can set <code class="language-plaintext highlighter-rouge">disfora_ratings: true</code> or <code class="language-plaintext highlighter-rouge">false</code> to override it.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">floating_button</code></td>
+      <td>Show the floating sign-in and account button. Default <code class="language-plaintext highlighter-rouge">false</code>. The comment box offers its own sign-in prompt.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">floating_button_position</code></td>
+      <td><code class="language-plaintext highlighter-rouge">bottom-right</code> (default) or <code class="language-plaintext highlighter-rouge">bottom-left</code>. Applies when the floating button is on.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lang</code></td>
+      <td>Optional widget language code, such as <code class="language-plaintext highlighter-rouge">es</code>. By default Disfora reads the page’s <code class="language-plaintext highlighter-rouge">lang</code> attribute.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Disfora uses the page’s absolute permalink, including the site’s
+<code class="language-plaintext highlighter-rouge">baseurl</code>, to identify the thread. To keep a thread when a permalink
+changes, set <code class="language-plaintext highlighter-rouge">disfora_page_url</code> in the page front matter to its previous
+absolute URL. A site-relative path starting with <code class="language-plaintext highlighter-rouge">/</code> also works. This
+setting is independent of the page’s SEO canonical URL.</p>
+
+<h3 id="custom-comments" aria-label="Custom comments">Custom comments<a href="#custom-comments" class="chulapa-heading-anchor" title="Permalink to Custom comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Custom comments</span></a></h3>
+
+<p>With <code class="language-plaintext highlighter-rouge">comments.provider: custom</code>, the theme renders the site-owned
+<code class="language-plaintext highlighter-rouge">_includes/custom/comments.html</code> where comments normally appear. An empty
+include leaves the section absent. See the
+<a href="comments-and-analytics#add-a-custom-comment-provider">custom provider example</a>.</p>
 
 <h2 id="interface-language" aria-label="Interface language">Interface language<a href="#interface-language" class="chulapa-heading-anchor" title="Permalink to Interface language"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Interface language</span></a></h2>
 
@@ -802,7 +851,7 @@ for each one unless you set <code class="language-plaintext highlighter-rouge">s
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li></ul></li><li class="nav-item d-block"><a href="#interface-language" class="nav-link">Interface language</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li><li class="nav-item d-block"><a href="#disfora-options" class="nav-link">Disfora options</a></li><li class="nav-item d-block"><a href="#custom-comments" class="nav-link">Custom comments</a></li></ul></li><li class="nav-item d-block"><a href="#interface-language" class="nav-link">Interface language</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
                 </nav>
               </div>
             </dialog>

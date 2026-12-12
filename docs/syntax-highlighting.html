@@ -85,6 +85,7 @@
             "hasPart": [
               { "@id": "https://dieghernan.github.io/chulapa2/skins/demo" },
               { "@id": "https://dieghernan.github.io/chulapa2/sink" },
+              { "@id": "https://dieghernan.github.io/chulapa2/variables" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting" }
             ]
           }
@@ -225,7 +226,8 @@
         <div class="container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Syntax highlighting palettes</h1><hr class="mx-auto my-5">
+              <h1 class="p-name fs-5xl">Syntax highlighting palettes</h1>
+              <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Preview every code highlighting palette</p>
             </div>
           </div>
@@ -274,11 +276,11 @@
   </div>
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Appearance previews</p>
-    <p class="mb-0">Preview 3 of 3</p>
+    <p class="mb-0">Preview 4 of 4</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="3" max="3" aria-label="Appearance previews progress, Preview 3 of 3">3 of 3</progress>
+      <progress class="chulapa-series-progress" value="4" max="4" aria-label="Appearance previews progress, Preview 4 of 4">4 of 4</progress>
       <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/sink" title="Components"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Components</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/variables" title="Skin variables"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Skin variables</span></a>
         <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </nav>
     </div>
@@ -288,6 +290,7 @@
         <ol class="mb-0 ps-6">
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/sink">Components</a></li>
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/variables">Skin variables</a></li>
         <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         </ol>
       </nav>
@@ -401,7 +404,7 @@ to see both. The other palettes keep their own colors in both modes.</p>
   .catalog-picker ~ :is(h2, h3) {
     scroll-margin-block-start: 6rem;
   }
-  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
+  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
 </style>

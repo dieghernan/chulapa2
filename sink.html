@@ -81,6 +81,7 @@
             "hasPart": [
               { "@id": "https://dieghernan.github.io/chulapa2/skins/demo" },
               { "@id": "https://dieghernan.github.io/chulapa2/sink" },
+              { "@id": "https://dieghernan.github.io/chulapa2/variables" },
               { "@id": "https://dieghernan.github.io/chulapa2/docs/syntax-highlighting" }
             ]
           }
@@ -325,7 +326,7 @@ explains.</p>
         <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css">wandoo</option>
         <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css">yeti</option>
       </select>
-      <a id="alternative-skin-preview" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="/chulapa2/skins/demo?skin=current">
+      <a id="alternative-skin-preview" data-skin-preview-link="" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="/chulapa2/skins/demo?skin=current">
         Bootstrap <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
       </a>
     </div>
@@ -337,6 +338,7 @@ explains.</p>
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
 </div>
+<p><a data-skin-preview-link="" href="/chulapa2/variables">Inspect this skin's variables</a></p>
 
 <style>
   #skin-palette {
@@ -346,7 +348,7 @@ explains.</p>
   .catalog-picker ~ :is(h2, h3) {
     scroll-margin-block-start: 6rem;
   }
-  .catalog-picker ~ #bootstrap-demo :is(h2, h3)[id] {
+  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
 </style>
@@ -366,12 +368,12 @@ to preview the components without a skin.</p>
 <div class="chulapa-series-indices chulapa-series-columns-1 bg-1 rounded-5 p-4 small mb-5">
   <div class="chulapa-series">
     <p class="fw-bold mb-0">Appearance previews</p>
-    <p class="mb-0">Preview 2 of 3</p>
+    <p class="mb-0">Preview 2 of 4</p>
     <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="2" max="3" aria-label="Appearance previews progress, Preview 2 of 3">2 of 3</progress>
+      <progress class="chulapa-series-progress" value="2" max="4" aria-label="Appearance previews progress, Preview 2 of 4">2 of 4</progress>
       <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
         <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/skins/demo" title="Bootstrap 6 showcase"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Bootstrap 6 showcase</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/syntax-highlighting" title="Syntax highlighting palettes">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Syntax highlighting palettes</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/variables" title="Skin variables">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Skin variables</span></a>
       </nav>
     </div>
     <details class="chulapa-series-index mt-2">
@@ -380,6 +382,7 @@ to preview the components without a skin.</p>
         <ol class="mb-0 ps-6">
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a></li>
         <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Components <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/variables">Skin variables</a></li>
         <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/syntax-highlighting">Syntax highlighting palettes</a></li>
         </ol>
       </nav>

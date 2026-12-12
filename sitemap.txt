@@ -55,5 +55,6 @@ https://dieghernan.github.io/chulapa2/search
 https://dieghernan.github.io/chulapa2/sink
 https://dieghernan.github.io/chulapa2/skins/demo
 https://dieghernan.github.io/chulapa2/skins
+https://dieghernan.github.io/chulapa2/variables
 https://dieghernan.github.io/chulapa2/blog/page2/
 https://dieghernan.github.io/chulapa2/blog/page3/

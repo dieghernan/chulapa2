@@ -18,7 +18,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 - [Generate a theme from your color](https://dieghernan.github.io/chulapa2/docs/auto-themer): Build a palette from one primary color with the Auto Themer, and set your own fonts
 - [Set up the navbar and footer](https://dieghernan.github.io/chulapa2/docs/navbar-and-footer): Add menu links, a logo and footer links
 - [Add site search](https://dieghernan.github.io/chulapa2/docs/search): Let visitors search your posts and pages without an external service
-- [Add comments and analytics](https://dieghernan.github.io/chulapa2/docs/comments-and-analytics): Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
+- [Add comments and analytics](https://dieghernan.github.io/chulapa2/docs/comments-and-analytics): Set up a comment provider and count visits with GoatCounter or Google Analytics
 - [Add rich content](https://dieghernan.github.io/chulapa2/docs/rich-content): Callouts, quotes, galleries, carousels, video, diagrams, math, footnotes and icons
 - [Add your own CSS and HTML](https://dieghernan.github.io/chulapa2/docs/custom-css-and-html): Extend the theme with a stylesheet and HTML hooks instead of copying its files
 - [Use chulapa2 with AI tools](https://dieghernan.github.io/chulapa2/docs/ai-tools): Machine-readable docs and agent skills for language models and coding agents
@@ -42,6 +42,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 ## Optional
 
 - [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
+- [Skin variables](https://dieghernan.github.io/chulapa2/variables): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
 - [Bootstrap 6 showcase](https://dieghernan.github.io/chulapa2/skins/demo): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
 - [Demos](https://dieghernan.github.io/chulapa2/demo): One page for each layout, header type and feature, with its front matter.
 - [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and editorial component, rendered.
