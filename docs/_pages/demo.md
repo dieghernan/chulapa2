@@ -29,6 +29,8 @@ produces it. Find the guides and reference in the
   galleries and a map, rendered by the theme.
 - [Bootstrap 6 showcase]({{ '/skins/demo' | relative_url }}): Compare Bootstrap's own components
   in the current site skin, with Bootstrap defaults or with a bundled skin.
+- [Skin variables]({{ '/variables' | relative_url }}): Inspect the colors, typography and spacing
+  behind the previews.
 - [Search]({{ '/search' | relative_url }}): the site search, with MiniSearch.
 
 {% include photo-credit.html id="demos-header" %}

@@ -38,6 +38,12 @@
     {%- include snippets/citation-scholar.html %}
     {%- endif %}
     {%- include snippets/head-metadata.html %}
+    {%- if site.comments.provider == 'disfora' and metadata_page_path == '/' %}
+      {%- assign disfora_verification_token = site.comments.disfora.verification_token | strip %}
+      {%- if disfora_verification_token != empty %}
+    <meta name="disfora-site-verification" content="{{ disfora_verification_token | escape }}">
+      {%- endif %}
+    {%- endif %}
     {%- include snippets/ui.html %}
     <link rel="alternate" type="application/atom+xml" href="{{ '/atom.xml' | absolute_url | escape }}" title="{{ ui.feeds.atom | default: ui_en.feeds.atom | escape }}">
     <link rel="alternate" type="application/rss+xml" href="{{ '/rss.xml' | absolute_url | escape }}" title="{{ ui.feeds.rss | default: ui_en.feeds.rss | escape }}">

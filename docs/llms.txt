@@ -31,6 +31,7 @@ The full text of the documentation is available at [{{ '/llms-full.txt' | absolu
 ## Optional
 
 - [Skin catalog]({{ '/skins' | absolute_url }}): Previews and settings of every bundled skin.
+- [Skin variables]({{ '/variables' | absolute_url }}): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
 - [Bootstrap 6 showcase]({{ '/skins/demo' | absolute_url }}): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
 - [Demos]({{ '/demo' | absolute_url }}): One page for each layout, header type and feature, with its front matter.
 - [Components]({{ '/sink' | absolute_url }}): Every Markdown element and editorial component, rendered.

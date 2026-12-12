@@ -31,6 +31,9 @@ section, which takes precedence. Without either, the site has one
 appearance and loads no selector script. [Choose a skin](choose-a-skin)
 walks through the options.
 
+Open the [skin variables explorer](../variables) to inspect resolved colors,
+font stacks and spacing in the bundled skins before choosing overrides.
+
 ## What you can customize
 
 | To change | Set these tokens in `vars` |

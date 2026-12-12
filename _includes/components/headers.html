@@ -36,7 +36,9 @@
       <div class="col-12{% unless is_hero %} lg:col-8{% endunless %}">
         <h1 class="p-name {% if header_type == 'splash' %}fs-6xl{% elsif is_hero %}fs-5xl{% else %}fs-4xl{% endif %}">{{ header_title | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</h1>
         {%- if header_subtitle %}
-        {%- if is_hero %}<hr class="mx-auto my-5">{% endif %}
+        {%- if is_hero %}
+        <hr class="chulapa-hero-divider mx-auto my-5">
+        {%- endif %}
         <p class="chulapa-subtitle p-summary {% if header_type == 'splash' %}fs-3xl{% elsif is_hero %}fs-2xl{% else %}fs-lg{% endif %}">{{ header_subtitle | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</p>
         {%- endif %}
         {%- if is_hero and page.chulapa_header_actions %}

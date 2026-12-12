@@ -1,6 +1,6 @@
 ---
 title: Add comments and analytics
-subtitle: Connect Giscus or Disqus comments and count visits with GoatCounter or Google Analytics
+subtitle: Set up a comment provider and count visits with GoatCounter or Google Analytics
 series:
   - id: how-to
     order: 7
@@ -74,6 +74,60 @@ comments:
 Then turn comments on with `show_comments: true`, as for Giscus. Disqus
 picks its light or dark colors from the site when it loads.
 
+## Add Disfora comments
+
+1. Create a [Disfora](https://disfora.com/) project for your site's public
+   domain. In the project's settings, open **Verify** to get your public
+   verification token.
+2. Select Disfora in `_config.yml`. If you verify with a meta tag, add the
+   token from the dashboard:
+
+   ```yaml
+   comments:
+     provider: disfora
+     disfora:
+       verification_token: "copy-your-token-here"
+   ```
+
+3. Set `show_comments: true` on a page or in the defaults for your posts.
+   Publish the site, complete the domain verification in Disfora and open a
+   post on the verified domain. The widget needs that domain to render.
+
+Disfora checks the meta tag on the domain's homepage. For a GitHub Pages
+project site at `username.github.io/project/`, put the tag on
+`username.github.io/` or use another verification method available for your
+domain. See the [Disfora installation guide](https://disfora.com/docs/install#verify).
+
+The widget follows the page language and detects the color mode from its
+background. To match your skin, copy the colors, fonts and radii from
+the [skin variables explorer](../variables#disfora) into
+[Disfora Styles](https://disfora.com/docs/styles). The
+[configuration reference](configuration#disfora-options) covers the optional
+star ratings, sign-in button and thread URL.
+
+Disfora hosts the comments. Review its [privacy policy](https://disfora.com/privacy)
+and manage guest access, moderation and other site-wide features in your project.
+
+## Add a custom comment provider
+
+Set `comments.provider: custom` in `_config.yml`, add your provider's embed
+to `_includes/custom/comments.html` and set `show_comments: true` on the
+pages that should display it. An empty include leaves the comment area
+absent. Jekyll loads the same include with a gem or remote theme.
+
+For a quick check, put this feedback link in `_includes/custom/comments.html`
+and replace the example address with yours:
+
+```liquid
+{% assign subject = page.title | strip_html | uri_escape %}
+<a href="mailto:feedback@example.org?subject={{ subject | escape }}">Send feedback</a>
+```
+
+Replace the link with your comment provider's embed when you're ready.
+The include can read Liquid variables such as `page.url` and
+`page_language`. Review the provider's privacy terms and check keyboard
+access and both color modes on your published site.
+
 ## Count visits
 
 Set one or both trackers in `_config.yml`:
@@ -96,6 +150,6 @@ below the article. In GoatCounter or Google Analytics, your visit shows in
 the real-time view within a few minutes.
 
 If the comments do not appear, check `comments.provider`, the page's
-`show_comments`, and the service's own setup checks. Content blockers can
-also stop them. The [configuration reference](configuration#giscus-appearance)
-covers both providers in detail.
+`show_comments` and the service's setup checks. Content blockers can
+also stop them. See the [configuration reference](configuration#comments)
+for the settings for each provider.

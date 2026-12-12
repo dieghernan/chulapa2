@@ -2,7 +2,11 @@ const select = document.getElementById("skin-palette");
 const config = document.getElementById("skin-preview-config");
 const name = document.getElementById("skin-palette-name");
 const status = document.getElementById("skin-preview-status");
-const alternative = document.getElementById("alternative-skin-preview");
+const pickerLinks = [...document.querySelectorAll("[data-skin-preview-link]")];
+const previewPaths = new Set(pickerLinks.map(link => link.pathname));
+const seriesLinks = [...document.querySelectorAll(".chulapa-series a[href]")]
+  .filter(link => previewPaths.has(link.pathname));
+const previewLinks = [...pickerLinks, ...seriesLinks];
 const siteStylesheet = document.getElementById("maincss");
 const options = new Map(Array.from(select.options, option => [option.value, option]));
 const showDetails = select.hasAttribute("data-skin-details");
@@ -21,9 +25,11 @@ function updateDetails(skin) {
   const details = options.get(skin).dataset;
   config.hidden = !details.stylesheet;
   name.textContent = details.stylesheet ? skin : "";
-  const alternativeUrl = new URL(alternative.href);
-  alternativeUrl.searchParams.set("skin", skin);
-  alternative.href = alternativeUrl.href;
+  for (const link of previewLinks) {
+    const url = new URL(link.href);
+    url.searchParams.set("skin", skin);
+    link.href = url.href;
+  }
   if (!showDetails) return;
 
   title.textContent = details.title;
