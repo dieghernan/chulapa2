@@ -149,7 +149,9 @@ for (const width of [390, 1280]) {
     await expect(photo).toHaveCSS("object-fit", "cover");
     await expect(photo).toHaveCSS("width", `${width}px`);
     expect(await hero.evaluate((node) => getComputedStyle(node, "::after").backgroundColor))
-      .toBe("rgba(0, 0, 0, 0.6)");
+      .toBe("rgba(0, 0, 0, 0.15)");
+    expect(await hero.evaluate((node) => getComputedStyle(node, "::after").backgroundImage))
+      .toBe("linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7))");
     await expect(projects.first()).toHaveCSS("border-top-color", "rgb(255, 255, 255)");
     // Chulapa's project links form one vertical group of equal-width buttons.
     await expect(hero.getByRole("group")).toHaveClass(/\bbtn-group-vertical\b/);

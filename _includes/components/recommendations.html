@@ -57,7 +57,7 @@
               {%- include snippets/document-excerpt.html document=document words=20 plain_text=true %}
               {%- assign document_excerpt = excerpt_html %}
               <li class="carousel-item">
-                <div class="card card-translucent chulapa-related h-100">
+                <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
                     <p class="card-title fw-bold mb-0"><a class="stretched-link" href="{{ document.url | absolute_url | escape }}">{% include snippets/recommendation-label.html value=document.title %}</a></p>
                     {%- assign card_text = document_subtitle | default: document_excerpt %}
