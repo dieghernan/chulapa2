@@ -74,7 +74,11 @@ test("inserts a single YouTube player only after activating a preview", async ({
   expect(requests).toEqual([]);
   const before = await preview.boundingBox();
   expect(before.width / before.height).toBeCloseTo(16 / 9, 2);
-  await play.press("Space");
+  await page.getByRole("link", { name: "Permalink to YouTube", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(play).toBeFocused();
+  expect(requests).toEqual([]);
+  await page.keyboard.press("Enter");
   const player = page.locator('iframe[title="Menorca - Isla Bonita"]');
   await expect(player).toBeFocused();
   await expect(player).toHaveAttribute("src", `${embed}?autoplay=1`);
@@ -89,18 +93,48 @@ test("inserts a single YouTube player only after activating a preview", async ({
   await expect(preview.locator('xpath=..').locator('[itemprop="embedUrl"]'))
     .toHaveAttribute("href", embed);
 
-  await page.getByRole("button", { name: "Play Menorca video", exact: true }).press("Enter");
-  await expect(page.locator('iframe[title="Menorca video"]')).toHaveAttribute("src", `${embed}?autoplay=1`);
+  const secondPlay = page.getByRole("button", { name: "Play Menorca video", exact: true });
+  await page.keyboard.press("Tab");
+  await expect(secondPlay).toBeFocused();
+  await expect(previews.nth(1).locator("iframe")).toHaveCount(0);
+  expect(requests).toEqual([`${embed}?autoplay=1`]);
+  await page.keyboard.press("Enter");
+  const secondPlayer = page.locator('iframe[title="Menorca video"]');
+  await expect(secondPlayer).toBeFocused();
+  await expect(secondPlayer).toHaveAttribute("src", `${embed}?autoplay=1`);
+  await expect.poll(() => requests).toEqual([`${embed}?autoplay=1`, `${embed}?autoplay=1`]);
 });
 
-test("keeps a direct YouTube link when the deferred player does not load", async ({ page }) => {
-  await page.route("**/assets/js/ch_ytdefer/ch_ytdefer.js", (route) => route.abort());
-  await page.goto("test/snippets/media/");
-  const link = page.getByRole("link", { name: "Watch Menorca video on YouTube" });
-  await expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=1hXYuWTWVww");
-  await expect(page.locator("[data-chulapa-youtube] iframe")).toHaveCount(0);
-  await expect(page.locator("[data-chulapa-youtube] button")).toHaveCount(0);
-});
+for (const javaScriptEnabled of [false, true]) {
+  test.describe(javaScriptEnabled ? "with the player script blocked" : "with JavaScript disabled", () => {
+    test.use({ javaScriptEnabled });
+
+    test("follows both YouTube fallback links using the keyboard", async ({ page }) => {
+      if (javaScriptEnabled) {
+        await page.route("**/assets/js/ch_ytdefer/ch_ytdefer.js", (route) => route.abort());
+      }
+      const watchUrl = "https://www.youtube.com/watch?v=1hXYuWTWVww";
+      await page.route(watchUrl, (route) => route.fulfill({ contentType: "text/html", body: "<title>YouTube</title>" }));
+      const firstLink = page.getByRole("link", { name: "Watch Menorca - Isla Bonita on YouTube", exact: true });
+      const secondLink = page.getByRole("link", { name: "Watch Menorca video on YouTube", exact: true });
+      const previews = page.locator("[data-chulapa-youtube]");
+
+      for (const link of [firstLink, secondLink]) {
+        await page.goto("test/snippets/media/");
+        await expect(previews.locator("iframe, button")).toHaveCount(0);
+        await page.getByRole("link", { name: "Permalink to YouTube", exact: true }).focus();
+        await page.keyboard.press("Tab");
+        await expect(firstLink).toBeFocused();
+        if (link === secondLink) {
+          await page.keyboard.press("Tab");
+        }
+        await expect(link).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(page).toHaveURL(watchUrl);
+      }
+    });
+  });
+}
 
 test("emits structured video data for embeds with complete metadata", async ({ page }) => {
   await page.goto("test/snippets/media/");
