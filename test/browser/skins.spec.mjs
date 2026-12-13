@@ -52,7 +52,7 @@ test("Cerulean keeps the Bootswatch v6 palette and component treatments", async 
     await expect(root).toHaveCSS("--bs-green-500", "#44b125");
     await expect(root).toHaveCSS("--bs-gray-200", "#e4ecf3");
     await expect(navigation).toHaveCSS("background-image", /^linear-gradient\(100deg/);
-    await expect(page.getByRole("contentinfo")).toHaveCSS("background-image", /^linear-gradient\(100deg/);
+    await expect(page.getByRole("contentinfo")).toHaveCSS("background-image", "none");
     await expect(button).toHaveCSS("background-image", /^linear-gradient\(/);
     await button.hover();
     await page.mouse.down();

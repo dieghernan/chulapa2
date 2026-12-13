@@ -64,9 +64,6 @@ color-scheme: light;
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
---chulapa-footer-color: var(--bs-white);
---chulapa-footer-link-color: var(--bs-white);
---chulapa-footer-link-hover-color: var(--bs-white);
 --chulapa-hero-color: var(--bs-white);
 {% include skins/navbar.css %}
 
@@ -139,7 +136,7 @@ color-scheme: light;
 }
 
 {% unless include.variant_scheme %}
-& :where(.navbar.bg-primary, .chulapa-navbar, .chulapa-footer, .chulapa-hero:not(.chulapa-hero-photo)) {
+& :where(.navbar.bg-primary, .chulapa-navbar, .chulapa-hero:not(.chulapa-hero-photo)) {
   background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
 }
 {% endunless %}

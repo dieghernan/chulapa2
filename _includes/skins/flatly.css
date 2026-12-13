@@ -63,7 +63,7 @@ color-scheme: light;
 --bs-focus-ring-color: var(--bs-success-focus-ring);
 
 /* Bootswatch's dark navbar on the primary: white links with turquoise
-   hover and active states. The footer and photo-free hero share it. */
+   hover and active states. The photo-free hero shares it. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
 --chulapa-skin-nav-fg: var(--bs-white);
 --chulapa-skin-nav-hover: var(--bs-success-base);
@@ -71,9 +71,6 @@ color-scheme: light;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-brand-hover: var(--bs-success-base);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
---chulapa-footer-color: var(--bs-white);
---chulapa-footer-link-color: var(--bs-white);
---chulapa-footer-link-hover-color: var(--bs-success-base);
 --chulapa-hero-color: var(--bs-white);
 {% include skins/navbar.css %}
 
