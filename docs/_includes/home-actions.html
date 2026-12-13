@@ -1,11 +1,11 @@
 {%- assign ai_resource = 'https://dieghernan.github.io/chulapa2/llms.txt' -%}
 {%- assign ai_prompt = 'Read ' | append: ai_resource | append: ' so I can ask questions about chulapa2.' | url_encode -%}
 <div class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-6">
-  <a class="btn-solid theme-info btn-lg" href="{{ '/docs/create-a-site' | relative_url }}">
+  <a class="btn-solid theme-accent btn-lg" href="{{ '/docs/create-a-site' | relative_url }}">
     <i class="bi bi-window-plus" aria-hidden="true"></i> Create a site
   </a>
   <div class="btn-group">
-    <button class="btn-solid theme-inverse btn-lg" type="button"
+    <button class="btn-outline theme-accent btn-lg" type="button"
             data-bs-toggle="menu" data-bs-auto-close="outside" aria-expanded="false" aria-controls="home-ai-menu">
       <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
       AI &amp; Agents <i class="bi bi-chevron-expand" aria-hidden="true"></i>
@@ -27,7 +27,4 @@
       </a>
     </div>
   </div>
-  <a class="btn-solid theme-accent btn-lg" href="{{ '/docs' | relative_url }}">
-    <i class="bi bi-book" aria-hidden="true"></i> Read the docs
-  </a>
 </div>

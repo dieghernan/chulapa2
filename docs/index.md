@@ -12,12 +12,19 @@ social_image_width: 1200
 social_image_height: 630
 social_image_type: image/jpeg
 include_on_search: true
+project_links:
+  - label: Create a site
+    url: /docs/create-a-site
+    icon: bi bi-window-plus
+  - label: Browse the skins
+    url: /skins
+    icon: bi bi-palette
 ---
 
-**Prototype.** <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
+<span class="chulapa">chulapa2</span> is a prototype on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 {: .callout-warning}
 
-<span class="chulapa">chulapa2</span> is a Jekyll theme for blogs, portfolios and personal sites. Pick a ready-made skin or generate one from your own color, write in Markdown, and publish for free on GitHub Pages. It is built on Bootstrap 6, modern CSS and vanilla JavaScript.
+Pick one of 40+ skins or generate a palette from your own color, write in Markdown, and publish for free on GitHub Pages. <span class="chulapa">chulapa2</span> is a Jekyll theme built on Bootstrap 6, modern CSS and vanilla JavaScript.
 {: .fs-lg .text-center .my-8}
 
 {%- assign features = site.data.home_features %}
@@ -45,13 +52,13 @@ include_on_search: true
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
 {% include home-actions.html %}
-  <div class="alert theme-inverse d-block col-12 sm:col-8 sm:offset-2 my-12" role="alert">
+  <div class="alert theme-inverse d-block col-12 sm:col-8 sm:offset-2 my-12">
     <p class="fs-xl">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>?</p>
     <div class="d-grid gap-6 mt-7">
-      <a class="btn-solid theme-accent btn-lg mx-auto" type="button" href="{{ "/docs/migrating-from-chulapa" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Migrate your site.</a>
+      <a class="btn-solid theme-accent btn-lg mx-auto" href="{{ "/docs/migrating-from-chulapa" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Migrate your site</a>
       <button class="btn-solid btn-lg theme-inverse mx-auto" type="button"
               data-chulapa-copy="npx skills add dieghernan/chulapa2 --skill chulapa-migration" hidden>
-        Install <span class="chulapa">chulapa2</span> migration skill 
+        Install <span class="chulapa">chulapa2</span> migration skill
         <i class="bi bi-copy ms-auto" aria-hidden="true"></i>
       </button>
     </div>
