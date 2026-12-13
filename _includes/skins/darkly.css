@@ -81,12 +81,16 @@ color-scheme: dark;
    Each rule restates what the compiled theme changes in Bootstrap's. */
 
 @layer forms {
-  :where(&) .form-control {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
     --bs-control-box-shadow: none;
   }
-  :where(&) .form-control-plaintext {
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
     --bs-control-box-shadow: none;
   }
   :where(&) .check {
@@ -99,7 +103,7 @@ color-scheme: dark;
     --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-color: var(--bs-switch-bg);
   }
-  :where(&) .form-range {
+  :where(&) .form-range:where(:not(.form-range-input)) {
     --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
     --bs-range-track-fill-bg: var(--bs-theme-bg, var(--bs-control-checked-bg));
   }
@@ -122,8 +126,10 @@ color-scheme: dark;
   :where(&) .menu {
     --bs-menu-bg: var(--bs-bg-2);
     --bs-menu-divider-bg: var(--bs-border-color);
-    --bs-menu-item-hover-bg: var(--bs-bg-4);
     --bs-menu-item-active-color: var(--bs-success-contrast);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-bg-4);
     --bs-menu-item-active-bg: var(--bs-success-bg);
   }
   :where(&) .list-group {
@@ -134,7 +140,7 @@ color-scheme: dark;
     --bs-list-group-action-active-bg: var(--bs-bg-body);
     --bs-list-group-disabled-bg: var(--bs-bg-2);
   }
-  :where(&) .nav {
+  :where(&) .nav:where(:not(.navbar-nav)) {
     --bs-nav-link-padding-x: 1rem;
     --bs-nav-link-padding-y: 0.5rem;
     --bs-nav-link-hover-color: var(--bs-fg-body);

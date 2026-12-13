@@ -197,21 +197,22 @@ in the layer where Bootswatch compiles it, such as `@layer forms`,
 `components` or `custom`, with its own selector after `:where(&)`, so it
 keeps its natural specificity. Bootstrap's more specific rules, such as
 `.form-control.is-invalid`, and the utilities, such as `.fs-md`, still win
-over them. When a later Bootstrap rule with the same selector sets the same
-property, that rule wins in the compiled theme, so the skin leaves the
-property out for that selector. Journal's bold button weight, for example,
-applies to `.btn` and not to `.btn-link`, whose later rule sets its own.
-Differences that come
-from Bootswatch compiling against another Bootstrap revision, and that no
+over them. A later Bootstrap rule of equal specificity that sets the same
+property wins in the compiled theme on every element it matches. The skin
+leaves the property out where that rule has the same selector, and
+otherwise excludes its selector with `:where(:not(...))`, which keeps the
+specificity. Journal's bold button weight skips `.btn-link`, for example,
+and Cerulean's nav hover skips `.navbar-nav`. Differences that come from
+Bootswatch compiling against another Bootstrap revision, and that no
 theme source sets, are left out.
 
-The navbar takes Bootswatch's dark
-navbar on the primary, and Cerulean keeps its navbar gradient. The footer,
-hero and other `.chulapa-*` compositions are chulapa2's own. Bootswatch does
-not style them, so they keep the template's behavior: the navbar surface
-with foregrounds derived from it. Darkly is Flatly's dark pair, and
-chulapa2 generates the alternate mode of Cerulean and Journal with its skin
-adapter. The [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
+The navbar takes Bootswatch's dark navbar on the primary, and Cerulean
+keeps its navbar gradient. The footer, hero and other `.chulapa-*`
+compositions are chulapa2's own. Bootswatch does not style them, so they
+keep the template's behavior: the navbar surface with foregrounds derived
+from it. Darkly is Flatly's dark pair, and chulapa2 generates the alternate
+mode of Cerulean and Journal with its skin adapter. The
+[Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
 
