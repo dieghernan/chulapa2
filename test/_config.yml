@@ -14,21 +14,15 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
 
+# Jekyll already skips names that start with . or _, and node_modules.
 exclude:
-  - .Rproj.user
   - "*.Rproj"
-  - .claude
-  - .agents
-  - .git
-  - .grok
-  - .posit
   - AGENTS.md
   - CLAUDE.md
   - chulapa2.gemspec
   - development
   - docs
   - README.md
-  - node_modules
   - package.json
   - package-lock.json
   - playwright.config.mjs
@@ -38,9 +32,10 @@ exclude:
   - test/browser
   - test/README.md
   - test-results
-  - _site_test
-  - _site_playwright
-  - _site
+
+# The footnote back link of the user template.
+kramdown:
+  footnote_backlink: "&uarr;"
 
 # Dart Sass formats the theme stylesheets, assets/css/main.css and the Giscus
 # themes.

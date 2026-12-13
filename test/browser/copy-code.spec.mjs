@@ -10,7 +10,7 @@ const clipboard = async (page) => (await page.evaluate(() => navigator.clipboard
 test("copies each code block with a keyboard-operable button", async ({ page }) => {
   await page.goto("test/snippets/code/");
   const buttons = page.getByRole("button", { name: "Copy code to clipboard" });
-  await expect(buttons).toHaveCount(3);
+  await expect(buttons).toHaveCount(4);
   // The button is reachable from the keyboard and reports the result.
   await buttons.first().focus();
   await page.keyboard.press("Enter");
@@ -25,6 +25,9 @@ test("copies each code block with a keyboard-operable button", async ({ page }) 
   // Rouge's line numbers stay out of the copy.
   await buttons.nth(2).click();
   expect(await clipboard(page)).toBe("first = 1\nsecond = 2\n");
+  // A marked line copies as plain code.
+  await buttons.nth(3).click();
+  expect(await clipboard(page)).toBe('opening = "08:00"\nclosing = "14:00"\n');
 });
 
 test("copies the text of a data-chulapa-copy button and confirms it", async ({ page }) => {
@@ -62,6 +65,25 @@ test("keeps the button in the block's corner, readable in both color modes", asy
     expect((await readContrast(icon)).text, mode).toBeGreaterThanOrEqual(4.5);
     await icon.focus();
     expect((await readContrast(icon)).focus, `${mode} focus`).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test("lays out line numbers in a readable gutter in each mode", async ({ page }) => {
+  await page.goto("test/dual/test/snippets/code/");
+  const table = page.locator(".highlight .rouge-table");
+  const block = table.locator("xpath=ancestor::pre[1]");
+  const gutter = table.locator(".gutter");
+  // The nested pre elements take the block's size and leave it the padding.
+  for (const pre of [gutter.locator("pre"), table.locator(".code pre")]) {
+    await expect(pre).toHaveCSS("padding-top", "0px");
+    await expect(pre).toHaveCSS("margin-bottom", "0px");
+    await expect(pre).toHaveCSS("font-size", await block.evaluate((el) => getComputedStyle(el).fontSize));
+  }
+  expect((await gutter.boundingBox()).width).toBeLessThan((await table.boundingBox()).width / 4);
+  for (const mode of ["light", "dark"]) {
+    await colorMode(page).choose(mode);
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+    expect((await readContrast(gutter.locator(".lineno"))).text, mode).toBeGreaterThanOrEqual(4.5);
   }
 });
 

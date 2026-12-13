@@ -122,13 +122,28 @@ flowchart LR
 diagram follows the color mode. The [Mermaid demo](../demo/11-mermaid-diagrams)
 shows both a flowchart and a sequence diagram with their source.
 
+## Line numbers
+
+Write a code block with Jekyll's `highlight` tag and `linenos` to number its
+lines:
+
+```liquid
+{% highlight python linenos %}
+from pathlib import Path
+{% endhighlight %}
+```
+
+The numbers sit in a gutter beside the code, and the copy button leaves them
+out. Add `mark_lines="3 4"` to highlight lines 3 and 4, with or without
+`linenos`.
+
 ## Copy buttons
 
 Code blocks get a copy button. To copy any other text, such as a command,
 add a hidden button with the text in `data-chulapa-copy`:
 
 ```html
-<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+<button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
   Copy the command <i class="bi bi-copy" aria-hidden="true"></i>
 </button>
 ```

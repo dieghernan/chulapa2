@@ -272,3 +272,17 @@ sass:
   style: compressed
   sourcemap: never
 ```
+
+## Markdown
+
+Jekyll's default Kramdown settings work with the theme. The template only
+sets the link back from each footnote to an up arrow:
+
+```yaml
+kramdown:
+  footnote_backlink: "&uarr;"
+```
+
+The theme already adds a permalink to every content heading. Leave
+Kramdown's `header_links` option off: it adds a second link to each heading
+and changes the heading's accessible name.

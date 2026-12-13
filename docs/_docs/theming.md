@@ -128,13 +128,18 @@ fonts.
 
 ## Syntax highlighting palettes
 
-`highlight` takes `theme` or one of 71 fixed palette names,
+`highlight` takes `theme`, `plain` or one of 71 fixed palette names,
 case-insensitive. The [palette previews](syntax-highlighting) show each
 one, such as `github`, `github.dark`, `dracula`, `gruvbox.dark`,
 `nord.darker`, `solarized.light` and `stackoverflow.dark`.
 
 - `theme`, the default, colors code with the skin's palette and follows the
-  color mode and the Auto Themer.
+  color mode and the Auto Themer. Keywords, types, functions, strings and
+  numbers each take one of the skin's color roles, and keywords are bold.
+  Diff changes and marked lines take the skin's subtle surfaces.
+- `plain` shows code in the page's text color on a neutral surface, without
+  token colors, and follows the color mode. Diff changes and marked lines
+  take darker surfaces.
 - `default` is Pygments' default palette, on a light background.
 - The alternate appearance uses the main palette unless it sets its own.
 

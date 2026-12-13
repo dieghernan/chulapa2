@@ -1324,6 +1324,45 @@ article .chulapa-figure > figcaption.caption {
   border-radius: var(--bs-radius-5);
 }
 
+/* With linenos, Rouge nests a table of two pre elements inside the block. They
+   take the block's font size and leave the padding to it. */
+.highlight .rouge-table pre {
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+}
+
+/* The gutter fits its numbers. They keep the code's color, since some
+   palettes leave no contrast to fade, and a faint rule separates them. */
+.highlight .rouge-table .gutter {
+  inline-size: 1%;
+  padding-block: 0;
+  padding-inline: 0 0.75rem;
+  white-space: nowrap;
+  border-inline-end: 1px solid color-mix(in oklch, currentcolor 30%, transparent);
+}
+
+.highlight .rouge-table .code {
+  padding-block: 0;
+  padding-inline: 0.75rem 0;
+}
+
+/* With mark_lines, Rouge ends the code with an extra empty line, so the cells
+   align at the top to keep each number beside its line. */
+.highlight .rouge-table :is(.gutter, .code) {
+  vertical-align: top;
+}
+
+.highlight .rouge-table .lineno {
+  user-select: none;
+}
+
+/* mark_lines wraps each marked line in .hll, colored by the palette. The mark
+   spans the whole line. */
+.highlight .hll {
+  display: block;
+}
+
 /* chulapa's copy button, at the top end of a code block in the code's own
    color. The code scrolls sideways inside the block, so the button stays put,
    and the block leaves room for it beside the first line. */

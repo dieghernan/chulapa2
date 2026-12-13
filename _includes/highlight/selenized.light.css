@@ -10,7 +10,7 @@
 .highlight .hll { background-color: #E9E4D0; }
 
 /* Comments */
-.highlight .c { color: #909995; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #909995; }
 
 .highlight .cp { color: #909995; }
 
@@ -29,12 +29,12 @@
 
 .highlight .kc { color: #009C8F; }
 
-.highlight .no { color: #53676D; }
+.highlight .no, .highlight .ni { color: #53676D; }
 
 .highlight .ss { color: #53676D; }
 
 /* Numbers */
-.highlight .m { color: #009C8F; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #009C8F; }
 
 .highlight .mb { color: #009C8F; }
 
@@ -81,7 +81,7 @@
 .highlight .ne { color: #CC1729; }
 
 /* Keywords */
-.highlight .k { color: #489100; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #489100; }
 
 .highlight .kn { color: #C25D1E; }
 
@@ -91,7 +91,7 @@
 
 .language-markdown .highlight .sb { color: #0072D4; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #489100; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #489100; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #489100; font-weight: bold; font-style: normal; }
 
@@ -130,7 +130,7 @@
 .highlight .kt { color: #489100; }
 
 /* String */
-.highlight .s { color: #009C8F; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #009C8F; }
 
 .highlight .sb { color: #009C8F; }
 
@@ -144,7 +144,7 @@
 
 .highlight .sr { color: #009C8F; }
 
-.language-html .highlight .s { color: #009C8F; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #009C8F; }
 
 /* Support */
 .highlight .nb { color: #0072D4; }
@@ -171,3 +171,8 @@
 .highlight .vg { color: #C25D1E; }
 
 .highlight .err, .highlight .gr, .highlight .gt, .highlight .ne { font-weight: bold; }
+
+/* Diff */
+.highlight .gd { color: #CC1729; }
+
+.highlight .gi { color: #489100; }

@@ -1,35 +1,90 @@
-/* theme highlighter based on the site skin */
+/* theme highlighter based on the site skin. Five token groups take Bootstrap's
+   color roles, as nord and github group them. Names, variables, operators and
+   punctuation keep the text color, and only keywords and headings are bold. */
+
+/* Each role's text color, a step darker in light mode, where some of
+   Bootstrap's default foregrounds fall short on the code surface. */
+.highlight {
+  --_hl-primary: light-dark(color-mix(in oklch, var(--bs-primary-fg), var(--bs-primary-fg-emphasis)), var(--bs-primary-fg));
+  /* Bootstrap's yellow needs most of the darker step. */
+  --_hl-warning: light-dark(color-mix(in oklch, var(--bs-warning-fg) 25%, var(--bs-warning-fg-emphasis)), var(--bs-warning-fg));
+  --_hl-accent: light-dark(color-mix(in oklch, var(--bs-accent-fg), var(--bs-accent-fg-emphasis)), var(--bs-accent-fg));
+  --_hl-success: light-dark(color-mix(in oklch, var(--bs-success-fg), var(--bs-success-fg-emphasis)), var(--bs-success-fg));
+  --_hl-info: light-dark(color-mix(in oklch, var(--bs-info-fg), var(--bs-info-fg-emphasis)), var(--bs-info-fg));
+  --_hl-danger: light-dark(color-mix(in oklch, var(--bs-danger-fg), var(--bs-danger-fg-emphasis)), var(--bs-danger-fg));
+}
 
 .highlight pre {
   color: var(--bs-fg-body);
   background-color: var(--bs-bg-1);
 }
 
-.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .kv) {
-  color: var(--bs-primary-fg-emphasis);
+/* Keywords */
+.highlight :is(.k, .kc, .kd, .kn, .kr, .kv, .ow) {
+  color: var(--_hl-primary);
   font-weight: bold;
 }
 
-.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .sx) {
-  color: var(--bs-success-fg-emphasis);
+/* Tags */
+.highlight .nt {
+  color: var(--_hl-primary);
 }
 
-.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .no) {
-  color: var(--bs-info-fg-emphasis);
+/* Classes, types and built-ins */
+.highlight :is(.kt, .kp, .nb, .bp, .nc, .nn) {
+  color: var(--_hl-warning);
 }
 
-.highlight :is(.err, .gr, .gt) {
-  color: var(--bs-danger-fg-emphasis);
+/* Functions and decorators */
+.highlight :is(.nf, .fm, .nd) {
+  color: var(--_hl-accent);
+}
+
+/* Strings */
+.highlight :is(.s, .s1, .s2, .sa, .sb, .sc, .sh, .sx, .ss, .dl) {
+  color: var(--_hl-success);
+}
+
+/* Numbers, constants, attributes and the special parts of strings */
+.highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .mx, .il, .l, .ld, .no, .na, .ni, .se, .si, .sr) {
+  color: var(--_hl-info);
+}
+
+/* Errors */
+.highlight :is(.err, .gr, .gt, .ne) {
+  color: var(--_hl-danger);
+}
+
+/* Comments and prompts */
+.highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs, .cd, .sd, .gl, .gp) {
+  color: var(--bs-fg-2);
+}
+
+/* Markup */
+.highlight :is(.gh, .gu) {
+  color: var(--_hl-primary);
+  font-weight: bold;
+}
+
+.highlight :is(.gs, .gp) {
+  font-weight: bold;
+}
+
+/* Diff and marked lines span the block on a tinted surface. */
+.highlight :is(.gd, .gi, .hll) {
+  display: block;
 }
 
 .highlight .gd {
-  color: var(--bs-danger-fg-emphasis);
+  color: var(--_hl-danger);
+  background-color: var(--bs-danger-bg-subtle);
 }
 
 .highlight .gi {
-  color: var(--bs-success-fg-emphasis);
+  color: var(--_hl-success);
+  background-color: var(--bs-success-bg-subtle);
 }
 
-.highlight :is(.c, .c1, .ch, .cm, .cp, .cpf, .cs) {
-  color: var(--bs-fg-2);
+.highlight .hll {
+  background-color: var(--bs-primary-bg-subtle);
 }

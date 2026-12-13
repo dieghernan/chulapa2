@@ -1,4 +1,6 @@
 chulapa-skin:
+  # Uncolored code on neutral surfaces in both modes.
+  highlight: plain
   autothemer: true
   use-dual-mode: true
   vars:
