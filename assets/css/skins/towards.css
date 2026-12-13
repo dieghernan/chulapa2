@@ -154,6 +154,12 @@
 & :where(a:not([class])) {
   text-decoration-thickness: 2px;
 }
+
+/* On the navy landing surface, a band with 55% of the role color falls below
+   3:1. 40% keeps every callout type at 3.3:1 or more. */
+& .chulapa-landing :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  --_landing-band: color-mix(in oklch, var(--chulapa-callout-accent) 40%, var(--_landing-color));
+}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -308,6 +314,12 @@
 
 & :where(a:not([class])) {
   text-decoration-thickness: 2px;
+}
+
+/* On the navy landing surface, a band with 55% of the role color falls below
+   3:1. 40% keeps every callout type at 3.3:1 or more. */
+& .chulapa-landing :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  --_landing-band: color-mix(in oklch, var(--chulapa-callout-accent) 40%, var(--_landing-color));
 }
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
