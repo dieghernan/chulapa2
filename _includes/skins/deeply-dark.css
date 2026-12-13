@@ -71,6 +71,9 @@
   --bs-card-bg: var(--tophat-deeply-panel);
   --bs-card-border-color: var(--tophat-deeply-border);
   --bs-card-cap-bg: rgb(110.49999999999999, 110.49999999999999, 110.49999999999999);
+  /* TopHat's #cccccc text reads at 3.18:1 on its gray card caps; white reads
+     at 5.1:1. */
+  --bs-card-cap-color: #fff;
 }
 
 & :where(.dialog) {

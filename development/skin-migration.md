@@ -361,7 +361,9 @@ filled table rows, alerts and themed cards, breadcrumb and toast surfaces,
 inverted code blocks, link underlines and primary previous and next links are
 gone, so Bootstrap 6 draws those components. TopHat sets only the table
 stripes, row hover and borders. Its own Bootstrap 4 rows, pale role tints
-under `#cccccc` text, read at about 1.1:1, so the rows follow Bootstrap 6.
+under `#cccccc` text, read at about 1.1:1, so the rows follow Bootstrap 6. Card headers and footers keep TopHat's
+`#6e6e6e` surface with white text, because its `#cccccc` text reads at 3.18:1
+there.
 
 ## Series progress bar
 

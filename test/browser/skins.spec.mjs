@@ -308,6 +308,11 @@ test("keeps TopHat's own Deeply component values and uses native surfaces in the
         </tbody>
       </table>
       <div class="theme-warning"><p class="alert d-block" data-deeply="alert">Warning alert</p></div>
+      <div class="card">
+        <div class="card-header" data-deeply="card-header">Card header</div>
+        <div class="card-body">Card body</div>
+        <div class="card-footer" data-deeply="card-footer">Card footer</div>
+      </div>
       <label for="deeply-disabled">Disabled sample</label>
       <input id="deeply-disabled" class="form-control" value="Unavailable" disabled>
     `);
@@ -323,7 +328,10 @@ test("keeps TopHat's own Deeply component values and uses native surfaces in the
   await expect(striped).toHaveCSS("border-bottom-color", "rgba(255, 255, 255, 0.3)");
   await expect(cell).not.toHaveCSS("background-color", "rgb(13, 226, 234)");
   await expect(alert).not.toHaveCSS("background-color", "rgb(13, 226, 234)");
-  for (const target of [striped, cell, alert]) {
+  const caps = [page.locator('[data-deeply="card-header"]'), page.locator('[data-deeply="card-footer"]')];
+  // TopHat's gray card caps keep their surface and take white text.
+  for (const cap of caps) await expect(cap).toHaveCSS("background-color", "rgb(111, 111, 111)");
+  for (const target of [striped, cell, alert, ...caps]) {
     expect((await readContrast(target)).text).toBeGreaterThanOrEqual(4.5);
   }
   await cell.hover();
