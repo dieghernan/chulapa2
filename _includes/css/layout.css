@@ -1365,8 +1365,9 @@ article .chulapa-figure > figcaption.caption {
 
 /* chulapa's copy button, at the top end of a code block in the code's own
    color. The code scrolls sideways inside the block, so the button stays put,
-   and the block leaves room for it beside the first line. */
-.chulapa-copy-pre {
+   and the block leaves room for it beside the first line. The element in the
+   selector outweighs `.highlight pre`, whose padding would drop that room. */
+pre.chulapa-copy-pre {
   position: relative;
   padding-inline-end: calc(var(--bs-spacer-5) + 2.25rem);
   overflow: visible;
@@ -1382,8 +1383,11 @@ article .chulapa-figure > figcaption.caption {
   outline-offset: var(--bs-spacer-1);
 }
 
+/* WebKit paints an overflowing code scroller on its own layer, above the
+   earlier button, so the button stacks itself on top. */
 .chulapa-copy-code {
   position: absolute;
+  z-index: 1;
   inset-block-start: var(--bs-spacer-3);
   inset-inline-end: var(--bs-spacer-3);
   padding: var(--bs-spacer-1) var(--bs-spacer-2);
