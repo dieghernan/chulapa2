@@ -128,9 +128,9 @@ Write a code block with Jekyll's `highlight` tag and `linenos` to number its
 lines:
 
 ```liquid
-{% raw %}{% highlight python linenos %}
+{% highlight python linenos %}
 from pathlib import Path
-{% endhighlight %}{% endraw %}
+{% endhighlight %}
 ```
 
 The numbers sit in a gutter beside the code, and the copy button leaves them

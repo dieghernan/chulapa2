@@ -565,6 +565,7 @@ test("sets footnotes apart in smaller text with a text-style back link", async (
   await expect(notes).toHaveCSS("font-size", "14px");
   await expect(notes).toHaveCSS("border-top-style", "solid");
   const backlink = notes.locator(".reversefootnote").first();
+  await expect(backlink).toHaveText("\u2191");
   await expect(backlink).toHaveCSS("text-decoration-line", "none");
   await expect(backlink).toHaveCSS("font-variant-emoji", "text");
   expect((await readContrast(notes.locator("li p").first())).text).toBeGreaterThanOrEqual(4.5);

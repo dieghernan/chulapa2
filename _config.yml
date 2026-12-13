@@ -152,7 +152,10 @@ chulapa-skin:
 #     part_label: Part        # default[Part]
 #     index_label: All parts  # default[Series index]
 
-# D.3. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/front-matter
+# D.3. Post URLs, matching the blog pagination above.
+permalink: /blog/:year/:month/:day/:title/
+
+# D.4. Front matter defaults. Page options: https://dieghernan.github.io/chulapa2/docs/front-matter
 defaults:
   - scope:
       path: ""
@@ -188,6 +191,16 @@ plugins:
 include:
   - _pages
 
+# Jekyll already leaves out the Gemfile, node_modules and vendor.
+exclude:
+  - README.md
+  - LICENSE
+
+# Markdown. Other Kramdown options keep Jekyll's defaults.
+kramdown:
+  footnote_backlink: "&uarr;"  # The link back from each footnote.
+
 # Dart Sass compiles the theme stylesheets and assets/css/custom.scss.
 sass:
   style: compressed
+  sourcemap: never        # Without it, Jekyll also publishes a .map file per stylesheet.
