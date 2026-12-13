@@ -35,6 +35,16 @@ opening = "08:00"
 closing = "14:00"
 {% endhighlight %}
 
+Line numbers from Kramdown's global `line_numbers` option, whose cells are
+`.rouge-gutter` and `.rouge-code`. The fixture sites leave that option off, so
+the block copies Kramdown's markup:
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="n">third</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">fourth</span> <span class="o">=</span> <span class="mi">4</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
 A button that copies a command, hidden until the script runs:
 
 <button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
