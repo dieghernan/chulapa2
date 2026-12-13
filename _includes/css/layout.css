@@ -250,9 +250,13 @@
     0 0 1.5rem rgb(0 0 0 / 70%);
 }
 
+/* The divider takes the hero's text color even when a skin restyles every
+   hr, as Lux does with a faint body-colored rule. */
 .chulapa-hero-divider {
   --bs-hr-border-color: currentColor;
   color: inherit;
+  border-block-start-color: currentColor;
+  opacity: 1;
   inline-size: 15%;
 }
 

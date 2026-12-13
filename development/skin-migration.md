@@ -186,11 +186,12 @@ Sketchy's hand-drawn borders and Neucha typography are not reproduced. For
 
 ## Bootswatch v6
 
-Cerulean, Darkly, Flatly and Journal follow Bootswatch 6.0.0-alpha.2 at
-one pinned commit. Each skin restates the tokens and component rules that
-its compiled `bootstrap.css` changes from Bootstrap 6, including the stock
-contrast of its colors and states. `skins/bootswatch-hues.css` rebuilds the
-color scales from each changed 500 step.
+Cerulean, Darkly, Flatly, Journal, Litera, Lux, Pulse and United follow
+Bootswatch 6.0.0-alpha.2 at one pinned commit. Each skin restates the
+tokens and component rules that its compiled `bootstrap.css` changes from
+Bootstrap 6, including the stock contrast of its colors and states.
+`skins/bootswatch-hues.css` rebuilds the color scales from each changed 500
+step.
 
 The component rules keep the cascade of the compiled theme. Each rule sits
 in the layer where Bootswatch compiles it, such as `@layer forms`,
@@ -201,13 +202,15 @@ over them. A later Bootstrap rule of equal specificity that sets the same
 property wins in the compiled theme on every element it matches. The skin
 leaves the property out where that rule has the same selector, and
 otherwise excludes its selector with `:where(:not(...))`, which keeps the
-specificity. Journal's bold button weight skips `.btn-link`, for example,
-and Cerulean's nav hover skips `.navbar-nav`. Differences that come from
-Bootswatch compiling against another Bootstrap revision, and that no
-theme source sets, are left out.
+specificity. Lux's transparent button background, for example, skips
+`.btn-solid` and the other filled and outlined buttons, and Cerulean's nav
+hover skips `.navbar-nav`. Differences that come from Bootswatch compiling
+against another Bootstrap revision, and that no theme source sets, are
+left out.
 
-The navbar takes Bootswatch's dark navbar on the primary, and Cerulean
-keeps its navbar gradient. The footer, hero and other `.chulapa-*`
+The navbar takes Bootswatch's dark navbar on the primary, with the theme's
+navbar padding: Lux and Pulse keep their taller navbars, as in Chulapa.
+Cerulean keeps its navbar gradient. The footer, hero and other `.chulapa-*`
 compositions are chulapa2's own. Bootswatch does not style them, so they
 keep the template's behavior: the navbar surface with foregrounds derived
 from it. Cerulean's link, primary foreground and heading colors read
@@ -215,8 +218,8 @@ below 4.5:1 on white, so its skin gives the template's link and title
 compositions, such as the breadcrumb, author card, archive, index cards,
 recommendations and tables of contents, the cyan one step darker. The
 Bootstrap components inside them keep the stock reading. Darkly is
-Flatly's dark pair, and chulapa2 generates the alternate mode of Cerulean
-and Journal with its skin adapter. The
+Flatly's dark pair, and chulapa2 generates the alternate mode of the other
+skins with its skin adapter. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
