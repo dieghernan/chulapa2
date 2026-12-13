@@ -13,8 +13,8 @@
     "--bs-primary-base": "#FF550B",
     "--bs-secondary-base": "#303030",
     "--bs-success-base": "#015668",
-    "--bs-danger-base": "#ff4661",
-    "--bs-info-base": "#0e7bbe",
+    "--bs-danger-base": "#FF304F",
+    "--bs-info-base": "#0F81C7",
     "--bs-warning-base": "#0DE2EA"
   },
   "electro": {

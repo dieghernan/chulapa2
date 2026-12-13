@@ -351,6 +351,20 @@ surface from the TopHat skins, so their quotes use the Bootstrap quote style
 on the page surface in both modes. Maintainer skins that set a quote surface
 in Chulapa, such as Butterfly, Listen and Twitter, keep it.
 
+## Deeply
+
+Deeply follows the original TopHat theme rather than Chulapa's adaptation,
+by maintainer decision. It keeps TopHat's danger (`#FF304F`) and info
+(`#0F81C7`) colors, the `#111111` surface of `.navbar-dark.bg-primary` with
+Bootstrap 4's navbar-dark link colors, and transparent pagination. Chulapa's
+filled table rows, alerts and themed cards, breadcrumb and toast surfaces,
+inverted code blocks, link underlines and primary previous and next links are
+gone, so Bootstrap 6 draws those components. TopHat sets only the table
+stripes, row hover and borders. Its own Bootstrap 4 rows, pale role tints
+under `#cccccc` text, read at about 1.1:1, so the rows follow Bootstrap 6. Card headers and footers keep TopHat's
+`#6e6e6e` surface with white text, because its `#cccccc` text reads at 3.18:1
+there.
+
 ## Series progress bar
 
 The series bar uses the primary foreground on the `--bs-bg-3` track.

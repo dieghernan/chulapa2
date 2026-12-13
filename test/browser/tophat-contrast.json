@@ -1,13 +1,13 @@
 {
   "deeply": {
     "normal/solid-primary/text": 3.2,
-    "normal/solid-danger/text": 3.33,
+    "normal/solid-danger/text": 3.63,
     "hover/solid-primary/text": 3.68,
-    "hover/solid-danger/text": 3.86,
+    "hover/solid-danger/text": 4.03,
     "focus/solid-primary/text": 3.2,
-    "focus/solid-danger/text": 3.33,
+    "focus/solid-danger/text": 3.63,
     "active/solid-primary/text": 3.68,
-    "active/solid-danger/text": 3.86
+    "active/solid-danger/text": 4.03
   },
   "electro": {
     "normal/solid-warning/text": 1.44,

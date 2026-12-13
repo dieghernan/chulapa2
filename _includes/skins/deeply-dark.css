@@ -7,22 +7,23 @@
 --tophat-deeply-panel: rgb(12.75, 12.75, 12.75);
 --tophat-deeply-recessed: rgb(21.628378378378386, 24.250000000000004, 26.871621621621628);
 --tophat-deeply-border: rgba(0, 0, 0, 0.6);
---chulapa-skin-nav-bg: black;
---chulapa-skin-nav-fg: rgb(127.5, 127.5, 127.5);
---chulapa-skin-nav-hover: rgb(191.25, 191.25, 191.25);
+/* TopHat's .navbar-dark.bg-primary, with Bootstrap 4's navbar-dark link colors
+   flattened on its #111111 surface. */
+--chulapa-skin-nav-bg: #111111;
+--chulapa-skin-nav-fg: rgb(136, 136, 136);
+--chulapa-skin-nav-hover: #fff;
 --chulapa-skin-nav-active: #fff;
 --chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-disabled: #333333;
---chulapa-skin-nav-hover-bg: rgb(25.5, 25.5, 25.5);
+--chulapa-skin-nav-disabled: rgb(76.5, 76.5, 76.5);
 
-{% include skins/navbar.css hover_background=true %}
+{% include skins/navbar.css %}
 
 & :where(.navbar.bg-primary) {
   background-color: #111111;
 }
 
 & :where(.chulapa-navbar .navbar-toggler) {
-  --bs-btn-color: rgba(255, 255, 255, 0.4);
+  --bs-btn-color: rgba(255, 255, 255, 0.5);
   --bs-btn-border-color: rgba(255, 255, 255, 0.1);
   --bs-btn-bg: transparent;
 }
@@ -60,9 +61,9 @@
   --bs-pagination-hover-bg: transparent;
   --bs-pagination-hover-border-color: var(--tophat-deeply-border);
   --bs-pagination-active-color: #fff;
-  --bs-pagination-active-bg: rgb(from var(--bs-primary-base) r g b / 0.9);
+  --bs-pagination-active-bg: transparent;
   --bs-pagination-active-border-color: var(--tophat-deeply-border);
-  --bs-pagination-disabled-bg: rgba(85, 85, 85, 0.3);
+  --bs-pagination-disabled-bg: transparent;
   --bs-pagination-disabled-border-color: var(--tophat-deeply-border);
 }
 
@@ -70,22 +71,9 @@
   --bs-card-bg: var(--tophat-deeply-panel);
   --bs-card-border-color: var(--tophat-deeply-border);
   --bs-card-cap-bg: rgb(110.49999999999999, 110.49999999999999, 110.49999999999999);
-}
-
-& :where(.card .card-header, .card .card-footer) {
-  background-color: inherit;
-}
-
-& :where(.card.bg-primary, .card.theme-primary, .card.bg-light) {
-  --bs-card-color: var(--tophat-dark);
-}
-
-& :where(.card.bg-primary, .card.theme-primary) {
-  --bs-card-bg: var(--bs-primary-base);
-}
-
-& :where(.card.bg-light) {
-  --bs-card-bg: var(--tophat-light);
+  /* TopHat's #cccccc text reads at 3.18:1 on its gray card caps; white reads
+     at 5.1:1. */
+  --bs-card-cap-color: #fff;
 }
 
 & :where(.dialog) {
@@ -116,28 +104,17 @@
 }
 
 & :where(.breadcrumb) {
-  --bs-breadcrumb-bg: #212529;
   --bs-breadcrumb-link-active-color: #adb5bd;
 }
 
-& :where(.toast) {
-  --bs-toast-bg: rgba(85, 85, 85, 0.4);
-  --bs-toast-header-bg: var(--bs-toast-bg);
+& :where(.table) {
+  --bs-table-border-color: rgba(255, 255, 255, 0.3);
 }
 
-& :where(pre:not(.highlight pre)) {
-  background-color: var(--bs-fg-body);
-  color: var(--bs-bg-body);
+& :where(.table-striped > tbody > tr:nth-of-type(odd) > *) {
+  --bs-table-bg-type: rgba(255, 255, 255, 0.05);
 }
 
-& :where(.alert) {
-  --bs-theme-bg-subtle: var(--bs-theme-bg);
-  --bs-theme-fg: var(--bs-theme-contrast);
-  --bs-alert-link-color: var(--bs-theme-contrast, var(--bs-link-color));
+& :where(.table-hover > tbody > tr:hover > *) {
+  --bs-table-bg-state: rgba(255, 255, 255, 0.075);
 }
-
-& :where(.alert a) {
-  text-decoration: underline;
-}
-
-{% include skins/deeply-tables.css %}

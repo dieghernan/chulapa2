@@ -252,8 +252,7 @@ their original colors and stay below the threshold:
   Skeeblu and Wandoo.
 - Navigation links in Mickie and Skeeblu, and Mickie's navbar focus
   indicator.
-- In Deeply's dark mode, the white labels of primary and danger buttons and
-  the white text on themed table rows.
+- In Deeply's dark mode, the white labels of primary and danger buttons.
 
 The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
 describes the contrast checks.

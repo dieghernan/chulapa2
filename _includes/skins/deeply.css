@@ -6,21 +6,11 @@ color-scheme: dark;
 --bs-primary-base: #FF550B;
 --bs-secondary-base: #303030;
 --bs-success-base: #015668;
---bs-danger-base: #ff4661;
---bs-info-base: #0e7bbe;
+--bs-danger-base: #FF304F;
+--bs-info-base: #0F81C7;
 --bs-warning-base: #0DE2EA;
-/* Chulapa's Deeply set the previous and next links in its primary color. */
---chulapa-post-nav-color: var(--bs-primary-fg);
 
 {% include skins/tophat.css labels='black,white,white,black,black,black,var(--tophat-inverse-label)' %}
-
-& :where(a:not([class])) {
-  text-decoration-thickness: 2px;
-}
-
-& :where(.alert) {
-  --bs-alert-border-width: 0;
-}
 
 {% unless include.variant_scheme %}
 {% include skins/deeply-dark.css %}
