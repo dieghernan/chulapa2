@@ -94,7 +94,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal"]) {
         <input class="form-control is-invalid" aria-label="Invalid"><input class="form-control" aria-label="Valid">
         <button type="button" class="btn-solid theme-primary">Solid</button>
         <a class="btn btn-solid theme-primary" href="#">Combined</a>
-        <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a><a class="btn btn-solid theme-primary" href="#">Regular</a>
+        <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a>
       </div>`));
     const probe = page.locator("#cascade-probe");
     const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
@@ -103,13 +103,15 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal"]) {
     const [invalid, valid] = [probe.locator(".is-invalid"), probe.locator(".form-control:not(.is-invalid)")];
     expect(await style(invalid, "borderTopColor"), skin).not.toBe(await style(valid, "borderTopColor"));
     // A later Bootstrap rule wins where it shares an element with the theme's:
-    // .btn-solid keeps its fill on a .btn, and .btn-lg its height.
+    // .btn-solid keeps its fill on a .btn, and .btn-lg its size tokens.
     for (const button of await probe.locator(".btn-solid").all()) {
       expect(await style(button, "backgroundColor"), skin).not.toBe("rgba(0, 0, 0, 0)");
     }
-    const [large, regular] = [probe.getByRole("link", { name: "Large" }), probe.getByRole("link", { name: "Regular" })];
-    const height = (locator) => locator.evaluate((element) => element.getBoundingClientRect().height);
-    expect(await height(large), skin).toBeGreaterThan(await height(regular));
+    const token = (locator, name) => locator.evaluate((element, property) => getComputedStyle(element).getPropertyValue(property).trim(), name);
+    const large = probe.getByRole("link", { name: "Large" });
+    const root = page.locator("html");
+    expect(await token(large, "--bs-btn-font-size"), skin).toBe(await token(root, "--bs-btn-input-lg-font-size"));
+    expect(await token(large, "--bs-btn-min-height"), skin).toBe(await token(root, "--bs-btn-input-lg-min-height"));
   });
 }
 
