@@ -627,8 +627,8 @@ test("leaves the images of a Leaflet map square", async ({ page }) => {
 test("keeps code away from the edges of highlighted blocks", async ({ page }) => {
   await page.goto("test/article/reboot/");
   const code = page.locator(".highlight pre").first();
-  // The end side also leaves room for the copy button.
-  await expect(code).toHaveCSS("padding", "16px 52px 16px 16px");
+  // Even horizontal padding; the top also leaves room for the copy button.
+  await expect(code).toHaveCSS("padding", "38px 16px 16px");
   await expect(code).toHaveCSS("border-radius", "8px");
 });
 
