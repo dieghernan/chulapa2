@@ -40,11 +40,9 @@
 --bs-primary-base: #FF550B;
 --bs-secondary-base: #303030;
 --bs-success-base: #015668;
---bs-danger-base: #ff4661;
---bs-info-base: #0e7bbe;
+--bs-danger-base: #FF304F;
+--bs-info-base: #0F81C7;
 --bs-warning-base: #0DE2EA;
-/* Chulapa's Deeply set the previous and next links in its primary color. */
---chulapa-post-nav-color: var(--bs-primary-fg);
 
 /*!
 MIT License
@@ -191,14 +189,6 @@ SOFTWARE.
 
 
 
-& :where(a:not([class])) {
-  text-decoration-thickness: 2px;
-}
-
-& :where(.alert) {
-  --bs-alert-border-width: 0;
-}
-
 
 --bs-bg-body: #000;
 --bs-fg-body: #cccccc;
@@ -209,13 +199,14 @@ SOFTWARE.
 --tophat-deeply-panel: rgb(12.75, 12.75, 12.75);
 --tophat-deeply-recessed: rgb(21.628378378378386, 24.250000000000004, 26.871621621621628);
 --tophat-deeply-border: rgba(0, 0, 0, 0.6);
---chulapa-skin-nav-bg: black;
---chulapa-skin-nav-fg: rgb(127.5, 127.5, 127.5);
---chulapa-skin-nav-hover: rgb(191.25, 191.25, 191.25);
+/* TopHat's .navbar-dark.bg-primary, with Bootstrap 4's navbar-dark link colors
+   flattened on its #111111 surface. */
+--chulapa-skin-nav-bg: #111111;
+--chulapa-skin-nav-fg: rgb(136, 136, 136);
+--chulapa-skin-nav-hover: #fff;
 --chulapa-skin-nav-active: #fff;
 --chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-disabled: #333333;
---chulapa-skin-nav-hover-bg: rgb(25.5, 25.5, 25.5);
+--chulapa-skin-nav-disabled: rgb(76.5, 76.5, 76.5);
 
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
@@ -240,10 +231,6 @@ SOFTWARE.
 }
 
 
-& :where(.chulapa-navbar .nav-link:is(:hover, :focus-visible)) {
-  background-color: var(--chulapa-skin-nav-hover-bg);
-}
-
 
 
 & :where(.navbar.bg-primary) {
@@ -251,7 +238,7 @@ SOFTWARE.
 }
 
 & :where(.chulapa-navbar .navbar-toggler) {
-  --bs-btn-color: rgba(255, 255, 255, 0.4);
+  --bs-btn-color: rgba(255, 255, 255, 0.5);
   --bs-btn-border-color: rgba(255, 255, 255, 0.1);
   --bs-btn-bg: transparent;
 }
@@ -289,9 +276,9 @@ SOFTWARE.
   --bs-pagination-hover-bg: transparent;
   --bs-pagination-hover-border-color: var(--tophat-deeply-border);
   --bs-pagination-active-color: #fff;
-  --bs-pagination-active-bg: rgb(from var(--bs-primary-base) r g b / 0.9);
+  --bs-pagination-active-bg: transparent;
   --bs-pagination-active-border-color: var(--tophat-deeply-border);
-  --bs-pagination-disabled-bg: rgba(85, 85, 85, 0.3);
+  --bs-pagination-disabled-bg: transparent;
   --bs-pagination-disabled-border-color: var(--tophat-deeply-border);
 }
 
@@ -299,22 +286,9 @@ SOFTWARE.
   --bs-card-bg: var(--tophat-deeply-panel);
   --bs-card-border-color: var(--tophat-deeply-border);
   --bs-card-cap-bg: rgb(110.49999999999999, 110.49999999999999, 110.49999999999999);
-}
-
-& :where(.card .card-header, .card .card-footer) {
-  background-color: inherit;
-}
-
-& :where(.card.bg-primary, .card.theme-primary, .card.bg-light) {
-  --bs-card-color: var(--tophat-dark);
-}
-
-& :where(.card.bg-primary, .card.theme-primary) {
-  --bs-card-bg: var(--bs-primary-base);
-}
-
-& :where(.card.bg-light) {
-  --bs-card-bg: var(--tophat-light);
+  /* TopHat's #cccccc text reads at 3.18:1 on its gray card caps; white reads
+     at 5.1:1. */
+  --bs-card-cap-color: #fff;
 }
 
 & :where(.dialog) {
@@ -345,117 +319,20 @@ SOFTWARE.
 }
 
 & :where(.breadcrumb) {
-  --bs-breadcrumb-bg: #212529;
   --bs-breadcrumb-link-active-color: #adb5bd;
 }
 
-& :where(.toast) {
-  --bs-toast-bg: rgba(85, 85, 85, 0.4);
-  --bs-toast-header-bg: var(--bs-toast-bg);
-}
-
-& :where(pre:not(.highlight pre)) {
-  background-color: var(--bs-fg-body);
-  color: var(--bs-bg-body);
-}
-
-& :where(.alert) {
-  --bs-theme-bg-subtle: var(--bs-theme-bg);
-  --bs-theme-fg: var(--bs-theme-contrast);
-  --bs-alert-link-color: var(--bs-theme-contrast, var(--bs-link-color));
-}
-
-& :where(.alert a) {
-  text-decoration: underline;
-}
-
 & :where(.table) {
-  --bs-table-color: #fff;
   --bs-table-border-color: rgba(255, 255, 255, 0.3);
 }
 
 & :where(.table-striped > tbody > tr:nth-of-type(odd) > *) {
-  --bs-table-bg-type: var(--deeply-table-stripe, rgba(255, 255, 255, 0.05));
+  --bs-table-bg-type: rgba(255, 255, 255, 0.05);
 }
 
 & :where(.table-hover > tbody > tr:hover > *) {
-  --bs-table-bg-state: var(--deeply-table-hover, rgba(255, 255, 255, 0.075));
+  --bs-table-bg-state: rgba(255, 255, 255, 0.075);
 }
-
-
-
-  
-& :where(.table:is(.theme-primary, .table-primary), .table :is(.theme-primary, .table-primary)) {
-  --bs-theme-bg-subtle: var(--bs-primary-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(240.5, 72.9385245902, 0);
-}
-
-  
-& :where(.table:is(.theme-secondary, .table-secondary), .table :is(.theme-secondary, .table-secondary)) {
-  --bs-theme-bg-subtle: var(--bs-secondary-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(124.5, 124.5, 124.5);
-}
-
-  
-& :where(.table:is(.theme-success, .table-success), .table :is(.theme-success, .table-success)) {
-  --bs-theme-bg-subtle: var(--bs-success-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(0.7571428571, 65.1142857143, 78.7428571429);
-}
-
-  
-& :where(.table:is(.theme-info, .table-info), .table :is(.theme-info, .table-info)) {
-  --bs-theme-bg-subtle: var(--bs-info-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(12.25, 107.625, 166.25);
-}
-
-  
-& :where(.table:is(.theme-danger, .table-danger), .table :is(.theme-danger, .table-danger)) {
-  --bs-theme-bg-subtle: var(--bs-danger-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(255, 44.5, 75.2216216216);
-}
-
-  
-& :where(.table:is(.theme-warning, .table-warning), .table :is(.theme-warning, .table-warning)) {
-  --bs-theme-bg-subtle: var(--bs-warning-base);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(11.6578947368, 202.6680161943, 209.8421052632);
-}
-
-
-& :where(.table.table-light, .table .table-light) {
-  --bs-theme-bg-subtle: var(--tophat-light);
-  --bs-theme-fg: var(--tophat-dark);
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: rgb(219.25, 219.25, 219.25);
-}
-
-& :where(.table.table-dark, .table .table-dark) {
-  --bs-theme-bg-subtle: var(--tophat-dark);
-  --bs-theme-fg: #fff;
-  --deeply-table-stripe: transparent;
-  --deeply-table-hover: black;
-}
-
-& :where(.table .table-active) {
-  --bs-table-bg-state: rgba(0, 0, 0, 0.075);
-  --deeply-table-hover: rgba(0, 0, 0, 0.075);
-}
-
-& :where(.table-hover .table-active:hover > *) {
-  --bs-table-color-state: rgb(70%, 70%, 70%);
-}
-
 
 
 
@@ -551,11 +428,9 @@ SOFTWARE.
 --bs-primary-base: #FF550B;
 --bs-secondary-base: #303030;
 --bs-success-base: #015668;
---bs-danger-base: #ff4661;
---bs-info-base: #0e7bbe;
+--bs-danger-base: #FF304F;
+--bs-info-base: #0F81C7;
 --bs-warning-base: #0DE2EA;
-/* Chulapa's Deeply set the previous and next links in its primary color. */
---chulapa-post-nav-color: var(--bs-primary-fg);
 
 /*!
 MIT License
@@ -701,14 +576,6 @@ SOFTWARE.
 
 
 
-
-& :where(a:not([class])) {
-  text-decoration-thickness: 2px;
-}
-
-& :where(.alert) {
-  --bs-alert-border-width: 0;
-}
 
 
 color-scheme: light;

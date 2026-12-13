@@ -1695,6 +1695,10 @@ corner radii, with these changes:
   and ripples.
 - TopHat skins keep chulapa's palette overrides and fonts. `hootstrap`
   maps to TopHat's Hollar.
+- `deeply` follows the original TopHat theme instead of
+  chulapa's adaptation: TopHat's danger and info colors, a
+  `#111111` navbar, transparent pagination, and Bootstrap's own alerts, table
+  rows, cards, breadcrumbs and code blocks.
 - Sketchy is not bundled.
 - A skin without a dark counterpart gets a generated one with
   `use-dual-mode`.
@@ -2902,8 +2906,7 @@ their original colors and stay below the threshold:
   Skeeblu and Wandoo.
 - Navigation links in Mickie and Skeeblu, and Mickie's navbar focus
   indicator.
-- In Deeply's dark mode, the white labels of primary and danger buttons and
-  the white text on themed table rows.
+- In Deeply's dark mode, the white labels of primary and danger buttons.
 
 The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
 describes the contrast checks.
