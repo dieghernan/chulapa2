@@ -843,9 +843,35 @@ sets the link back from each footnote to an up arrow:</p>
   <span class="na">footnote_backlink</span><span class="pi">:</span> <span class="s2">"</span><span class="s">&amp;uarr;"</span>
 </code></pre></div></div>
 
-<p>The theme already adds a permalink to every content heading. Leave
-Kramdown’s <code class="language-plaintext highlighter-rouge">header_links</code> option off: it adds a second link to each heading
-and changes the heading’s accessible name.</p>
+<p>Keep Kramdown as the Markdown processor, with GitHub-flavored input. Heading
+permalinks, tables of contents, footnotes, attribute lists such as
+<code class="language-plaintext highlighter-rouge">{: .caption}</code> and fenced code blocks depend on its HTML. The theme already
+adds a permalink to every content heading.</p>
+
+<p>A few Kramdown and Liquid options change what the theme reads:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">header_links</code>: adds a second link to each heading and changes the
+heading’s accessible name. Leave it off.</li>
+  <li><code class="language-plaintext highlighter-rouge">auto_ids: false</code>: headings lose their <code class="language-plaintext highlighter-rouge">id</code>, so they get no permalink and
+pages show no table of contents.</li>
+  <li><code class="language-plaintext highlighter-rouge">parse_block_html: true</code>: turns the theme’s indented snippet markup into code
+blocks. To use Markdown inside one HTML block, give it <code class="language-plaintext highlighter-rouge">markdown="1"</code>
+instead.</li>
+  <li><code class="language-plaintext highlighter-rouge">input: kramdown</code>: drops fenced code blocks, so code and Mermaid diagrams show
+as plain text.</li>
+  <li><code class="language-plaintext highlighter-rouge">math_engine</code>: keep the default, <code class="language-plaintext highlighter-rouge">mathjax</code>. With <code class="language-plaintext highlighter-rouge">nil</code>, MathJax no longer
+reads inline math.</li>
+  <li><code class="language-plaintext highlighter-rouge">liquid.strict_variables: true</code>: stops the build, since the theme’s includes
+read optional settings.</li>
+</ul>
+
+<p>Other options, such as <code class="language-plaintext highlighter-rouge">auto_id_prefix</code>, <code class="language-plaintext highlighter-rouge">header_offset</code>, footnote settings,
+<code class="language-plaintext highlighter-rouge">hard_wrap</code> and <code class="language-plaintext highlighter-rouge">syntax_highlighter_opts</code>, work with the theme. An empty
+<code class="language-plaintext highlighter-rouge">excerpt_separator</code> leaves posts without an excerpt, so give them an
+<code class="language-plaintext highlighter-rouge">excerpt</code> in their front matter for cards, feeds and link previews.
+The theme writes its own metadata and feeds, so jekyll-seo-tag and jekyll-feed
+are not needed.</p>
 
             </div>
           </article>
