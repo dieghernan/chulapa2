@@ -85,6 +85,9 @@ test("shows a page's position in each of its series", async ({ page }) => {
   await expect.poll(() => markerTransform(walk.locator("summary"))).toBe("matrix(0, 1, -1, 0, 0, 0)");
   await expect(index.locator("li")).toHaveText(["Start at the Plaza Mayor", "walk middle", "A detour through La Latina", "End at San Miguel"]);
   await expect(index.locator('[aria-current="page"]')).toHaveText("Start at the Plaza Mayor");
+  // As in chulapa, bold marks only the current chapter.
+  await expect(index.locator('[aria-current="page"]')).toHaveCSS("font-weight", "700");
+  await expect(index.getByRole("link").first()).toHaveCSS("font-weight", "400");
 
   // The tapas tour's own counter and index labels.
   const tapas = series(page, "Tapas tour");

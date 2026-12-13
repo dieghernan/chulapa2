@@ -69,6 +69,10 @@ test("inserts a single YouTube player only after activating a preview", async ({
   const play = page.getByRole("button", { name: "Play Menorca - Isla Bonita", exact: true });
   await play.scrollIntoViewIfNeeded();
   await expect(preview.locator("img")).toHaveAttribute("src", /\/mqdefault\.jpg$/);
+  // video_res sizes the preview only; the metadata keeps the size every video has.
+  await expect(preview.locator('[itemprop="thumbnailUrl"]')).toHaveCount(0);
+  await expect(page.locator('[itemscope]:has([data-chulapa-youtube]) [itemprop="thumbnailUrl"]').first())
+    .toHaveAttribute("href", /\/hqdefault\.jpg$/);
   await expect(previews.nth(1).locator("img")).toHaveAttribute("src", /\/hqdefault\.jpg$/);
   await expect(previews.locator("iframe")).toHaveCount(0);
   expect(requests).toEqual([]);

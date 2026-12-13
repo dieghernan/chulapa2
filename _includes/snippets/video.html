@@ -6,7 +6,7 @@
   dailymotion, google-drive and bilibili. YouTube loads on activation unless
   nolazy=true. A deferred preview uses thumbnail_url or video_res. Other
   iframe players load lazily. Video metadata uses name, thumbnail_url,
-  upload_date, description and duration.
+  upload_date, description and duration, never video_res.
   An incomplete embed renders nothing.
 {%- endcomment -%}
 {%- assign video_file = include.fileurl | strip -%}
@@ -55,12 +55,16 @@
     {%- assign video_upload = video_upload | date_to_xmlschema -%}
   {%- endif -%}
   {%- capture video_thumbnail -%}{%- include snippets/jsonld-url.html value=include.thumbnail_url -%}{%- endcapture -%}
+  {%- assign video_preview_image = video_thumbnail -%}
   {%- if video_youtube_id and video_thumbnail == empty -%}
-    {%- assign video_resolution = 'hqdefault' -%}
-    {%- if video_preview -%}
-      {%- assign video_resolution = include.video_res | strip | default: video_resolution | url_encode -%}
-    {%- endif -%}
-    {%- assign video_thumbnail = 'https://i.ytimg.com/vi/' | append: video_youtube_id | append: '/' | append: video_resolution | append: '.jpg' -%}
+    {%- comment -%}
+      Every YouTube video has hqdefault, so the metadata uses it. video_res
+      only changes the preview: a size such as maxresdefault may not exist.
+    {%- endcomment -%}
+    {%- assign video_thumbnail_base = 'https://i.ytimg.com/vi/' | append: video_youtube_id | append: '/' -%}
+    {%- assign video_thumbnail = video_thumbnail_base | append: 'hqdefault.jpg' -%}
+    {%- assign video_resolution = include.video_res | strip | default: 'hqdefault' | url_encode -%}
+    {%- assign video_preview_image = video_thumbnail_base | append: video_resolution | append: '.jpg' -%}
   {%- endif -%}
 <div class="my-5" itemscope itemtype="https://schema.org/VideoObject" itemid="{{ video_schema_id | escape }}">
   {%- unless video_schema_name == empty %}
@@ -96,7 +100,7 @@
   <div class="ratio-16x9 position-relative overflow-hidden rounded-5 bg-2"
        data-chulapa-youtube="{{ video_url | escape }}" data-video-title="{{ video_name | escape }}"
        data-play-label="{{ video_play_label | escape }}">
-    <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_thumbnail | escape_once }}" alt="" loading="lazy" decoding="async">
+    <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_preview_image | escape_once }}" alt="" loading="lazy" decoding="async">
     <a class="chulapa-youtube-activation d-flex position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center border-0 bg-transparent"
        href="https://www.youtube.com/watch?v={{ video_youtube_id | escape }}" aria-label="{{ video_watch_label | escape }}">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="72" height="72">
