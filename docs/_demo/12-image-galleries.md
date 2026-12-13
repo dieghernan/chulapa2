@@ -30,8 +30,8 @@ that a front matter default gives to the images of a folder. With
 `photoswipe=true`, a click opens the image in a full-screen viewer, with
 its alternative text as a caption.
 
-See the [gallery guide]({{ '/docs/rich-content' | relative_url }}#image-galleries-and-carousels)
-and the [include parameters]({{ '/docs/includes' | relative_url }}#galleries).
+See the [gallery guide]({% link _docs/rich-content.md %}#image-galleries-and-carousels)
+and the [include parameters]({% link _docs/includes.md %}#galleries).
 
 Add `gallery_alts` to the page's front matter. For the external examples,
 assign `madrid` in the page body before the first include.

@@ -58,9 +58,9 @@ author:
 ```
 
 A link `url` without `:` or `/`, such as `octocat@example.com`, becomes an
-email link. The [next demo]({{ '/demo/07-guest-author-without-avatar' | relative_url }}) shows a card
+email link. The [next demo]({% link _demo/07-guest-author-without-avatar.md %}) shows a card
 with only a name and links.
 
-See the [author settings]({{ '/docs/front-matter' | relative_url }}#article-header).
+See the [author settings]({% link _docs/front-matter.md %}#article-header).
 
 {% include photo-credit.html id="guest-author" %}

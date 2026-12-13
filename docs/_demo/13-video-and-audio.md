@@ -12,14 +12,14 @@ series:
 
 {% include snippets/series-chapters.html %}
 
-See the [video and audio guide]({{ '/docs/rich-content' | relative_url }}#video-and-audio)
-and the [include parameters]({{ '/docs/includes' | relative_url }}#video-and-audio).
+See the [video and audio guide]({% link _docs/rich-content.md %}#video-and-audio)
+and the [include parameters]({% link _docs/includes.md %}#video-and-audio).
 
 ## Video
 
 `snippets/video.html` embeds a video at the width of the article. This
 YouTube preview loads the player on activation. The
-[video metadata reference]({{ '/docs/seo-and-feeds' | relative_url }}#videos)
+[video metadata reference]({% link _docs/seo-and-feeds.md %}#videos)
 shows which fields to supply for structured data.
 
 ```liquid

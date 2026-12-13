@@ -28,5 +28,5 @@ google-scholar: true
 
 For a journal article or a page with several authors, give `citation` a
 map of CSL fields, as the
-[front matter reference]({{ '/docs/front-matter' | relative_url }}#citation)
+[front matter reference]({% link _docs/front-matter.md %}#citation)
 shows.

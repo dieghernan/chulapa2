@@ -39,6 +39,6 @@ random_label: <h2 class="fs-xl">More demos</h2>
 order shuffled at each build. Related documents share tags with the page:
 this one shares `layout-default` and `header-post` with other demos.
 
-See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
+See the [header settings]({% link _docs/front-matter.md %}#header).
 
 {% include photo-credit.html id="post-header" %}

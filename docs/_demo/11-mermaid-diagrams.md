@@ -21,7 +21,7 @@ with `series` in each page's front matter.
 `mermaid: true` loads [Mermaid](https://mermaid.js.org/) for the page. Each
 code block marked `mermaid` becomes a diagram in the skin's colors, and
 redraws when the color mode changes. See the
-[diagram guide]({{ '/docs/rich-content' | relative_url }}#diagrams).
+[diagram guide]({% link _docs/rich-content.md %}#diagrams).
 
 ```yaml
 ---

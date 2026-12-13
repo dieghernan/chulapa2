@@ -20,7 +20,7 @@ and other contributors. Each image shows the same sample content, so you can
 compare colors, typography and components. Open a preview for the settings
 and interactive examples, and use the skin selector there to switch skins.
 To see the colors and fonts behind a skin, open the
-[skin variables explorer]({{ '/variables' | relative_url }}).
+[skin variables explorer]({% link _pages/variables.md %}).
 
 {% include photo-credit.html id="madrid-motorway" %}
 

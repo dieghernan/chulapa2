@@ -36,7 +36,7 @@ series:
 
 Pick a skin to preview it on the page below. The selector changes only
 this page. To use a skin on your site, copy the setting it shows into
-`_config.yml`, as [Theming and skins]({{ "./docs/theming#skin-settings" | relative_url }})
+`_config.yml`, as [Theming and skins]({{ '/docs/theming#skin-settings' | relative_url }})
 explains.
 
 {% include catalog/skin-setup.md %}
