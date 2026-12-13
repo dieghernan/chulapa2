@@ -183,10 +183,11 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   `snippets/cloud-fragment.html` include. The footer now sits inside
   `<main>`, aligned with the article. The previous and next links take the
   link color on hover instead of a filled button, so a skin's
-  `--chulapa-post-nav-hover-*` colors now fill only the blog pagination. Related and random articles are now
-  carousels of up to six cards with each document's title and subtitle,
-  instead of three cards with a date. Cards that all fit
-  sit centered. Touch screens swipe through them; with a mouse, previous and
+  `--chulapa-post-nav-hover-*` colors now fill only the blog pagination.
+  Related and random articles are now carousels of up to six cards instead
+  of three. Each card shows the document's title, its subtitle or a short
+  excerpt, and the month and year of a dated document unless it sets
+  `show_date: false`. Cards that all fit sit centered. Touch screens swipe through them; with a mouse, previous and
   next buttons show while some card does not fit. Random articles are
   still picked when the site is built. Without `cloudtag_url` or
   `cloudcategory_url`, tags and categories show as badges without links.

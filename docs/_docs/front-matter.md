@@ -128,7 +128,7 @@ data with or without the panel.
 | `show_tags` | Shows `tags` as badges. |
 | `cloudcategory_url` | Category cloud page the category badges link to. Without it, they are not links. |
 | `cloudtag_url` | Tag cloud page the tag badges link to. Without it, they are not links. |
-| `show_related` | Shows up to six related documents as a carousel of cards. |
+| `show_related` | Shows up to six related documents as a carousel of cards, each with the title, the subtitle or a short excerpt, and the month and year of a dated document. |
 | `related_label` | HTML above the related documents, such as `<h2>Related</h2>`. |
 | `show_random` | Shows the same documents in a second carousel, in an order shuffled at build time. |
 | `random_label` | HTML above the random documents. |
