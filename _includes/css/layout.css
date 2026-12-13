@@ -1325,7 +1325,9 @@ article .chulapa-figure > figcaption.caption {
 }
 
 /* With linenos, Rouge nests a table of two pre elements inside the block. They
-   take the block's font size and leave the padding to it. */
+   take the block's font size and leave the padding to it. Kramdown's global
+   line_numbers option names the cells .rouge-gutter and .rouge-code instead of
+   .gutter and .code. */
 .highlight .rouge-table pre {
   padding: 0;
   margin: 0;
@@ -1334,7 +1336,7 @@ article .chulapa-figure > figcaption.caption {
 
 /* The gutter fits its numbers. They keep the code's color, since some
    palettes leave no contrast to fade, and a faint rule separates them. */
-.highlight .rouge-table .gutter {
+.highlight .rouge-table :is(.gutter, .rouge-gutter) {
   inline-size: 1%;
   padding-block: 0;
   padding-inline: 0 0.75rem;
@@ -1342,14 +1344,14 @@ article .chulapa-figure > figcaption.caption {
   border-inline-end: 1px solid color-mix(in oklch, currentcolor 30%, transparent);
 }
 
-.highlight .rouge-table .code {
+.highlight .rouge-table :is(.code, .rouge-code) {
   padding-block: 0;
   padding-inline: 0.75rem 0;
 }
 
 /* With mark_lines, Rouge ends the code with an extra empty line, so the cells
    align at the top to keep each number beside its line. */
-.highlight .rouge-table :is(.gutter, .code) {
+.highlight .rouge-table :is(.gutter, .rouge-gutter, .code, .rouge-code) {
   vertical-align: top;
 }
 
