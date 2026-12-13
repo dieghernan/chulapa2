@@ -38,6 +38,20 @@ test("paints the landing page from the header to the footer in the hero's color"
   }
 });
 
+// The landing page's link hover color is its text color, so the previous and
+// next titles take an underline on hover instead.
+test("underlines the adjacent link titles on hover in landing pages", async ({ page }) => {
+  await page.goto(`test/skins/towards/${landing}`);
+  await page.locator("main").evaluate((main) => main.insertAdjacentHTML("beforeend", `
+    <nav class="chulapa-post-nav" aria-label="Adjacent pages">
+      <a class="btn-link text-decoration-none" href="#" rel="prev"><span class="text-truncate">Previous page</span></a>
+    </nav>`));
+  const title = page.locator(".chulapa-post-nav .text-truncate");
+  await expect(title).toHaveCSS("text-decoration-line", "none");
+  await page.locator('.chulapa-post-nav a[rel="prev"]').hover();
+  await expect(title).toHaveCSS("text-decoration-line", "underline");
+});
+
 test("takes chulapa's landing page colors from the skin variables", async ({ page }) => {
   await page.goto(`test/tokens/${landing}`);
   await expect(page.locator("main")).toHaveCSS("background-color", "rgb(43, 29, 58)");
