@@ -241,8 +241,13 @@
   color: inherit;
 }
 
+/* Chulapa's overlay barely darkens a light photo at the title's height. A
+   centered halo keeps the white text readable around every glyph. */
 .chulapa-hero-photo :is(h1, .chulapa-subtitle) {
-  text-shadow: 0.1rem 0.1rem 0.2rem black;
+  text-shadow:
+    0 0 0.125rem black,
+    0 0 0.5rem black,
+    0 0 1.5rem rgb(0 0 0 / 70%);
 }
 
 .chulapa-hero-divider {
