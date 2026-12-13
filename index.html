@@ -206,37 +206,16 @@
               <h1 class="p-name fs-6xl"><span class="chulapa">chulapa2</span></h1>
               <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-3xl">Blogs, portfolios and personal sites on Bootstrap 6</p>
-              <nav class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-7" aria-label="Get started">
-                <a class="btn-solid theme-info btn-lg" href="/chulapa2/docs/create-a-site">
-                  <i class="bi bi-window-plus" aria-hidden="true"></i> Create a site
+              <div class="btn-group-vertical mt-12" role="group">
+                <a class="btn btn-outline btn-lg chulapa-btn-project" href="https://dieghernan.github.io/chulapa2/docs/create-a-site">
+                  <i class="bi bi-window-plus me-1" aria-hidden="true"></i>
+                  Create a site
                 </a>
-                <div class="btn-group">
-                  <button class="btn-solid theme-inverse btn-lg" type="button"
-                          data-bs-toggle="menu" data-bs-auto-close="outside" aria-expanded="false" aria-controls="home-ai-menu">
-                    <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
-                    AI &amp; Agents <i class="bi bi-chevron-expand" aria-hidden="true"></i>
-                  </button>
-                  <div class="menu" id="home-ai-menu" style="--bs-menu-min-width: 240px;">
-                    <a class="menu-item d-block" href="/chulapa2/docs/ai-tools">
-                      <span class="chulapa">chulapa2</span> &amp; AI tools
-                    </a>
-                    <hr class="menu-divider">
-                    <a class="menu-item" href="https://chatgpt.com/?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
-                      Ask ChatGPT <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
-                    </a>
-                    <a class="menu-item" href="https://claude.ai/new?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
-                      Ask Claude <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
-                    </a>
-                    <hr class="menu-divider">
-                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/llms.txt" target="_blank" rel="noopener noreferrer">
-                      View llms.txt <i class="bi bi-file-earmark-text ms-auto" aria-hidden="true"></i>
-                    </a>
-                  </div>
-                </div>
-                <a class="btn-solid theme-accent btn-lg" href="/chulapa2/docs">
-                  <i class="bi bi-book" aria-hidden="true"></i> Read the docs
+                <a class="btn btn-outline btn-lg chulapa-btn-project" href="https://dieghernan.github.io/chulapa2/skins">
+                  <i class="bi bi-palette me-1" aria-hidden="true"></i>
+                  Browse the skins
                 </a>
-              </nav>
+              </div>
             </div>
           </div>
         </div>
@@ -245,9 +224,9 @@
         <div class="row justify-content-center">
           <article class="col-12 lg:col-8 py-5">
             <div class="e-content">
-              <p class="callout-warning"><strong>Prototype.</strong> <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the <a href="https://github.com/dieghernan/chulapa2/issues/3">roadmap</a>.</p>
+              <p class="callout-warning"><span class="chulapa">chulapa2</span> is a prototype on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the <a href="https://github.com/dieghernan/chulapa2/issues/3">roadmap</a>.</p>
 
-<p class="fs-lg text-center my-8"><span class="chulapa">chulapa2</span> is a Jekyll theme for blogs, portfolios and personal sites. Pick a ready-made skin or generate one from your own color, write in Markdown, and publish for free on GitHub Pages. It is built on Bootstrap 6, modern CSS and vanilla JavaScript.</p>
+<p class="fs-lg text-center my-8">Pick one of 40+ skins or generate a palette from your own color, write in Markdown, and publish for free on GitHub Pages. <span class="chulapa">chulapa2</span> is a Jekyll theme built on Bootstrap 6, modern CSS and vanilla JavaScript.</p>
 <section class="my-8" aria-labelledby="features">
   <h2 class="text-center mb-6" id="features" aria-label="What you get">What you get<a href="#features" class="chulapa-heading-anchor" title="Permalink to What you get"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to What you get</span></a></h2>
   <div class="row g-6">
@@ -267,6 +246,7 @@
           <p class="fs-3xl fg-primary mb-3"><i class="bi bi-magic" aria-hidden="true"></i></p>
           <h3 class="card-title h5">Auto Themer</h3>
           <p class="card-text">Set one primary color and get a coherent palette with accessible contrast in light and dark modes.</p>
+          <a href="/chulapa2/docs/auto-themer">Generate your palette</a>
         </div>
       </article>
     </div>
@@ -306,6 +286,7 @@
           <p class="fs-3xl fg-primary mb-3"><i class="bi bi-universal-access" aria-hidden="true"></i></p>
           <h3 class="card-title h5">Accessible by default</h3>
           <p class="card-text">Semantic HTML, keyboard navigation and contrast checked in every skin by automated browser tests.</p>
+          <a href="/chulapa2/docs/accessibility-and-performance">Read about accessibility</a>
         </div>
       </article>
     </div>
@@ -315,12 +296,40 @@
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started" aria-label="Get started">Get started<a href="#get-started" class="chulapa-heading-anchor" title="Permalink to Get started"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Get started</span></a></h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
-  <div class="alert theme-inverse d-block col-12 sm:col-8 sm:offset-2 my-12" role="alert">
+<div class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-6">
+  <a class="btn-solid theme-accent btn-lg" href="/chulapa2/docs/create-a-site">
+    <i class="bi bi-window-plus" aria-hidden="true"></i> Create a site
+  </a>
+  <div class="btn-group">
+    <button class="btn-solid theme-inverse btn-lg" type="button" data-bs-toggle="menu" data-bs-auto-close="outside" aria-expanded="false" aria-controls="home-ai-menu">
+      <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+      AI &amp; Agents <i class="bi bi-chevron-expand" aria-hidden="true"></i>
+    </button>
+    <div class="menu" id="home-ai-menu" style="--bs-menu-min-width: 240px;">
+      <a class="menu-item d-block" href="/chulapa2/docs/ai-tools">
+        <span class="chulapa">chulapa2</span> &amp; AI tools
+      </a>
+      <hr class="menu-divider" />
+      <a class="menu-item" href="https://chatgpt.com/?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
+        Ask ChatGPT <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+      </a>
+      <a class="menu-item" href="https://claude.ai/new?q=Read+https%3A%2F%2Fdieghernan.github.io%2Fchulapa2%2Fllms.txt+so+I+can+ask+questions+about+chulapa2." target="_blank" rel="noopener noreferrer">
+        Ask Claude <i class="bi bi-box-arrow-up-right ms-auto" aria-hidden="true"></i>
+      </a>
+      <hr class="menu-divider" />
+      <a class="menu-item" href="https://dieghernan.github.io/chulapa2/llms.txt" target="_blank" rel="noopener noreferrer">
+        View llms.txt <i class="bi bi-file-earmark-text ms-auto" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+  <div class="alert theme-inverse d-block col-12 sm:col-8 sm:offset-2 my-12">
     <p class="fs-xl">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>?</p>
     <div class="d-grid gap-6 mt-7">
-      <a class="btn-solid theme-accent btn-lg mx-auto" type="button" href="/chulapa2/docs/migrating-from-chulapa"><i class="bi bi-book" aria-hidden="true"></i> Migrate your site.</a>
-      <button class="btn-solid btn-lg theme-inverse mx-auto" type="button" data-chulapa-copy="npx skills add dieghernan/chulapa2 --skill chulapa-migration">
-        Install <span class="chulapa">chulapa2</span> migration skill 
+      <a class="btn-solid theme-accent btn-lg mx-auto" href="/chulapa2/docs/migrating-from-chulapa"><i class="bi bi-book" aria-hidden="true"></i> Migrate your site</a>
+      <button class="btn-solid btn-lg theme-inverse mx-auto" type="button" data-chulapa-copy="npx skills add dieghernan/chulapa2 --skill chulapa-migration" hidden="">
+        Install <span class="chulapa">chulapa2</span> migration skill
         <i class="bi bi-copy ms-auto" aria-hidden="true"></i>
       </button>
     </div>

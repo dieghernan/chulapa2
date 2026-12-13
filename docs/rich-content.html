@@ -381,6 +381,20 @@ Spotify’s <code class="language-plaintext highlighter-rouge">type</code> is <c
 diagram follows the color mode. The <a href="../demo/11-mermaid-diagrams">Mermaid demo</a>
 shows both a flowchart and a sequence diagram with their source.</p>
 
+<h2 id="copy-buttons" aria-label="Copy buttons">Copy buttons<a href="#copy-buttons" class="chulapa-heading-anchor" title="Permalink to Copy buttons"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Copy buttons</span></a></h2>
+
+<p>Code blocks get a copy button. To copy any other text, such as a command,
+add a hidden button with the text in <code class="language-plaintext highlighter-rouge">data-chulapa-copy</code>:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;button</span> <span class="na">class=</span><span class="s">"btn-outline btn-sm"</span> <span class="na">type=</span><span class="s">"button"</span> <span class="na">data-chulapa-copy=</span><span class="s">"bundle exec jekyll serve"</span> <span class="na">hidden</span><span class="nt">&gt;</span>
+  Copy the command <span class="nt">&lt;i</span> <span class="na">class=</span><span class="s">"bi bi-copy"</span> <span class="na">aria-hidden=</span><span class="s">"true"</span><span class="nt">&gt;&lt;/i&gt;</span>
+<span class="nt">&lt;/button&gt;</span>
+</code></pre></div></div>
+
+<p>The theme shows the button once its script runs, and the button confirms
+each copy. Its <code class="language-plaintext highlighter-rouge">bi-copy</code> icon turns into a check mark for two seconds.
+Keep the button inside the page content.</p>
+
 <h2 id="math" aria-label="Math">Math<a href="#math" class="chulapa-heading-anchor" title="Permalink to Math"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Math</span></a></h2>
 
 <p>Set <code class="language-plaintext highlighter-rouge">mathjax: true</code> in the front matter and write the formula between <code class="language-plaintext highlighter-rouge">$$</code>:</p>
@@ -431,7 +445,7 @@ see the <a href="configuration#icons">icons reference</a>.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#copy-buttons" class="nav-link">Copy buttons</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
                 </nav>
               </div>
             </dialog>

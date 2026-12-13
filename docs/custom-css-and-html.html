@@ -364,6 +364,18 @@ changes:</p>
 <p>The files accept Liquid, so <code class="language-plaintext highlighter-rouge">relative_url</code> adds your site’s path. Analytics
 has its own settings: see <a href="comments-and-analytics">Add comments and analytics</a>.</p>
 
+<h2 id="swap-the-stylesheet-with-a-script" aria-label="Swap the stylesheet with a script">Swap the stylesheet with a script<a href="#swap-the-stylesheet-with-a-script" class="chulapa-heading-anchor" title="Permalink to Swap the stylesheet with a script"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Swap the stylesheet with a script</span></a></h2>
+
+<p>The theme’s stylesheet is <code class="language-plaintext highlighter-rouge">&lt;link id="maincss"&gt;</code>. A script that replaces it,
+such as a skin switcher, should dispatch <code class="language-plaintext highlighter-rouge">chulapa:themechange</code> on
+<code class="language-plaintext highlighter-rouge">document</code> once the new styles apply. The theme then redraws the Mermaid
+diagrams and the toolbar color with the new colors:</p>
+
+<div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">document</span><span class="p">.</span><span class="nf">dispatchEvent</span><span class="p">(</span><span class="k">new</span> <span class="nc">Event</span><span class="p">(</span><span class="dl">"</span><span class="s2">chulapa:themechange</span><span class="dl">"</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>Color mode changes need no event: the theme follows <code class="language-plaintext highlighter-rouge">data-bs-theme</code>.</p>
+
 <h2 id="avoid-copying-theme-files" aria-label="Avoid copying theme files">Avoid copying theme files<a href="#avoid-copying-theme-files" class="chulapa-heading-anchor" title="Permalink to Avoid copying theme files"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Avoid copying theme files</span></a></h2>
 
 <p>A file in your site with the same path as a theme file replaces it, such as
@@ -395,7 +407,7 @@ and the Sass output options.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-css" class="nav-link">Add CSS</a></li><li class="nav-item d-block"><a href="#add-html-to-every-page" class="nav-link">Add HTML to every page</a></li><li class="nav-item d-block"><a href="#avoid-copying-theme-files" class="nav-link">Avoid copying theme files</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-css" class="nav-link">Add CSS</a></li><li class="nav-item d-block"><a href="#add-html-to-every-page" class="nav-link">Add HTML to every page</a></li><li class="nav-item d-block"><a href="#swap-the-stylesheet-with-a-script" class="nav-link">Swap the stylesheet with a script</a></li><li class="nav-item d-block"><a href="#avoid-copying-theme-files" class="nav-link">Avoid copying theme files</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
                 </nav>
               </div>
             </dialog>

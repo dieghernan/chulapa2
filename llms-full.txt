@@ -126,7 +126,7 @@ The template's README explains each file.
 You have a published chulapa2 site. Continue with
 [Add a post, a page and an image](first-post-and-page), or:
 
-- Pick a look in the [skin catalog](../skins) and set it with
+- Pick a look in the [skin catalog](https://dieghernan.github.io/chulapa2/skins) and set it with
   `chulapa-skin` in `_config.yml`.
 - Change the menu, author details and more options from the
   [configuration reference](configuration).
@@ -265,7 +265,7 @@ its filename starts with a date that is not in the future.
 
 You have a blog with your own post, photo and pages. From here:
 
-- Choose a look in the [skin catalog](../skins).
+- Choose a look in the [skin catalog](https://dieghernan.github.io/chulapa2/skins).
 - Find every option for posts and pages in the
   [front matter reference](front-matter).
 - Copy editorial components, such as galleries, video and callouts, from
@@ -479,7 +479,7 @@ changing them.
 
 ## Set the skin
 
-Browse the [skin catalog](../skins) and note the skin's name, shown in its
+Browse the [skin catalog](https://dieghernan.github.io/chulapa2/skins) and note the skin's name, shown in its
 settings. Set it under `chulapa-skin`:
 
 ```yaml
@@ -570,7 +570,7 @@ URL: https://dieghernan.github.io/chulapa2/docs/auto-themer
 
 The Auto Themer turns one primary color into a full palette: buttons,
 links, status colors, page surfaces and text, with readable contrast in
-light and dark modes. Use it when no skin in the [catalog](../skins) fits
+light and dark modes. Use it when no skin in the [catalog](https://dieghernan.github.io/chulapa2/skins) fits
 your brand. All settings go in `_config.yml`.
 
 ## Generate the palette
@@ -957,7 +957,7 @@ domain. See the [Disfora installation guide](https://disfora.com/docs/install#ve
 
 The widget follows the page language and detects the color mode from its
 background. To match your skin, copy the colors, fonts and radii from
-the [skin variables explorer](../variables#disfora) into
+the [skin variables explorer](https://dieghernan.github.io/chulapa2/variables#disfora) into
 [Disfora Styles](https://disfora.com/docs/styles). The
 [configuration reference](configuration#disfora-options) covers the optional
 star ratings, sign-in button and thread URL.
@@ -1021,7 +1021,7 @@ Section: How-to guides
 URL: https://dieghernan.github.io/chulapa2/docs/rich-content
 
 Write posts and pages in Markdown, and add these components where the text
-needs them. The [components page](../sink) shows each one rendered.
+needs them. The [components page](https://dieghernan.github.io/chulapa2/sink) shows each one rendered.
 
 ## Callouts
 
@@ -1093,7 +1093,7 @@ Then show them as a masonry grid or a carousel:
   The viewer shows each image's alternative text from `image_alts` as a
   caption below it.
 
-See the [gallery demos](../demo/12-image-galleries) for working examples.
+See the [gallery demos](https://dieghernan.github.io/chulapa2/demo/12-image-galleries) for working examples.
 For a single image with a caption, see
 [Add a post, a page and an image](first-post-and-page#3-write-a-post).
 
@@ -1115,7 +1115,7 @@ If the video is the main content of the page, use `nolazy=true` on
 iframe players load lazily. `name` labels the player for screen readers.
 Spotify's `type` is `track`, `album` or `playlist`.
 
-Try the [YouTube and Spotify demo](../demo/13-video-and-audio).
+Try the [YouTube and Spotify demo](https://dieghernan.github.io/chulapa2/demo/13-video-and-audio).
 
 ## Diagrams
 
@@ -1132,8 +1132,23 @@ flowchart LR
 ````
 
 `accTitle` and `accDescr` describe the diagram to screen readers. The
-diagram follows the color mode. The [Mermaid demo](../demo/11-mermaid-diagrams)
+diagram follows the color mode. The [Mermaid demo](https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams)
 shows both a flowchart and a sequence diagram with their source.
+
+## Copy buttons
+
+Code blocks get a copy button. To copy any other text, such as a command,
+add a hidden button with the text in `data-chulapa-copy`:
+
+```html
+<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+  Copy the command <i class="bi bi-copy" aria-hidden="true"></i>
+</button>
+```
+
+The theme shows the button once its script runs, and the button confirms
+each copy. Its `bi-copy` icon turns into a check mark for two seconds.
+Keep the button inside the page content.
 
 ## Math
 
@@ -1148,7 +1163,7 @@ $$
 ```
 
 A formula on its own lines shows as a centered block. See both forms in
-the [math demo](../demo/04-hero-project#mathematics).
+the [math demo](https://dieghernan.github.io/chulapa2/demo/04-hero-project#mathematics).
 
 ## Footnotes
 
@@ -1258,6 +1273,19 @@ changes:
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).
 
+## Swap the stylesheet with a script
+
+The theme's stylesheet is `<link id="maincss">`. A script that replaces it,
+such as a skin switcher, should dispatch `chulapa:themechange` on
+`document` once the new styles apply. The theme then redraws the Mermaid
+diagrams and the toolbar color with the new colors:
+
+```js
+document.dispatchEvent(new Event("chulapa:themechange"));
+```
+
+Color mode changes need no event: the theme follows `data-bs-theme`.
+
 ## Avoid copying theme files
 
 A file in your site with the same path as a theme file replaces it, such as
@@ -1293,8 +1321,8 @@ The documentation follows the [llms.txt](https://llmstxt.org/) convention:
 
 | File | Content |
 | --- | --- |
-| [`llms.txt`](../llms.txt) | An index of every documentation page, with links and descriptions. |
-| [`llms-full.txt`](../llms-full.txt) | The full text of the documentation in one Markdown file. |
+| [`llms.txt`](https://dieghernan.github.io/chulapa2/llms.txt) | An index of every documentation page, with links and descriptions. |
+| [`llms-full.txt`](https://dieghernan.github.io/chulapa2/llms-full.txt) | The full text of the documentation in one Markdown file. |
 
 Paste the address of `llms-full.txt` into a chat, or attach the file, and ask
 your question. Tools that browse can start from `llms.txt` and open only the
@@ -1408,6 +1436,8 @@ These settings and front matter keys behave as in chulapa:
   `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
   `navbar-chulapa-*` and `footer-chulapa-*` colors. See
   [Legacy `vars` names](#legacy-vars-names).
+- The `maincss` id on the theme's stylesheet link, for scripts that swap
+  it. See [Swap the stylesheet with a script](custom-css-and-html#swap-the-stylesheet-with-a-script).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and
@@ -2381,9 +2411,9 @@ in `_config.yml`. Sharing and search engine keys are in
 Give every page a layout with a front matter default, as
 [Install the theme](install) shows.
 
-Compare the [default page](../demo/01-plain-page),
-[landing page](../demo/05-landing-page) and
-[minimal layout](../demo/08-minimal-layout) demos.
+Compare the [default page](https://dieghernan.github.io/chulapa2/demo/01-plain-page),
+[landing page](https://dieghernan.github.io/chulapa2/demo/05-landing-page) and
+[minimal layout](https://dieghernan.github.io/chulapa2/demo/08-minimal-layout) demos.
 
 ### Listing layouts
 
@@ -2414,9 +2444,9 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
-See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-header),
-[hero with project links](../demo/04-hero-project) and
-[centered image](../demo/09-image-header) demos.
+See the [banner](https://dieghernan.github.io/chulapa2/demo/02-page-with-image), [post header](https://dieghernan.github.io/chulapa2/demo/03-post-header),
+[hero with project links](https://dieghernan.github.io/chulapa2/demo/04-hero-project) and
+[centered image](https://dieghernan.github.io/chulapa2/demo/09-image-header) demos.
 
 ## Article header
 
@@ -2441,8 +2471,8 @@ See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-head
 | `x_handle` | Account on X for the X Card, with or without `@`. |
 | `links` | List of profile links, each with `url`, `label` and an optional `icon`. A `url` without `:` or `/` becomes a `mailto:` link. |
 
-Compare the [guest author card](../demo/06-guest-author) and the
-[card with only a name and links](../demo/07-guest-author-without-avatar).
+Compare the [guest author card](https://dieghernan.github.io/chulapa2/demo/06-guest-author) and the
+[card with only a name and links](https://dieghernan.github.io/chulapa2/demo/07-guest-author-without-avatar).
 
 ## Tables of contents
 
@@ -2492,7 +2522,7 @@ data with or without the panel.
 A related document shares tags with the page. Each shared tag scores one
 point and the same collection one more. Documents need 3 points.
 
-The [related and random posts demo](../demo/10-related-and-random) shows both
+The [related and random posts demo](https://dieghernan.github.io/chulapa2/demo/10-related-and-random) shows both
 carousels and their front matter.
 
 ## Citation
@@ -2528,7 +2558,7 @@ reads `pdf-url`, `available-date`, `abstract`, `abstract-url`, `keyword`,
 `isbn`, `issn`, `eissn`, `pmid`, `container-title-short`,
 `collection-title`, `page-first` and `page-last`.
 
-The [citation demo](../demo/14-citation) shows the rendered citation and
+The [citation demo](https://dieghernan.github.io/chulapa2/demo/14-citation) shows the rendered citation and
 BibTeX entry.
 
 ## Math and diagrams
@@ -2595,7 +2625,7 @@ section, which takes precedence. Without either, the site has one
 appearance and loads no selector script. [Choose a skin](choose-a-skin)
 walks through the options.
 
-Open the [skin variables explorer](../variables) to inspect resolved colors,
+Open the [skin variables explorer](https://dieghernan.github.io/chulapa2/variables) to inspect resolved colors,
 font stacks and spacing in the bundled skins before choosing overrides.
 
 ## What you can customize
@@ -2780,7 +2810,7 @@ component's own tokens, or the derived token, on the same element.
 
 ## Bundled skins
 
-The [skin catalog](../skins) previews every skin. Names in the same family
+The [skin catalog](https://dieghernan.github.io/chulapa2/skins) previews every skin. Names in the same family
 pair up with `use-dual-mode`:
 
 | Family | Names | Alternate with `use-dual-mode` |
@@ -2833,7 +2863,7 @@ Add these includes to Markdown or HTML pages with
 stable interface: other files in `_includes` are internal and can change
 between releases. To add HTML to every page, use the
 [custom files](configuration#custom-files) instead. The
-[components page](../sink) shows each include rendered.
+[components page](https://dieghernan.github.io/chulapa2/sink) shows each include rendered.
 
 ## Galleries
 
@@ -2865,7 +2895,7 @@ shows one at a time, with a pause button. Both take:
 | `controls` | `false` | `true` adds previous and next buttons. |
 | `indicators` | `false` | `true` adds a button for each image. |
 
-The [gallery demos](../demo/12-image-galleries) show folders, external URLs
+The [gallery demos](https://dieghernan.github.io/chulapa2/demo/12-image-galleries) show folders, external URLs
 and PhotoSwipe.
 
 ## Video and audio
@@ -2895,7 +2925,7 @@ data parameters. It always loads the player on activation.
 `type` is `track` (default), `album` or `playlist`, and `title` names the
 player.
 
-See the [video and audio demo](../demo/13-video-and-audio) for working
+See the [video and audio demo](https://dieghernan.github.io/chulapa2/demo/13-video-and-audio) for working
 YouTube and Spotify examples.
 
 ## Series navigation
@@ -2908,7 +2938,7 @@ Shows the [series](front-matter#series) a page belongs to: its position,
 previous and next links and a collapsible index. Put it where the panel
 should appear, usually at the start of the content.
 
-The [rich content series](../demo/11-mermaid-diagrams) starts with this panel.
+The [rich content series](https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams) starts with this panel.
 
 | Parameter | Default | Effect |
 | --- | --- | --- |
@@ -3102,7 +3132,7 @@ They also get JSON-LD with a `name`, an ISO 8601 `upload_date` and a
 `thumbnail_url`. YouTube supplies its thumbnail when none is set.
 `description` and `duration`, such as `PT3M`, are optional.
 
-See the [YouTube demo](../demo/13-video-and-audio#video) for a complete example.
+See the [YouTube demo](https://dieghernan.github.io/chulapa2/demo/13-video-and-audio#video) for a complete example.
 
 ### Check the graph
 
