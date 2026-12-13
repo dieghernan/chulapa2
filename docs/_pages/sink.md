@@ -216,6 +216,57 @@ guides.forEach((title, index) => {
 });
 ```
 
+With `linenos`, a block numbers its lines; `mark_lines` highlights some.
+
+{% highlight python linenos mark_lines="3 4" %}
+from pathlib import Path
+
+def markdown_pages(directory: Path) -> list[str]:
+    """Return the Markdown pages, without drafts."""
+    return sorted(
+        page.name for page in directory.glob("*.md")
+        if not page.name.startswith("_")
+    )
+{% endhighlight %}
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+````markdown
+
+```yaml
+layout: default
+show_toc: true
+mermaid: true
+```
+
+```javascript
+// Number the guides.
+const guides = ["Install", "Publish"];
+guides.forEach((title, index) => {
+  console.log(`${index + 1}. ${title}`);
+});
+```
+
+With `linenos`, a block numbers its lines; `mark_lines` highlights some.
+
+{% raw %}
+{% highlight python linenos mark_lines="3 4" %}
+from pathlib import Path
+
+def markdown_pages(directory: Path) -> list[str]:
+    """Return the Markdown pages, without drafts."""
+    return sorted(
+        page.name for page in directory.glob("*.md")
+        if not page.name.startswith("_")
+    )
+{% endhighlight %}
+{% endraw %}
+
+````
+
+</details>
+
 A button with `data-chulapa-copy` copies other text, such as a command.
 
 <p class="fs-xs mt-3">
@@ -225,9 +276,21 @@ A button with `data-chulapa-copy` copies other text, such as a command.
   </a>
 </p>
 
-<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+<button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
   Copy <code>bundle exec jekyll serve</code> <i class="bi bi-copy" aria-hidden="true"></i>
 </button>
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+```html
+
+<button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+  Copy <code>bundle exec jekyll serve</code> <i class="bi bi-copy" aria-hidden="true"></i>
+</button>
+
+```
+</details>
 
 ### Footnotes
 

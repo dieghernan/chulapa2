@@ -98,9 +98,11 @@ guides.forEach((title, index) => {
 
 ## Python
 
-```python
-from pathlib import Path
+This block numbers its lines with `linenos` and marks two with
+`mark_lines`.
 
+{% highlight python linenos mark_lines="3 4" %}
+from pathlib import Path
 
 def markdown_pages(directory: Path) -> list[str]:
     """Return the Markdown pages, without drafts."""
@@ -108,7 +110,7 @@ def markdown_pages(directory: Path) -> list[str]:
         page.name for page in directory.glob("*.md")
         if not page.name.startswith("_")
     )
-```
+{% endhighlight %}
 
 ## Ruby
 

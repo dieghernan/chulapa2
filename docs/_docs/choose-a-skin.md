@@ -69,9 +69,9 @@ and loads no selector script.
 
 ## Match the code highlighting
 
-Code blocks follow the skin's colors by default. To use a fixed palette,
-set `highlight` with one of the
-[71 palette names](theming#syntax-highlighting-palettes):
+Code blocks follow the skin's colors by default. To use a fixed palette, or
+`plain` for uncolored code, set `highlight` with one of the
+[palette names](theming#syntax-highlighting-palettes):
 
 ```yaml
 chulapa-skin:

@@ -28,6 +28,13 @@ first = 1
 second = 2
 {% endhighlight %}
 
+A block that marks its second line:
+
+{% highlight ruby mark_lines="2" %}
+opening = "08:00"
+closing = "14:00"
+{% endhighlight %}
+
 A button that copies a command, hidden until the script runs:
 
 <button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>

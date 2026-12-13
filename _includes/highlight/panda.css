@@ -1,4 +1,4 @@
-/* panda Theme Based on https://marketplace.visualstudio.com/items?itemName=tinkertrain.theme-panda v. 1.4.0 By siamak Adapted by Diego H <https://github.com/dieghernan/> */
+/* panda Theme Based on https://marketplace.visualstudio.com/items?itemName=tinkertrain.theme-panda v. 1.4.0 By siamak, adapted by dieghernan <https://github.com/dieghernan/> */
 /* Source: https://github.com/dieghernan/pretty-themes */
 /* Overall */
 .highlight table td { padding: 5px; }
@@ -10,7 +10,7 @@
 .highlight .hll { background-color: #31353a; }
 
 /* Comments */
-.highlight .c { color: #676B79; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #676B79; }
 
 .highlight .cp { color: #676B79; }
 
@@ -29,12 +29,12 @@
 
 .highlight .kc { color: #FFB86C; }
 
-.highlight .no { color: #E6E6E6; }
+.highlight .no, .highlight .ni { color: #E6E6E6; }
 
 .highlight .ss { color: #19f9d8; }
 
 /* Numbers */
-.highlight .m { color: #E6E6E6; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #E6E6E6; }
 
 .highlight .mb { color: #E6E6E6; }
 
@@ -79,7 +79,7 @@
 .highlight .ne { color: rgba(255, 44, 109, 0.62); }
 
 /* Keywords */
-.highlight .k { color: #FF75B5; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #FF75B5; }
 
 .highlight .kn { color: #FF75B5; }
 
@@ -87,7 +87,7 @@
 
 .highlight .ow { color: #E6E6E6; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #B084EB; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #B084EB; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #FF4B82; font-weight: bold; font-style: normal; }
 
@@ -126,7 +126,7 @@
 .highlight .kt { color: #FFB86C; }
 
 /* String */
-.highlight .s { color: #19f9d8; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #19f9d8; }
 
 .highlight .sb { color: #19f9d8; }
 
@@ -140,7 +140,7 @@
 
 .highlight .sr { color: #6FC1FF; }
 
-.language-html .highlight .s { color: #19f9d8; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #19f9d8; }
 
 /* Support */
 .highlight .nb { color: #FFCC95; }
@@ -164,7 +164,7 @@
 
 .highlight .vg { color: #FF9AC1; }
 
-.highlight .c, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
 
 .highlight .nn, .highlight .nc { font-style: italic; }
 
@@ -176,7 +176,7 @@
 
 .language-css .highlight .n, .language-scss .highlight .n { color: #6FC1FF; }
 
-.language-css .highlight .m, .language-scss .highlight .m { color: #FFB86C; }
+.language-css .highlight .m, .language-css .highlight .l, .language-css .highlight .ld, .language-css .highlight .mx, .language-scss .highlight .m, .language-scss .highlight .l, .language-scss .highlight .ld, .language-scss .highlight .mx { color: #FFB86C; }
 
 .language-scss .highlight .n { color: #FFCC95; }
 
@@ -184,4 +184,9 @@
 
 .language-markdown .highlight .sb { color: #19f9d8; font-style: italic; }
 
-.language-yaml .highlight .na, .language-yaml .highlight .m { color: #FFCC95; }
+.language-yaml .highlight .na, .language-yaml .highlight .m, .language-yaml .highlight .l, .language-yaml .highlight .ld, .language-yaml .highlight .mx { color: #FFCC95; }
+
+/* Diff */
+.highlight .gd { color: #FF2C6D; }
+
+.highlight .gi { color: #19f9d8; }

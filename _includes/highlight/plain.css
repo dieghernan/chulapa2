@@ -1,0 +1,16 @@
+/* plain highlighter: the page's text on Bootstrap's neutral surfaces, with no
+   token colors. Changed and marked lines step up the same surface scale. */
+
+.highlight pre {
+  color: var(--bs-fg-body);
+  background-color: var(--bs-bg-1);
+}
+
+.highlight :is(.gd, .gi) {
+  display: block;
+  background-color: var(--bs-bg-2);
+}
+
+.highlight .hll {
+  background-color: var(--bs-bg-3);
+}
