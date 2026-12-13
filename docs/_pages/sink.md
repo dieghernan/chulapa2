@@ -90,7 +90,7 @@ Preview
 ### Blockquotes
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#quotes-with-a-source' | relative_url }}">
+  <a href="{{ '/docs/rich-content#quotes-with-a-source' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Blockquotes documentation
   </a>
@@ -193,10 +193,10 @@ Wide tables scroll sideways on narrow screens:
 ### Code
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/theming#syntax-highlighting-palettes' | relative_url }}">
+  <a href="{{ '/docs/theming#syntax-highlighting-palettes' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Syntax highlighting documentation
-  </a> · <a href="{{ 'docs/syntax-highlighting' | relative_url }}">
+  </a> · <a href="{{ '/docs/syntax-highlighting' | relative_url }}">
     <i class="bi bi-palette" aria-hidden="true"></i>
     Syntax highlighting palettes
   </a>
@@ -219,7 +219,7 @@ guides.forEach((title, index) => {
 A button with `data-chulapa-copy` copies other text, such as a command.
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#copy-buttons' | relative_url }}">
+  <a href="{{ '/docs/rich-content#copy-buttons' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Copy buttons documentation
   </a>
@@ -232,7 +232,7 @@ A button with `data-chulapa-copy` copies other text, such as a command.
 ### Footnotes
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#footnotes' | relative_url }}">
+  <a href="{{ '/docs/rich-content#footnotes' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Footnotes documentation
   </a>
@@ -266,7 +266,7 @@ and sign off after a keyboard pass.[^keyboard]
 ### Callouts
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#callouts' | relative_url }}">
+  <a href="{{ '/docs/rich-content#callouts' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Callouts documentation
   </a>
@@ -376,10 +376,10 @@ A cobbled street in Madrid.
 ### Galleries
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#image-galleries-and-carousels' | relative_url }}">
+  <a href="{{ '/docs/rich-content#image-galleries-and-carousels' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Galleries documentation
-  </a> · <a href="{{ 'docs/includes#galleries' | relative_url }}">
+  </a> · <a href="{{ '/docs/includes#galleries' | relative_url }}">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Galleries options
   </a> · <a href="{{ '/demo/12-image-galleries' | relative_url }}">
@@ -456,10 +456,10 @@ gallery_alts:
 ### Video and audio
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#video-and-audio' | relative_url }}">
+  <a href="{{ '/docs/rich-content#video-and-audio' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Video and audio documentation
-  </a> · <a href="{{ 'docs/includes#video-and-audio' | relative_url }}">
+  </a> · <a href="{{ '/docs/includes#video-and-audio' | relative_url }}">
     <i class="bi bi-sliders" aria-hidden="true"></i>
     Video and audio options
   </a> · <a href="{{ '/demo/13-video-and-audio' | relative_url }}">
@@ -498,7 +498,7 @@ gallery_alts:
 ## Scientific and technical content
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/front-matter#citation' | relative_url }}">
+  <a href="{{ '/docs/front-matter#citation' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Citation documentation
   </a>
@@ -507,7 +507,7 @@ gallery_alts:
 ### Mathematics
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#math' | relative_url }}">
+  <a href="{{ '/docs/rich-content#math' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Math documentation
   </a> · <a href="{{ '/demo/04-hero-project' | relative_url }}#mathematics">
@@ -544,7 +544,7 @@ $$
 ### Diagrams
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/rich-content#diagrams' | relative_url }}">
+  <a href="{{ '/docs/rich-content#diagrams' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Diagrams documentation
   </a> · <a href="{{ '/demo/11-mermaid-diagrams' | relative_url }}">
@@ -669,7 +669,7 @@ Leaflet's square corners.
 ### Series navigation
 
 <p class="fs-xs mt-3">
-  <a href="{{ 'docs/includes#series-navigation' | relative_url }}">
+  <a href="{{ '/docs/includes#series-navigation' | relative_url }}">
     <i class="bi bi-book" aria-hidden="true"></i>
     Series navigation documentation
   </a>
