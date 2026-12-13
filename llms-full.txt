@@ -1538,7 +1538,9 @@ These settings and front matter keys behave as in chulapa:
   `show_tags`, `show_related` and `show_random`, with `related_label`,
   `random_label`, `cloudtag_url`, `cloudcategory_url` and the
   `snippets/cloud-fragment.html` include. The footer now sits inside
-  `<main>`, aligned with the article. Related and random articles are now
+  `<main>`, aligned with the article. The previous and next links take the
+  link color on hover instead of a filled button, so a skin's
+  `--chulapa-post-nav-hover-*` colors now fill only the blog pagination. Related and random articles are now
   carousels of up to six cards with each document's title and subtitle,
   instead of three cards with a date. Cards that all fit
   sit centered. Touch screens swipe through them; with a mouse, previous and

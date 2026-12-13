@@ -255,15 +255,15 @@
       <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
       <nav aria-label="How-to guides">
         <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/install">Install the theme</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/navbar-and-footer">Set up the navbar and footer</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/search">Add site search</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/rich-content">Add rich content</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
-        <li><a class="chulapa-series-item fw-bold text-decoration-none" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/install">Install the theme</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/navbar-and-footer">Set up the navbar and footer</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/search">Add site search</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/rich-content">Add rich content</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
         <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Migrate from <span class="chulapa">chulapa</span> <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
         </ol>
       </nav>
@@ -504,7 +504,9 @@ navbar colors, and mark the current section with a bar on a guide line.</li>
 <code class="language-plaintext highlighter-rouge">show_tags</code>, <code class="language-plaintext highlighter-rouge">show_related</code> and <code class="language-plaintext highlighter-rouge">show_random</code>, with <code class="language-plaintext highlighter-rouge">related_label</code>,
 <code class="language-plaintext highlighter-rouge">random_label</code>, <code class="language-plaintext highlighter-rouge">cloudtag_url</code>, <code class="language-plaintext highlighter-rouge">cloudcategory_url</code> and the
 <code class="language-plaintext highlighter-rouge">snippets/cloud-fragment.html</code> include. The footer now sits inside
-<code class="language-plaintext highlighter-rouge">&lt;main&gt;</code>, aligned with the article. Related and random articles are now
+<code class="language-plaintext highlighter-rouge">&lt;main&gt;</code>, aligned with the article. The previous and next links take the
+link color on hover instead of a filled button, so a skin’s
+<code class="language-plaintext highlighter-rouge">--chulapa-post-nav-hover-*</code> colors now fill only the blog pagination. Related and random articles are now
 carousels of up to six cards with each document’s title and subtitle,
 instead of three cards with a date. Cards that all fit
 sit centered. Touch screens swipe through them; with a mouse, previous and

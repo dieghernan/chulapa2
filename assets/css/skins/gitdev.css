@@ -198,7 +198,8 @@
 --gitdev-status-contrast: #24292f;
 --gitdev-navbar-bg: var(--bs-bg-body);
 --gitdev-navbar-hover: #8b949e;
-/* Chulapa's GitDev Dark highlighted the previous and next links in white. */
+/* Chulapa's GitDev Dark filled the previous and next links and the
+   pagination in white. chulapa2 keeps the fill on the pagination only. */
 --chulapa-post-nav-hover-bg: #ffffff;
 --chulapa-post-nav-hover-color: var(--bs-primary-base);
 
