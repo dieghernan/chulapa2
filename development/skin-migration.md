@@ -184,6 +184,15 @@ Sketchy's hand-drawn borders and Neucha typography are not reproduced. For
 `none`, omit `skin`. For `dark-bg`, set
 `bg-body: "#000"`, `fg-body: "#fff"` and `code-color: "#e9468e"`.
 
+## Bootswatch v6
+
+Cerulean follows Bootswatch 6.0.0-alpha.2. The primary stays cyan
+(`#2fa4e7`), and the solid primary fill is `#019de4`. The theme maps
+Bootswatch's navbar gradient to the navbar, footer and photo-free hero.
+chulapa2 generates the alternate dark mode with its existing skin adapter.
+The [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
+records the source revision, component mappings and measured contrast limitations.
+
 ## Contrast rules for maintainer-authored skins
 
 Look for an import of `chulapa/skins/authored-contrast` in the original skin.

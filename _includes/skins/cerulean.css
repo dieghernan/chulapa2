@@ -1,41 +1,161 @@
 /*!
- * Bootswatch Cerulean 5.3.8, adapted for chulapa2.
+ * Bootswatch Cerulean 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/cerulean
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: light;
---bs-fg-body: #495057;
+
+{%- assign hues = 'blue:#033c73,indigo:#4a5ce6,purple:#6f42c1,pink:#e83e8c,red:#c71c22,orange:#fd7e14,yellow:#dd5600,green:#44b125,teal:#20c997,cyan:#2fa4e7' | split: ',' %}
+{%- assign tints = '025:94,050:90,100:80,200:60,300:40,400:20' | split: ',' %}
+{%- assign shades = '600:16,700:32,800:48,900:64,950:70,975:76' | split: ',' %}
+{% for hue in hues -%}
+  {%- assign pair = hue | split: ':' -%}
+  {%- assign name = pair[0] -%}
+  {%- assign color = pair[1] -%}
+--bs-{{ name }}-500: {{ color }};
+  {% for tint in tints -%}
+    {%- assign step = tint | split: ':' -%}
+--bs-{{ name }}-{{ step[0] }}: color-mix(in oklch, var(--bs-white) {{ step[1] }}%, var(--bs-{{ name }}-500));
+  {% endfor -%}
+  {% for shade in shades -%}
+    {%- assign step = shade | split: ':' -%}
+--bs-{{ name }}-{{ step[0] }}: color-mix(in oklch, var(--bs-black) {{ step[1] }}%, var(--bs-{{ name }}-500));
+  {% endfor -%}
+{% endfor %}
+--bs-gray-025: #fafcfe;
+--bs-gray-050: #f5f9fc;
+--bs-gray-100: #eef4f9;
+--bs-gray-200: #e4ecf3;
+--bs-gray-300: #d5e0ea;
+--bs-gray-400: #bccad8;
+--bs-gray-500: #9aabbd;
+--bs-gray-600: #71849a;
+--bs-gray-700: #46586c;
+--bs-gray-800: #2b3b4e;
+--bs-gray-900: #1b2838;
+--bs-gray-950: #131e2c;
+--bs-gray-975: #0d1622;
+
 --bs-primary-base: #2fa4e7;
---bs-secondary-base: #e9ecef;
---bs-success-base: #73a839;
---bs-info-base: #033c73;
---bs-warning-base: #dd5600;
---bs-danger-base: #c71c22;
-/* Cerulean's blue measures 2.77:1 on white. Links take Chulapa's readable
-   hover color of the same hue. */
---bs-link-color: #157bb5;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
+--bs-primary-bg: #019de4;
+{% assign roles = 'primary:cyan,success:green,info:blue,warning:yellow,danger:red' | split: ',' %}
+{% for role in roles -%}
+  {%- assign pair = role | split: ':' -%}
+  {%- assign name = pair[0] -%}
+  {%- assign hue = pair[1] -%}
+  {%- unless name == 'primary' %}
+--bs-{{ name }}-base: var(--bs-{{ hue }}-500);
+--bs-{{ name }}-bg: var(--bs-{{ name }}-base);
+  {%- endunless %}
+--bs-{{ name }}-bg-subtle: light-dark(var(--bs-{{ hue }}-100), var(--bs-{{ hue }}-900));
+--bs-{{ name }}-bg-muted: light-dark(var(--bs-{{ hue }}-200), var(--bs-{{ hue }}-800));
+--bs-{{ name }}-fg: light-dark(var(--bs-{{ hue }}-{% if name == 'info' %}500{% else %}600{% endif %}), var(--bs-{{ hue }}-{% if name == 'info' %}300{% else %}400{% endif %}));
+--bs-{{ name }}-fg-emphasis: light-dark(var(--bs-{{ hue }}-800), var(--bs-{{ hue }}-200));
+--bs-{{ name }}-border: light-dark(var(--bs-{{ hue }}-300), var(--bs-{{ hue }}-600));
+--bs-{{ name }}-focus-ring: color-mix(in oklch, var(--bs-{{ hue }}-500) 50%, var(--bs-bg-body));
+--bs-{{ name }}-contrast: var(--bs-white);
+{% endfor %}
+--bs-secondary-base: var(--bs-gray-200);
+--bs-secondary-bg: var(--bs-secondary-base);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-fg-emphasis: light-dark(var(--bs-gray-800), var(--bs-gray-200));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-gray-700);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,white,white' %}
-{% unless include.variant_scheme %}
-/* The light gray secondary mixed into text at 4.05:1. Secondary text
-   takes the body color. */
---bs-secondary-fg: var(--bs-fg-body);
-{% endunless %}
+--bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-100));
+--bs-heading-color: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-shadow-color: light-dark(var(--bs-blue-500), var(--bs-black));
+--bs-btn-input-font-weight: var(--bs-font-weight-medium);
+--bs-link-color: light-dark(var(--bs-primary-base), var(--bs-primary-fg));
+--bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, var(--bs-black));
 
-/* Chulapa drew white navbar text on the blue at 2.77:1. The links take
-   its readable dark hover color, and hover, active and brand turn black. */
---chulapa-skin-nav-bg: #2fa4e7;
---chulapa-skin-nav-fg: #0c293a;
---chulapa-skin-nav-hover: #000;
---chulapa-skin-nav-active: #000;
---chulapa-skin-nav-brand: #000;
---chulapa-skin-nav-disabled: #2683b9;
---chulapa-footer-color: #0c293a;
---chulapa-footer-link-color: #051017;
---chulapa-footer-link-hover-color: #0d2e41;
---chulapa-hero-color: #000;
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 85%, transparent);
+--chulapa-skin-nav-hover: var(--bs-white);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+--chulapa-footer-color: var(--bs-white);
+--chulapa-footer-link-color: var(--bs-white);
+--chulapa-footer-link-hover-color: var(--bs-white);
+--chulapa-hero-color: var(--bs-white);
 {% include skins/navbar.css %}
 
+& :where(.form-control, .form-control-plaintext) {
+  --bs-control-border-color: var(--bs-border-emphasized);
+  --bs-control-box-shadow: none;
+}
+
+& :where(.check) {
+  --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+}
+
+& :where(.radio) {
+  --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+}
+
+& :where(.switch) {
+  --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+  --bs-switch-border-color: var(--bs-switch-bg);
+}
+
+& :where(.range) {
+  --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+}
+
+& :where(.menu) {
+  --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
+}
+
+& :where(.nav) {
+  --bs-nav-link-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-nav-link-hover-bg: var(--bs-primary-bg-subtle);
+}
+
+& :where(.card) {
+  --bs-card-box-shadow: var(--bs-box-shadow-sm);
+  --bs-card-cap-bg: var(--bs-bg-1);
+}
+
+& :where(h1, .h1, h2, .h2, h3, .h3) {
+  letter-spacing: -.02em;
+}
+
+& :where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+}
+
+& :where(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--bs-white);
+}
+
+& :where(.table) {
+  font-variant-numeric: tabular-nums;
+}
+
+& :where(.btn-solid) {
+  background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 14%, transparent), transparent);
+}
+
+& :where(.btn-solid:is(:active, .active, .btn-check:has(input:checked))) {
+  background-image: none;
+}
+
+& :where(:is(.btn-solid, .btn-outline).theme-secondary, .theme-secondary :is(.btn-solid, .btn-outline)) {
+  --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+  --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+  --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+  --bs-btn-active-border-color: var(--bs-btn-active-bg);
+}
+
 {% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#495057,success:#ffffff,warning:#ffffff' outlines='primary:#157cb7,secondary:#6c757d,success:#59822c,warning:#cb4f00' vars=include.vars variant_scheme=include.variant_scheme %}
+& :where(.navbar.bg-primary, .chulapa-navbar, .chulapa-footer, .chulapa-hero:not(.chulapa-hero-photo)) {
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
+}
 {% endunless %}

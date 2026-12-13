@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -37,6 +37,32 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
+});
+
+test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/cerulean/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
+    await expect(root).toHaveCSS("--bs-primary-bg", "#019de4");
+    await expect(root).toHaveCSS("--bs-green-500", "#44b125");
+    await expect(root).toHaveCSS("--bs-gray-200", "#e4ecf3");
+    await expect(navigation).toHaveCSS("background-image", /^linear-gradient\(100deg/);
+    await expect(page.getByRole("contentinfo")).toHaveCSS("background-image", /^linear-gradient\(100deg/);
+    await expect(button).toHaveCSS("background-image", /^linear-gradient\(/);
+    await button.hover();
+    await page.mouse.down();
+    await expect(button).toHaveCSS("background-image", "none");
+    await page.mouse.up();
+    await root.evaluate((element) => { element.dataset.bsTheme = "dark"; });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
+    await expect(navigation).toHaveCSS("background-image", "none");
+  }
 });
 
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
@@ -228,7 +254,9 @@ for (const [skin] of audited) {
     await page.setViewportSize({ width: 1280, height: 900 });
     const index = page.getByRole("navigation", { name: "Side table of contents" });
     await expect(index).toBeVisible();
-    expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`).toBeGreaterThanOrEqual(4.5);
+    const titleException = recordedExceptions(skin)["normal/sidetoc-title/text"];
+    expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`)
+      .toBeGreaterThanOrEqual(titleException === undefined ? 4.5 : titleException - 0.005);
     for (const name of ["The market", "The tables"]) {
       expect((await readContrast(index.getByRole("link", { name, exact: true }))).text, `${skin} column ${name}`).toBeGreaterThanOrEqual(4.5);
     }
@@ -424,7 +452,7 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
       for (const title of [heading, page.locator("main h2").first()]) {
         expect((await readContrast(title)).text, `${skin} ${alternateScheme} heading`).toBeGreaterThanOrEqual(4.5);
       }
-      await audit(page, `${skin} automatic ${alternateScheme} (${mode})`);
+      await audit(page, `${skin} automatic ${alternateScheme} (${mode})`, recordedExceptions(`${skin}-${alternateScheme}`));
     }
     await page.emulateMedia({ colorScheme: primaryScheme });
     await expect(body).toHaveCSS("background-color", primaryBackground);

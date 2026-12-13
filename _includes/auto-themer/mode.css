@@ -8,7 +8,10 @@
   }
         {%- endif -%}
       {%- endunless -%}
-      {% include skins/controls.css %}
+      {%- comment -%} Cerulean's stock mode uses Bootswatch's control colors. {%- endcomment -%}
+      {% if include.skin != 'skins/cerulean.css' or include.variant_scheme %}
+        {% include skins/controls.css %}
+      {% endif %}
       {% include {{ include.skin }} variant_scheme=include.variant_scheme vars=include.vars %}
       {%- if include.variant_scheme -%}
         {% include skins/adapt-scheme.css scheme=include.variant_scheme %}

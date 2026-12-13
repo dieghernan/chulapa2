@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { readContrasts } from "./contrast.mjs";
 
 export const topHatContrast = JSON.parse(readFileSync(new URL("./tophat-contrast.json", import.meta.url)));
-// Bootswatch and Universal skins keep Chulapa's filled button labels.
+// Third-party skins keep their recorded stock colors and component states.
 const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contrast.json", import.meta.url)));
 // Skeeblu's explicit footer colors, kept from the original skin.
 const skeebluFooterContrast = {
