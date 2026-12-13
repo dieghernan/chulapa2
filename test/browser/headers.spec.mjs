@@ -25,6 +25,70 @@ async function expectEditorialColumn(page, fraction) {
   expect(divider.width).toBeCloseTo(paragraph.width, 0);
 }
 
+// Contrast of white text against the pixels within 3px of its glyphs, after
+// swapping the hero photo for a white one. The text is hidden, so the
+// halo and the overlay are what remain behind it.
+async function readHaloContrast(page, heading) {
+  await page.locator(".chulapa-hero-img").evaluate(async (image) => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 16, height: 9 });
+    const context = canvas.getContext("2d");
+    context.fillStyle = "white";
+    context.fillRect(0, 0, 16, 9);
+    image.removeAttribute("srcset");
+    image.src = canvas.toDataURL();
+    await image.decode();
+  });
+  const box = await heading.boundingBox();
+  const capture = async (style) => {
+    await heading.evaluate((node, css) => node.setAttribute("style", css), style);
+    return (await page.screenshot({ clip: box, animations: "disabled" })).toString("base64");
+  };
+  const behind = await capture("color: transparent !important; text-shadow: none !important");
+  const glyphs = await capture("color: red !important; text-shadow: none !important");
+  const halo = await capture("color: transparent !important");
+  await heading.evaluate((node) => node.removeAttribute("style"));
+  return page.evaluate(async ([behind, glyphs, halo]) => {
+    const read = async (data) => {
+      const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d");
+      context.drawImage(bitmap, 0, 0);
+      return { width: bitmap.width, height: bitmap.height, data: context.getImageData(0, 0, bitmap.width, bitmap.height).data };
+    };
+    const [a, b, c] = await Promise.all([behind, glyphs, halo].map(read));
+    const { width, height } = a;
+    const isGlyph = new Uint8Array(width * height);
+    for (let p = 0; p < width * height; p++) {
+      const i = p * 4;
+      isGlyph[p] = Math.abs(b.data[i] - a.data[i]) + Math.abs(b.data[i + 1] - a.data[i + 1]) + Math.abs(b.data[i + 2] - a.data[i + 2]) > 60;
+    }
+    const channel = (value) => {
+      value /= 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    const radius = Math.round(3 * devicePixelRatio);
+    const ratios = [];
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (isGlyph[y * width + x]) continue;
+        let near = false;
+        for (let dy = -radius; dy <= radius && !near; dy++) {
+          for (let dx = -radius; dx <= radius && !near; dx++) {
+            const yy = y + dy;
+            const xx = x + dx;
+            near = yy >= 0 && yy < height && xx >= 0 && xx < width && isGlyph[yy * width + xx] === 1;
+          }
+        }
+        if (!near) continue;
+        const i = (y * width + x) * 4;
+        const luminance = 0.2126 * channel(c.data[i]) + 0.7152 * channel(c.data[i + 1]) + 0.0722 * channel(c.data[i + 2]);
+        ratios.push(1.05 / (luminance + 0.05));
+      }
+    }
+    ratios.sort((first, second) => first - second);
+    return ratios[Math.floor(ratios.length * 0.1)];
+  }, [behind, glyphs, halo]);
+}
+
 for (const width of [390, 1280]) {
   test(`renders base headers with and without a banner at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -160,6 +224,9 @@ for (const width of [390, 1280]) {
     await expect(projects.first()).toHaveClass(/\bbtn-lg\b/);
     await expect(heading).toHaveCSS("font-weight", "800");
     await expect(heading).toHaveCSS("font-size", width === 390 ? "51.5px" : "64px");
+    // Large text: 90% of the pixels around the title reach 3:1 on a white photo.
+    expect(await readHaloContrast(page, heading)).toBeGreaterThanOrEqual(3);
+    expect(await readHaloContrast(page, hero.locator(".chulapa-subtitle"))).toBeGreaterThanOrEqual(3);
 
     await selectDarkMode(page);
     await expect(heading).toHaveCSS("color", "rgb(255, 255, 255)");

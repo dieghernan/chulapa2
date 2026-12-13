@@ -135,6 +135,9 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   form a series in place of the Bootstrap demo's series example.
 - The `base`, `post`, `image`, `hero` and `splash` values of `header_type`, with
   `title`, `subtitle`, `header_image`, `header_image_alt` and `project_links`.
+  Hero and splash photos keep <span class="chulapa">chulapa</span>'s overlay. The title and subtitle
+  get a centered black halo instead of an offset shadow, so white text stays
+  readable on light photos.
 - The Kramdown callout classes, such as `{: .callout-note}`.
 - Markdown tables, task lists and footnotes. Wide tables now scroll inside
   Bootstrap's `.table-responsive` wrapper, which the layout adds, instead of
