@@ -144,7 +144,7 @@
     "--bs-secondary-base": "#CACACA",
     "--bs-success-base": "#015668",
     "--bs-danger-base": "#06648C",
-    "--bs-info-base": "#0F81C7",
+    "--bs-info-base": "#0e7bbe",
     "--bs-warning-base": "#0DE2EA",
     "--bs-link-color": "#cc2640"
   }
