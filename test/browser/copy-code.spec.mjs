@@ -55,6 +55,14 @@ test("keeps the button in the block's corner, readable in both color modes", asy
   expect(await button.boundingBox()).toEqual(before);
   const box = await pre.boundingBox();
   expect(before.x + before.width).toBeLessThanOrEqual(box.x + box.width);
+  // The block keeps room for the button, so the scrolling code ends before it
+  // and nothing paints over the button.
+  const code = await pre.locator("code").boundingBox();
+  expect(code.x + code.width).toBeLessThanOrEqual(before.x);
+  expect(await button.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+  })).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("test/dual/test/snippets/code/");
