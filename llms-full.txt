@@ -2769,8 +2769,10 @@ one, such as `github`, `github.dark`, `dracula`, `gruvbox.dark`,
 - `default` is Pygments' default palette, on a light background.
 - The alternate appearance uses the main palette unless it sets its own.
 
-Only the selected palettes are compiled into `assets/css/main.css`. Some
-palettes keep their original colors and have lower contrast than `theme`.
+Only the selected palettes are compiled into `assets/css/main.css`. Fixed
+palettes keep their original colors, so some have lower contrast than
+`theme`, often in diff lines, and some leave lines marked with `mark_lines`
+unmarked. Use `theme` or `plain` when contrast matters.
 
 ## Auto Themer
 
