@@ -1,15 +1,18 @@
 {%- comment -%}
-  Keeps the headings after a sticky catalog picker, on the skin previews
-  and the highlighting palettes, clear of it when a link jumps to them.
+  Sticks the catalog picker, on the skin previews and the highlighting
+  palettes, below the navbar, whose height changes with the previewed skin.
+  The headings after it clear the picker when a link jumps to them; the
+  root scroll padding already clears the navbar.
 {%- endcomment %}
 <style>
   #skin-palette {
     inline-size: auto;
     min-inline-size: 0;
   }
-  .catalog-picker ~ :is(h2, h3) {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker {
+    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
   }
+  .catalog-picker ~ :is(h2, h3),
   .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
