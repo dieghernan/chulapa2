@@ -323,6 +323,10 @@ corner radii, with these changes:
   and ripples.
 - TopHat skins keep <span class="chulapa">chulapa</span>'s palette overrides and fonts. `hootstrap`
   maps to TopHat's Hollar.
+- `deeply` follows the original TopHat theme instead of
+  <span class="chulapa">chulapa</span>'s adaptation: TopHat's danger and info colors, a
+  `#111111` navbar, transparent pagination, and Bootstrap's own alerts, table
+  rows, cards, breadcrumbs and code blocks.
 - Sketchy is not bundled.
 - A skin without a dark counterpart gets a generated one with
   `use-dual-mode`.

@@ -297,40 +297,44 @@ test("preserves TopHat's explicit button geometry and Chulapa fill overrides", a
   await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
-test("maps Deeply's dark component values and uses native surfaces in the generated light variant", async ({ page }) => {
+test("keeps TopHat's own Deeply component values and uses native surfaces in the generated light variant", async ({ page }) => {
   await page.goto("test/skins/deeply/", { waitUntil: "domcontentloaded" });
   await page.locator("#states").evaluate((anchor) => {
     anchor.insertAdjacentHTML("afterend", `
-      <table class="table table-hover">
-        <tbody><tr class="theme-primary"><td data-deeply="table-cell">Primary row</td></tr></tbody>
+      <table class="table table-striped table-hover">
+        <tbody>
+          <tr><td data-deeply="striped-cell">Striped row</td></tr>
+          <tr class="theme-warning"><td data-deeply="table-cell">Warning row</td></tr>
+        </tbody>
       </table>
       <div class="theme-warning"><p class="alert d-block" data-deeply="alert">Warning alert</p></div>
-      <div class="card theme-primary" data-deeply="card"><div class="card-body">Primary card</div></div>
       <label for="deeply-disabled">Disabled sample</label>
       <input id="deeply-disabled" class="form-control" value="Unavailable" disabled>
     `);
   });
+  const striped = page.locator('[data-deeply="striped-cell"]');
   const cell = page.locator('[data-deeply="table-cell"]');
   const alert = page.locator('[data-deeply="alert"]');
-  const card = page.locator('[data-deeply="card"]');
   const input = page.locator("#deeply-disabled");
 
-  await expect(cell).toHaveCSS("background-color", "rgb(255, 85, 11)");
-  await expect(cell).toHaveCSS("color", "rgb(255, 255, 255)");
+  // TopHat sets the stripes, row hover and borders; Bootstrap colors the rows
+  // and alerts, which chulapa had filled with the role color.
+  await expect(striped).toHaveCSS("box-shadow", /rgba\(255, 255, 255, 0\.05\).*inset/);
+  await expect(striped).toHaveCSS("border-bottom-color", "rgba(255, 255, 255, 0.3)");
+  await expect(cell).not.toHaveCSS("background-color", "rgb(13, 226, 234)");
+  await expect(alert).not.toHaveCSS("background-color", "rgb(13, 226, 234)");
+  for (const target of [striped, cell, alert]) {
+    expect((await readContrast(target)).text).toBeGreaterThanOrEqual(4.5);
+  }
   await cell.hover();
-  await expect(cell).toHaveCSS("box-shadow", /rgb\(241, 73, 0\).*inset/);
-  await expect(alert).toHaveCSS("background-color", "rgb(13, 226, 234)");
-  await expect(alert).toHaveCSS("border-top-width", "0px");
-  await expect(card).toHaveCSS("background-color", "rgb(255, 85, 11)");
-  await expect(card.locator(".card-body")).toHaveCSS("color", "rgb(0, 0, 0)");
+  expect((await readContrast(cell)).text).toBeGreaterThanOrEqual(4.5);
   await expect(input).toHaveCSS("background-color", "rgb(204, 204, 204)");
   await expect(input).toHaveCSS("color", "rgb(73, 80, 87)");
 
   await colorMode(page).choose({ label: "Light theme" });
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-  await expect(cell).not.toHaveCSS("background-color", "rgb(255, 85, 11)");
-  await expect(alert).not.toHaveCSS("background-color", "rgb(13, 226, 234)");
   await expect(input).not.toHaveCSS("background-color", "rgb(204, 204, 204)");
+  expect((await readContrast(cell)).text).toBeGreaterThanOrEqual(4.5);
 });
 
 // TopHat leaves blockquotes unstyled. Chulapa's reboot gave every quote a

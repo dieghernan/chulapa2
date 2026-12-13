@@ -66,7 +66,7 @@ test("accents only the titles and chevrons of the previous and next links", asyn
   expect(Number.parseFloat(await next.evaluate((link) => getComputedStyle(link).outlineWidth))).toBeGreaterThan(0);
 });
 
-test("keeps Deeply's primary links and uses GitDev Dark's link accent on hover", async ({ page }) => {
+test("uses GitDev Dark's link accent on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const link = () => page.getByRole("navigation", { name: "Adjacent pages" }).getByRole("link").first();
   const token = (name) => page.evaluate((property) => {
@@ -77,9 +77,6 @@ test("keeps Deeply's primary links and uses GitDev Dark's link accent on hover",
     probe.remove();
     return color;
   }, name);
-
-  await page.goto("test/skins/deeply/test/posts/opening-hours/");
-  await expect(link()).toHaveCSS("color", await token("--bs-primary-fg"));
 
   await page.goto("test/skins/gitdev-dark/test/posts/opening-hours/");
   await link().hover();
