@@ -1,7 +1,7 @@
 {%- assign ai_resource = 'https://dieghernan.github.io/chulapa2/llms.txt' -%}
 {%- assign ai_prompt = 'Read ' | append: ai_resource | append: ' so I can ask questions about chulapa2.' | url_encode -%}
-<nav class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-7" aria-label="Get started">
-  <a class="btn-solid theme-info btn-lg" href="{{ '/docs/create-a-site' | relative_url }}">
+<div class="d-flex flex-column sm:flex-row flex-wrap align-items-center justify-content-center gap-2 mt-6">
+  <a class="btn-solid theme-accent btn-lg" href="{{ '/docs/create-a-site' | relative_url }}">
     <i class="bi bi-window-plus" aria-hidden="true"></i> Create a site
   </a>
   <div class="btn-group">
@@ -27,7 +27,4 @@
       </a>
     </div>
   </div>
-  <a class="btn-solid theme-accent btn-lg" href="{{ '/docs' | relative_url }}">
-    <i class="bi bi-book" aria-hidden="true"></i> Read the docs
-  </a>
-</nav>
+</div>

@@ -254,3 +254,14 @@ test("adds one theme-color tag and updates it with the rendered navbar color", a
   await expect(themeColor).toHaveAttribute("content", dark);
   await expect(themeColor).toHaveCount(1);
 });
+
+test("updates the theme-color tag when a script announces new styles", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("test/themed/");
+  const themeColor = page.locator('meta[name="theme-color"]');
+  await expect(themeColor).toHaveCount(1);
+  // A skin switcher replaces the stylesheet, then dispatches the event.
+  await page.addStyleTag({ content: "#site-header .chulapa-navbar { background-color: rgb(18, 52, 86) !important; }" });
+  await page.evaluate(() => document.dispatchEvent(new Event("chulapa:themechange")));
+  await expect(themeColor).toHaveAttribute("content", "#123456");
+});

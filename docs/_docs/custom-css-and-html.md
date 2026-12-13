@@ -84,6 +84,19 @@ changes:
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
 has its own settings: see [Add comments and analytics](comments-and-analytics).
 
+## Swap the stylesheet with a script
+
+The theme's stylesheet is `<link id="maincss">`. A script that replaces it,
+such as a skin switcher, should dispatch `chulapa:themechange` on
+`document` once the new styles apply. The theme then redraws the Mermaid
+diagrams and the toolbar color with the new colors:
+
+```js
+document.dispatchEvent(new Event("chulapa:themechange"));
+```
+
+Color mode changes need no event: the theme follows `data-bs-theme`.
+
 ## Avoid copying theme files
 
 A file in your site with the same path as a theme file replaces it, such as

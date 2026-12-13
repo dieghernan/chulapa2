@@ -9,6 +9,8 @@
   title: Auto Themer
   text: Set one primary color and get a coherent palette with accessible contrast
     in light and dark modes.
+  url: /docs/auto-themer
+  link: Generate your palette
 - icon: bi-translate
   title: Your language
   text: Labels, search and dates follow each page's language. Five languages ship
@@ -31,3 +33,5 @@
   title: Accessible by default
   text: Semantic HTML, keyboard navigation and contrast checked in every skin by
     automated browser tests.
+  url: /docs/accessibility-and-performance
+  link: Read about accessibility
