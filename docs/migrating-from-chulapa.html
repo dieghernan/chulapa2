@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-12 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -696,9 +696,10 @@ maps to TopHat’s Hollar.</li>
   <li>Sketchy is not bundled.</li>
   <li>A skin without a dark counterpart gets a generated one with
 <code class="language-plaintext highlighter-rouge">use-dual-mode</code>.</li>
-  <li>The browser toolbar tint, <code class="language-plaintext highlighter-rouge">theme-color</code>, follows the navbar background
-in each color mode, instead of <code class="language-plaintext highlighter-rouge">vars.primary</code>. A <code class="language-plaintext highlighter-rouge">theme-color</code> tag in
-<code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code> still takes precedence.</li>
+  <li>JavaScript sets <code class="language-plaintext highlighter-rouge">theme-color</code> to the rendered navbar background in each
+color mode. Browsers decide whether to use that color for their toolbar.
+Supply a <a href="custom-css-and-html#add-html-to-every-page">custom tag</a> to set
+<code class="language-plaintext highlighter-rouge">theme-color</code> in the initial HTML.</li>
 </ul>
 
 <p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md">skin migration guide</a>

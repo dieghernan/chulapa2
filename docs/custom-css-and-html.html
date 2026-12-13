@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-12 -->
+    <!-- Page build 2026-12-13 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -349,10 +349,15 @@ put broad rules in Bootstrap’s <code class="language-plaintext highlighter-rou
 older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.</p>
 
-<p>Some mobile browsers, such as Chrome on Android, tint their toolbar with
-the page’s <code class="language-plaintext highlighter-rouge">theme-color</code>. The theme uses the navbar background and updates
-it when the visitor changes the color mode. To pick another color, add your
-own tag to <code class="language-plaintext highlighter-rouge">custom_head.html</code>:</p>
+<p>Some mobile browsers, such as Chrome on Android, use the page’s
+<code class="language-plaintext highlighter-rouge">theme-color</code> to tint their toolbar. With JavaScript enabled, the theme
+adds this tag after reading the navbar’s rendered background. It updates
+the tag when the active color mode changes. View Source and tools that
+only read the initial HTML won’t see the automatic tag.</p>
+
+<p>To supply a color in the initial HTML, add your own tag to
+<code class="language-plaintext highlighter-rouge">custom_head.html</code>. The theme leaves your tag in place as the color mode
+changes:</p>
 
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"theme-color"</span> <span class="na">content=</span><span class="s">"#285d70"</span><span class="nt">&gt;</span>
 </code></pre></div></div>
