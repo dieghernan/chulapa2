@@ -512,7 +512,7 @@ body {
   flex-direction: column;
   gap: 0.125rem;
   padding: var(--bs-spacer-3) var(--bs-spacer-5);
-  border-radius: 0.5rem;
+  border-radius: var(--bs-radius-5);
   background-color: var(--bs-bg-1);
   list-style: none;
 }
@@ -592,7 +592,7 @@ body {
 }
 
 #sidetoc .nav .nav .nav-link {
-  padding-inline-start: calc(var(--bs-nav-link-padding-x) + 0.75rem);
+  padding-inline-start: calc(var(--bs-nav-link-padding-x) + var(--bs-spacer-4));
   font-size: 0.9em;
 }
 
@@ -680,7 +680,7 @@ body {
   margin-inline: auto 0;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-radius-5);
 }
 
 /* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */
@@ -786,21 +786,10 @@ body {
   text-decoration: none;
 }
 
-/* Keep the whole column clickable and accent only its text and chevron. */
-.chulapa-post-nav .btn-solid {
-  --bs-btn-bg: transparent;
-  --bs-btn-border-color: transparent;
+/* Bootstrap's link button keeps the whole column clickable and accents only
+   its text and chevron on hover. At rest it takes the text color. */
+.chulapa-post-nav .btn-link {
   --bs-btn-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
-  --bs-btn-hover-bg: transparent;
-  --bs-btn-hover-border-color: transparent;
-  --bs-btn-hover-color: var(--bs-link-hover-color);
-  --bs-btn-active-bg: transparent;
-  --bs-btn-active-border-color: transparent;
-  --bs-btn-active-color: var(--bs-link-hover-color);
-}
-
-.chulapa-post-nav .btn-solid:focus-visible {
-  outline-color: currentColor;
 }
 
 /* Chulapa's blog pagination, on Bootstrap's: borderless links in the text
@@ -986,7 +975,7 @@ details:not(.accordion-item)[open] > summary::before {
 
 /* The fixed corners of Bootstrap's .rounded-3, which these images used. */
 .chulapa-cloud-img {
-  border-radius: 0.25rem;
+  border-radius: var(--bs-radius-3);
 }
 
 .chulapa-youtube-activation:focus-visible .btn-solid {
@@ -1021,7 +1010,7 @@ details:not(.accordion-item)[open] > summary::before {
 
 /* Gallery images keep the fixed corners of Bootstrap's .rounded-5. */
 .chulapa-masonry-img {
-  border-radius: 0.5rem;
+  border-radius: var(--bs-radius-5);
 }
 
 /* Carousel images share a height and keep their proportions, as in chulapa.
@@ -1044,7 +1033,7 @@ details:not(.accordion-item)[open] > summary::before {
   max-inline-size: 85cqi;
   margin: 0;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: var(--bs-radius-5);
 }
 
 /* PhotoSwipe shows each image's description centered below it, clear of the
@@ -1058,7 +1047,7 @@ details:not(.accordion-item)[open] > summary::before {
   max-inline-size: min(48rem, 100% - 2rem);
   margin-inline: auto;
   padding: var(--bs-spacer-2) var(--bs-spacer-3);
-  border-radius: 0.5rem 0.5rem 0 0;
+  border-radius: var(--bs-radius-5) var(--bs-radius-5) 0 0;
   background-color: rgb(0 0 0 / 0.6);
   color: #fff;
   font-family: var(--bs-body-font-family);
@@ -1339,14 +1328,14 @@ article .chulapa-figure > figcaption.caption {
 .highlight .rouge-table :is(.gutter, .rouge-gutter) {
   inline-size: 1%;
   padding-block: 0;
-  padding-inline: 0 0.75rem;
+  padding-inline: 0 var(--bs-spacer-4);
   white-space: nowrap;
   border-inline-end: 1px solid color-mix(in oklch, currentcolor 30%, transparent);
 }
 
 .highlight .rouge-table :is(.code, .rouge-code) {
   padding-block: 0;
-  padding-inline: 0.75rem 0;
+  padding-inline: var(--bs-spacer-4) 0;
 }
 
 /* With mark_lines, Rouge ends the code with an extra empty line, so the cells
