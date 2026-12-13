@@ -186,12 +186,17 @@ Sketchy's hand-drawn borders and Neucha typography are not reproduced. For
 
 ## Bootswatch v6
 
-Cerulean follows Bootswatch 6.0.0-alpha.2. The primary stays cyan
-(`#2fa4e7`), and the solid primary fill is `#019de4`. The theme maps
-Bootswatch's navbar gradient to the navbar, footer and photo-free hero.
-chulapa2 generates the alternate dark mode with its existing skin adapter.
-The [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
-records the source revision, component mappings and measured contrast limitations.
+Cerulean, Darkly, Flatly and Journal follow Bootswatch 6.0.0-alpha.2 at
+one pinned commit. Each skin restates the tokens and component rules that
+its compiled `bootstrap.css` changes from Bootstrap 6, including the stock
+contrast of its colors and states. `skins/bootswatch-hues.css` rebuilds the
+color scales from each changed 500 step. The navbar takes Bootswatch's dark
+navbar on the primary, which the footer and photo-free hero share. Cerulean
+also maps its navbar gradient there. Darkly is Flatly's dark pair, and
+chulapa2 generates the alternate mode of Cerulean and Journal with its skin
+adapter. The [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
+records each source revision, the component mappings and the measured
+contrast limitations.
 
 ## Contrast rules for maintainer-authored skins
 

@@ -48,7 +48,10 @@ export function componentExceptions(skin) {
     }
     if (name === "footer-copy" && state === "normal") inherited[`normal/footer-icon-link/${metric}`] = ratio;
   }
-  return { ...recorded, ...inherited };
+  // A component's own recorded reading can sit below the one it inherits.
+  const merged = { ...recorded };
+  for (const [key, ratio] of Object.entries(inherited)) merged[key] = Math.min(ratio, recorded[key] ?? ratio);
+  return merged;
 }
 
 // Labels each target with data-contrast, the hook the audit reads.

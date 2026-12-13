@@ -65,6 +65,23 @@ test("Cerulean keeps the Bootswatch v6 palette and component treatments", async 
   }
 });
 
+for (const [skin, scheme, tokens, navbar, heading] of [
+  ["flatly", "light", { "--bs-primary-base": "#2c3e50", "--bs-success-bg": "#12a88b", "--bs-gray-200": "#ecf0f1" }, "rgb(44, 62, 80)", "900"],
+  ["darkly", "dark", { "--bs-blue-500": "#375a7f", "--bs-green-500": "#00bc8c", "--bs-success-bg": "#09a97e", "--bs-gray-900": "#222" }, "rgb(55, 90, 127)", "900"],
+  ["journal", "light", { "--bs-blue-500": "#eb6864", "--bs-danger-bg": "#ea7400", "--bs-gray-200": "#ebe7e3", "--bs-heading-line-height": "1.1" }, "rgb(235, 104, 100)", "600"],
+]) {
+  test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    await expect(root).toHaveCSS("color-scheme", scheme);
+    for (const [token, value] of Object.entries(tokens)) await expect(root, token).toHaveCSS(token, value);
+    await expect(page.getByRole("navigation", { name: "Primary", exact: true })).toHaveCSS("background-color", navbar);
+    await expect(page.locator("main h2").first()).toHaveCSS("font-weight", skin === "journal" ? "600" : "700");
+    await expect(page.locator("h1").first()).toHaveCSS("font-weight", heading);
+  });
+}
+
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
   const skins = ["chulapa", "butterfly-dark", "butterfly-dim", "listen", "twitter-dim", "twitter-lights-out"];
