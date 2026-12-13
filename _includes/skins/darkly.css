@@ -66,14 +66,13 @@ color-scheme: dark;
 --bs-focus-ring-color: var(--bs-success-focus-ring);
 
 /* Bootswatch's dark navbar on the primary: 60% white links that turn white
-   on hover and when active. The photo-free hero shares it. */
+   on hover and when active. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
 --chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 60%, transparent);
 --chulapa-skin-nav-hover: var(--bs-white);
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
---chulapa-hero-color: var(--bs-white);
 {% include skins/navbar.css %}
 
 & :where(.chulapa-navbar) {

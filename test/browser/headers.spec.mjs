@@ -280,7 +280,7 @@ for (const width of [390, 1280]) {
 
 test("preserves hero skin colors and resolves legacy YAML aliases", async ({ page }) => {
   // The title uses each skin's heading weight. Focal keeps its display font.
-  const subtitleContrast = { cerulean: 3.02, skeeblu: 2.3 };
+  const subtitleContrast = { skeeblu: 2.3 };
   for (const [skin, background, foreground, weight, font] of [
     ["academia", [11, 53, 100], "rgb(255, 255, 255)", "500"],
     ["twitter", [29, 155, 240], "rgb(0, 0, 0)", "800"],
@@ -291,7 +291,8 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     ["universal", [152, 109, 189], "rgb(0, 0, 0)", "700"],
     ["flatly", [44, 62, 80], "rgb(255, 255, 255)", "900"],
     ["darkly", [55, 90, 127], "rgb(255, 255, 255)", "900"],
-    ["cerulean", [1, 157, 228], "rgb(255, 255, 255)", "600"],
+    ["cerulean", [1, 157, 228], "rgb(0, 0, 0)", "600"],
+    ["journal", [235, 104, 100], "rgb(0, 0, 0)", "600"],
     ["pulse", [89, 49, 150], "rgb(255, 255, 255)", "500"],
     ["lux", [26, 26, 26], "rgb(255, 255, 255)", "600"],
     ["litera", [69, 130, 236], "rgb(0, 0, 0)", "700"],

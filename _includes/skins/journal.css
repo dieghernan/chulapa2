@@ -51,7 +51,7 @@ color-scheme: light;
 --bs-btn-input-padding-x: 1rem;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
-   colors. The photo-free hero shares it. */
+   colors. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
 --chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
 --chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
@@ -59,7 +59,6 @@ color-scheme: light;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-brand-hover: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
---chulapa-hero-color: var(--bs-white);
 {% include skins/navbar.css %}
 
 & :where(.chulapa-navbar) {

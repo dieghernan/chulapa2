@@ -191,10 +191,10 @@ one pinned commit. Each skin restates the tokens and component rules that
 its compiled `bootstrap.css` changes from Bootstrap 6, including the stock
 contrast of its colors and states. `skins/bootswatch-hues.css` rebuilds the
 color scales from each changed 500 step. The navbar takes Bootswatch's dark
-navbar on the primary, which the photo-free hero shares. Cerulean also maps
-its navbar gradient there. Bootswatch does not style a footer, so the
-footer keeps the template's behavior: the navbar surface with colors
-derived from it. Darkly is Flatly's dark pair, and
+navbar on the primary, and Cerulean keeps its navbar gradient. The footer,
+hero and other `.chulapa-*` compositions are chulapa2's own. Bootswatch does
+not style them, so they keep the template's behavior: the navbar surface
+with foregrounds derived from it. Darkly is Flatly's dark pair, and
 chulapa2 generates the alternate mode of Cerulean and Journal with its skin
 adapter. The [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
