@@ -14,4 +14,5 @@ end
 # Hard dependencies
 gem 'wdm', '>= 0.1.0', platforms: :windows
 
-gem "bigdecimal", "~> 4.1"
+# Liquid requires bigdecimal without declaring it (issue #207).
+gem "bigdecimal"
