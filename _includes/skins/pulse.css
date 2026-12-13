@@ -88,12 +88,16 @@ color-scheme: light;
    Each rule restates what the compiled theme changes in Bootstrap's. */
 
 @layer forms {
-  :where(&) .form-control {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
     --bs-control-box-shadow: none;
   }
-  :where(&) .form-control-plaintext {
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
     --bs-control-box-shadow: none;
   }
   :where(&) .check {
@@ -106,7 +110,7 @@ color-scheme: light;
     --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-color: var(--bs-switch-bg);
   }
-  :where(&) .form-range {
+  :where(&) .form-range:where(:not(.form-range-input)) {
     --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
   }
   :where(&) .strength-bar {
@@ -117,6 +121,8 @@ color-scheme: light;
 @layer components {
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
     --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
   }
   :where(&) .list-group {

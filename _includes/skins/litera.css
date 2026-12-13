@@ -68,12 +68,16 @@ color-scheme: light;
    Each rule restates what the compiled theme changes in Bootstrap's. */
 
 @layer forms {
-  :where(&) .form-control {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
     --bs-control-box-shadow: none;
   }
-  :where(&) .form-control-plaintext {
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
     --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
     --bs-control-box-shadow: none;
   }
   :where(&) .check {
@@ -86,7 +90,7 @@ color-scheme: light;
     --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-color: var(--bs-switch-bg);
   }
-  :where(&) .form-range {
+  :where(&) .form-range:where(:not(.form-range-input)) {
     --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
   }
   :where(&) .strength-bar {
@@ -95,22 +99,26 @@ color-scheme: light;
 }
 
 @layer components {
-  :where(&) .btn,
-  :where(&) .btn-link,
-  :where(&) .btn-icon,
-  :where(&) .btn-solid,
-  :where(&) .btn-outline,
-  :where(&) .btn-subtle,
-  :where(&) .btn-text {
+  :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-icon:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-solid:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-outline:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-subtle:where(:not(.btn-lg, .btn-sm, .btn-xs)),
+  :where(&) .btn-text:where(:not(.btn-lg, .btn-sm, .btn-xs)) {
     --bs-btn-font-size: 0.875rem;
   }
-  :where(&) .badge {
+  :where(&) .badge:where(:not(.badge-lg)) {
     --bs-badge-padding-x: 1.2em;
     --bs-badge-padding-y: 0.6em;
+  }
+  :where(&) .badge {
     --bs-badge-font-weight: var(--bs-font-weight-normal);
   }
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-fg-body);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
     --bs-menu-item-hover-bg: var(--bs-bg-2);
   }
   :where(&) .tooltip {
