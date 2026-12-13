@@ -18,5 +18,7 @@ Gem::Specification.new do |spec|
   end
 
   spec.add_runtime_dependency "jekyll", "~> 4.3"
-  spec.add_runtime_dependency "bigdecimal", "~> 4.1"
+  # Liquid 4.0.4 requires bigdecimal without declaring it. Ruby 3.4 no longer
+  # loads it by default. 3.1 ships with Ruby 3.3 and 3.4, so no build is needed.
+  spec.add_runtime_dependency "bigdecimal", ">= 3.1"
 end

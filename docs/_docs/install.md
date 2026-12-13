@@ -33,7 +33,7 @@ the repository on GitHub.
    with Jekyll 4.4.1:
 
    ```ruby
-   gem "bigdecimal", "~> 4.1"
+   gem "bigdecimal"
 
    group :jekyll_plugins do
      gem "jekyll-remote-theme"
