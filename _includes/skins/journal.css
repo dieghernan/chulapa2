@@ -61,23 +61,9 @@ color-scheme: light;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
+/* The template's navbar sets the body font; Journal's navbar uses News
+   Cycle. */
 & :where(.chulapa-navbar) {
-  --bs-navbar-brand-font-size: inherit;
-  --bs-navbar-brand-font-weight: var(--bs-font-weight-bold);
-  font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
-  font-size: 18px;
-  font-weight: var(--bs-font-weight-bold);
-}
-
-& :where(.chulapa-navbar .navbar-brand) {
-  text-transform: uppercase;
-}
-
-& :where(.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-  --bs-btn-font-weight: var(--bs-font-weight-bold);
-}
-
-& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
   font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
 }
 
@@ -87,67 +73,119 @@ color-scheme: light;
   font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
 }
 
-& :where(.form-control, .form-control-plaintext) {
-  --bs-control-border-color: var(--bs-border-emphasized);
-  --bs-control-box-shadow: none;
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+  :where(&) .strength-bar {
+    --bs-strength-color: var(--bs-bg-2);
+  }
 }
 
-& :where(.check) {
-  --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+@layer components {
+  :where(&) .btn,
+  :where(&) .btn-icon,
+  :where(&) .btn-solid,
+  :where(&) .btn-outline,
+  :where(&) .btn-subtle,
+  :where(&) .btn-text {
+    --bs-btn-font-weight: var(--bs-font-weight-bold);
+  }
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+  :where(&) .navbar {
+    --bs-navbar-brand-font-size: inherit;
+    --bs-navbar-brand-font-weight: var(--bs-font-weight-bold);
+  }
+  :where(&) .pagination {
+    --bs-pagination-color: var(--bs-fg-1);
+    --bs-pagination-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-pagination-hover-bg: var(--bs-primary-bg-subtle);
+  }
 }
 
-& :where(.radio) {
-  --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+@layer utilities {
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-800), var(--bs-yellow-500));
+  }
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-cyan-500), var(--bs-cyan-300));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
 }
 
-& :where(.switch) {
-  --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-  --bs-switch-border-color: var(--bs-switch-bg);
-}
-
-& :where(.form-range) {
-  --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-}
-
-& :where(.menu) {
-  --bs-menu-item-hover-color: var(--bs-fg-body);
-  --bs-menu-item-hover-bg: var(--bs-bg-2);
-}
-
-& :where(.nav-pills-vertical) {
-  --bs-nav-pills-border-radius: var(--bs-radius-7);
-  --bs-nav-pills-link-border-radius: var(--bs-radius-5);
-}
-
-& :where(.pagination) {
-  --bs-pagination-color: var(--bs-fg-1);
-  --bs-pagination-hover-color: var(--bs-primary-fg-emphasis);
-  --bs-pagination-hover-bg: var(--bs-primary-bg-subtle);
-}
-
-& :where(.pagination a:hover) {
-  text-decoration: none;
-}
-
-& :where(h1, .h1, h2, .h2, h3, .h3) {
-  letter-spacing: -.01em;
-}
-
-& :where(h1, h2, h3, h4, h5, h6) {
-  text-wrap: balance;
-}
-
-& :where(.table) {
-  font-variant-numeric: tabular-nums;
-}
-
-& :where(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-  letter-spacing: .01em;
-}
-
-& :where(:is(.btn-solid, .btn-outline).theme-secondary, .theme-secondary :is(.btn-solid, .btn-outline)) {
-  --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
-  --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
-  --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
-  --bs-btn-active-border-color: var(--bs-btn-active-bg);
+@layer custom {
+  :where(&) .navbar {
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
+    font-size: 18px;
+    font-weight: var(--bs-font-weight-bold);
+  }
+  :where(&) .navbar-brand {
+    text-transform: uppercase;
+  }
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
+  }
+  :where(&) .pagination a:hover {
+    text-decoration: none;
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.01em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    letter-spacing: 0.01em;
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
 }

@@ -190,7 +190,22 @@ Cerulean, Darkly, Flatly and Journal follow Bootswatch 6.0.0-alpha.2 at
 one pinned commit. Each skin restates the tokens and component rules that
 its compiled `bootstrap.css` changes from Bootstrap 6, including the stock
 contrast of its colors and states. `skins/bootswatch-hues.css` rebuilds the
-color scales from each changed 500 step. The navbar takes Bootswatch's dark
+color scales from each changed 500 step.
+
+The component rules keep the cascade of the compiled theme. Each rule sits
+in the layer where Bootswatch compiles it, such as `@layer forms`,
+`components` or `custom`, with its own selector after `:where(&)`, so it
+keeps its natural specificity. Bootstrap's more specific rules, such as
+`.form-control.is-invalid`, and the utilities, such as `.fs-md`, still win
+over them. When a later Bootstrap rule with the same selector sets the same
+property, that rule wins in the compiled theme, so the skin leaves the
+property out for that selector. Journal's bold button weight, for example,
+applies to `.btn` and not to `.btn-link`, whose later rule sets its own.
+Differences that come
+from Bootswatch compiling against another Bootstrap revision, and that no
+theme source sets, are left out.
+
+The navbar takes Bootswatch's dark
 navbar on the primary, and Cerulean keeps its navbar gradient. The footer,
 hero and other `.chulapa-*` compositions are chulapa2's own. Bootswatch does
 not style them, so they keep the template's behavior: the navbar surface

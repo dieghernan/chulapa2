@@ -75,178 +75,199 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-& :where(.chulapa-navbar) {
-  --bs-navbar-padding-y: .75rem;
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+    --bs-range-track-fill-bg: var(--bs-theme-bg, var(--bs-control-checked-bg));
+  }
+  :where(&) .strength-bar {
+    --bs-strength-color: var(--bs-bg-2);
+  }
 }
 
-& :where(.form-control, .form-control-plaintext) {
-  --bs-control-border-color: var(--bs-border-emphasized);
-  --bs-control-box-shadow: none;
+@layer components {
+  :where(&) .card {
+    --bs-card-cap-bg: var(--bs-bg-3);
+    --bs-card-bg: var(--bs-bg-2);
+  }
+  :where(&) .dialog {
+    --bs-dialog-bg: var(--bs-bg-2);
+    --bs-dialog-border-color: var(--bs-border-color);
+    --bs-dialog-header-border-color: var(--bs-border-color);
+    --bs-dialog-footer-border-color: var(--bs-border-color);
+  }
+  :where(&) .menu {
+    --bs-menu-bg: var(--bs-bg-2);
+    --bs-menu-divider-bg: var(--bs-border-color);
+    --bs-menu-item-hover-bg: var(--bs-bg-4);
+    --bs-menu-item-active-color: var(--bs-success-contrast);
+    --bs-menu-item-active-bg: var(--bs-success-bg);
+  }
+  :where(&) .list-group {
+    --bs-list-group-bg: var(--bs-bg-2);
+    --bs-list-group-action-color: var(--bs-fg-body);
+    --bs-list-group-action-hover-color: var(--bs-fg-body);
+    --bs-list-group-action-hover-bg: var(--bs-bg-4);
+    --bs-list-group-action-active-bg: var(--bs-bg-body);
+    --bs-list-group-disabled-bg: var(--bs-bg-2);
+  }
+  :where(&) .nav {
+    --bs-nav-link-padding-x: 1rem;
+    --bs-nav-link-padding-y: 0.5rem;
+    --bs-nav-link-hover-color: var(--bs-fg-body);
+    --bs-nav-link-hover-bg: var(--bs-bg-3);
+  }
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-link-active-color: var(--bs-link-color);
+  }
+  :where(&) .nav-pills {
+    --bs-nav-pills-bg: var(--bs-bg-2);
+  }
+  :where(&) .nav-underline {
+    --bs-nav-underline-link-active-color: var(--bs-link-color);
+  }
+  :where(&) .navbar {
+    --bs-navbar-padding-y: 0.75rem;
+  }
+  :where(&) .navbar[data-bs-theme=dark] {
+    --bs-navbar-color: color-mix(in oklch, var(--bs-white) 60%, transparent);
+    --bs-navbar-hover-color: var(--bs-white);
+  }
+  :where(&) .pagination {
+    --bs-pagination-color: var(--bs-fg-1);
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-width: 0;
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-hover-color: var(--bs-fg-body);
+    --bs-pagination-hover-bg: var(--bs-bg-4);
+    --bs-pagination-hover-border-color: transparent;
+    --bs-pagination-active-color: var(--bs-theme-contrast, var(--bs-success-contrast));
+    --bs-pagination-active-bg: var(--bs-theme-bg, var(--bs-success-bg));
+    --bs-pagination-active-border-color: transparent;
+    --bs-pagination-disabled-color: var(--bs-fg-4);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+  }
+  :where(&) .popover {
+    --bs-popover-bg: var(--bs-bg-2);
+    --bs-popover-header-bg: var(--bs-bg-4);
+  }
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-bg: var(--bs-bg-4);
+  }
+  :where(&) .toast {
+    --bs-toast-bg: var(--bs-bg-4);
+    --bs-toast-header-color: var(--bs-fg-2);
+    --bs-toast-header-bg: var(--bs-bg-2);
+  }
+  :where(&) .tooltip {
+    --bs-tooltip-color: light-dark(var(--bs-bg-body), var(--bs-white));
+    --bs-tooltip-bg: light-dark(var(--bs-fg-body), var(--bs-gray-700));
+  }
 }
 
-& :where(.check) {
-  --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-blue-500), var(--bs-blue-200));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-300));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
 }
 
-& :where(.radio) {
-  --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-}
-
-& :where(.switch) {
-  --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-  --bs-switch-border-color: var(--bs-switch-bg);
-}
-
-& :where(.form-range) {
-  --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-  --bs-range-track-fill-bg: var(--bs-theme-bg, var(--bs-control-checked-bg));
-}
-
-& :where(.dialog) {
-  --bs-dialog-bg: var(--bs-bg-2);
-  --bs-dialog-border-color: var(--bs-border-color);
-  --bs-dialog-header-border-color: var(--bs-border-color);
-  --bs-dialog-footer-border-color: var(--bs-border-color);
-}
-
-& :where(.menu) {
-  --bs-menu-bg: var(--bs-bg-2);
-  --bs-menu-divider-bg: var(--bs-border-color);
-  --bs-menu-item-hover-bg: var(--bs-bg-4);
-  --bs-menu-item-active-color: var(--bs-success-contrast);
-  --bs-menu-item-active-bg: var(--bs-success-bg);
-}
-
-& :where(.nav) {
-  --bs-nav-link-padding-y: .5rem;
-  --bs-nav-link-padding-x: 1rem;
-  --bs-nav-link-hover-color: var(--bs-fg-body);
-  --bs-nav-link-hover-bg: var(--bs-bg-3);
-}
-
-& :where(.nav-tabs) {
-  --bs-nav-tabs-link-active-color: var(--bs-link-color);
-}
-
-& :where(.nav-pills) {
-  --bs-nav-pills-bg: var(--bs-bg-2);
-}
-
-& :where(.nav-underline) {
-  --bs-nav-underline-link-active-color: var(--bs-link-color);
-}
-
-& :where(.nav-pills-vertical) {
-  --bs-nav-pills-border-radius: var(--bs-radius-7);
-  --bs-nav-pills-link-border-radius: var(--bs-radius-5);
-}
-
-& :where(.pagination) {
-  --bs-pagination-color: var(--bs-fg-1);
-  --bs-pagination-bg: transparent;
-  --bs-pagination-border-width: 0;
-  --bs-pagination-border-color: transparent;
-  --bs-pagination-hover-color: var(--bs-fg-body);
-  --bs-pagination-hover-bg: var(--bs-bg-4);
-  --bs-pagination-hover-border-color: transparent;
-  --bs-pagination-active-color: var(--bs-theme-contrast, var(--bs-success-contrast));
-  --bs-pagination-active-bg: var(--bs-theme-bg, var(--bs-success-bg));
-  --bs-pagination-active-border-color: transparent;
-  --bs-pagination-disabled-color: var(--bs-fg-4);
-  --bs-pagination-disabled-bg: transparent;
-  --bs-pagination-disabled-border-color: transparent;
-  gap: .25rem;
-}
-
-& :where(.pagination .page-link) {
-  min-width: var(--bs-pagination-min-height);
-  font-weight: var(--bs-font-weight-bold);
-  border-radius: var(--bs-pagination-border-radius);
-}
-
-& :where(.pagination .page-link:hover) {
-  text-decoration: none;
-}
-
-& :where(.card) {
-  --bs-card-bg: var(--bs-bg-2);
-  --bs-card-cap-bg: var(--bs-bg-3);
-}
-
-& :where(.list-group) {
-  --bs-list-group-bg: var(--bs-bg-2);
-  --bs-list-group-action-color: var(--bs-fg-body);
-  --bs-list-group-action-hover-color: var(--bs-fg-body);
-  --bs-list-group-action-hover-bg: var(--bs-bg-4);
-  --bs-list-group-action-active-bg: var(--bs-bg-body);
-  --bs-list-group-disabled-bg: var(--bs-bg-2);
-}
-
-& :where(.popover) {
-  --bs-popover-bg: var(--bs-bg-2);
-  --bs-popover-header-bg: var(--bs-bg-4);
-}
-
-& :where(.progress, .progress-stacked) {
-  --bs-progress-bg: var(--bs-bg-4);
-}
-
-& :where(.toast) {
-  --bs-toast-bg: var(--bs-bg-4);
-  --bs-toast-header-color: var(--bs-fg-2);
-  --bs-toast-header-bg: var(--bs-bg-2);
-}
-
-& :where(.tooltip) {
-  --bs-tooltip-color: light-dark(var(--bs-bg-body), var(--bs-white));
-  --bs-tooltip-bg: light-dark(var(--bs-fg-body), var(--bs-gray-700));
-}
-
-& :where(.alert) {
-  color: var(--bs-theme-contrast, var(--bs-alert-color));
-  background-color: var(--bs-theme-bg, var(--bs-alert-bg));
-  border: none;
-}
-
-& :where(.alert a, .alert .alert-link) {
-  color: inherit;
-  text-decoration: underline;
-}
-
-& :where(h1, .h1, h2, .h2, h3, .h3) {
-  letter-spacing: -.015em;
-}
-
-& :where(h1, .h1) {
-  font-size: var(--bs-font-size-4xl);
-  font-weight: 900;
-}
-
-& :where(h2, .h2) {
-  font-size: var(--bs-font-size-3xl);
-}
-
-& :where(h3, .h3) {
-  font-size: var(--bs-font-size-2xl);
-}
-
-& :where(h1, h2, h3, h4, h5, h6) {
-  text-wrap: balance;
-}
-
-& :where(.dialog-title) {
-  font-size: var(--bs-font-size-md);
-  font-weight: var(--bs-heading-font-weight);
-}
-
-& :where(.popover-header) {
-  font-size: var(--bs-popover-header-font-size);
-}
-
-& :where(.table) {
-  font-variant-numeric: tabular-nums;
-}
-
-& :where(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
-  letter-spacing: .01em;
+@layer custom {
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) h1,
+  :where(&) .h1 {
+    font-size: var(--bs-font-size-4xl);
+    font-weight: 900;
+  }
+  :where(&) h2,
+  :where(&) .h2 {
+    font-size: var(--bs-font-size-3xl);
+  }
+  :where(&) h3,
+  :where(&) .h3 {
+    font-size: var(--bs-font-size-2xl);
+  }
+  :where(&) :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    letter-spacing: 0.01em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) .pagination {
+    gap: 0.25rem;
+  }
+  :where(&) .pagination .page-link {
+    min-width: var(--bs-pagination-min-height);
+    font-weight: var(--bs-font-weight-bold);
+    border-radius: var(--bs-pagination-border-radius);
+  }
+  :where(&) .pagination .page-link:hover {
+    text-decoration: none;
+  }
+  :where(&) .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border: none;
+  }
+  :where(&) .alert a,
+  :where(&) .alert .alert-link {
+    color: inherit;
+    text-decoration: underline;
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) .dialog-title {
+    font-size: var(--bs-font-size-md);
+    font-weight: var(--bs-heading-font-weight);
+  }
+  :where(&) .popover-header {
+    font-size: var(--bs-popover-header-font-size);
+  }
 }

@@ -82,6 +82,28 @@ for (const [skin, scheme, tokens, navbar, heading] of [
   });
 }
 
+// Bootswatch compiles its changes into Bootstrap's cascade layers, so the
+// utilities and Bootstrap's later or more specific rules still win over them.
+for (const skin of ["cerulean", "flatly", "darkly", "journal"]) {
+  test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    await page.locator("main").evaluate((main) => main.insertAdjacentHTML("beforeend", `
+      <div id="cascade-probe">
+        <h1 class="fs-md">Sized heading</h1><h1>Default heading</h1>
+        <input class="form-control is-invalid" aria-label="Invalid"><input class="form-control" aria-label="Valid">
+        <button type="button" class="btn-solid theme-primary">Solid</button>
+      </div>`));
+    const probe = page.locator("#cascade-probe");
+    const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
+    const [sized, plain] = [probe.locator("h1").first(), probe.locator("h1").last()];
+    expect(await style(sized, "fontSize"), skin).not.toBe(await style(plain, "fontSize"));
+    const [invalid, valid] = [probe.locator(".is-invalid"), probe.locator(".form-control:not(.is-invalid)")];
+    expect(await style(invalid, "borderTopColor"), skin).not.toBe(await style(valid, "borderTopColor"));
+    expect(await style(probe.locator(".btn-solid"), "backgroundColor"), skin).not.toBe("rgba(0, 0, 0, 0)");
+  });
+}
+
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
   const skins = ["chulapa", "butterfly-dark", "butterfly-dim", "listen", "twitter-dim", "twitter-lights-out"];

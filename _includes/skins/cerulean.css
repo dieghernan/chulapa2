@@ -66,76 +66,121 @@ color-scheme: light;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-& :where(.form-control, .form-control-plaintext) {
-  --bs-control-border-color: var(--bs-border-emphasized);
-  --bs-control-box-shadow: none;
-}
-
-& :where(.check) {
-  --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-}
-
-& :where(.radio) {
-  --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-}
-
-& :where(.switch) {
-  --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-  --bs-switch-border-color: var(--bs-switch-bg);
-}
-
-& :where(.form-range) {
-  --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-}
-
-& :where(.menu) {
-  --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
-  --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
-}
-
-& :where(.nav) {
-  --bs-nav-link-hover-color: var(--bs-primary-fg-emphasis);
-  --bs-nav-link-hover-bg: var(--bs-primary-bg-subtle);
-}
-
-& :where(.card) {
-  --bs-card-box-shadow: var(--bs-box-shadow-sm);
-  --bs-card-cap-bg: var(--bs-bg-1);
-}
-
-& :where(h1, .h1, h2, .h2, h3, .h3) {
-  letter-spacing: -.02em;
-}
-
-& :where(h1, h2, h3, h4, h5, h6) {
-  text-wrap: balance;
-}
-
-& :where(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) :where(h1, h2, h3, h4, h5, h6) {
-  color: var(--bs-white);
-}
-
-& :where(.table) {
-  font-variant-numeric: tabular-nums;
-}
-
-& :where(.btn-solid) {
-  background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 14%, transparent), transparent);
-}
-
-& :where(.btn-solid:is(:active, .active, .btn-check:has(input:checked))) {
-  background-image: none;
-}
-
-& :where(:is(.btn-solid, .btn-outline).theme-secondary, .theme-secondary :is(.btn-solid, .btn-outline)) {
-  --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
-  --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
-  --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
-  --bs-btn-active-border-color: var(--bs-btn-active-bg);
-}
-
 {% unless include.variant_scheme %}
-& :where(.navbar.bg-primary, .chulapa-navbar) {
+/* The template's navbar takes the gradient of Bootswatch's primary navbar. */
+& :where(.chulapa-navbar) {
   background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
 }
 {% endunless %}
+
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+  :where(&) .strength-bar {
+    --bs-strength-color: var(--bs-bg-2);
+  }
+}
+
+@layer components {
+  :where(&) .card {
+    --bs-card-box-shadow: var(--bs-box-shadow-sm);
+  }
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
+  }
+  :where(&) .nav {
+    --bs-nav-link-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-nav-link-hover-bg: var(--bs-primary-bg-subtle);
+  }
+  :where(&) .navbar[data-bs-theme=dark] {
+    --bs-navbar-color: color-mix(in oklch, var(--bs-white) 85%, transparent);
+    --bs-navbar-hover-color: var(--bs-white);
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-blue-500), var(--bs-blue-300));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+}
+
+@layer custom {
+  :where(&) .navbar.bg-primary {
+    background-image: linear-gradient(100deg, transparent 30%, color-mix(in oklch, var(--bs-blue-500) 45%, transparent));
+  }
+  :where(&) .btn-solid {
+    background-image: linear-gradient(color-mix(in srgb, var(--bs-white) 14%, transparent), transparent);
+  }
+  :where(&) .btn-solid:active,
+  :where(&) .btn-solid.active,
+  :where(&) .btn-solid.btn-check:has(input:checked) {
+    background-image: none;
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.02em;
+  }
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h1,
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h2,
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h3,
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h4,
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h5,
+  :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h6 {
+    color: var(--bs-white);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
+}
