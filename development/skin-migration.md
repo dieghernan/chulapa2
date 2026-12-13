@@ -202,8 +202,15 @@ alongside the Sass variables to recover the effective styles.
 All 16 skins credited to dieghernan in Chulapa import the partial.
 Academia, Butterfly, Chulapa, Focal, GitDev Dark, Media, Navi, Pear, Towards
 and Twitter opt into callout border adjustments. Butterfly Dim and Twitter
-opt into series index contrast. The current pass covers navbars. The other
-components still need their own migration checks.
+opt into series index contrast.
+
+chulapa2 needs neither adjustment. Callouts mark their type with a band in the
+role's foreground, which stays at 4.35:1 or more on the callout surface in
+every skin. The skin audit checks the series index links in each state. On
+landing pages, the band mixes 55% of the role color with the landing text.
+Towards' navy surface needs 40% to keep every type at 3:1; Preptor, Lymcha
+and Electro keep their landing bands at 1.72 to 2.54:1, since the callout
+title names the type.
 
 ## Navbar
 

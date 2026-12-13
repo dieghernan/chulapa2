@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
-import { readContrast } from "./contrast.mjs";
+import { readContrast, readContrasts } from "./contrast.mjs";
 import {
   audit, componentExceptions, componentPages, markTargets, recordedExceptions,
 } from "./skin-audit.mjs";
@@ -571,5 +571,26 @@ test("uses the named light skin when starting from its dark counterpart", async 
     // Stored modes name the scheme, so return to the dark primary skin.
     await themeMenu.choose("dark");
     await expect(root).toHaveAttribute("data-bs-theme", "dark");
+  }
+});
+
+test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/towards/test/article/landing/", { waitUntil: "domcontentloaded" });
+  // The band is a background layer, so a probe in each callout takes its color.
+  await page.locator("main [class^='callout-']").evaluateAll((callouts) => callouts.forEach((callout) => {
+    const probe = Object.assign(document.createElement("span"), { textContent: "band" });
+    probe.style.color = "var(--_landing-band)";
+    probe.dataset.contrast = callout.className;
+    callout.append(probe);
+  }));
+  const probes = page.locator("main [class^='callout-'] > span[data-contrast]");
+  await expect(probes).not.toHaveCount(0);
+  for (const mode of ["light", "dark"]) {
+    await colorMode(page).choose(mode);
+    await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+    for (const { name, text } of await readContrasts(probes)) {
+      expect(text, `${name} in ${mode} mode`).toBeGreaterThanOrEqual(3);
+    }
   }
 });
