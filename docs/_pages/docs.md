@@ -24,7 +24,7 @@ sections:
 ---
 
 Our documentation follows [Diátaxis](https://diataxis.fr/). Explore the
-[demos]({% link _pages/demo.md %}) for working examples.
+[demos]({{ '/demo' | relative_url }}) for working examples.
 
 {%- include snippets/series-documents.html %}
 <div class="row row-cols-1 md:row-cols-2 g-6">

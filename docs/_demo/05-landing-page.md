@@ -36,6 +36,6 @@ related_label: <h2 class="fs-xl">Related demos</h2>
 Each shared tag scores one point and the same collection one more, and a
 document needs three.
 
-See the [layout reference]({% link _docs/front-matter.md %}#layouts).
+See the [layout reference]({{ '/docs/front-matter' | relative_url }}#layouts).
 
 {% include photo-credit.html id="landing-page" %}

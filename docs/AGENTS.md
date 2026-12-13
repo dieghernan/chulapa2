@@ -72,19 +72,6 @@ outside `_docs/` that helps readers use the theme, consider an entry in the
 "Optional" section of `llms.txt`. State in the task summary whether either
 file needed a change.
 
-## Internal links
-
-- In `_demo/`, `_pages/` and `_drafts/`, link to another page with
-  Jekyll's `{% link %}` tag and the page's source path, such as
-  `{% link _docs/front-matter.md %}#header`. The build fails when the file
-  is missing, but anchors are not checked.
-- `_docs/` pages set `render_with_liquid: false`, so they link with
-  relative URLs such as `../demo/01-plain-page`. `_plugins/docs-markdown.rb`
-  makes them absolute in `llms-full.txt`.
-- Keep `relative_url` for images and other assets, `absolute_url` in
-  `llms.txt`, and URLs in `_pages/sink.md`, which chulapa2-101 copies
-  without the docs.
-
 ## Check before finishing
 
 - Build the site with `npm run build` and check that every internal link

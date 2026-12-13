@@ -65,7 +65,7 @@ migration in a year or two. Bootstrap 6 also does natively what
 <span class="chulapa">chulapa</span> needed Sass for: colors, fonts and
 spacing are CSS custom properties. So the theme loads Bootstrap already
 compiled from a CDN, and a skin is a list of values instead of a rebuild of
-the framework. [Architecture on Bootstrap 6]({% link _docs/architecture.md %})
+the framework. [Architecture on Bootstrap 6]({{ '/docs/architecture' | relative_url }})
 explains the rest.
 
 **Colors computed by the browser.** <span class="chulapa">chulapa</span>'s
@@ -74,7 +74,7 @@ one writes rules, with OKLCH relative colors and `color-mix()`, and the
 browser evaluates them. That ties the theme to recent browsers, the same
 ones Bootstrap 6 supports. In return, the palette stays live: changing one
 color updates every derived color, in light and dark, without rebuilding
-the site. [How the Auto Themer works]({% link _docs/how-the-auto-themer-works.md %})
+the site. [How the Auto Themer works]({{ '/docs/how-the-auto-themer-works' | relative_url }})
 goes into the details.
 
 **Leaving the classic GitHub Pages build.** It is the easiest way to
@@ -93,7 +93,7 @@ file in the repository is the price of a current toolchain.
 
 A <span class="chulapa">chulapa</span> site moves by changing the theme
 reference and building with GitHub Actions. The
-[migration guide]({% link _docs/migrating-from-chulapa.md %}) lists everything else.
+[migration guide]({{ '/docs/migrating-from-chulapa' | relative_url }}) lists everything else.
 
 ## What's new
 
@@ -155,10 +155,10 @@ write fast, but the direction is still a human job.
 <span class="chulapa">chulapa2</span> is a preview: it is built on Bootstrap 6
 alpha and not yet on RubyGems. To try it:
 
-- [Create a site]({% link _docs/create-a-site.md %}) from your browser in about 15 minutes.
-- [Install it]({% link _docs/install.md %}) on an existing Jekyll site.
-- [Migrate a <span class="chulapa">chulapa</span> site]({% link _docs/migrating-from-chulapa.md %}), or let a coding agent
-  do it with the [migration skill]({% link _docs/ai-tools.md %}).
+- [Create a site]({{ '/docs/create-a-site' | relative_url }}) from your browser in about 15 minutes.
+- [Install it]({{ '/docs/install' | relative_url }}) on an existing Jekyll site.
+- [Migrate a <span class="chulapa">chulapa</span> site]({{ '/docs/migrating-from-chulapa' | relative_url }}), or let a coding agent
+  do it with the [migration skill]({{ '/docs/ai-tools' | relative_url }}).
 
 Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3),
 and tell me what you think in the

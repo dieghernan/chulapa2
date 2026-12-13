@@ -36,6 +36,6 @@ random_label: <h2 class="fs-xl">Shuffled at each build</h2>
 
 The labels take HTML, so choose the heading level that fits the page.
 
-See the [article footer settings]({% link _docs/front-matter.md %}#article-footer).
+See the [article footer settings]({{ '/docs/front-matter' | relative_url }}#article-footer).
 
 {% include photo-credit.html id="related-and-random" %}

@@ -32,6 +32,6 @@ show_bottomnavs: true
 `show_categories` add the badges after it, and `show_bottomnavs` links the
 previous and next documents of the collection.
 
-See the [header settings]({% link _docs/front-matter.md %}#header).
+See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
 
 {% include photo-credit.html id="page-with-image" %}

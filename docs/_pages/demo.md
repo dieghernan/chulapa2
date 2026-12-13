@@ -20,17 +20,17 @@ include_on_search: true
 
 Each demo shows a layout or feature, with the settings or code that
 produces it. Find the guides and reference in the
-[documentation]({% link _pages/docs.md %}), or browse the demos
-[by year]({% link _pages/demo-archive.md %}),
-[by tag]({% link _pages/demo-tags.md %}) or
-[by category]({% link _pages/demo-categories.md %}).
+[documentation]({{ '/docs' | relative_url }}), or browse the demos
+[by year]({{ '/demo/archive' | relative_url }}),
+[by tag]({{ '/demo/tags' | relative_url }}) or
+[by category]({{ '/demo/categories' | relative_url }}).
 
-- [Components]({% link _pages/sink.md %}): Markdown elements, callouts, tables, media,
+- [Components]({{ '/sink' | relative_url }}): Markdown elements, callouts, tables, media,
   galleries and a map, rendered by the theme.
-- [Bootstrap 6 showcase]({% link _pages/skin-preview.md %}): Compare Bootstrap's own components
+- [Bootstrap 6 showcase]({{ '/skins/demo' | relative_url }}): Compare Bootstrap's own components
   in the current site skin, with Bootstrap defaults or with a bundled skin.
-- [Skin variables]({% link _pages/variables.md %}): Inspect the colors, typography and spacing
+- [Skin variables]({{ '/variables' | relative_url }}): Inspect the colors, typography and spacing
   behind the previews.
-- [Search]({% link _pages/search.md %}): the site search, with MiniSearch.
+- [Search]({{ '/search' | relative_url }}): the site search, with MiniSearch.
 
 {% include photo-credit.html id="demos-header" %}

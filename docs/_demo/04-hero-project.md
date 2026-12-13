@@ -22,7 +22,7 @@ project_links:
 A `hero` header fills the top of the page with the primary color.
 `project_links` adds a button for each link, with an optional
 [Bootstrap Icons](https://icons.getbootstrap.com/) class.
-See the [header settings]({% link _docs/front-matter.md %}#header).
+See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
 
 ```yaml
 ---
@@ -43,7 +43,7 @@ project_links:
 ## Mathematics
 
 `mathjax: true` loads MathJax for this page. The
-[math guide]({% link _docs/rich-content.md %}#math) shows how to
+[math guide]({{ '/docs/rich-content' | relative_url }}#math) shows how to
 write inline and display formulas.
 
 {% capture math_source %}
@@ -63,4 +63,4 @@ $$
 `show_comments` adds the comments of the site's provider, here
 [Giscus](https://giscus.app/), after the article. Set the provider in
 `_config.yml` as the
-[comments guide]({% link _docs/comments-and-analytics.md %}) explains.
+[comments guide]({{ '/docs/comments-and-analytics' | relative_url }}) explains.

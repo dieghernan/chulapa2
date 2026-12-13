@@ -33,7 +33,7 @@ alternate color mode, which you can try from the navbar.
 ## Customize and check
 
 Check colors, links and keyboard focus with your own overrides in both modes.
-See [Theming and skins]({% link _docs/theming.md %}#skin-settings) for details.
+See [Theming and skins]({{ '/docs/theming#skin-settings' | relative_url }}) for details.
 
 <h2 id="skin-selector">Select a skin</h2>
 <p>Compare the <a href="#bsd-navbars">Bootstrap examples</a> in the current site skin,
