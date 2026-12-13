@@ -534,9 +534,9 @@ and loads no selector script.
 
 ## Match the code highlighting
 
-Code blocks follow the skin's colors by default. To use a fixed palette,
-set `highlight` with one of the
-[71 palette names](theming#syntax-highlighting-palettes):
+Code blocks follow the skin's colors by default. To use a fixed palette, or
+`plain` for uncolored code, set `highlight` with one of the
+[palette names](theming#syntax-highlighting-palettes):
 
 ```yaml
 chulapa-skin:
@@ -1135,13 +1135,28 @@ flowchart LR
 diagram follows the color mode. The [Mermaid demo](https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams)
 shows both a flowchart and a sequence diagram with their source.
 
+## Line numbers
+
+Write a code block with Jekyll's `highlight` tag and `linenos` to number its
+lines:
+
+```liquid
+{% highlight python linenos %}
+from pathlib import Path
+{% endhighlight %}
+```
+
+The numbers sit in a gutter beside the code, and the copy button leaves them
+out. Add `mark_lines="3 4"` to highlight lines 3 and 4, with or without
+`linenos`.
+
 ## Copy buttons
 
 Code blocks get a copy button. To copy any other text, such as a command,
 add a hidden button with the text in `data-chulapa-copy`:
 
 ```html
-<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+<button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
   Copy the command <i class="bi bi-copy" aria-hidden="true"></i>
 </button>
 ```
@@ -2383,6 +2398,20 @@ sass:
   sourcemap: never
 ```
 
+## Markdown
+
+Jekyll's default Kramdown settings work with the theme. The template only
+sets the link back from each footnote to an up arrow:
+
+```yaml
+kramdown:
+  footnote_backlink: "&uarr;"
+```
+
+The theme already adds a permalink to every content heading. Leave
+Kramdown's `header_links` option off: it adds a second link to each heading
+and changes the heading's accessible name.
+
 ---
 
 # Front matter and layouts
@@ -2724,13 +2753,18 @@ fonts.
 
 ## Syntax highlighting palettes
 
-`highlight` takes `theme` or one of 71 fixed palette names,
+`highlight` takes `theme`, `plain` or one of 71 fixed palette names,
 case-insensitive. The [palette previews](syntax-highlighting) show each
 one, such as `github`, `github.dark`, `dracula`, `gruvbox.dark`,
 `nord.darker`, `solarized.light` and `stackoverflow.dark`.
 
 - `theme`, the default, colors code with the skin's palette and follows the
-  color mode and the Auto Themer.
+  color mode and the Auto Themer. Keywords, types, functions, strings and
+  numbers each take one of the skin's color roles, and keywords are bold.
+  Diff changes and marked lines take the skin's subtle surfaces.
+- `plain` shows code in the page's text color on a neutral surface, without
+  token colors, and follows the color mode. Diff changes and marked lines
+  take darker surfaces.
 - `default` is Pygments' default palette, on a light background.
 - The alternate appearance uses the main palette unless it sets its own.
 
@@ -3256,9 +3290,11 @@ guides.forEach((title, index) => {
 
 ## Python
 
-```python
-from pathlib import Path
+This block numbers its lines with `linenos` and marks two with
+`mark_lines`.
 
+{% highlight python linenos mark_lines="3 4" %}
+from pathlib import Path
 
 def markdown_pages(directory: Path) -> list[str]:
     """Return the Markdown pages, without drafts."""
@@ -3266,7 +3302,7 @@ def markdown_pages(directory: Path) -> list[str]:
         page.name for page in directory.glob("*.md")
         if not page.name.startswith("_")
     )
-```
+{% endhighlight %}
 
 ## Ruby
 

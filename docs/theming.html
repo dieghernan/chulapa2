@@ -474,14 +474,19 @@ fonts.</p>
 
 <h2 id="syntax-highlighting-palettes" aria-label="Syntax highlighting palettes">Syntax highlighting palettes<a href="#syntax-highlighting-palettes" class="chulapa-heading-anchor" title="Permalink to Syntax highlighting palettes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Syntax highlighting palettes</span></a></h2>
 
-<p><code class="language-plaintext highlighter-rouge">highlight</code> takes <code class="language-plaintext highlighter-rouge">theme</code> or one of 71 fixed palette names,
+<p><code class="language-plaintext highlighter-rouge">highlight</code> takes <code class="language-plaintext highlighter-rouge">theme</code>, <code class="language-plaintext highlighter-rouge">plain</code> or one of 71 fixed palette names,
 case-insensitive. The <a href="syntax-highlighting">palette previews</a> show each
 one, such as <code class="language-plaintext highlighter-rouge">github</code>, <code class="language-plaintext highlighter-rouge">github.dark</code>, <code class="language-plaintext highlighter-rouge">dracula</code>, <code class="language-plaintext highlighter-rouge">gruvbox.dark</code>,
 <code class="language-plaintext highlighter-rouge">nord.darker</code>, <code class="language-plaintext highlighter-rouge">solarized.light</code> and <code class="language-plaintext highlighter-rouge">stackoverflow.dark</code>.</p>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">theme</code>, the default, colors code with the skin’s palette and follows the
-color mode and the Auto Themer.</li>
+color mode and the Auto Themer. Keywords, types, functions, strings and
+numbers each take one of the skin’s color roles, and keywords are bold.
+Diff changes and marked lines take the skin’s subtle surfaces.</li>
+  <li><code class="language-plaintext highlighter-rouge">plain</code> shows code in the page’s text color on a neutral surface, without
+token colors, and follows the color mode. Diff changes and marked lines
+take darker surfaces.</li>
   <li><code class="language-plaintext highlighter-rouge">default</code> is Pygments’ default palette, on a light background.</li>
   <li>The alternate appearance uses the main palette unless it sets its own.</li>
 </ul>

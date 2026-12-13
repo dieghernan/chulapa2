@@ -381,12 +381,26 @@ Spotify’s <code class="language-plaintext highlighter-rouge">type</code> is <c
 diagram follows the color mode. The <a href="../demo/11-mermaid-diagrams">Mermaid demo</a>
 shows both a flowchart and a sequence diagram with their source.</p>
 
+<h2 id="line-numbers" aria-label="Line numbers">Line numbers<a href="#line-numbers" class="chulapa-heading-anchor" title="Permalink to Line numbers"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Line numbers</span></a></h2>
+
+<p>Write a code block with Jekyll’s <code class="language-plaintext highlighter-rouge">highlight</code> tag and <code class="language-plaintext highlighter-rouge">linenos</code> to number its
+lines:</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">highlight</span><span class="w"> </span><span class="nv">python</span><span class="w"> </span><span class="nv">linenos</span><span class="w"> </span><span class="cp">%}</span>
+from pathlib import Path
+<span class="cp">{%</span><span class="w"> </span><span class="nt">endhighlight</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<p>The numbers sit in a gutter beside the code, and the copy button leaves them
+out. Add <code class="language-plaintext highlighter-rouge">mark_lines="3 4"</code> to highlight lines 3 and 4, with or without
+<code class="language-plaintext highlighter-rouge">linenos</code>.</p>
+
 <h2 id="copy-buttons" aria-label="Copy buttons">Copy buttons<a href="#copy-buttons" class="chulapa-heading-anchor" title="Permalink to Copy buttons"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Copy buttons</span></a></h2>
 
 <p>Code blocks get a copy button. To copy any other text, such as a command,
 add a hidden button with the text in <code class="language-plaintext highlighter-rouge">data-chulapa-copy</code>:</p>
 
-<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;button</span> <span class="na">class=</span><span class="s">"btn-outline btn-sm"</span> <span class="na">type=</span><span class="s">"button"</span> <span class="na">data-chulapa-copy=</span><span class="s">"bundle exec jekyll serve"</span> <span class="na">hidden</span><span class="nt">&gt;</span>
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;button</span> <span class="na">class=</span><span class="s">"btn-outline btn-sm align-items-baseline"</span> <span class="na">type=</span><span class="s">"button"</span> <span class="na">data-chulapa-copy=</span><span class="s">"bundle exec jekyll serve"</span> <span class="na">hidden</span><span class="nt">&gt;</span>
   Copy the command <span class="nt">&lt;i</span> <span class="na">class=</span><span class="s">"bi bi-copy"</span> <span class="na">aria-hidden=</span><span class="s">"true"</span><span class="nt">&gt;&lt;/i&gt;</span>
 <span class="nt">&lt;/button&gt;</span>
 </code></pre></div></div>
@@ -445,7 +459,7 @@ see the <a href="configuration#icons">icons reference</a>.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#copy-buttons" class="nav-link">Copy buttons</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#line-numbers" class="nav-link">Line numbers</a></li><li class="nav-item d-block"><a href="#copy-buttons" class="nav-link">Copy buttons</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
                 </nav>
               </div>
             </dialog>

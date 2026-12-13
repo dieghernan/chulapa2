@@ -38,7 +38,7 @@ SOFTWARE.
   }
 
   
-/*! Theme: StackOverflow Light Description: Light theme as used on stackoverflow.com Author: stackoverflow.com Maintainer: @Hirse Website: https://github.com/StackExchange/Stacks License: MIT Updated: 2021-05-15 Updated for @stackoverflow/stacks v0.64.0 Code Blocks: /blob/v0.64.0/lib/css/components/_stacks-code-blocks.less Colors: /blob/v0.64.0/lib/css/exports/_stacks-constants-colors.less Adapted by Diego H <https://github.com/dieghernan/> for pygments based in https://github.com/highlightjs/highlight.js/blob/main/src/styles/stackoverflow-light.css BSD 3-Clause License Copyright (c) 2006, Ivan Sagalaev. All rights reserved. */
+/*! Theme: StackOverflow Light Description: Light theme as used on stackoverflow.com Author: stackoverflow.com Maintainer: @Hirse Website: https://github.com/StackExchange/Stacks License: MIT Updated: 2021-05-15 Updated for @stackoverflow/stacks v0.64.0 Code Blocks: /blob/v0.64.0/lib/css/components/_stacks-code-blocks.less Colors: /blob/v0.64.0/lib/css/exports/_stacks-constants-colors.less, adapted by dieghernan <https://github.com/dieghernan/> for pygments based in https://github.com/highlightjs/highlight.js/blob/main/src/styles/stackoverflow-light.css BSD 3-Clause License Copyright (c) 2006, Ivan Sagalaev. All rights reserved. */
 .language-json .highlight .nl { color: #015692; }
 
 /* Source: https://github.com/dieghernan/pretty-themes */
@@ -52,7 +52,7 @@ SOFTWARE.
 .highlight .hll { background-color: #DADADA; }
 
 /* Comments */
-.highlight .c { color: #656e77; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #656e77; }
 
 .highlight .cp { color: #656e77; }
 
@@ -71,12 +71,12 @@ SOFTWARE.
 
 .highlight .kc { color: #b75501; }
 
-.highlight .no { color: #2f3337; }
+.highlight .no, .highlight .ni { color: #2f3337; }
 
 .highlight .ss { color: #54790d; }
 
 /* Numbers */
-.highlight .m { color: #b75501; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #b75501; }
 
 .highlight .mb { color: #b75501; }
 
@@ -123,7 +123,7 @@ SOFTWARE.
 .highlight .ne { color: #c02d2e; }
 
 /* Keywords */
-.highlight .k { color: #015692; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #015692; }
 
 .highlight .kn { color: #015692; }
 
@@ -133,7 +133,7 @@ SOFTWARE.
 
 .language-markdown .highlight .sb { color: #535a60; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #015692; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #015692; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #015692; font-weight: bold; font-style: normal; }
 
@@ -172,7 +172,7 @@ SOFTWARE.
 .highlight .kt { color: #015692; }
 
 /* String */
-.highlight .s { color: #54790d; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #54790d; }
 
 .highlight .sb { color: #54790d; }
 
@@ -186,7 +186,7 @@ SOFTWARE.
 
 .highlight .sr { color: #54790d; }
 
-.language-html .highlight .s { color: #54790d; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #54790d; }
 
 /* Support */
 .highlight .nb { color: #2f3337; }
@@ -211,6 +211,11 @@ SOFTWARE.
 .highlight .vc { color: #54790d; }
 
 .highlight .vg { color: #54790d; }
+
+/* Diff */
+.highlight .gd { color: #c02d2e; }
+
+.highlight .gi { color: #54790d; }
 
 
 

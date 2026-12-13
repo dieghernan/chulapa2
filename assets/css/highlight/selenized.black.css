@@ -50,7 +50,7 @@ SOFTWARE.
 .highlight .hll { background-color: #252525; }
 
 /* Comments */
-.highlight .c { color: #777777; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #777777; }
 
 .highlight .cp { color: #777777; }
 
@@ -69,12 +69,12 @@ SOFTWARE.
 
 .highlight .kc { color: #3FC5B7; }
 
-.highlight .no { color: #B9B9B9; }
+.highlight .no, .highlight .ni { color: #B9B9B9; }
 
 .highlight .ss { color: #B9B9B9; }
 
 /* Numbers */
-.highlight .m { color: #3FC5B7; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #3FC5B7; }
 
 .highlight .mb { color: #3FC5B7; }
 
@@ -121,7 +121,7 @@ SOFTWARE.
 .highlight .ne { color: #FF5E56; }
 
 /* Keywords */
-.highlight .k { color: #70B433; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #70B433; }
 
 .highlight .kn { color: #E67F43; }
 
@@ -131,7 +131,7 @@ SOFTWARE.
 
 .language-markdown .highlight .sb { color: #368AEB; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #70B433; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #70B433; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #70B433; font-weight: bold; font-style: normal; }
 
@@ -170,7 +170,7 @@ SOFTWARE.
 .highlight .kt { color: #70B433; }
 
 /* String */
-.highlight .s { color: #3FC5B7; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #3FC5B7; }
 
 .highlight .sb { color: #3FC5B7; }
 
@@ -184,7 +184,7 @@ SOFTWARE.
 
 .highlight .sr { color: #3FC5B7; }
 
-.language-html .highlight .s { color: #3FC5B7; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #3FC5B7; }
 
 /* Support */
 .highlight .nb { color: #368AEB; }
@@ -211,6 +211,11 @@ SOFTWARE.
 .highlight .vg { color: #E67F43; }
 
 .highlight .err, .highlight .gr, .highlight .gt, .highlight .ne { font-weight: bold; }
+
+/* Diff */
+.highlight .gd { color: #FF5E56; }
+
+.highlight .gi { color: #70B433; }
 
 
 

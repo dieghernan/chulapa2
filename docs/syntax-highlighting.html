@@ -358,6 +358,7 @@ explains.</p>
           <option value="paraiso.light">paraiso.light</option>
           <option value="pastie">pastie</option>
           <option value="perldoc">perldoc</option>
+          <option value="plain">plain</option>
           <option value="rainbow_dash">rainbow_dash</option>
           <option value="rrt">rrt</option>
           <option value="sas">sas</option>
@@ -463,16 +464,27 @@ to see both. The other palettes keep their own colors in both modes.</p>
 
 <h2 id="python" aria-label="Python">Python<a href="#python" class="chulapa-heading-anchor" title="Permalink to Python"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Python</span></a></h2>
 
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<p>This block numbers its lines with <code class="language-plaintext highlighter-rouge">linenos</code> and marks two with
+<code class="language-plaintext highlighter-rouge">mark_lines</code>.</p>
 
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><div class="table-responsive"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="code"><pre><span class="kn">from</span> <span class="n">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
 
-<span class="k">def</span> <span class="nf">markdown_pages</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-    <span class="sh">"""</span><span class="s">Return the Markdown pages, without drafts.</span><span class="sh">"""</span>
-    <span class="k">return</span> <span class="nf">sorted</span><span class="p">(</span>
+<span class="hll"><span class="k">def</span> <span class="nf">markdown_pages</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span class="hll">    <span class="sh">"""</span><span class="s">Return the Markdown pages, without drafts.</span><span class="sh">"""</span>
+</span>    <span class="k">return</span> <span class="nf">sorted</span><span class="p">(</span>
         <span class="n">page</span><span class="p">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">directory</span><span class="p">.</span><span class="nf">glob</span><span class="p">(</span><span class="sh">"</span><span class="s">*.md</span><span class="sh">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">page</span><span class="p">.</span><span class="n">name</span><span class="p">.</span><span class="nf">startswith</span><span class="p">(</span><span class="sh">"</span><span class="s">_</span><span class="sh">"</span><span class="p">)</span>
     <span class="p">)</span>
-</code></pre></div></div>
+
+</pre></td></tr></tbody></table></div></code></pre></figure>
 
 <h2 id="ruby" aria-label="Ruby">Ruby<a href="#ruby" class="chulapa-heading-anchor" title="Permalink to Ruby"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Ruby</span></a></h2>
 

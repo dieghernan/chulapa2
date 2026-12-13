@@ -50,7 +50,7 @@ SOFTWARE.
 .highlight .hll { background-color: #28707d29; }
 
 /* Comments */
-.highlight .c { color: #637777; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #637777; }
 
 .highlight .cp { color: #637777; }
 
@@ -69,12 +69,12 @@ SOFTWARE.
 
 .highlight .kc { color: #FF5874; }
 
-.highlight .no { color: #82AAFF; }
+.highlight .no, .highlight .ni { color: #82AAFF; }
 
 .highlight .ss { color: #82AAFF; }
 
 /* Numbers */
-.highlight .m { color: #F78C6C; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #F78C6C; }
 
 .highlight .mb { color: #F78C6C; }
 
@@ -119,7 +119,7 @@ SOFTWARE.
 .highlight .ne { color: #ffffff; }
 
 /* Keywords */
-.highlight .k { color: #c792ea; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #c792ea; }
 
 .highlight .kn { color: #c792ea; }
 
@@ -129,7 +129,7 @@ SOFTWARE.
 
 .language-markdown .highlight .sb { color: #C5E478; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #c792ea; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #c792ea; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #c792ea; font-weight: bold; font-style: normal; }
 
@@ -166,7 +166,7 @@ SOFTWARE.
 .highlight .kt { color: #c792ea; }
 
 /* String */
-.highlight .s { color: #ecc48d; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #ecc48d; }
 
 .highlight .sb { color: #ecc48d; }
 
@@ -180,7 +180,7 @@ SOFTWARE.
 
 .highlight .sr { color: #5ca7e4; }
 
-.language-html .highlight .s { color: #ecc48d; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #ecc48d; }
 
 /* Support */
 .highlight .nb { color: #d6deeb; }
@@ -206,13 +206,13 @@ SOFTWARE.
 
 .highlight .vg { color: #C5E478; }
 
-.highlight .na, .highlight .nf, .highlight .kc, .highlight .gt, .highlight .k, .highlight .kn, .highlight .c, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
+.highlight .na, .highlight .nf, .highlight .kc, .highlight .gt, .highlight .k, .highlight .kr, .highlight .kv, .highlight .kn, .highlight .c, .highlight .cd, .highlight .gl, .highlight .gp, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
 
 .highlight .err, .highlight .gr, .highlight .ne { background-color: #ff2c83; }
 
 .language-css .highlight .nl, .language-scss .highlight .nl { color: #80CBC4; }
 
-.language-css .highlight .m, .language-scss .highlight .m { color: #FFEB95; }
+.language-css .highlight .m, .language-css .highlight .l, .language-css .highlight .ld, .language-css .highlight .mx, .language-scss .highlight .m, .language-scss .highlight .l, .language-scss .highlight .ld, .language-scss .highlight .mx { color: #FFEB95; }
 
 .language-css .highlight .nc, .language-scss .highlight .nc { color: #C5E478 !important; font-style: italic; }
 
@@ -232,7 +232,12 @@ SOFTWARE.
 
 .language-json .highlight .mi { color: #F78C6C; }
 
-.language-json .highlight .s, .language-json .highlight .sb, .language-json .highlight .s1, .language-json .highlight .s2, .language-json .highlight .sx, .language-json .highlight .p { color: #C789D6; }
+.language-json .highlight .s, .language-json .highlight .sa, .language-json .highlight .sc, .language-json .highlight .sd, .language-json .highlight .sb, .language-json .highlight .s1, .language-json .highlight .s2, .language-json .highlight .sx, .language-json .highlight .p { color: #C789D6; }
+
+/* Diff */
+.highlight .gd { color: #EF5350; }
+
+.highlight .gi { color: #ADDB67; }
 
 
 

@@ -657,6 +657,64 @@ Wide tables scroll sideways on narrow screens:
 <span class="p">});</span>
 </code></pre></div></div>
 
+<p>With <code class="language-plaintext highlighter-rouge">linenos</code>, a block numbers its lines; <code class="language-plaintext highlighter-rouge">mark_lines</code> highlights some.</p>
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><div class="table-responsive"><table class="rouge-table"><tbody><tr><td class="gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="code"><pre><span class="kn">from</span> <span class="n">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+
+<span class="hll"><span class="k">def</span> <span class="nf">markdown_pages</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span class="hll">    <span class="sh">"""</span><span class="s">Return the Markdown pages, without drafts.</span><span class="sh">"""</span>
+</span>    <span class="k">return</span> <span class="nf">sorted</span><span class="p">(</span>
+        <span class="n">page</span><span class="p">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">page</span> <span class="ow">in</span> <span class="n">directory</span><span class="p">.</span><span class="nf">glob</span><span class="p">(</span><span class="sh">"</span><span class="s">*.md</span><span class="sh">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">page</span><span class="p">.</span><span class="n">name</span><span class="p">.</span><span class="nf">startswith</span><span class="p">(</span><span class="sh">"</span><span class="s">_</span><span class="sh">"</span><span class="p">)</span>
+    <span class="p">)</span>
+
+</pre></td></tr></tbody></table></div></code></pre></figure>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="p">```</span><span class="nl">yaml
+</span><span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
+<span class="na">show_toc</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="na">mermaid</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="p">```</span>
+
+<span class="p">```</span><span class="nl">javascript
+</span><span class="c1">// Number the guides.</span>
+<span class="kd">const</span> <span class="nx">guides</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">Install</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Publish</span><span class="dl">"</span><span class="p">];</span>
+<span class="nx">guides</span><span class="p">.</span><span class="nf">forEach</span><span class="p">((</span><span class="nx">title</span><span class="p">,</span> <span class="nx">index</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`</span><span class="p">${</span><span class="nx">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">}</span><span class="s2">. </span><span class="p">${</span><span class="nx">title</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+<span class="p">});</span>
+<span class="p">```</span>
+
+With <span class="sb">`linenos`</span>, a block numbers its lines; <span class="sb">`mark_lines`</span> highlights some.<span class="sb">
+
+
+</span>{% highlight python linenos mark_lines="3 4" %}
+from pathlib import Path
+
+def markdown_pages(directory: Path) -&gt; list[str]:
+    """Return the Markdown pages, without drafts."""
+    return sorted(
+        page.name for page in directory.glob("<span class="err">*</span>.md")
+        if not page.name.startswith("_")
+    )
+{% endhighlight %}<span class="sb">
+
+
+</span></code></pre></div>  </div>
+
+</details>
+
 <p>A button with <code class="language-plaintext highlighter-rouge">data-chulapa-copy</code> copies other text, such as a command.</p>
 
 <p class="fs-xs mt-3">
@@ -666,9 +724,20 @@ Wide tables scroll sideways on narrow screens:
   </a>
 </p>
 
-<p><button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden="">
+<p><button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden="">
   Copy <code>bundle exec jekyll serve</code> <i class="bi bi-copy" aria-hidden="true"></i>
 </button></p>
+
+<details class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+  <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="nt">&lt;button</span> <span class="na">class=</span><span class="s">"btn-outline btn-sm align-items-baseline"</span> <span class="na">type=</span><span class="s">"button"</span> <span class="na">data-chulapa-copy=</span><span class="s">"bundle exec jekyll serve"</span> <span class="na">hidden</span><span class="nt">&gt;</span>
+  Copy <span class="nt">&lt;code&gt;</span>bundle exec jekyll serve<span class="nt">&lt;/code&gt;</span> <span class="nt">&lt;i</span> <span class="na">class=</span><span class="s">"bi bi-copy"</span> <span class="na">aria-hidden=</span><span class="s">"true"</span><span class="nt">&gt;&lt;/i&gt;</span>
+<span class="nt">&lt;/button&gt;</span>
+
+</code></pre></div>  </div>
+</details>
 
 <h3 id="footnotes" aria-label="Footnotes">Footnotes<a href="#footnotes" class="chulapa-heading-anchor" title="Permalink to Footnotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footnotes</span></a></h3>
 
@@ -685,13 +754,13 @@ and sign off after a keyboard pass.<sup id="fnref:keyboard"><a href="#fn:keyboar
 <div class="footnotes" role="doc-endnotes">
   <ol>
     <li id="fn:preview">
-      <p>A local preview shows your current files before they reach the public site. <a href="#fnref:preview" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>A local preview shows your current files before they reach the public site. <a href="#fnref:preview" class="reversefootnote" role="doc-backlink">&uarr;</a></p>
     </li>
     <li id="fn:canonical">
-      <p>The canonical URL is the preferred public address for a page. <a href="#fnref:canonical" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>The canonical URL is the preferred public address for a page. <a href="#fnref:canonical" class="reversefootnote" role="doc-backlink">&uarr;</a></p>
     </li>
     <li id="fn:keyboard">
-      <p>Test Tab and Enter on links and controls, and check that focus is visible. <a href="#fnref:keyboard" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
+      <p>Test Tab and Enter on links and controls, and check that focus is visible. <a href="#fnref:keyboard" class="reversefootnote" role="doc-backlink">&uarr;</a></p>
     </li>
   </ol>
 </div>

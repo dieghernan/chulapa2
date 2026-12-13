@@ -38,7 +38,7 @@ SOFTWARE.
   }
 
   
-/* skeletor Theme for pygments/Jekyll Based on https://ramonmcros.com/skeletor-syntax/ prismjs theme Created by Ramón M. Cros, MIT License Copyright (c) 2017 ramonmcros Adapted by Diego H <https://github.com/dieghernan/> */
+/* skeletor Theme for pygments/Jekyll Based on https://ramonmcros.com/skeletor-syntax/ prismjs theme Created by Ramón M. Cros, MIT License Copyright (c) 2017 ramonmcros, adapted by dieghernan <https://github.com/dieghernan/> */
 /* Source: https://github.com/dieghernan/pretty-themes */
 /* Overall */
 .highlight table td { padding: 5px; }
@@ -50,7 +50,7 @@ SOFTWARE.
 .highlight .hll { background-color: #55535E; }
 
 /* Comments */
-.highlight .c { color: #655e7f; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #655e7f; }
 
 .highlight .cp { color: #655e7f; }
 
@@ -69,12 +69,12 @@ SOFTWARE.
 
 .highlight .kc { color: #ff8adb; }
 
-.highlight .no { color: #f3e4a2; }
+.highlight .no, .highlight .ni { color: #f3e4a2; }
 
 .highlight .ss { color: #f3e4a2; }
 
 /* Numbers */
-.highlight .m { color: #ff8adb; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #ff8adb; }
 
 .highlight .mb { color: #ff8adb; }
 
@@ -119,7 +119,7 @@ SOFTWARE.
 .highlight .ne { color: #f36a66; }
 
 /* Keywords */
-.highlight .k { color: #bd93f9; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #bd93f9; }
 
 .highlight .kn { color: #bd93f9; }
 
@@ -129,7 +129,7 @@ SOFTWARE.
 
 .language-markdown .highlight .sb { color: #84fba2; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #f3e4a2; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #f3e4a2; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #ff8adb; font-weight: bold; font-style: normal; }
 
@@ -166,7 +166,7 @@ SOFTWARE.
 .highlight .kt { color: #bd93f9; }
 
 /* String */
-.highlight .s { color: #93b4ff; }
+.highlight .s, .highlight .sa, .highlight .sc, .highlight .sd { color: #93b4ff; }
 
 .highlight .sb { color: #93b4ff; }
 
@@ -180,7 +180,7 @@ SOFTWARE.
 
 .highlight .sr { color: #84fba2; }
 
-.language-html .highlight .s { color: #93b4ff; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sc, .language-html .highlight .sd { color: #93b4ff; }
 
 /* Support */
 .highlight .nb { color: #ffffff; }
@@ -206,13 +206,13 @@ SOFTWARE.
 
 .highlight .vg { color: #ffffff; }
 
-.language-javascript .highlight .k, .language-javascript .highlight .kd { color: #f3e4a2; }
+.language-javascript .highlight .k, .language-javascript .highlight .kr, .language-javascript .highlight .kv, .language-javascript .highlight .kd { color: #f3e4a2; }
 
-.language-scss .highlight .s, .language-scss .highlight .s1, .language-scss .highlight .s2, .language-scss .highlight .sb, .language-scss .highlight .sx, .language-scss .highlight .sr, .language-scss .highlight .no { color: #dce7fd; }
+.language-scss .highlight .s, .language-scss .highlight .sa, .language-scss .highlight .sc, .language-scss .highlight .sd, .language-scss .highlight .s1, .language-scss .highlight .s2, .language-scss .highlight .sb, .language-scss .highlight .sx, .language-scss .highlight .sr, .language-scss .highlight .no, .language-scss .highlight .ni { color: #dce7fd; }
 
 .language-scss .highlight .nv, .language-scss .highlight .si { color: #84fba2; }
 
-.language-php .highlight .k, .language-php .highlight .kd, .language-php .highlight .kt { color: #84fba2; }
+.language-php .highlight .k, .language-php .highlight .kr, .language-php .highlight .kv, .language-php .highlight .kd, .language-php .highlight .kt { color: #84fba2; }
 
 .language-php .highlight .n { color: #93b4ff; }
 
@@ -220,7 +220,12 @@ SOFTWARE.
 
 .language-yaml .highlight .kt { color: #f3e4a2; }
 
-.language-yaml .highlight .s, .language-yaml .highlight .s1, .language-yaml .highlight .s2, .language-yaml .highlight .sx, .language-yaml .highlight .sb { color: #ffffff; }
+.language-yaml .highlight .s, .language-yaml .highlight .sa, .language-yaml .highlight .sc, .language-yaml .highlight .sd, .language-yaml .highlight .s1, .language-yaml .highlight .s2, .language-yaml .highlight .sx, .language-yaml .highlight .sb { color: #ffffff; }
+
+/* Diff */
+.highlight .gd { color: #f36a66; }
+
+.highlight .gi { color: #84fba2; }
 
 
 

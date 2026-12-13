@@ -38,14 +38,14 @@ SOFTWARE.
   }
 
   
-/* cran Theme for pygments/Jekyll Based on https://cran.r-project.org/ Copyright 2020, 2025, All rights reserved Code licensed under the MIT license @author Diego H <https://github.com/dieghernan/> */
+/* cran Theme for pygments/Jekyll Based on https://cran.r-project.org/ Copyright 2020, 2025, All rights reserved Code licensed under the MIT license @author dieghernan <https://github.com/dieghernan/> */
 .highlight code { color: #333; background-color: #f7f7f7; }
 
 .highlight .sc { color: #40a070; }
 
-.highlight .c, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp, .highlight .cp, .highlight .cpf, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .ch { font-style: italic; }
 
-.highlight .k, .highlight .kn { font-weight: bold; }
+.highlight .k, .highlight .kr, .highlight .kv, .highlight .kn { font-weight: bold; }
 
 .highlight .err, .highlight .gr, .highlight .gt, .highlight .ne { font-weight: bold; }
 
@@ -62,7 +62,7 @@ SOFTWARE.
 .highlight .hll { background-color: #DBDBDB; }
 
 /* Comments */
-.highlight .c { color: #60a0b0; }
+.highlight .c, .highlight .cd, .highlight .gl, .highlight .gp { color: #60a0b0; }
 
 .highlight .cp { color: #60a0b0; }
 
@@ -81,12 +81,12 @@ SOFTWARE.
 
 .highlight .kc { color: #880000; }
 
-.highlight .no { color: #333; }
+.highlight .no, .highlight .ni { color: #333; }
 
 .highlight .ss { color: #333; }
 
 /* Numbers */
-.highlight .m { color: #40a070; }
+.highlight .m, .highlight .l, .highlight .ld, .highlight .mx { color: #40a070; }
 
 .highlight .mb { color: #40a070; }
 
@@ -133,7 +133,7 @@ SOFTWARE.
 .highlight .ne { color: #ff0000; }
 
 /* Keywords */
-.highlight .k { color: #007020; }
+.highlight .k, .highlight .kr, .highlight .kv { color: #007020; }
 
 .highlight .kn { color: #008000; }
 
@@ -143,7 +143,7 @@ SOFTWARE.
 
 .language-markdown .highlight .sb { color: #007020; }
 
-.language-css .highlight .k, .language-scss .highlight .k { color: #007020; }
+.language-css .highlight .k, .language-css .highlight .kr, .language-css .highlight .kv, .language-scss .highlight .k, .language-scss .highlight .kr, .language-scss .highlight .kv { color: #007020; }
 
 .language-css .highlight .cp, .language-scss .highlight .cp { color: #007020; font-weight: bold; font-style: normal; }
 
@@ -182,7 +182,7 @@ SOFTWARE.
 .highlight .kt { color: #902000; }
 
 /* String */
-.highlight .s { color: #4070a0; }
+.highlight .s, .highlight .sa, .highlight .sd { color: #4070a0; }
 
 .highlight .sb { color: #4070a0; }
 
@@ -196,7 +196,7 @@ SOFTWARE.
 
 .highlight .sr { color: #bb6688; }
 
-.language-html .highlight .s { color: #4070a0; }
+.language-html .highlight .s, .language-html .highlight .sa, .language-html .highlight .sd { color: #4070a0; }
 
 /* Support */
 .highlight .nb { color: #008000; }
@@ -221,6 +221,11 @@ SOFTWARE.
 .highlight .vc { color: #19177c; }
 
 .highlight .vg { color: #19177c; }
+
+/* Diff */
+.highlight .gd { color: #902000; }
+
+.highlight .gi { color: #008000; }
 
 
 

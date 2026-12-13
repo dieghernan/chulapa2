@@ -834,6 +834,19 @@ for each one unless you set <code class="language-plaintext highlighter-rouge">s
   <span class="na">sourcemap</span><span class="pi">:</span> <span class="s">never</span>
 </code></pre></div></div>
 
+<h2 id="markdown" aria-label="Markdown">Markdown<a href="#markdown" class="chulapa-heading-anchor" title="Permalink to Markdown"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Markdown</span></a></h2>
+
+<p>Jekyll’s default Kramdown settings work with the theme. The template only
+sets the link back from each footnote to an up arrow:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">kramdown</span><span class="pi">:</span>
+  <span class="na">footnote_backlink</span><span class="pi">:</span> <span class="s2">"</span><span class="s">&amp;uarr;"</span>
+</code></pre></div></div>
+
+<p>The theme already adds a permalink to every content heading. Leave
+Kramdown’s <code class="language-plaintext highlighter-rouge">header_links</code> option off: it adds a second link to each heading
+and changes the heading’s accessible name.</p>
+
             </div>
           </article>
           <div class="chulapa-sidetoc lg:col-2 print:d-none">
@@ -850,7 +863,7 @@ for each one unless you set <code class="language-plaintext highlighter-rouge">s
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li><li class="nav-item d-block"><a href="#disfora-options" class="nav-link">Disfora options</a></li><li class="nav-item d-block"><a href="#custom-comments" class="nav-link">Custom comments</a></li></ul></li><li class="nav-item d-block"><a href="#interface-language" class="nav-link">Interface language</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#site-identity" class="nav-link">Site identity</a></li><li class="nav-item d-block"><a href="#plugins" class="nav-link">Plugins</a></li><li class="nav-item d-block"><a href="#blog-pagination" class="nav-link">Blog pagination</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#search" class="nav-link">Search</a></li><li class="nav-item d-block"><a href="#navbar" class="nav-link">Navbar</a></li><li class="nav-item d-block"><a href="#footer" class="nav-link">Footer</a></li><li class="nav-item d-block"><a href="#appearance" class="nav-link">Appearance</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#giscus-appearance" class="nav-link">Giscus appearance</a></li><li class="nav-item d-block"><a href="#disqus-appearance" class="nav-link">Disqus appearance</a></li><li class="nav-item d-block"><a href="#disfora-options" class="nav-link">Disfora options</a></li><li class="nav-item d-block"><a href="#custom-comments" class="nav-link">Custom comments</a></li></ul></li><li class="nav-item d-block"><a href="#interface-language" class="nav-link">Interface language</a></li><li class="nav-item d-block"><a href="#custom-files" class="nav-link">Custom files</a></li><li class="nav-item d-block"><a href="#stylesheet-output" class="nav-link">Stylesheet output</a></li><li class="nav-item d-block"><a href="#markdown" class="nav-link">Markdown</a></li></ul>
                 </nav>
               </div>
             </dialog>
