@@ -216,6 +216,19 @@ guides.forEach((title, index) => {
 });
 ```
 
+A button with `data-chulapa-copy` copies other text, such as a command.
+
+<p class="fs-xs mt-3">
+  <a href="{{ 'docs/rich-content#copy-buttons' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Copy buttons documentation
+  </a>
+</p>
+
+<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+  Copy <code>bundle exec jekyll serve</code> <i class="bi bi-copy" aria-hidden="true"></i>
+</button>
+
 ### Footnotes
 
 <p class="fs-xs mt-3">

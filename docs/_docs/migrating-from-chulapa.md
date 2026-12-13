@@ -79,6 +79,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   `enable-rounded`, and the `hero-chulapa-*`, `landingpage-chulapa-*`,
   `navbar-chulapa-*` and `footer-chulapa-*` colors. See
   [Legacy `vars` names](#legacy-vars-names).
+- The `maincss` id on the theme's stylesheet link, for scripts that swap
+  it. See [Swap the stylesheet with a script](custom-css-and-html#swap-the-stylesheet-with-a-script).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
 - The `default`, `landingpage` and `minimal` layouts, and

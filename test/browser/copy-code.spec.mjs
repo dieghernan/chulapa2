@@ -27,6 +27,18 @@ test("copies each code block with a keyboard-operable button", async ({ page }) 
   expect(await clipboard(page)).toBe("first = 1\nsecond = 2\n");
 });
 
+test("copies the text of a data-chulapa-copy button and confirms it", async ({ page }) => {
+  await page.goto("test/snippets/code/");
+  const button = page.getByRole("button", { name: "Copy the command" });
+  // The button starts hidden and appears once the script can copy.
+  await expect(button).toBeVisible();
+  await button.click();
+  expect(await clipboard(page)).toBe("bundle exec jekyll serve");
+  await expect(page.getByRole("tooltip")).toHaveText("Copied!");
+  await expect(button.locator(".bi-check-lg")).toHaveCount(1);
+  await expect(button.locator(".bi-copy")).toHaveCount(1, { timeout: 4000 });
+});
+
 test("keeps the button in the block's corner, readable in both color modes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("test/snippets/code/");

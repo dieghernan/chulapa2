@@ -12,7 +12,6 @@ social_image_width: 1200
 social_image_height: 630
 social_image_type: image/jpeg
 include_on_search: true
-chulapa_header_actions: home-actions.html
 ---
 
 **Prototype.** <span class="chulapa">chulapa2</span> runs on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
@@ -45,12 +44,13 @@ chulapa_header_actions: home-actions.html
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>
+{% include home-actions.html %}
   <div class="alert theme-inverse d-block col-12 sm:col-8 sm:offset-2 my-12" role="alert">
     <p class="fs-xl">Already using <a href="https://dieghernan.github.io/chulapa/"><span class="chulapa">chulapa</span></a>?</p>
     <div class="d-grid gap-6 mt-7">
       <a class="btn-solid theme-accent btn-lg mx-auto" type="button" href="{{ "/docs/migrating-from-chulapa" | relative_url }}"><i class="bi bi-book" aria-hidden="true"></i> Migrate your site.</a>
-      <button class="btn-solid btn-lg theme-inverse mx-auto" type="button" 
-              data-chulapa-copy="npx skills add dieghernan/chulapa2 --skill chulapa-migration">
+      <button class="btn-solid btn-lg theme-inverse mx-auto" type="button"
+              data-chulapa-copy="npx skills add dieghernan/chulapa2 --skill chulapa-migration" hidden>
         Install <span class="chulapa">chulapa2</span> migration skill 
         <i class="bi bi-copy ms-auto" aria-hidden="true"></i>
       </button>

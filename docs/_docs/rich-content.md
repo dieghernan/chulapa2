@@ -122,6 +122,21 @@ flowchart LR
 diagram follows the color mode. The [Mermaid demo](../demo/11-mermaid-diagrams)
 shows both a flowchart and a sequence diagram with their source.
 
+## Copy buttons
+
+Code blocks get a copy button. To copy any other text, such as a command,
+add a hidden button with the text in `data-chulapa-copy`:
+
+```html
+<button class="btn-outline btn-sm" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
+  Copy the command <i class="bi bi-copy" aria-hidden="true"></i>
+</button>
+```
+
+The theme shows the button once its script runs, and the button confirms
+each copy. Its `bi-copy` icon turns into a check mark for two seconds.
+Keep the button inside the page content.
+
 ## Math
 
 Set `mathjax: true` in the front matter and write the formula between `$$`:
