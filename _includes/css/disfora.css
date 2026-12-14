@@ -1,16 +1,19 @@
 /* Disfora draws its widget in a Shadow DOM and reads these public variables
    from each element that carries data-disfora-shadow-host: the widget's
    container and the layer that holds its menus and pop-ups. They take the
-   skin's tokens, so the widget follows the skin and the color mode. Values
-   not set here still come from the project's Disfora Styles page.
+   skin's tokens, so the widget follows the skin and the color mode. Disfora
+   also colors links with the accent, so the accent is the skin's link
+   color, and its text the page background: both pairs read like body links
+   on the page in either mode. Values not set here still come from the
+   project's Disfora Styles page.
    See https://disfora.com/docs/styles. */
 [data-disfora-shadow-host] {
   --dfs-surface: var(--bs-bg-body);
   --dfs-surface-content: var(--bs-fg-body);
   --dfs-surface-alt: var(--bs-bg-1);
   --dfs-surface-alt-content: var(--bs-fg-body);
-  --dfs-accent: var(--bs-primary-bg);
-  --dfs-accent-content: var(--bs-primary-contrast);
+  --dfs-accent: var(--bs-primary-fg);
+  --dfs-accent-content: var(--bs-bg-body);
   --dfs-fill: var(--bs-fg-body);
   --dfs-fill-content: var(--bs-bg-body);
   --dfs-edge: var(--bs-border-color);

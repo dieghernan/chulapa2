@@ -80,7 +80,7 @@ async function readDisforaHost(page) {
     }
     const probe = document.createElement("span");
     document.body.append(probe);
-    probe.style.cssText = "background: var(--bs-bg-body); color: var(--bs-primary-bg); border: 1px solid; " +
+    probe.style.cssText = "background: var(--bs-bg-body); color: var(--bs-primary-fg); border: 1px solid; " +
       "border-radius: var(--bs-btn-input-border-radius); font-family: var(--bs-body-font-family)";
     const read = element => {
       const style = getComputedStyle(element);
