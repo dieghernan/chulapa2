@@ -377,7 +377,7 @@ Do not leave [bags](#lists) unattended.
 
 ### Cards
 
-  <div class="card card-subtle theme-accent">
+  <div class="card card-subtle theme-accent my-5">
     <div class="card-header">Featured</div>
     <img class="card-img"
     src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=800&h=200&q=80" alt="">
