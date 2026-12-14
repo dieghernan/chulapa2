@@ -100,7 +100,7 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` | Navbar background and text. |
 | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` | Navbar link text and background on hover. |
 | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` | Current and disabled navbar links. |
-| `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` | Navbar brand, and on hover. |
+| `--chulapa-skin-nav-brand` | Navbar brand. It keeps its color on hover. |
 | `--chulapa-footer-bg`, `--chulapa-footer-color` | Footer background and text. The footer defaults to the navbar background. |
 | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |

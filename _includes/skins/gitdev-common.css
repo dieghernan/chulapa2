@@ -10,6 +10,10 @@
 --bs-primary-focus-ring: var(--bs-link-color);
 --chulapa-skin-nav-bg: var(--gitdev-navbar-bg);
 --chulapa-skin-nav-fg: #ffffff;
+--chulapa-skin-nav-hover: var(--gitdev-navbar-hover);
+--chulapa-skin-nav-active: color-mix(in srgb, #ffffff 80%, var(--gitdev-navbar-bg));
+--chulapa-skin-nav-disabled: color-mix(in srgb, #ffffff 20%, var(--gitdev-navbar-bg));
+--chulapa-skin-nav-brand: #ffffff;
 
 @supports (color: contrast-color(white)) {
   --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
@@ -36,25 +40,9 @@
   font-style: normal;
 }
 
+{% include skins/navbar.css %}
+
 & :where(.chulapa-navbar) {
-  --bs-bg-1: var(--gitdev-navbar-bg);
-  --bs-navbar-color: #ffffff;
-  --bs-navbar-hover-color: var(--gitdev-navbar-hover);
-  --bs-navbar-active-color: color-mix(in srgb, #ffffff 80%, var(--gitdev-navbar-bg));
-  --bs-navbar-disabled-color: color-mix(in srgb, #ffffff 20%, var(--gitdev-navbar-bg));
-  --bs-navbar-brand-color: #ffffff;
-  --bs-navbar-brand-hover-color: #ffffff;
   font-family: "Inter Tight", Roboto, sans-serif;
   font-weight: var(--bs-heading-font-weight);
-}
-
-& :where(.chulapa-navbar .drawer) {
-  --bs-drawer-bg: var(--gitdev-navbar-bg);
-  --bs-drawer-color: #ffffff;
-}
-
-& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: var(--gitdev-navbar-hover);
-  --bs-btn-close-color: #ffffff;
 }

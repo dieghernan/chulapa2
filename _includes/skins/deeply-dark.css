@@ -18,14 +18,8 @@
 
 {% include skins/navbar.css %}
 
-& :where(.navbar.bg-primary) {
-  background-color: #111111;
-}
-
 & :where(.chulapa-navbar .navbar-toggler) {
-  --bs-btn-color: rgba(255, 255, 255, 0.5);
   --bs-btn-border-color: rgba(255, 255, 255, 0.1);
-  --bs-btn-bg: transparent;
 }
 
 & :where(.form-control) {
