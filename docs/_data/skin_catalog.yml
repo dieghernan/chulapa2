@@ -344,3 +344,27 @@ deeply:
   url: https://themesguide.github.io/top-hat/dist/deeply/
   date: '2015-03-04'
   image: "/assets/img/skins/deeply.webp"
+sketchy:
+  name: sketchy
+  title: Sketchy
+  subtitle: Drawn by hand
+  author: Bootswatch
+  url: https://bootswatch.com/sketchy/
+  date: '2026-12-14'
+  image: "/assets/img/skins/sketchy.webp"
+quartz:
+  name: quartz
+  title: Quartz
+  subtitle: Glass over a gradient
+  author: Bootswatch
+  url: https://bootswatch.com/quartz/
+  date: '2026-12-14'
+  image: "/assets/img/skins/quartz.webp"
+vapor:
+  name: vapor
+  title: Vapor
+  subtitle: A neon glow
+  author: Bootswatch
+  url: https://bootswatch.com/vapor/
+  date: '2026-12-14'
+  image: "/assets/img/skins/vapor.webp"

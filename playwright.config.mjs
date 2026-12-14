@@ -27,7 +27,8 @@ export default defineConfig({
     // A folder of its own, so a running preview in _site_test keeps working.
     env: { CHULAPA2_TEST_SITE: "_site_playwright" },
     url: baseURL,
-    // Every fixture site, skins included, builds before the tests start; slower machines need the margin.
-    timeout: 300_000,
+    // Every fixture site, skins included, builds before the tests start; with
+    // over 40 skins a busy machine needs more than five minutes.
+    timeout: 600_000,
   },
 });

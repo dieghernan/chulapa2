@@ -163,32 +163,16 @@ are configuration, not classes, and keep their names.
 
 ## Unsupported Chulapa skins
 
-chulapa2 bundles the 16 skins by dieghernan, the 12 TopHat skins, and
-Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia, Minty,
-Pulse, Slate, Solar, United, Universal and Yeti. A `skin` name outside the
-catalog adds no skin declarations, and the generated stylesheet, `main.css`,
-has a comment naming it. Rebuild Sketchy from its palette with the Auto
-Themer:
-
-```yaml
-chulapa-skin:
-  skin: auto
-  vars:
-    primary-base: "#333"   # Sketchy
-```
-
-| Chulapa skin | `primary-base` | Also set |
-| --- | --- | --- |
-| `sketchy` | `#333` | |
-
-The primary comes from the Bootswatch 5.3.8 variables, unchanged from 4.6.
-Sketchy's hand-drawn borders and Neucha typography are not reproduced. For
-`none`, omit `skin`. For `dark-bg`, set
-`bg-body: "#000"`, `fg-body: "#fff"` and `code-color: "#e9468e"`.
+chulapa2 bundles every Chulapa skin except `none` and `dark-bg`. A `skin`
+name outside the catalog adds no skin declarations, and the generated
+stylesheet, `main.css`, has a comment naming it. For `none`, omit `skin`.
+For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
+`code-color: "#e9468e"`.
 
 ## Bootswatch v6
 
-Cerulean, Darkly, Flatly, Journal, Litera, Lux, Pulse and United follow
+Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia, Minty,
+Pulse, Quartz, Sketchy, Slate, Solar, United, Vapor and Yeti follow
 Bootswatch 6.0.0-alpha.2 at one pinned commit. Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
 Bootstrap 6, including the stock contrast of its colors and states.
@@ -229,6 +213,25 @@ do Materia, Minty and Yeti. Minty fills the series progress bar in a darker
 mint, and Yeti drops the footer's blend so its text reads on the navbar's
 blue. Materia's transitions run only without a reduced motion preference,
 as Bootstrap's own do.
+Sketchy keeps its hand-drawn borders and corners and its Neucha and Cabin
+Sketch typography. Quartz keeps its gradient page and the frosted glass of
+its menus, alerts, cards, list groups, toasts and popovers, and Vapor its
+neon glows, gradient page and borderless controls. Quartz's purple page
+leaves white at 4.77:1, and its secondary text, link hover and focus colors
+read 1.06:1 to 4.11:1 there. The template's own compositions take the body
+white for secondary text, footnotes, breadcrumb links and link hovers, and
+draw focus rings in white. Their raised boxes, callouts and table headers
+sit on `purple-600`, callout titles are white, the footer drops its blend
+and the series bar fills in `pink-100` on a darker track. Sketchy and Vapor
+draw the focus rings of those compositions in the body text, and Vapor's
+footer drops its blend.
+Quartz's page gradient is a known limitation. White text straight on the
+page reads 2.33:1 at the cyan start of the gradient, 5.45:1 at its purple
+middle and 4.41:1 at its pink end, so article text and the compositions
+without a surface of their own, such as the breadcrumb, author, dates and
+archive lists, read below 4.5:1 near the edges of the viewport. This is
+Bootswatch's design and chulapa2 keeps it. The contrast audit composites
+background colors only, so it reads these against the purple body color.
 Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
 the other skins with its skin adapter. Bootswatch sets heading colors for
 both modes with `light-dark()`, so the adapter keeps them: Cerulean's
