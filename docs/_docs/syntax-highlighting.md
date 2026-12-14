@@ -16,7 +16,7 @@ this page. To use a palette on your site, copy the setting it shows into
 `_config.yml`, as [Theming and skins](theming#syntax-highlighting-palettes)
 explains.
 
-<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
+<div class="catalog-picker sticky-top my-7">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="highlight-preview" aria-label="Highlighting palette preview">
     <div class="row align-items-center">
       <div class="col-auto">

@@ -6,7 +6,7 @@
   {%- assign alternative_url = '/skins/demo?skin=current' -%}
   {%- assign alternative_label = 'Bootstrap' -%}
 {%- endif %}
-<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
+<div class="catalog-picker sticky-top my-7">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
     <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
       <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>

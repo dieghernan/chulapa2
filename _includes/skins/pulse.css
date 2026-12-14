@@ -1,37 +1,414 @@
 /*!
- * Bootswatch Pulse 5.3.8, adapted for chulapa2.
+ * Bootswatch Pulse 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/pulse
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: light;
---bs-fg-body: #444;
-{% for step in (1..9) %}
---bs-radius-{{ step }}: 0;
-{% endfor %}
---bs-primary-base: #593196;
---bs-secondary-base: #a991d4;
---bs-success-base: #13b955;
---bs-info-base: #009cdc;
---bs-warning-base: #efa31d;
---bs-danger-base: #fc3939;
---bs-link-color: #593196;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,black,black,black,black' %}
+{% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6610f2,violet:#ac8ce1,purple:#593196,pink:#e83e8c,red:#fc3939,orange:#fd7e14,yellow:#efa31d,green:#13b955,teal:#20c997,cyan:#009cdc' %}
+--bs-gray-025: #fbfafe;
+--bs-gray-050: #f7f6fa;
+--bs-gray-100: #f2f1f5;
+--bs-gray-200: #e9e6ee;
+--bs-gray-300: #dbd9e0;
+--bs-gray-400: #c5c3ca;
+--bs-gray-500: #a6a3ac;
+--bs-gray-600: #7b7981;
+--bs-gray-700: #56545c;
+--bs-gray-800: #39373c;
+--bs-gray-900: #17141f;
+--bs-gray-950: #19171c;
+--bs-gray-975: #100e13;
 
-/* Chulapa derived the navbar links from the purple at 3.51:1. They take
-   its readable hover color, and hover turns white. */
---chulapa-skin-nav-bg: #593196;
---chulapa-skin-nav-fg: #d6cce5;
---chulapa-skin-nav-hover: #fff;
---chulapa-skin-nav-active: #fff;
---chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-disabled: #7a5aab;
---chulapa-footer-color: #d6cce5;
---chulapa-footer-link-color: #eeebf5;
---chulapa-footer-link-hover-color: #d0c5e2;
---chulapa-hero-color: #fff;
+--bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+--bs-link-color: light-dark(var(--bs-purple-500), var(--bs-violet-400));
+--bs-link-hover-color: var(--bs-primary-fg);
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-primary-base: var(--bs-purple-500);
+--bs-primary-fg: light-dark(var(--bs-purple-500), var(--bs-purple-300));
+--bs-primary-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-primary-bg: var(--bs-purple-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-primary-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-primary-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-accent-base: var(--bs-violet-500);
+--bs-accent-fg: light-dark(var(--bs-violet-600), var(--bs-violet-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-violet-800), var(--bs-violet-200));
+--bs-accent-bg: #ad7cf5;
+--bs-accent-bg-subtle: light-dark(var(--bs-violet-100), var(--bs-violet-900));
+--bs-accent-bg-muted: light-dark(var(--bs-violet-200), var(--bs-violet-800));
+--bs-accent-border: light-dark(var(--bs-violet-300), var(--bs-violet-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-violet-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: #13ab4e;
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: #e58f2d;
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-600);
+--bs-secondary-bg: var(--bs-white);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+--bs-secondary-border: light-dark(#ccc, var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-400) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-gray-900);
+--bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-050));
+--bs-radius-1: 0.09375rem;
+--bs-radius-2: 0.140625rem;
+--bs-radius-3: 0.1875rem;
+--bs-radius-4: 0.28125rem;
+--bs-radius-5: 0.375rem;
+--bs-radius-6: 0.46875rem;
+--bs-radius-7: 0.5625rem;
+--bs-radius-8: 0.65625rem;
+--bs-radius-9: 0.75rem;
+
+/* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
+   colors. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-{% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='secondary:#8563c2,success:#0e883f,info:#007db1,warning:#a06a0b,danger:#e01f1f' vars=include.vars variant_scheme=include.variant_scheme %}
-{% endunless %}
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+  :where(&) .strength-bar {
+    --bs-strength-color: var(--bs-bg-2);
+  }
+}
+
+@layer components {
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
+  }
+  :where(&) .list-group {
+    --bs-list-group-color: color-mix(in oklch, var(--bs-white) 80%, transparent);
+    --bs-list-group-bg: var(--bs-gray-900);
+    --bs-list-group-border-color: transparent;
+    --bs-list-group-action-color: color-mix(in oklch, var(--bs-white) 80%, transparent);
+    --bs-list-group-action-hover-color: var(--bs-white);
+    --bs-list-group-action-hover-bg: color-mix(in srgb, var(--bs-white) 10%, var(--bs-gray-900));
+    --bs-list-group-action-active-color: var(--bs-white);
+    --bs-list-group-action-active-bg: color-mix(in srgb, var(--bs-white) 10%, var(--bs-gray-900));
+    --bs-list-group-disabled-color: color-mix(in srgb, var(--bs-white) 30%, var(--bs-gray-900));
+    --bs-list-group-disabled-bg: var(--bs-gray-900);
+    --bs-list-group-active-color: var(--bs-white);
+    --bs-list-group-active-bg: var(--bs-gray-900);
+    --bs-list-group-active-border-color: transparent;
+  }
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-nav-tabs-link-hover-border-color: var(--bs-primary-bg);
+    --bs-nav-tabs-link-active-border-color: var(--bs-primary-bg);
+  }
+  :where(&) .navbar {
+    --bs-navbar-padding-y: 1.2rem;
+  }
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-height: 8px;
+    --bs-progress-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-purple-500), var(--bs-purple-300));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-violet-600), var(--bs-violet-400));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+  :where(&) .rounded-1 {
+    --bs-rounded-size: 0.09375rem;
+  }
+  :where(&) .rounded-2 {
+    --bs-rounded-size: 0.140625rem;
+  }
+  :where(&) .rounded-3 {
+    --bs-rounded-size: 0.1875rem;
+  }
+  :where(&) .rounded-4 {
+    --bs-rounded-size: 0.28125rem;
+  }
+  :where(&) .rounded-5 {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-6 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-7 {
+    --bs-rounded-size: 0.5625rem;
+  }
+  :where(&) .rounded-8 {
+    --bs-rounded-size: 0.65625rem;
+  }
+  :where(&) .rounded-9 {
+    --bs-rounded-size: 0.75rem;
+  }
+  :where(&) .rounded {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-size-1 {
+    --bs-rounded-size: 0.09375rem;
+  }
+  :where(&) .rounded-size-2 {
+    --bs-rounded-size: 0.140625rem;
+  }
+  :where(&) .rounded-size-3 {
+    --bs-rounded-size: 0.1875rem;
+  }
+  :where(&) .rounded-size-4 {
+    --bs-rounded-size: 0.28125rem;
+  }
+  :where(&) .rounded-size-5 {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-size-6 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-size-7 {
+    --bs-rounded-size: 0.5625rem;
+  }
+  :where(&) .rounded-size-8 {
+    --bs-rounded-size: 0.65625rem;
+  }
+  :where(&) .rounded-size-9 {
+    --bs-rounded-size: 0.75rem;
+  }
+  :where(&) .rounded-size {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-top-1 {
+    border-start-start-radius: 0.09375rem;
+    border-start-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-top-2 {
+    border-start-start-radius: 0.140625rem;
+    border-start-end-radius: 0.140625rem;
+  }
+  :where(&) .rounded-top-3 {
+    border-start-start-radius: 0.1875rem;
+    border-start-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-top-4 {
+    border-start-start-radius: 0.28125rem;
+    border-start-end-radius: 0.28125rem;
+  }
+  :where(&) .rounded-top-5 {
+    border-start-start-radius: 0.375rem;
+    border-start-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-top-6 {
+    border-start-start-radius: 0.46875rem;
+    border-start-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-top-7 {
+    border-start-start-radius: 0.5625rem;
+    border-start-end-radius: 0.5625rem;
+  }
+  :where(&) .rounded-top-8 {
+    border-start-start-radius: 0.65625rem;
+    border-start-end-radius: 0.65625rem;
+  }
+  :where(&) .rounded-top-9 {
+    border-start-start-radius: 0.75rem;
+    border-start-end-radius: 0.75rem;
+  }
+  :where(&) .rounded-end-1 {
+    border-start-end-radius: 0.09375rem;
+    border-end-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-end-2 {
+    border-start-end-radius: 0.140625rem;
+    border-end-end-radius: 0.140625rem;
+  }
+  :where(&) .rounded-end-3 {
+    border-start-end-radius: 0.1875rem;
+    border-end-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-end-4 {
+    border-start-end-radius: 0.28125rem;
+    border-end-end-radius: 0.28125rem;
+  }
+  :where(&) .rounded-end-5 {
+    border-start-end-radius: 0.375rem;
+    border-end-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-end-6 {
+    border-start-end-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-end-7 {
+    border-start-end-radius: 0.5625rem;
+    border-end-end-radius: 0.5625rem;
+  }
+  :where(&) .rounded-end-8 {
+    border-start-end-radius: 0.65625rem;
+    border-end-end-radius: 0.65625rem;
+  }
+  :where(&) .rounded-end-9 {
+    border-start-end-radius: 0.75rem;
+    border-end-end-radius: 0.75rem;
+  }
+  :where(&) .rounded-bottom-1 {
+    border-end-start-radius: 0.09375rem;
+    border-end-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-bottom-2 {
+    border-end-start-radius: 0.140625rem;
+    border-end-end-radius: 0.140625rem;
+  }
+  :where(&) .rounded-bottom-3 {
+    border-end-start-radius: 0.1875rem;
+    border-end-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-bottom-4 {
+    border-end-start-radius: 0.28125rem;
+    border-end-end-radius: 0.28125rem;
+  }
+  :where(&) .rounded-bottom-5 {
+    border-end-start-radius: 0.375rem;
+    border-end-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-bottom-6 {
+    border-end-start-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-bottom-7 {
+    border-end-start-radius: 0.5625rem;
+    border-end-end-radius: 0.5625rem;
+  }
+  :where(&) .rounded-bottom-8 {
+    border-end-start-radius: 0.65625rem;
+    border-end-end-radius: 0.65625rem;
+  }
+  :where(&) .rounded-bottom-9 {
+    border-end-start-radius: 0.75rem;
+    border-end-end-radius: 0.75rem;
+  }
+  :where(&) .rounded-start-1 {
+    border-start-start-radius: 0.09375rem;
+    border-end-start-radius: 0.09375rem;
+  }
+  :where(&) .rounded-start-2 {
+    border-start-start-radius: 0.140625rem;
+    border-end-start-radius: 0.140625rem;
+  }
+  :where(&) .rounded-start-3 {
+    border-start-start-radius: 0.1875rem;
+    border-end-start-radius: 0.1875rem;
+  }
+  :where(&) .rounded-start-4 {
+    border-start-start-radius: 0.28125rem;
+    border-end-start-radius: 0.28125rem;
+  }
+  :where(&) .rounded-start-5 {
+    border-start-start-radius: 0.375rem;
+    border-end-start-radius: 0.375rem;
+  }
+  :where(&) .rounded-start-6 {
+    border-start-start-radius: 0.46875rem;
+    border-end-start-radius: 0.46875rem;
+  }
+  :where(&) .rounded-start-7 {
+    border-start-start-radius: 0.5625rem;
+    border-end-start-radius: 0.5625rem;
+  }
+  :where(&) .rounded-start-8 {
+    border-start-start-radius: 0.65625rem;
+    border-end-start-radius: 0.65625rem;
+  }
+  :where(&) .rounded-start-9 {
+    border-start-start-radius: 0.75rem;
+    border-end-start-radius: 0.75rem;
+  }
+}
+
+@layer custom {
+  :where(&) .btn-solid.theme-secondary {
+    border-color: light-dark(#ccc, var(--bs-gray-600));
+  }
+  :where(&) .nav-tabs .nav-link {
+    border-width: 0 0 1px;
+  }
+  :where(&) .nav-tabs .nav-link:hover,
+  :where(&) .nav-tabs .nav-link.active {
+    border-bottom: 1px solid var(--bs-primary-bg);
+  }
+  :where(&) .list-group-item.active {
+    font-weight: var(--bs-font-weight-bold);
+  }
+  :where(&) .list-group {
+    overflow: hidden;
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}

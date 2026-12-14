@@ -1,37 +1,167 @@
 /*!
- * Bootswatch United 5.3.8, adapted for chulapa2.
+ * Bootswatch United 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/united
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: light;
---bs-fg-body: #333;
---bs-body-font-family: Ubuntu, system-ui, sans-serif;
---bs-heading-font-family: Ubuntu, system-ui, sans-serif;
---bs-primary-base: #e95420;
---bs-secondary-base: #aea79f;
---bs-success-base: #38b44a;
---bs-info-base: #20a6bb;
---bs-warning-base: #efb73e;
---bs-danger-base: #db372b;
-/* United's orange measures 3.65:1 as text on white. Links take Chulapa's
-   readable outline label of the same hue. */
---bs-link-color: #c6471b;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,black' %}
+{% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6610f2,purple:#772953,pink:#e83e8c,red:#df382c,orange:#e95420,yellow:#f2b627,green:#38b44a,teal:#20c997,cyan:#17a2b8' %}
+--bs-gray-025: #fdfaf8;
+--bs-gray-050: #f9f6f4;
+--bs-gray-100: #f4f1ef;
+--bs-gray-200: #ece7e3;
+--bs-gray-300: #dfdad6;
+--bs-gray-400: #c8c3bf;
+--bs-gray-500: #aea79f;
+--bs-gray-600: #7f7974;
+--bs-gray-700: #5a5450;
+--bs-gray-800: #492e3d;
+--bs-gray-900: #331b29;
+--bs-gray-950: #260f1d;
+--bs-gray-975: #1c0614;
 
-/* Chulapa drew the navbar in the primary with a white brand and light
-   links, both below 4.5:1. The foreground follows the primary contrast
-   label, as in Wandoo. */
---chulapa-skin-nav-bg: var(--bs-primary-base);
---chulapa-skin-nav-fg: var(--bs-primary-contrast);
---chulapa-skin-nav-active: var(--bs-primary-contrast);
---chulapa-skin-nav-disabled: color-mix(in srgb, var(--bs-primary-contrast) 40%, var(--chulapa-skin-nav-bg));
---chulapa-footer-color: #351307;
---chulapa-footer-link-color: #170803;
---chulapa-footer-link-hover-color: #361308;
---chulapa-hero-color: #000;
+--bs-body-font-family: Ubuntu, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+--bs-link-color: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+--bs-btn-input-font-weight: var(--bs-font-weight-medium);
+--bs-heading-font-weight: var(--bs-font-weight-medium);
+--bs-primary-base: var(--bs-orange-500);
+--bs-primary-fg: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-orange-800), var(--bs-orange-200));
+--bs-primary-bg: var(--bs-orange-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-orange-100), var(--bs-orange-900));
+--bs-primary-bg-muted: light-dark(var(--bs-orange-200), var(--bs-orange-800));
+--bs-primary-border: light-dark(var(--bs-orange-300), var(--bs-orange-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-orange-500) 50%, var(--bs-bg-body));
+--bs-accent-base: var(--bs-purple-500);
+--bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-accent-bg: var(--bs-purple-500);
+--bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: #2da941;
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-800), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: #ec8c04;
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-500);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-bg: var(--bs-gray-600);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+--bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-050));
+
+/* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
+   colors. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-{% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,warning:#ffffff,danger:#ffffff' outlines='primary:#c6471b,secondary:#7a756f,success:#277e34,info:#187c8c,warning:#8f6e25' vars=include.vars variant_scheme=include.variant_scheme %}
-{% endunless %}
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+  :where(&) .strength-bar {
+    --bs-strength-color: var(--bs-bg-2);
+  }
+}
+
+@layer components {
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-800), var(--bs-yellow-400));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+}
+
+@layer custom {
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.02em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
+}
