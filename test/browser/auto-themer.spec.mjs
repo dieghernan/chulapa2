@@ -499,9 +499,9 @@ test("styles the legacy Markdown callouts in both color modes", async ({ page })
     const backgrounds = [];
     for (const label of labels) {
       const callout = section.getByRole("note", { name: label, exact: true });
-      // A full border and an inner band, as in Bootstrap 6's documentation.
-      await expect(callout).toHaveCSS("border-top-width", "1px");
-      await expect(callout).toHaveCSS("border-inline-start-width", "1px");
+      // The dual-mode fixture sets a 2px border in test/_dual.yml.
+      await expect(callout).toHaveCSS("border-top-width", "2px");
+      await expect(callout).toHaveCSS("border-inline-start-width", "2px");
       expect(await callout.evaluate((element) => getComputedStyle(element).backgroundImage)).toContain("linear-gradient");
       const reading = await readContrast(callout);
       expect(reading.text, `${mode} ${label}`).toBeGreaterThanOrEqual(4.5);
