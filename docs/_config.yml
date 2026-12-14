@@ -166,6 +166,9 @@ algolia:
 # Disfora verifies the shared dieghernan.github.io homepage.
 comments:
   provider          :     disfora
+  disfora:
+    ratings: true
+    floating_button: true
 
 # Reading series for snippets/series-chapters.html: the component pages,
 # the rich content demos and one series per documentation section, which
