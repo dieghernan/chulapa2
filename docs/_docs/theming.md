@@ -234,13 +234,16 @@ pair up with `use-dual-mode`:
 | Flatly | `flatly`, `darkly` | The other skin |
 | Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Original dark | `listen` | Generated |
-| TopHat | `deeply`, `electro`, `graymor`, `hootstrap`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
+| TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
 | Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `slate`, `solar`, `united`, `yeti` | Generated |
 | Universal | `universal` | Generated |
 
-TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat)
-and Bootswatch skins from [Bootswatch](https://bootswatch.com/) 5.3.8,
-both under the MIT license, whose notice travels in the generated CSS.
+TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),
+Bootswatch skins from [Bootswatch](https://bootswatch.com/) 5.3.8 and
+Universal from
+[hugo-universal-theme](https://github.com/devcows/hugo-universal-theme),
+all under the MIT license, whose notice travels in the generated CSS.
+The legacy name `hootstrap` selects `hollar`.
 
 ### Contrast exceptions
 
@@ -248,11 +251,11 @@ Skins keep their authored palettes. Where a color measured below 4.5:1 for
 text, skins take a readable color of the same hue. These combinations keep
 their original colors and stay below the threshold:
 
-- Filled button labels in Electro, Graymor, Mickie, Minco, Preptor,
-  Skeeblu and Wandoo.
-- Navigation links in Mickie and Skeeblu, and Mickie's navbar focus
-  indicator.
-- In Deeply's dark mode, the white labels of primary and danger buttons.
+- Hollar's white primary button label at rest and on keyboard focus, which
+  reads at 4.48:1.
+- Resting navigation links in Graymor, Hollar, Minco and Sunset, plus
+  Hollar's navbar brand and hero text and Lymcha's hovered and focused
+  navigation links. These read at 4.09:1 or higher.
 
 The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
 describes the contrast checks.
