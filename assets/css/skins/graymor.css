@@ -40,10 +40,10 @@
 --tophat-light: #eceeec;
 --tophat-dark: #1e2b37;
 --bs-primary-base: #2f3c48;
---bs-secondary-base: #687884;
+--bs-secondary-base: #6f7f8c;
 --bs-success-base: #3e4d59;
 --bs-danger-base: #cc330d;
---bs-info-base: #639498;
+--bs-info-base: #5c8f94;
 --bs-warning-base: #6e9fa5;
 
 --bs-radius-1: 0;
@@ -211,67 +211,8 @@ SOFTWARE.
 
 
 
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 50%, var(--chulapa-skin-nav-bg));
 --bs-link-color: color-mix(in srgb, var(--bs-primary-base) 70%, #007bff);
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #4f767a;
-  --bs-btn-border-color: #4f767a;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #52777c;
-  --bs-btn-border-color: #52777c;
-}
-  
-
-
-
-
 
 & :where(.card.bg-primary, .card.bg-secondary) {
   --bs-card-color: #fff;
@@ -317,10 +258,10 @@ SOFTWARE.
 --tophat-light: #eceeec;
 --tophat-dark: #1e2b37;
 --bs-primary-base: #2f3c48;
---bs-secondary-base: #687884;
+--bs-secondary-base: #6f7f8c;
 --bs-success-base: #3e4d59;
 --bs-danger-base: #cc330d;
---bs-info-base: #639498;
+--bs-info-base: #5c8f94;
 --bs-warning-base: #6e9fa5;
 
 --bs-radius-1: 0;
@@ -488,9 +429,8 @@ SOFTWARE.
 
 
 
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 50%, var(--chulapa-skin-nav-bg));
 --bs-link-color: color-mix(in srgb, var(--bs-primary-base) 70%, #007bff);
-
-
 
 & :where(.card.bg-primary, .card.bg-secondary) {
   --bs-card-color: #fff;

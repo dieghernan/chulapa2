@@ -45,7 +45,7 @@
 --bs-secondary-base: #CACACA;
 --bs-success-base: #015668;
 --bs-danger-base: #06648C;
---bs-info-base: #0e7bbe;
+--bs-info-base: #0F81C7;
 --bs-warning-base: #0DE2EA;
 
 /*!
@@ -194,59 +194,6 @@ SOFTWARE.
 
 --bs-link-color: #cc2640;
 --chulapa-hero-color: #000000;
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-solid, .theme-primary.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
-  --bs-btn-color: #d92943;
-  --bs-btn-border-color: #d92943;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #6f6f6f;
-  --bs-btn-border-color: #6f6f6f;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #077c81;
-  --bs-btn-border-color: #077c81;
-}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -293,7 +240,7 @@ SOFTWARE.
 --bs-secondary-base: #CACACA;
 --bs-success-base: #015668;
 --bs-danger-base: #06648C;
---bs-info-base: #0e7bbe;
+--bs-info-base: #0F81C7;
 --bs-warning-base: #0DE2EA;
 
 /*!
@@ -442,8 +389,6 @@ SOFTWARE.
 
 --bs-link-color: #cc2640;
 --chulapa-hero-color: #000000;
-
-
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(

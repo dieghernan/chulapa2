@@ -35,15 +35,14 @@
 
       
       color-scheme: light;
-font-variant-ligatures: none;
 --bs-heading-font-family: Raleway;
 --tophat-light: #eAeAeA;
 --tophat-dark: #223322;
 --bs-primary-base: #f6648C;
 --bs-secondary-base: #CACACA;
 --bs-success-base: #035668;
---bs-danger-base: #ff4953;
---bs-info-base: #3b78ba;
+--bs-danger-base: #FF444F;
+--bs-info-base: #3F81C7;
 --bs-warning-base: #0DE2EA;
 
 /*!
@@ -126,7 +125,7 @@ SOFTWARE.
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: white;
+--bs-info-contrast: black;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -190,96 +189,7 @@ SOFTWARE.
 
 
 
---chulapa-skin-nav-fg: #fff;
---chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-active: #fff;
 --chulapa-hero-color: #000000;
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-solid, .theme-primary.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
-  --bs-btn-color: #b84b69;
-  --bs-btn-border-color: #b84b69;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #6f6f6f;
-  --bs-btn-border-color: #6f6f6f;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #077c81;
-  --bs-btn-border-color: #077c81;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
-  --bs-btn-color: #cc3a42;
-  --bs-btn-border-color: #cc3a42;
-}
-  
-
-
-
-
-
-& :where(.card.bg-primary) {
-  --bs-card-color: #fff;
-}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -316,15 +226,14 @@ SOFTWARE.
 
       
       color-scheme: light;
-font-variant-ligatures: none;
 --bs-heading-font-family: Raleway;
 --tophat-light: #eAeAeA;
 --tophat-dark: #223322;
 --bs-primary-base: #f6648C;
 --bs-secondary-base: #CACACA;
 --bs-success-base: #035668;
---bs-danger-base: #ff4953;
---bs-info-base: #3b78ba;
+--bs-danger-base: #FF444F;
+--bs-info-base: #3F81C7;
 --bs-warning-base: #0DE2EA;
 
 /*!
@@ -407,7 +316,7 @@ SOFTWARE.
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: white;
+--bs-info-contrast: black;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -471,16 +380,7 @@ SOFTWARE.
 
 
 
---chulapa-skin-nav-fg: #fff;
---chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-active: #fff;
 --chulapa-hero-color: #000000;
-
-
-
-& :where(.card.bg-primary) {
-  --bs-card-color: #fff;
-}
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(

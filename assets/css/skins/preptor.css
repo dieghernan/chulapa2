@@ -43,7 +43,7 @@
 --bs-primary-base: #D80E70;
 --bs-secondary-base: #dddddd;
 --bs-success-base: #4EF037;
---bs-danger-base: #fa4a5c;
+--bs-danger-base: #FA4659;
 --bs-info-base: #00BBF0;
 --bs-warning-base: #f4f133;
 
@@ -186,98 +186,6 @@ SOFTWARE.
   --bs-btn-color: var(--chulapa-skin-nav-fg);
   --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
-}
-
-
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #6e6e6e;
-  --bs-btn-border-color: #6e6e6e;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-success .btn-outline, .theme-success.btn-outline) {
-  --bs-btn-color: #2b841e;
-  --bs-btn-border-color: #2b841e;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #007a9c;
-  --bs-btn-border-color: #007a9c;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #7a781a;
-  --bs-btn-border-color: #7a781a;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
-  --bs-btn-color: #c83b4a;
-  --bs-btn-border-color: #c83b4a;
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -323,7 +231,7 @@ SOFTWARE.
 --bs-primary-base: #D80E70;
 --bs-secondary-base: #dddddd;
 --bs-success-base: #4EF037;
---bs-danger-base: #fa4a5c;
+--bs-danger-base: #FA4659;
 --bs-info-base: #00BBF0;
 --bs-warning-base: #f4f133;
 
@@ -467,8 +375,6 @@ SOFTWARE.
   --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
-
-
 
 
 

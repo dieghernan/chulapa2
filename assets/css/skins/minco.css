@@ -1,5 +1,5 @@
 /* minco */
-@import url("https://fonts.googleapis.com/css2?family=Crete+Round&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Crete+Round&family=Nunito:wght@200;300;400;700&display=swap");
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
@@ -35,16 +35,16 @@
 
       
       color-scheme: light;
---bs-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+--bs-body-font-family: Nunito;
 --bs-heading-font-family: 'Crete Round';
 --tophat-light: #F2F2F0;
 --tophat-dark: #072247;
 --bs-primary-base: #083358;
 --bs-secondary-base: #F67280;
 --bs-success-base: #0074E4;
---bs-danger-base: #ff475d;
+--bs-danger-base: #FF4057;
 --bs-info-base: #74DBEF;
---bs-warning-base: #fc4c4c;
+--bs-warning-base: #FC3C3C;
 
 /*!
 MIT License
@@ -192,88 +192,7 @@ SOFTWARE.
 
 
 
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #b85660;
-  --bs-btn-border-color: #b85660;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #407883;
-  --bs-btn-border-color: #407883;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #ca3d3d;
-  --bs-btn-border-color: #ca3d3d;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
-  --bs-btn-color: #cc394a;
-  --bs-btn-border-color: #cc394a;
-}
-  
-
-
-
-
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 50%, var(--chulapa-skin-nav-bg));
 
 & :where(.card.bg-primary) {
   --bs-card-color: #ffffff;
@@ -318,16 +237,16 @@ SOFTWARE.
 
       
       color-scheme: light;
---bs-body-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+--bs-body-font-family: Nunito;
 --bs-heading-font-family: 'Crete Round';
 --tophat-light: #F2F2F0;
 --tophat-dark: #072247;
 --bs-primary-base: #083358;
 --bs-secondary-base: #F67280;
 --bs-success-base: #0074E4;
---bs-danger-base: #ff475d;
+--bs-danger-base: #FF4057;
 --bs-info-base: #74DBEF;
---bs-warning-base: #fc4c4c;
+--bs-warning-base: #FC3C3C;
 
 /*!
 MIT License
@@ -475,8 +394,7 @@ SOFTWARE.
 
 
 
-
-
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 50%, var(--chulapa-skin-nav-bg));
 
 & :where(.card.bg-primary) {
   --bs-card-color: #ffffff;

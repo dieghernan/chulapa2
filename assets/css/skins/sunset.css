@@ -41,7 +41,7 @@
 --bs-primary-base: #2F414A;
 --bs-secondary-base: #F47B53;
 --bs-success-base: #420084;
---bs-danger-base: #d83e0c;
+--bs-danger-base: #f2460d;
 --bs-info-base: #7ebcfa;
 --bs-warning-base: #ff9933;
 
@@ -191,51 +191,7 @@ SOFTWARE.
 
 
 
-
-
-
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #b75c3e;
-  --bs-btn-border-color: #b75c3e;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #4c7196;
-  --bs-btn-border-color: #4c7196;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #a66321;
-  --bs-btn-border-color: #a66321;
-}
-  
-
-
-
-
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 51%, var(--chulapa-skin-nav-bg));
 
 & :where(.card.bg-primary) {
   --bs-card-color: #fff;
@@ -286,7 +242,7 @@ SOFTWARE.
 --bs-primary-base: #2F414A;
 --bs-secondary-base: #F47B53;
 --bs-success-base: #420084;
---bs-danger-base: #d83e0c;
+--bs-danger-base: #f2460d;
 --bs-info-base: #7ebcfa;
 --bs-warning-base: #ff9933;
 
@@ -436,8 +392,7 @@ SOFTWARE.
 
 
 
-
-
+--chulapa-skin-nav-fg: color-mix(in srgb, var(--bs-primary-contrast) 51%, var(--chulapa-skin-nav-bg));
 
 & :where(.card.bg-primary) {
   --bs-card-color: #fff;

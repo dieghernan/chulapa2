@@ -81,6 +81,8 @@ SOFTWARE.
 --chulapa-skin-nav-active: var(--bs-primary-contrast);
 --chulapa-skin-nav-disabled: color-mix(in srgb, var(--chulapa-skin-nav-active) 20%, var(--chulapa-skin-nav-bg));
 
+--chulapa-skin-nav-hover: color-mix(in srgb, var(--bs-primary-contrast) 75%, var(--chulapa-skin-nav-bg));
+
 
 
 --bs-primary-bg: var(--bs-primary-base);
@@ -186,73 +188,6 @@ SOFTWARE.
   --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #6f767b;
-  --bs-btn-border-color: #6f767b;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-success .btn-outline, .theme-success.btn-outline) {
-  --bs-btn-color: #0a7f71;
-  --bs-btn-border-color: #0a7f71;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #597585;
-  --bs-btn-border-color: #597585;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #b25848;
-  --bs-btn-border-color: #b25848;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
-  --bs-btn-color: #b85660;
-  --bs-btn-border-color: #b85660;
-}
-  
 
 
 
@@ -343,6 +278,8 @@ SOFTWARE.
 --chulapa-skin-nav-active: var(--bs-primary-contrast);
 --chulapa-skin-nav-disabled: color-mix(in srgb, var(--chulapa-skin-nav-active) 20%, var(--chulapa-skin-nav-bg));
 
+--chulapa-skin-nav-hover: color-mix(in srgb, var(--bs-primary-contrast) 75%, var(--chulapa-skin-nav-bg));
+
 
 
 --bs-primary-bg: var(--bs-primary-base);
@@ -448,8 +385,6 @@ SOFTWARE.
   --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
-
-
 
 
 

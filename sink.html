@@ -94,8 +94,9 @@
     <style>html[data-skin-preview-pending] { visibility: hidden; }</style>
     <script>
       (() => {
-        const skin = new URLSearchParams(location.search).get("skin");
-        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hootstrap","deeply"];
+        const requestedSkin = new URLSearchParams(location.search).get("skin");
+        const skin = requestedSkin === "hootstrap" ? "hollar" : requestedSkin;
+        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply"];
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
@@ -296,7 +297,7 @@ explains.</p>
         <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css">gitdev</option>
         <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css">gitdev-dark</option>
         <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css">graymor</option>
-        <option value="hootstrap" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hootstrap.css">hootstrap</option>
+        <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css">hollar</option>
         <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css">journal</option>
         <option value="listen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css">listen</option>
         <option value="litera" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css">litera</option>

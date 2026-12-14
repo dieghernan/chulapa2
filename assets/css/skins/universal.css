@@ -34,7 +34,32 @@
 }
 
       
-      /*! Universal, adapted from Bootstrapious as in Chulapa. */
+      /*!
+ * Universal: the violet style of hugo-universal-theme, a port of
+ * Bootstrapious Universal, as adapted in Chulapa.
+The MIT License (MIT)
+
+Copyright (c) 2016 DevCows
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
 color-scheme: light;
 --bs-fg-body: #212529;
 --bs-body-font-family: Roboto, system-ui, sans-serif;
@@ -128,11 +153,11 @@ color-scheme: light;
 }
 
 
-/* Chulapa's white navbar used 50% gray links, below 4.5:1. They take the
-   lightest readable gray, with the original hover and a readable active
-   purple. */
+/* The Hugo theme's navbar links are #555555. Its hover adds a #cab3dd
+   background, 3.91:1 with the link text, so the links darken instead. The
+   active link takes the readable purple of the outline buttons. */
 --chulapa-skin-nav-bg: #fff;
---chulapa-skin-nav-fg: #767676;
+--chulapa-skin-nav-fg: #555555;
 --chulapa-skin-nav-hover: #404040;
 --chulapa-skin-nav-active: #8962aa;
 --chulapa-skin-nav-brand: #000;
@@ -194,6 +219,7 @@ color-scheme: light;
 & :where(a:not([class]):is(:hover, :focus-visible)) {
   text-decoration: underline;
 }
+
 
 
 
@@ -332,7 +358,32 @@ color-scheme: light;
 }
 
       
-      /*! Universal, adapted from Bootstrapious as in Chulapa. */
+      /*!
+ * Universal: the violet style of hugo-universal-theme, a port of
+ * Bootstrapious Universal, as adapted in Chulapa.
+The MIT License (MIT)
+
+Copyright (c) 2016 DevCows
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
 color-scheme: light;
 --bs-fg-body: #212529;
 --bs-body-font-family: Roboto, system-ui, sans-serif;
@@ -426,11 +477,11 @@ color-scheme: light;
 }
 
 
-/* Chulapa's white navbar used 50% gray links, below 4.5:1. They take the
-   lightest readable gray, with the original hover and a readable active
-   purple. */
+/* The Hugo theme's navbar links are #555555. Its hover adds a #cab3dd
+   background, 3.91:1 with the link text, so the links darken instead. The
+   active link takes the readable purple of the outline buttons. */
 --chulapa-skin-nav-bg: #fff;
---chulapa-skin-nav-fg: #767676;
+--chulapa-skin-nav-fg: #555555;
 --chulapa-skin-nav-hover: #404040;
 --chulapa-skin-nav-active: #8962aa;
 --chulapa-skin-nav-brand: #000;

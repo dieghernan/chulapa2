@@ -1,4 +1,4 @@
-/* hootstrap */
+/* hollar */
 @import url("https://fonts.googleapis.com/css2?family=Autour+One&family=Open+Sans:wght@300;400;700&display=swap");
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
@@ -40,7 +40,7 @@
 --bs-heading-font-family: 'Autour One';
 --tophat-light: #FDFBF7;
 --tophat-dark: #555555;
---bs-primary-base: #528078;
+--bs-primary-base: #528165;
 --bs-secondary-base: #eed75a;
 --bs-success-base: #FEC100;
 --bs-danger-base: #703B3B;
@@ -191,9 +191,13 @@ SOFTWARE.
 
 
 
---bs-primary-bg: #517e77;
---chulapa-hero-color: #000000;
 
+
+--chulapa-skin-nav-brand: #ffffff;
+--chulapa-skin-nav-fg: var(--tophat-light);
+--chulapa-skin-nav-hover: #ffffff;
+--chulapa-skin-nav-active: #ffffff;
+--chulapa-hero-color: var(--tophat-light);
 
 
 
@@ -215,67 +219,12 @@ SOFTWARE.
 
 
 
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
-  --bs-btn-color: #4e7a72;
-  --bs-btn-border-color: #4e7a72;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #837632;
-  --bs-btn-border-color: #837632;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-success .btn-outline, .theme-success.btn-outline) {
-  --bs-btn-color: #8c6a00;
-  --bs-btn-border-color: #8c6a00;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #367f50;
-  --bs-btn-border-color: #367f50;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #807434;
-  --bs-btn-border-color: #807434;
-}
-  
 
 
 
-
-
-& :where(.card.bg-primary, .card.bg-secondary) {
-  --bs-card-color: #fff;
+/* A lighter tint keeps the note readable on Hollar's landing surface. */
+& .chulapa-landing .callout-note {
+  background-color: color-mix(in oklab, var(--chulapa-callout-accent) 4%, var(--bs-bg-body));
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -318,7 +267,7 @@ SOFTWARE.
 --bs-heading-font-family: 'Autour One';
 --tophat-light: #FDFBF7;
 --tophat-dark: #555555;
---bs-primary-base: #528078;
+--bs-primary-base: #528165;
 --bs-secondary-base: #eed75a;
 --bs-success-base: #FEC100;
 --bs-danger-base: #703B3B;
@@ -469,14 +418,8 @@ SOFTWARE.
 
 
 
---bs-primary-bg: #517e77;
---chulapa-hero-color: #000000;
 
 
-
-& :where(.card.bg-primary, .card.bg-secondary) {
-  --bs-card-color: #fff;
-}
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(
