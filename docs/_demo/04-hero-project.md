@@ -1,7 +1,7 @@
 ---
 title: Project page
 subtitle: A hero header with project links, mathematics and comments
-excerpt: A hero header with project buttons, MathJax formulas and Giscus comments.
+excerpt: A hero header with project buttons, MathJax formulas and Disfora comments.
 categories: [layouts]
 tags: [layout-default, header-hero, project-links, mathjax, comments, date]
 header_type: hero
@@ -61,6 +61,6 @@ $$
 ## Comments
 
 `show_comments` adds the comments of the site's provider, here
-[Giscus](https://giscus.app/), after the article. Set the provider in
+[Disfora](https://disfora.com/), after the article. Set the provider in
 `_config.yml` as the
 [comments guide]({{ '/docs/comments-and-analytics' | relative_url }}) explains.

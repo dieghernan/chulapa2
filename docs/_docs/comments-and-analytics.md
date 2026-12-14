@@ -98,12 +98,15 @@ project site at `username.github.io/project/`, put the tag on
 `username.github.io/` or use another verification method available for your
 domain. See the [Disfora installation guide](https://disfora.com/docs/install#verify).
 
-The widget follows the page language and detects the color mode from its
-background. To match your skin, copy the colors, fonts and radii from
-the [skin variables explorer](../variables#disfora) into
-[Disfora Styles](https://disfora.com/docs/styles). The
-[configuration reference](configuration#disfora-options) covers the optional
-star ratings, sign-in button and thread URL.
+The widget follows the page language. It also takes the skin's colors,
+fonts and corners and follows the color mode, through the
+[CSS variables](https://disfora.com/docs/styles) that Disfora reads from
+the page. Settings that the theme does not map, such as the widget
+container and polls, still come from Disfora Styles. To keep your dashboard
+styles instead, set `theme_styles: false` and copy the values from the
+[skin variables explorer](../variables#disfora) into Disfora Styles. The
+[configuration reference](configuration#disfora-options) covers the
+optional star ratings, sign-in button and thread URL.
 
 Disfora hosts the comments. Review its [privacy policy](https://disfora.com/privacy)
 and manage guest access, moderation and other site-wide features in your project.

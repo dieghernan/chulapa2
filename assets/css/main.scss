@@ -12,3 +12,6 @@ layout: null
 {%- endif %}
 {% include css/highlighter.css %}
 {% include css/layout.css %}
+{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
+{% include css/disfora.css %}
+{%- endif %}

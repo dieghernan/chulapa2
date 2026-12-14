@@ -163,9 +163,9 @@ algolia:
     indexLanguages:
       - en
 
+# Disfora verifies the shared dieghernan.github.io homepage.
 comments:
-  provider          :     giscus
-  giscus_include    :     demos/giscus.html
+  provider          :     disfora
 
 # Reading series for snippets/series-chapters.html: the component pages,
 # the rich content demos and one series per documentation section, which

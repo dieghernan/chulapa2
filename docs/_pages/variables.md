@@ -42,7 +42,7 @@ The links below the selector carry your skin choice to the other previews.
 {% assign primary_colors = 'Solid primary|primary-bg,Text on solid primary|primary-contrast,Subtle primary|primary-bg-subtle,Text on subtle primary|primary-fg' | split: ',' %}
 {% assign fonts = 'Body font|body-font-family|font-family,Heading font|heading-font-family|font-family,Monospace font|font-mono|font-family,Body font size|body-font-size|font-size,Body line height|body-line-height|line-height,Heading weight|heading-font-weight|font-weight' | split: ',' %}
 {% assign lengths = 'Border width|border-width|border-top-width,Small corner radius|radius-3|border-top-left-radius,Large corner radius|radius-5|border-top-left-radius,Small spacing|spacer-3|padding-top,Medium spacing|spacer-5|padding-top' | split: ',' %}
-{% assign disfora_colors = 'Surface|bg-body|fg-body,Surface alt|bg-1|fg-1,Accent|accent-bg|accent-contrast,Fill|primary-bg|primary-contrast' | split: ',' %}
+{% assign disfora_colors = 'Surface|bg-body|fg-body,Surface alt|bg-1|fg-body,Accent|primary-bg|primary-contrast,Fill|fg-body|bg-body' | split: ',' %}
 {% assign disfora_corners = 'Cards|card,Buttons|button,Inputs|input,Avatars|avatar,Menus|menu' | split: ',' %}
 
 <div id="skin-variables" hidden>
@@ -111,7 +111,9 @@ The links below the selector carry your skin choice to the other previews.
   </dl>
 
   <h2 id="disfora">Match a Disfora widget</h2>
-  <p>Open <a href="https://disfora.com/docs/styles">Styles</a> in your Disfora
+  <p><span class="chulapa">chulapa2</span> styles the Disfora widget with
+    these values. If you set <code>comments.disfora.theme_styles: false</code>,
+    open <a href="https://disfora.com/docs/styles">Styles</a> in your Disfora
     project and copy the suggested values into the matching fields. If the
     dashboard offers separate light and dark palettes, select the same mode
     on both pages and repeat for the other mode. Check the widget in Disfora's

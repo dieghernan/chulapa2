@@ -88,6 +88,7 @@ comments:
   #   floating_button: false
   #   floating_button_position: bottom-right
   #   lang:                # Blank follows the page language.
+  #   theme_styles: true   # false keeps the Disfora dashboard styles.
 
 # B. Navigation
 # B.1. Navbar
