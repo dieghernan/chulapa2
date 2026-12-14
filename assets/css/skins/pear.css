@@ -3,7 +3,8 @@
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -32,6 +33,7 @@
   }
 }
 
+      
       color-scheme: light;
 font-variant-ligatures: none;
 --bs-bg-body: rgb(243.55, 251.65, 250.05);
@@ -166,7 +168,8 @@ font-variant-ligatures: none;
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -195,6 +198,7 @@ font-variant-ligatures: none;
   }
 }
 
+      
       color-scheme: light;
 font-variant-ligatures: none;
 --bs-bg-body: rgb(243.55, 251.65, 250.05);

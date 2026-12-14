@@ -3,7 +3,8 @@
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -32,6 +33,7 @@
   }
 }
 
+      
       /*!
  * Bootswatch Lux 5.3.8, adapted for chulapa2.
 The MIT License (MIT)
@@ -345,7 +347,8 @@ letter-spacing: 1px;
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -374,6 +377,7 @@ letter-spacing: 1px;
   }
 }
 
+      
       /*!
  * Bootswatch Lux 5.3.8, adapted for chulapa2.
 The MIT License (MIT)

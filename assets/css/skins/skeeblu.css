@@ -3,7 +3,8 @@
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -32,6 +33,7 @@
   }
 }
 
+      
       color-scheme: light;
 --chulapa-footer-color: var(--bs-bg-body);
 --chulapa-footer-link-color: var(--bs-secondary-base);
@@ -300,7 +302,8 @@ SOFTWARE.
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
-  }--bs-control-checked-bg: var(--bs-primary-bg);
+  }
+        --bs-control-checked-bg: var(--bs-primary-bg);
 --bs-control-active-bg: var(--bs-primary-bg);
 
 & :where(.switch) {
@@ -329,6 +332,7 @@ SOFTWARE.
   }
 }
 
+      
       color-scheme: light;
 --chulapa-footer-color: var(--bs-bg-body);
 --chulapa-footer-link-color: var(--bs-secondary-base);
