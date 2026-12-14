@@ -64,6 +64,10 @@ discrepancy. Do not invent replacements or compatibility guarantees.
 
 ## Step 1: Inventory the site
 
+Find the site's source folder first: the folder with `_config.yml`, which
+may be a subfolder such as `docs/`. A repository can hold both a package and
+its site.
+
 Record:
 
 - The theme reference (`theme`, `remote_theme`, Gemfile) and its version.
@@ -72,6 +76,10 @@ Record:
 - Build and deployment workflows, including post-build checks.
 - Configuration keys, front matter defaults, and site-owned layouts, includes,
   Sass, CSS, and JavaScript.
+- Icon libraries, integrations (search, comments, analytics), and custom
+  structured data.
+- The tags in `_includes/custom/custom_head.html` that duplicate or override
+  the theme's head. See the head hooks row in Step 3.
 
 Inventory scripts and workflows that read generated HTML. For example, a
 Webmention extractor may use the skip target or footer in a copied
@@ -79,8 +87,6 @@ Webmention extractor may use the skip target or footer in a copied
 and eligible targets, then compare them after the migration. If deliveries
 are keyed by an HTML digest, check whether markup changes will trigger
 resends on deployment.
-- Icon libraries, integrations (search, comments, analytics), and custom
-  structured data.
 
 List the site's layouts and includes that shadow theme files. For each
 override, list the theme includes it calls and check that they exist in
@@ -109,7 +115,17 @@ routes, canonical URLs, feed URLs and entry IDs, structured-data `@id`
 values, and the representative pages.
 
 Site tests often read `_site`. Point them at the temporary destination, or
-they test a stale build.
+they test a stale build. When the tests hard-code `<repo>/_site`, copy the
+site's files to a temporary folder with the repository's name, because some
+tests derive IDs from it, and put the build in its `_site`. Tests that read
+Git history or need packages missing locally fail in that copy. Report them
+as environment failures, apart from the migration results.
+
+List the files the build publishes, not only the configured excludes.
+Look for project files that are not site content, such as `*.Rproj`,
+`renv.lock`, changelogs, citation files, intermediate images and `.map`
+files. Jekyll 4 already leaves out the `Gemfile`, its lockfile,
+`vendor/bundle` and dotfiles, so excludes for them are redundant.
 
 On Windows, if ESLint reports line-ending errors on unchanged files, use
 `git ls-files --eol` to compare index and working-tree line endings. Rerun
@@ -142,8 +158,12 @@ Review at least these Chulapa-specific points against the migration guide:
 | Icons | Font Awesome is opt-in through `fa_version` or `fa_kit_code`; `fa5_kit_code` and `fa_v4_support` change. If the site sets neither `fa_version` nor a kit key, set `fa_version: 7` (a required change). |
 | Copied templates | Blog index and 404 pages copied from Chulapa's documentation, including wrappers that relied on Chulapa's layouts for centering and spacing. Check the file type: chulapa2's templates are HTML, and in a `.md` copy Kramdown turns indented lines into code blocks. |
 | Layouts | Retired layouts in front matter: `cloudtag2`, `cloudcategory2`, and `compress`. |
-| Site-owned code | Bootstrap 4 classes and spacing steps, in HTML attributes and in Kramdown attribute lists such as `{: .alert .alert-info}`, jQuery, CSS that targets renamed `.chulapa-*` classes, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
+| Site-owned code | Bootstrap 4 classes and spacing steps, in HTML attributes and in Kramdown attribute lists such as `{: .alert .alert-info}`, jQuery, CSS that targets renamed `.chulapa-*` classes, retired helper classes such as `.chulapa-text-body-color`, links to the table of contents at `#toc`, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
+| Site CSS | Global element rules, and rules that a more specific theme selector now outweighs, such as `.badges img` against `article img:not([class])`. Check the computed style in the browser. |
+| Sass settings | `quiet_deps`, `silence_deprecations` and `sass_dir` written for Chulapa's Sass. Add `sourcemap: never`. |
+| Head hooks | A fixed `<meta name="theme-color">` overrides the navbar color the theme sets in each color mode. `rel="me"` links duplicate the ones the theme writes on the home page. Favicon generator leftovers such as `mask-icon`, `msapplication-*` and `shortcut icon` are obsolete. |
 | Skins | `chulapa-skin`, `chulapa-skin-dark`, `vars`, and highlighting palettes. |
+| Language | Copied templates with English text, such as the 404 suggestion, on a site in another language. |
 
 Keep supported legacy keys unless the user asks to modernize them. Do not
 silently remove functionality that has no equivalent in chulapa2: report it
@@ -209,7 +229,9 @@ assets. Local static servers may not serve the custom 404 page for missing
 URLs, so also open `/404.html` directly. GitHub Pages serves `/about` from
 `about.html`, but simple servers such as `python -m http.server` do not. Use
 `.html` paths or a server that resolves them, so a 404 is not mistaken for a
-regression. Check:
+regression. `python -m http.server` can also reset connections when a page
+loads many images at once. Reload, or check the asset's status, before you
+report an image as broken. Check:
 
 - Navigation, including the mobile menu and the search dialog.
 - Blog pagination links, the search results for a known word, and the 404
