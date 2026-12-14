@@ -265,6 +265,7 @@ color-scheme: dark;
    contents, callouts, code blocks, index cards, recommendations and series,
    text takes Solar's emphasized gray and links its readable green, and the
    tables of contents draw their focus ring in the primary foreground.
+   Disfora's code blocks take the same emphasized gray.
    Bootswatch's tokens stay as they are everywhere else. */
 & :where(#chulapa-toc, #markdown-toc, .chulapa-sidetoc, .callout-note,
   .callout-tip, .callout-important, .callout-warning, .callout-caution,
@@ -275,6 +276,9 @@ color-scheme: dark;
   --bs-link-color: color-mix(in oklch, var(--bs-success-fg) 85%, var(--bs-fg-1));
   --bs-link-hover-color: color-mix(in oklch, var(--bs-success-fg) 70%, var(--bs-fg-1));
   color: var(--bs-fg-body);
+}
+& [data-disfora-shadow-host] {
+  --dfs-fill-content: var(--bs-fg-1);
 }
 
 & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
