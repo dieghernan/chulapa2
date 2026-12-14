@@ -88,6 +88,9 @@
   --chulapa-fab-center-x: calc(100% - var(--chulapa-fab-inset-x) - var(--chulapa-fab-size) / 2);
   --chulapa-fab-center-y: calc(100% - var(--chulapa-fab-inset-y) - var(--chulapa-fab-size) / 2);
   --chulapa-fab-slide-from: -100vw;
+  /* The brand color, solid in every bundled skin, draws the button and the
+     links' hover sweep. Skins can set --chulapa-fab-color instead. */
+  --_fab-color: var(--chulapa-fab-color, var(--bs-navbar-brand-color));
   min-height: 0;
   padding: 0;
 }
@@ -132,7 +135,6 @@
    keeps the button apart from pages of the navbar's own color. The colors
    are set on the button itself, so skins that restyle buttons keep them. */
 .chulapa-navbar .chulapa-fab-toggle {
-  --_fab-color: var(--chulapa-fab-color, var(--bs-navbar-brand-color));
   position: fixed;
   inset-block: auto var(--chulapa-fab-inset-y);
   inset-inline: auto var(--chulapa-fab-inset-x);
@@ -261,10 +263,12 @@
   font-size: var(--bs-font-size-lg);
 }
 
-/* Chulapa's links fill with a diagonal sweep of the hover color and shift
-   to the end. */
+/* Chulapa's links fill with a diagonal sweep and shift to the end. The
+   sweep takes the button's solid color, not the navbar hover color, which
+   is translucent in some skins, and the text the color that contrasts most
+   with it. */
 .chulapa-fab-nav .nav-link {
-  background-image: linear-gradient(120deg, transparent 50%, var(--bs-navbar-hover-color) 50%);
+  background-image: linear-gradient(120deg, transparent 50%, var(--_fab-color) 50%);
   background-repeat: no-repeat;
   background-origin: border-box;
   background-size: 280% 100%;
@@ -277,8 +281,14 @@
   translate: var(--bs-spacer-3) 0;
 }
 
+@supports (color: contrast-color(white)) {
+  .chulapa-fab-nav .nav-link:is(:hover, :focus-visible, [aria-expanded="true"]) {
+    color: contrast-color(var(--_fab-color));
+  }
+}
+
 .chulapa-fab-nav .nav-link:focus-visible {
-  outline: var(--bs-focus-ring-width) solid var(--bs-navbar-hover-color);
+  outline: var(--bs-focus-ring-width) solid var(--_fab-color);
   outline-offset: 2px;
 }
 

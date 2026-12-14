@@ -79,6 +79,42 @@ test("fab keeps the button apart from the page in both color modes", async ({ pa
     expect(Math.max(reading.border, reading.fill), `${mode} boundary`).toBeGreaterThanOrEqual(3);
     expect(reading.showsFocus, `${mode} focus ring`).toBe(true);
     expect(reading.focus, `${mode} focus ring`).toBeGreaterThanOrEqual(3);
+
+    // A hovered link reads on the sweep, which takes the button's color.
+    await button.click();
+    const link = fabMenu(page).getByRole("link", { name: "Markets" });
+    await link.hover();
+    const sweep = await link.evaluate((element) => {
+      const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+      const context = canvas.getContext("2d");
+      const pixel = (...layers) => {
+        context.clearRect(0, 0, 1, 1);
+        for (const layer of layers) {
+          context.fillStyle = layer;
+          context.fillRect(0, 0, 1, 1);
+        }
+        return context.getImageData(0, 0, 1, 1).data;
+      };
+      const luminance = (value) => {
+        const [r, g, b] = Array.from(value).slice(0, 3).map((channel) => {
+          const c = channel / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const surface = getComputedStyle(element.closest("dialog")).backgroundColor;
+      const probe = document.createElement("span");
+      probe.style.color = "var(--_fab-color)";
+      element.append(probe);
+      const fill = getComputedStyle(probe).color;
+      probe.remove();
+      const a = luminance(pixel(surface, fill));
+      const b = luminance(pixel(surface, fill, getComputedStyle(element).color));
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(sweep, `${mode} hovered link`).toBeGreaterThanOrEqual(4.5);
+    await page.keyboard.press("Escape");
+    await expect(fabMenu(page)).toBeHidden();
   }
 });
 
