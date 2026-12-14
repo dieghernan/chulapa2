@@ -274,7 +274,7 @@ this page. To use a skin on your site, copy the setting it shows into
 <code class="language-plaintext highlighter-rouge">_config.yml</code>, as <a href="/chulapa2/docs/theming#skin-settings">Theming and skins</a>
 explains.</p>
 
-<div class="catalog-picker sticky-top my-7" style="top: 4.5rem;">
+<div class="catalog-picker sticky-top my-7">
   <form class="theme-info theme-subtle theme-border p-4 rounded-5" id="skin-preview" aria-label="Skin preview">
     <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
       <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
@@ -344,9 +344,10 @@ explains.</p>
     inline-size: auto;
     min-inline-size: 0;
   }
-  .catalog-picker ~ :is(h2, h3) {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker {
+    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
   }
+  .catalog-picker ~ :is(h2, h3),
   .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
     scroll-margin-block-start: 6rem;
   }
