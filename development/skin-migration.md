@@ -225,6 +225,13 @@ sit on `purple-600`, callout titles are white, the footer drops its blend
 and the series bar fills in `pink-100` on a darker track. Sketchy and Vapor
 draw the focus rings of those compositions in the body text, and Vapor's
 footer drops its blend.
+Quartz's page gradient is a known limitation. White text straight on the
+page reads 2.33:1 at the cyan start of the gradient, 5.45:1 at its purple
+middle and 4.41:1 at its pink end, so article text and the compositions
+without a surface of their own, such as the breadcrumb, author, dates and
+archive lists, read below 4.5:1 near the edges of the viewport. This is
+Bootswatch's design and chulapa2 keeps it. The contrast audit composites
+background colors only, so it reads these against the purple body color.
 Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
 the other skins with its skin adapter. Bootswatch sets heading colors for
 both modes with `light-dark()`, so the adapter keeps them: Cerulean's

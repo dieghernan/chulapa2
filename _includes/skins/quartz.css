@@ -96,9 +96,12 @@ color-scheme: dark;
 {% include skins/navbar.css %}
 
 {% unless include.variant_scheme %}
-/* Quartz's purple page leaves little room: white reads 4.77:1 on it and
-   less on the lighter raised surfaces, and Bootswatch's secondary text,
-   pink foreground, link hover and focus colors read 1.06:1 to 4.11:1. In
+/* Quartz's purple page leaves little room: white reads 4.77:1 on its body
+   color and less on the lighter raised surfaces, and Bootswatch's secondary
+   text, pink foreground, link hover and focus colors read 1.06:1 to 4.11:1.
+   Bootswatch's page gradient lowers white further, to 2.33:1 at its cyan
+   start and 4.41:1 at its pink end; text straight on the page keeps that
+   stock reading. In
    the template's own compositions, outside the landing page's own surface:
    - secondary text, footnotes, breadcrumb links and link hovers take the
      body white, and focus rings draw in white;
