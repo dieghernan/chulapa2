@@ -12,8 +12,8 @@
     <title>Project page · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/demo/04-hero-project">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/demo/04-hero-project">
-    <meta name="description" content="A hero header with project buttons, MathJax formulas and Giscus comments.">
-    <meta property="og:description" content="A hero header with project buttons, MathJax formulas and Giscus comments.">
+    <meta name="description" content="A hero header with project buttons, MathJax formulas and Disfora comments.">
+    <meta property="og:description" content="A hero header with project buttons, MathJax formulas and Disfora comments.">
     <meta property="og:title" content="Project page · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -39,7 +39,7 @@
             "isPartOf": { "@id": "https://dieghernan.github.io/chulapa2/#website" },
             "inLanguage": "en",
             "name": "Project page",
-            "description": "A hero header with project buttons, MathJax formulas and Giscus comments.",
+            "description": "A hero header with project buttons, MathJax formulas and Disfora comments.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/demo/04-hero-project#breadcrumb" }
           },
           {
@@ -283,7 +283,7 @@ $$
 <h2 id="comments" aria-label="Comments">Comments<a href="#comments" class="chulapa-heading-anchor" title="Permalink to Comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Comments</span></a></h2>
 
 <p><code class="language-plaintext highlighter-rouge">show_comments</code> adds the comments of the site’s provider, here
-<a href="https://giscus.app/">Giscus</a>, after the article. Set the provider in
+<a href="https://disfora.com/">Disfora</a>, after the article. Set the provider in
 <code class="language-plaintext highlighter-rouge">_config.yml</code> as the
 <a href="/chulapa2/docs/comments-and-analytics">comments guide</a> explains.</p>
 
@@ -334,25 +334,12 @@ $$
       <section id="chulapa-comments" class="container my-4" aria-label="Comments">
         <div class="row justify-content-center">
           <div class="col-12 lg:col-8">
-            <script src="https://giscus.app/client.js"
-        data-repo="dieghernan/chulapa2"
-        data-repo-id="R_kgDOV8lkmw"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOV8lkm84DMkwL"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="1"
-        data-input-position="top"
-        data-theme="https://dieghernan.github.io/chulapa2/assets/css/giscus-theme.css"
-        data-lang="en"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async></script>
+            <div data-disfora-comments data-page-url="https://dieghernan.github.io/chulapa2/demo/04-hero-project"></div>
+            <script src="https://disfora.com/public/disfora.js" async
+                    data-floating-button="false"></script>
           </div>
         </div>
       </section>
-      <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_giscus.js"></script>
     </main>
 
     <footer class="chulapa-footer mt-auto py-6">

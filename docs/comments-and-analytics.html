@@ -364,12 +364,15 @@ project site at <code class="language-plaintext highlighter-rouge">username.gith
 <code class="language-plaintext highlighter-rouge">username.github.io/</code> or use another verification method available for your
 domain. See the <a href="https://disfora.com/docs/install#verify">Disfora installation guide</a>.</p>
 
-<p>The widget follows the page language and detects the color mode from its
-background. To match your skin, copy the colors, fonts and radii from
-the <a href="../variables#disfora">skin variables explorer</a> into
-<a href="https://disfora.com/docs/styles">Disfora Styles</a>. The
-<a href="configuration#disfora-options">configuration reference</a> covers the optional
-star ratings, sign-in button and thread URL.</p>
+<p>The widget follows the page language. It also takes the skin’s colors,
+fonts and corners and follows the color mode, through the
+<a href="https://disfora.com/docs/styles">CSS variables</a> that Disfora reads from
+the page. Settings that the theme does not map, such as the widget
+container and polls, still come from Disfora Styles. To keep your dashboard
+styles instead, set <code class="language-plaintext highlighter-rouge">theme_styles: false</code> and copy the values from the
+<a href="../variables#disfora">skin variables explorer</a> into Disfora Styles. The
+<a href="configuration#disfora-options">configuration reference</a> covers the
+optional star ratings, sign-in button and thread URL.</p>
 
 <p>Disfora hosts the comments. Review its <a href="https://disfora.com/privacy">privacy policy</a>
 and manage guest access, moderation and other site-wide features in your project.</p>

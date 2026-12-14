@@ -955,12 +955,15 @@ project site at `username.github.io/project/`, put the tag on
 `username.github.io/` or use another verification method available for your
 domain. See the [Disfora installation guide](https://disfora.com/docs/install#verify).
 
-The widget follows the page language and detects the color mode from its
-background. To match your skin, copy the colors, fonts and radii from
-the [skin variables explorer](https://dieghernan.github.io/chulapa2/variables#disfora) into
-[Disfora Styles](https://disfora.com/docs/styles). The
-[configuration reference](configuration#disfora-options) covers the optional
-star ratings, sign-in button and thread URL.
+The widget follows the page language. It also takes the skin's colors,
+fonts and corners and follows the color mode, through the
+[CSS variables](https://disfora.com/docs/styles) that Disfora reads from
+the page. Settings that the theme does not map, such as the widget
+container and polls, still come from Disfora Styles. To keep your dashboard
+styles instead, set `theme_styles: false` and copy the values from the
+[skin variables explorer](https://dieghernan.github.io/chulapa2/variables#disfora) into Disfora Styles. The
+[configuration reference](configuration#disfora-options) covers the
+optional star ratings, sign-in button and thread URL.
 
 Disfora hosts the comments. Review its [privacy policy](https://disfora.com/privacy)
 and manage guest access, moderation and other site-wide features in your project.
@@ -2334,6 +2337,7 @@ Set these options under `comments.disfora` in `_config.yml`.
 | `floating_button` | Show the floating sign-in and account button. Default `false`. The comment box offers its own sign-in prompt. |
 | `floating_button_position` | `bottom-right` (default) or `bottom-left`. Applies when the floating button is on. |
 | `lang` | Optional widget language code, such as `es`. By default Disfora reads the page's `lang` attribute. |
+| `theme_styles` | Style the widget with the skin's colors, fonts and corners in both color modes. Default `true`. Set `false` to keep the styles from your Disfora dashboard. |
 
 Disfora uses the page's absolute permalink, including the site's
 `baseurl`, to identify the thread. To keep a thread when a permalink
