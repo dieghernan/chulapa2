@@ -79,6 +79,14 @@ Custom CSS, Sass and JavaScript must address a concrete requirement that cannot 
 - Changes scoped to chulapa2's own components require no skin approval. Keep
   those styles within the component so they leave skins and Bootstrap 6's global
   defaults intact.
+- Separate the third-party theme from chulapa2's compositions. A third-party
+  skin built for Bootstrap 6, such as Bootswatch v6, keeps its colors, tokens
+  and Bootstrap component styles as its source defines them. Do not adjust
+  `.btn`, `.form-*`, `.navbar` or other Bootstrap components for it. The
+  footer, hero, series navigation, author card and other `.chulapa-*`
+  compositions are chulapa2's own. They follow the template's behavior, and
+  chulapa2 may adapt them in their own classes. Do not add classes only to
+  restyle Bootstrap components.
 
 ### Skin accessibility regressions
 
@@ -89,8 +97,14 @@ Custom CSS, Sass and JavaScript must address a concrete requirement that cannot 
   text contrast at 4.5:1 and meaningful control boundaries and focus rings at
   3:1. Include normal, hover, keyboard focus and active states.
 - Improve contrast through semantic foregrounds or component states while
-  retaining the original palette. Document any remaining exceptions with the
-  component, state and measured ratio. An exception is a known limitation.
+  retaining the original palette. Apply these improvements to
+  maintainer-authored skins and to chulapa2's own compositions. In a
+  third-party skin built for Bootstrap 6, record the stock reading of its
+  Bootstrap components instead. Skins written for Bootstrap 4, such as
+  TopHat, may need adjustments that Bootstrap 6 makes necessary
+  ([issue #238](https://github.com/dieghernan/chulapa2/issues/238)). Document
+  any remaining exceptions with the component, state and measured ratio. An
+  exception is a known limitation.
 - Check named and generated light and dark variants against their own
   computed surfaces. Custom configuration still needs review in both modes.
 

@@ -280,6 +280,7 @@ for (const width of [390, 1280]) {
 
 test("preserves hero skin colors and resolves legacy YAML aliases", async ({ page }) => {
   // The title uses each skin's heading weight. Focal keeps its display font.
+  const subtitleContrast = { skeeblu: 2.3 };
   for (const [skin, background, foreground, weight, font] of [
     ["academia", [11, 53, 100], "rgb(255, 255, 255)", "500"],
     ["twitter", [29, 155, 240], "rgb(0, 0, 0)", "800"],
@@ -288,9 +289,10 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     ["wandoo", [255, 48, 79], "rgb(0, 0, 0)", "500"],
     ["united", [233, 84, 32], "rgb(0, 0, 0)", "500"],
     ["universal", [152, 109, 189], "rgb(0, 0, 0)", "700"],
-    ["flatly", [255, 255, 255], "rgb(0, 0, 0)", "500"],
-    ["darkly", [55, 90, 127], "rgb(255, 255, 255)", "500"],
-    ["cerulean", [47, 164, 231], "rgb(0, 0, 0)", "500"],
+    ["flatly", [44, 62, 80], "rgb(255, 255, 255)", "900"],
+    ["darkly", [55, 90, 127], "rgb(255, 255, 255)", "900"],
+    ["cerulean", [1, 157, 228], "rgb(0, 0, 0)", "600"],
+    ["journal", [235, 104, 100], "rgb(0, 0, 0)", "600"],
     ["pulse", [89, 49, 150], "rgb(255, 255, 255)", "500"],
     ["lux", [26, 26, 26], "rgb(255, 255, 255)", "600"],
     ["litera", [69, 130, 236], "rgb(0, 0, 0)", "700"],
@@ -321,7 +323,8 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     await expect(heading, skin).toHaveCSS("font-weight", weight);
     if (font) await expect(heading, skin).toHaveCSS("font-family", font);
     await expect(hero.locator("hr"), skin).toHaveCSS("border-top-color", foreground);
-    expect((await readContrast(hero.locator(".chulapa-subtitle"))).text, skin).toBeGreaterThanOrEqual(skin === "skeeblu" ? 2.3 : 4.5);
+    expect((await readContrast(hero.locator(".chulapa-subtitle"))).text, skin)
+      .toBeGreaterThanOrEqual(subtitleContrast[skin] ?? 4.5);
   }
 
   await page.goto("test/tokens/test/headers/hero/", { waitUntil: "domcontentloaded" });

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Bootswatch v6 sets a hue's 500 step and Bootstrap 6 derives the rest of
+  its scale in OKLCH. Bootstrap's own scales hold literal colors, so a skin
+  restates every step of each hue it changes. `hues` lists name:color pairs.
+{%- endcomment -%}
+{%- assign skin_hues = include.hues | split: ',' -%}
+{%- assign tints = '025:94,050:90,100:80,200:60,300:40,400:20' | split: ',' -%}
+{%- assign shades = '600:16,700:32,800:48,900:64,950:70,975:76' | split: ',' -%}
+{% for hue in skin_hues -%}
+  {%- assign pair = hue | split: ':' -%}
+  {%- assign name = pair[0] -%}
+  {%- assign color = pair[1] -%}
+--bs-{{ name }}-500: {{ color }};
+  {% for tint in tints -%}
+    {%- assign step = tint | split: ':' -%}
+--bs-{{ name }}-{{ step[0] }}: color-mix(in oklch, var(--bs-white) {{ step[1] }}%, var(--bs-{{ name }}-500));
+  {% endfor -%}
+  {% for shade in shades -%}
+    {%- assign step = shade | split: ':' -%}
+--bs-{{ name }}-{{ step[0] }}: color-mix(in oklch, var(--bs-black) {{ step[1] }}%, var(--bs-{{ name }}-500));
+  {% endfor -%}
+{% endfor %}

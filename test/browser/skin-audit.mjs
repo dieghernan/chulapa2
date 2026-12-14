@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { readContrasts } from "./contrast.mjs";
 
 export const topHatContrast = JSON.parse(readFileSync(new URL("./tophat-contrast.json", import.meta.url)));
-// Bootswatch and Universal skins keep Chulapa's filled button labels.
+// Third-party skins keep their recorded stock colors and component states.
 const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contrast.json", import.meta.url)));
 // Skeeblu's explicit footer colors, kept from the original skin.
 const skeebluFooterContrast = {
@@ -48,7 +48,10 @@ export function componentExceptions(skin) {
     }
     if (name === "footer-copy" && state === "normal") inherited[`normal/footer-icon-link/${metric}`] = ratio;
   }
-  return { ...recorded, ...inherited };
+  // A component's own recorded reading can sit below the one it inherits.
+  const merged = { ...recorded };
+  for (const [key, ratio] of Object.entries(inherited)) merged[key] = Math.min(ratio, recorded[key] ?? ratio);
+  return merged;
 }
 
 // Labels each target with data-contrast, the hook the audit reads.

@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -38,6 +38,82 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
 });
+
+test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/cerulean/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
+    await expect(root).toHaveCSS("--bs-primary-bg", "#019de4");
+    await expect(root).toHaveCSS("--bs-green-500", "#44b125");
+    await expect(root).toHaveCSS("--bs-gray-200", "#e4ecf3");
+    await expect(navigation).toHaveCSS("background-image", /^linear-gradient\(100deg/);
+    await expect(page.getByRole("contentinfo")).toHaveCSS("background-image", "none");
+    await expect(button).toHaveCSS("background-image", /^linear-gradient\(/);
+    await button.hover();
+    await page.mouse.down();
+    await expect(button).toHaveCSS("background-image", "none");
+    await page.mouse.up();
+    await root.evaluate((element) => { element.dataset.bsTheme = "dark"; });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
+    await expect(navigation).toHaveCSS("background-image", "none");
+  }
+});
+
+for (const [skin, scheme, tokens, navbar, heading] of [
+  ["flatly", "light", { "--bs-primary-base": "#2c3e50", "--bs-success-bg": "#12a88b", "--bs-gray-200": "#ecf0f1" }, "rgb(44, 62, 80)", "900"],
+  ["darkly", "dark", { "--bs-blue-500": "#375a7f", "--bs-green-500": "#00bc8c", "--bs-success-bg": "#09a97e", "--bs-gray-900": "#222" }, "rgb(55, 90, 127)", "900"],
+  ["journal", "light", { "--bs-blue-500": "#eb6864", "--bs-danger-bg": "#ea7400", "--bs-gray-200": "#ebe7e3", "--bs-heading-line-height": "1.1" }, "rgb(235, 104, 100)", "600"],
+]) {
+  test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    await expect(root).toHaveCSS("color-scheme", scheme);
+    for (const [token, value] of Object.entries(tokens)) await expect(root, token).toHaveCSS(token, value);
+    await expect(page.getByRole("navigation", { name: "Primary", exact: true })).toHaveCSS("background-color", navbar);
+    await expect(page.locator("main h2").first()).toHaveCSS("font-weight", skin === "journal" ? "600" : "700");
+    await expect(page.locator("h1").first()).toHaveCSS("font-weight", heading);
+  });
+}
+
+// Bootswatch compiles its changes into Bootstrap's cascade layers, so the
+// utilities and Bootstrap's later or more specific rules still win over them.
+for (const skin of ["cerulean", "flatly", "darkly", "journal"]) {
+  test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    await page.locator("main").evaluate((main) => main.insertAdjacentHTML("beforeend", `
+      <div id="cascade-probe">
+        <h1 class="fs-md">Sized heading</h1><h1>Default heading</h1>
+        <input class="form-control is-invalid" aria-label="Invalid"><input class="form-control" aria-label="Valid">
+        <button type="button" class="btn-solid theme-primary">Solid</button>
+        <a class="btn btn-solid theme-primary" href="#">Combined</a>
+        <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a>
+      </div>`));
+    const probe = page.locator("#cascade-probe");
+    const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
+    const [sized, plain] = [probe.locator("h1").first(), probe.locator("h1").last()];
+    expect(await style(sized, "fontSize"), skin).not.toBe(await style(plain, "fontSize"));
+    const [invalid, valid] = [probe.locator(".is-invalid"), probe.locator(".form-control:not(.is-invalid)")];
+    expect(await style(invalid, "borderTopColor"), skin).not.toBe(await style(valid, "borderTopColor"));
+    // A later Bootstrap rule wins where it shares an element with the theme's:
+    // .btn-solid keeps its fill on a .btn, and .btn-lg its size tokens.
+    for (const button of await probe.locator(".btn-solid").all()) {
+      expect(await style(button, "backgroundColor"), skin).not.toBe("rgba(0, 0, 0, 0)");
+    }
+    const token = (locator, name) => locator.evaluate((element, property) => getComputedStyle(element).getPropertyValue(property).trim(), name);
+    const large = probe.getByRole("link", { name: "Large" });
+    const root = page.locator("html");
+    expect(await token(large, "--bs-btn-font-size"), skin).toBe(await token(root, "--bs-btn-input-lg-font-size"));
+    expect(await token(large, "--bs-btn-min-height"), skin).toBe(await token(root, "--bs-btn-input-lg-min-height"));
+  });
+}
 
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
@@ -424,7 +500,7 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
       for (const title of [heading, page.locator("main h2").first()]) {
         expect((await readContrast(title)).text, `${skin} ${alternateScheme} heading`).toBeGreaterThanOrEqual(4.5);
       }
-      await audit(page, `${skin} automatic ${alternateScheme} (${mode})`);
+      await audit(page, `${skin} automatic ${alternateScheme} (${mode})`, recordedExceptions(`${skin}-${alternateScheme}`));
     }
     await page.emulateMedia({ colorScheme: primaryScheme });
     await expect(body).toHaveCSS("background-color", primaryBackground);
