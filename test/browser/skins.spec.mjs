@@ -73,6 +73,9 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["lux", "light", { "--bs-gray-900": "#1a1a1a", "--bs-border-width": "0px", "--bs-btn-input-padding-y": "0.75rem" }, "rgb(26, 26, 26)", "700", "700"],
   ["pulse", "light", { "--bs-purple-500": "#593196", "--bs-violet-500": "#ac8ce1", "--bs-radius-5": "0.375rem" }, "rgb(89, 49, 150)", "600", "600"],
   ["united", "light", { "--bs-orange-500": "#e95420", "--bs-purple-500": "#772953", "--bs-warning-bg": "#ec8c04" }, "rgb(233, 84, 32)", "500", "500"],
+  ["cyborg", "dark", { "--bs-blue-500": "#2a9fd6", "--bs-primary-bg": "#009eda", "--bs-gray-700": "#282828" }, "rgb(0, 158, 218)", "500", "500"],
+  ["slate", "dark", { "--bs-primary-base": "#3a3f44", "--bs-gray-900": "#272b30", "--bs-btn-input-padding-y": "0.75rem" }, "rgb(58, 63, 68)", "600", "600"],
+  ["solar", "dark", { "--bs-blue-500": "#b58900", "--bs-gray-800": "#073642", "--bs-link-color": "#2aa198" }, "rgb(181, 137, 0)", "600", "600"],
 ]) {
   test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
     await offline(page);
@@ -88,7 +91,7 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
 
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });

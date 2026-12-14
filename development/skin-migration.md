@@ -217,9 +217,14 @@ from it. Cerulean's link, primary foreground and heading colors read
 below 4.5:1 on white, so its skin gives the template's link and title
 compositions, such as the breadcrumb, author card, archive, index cards,
 recommendations and tables of contents, the cyan one step darker. The
-Bootstrap components inside them keep the stock reading. Darkly is
-Flatly's dark pair, and chulapa2 generates the alternate mode of the other
-skins with its skin adapter. The
+Bootstrap components inside them keep the stock reading. Slate and Solar
+do the same with text: their body grays read below 4.5:1 on the template's
+raised and tinted surfaces, such as callouts, code blocks, tables of
+contents and, in Solar, index cards, recommendations and series, so text
+there takes the skin's lighter gray. Cyborg, Slate and Solar draw the focus
+ring of the tables of contents in a color that reads on their surface.
+Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
+the other skins with its skin adapter. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
