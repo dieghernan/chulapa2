@@ -1714,8 +1714,9 @@ pre.chulapa-copy-pre,
 
 /* Table headers on a soft surface, underlined in the primary color. Chulapa
    filled them with the primary color, which fails text contrast with
-   Bootstrap 6's default primary. */
-article .table > thead {
+   Bootstrap 6's default primary. Skins that give the head their own colors,
+   as Chulapa's Media, Focal or Listen did, still win. */
+:where(article .table > thead) {
   --bs-table-bg: var(--bs-bg-2);
   --bs-table-color: var(--bs-fg-body);
 }
