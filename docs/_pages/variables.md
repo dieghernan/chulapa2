@@ -42,7 +42,7 @@ The links below the selector carry your skin choice to the other previews.
 {% assign primary_colors = 'Solid primary|primary-bg,Text on solid primary|primary-contrast,Subtle primary|primary-bg-subtle,Text on subtle primary|primary-fg' | split: ',' %}
 {% assign fonts = 'Body font|body-font-family|font-family,Heading font|heading-font-family|font-family,Monospace font|font-mono|font-family,Body font size|body-font-size|font-size,Body line height|body-line-height|line-height,Heading weight|heading-font-weight|font-weight' | split: ',' %}
 {% assign lengths = 'Border width|border-width|border-top-width,Small corner radius|radius-3|border-top-left-radius,Large corner radius|radius-5|border-top-left-radius,Small spacing|spacer-3|padding-top,Medium spacing|spacer-5|padding-top' | split: ',' %}
-{% assign disfora_colors = 'Surface|bg-body|fg-body,Surface alt|bg-1|fg-body,Accent|primary-fg|bg-body,Fill|fg-body|bg-body' | split: ',' %}
+{% assign disfora_colors = 'Surface|bg-body|fg-body,Surface alt|bg-1|fg-1,Accent|primary-fg-emphasis|bg-body,Fill|fg-body|bg-body' | split: ',' %}
 {% assign disfora_corners = 'Cards|card,Buttons|button,Inputs|input,Avatars|avatar,Menus|menu' | split: ',' %}
 
 <div id="skin-variables" hidden>
