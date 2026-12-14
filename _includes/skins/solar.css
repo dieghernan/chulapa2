@@ -84,9 +84,11 @@ color-scheme: dark;
   color: var(--bs-fg-body);
 }
 
+{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
 & [data-disfora-shadow-host] {
   --dfs-fill-content: var(--bs-fg-1);
 }
+{%- endif %}
 
 & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
   --bs-focus-ring-color: var(--bs-primary-fg);

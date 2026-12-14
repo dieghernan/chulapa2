@@ -138,8 +138,12 @@ color-scheme: dark;
 & [data-disfora-shadow-host] {
   --bs-primary-fg-emphasis: var(--bs-fg-body);
   --bs-accent-fg-emphasis: var(--bs-fg-body);
+}
+{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
+& [data-disfora-shadow-host] {
   --dfs-fill: var(--bs-purple-600);
 }
+{%- endif %}
 
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
   .callout-caution):where(:not(.chulapa-landing *)) {
