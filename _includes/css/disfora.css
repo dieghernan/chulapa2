@@ -6,6 +6,13 @@
    primary text color, which reads on the page in every bundled skin, and
    puts the page background on it. Values not set here still come from the
    project's Disfora Styles page.
+   Disfora's fill pair colors both code blocks and its main buttons. Code
+   blocks take a shade of the page, mixed from its background and text, with
+   code in the body text. The main buttons, such as Sign in and Comment, take
+   the emphasized text color of Bootstrap's accent role, with the page
+   background on it, through the widget's own --df-color-fill and
+   --dfa-color-fill. Those two are not public, so a Disfora update may drop
+   them, and the buttons would then take the shade too.
    See https://disfora.com/docs/styles. */
 [data-disfora-shadow-host] {
   --dfs-surface: var(--bs-bg-body);
@@ -14,8 +21,12 @@
   --dfs-surface-alt-content: var(--bs-fg-1);
   --dfs-accent: var(--bs-primary-fg-emphasis);
   --dfs-accent-content: var(--bs-bg-body);
-  --dfs-fill: var(--bs-fg-body);
-  --dfs-fill-content: var(--bs-bg-body);
+  --dfs-fill: color-mix(in oklch, var(--bs-fg-body) 10%, var(--bs-bg-body));
+  --dfs-fill-content: var(--bs-fg-body);
+  --df-color-fill: var(--bs-accent-fg-emphasis);
+  --df-color-fill-content: var(--bs-bg-body);
+  --dfa-color-fill: var(--bs-accent-fg-emphasis);
+  --dfa-color-fill-content: var(--bs-bg-body);
   --dfs-edge: var(--bs-border-color);
   --dfs-font-family: var(--bs-body-font-family);
   --dfs-font-size: var(--bs-body-font-size);
