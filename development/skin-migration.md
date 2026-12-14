@@ -230,7 +230,9 @@ mint, and Yeti drops the footer's blend so its text reads on the navbar's
 blue. Materia's transitions run only without a reduced motion preference,
 as Bootstrap's own do.
 Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
-the other skins with its skin adapter. The
+the other skins with its skin adapter. Bootswatch sets heading colors for
+both modes with `light-dark()`, so the adapter keeps them: Cerulean's
+headings stay cyan in the dark variant. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
