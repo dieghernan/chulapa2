@@ -7,7 +7,8 @@
     <style>html[data-skin-preview-pending] { visibility: hidden; }</style>
     <script>
       (() => {
-        const skin = new URLSearchParams(location.search).get("skin");
+        const requestedSkin = new URLSearchParams(location.search).get("skin");
+        const skin = requestedSkin === "hootstrap" ? "hollar" : requestedSkin;
         const skins = {{ skin_slugs | split: ',' | jsonify }};
         if (skin !== "none" && !skins.includes(skin)) return;
 

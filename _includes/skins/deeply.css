@@ -14,5 +14,4 @@ color-scheme: dark;
 
 {% unless include.variant_scheme %}
 {% include skins/deeply-dark.css %}
-{% include skins/tophat-buttons.css labels='primary:#ffffff,danger:#ffffff' outlines='secondary:#787878,success:#40808e' vars=include.vars variant_scheme=include.variant_scheme %}
 {% endunless %}

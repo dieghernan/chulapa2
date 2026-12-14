@@ -130,10 +130,12 @@ Without a photo, the hero defaults to the navbar surface and computes its
 own contrasting foreground. Academia derives its original darker blue from
 the primary color and Twitter uses its primary blue. Chulapa, Listen,
 Media and Twitter Lights Out keep their original foregrounds. Twitter,
-Hootstrap, Mickie and Wandoo pin black text on their original surfaces.
+Mickie and Wandoo pin black text on their original surfaces.
 Chulapa used white, which measured about 3.0:1 to 4.4:1 on those colors.
-Skeeblu retains its explicit TopHat foreground at 2.38:1 against the
-original blue, a known exception for its text and control boundaries.
+Hollar's hero uses TopHat's light swatch on the original green at 4.34:1,
+as in the [Hollar demo](https://themesguide.github.io/top-hat/dist/hollar/).
+Skeeblu uses a dark foreground on its original blue, where the light
+foreground from the demo measures 2.38:1.
 Generated alternate skins derive their hero from their own navbar surface.
 
 In `chulapa-skin.vars`, `hero-chulapa-bg-color` and `hero-chulapa-text-color`
@@ -251,6 +253,181 @@ landing pages, the band mixes 55% of the role color with the landing text.
 Towards' navy surface needs 40% to keep every type at 3:1; Preptor, Lymcha
 and Electro keep their landing bands at 1.72 to 2.54:1, since the callout
 title names the type.
+Hollar's landing note uses a 4% background tint to keep its text at 4.57:1
+on the original green.
+
+## TopHat
+
+Compare TopHat skins with the [TopHat distribution][tophat] at commit
+`2274176`: its Sass for the declared values, its Bootstrap 4.3.1 CSS for the
+compiled result and the [public demos][tophat-demos] for the visual
+reference. Carry over the values the Sass declares and use Bootstrap 6's
+defaults for the values it leaves to Bootstrap. TopHat colors may stay
+down to 4:1 for text to keep the original look. Record readings below
+4.5:1 in [`tophat-contrast.json`][exceptions]. The footer, hero, series
+navigation and author card are chulapa2 compositions and adapt to the
+palette through their own styling. Hollar is TopHat's name for Chulapa's
+`hootstrap`.
+
+### Palette and typography
+
+The eight palette values of the 12 skins match TopHat. Chulapa had changed
+these colors, from the Chulapa value to the TopHat value:
+
+| Skin | Restored colors |
+| --- | --- |
+| Graymor | Secondary `#687884` → `#6F7F8C`, Info `#639498` → `#5C8F94` |
+| Hollar | Primary `#528078` → `#528165` |
+| Mickie | Danger `#FF4953` → `#FF444F`, Info `#3B78BA` → `#3F81C7` |
+| Minco | Danger `#FF475D` → `#FF4057`, Warning `#FC4C4C` → `#FC3C3C` |
+| Preptor | Danger `#FA4A5C` → `#FA4659` |
+| Skeeblu | Danger `#DF2667` → `#E8286B` |
+| Sunset | Danger `#D83E0C` → `#F2460D` |
+| Wandoo | Info `#0E7BBE` → `#0F81C7` |
+
+[Deeply](#deeply) records its own palette changes.
+
+Minco uses its original Nunito for body text and Crete Round for headings.
+Mickie keeps Bootstrap 6's root font size instead of TopHat's responsive
+`0.8rem` to `1.1rem` scale. Electro keeps its display weight of 600, with
+Bootstrap 6's display sizes. Wandoo's `#e0e0e0` gray-300 is a token.
+Bootstrap 6 has one inverse role, so TopHat's Light and Dark swatches map to
+the mode-dependent inverse base.
+
+### Buttons
+
+Electro's radii match TopHat at 12.8px, 20.8px and 25.6px for small,
+regular and large buttons. Graymor keeps square buttons, fields and cards.
+Hollar's Sass sets no button radius, so its buttons take Bootstrap 6's 8px.
+
+The [pinned TopHat sources][legacy-tophat] supply the role colors and, in
+Electro, the button radii. Bootstrap 4 supplies the button variants.
+A solid button takes its label from `color-yiq()`. An outline button takes
+its resting text and border from the role color. Chulapa's skin wrappers
+retain their own palette adjustments and add higher-contrast outline colors
+through [shared Sass rules][legacy-buttons].
+
+The remaining solid label override preserves white where Bootstrap 6 can
+choose a dark label for the same role. Hollar uses TopHat's primary `#528165`
+for its palette and solid buttons. It keeps the original white label at
+4.48:1 at rest and on keyboard focus. The other TopHat skins use
+Bootstrap 6's derived labels. Chulapa's Hootstrap used `#528078` for the
+palette and `#517e77` for the solid primary button. The outline overrides
+were contrast adjustments. Bootstrap 6 now uses the skin's role foreground
+and border tokens for those buttons. The resulting outline buttons met the
+4.5:1 text and 3:1 border and focus targets in Chromium at 390px and 1280px,
+in both the original and generated modes.
+
+| TopHat skin | Solid labels kept white | Outline roles returned to Bootstrap 6 |
+| --- | --- | --- |
+| Deeply | | Secondary, Success |
+| Electro | | Secondary, Info, Warning, Danger |
+| Graymor | | Info, Warning |
+| Hollar | Primary | Primary, Secondary, Success, Info, Warning |
+| Lymcha | | Secondary, Success, Info, Warning, Danger |
+| Mickie | | Primary, Secondary, Warning, Danger |
+| Minco | | Secondary, Info, Warning, Danger |
+| Preptor | | Secondary, Success, Info, Warning, Danger |
+| Skeeblu | | Primary, Secondary, Success, Info, Warning, Danger |
+| Sunset | | Secondary, Info, Warning |
+| Wandoo | | Primary, Secondary, Warning |
+
+Without fixed labels, Bootstrap 6 derives all 72 TopHat solid labels at
+4.5:1 or more at 390px and 1280px in every state. The lowest is Mickie's
+Info label at 4.58:1. Hollar's white primary label is a fidelity choice.
+Deriving the labels removed Electro's white Danger and Warning labels,
+1.44:1 on `#00F900`. Copying Bootstrap 4's outline rule would bring back
+readings such as Hollar's `#EED75A` secondary outline at 1.45:1, now
+`#57532F` at 7.83:1. The [shared control rules][controls] also set outline
+borders, focus rings, hover and active labels and checked controls for every
+named skin. A change there affects skins outside TopHat.
+
+### Cards
+
+TopHat colors only the background of `.bg-primary` and `.bg-secondary`, so
+a filled card inherits the `#212529` body text. Every demo adds
+`text-white` to its primary card. Electro, Graymor, Lymcha, Minco, Monotone
+and Sunset keep white text on their filled cards, where the dark text falls
+below 4:1:
+
+| Skin | Card | Dark text | White text |
+| --- | --- | ---: | ---: |
+| Electro | Primary | 2.17:1 | 7.11:1 |
+| Graymor | Primary | 1.37:1 | 11.29:1 |
+| Graymor | Secondary | 3.74:1 | 4.13:1 |
+| Lymcha | Primary | 2.56:1 | 6.02:1 |
+| Minco | Primary | 1.19:1 | 12.92:1 |
+| Monotone | Primary | 1.03:1 | 15.91:1 |
+| Monotone | Secondary | 2.69:1 | 5.74:1 |
+| Sunset | Primary | 1.45:1 | 10.63:1 |
+
+Mickie's demo puts white on `#F6648C` at 2.95:1, so Mickie keeps the dark
+text at 5.92:1.
+
+### TopHat navbars
+
+The demos use Bootstrap 4's dark navbar: 50% white links at rest, 75% on
+hover and focus, and white when active. chulapa2 keeps each demo's
+background and applies the equivalent colors through the navbar tokens,
+with 4:1 as the lower bound. Readings at 390px and 1280px:
+
+| Skin | Background | Demo rest / hover | chulapa2 rest / hover |
+| --- | --- | ---: | ---: |
+| Deeply | `#111111` | 5.33 / 18.88 | 5.33 / 18.88 |
+| Electro | `#1633FF` | 2.74 / 4.52 | 7.11 / 4.56 |
+| Graymor | `#2F3C48` | 4.16 / 7.13 | 4.12 / 7.14 |
+| Hollar | `#528165` | 2.32 / 3.27 | 4.34 / 4.48 |
+| Lymcha | `#07689F` | 2.69 / 4.10 | 6.02 / 4.11 |
+| Mickie | `#F6648C` | 1.73 / 2.26 | 7.12 / 7.12 |
+| Minco | `#083358` | 4.39 / 7.86 | 4.38 / 7.92 |
+| Monotone | `#222222` | 5.05 / 9.41 | 5.05 / 9.51 |
+| Preptor | `#D80E70` | 2.07 / 3.23 | 4.98 / 4.98 |
+| Skeeblu | `#27A2FC` | 1.67 / 2.14 | 7.66 / 5.52 |
+| Sunset | `#2F414A` | 3.99 / 6.76 | 4.09 / 6.78 |
+| Wandoo | `#FF304F` | 1.78 / 2.55 | 5.79 / 5.79 |
+
+Graymor and Minco use the opaque equivalent of half-strength white, and
+Sunset uses 51% to stay above 4:1. Mickie, Skeeblu and Wandoo use dark
+text, since even white falls below 4:1 on their backgrounds. Electro and
+Lymcha follow the demo on hover and use stronger text at rest. Preptor keeps
+white links in every state. Hollar's brand and hover links match the
+[demo's][hollar-demo] white at 4.48:1, and its resting links and hero use
+TopHat's `#FDFBF7` at 4.34:1. Skeeblu's hero and footer take dark text from
+the blue surface: 7.66:1 for the hero subtitle and 5.46:1 for the footer.
+
+### Remaining differences
+
+- 43 of the 72 original resting outline labels fall below 4:1 in TopHat.
+  chulapa2 uses Bootstrap 6's role foregrounds instead of per-role
+  corrections.
+- Deeply's raised solid buttons lose their Bootstrap 4 shadow. Bootstrap 6
+  reads the idle button shadow only on `.btn-styled`, which also adds a
+  gradient. The input and progress shadows are mapped.
+- Other radii, padding and interaction effects follow Bootstrap 6.
+
+### Universal
+
+Universal is a hybrid. Its source is the [violet style][universal-violet]
+of [hugo-universal-theme][universal-hugo], a port of Bootstrapious
+Universal under the MIT license. The [Chulapa adaptation][legacy-universal]
+is maintainer-authored. The Hugo values follow the fidelity rules for
+third-party skins. The adaptation follows the rules for maintainer-authored
+skins.
+
+| Origin | Values |
+| --- | --- |
+| Hugo theme | Primary `#986dbd`, link hover `#724599`, Roboto, the white navbar with `#555555` uppercase, underlined and `0.08em`-spaced links, the `#333` footer with `#ccc` text, and the white label on the filled primary button. |
+| Chulapa adaptation | The other roles (Success `#97bf13` and Bootstrap 4's Info, Warning and Danger), `#212529` body text instead of Hugo's `#555555`, uppercase headings, table headers, buttons, breadcrumbs and tables of contents, the centered header, the purple hero with black text, Roboto Mono, the green inline code and the Primary, Success, Info and Warning outline colors. |
+| Bootstrap 4 | The white labels on the filled Secondary, Info and Danger buttons, from `color-yiq()`. |
+| chulapa2 | The link color `#8962aa`, the active navbar link `#8962aa`, the navbar link hover `#404040`, the light-mode inline code `#627c0c` and the footer link colors. |
+
+The original primary measures 3.99:1 on white, below the 4:1 fidelity
+bound, so links and the active navbar link take the adaptation's outline
+purple. The navbar links follow the Hugo theme instead of Chulapa's
+Bootstrap 4 50% black, about 3.95:1 on white. The Hugo hover background,
+`#cab3dd`, measures 3.91:1 with the link text, so the links darken on hover
+instead. The filled Primary and Info labels keep their original white and stay
+in `test/browser/third-party-contrast.json`.
 
 ## Navbar
 
@@ -287,9 +464,9 @@ and inside the mobile drawer. Verify normal-size text at 4.5:1 and visible
 keyboard focus at 3:1 against the menu surface.
 [Chulapa dropdown rules][legacy-navbar] · [Pinned Bootstrap CSS][bootstrap-dist]
 
-The menus inherit the existing TopHat text contrast exceptions from the
-navbar. Mickie's text measures 2.95:1 in normal, hover, focus and active
-states. Skeeblu's normal text measures 2.38:1.
+The menus inherit the navbar colors. Graymor, Hollar, Minco and Sunset use
+resting link colors between 4.09:1 and 4.38:1 to match the TopHat demos.
+Mickie and Skeeblu use dark text on their original surfaces.
 
 Compare the background, brand, link, hover, active and disabled colors in
 Chulapa's compiled CSS. Include the mobile drawer in the visual check.
@@ -305,11 +482,11 @@ default threshold is 3:1. White on that pink measures 3.63:1. Chulapa2 uses
 black on the same background for readable normal-size text.
 [Chulapa contrast function][legacy-contrast]
 
-Keep the TopHat palette values and explicit wrapper assignments. Restore
-derived link colors only when they meet the contrast target on the original
-background. For example, Electro's normal link mix is below 4.5:1 while its
-hover mix is readable. The existing Mickie and Skeeblu exceptions document
-stock foregrounds that remain below the threshold.
+Keep the TopHat palette values and apply demo foregrounds through the navbar
+tokens. TopHat skins allow measured text exceptions down to 4:1 for
+visual fidelity. Electro's normal link mix is below that floor while its
+hover mix is readable. The [TopHat navbars](#tophat-navbars) section
+records the readings for every TopHat skin.
 
 Towards also inherits the primary background in Chulapa. Its wrapper derives
 separate colors for the brand, links and interaction states. The chulapa2
@@ -344,15 +521,14 @@ Chulapa's footer centers its links, copyright and theme attribution.
 Chulapa2 retains that order. The footer defaults to the navbar background
 and derives text, link and hover colors from its own surface. CSS
 `color-mix()` reproduces the original blend weights for most skins.
-Electro, Hootstrap, Lymcha, Preptor and Wandoo use stronger foreground
+Electro, Hollar, Lymcha, Preptor and Wandoo use stronger foreground
 blends to reach 4.5:1 on their original backgrounds.
 
 GitDev and Media keep their original footer surfaces. Butterfly Dark,
 Butterfly Dim, GitDev, Listen, Media and the Twitter variants retain their
-explicit text and link colors. Skeeblu also retains its original explicit
-colors, with measured exceptions of 2.38:1 for text, 1.30:1 for the link
-and 1.22:1 for its hover, focus and active text. The focus outline uses the
-surface contrast independently. Named variants use their own footer
+explicit text and link colors. Skeeblu derives dark text and links from its
+original blue surface. The focus outline uses the surface contrast
+independently. Named variants use their own footer
 palette. Generated variants derive it from their generated body surface.
 
 Custom CSS can set `--chulapa-footer-bg`, `--chulapa-footer-color`,
@@ -400,10 +576,19 @@ Bootstrap 4's navbar-dark link colors, and transparent pagination. Chulapa's
 filled table rows, alerts and themed cards, breadcrumb and toast surfaces,
 inverted code blocks, link underlines and primary previous and next links are
 gone, so Bootstrap 6 draws those components. TopHat sets only the table
-stripes, row hover and borders. Its own Bootstrap 4 rows, pale role tints
+stripes (5% white), row hover (7.5% white) and borders (30% white), and
+chulapa2 keeps them. Its own Bootstrap 4 rows, pale role tints
 under `#cccccc` text, read at about 1.1:1, so the rows follow Bootstrap 6. Card headers and footers keep TopHat's
 `#6e6e6e` surface with white text, because its `#cccccc` text reads at 3.18:1
 there.
+
+The `#0d0d0d` modal surface with its 20% black header border and the tabs'
+30% white borders with a transparent active tab also match TopHat. TopHat
+leaves the active tab text, the modal footer border and the close button to
+Bootstrap, so they use Bootstrap 6's defaults. Bootstrap 4 gave the active
+tab `#495057`, 2.57:1 on black. Deeply's text fields keep the black
+background and `#cccccc` disabled surface, with text at 13.08:1 instead of
+TopHat's 2.57:1.
 
 ## Series progress bar
 
@@ -431,9 +616,19 @@ that foreground in OKLCH. Auto Themer palettes and skins with configured
 [legacy-contrast]: https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/_bootstrapv5.scss#L18
 [legacy-authored-contrast]: https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/skins/_authored-contrast.scss
 [legacy-stylesheet]: https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa-master.scss
+[legacy-tophat]: https://github.com/dieghernan/chulapa/tree/main/_sass/vendor/tophat
+[legacy-buttons]: https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/_buttons.scss
+[legacy-universal]: https://github.com/dieghernan/chulapa/blob/9736f3ac37a9083e2f12ceb70084521acb1faabc/_sass/skins/universal.scss
+[universal-hugo]: https://github.com/devcows/hugo-universal-theme
+[universal-violet]: https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/static/css/style.violet.css
 [legacy-towards]: https://dieghernan.github.io/chulapa/skins/towards
 [legacy-navbar]: https://github.com/dieghernan/chulapa/blob/main/_sass/chulapa/_classes.scss#L278-L301
 [legacy-footer]: https://github.com/dieghernan/chulapa/blob/main/_includes/components/footer-content.html
 [bs4-cards]: https://getbootstrap.com/docs/4.6/components/card/#background-and-color
 [bootstrap-dist]: https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css
 [bs6-breadcrumbs]: https://getbootstrap.com/docs/6.0/components/breadcrumb/#accessibility
+[tophat]: https://github.com/ThemesGuide/top-hat/tree/2274176073d2e4783c78df080c6c3396e2abc2b4
+[tophat-demos]: https://themesguide.github.io/top-hat/dist/
+[hollar-demo]: https://themesguide.github.io/top-hat/dist/hollar/
+[controls]: ../_includes/skins/controls.css
+[exceptions]: ../test/browser/tophat-contrast.json
