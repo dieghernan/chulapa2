@@ -1,0 +1,34 @@
+{%- comment -%}
+  The items of site.navbar.nav, shared by the classic navbar and the floating
+  button's menu. Each needs its own submenu ids.
+    id: prefix of the submenu ids.
+    placement: where submenus open.
+  Expects page_path, set by the calling component.
+{%- endcomment -%}
+{%- for item in site.navbar.nav %}
+{%- if item.child.size > 0 %}
+{%- assign child_active = false %}
+{%- for child in item.child %}
+  {%- assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+  {%- if child_path == page_path %}{% assign child_active = true %}{% endif %}
+{%- endfor %}
+<li class="nav-item position-relative">
+  <button class="nav-link{% if child_active %} active fw-bold{% endif %}" type="button" data-bs-toggle="menu"
+          data-bs-placement="{{ include.placement }}" aria-expanded="false" id="{{ include.id }}-{{ forloop.index }}"
+          aria-controls="{{ include.id }}-{{ forloop.index }}-items">
+    <span>{{ item.title }}</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+  </button>
+  <div class="menu" id="{{ include.id }}-{{ forloop.index }}-items" aria-labelledby="{{ include.id }}-{{ forloop.index }}">
+    {%- for child in item.child %}
+    {%- assign child_path = child.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+    <a class="menu-item{% if child_path == page_path %} active{% endif %}" href="{{ child.url | absolute_url | escape }}"{% if child_path == page_path %} aria-current="page"{% endif %}><span>{{ child.title }}</span></a>
+    {%- endfor %}
+  </div>
+</li>
+{%- elsif item.url %}
+{%- assign item_path = item.url | remove: '.html' | append: '/' | replace: '//', '/' %}
+<li class="nav-item">
+  <a class="nav-link{% if item_path == page_path %} active fw-bold{% endif %}" href="{{ item.url | absolute_url | escape }}"{% if item_path == page_path %} aria-current="page"{% endif %}><span>{{ item.title }}</span></a>
+</li>
+{%- endif %}
+{%- endfor %}

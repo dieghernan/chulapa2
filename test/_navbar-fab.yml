@@ -1,0 +1,5 @@
+# navbar.style: fab (issue #246), the floating navigation button at every
+# width. Built at /test/navbar-fab with the long menu of
+# test/_navbar-overflow.yml, its colored navbar and the site search.
+navbar:
+  style: fab

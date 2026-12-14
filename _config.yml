@@ -93,6 +93,7 @@ comments:
 # B. Navigation
 # B.1. Navbar
 navbar:
+  style             :     # default[classic] classic, fab or dual.
   expand            :     # default[md] sm, md, lg, xl, always or never.
   brand:
     title           :     # default[title] Accepts inline HTML.

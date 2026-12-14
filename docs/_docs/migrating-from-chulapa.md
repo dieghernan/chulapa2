@@ -83,6 +83,10 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   it. See [Swap the stylesheet with a script](custom-css-and-html#swap-the-stylesheet-with-a-script).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
+  `navbar.style: fab` and `dual` keep <span class="chulapa">chulapa</span>'s floating button and its
+  animation. Its menu now also holds the color mode control and a search link
+  that opens the search dialog. In `dual`, `navbar.expand: always` keeps the
+  top navbar at every width and `never` the floating button.
 - The `default`, `landingpage` and `minimal` layouts, and
   `header_in_content: true` for custom layouts that render their own header.
   As in <span class="chulapa">chulapa</span>, `landingpage` paints the page in the hero's colors. Its

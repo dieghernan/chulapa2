@@ -1,0 +1,83 @@
+{%- comment -%}
+  The floating navigation button of navbar.style: fab and dual, as in chulapa.
+  The button opens a full-screen dialog with the brand, the menu, the search
+  and the color mode control. Its own close button sits where the page button
+  is, because the modal dialog covers the page. Both take the navbar's skin
+  tokens through .chulapa-navbar.
+    until: in dual, the breakpoint from which the top navbar takes over.
+{%- endcomment -%}
+{%- if show_color_mode_selector == nil -%}
+  {%- include snippets/theme-options.html -%}
+{%- endif -%}
+{%- include snippets/search-options.html -%}
+{%- assign brand_title = site.navbar.brand.title | strip -%}
+{%- if brand_title == '' -%}{%- assign brand_title = site.title | escape -%}{%- endif -%}
+{%- assign brand_url = site.navbar.brand.url | default: '/' -%}
+{%- assign page_path = include.pageurl | default: page.url | remove: '.html' | append: '/' | replace: '//', '/' -%}
+{%- assign fab_hide = '' -%}
+{%- if include.until -%}{%- assign fab_hide = include.until | prepend: ' ' | append: ':d-none' -%}{%- endif -%}
+{%- assign fab_label = ui.navbar.label | default: ui_en.navbar.label | escape -%}
+{%- assign fab_search_path = search_url | remove: '.html' | append: '/' | replace: '//', '/' -%}
+<nav class="chulapa-navbar chulapa-navbar-fab navbar{{ fab_hide }}" aria-label="{{ fab_label }}">
+  <button class="btn-icon navbar-toggler chulapa-navbar-action chulapa-fab-toggle" type="button" data-bs-toggle="dialog"
+          data-bs-target="#chulapa-fab-menu" aria-controls="chulapa-fab-menu" aria-label="{{ ui.navbar.toggle | default: ui_en.navbar.toggle | escape }}">
+    <span class="chulapa-fab-icon" aria-hidden="true"></span>
+  </button>
+  <dialog class="dialog dialog-fullscreen chulapa-fab-menu" id="chulapa-fab-menu" aria-labelledby="chulapa-fab-menu-title"
+          data-bs-backdrop="false">
+    <button class="btn-icon navbar-toggler chulapa-navbar-action chulapa-fab-toggle" type="button" data-bs-dismiss="dialog"
+            aria-label="{{ ui.navbar.close | default: ui_en.navbar.close | escape }}">
+      <span class="chulapa-fab-icon" aria-hidden="true"></span>
+    </button>
+    <div class="dialog-body">
+      <div class="chulapa-fab-content">
+        <h2 class="chulapa-fab-brand" id="chulapa-fab-menu-title">
+          <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="{{ brand_url | absolute_url | escape }}">
+            {%- if site.navbar.brand.img %}
+            <img src="{{ site.navbar.brand.img | absolute_url | escape }}" width="30" height="30" alt="">
+            {%- endif %}
+            <span>{{ brand_title }}</span>
+          </a>
+        </h2>
+        <ul class="navbar-nav chulapa-fab-nav">
+          {%- capture fab_items -%}{% include snippets/navbar-items.html id='fab-submenu' placement='bottom' %}{%- endcapture %}
+{% include snippets/indent-markup.html html=fab_items prefix='          ' %}
+          {%- if search_provider != '' %}
+          <li class="nav-item">
+            <a class="nav-link{% if fab_search_path == page_path %} active fw-bold{% endif %}" href="{{ search_url | absolute_url | escape }}"{% if fab_search_path == page_path %} aria-current="page"{% else %}
+               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endif %}>
+              <span class="bi bi-search" aria-hidden="true"></span> <span>{{ search_label | escape }}</span>
+            </a>
+          </li>
+          {%- endif %}
+          {%- if show_color_mode_selector %}
+          {%- capture fab_theme_selector -%}{% include components/theme-selector.html id='fab-color-mode' %}{%- endcapture %}
+{% include snippets/indent-markup.html html=fab_theme_selector prefix='          ' %}
+          {%- endif %}
+        </ul>
+      </div>
+    </div>
+  </dialog>
+</nav>
+{%- comment %} Without JavaScript the button cannot open its dialog, so the links show in a plain bar. {% endcomment %}
+<noscript>
+  <nav class="chulapa-navbar navbar bg-1 border-bottom{{ fab_hide }}" aria-label="{{ fab_label }}">
+    <div class="container flex-wrap">
+      <a class="navbar-brand fs-lg fw-bold" href="{{ brand_url | absolute_url | escape }}"><span>{{ brand_title }}</span></a>
+      <ul class="navbar-nav flex-row flex-wrap column-gap-3">
+        {%- for item in site.navbar.nav %}
+        {%- if item.child.size > 0 %}
+        {%- for child in item.child %}
+        <li class="nav-item"><a class="nav-link" href="{{ child.url | absolute_url | escape }}"><span>{{ child.title }}</span></a></li>
+        {%- endfor %}
+        {%- elsif item.url %}
+        <li class="nav-item"><a class="nav-link" href="{{ item.url | absolute_url | escape }}"><span>{{ item.title }}</span></a></li>
+        {%- endif %}
+        {%- endfor %}
+        {%- if search_provider != '' %}
+        <li class="nav-item"><a class="nav-link" href="{{ search_url | absolute_url | escape }}"><span>{{ search_label | escape }}</span></a></li>
+        {%- endif %}
+      </ul>
+    </div>
+  </nav>
+</noscript>

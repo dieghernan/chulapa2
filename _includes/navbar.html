@@ -1,1 +1,28 @@
-{%- include components/navbar-classic.html pageurl=include.pageurl -%}
+{%- comment -%}
+  navbar.style, as in chulapa:
+    classic (default): the top navbar.
+    fab: a floating button that opens the navigation at every width.
+    dual: the top navbar from navbar.expand up, the floating button below it.
+  In dual, navbar.expand: always keeps the top navbar at every width, and
+  never the floating button.
+{%- endcomment -%}
+{%- assign navbar_style = site.navbar.style | default: 'classic' | strip | downcase -%}
+{%- assign navbar_split = site.navbar.expand | default: 'md' | strip -%}
+{%- if navbar_style == 'dual' -%}
+  {%- case navbar_split -%}
+    {%- when 'always' -%}{%- assign navbar_style = 'classic' -%}
+    {%- when 'never' -%}{%- assign navbar_style = 'fab' -%}
+    {%- when 'sm', 'md', 'lg', 'xl' -%}
+    {%- else -%}{%- assign navbar_split = 'md' -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- case navbar_style -%}
+  {%- when 'fab' -%}
+{% include components/navbar-fab.html pageurl=include.pageurl %}
+  {%- when 'dual' -%}
+{% include components/navbar-classic.html pageurl=include.pageurl from=navbar_split -%}
+{% include components/navbar-fab.html pageurl=include.pageurl until=navbar_split %}
+  {%- else -%}
+{% include components/navbar-classic.html pageurl=include.pageurl %}
+{%- endcase %}
+{%- include components/search-dialog.html -%}

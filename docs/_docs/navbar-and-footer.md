@@ -41,6 +41,26 @@ Set the width where they show in the bar with `navbar.expand`: `sm`, `md`
 (default), `lg`, `xl`, `always` or `never`. When the bar runs out of room,
 its last links move into a **More** menu.
 
+## Use a floating menu button
+
+Replace the top navbar with a round button that opens the navigation over
+the page:
+
+```yaml
+navbar:
+  style: fab
+```
+
+- `fab` shows the button at every width: at the bottom end of the screen on
+  phones and tablets, and at the top end on wider screens.
+- `dual` keeps the top navbar from `navbar.expand` up and shows the button
+  below that width.
+- The menu holds the brand, the links, the search and the color mode
+  control. Without JavaScript, the links show in a plain bar instead.
+
+If you also turn on the Disfora comments button, move it to the other
+corner with `comments.disfora.floating_button_position: bottom-left`.
+
 ## Change the brand
 
 The brand on the left shows `title` and links to the home page. Replace it
