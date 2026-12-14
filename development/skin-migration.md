@@ -214,7 +214,14 @@ mint, and Yeti drops the footer's blend so its text reads on the navbar's
 blue. Materia's transitions run only without a reduced motion preference,
 as Bootstrap's own do.
 Sketchy keeps its hand-drawn borders and corners and its Neucha and Cabin
-Sketch typography. Quartz keeps its gradient page and the frosted glass of
+Sketch typography. The template's own compositions draw the same corners:
+code blocks take its framed `pre` shape, with no frame on the two inner
+`pre` elements of numbered blocks; panels, article and gallery images,
+players and thumbnails take its card corners; callouts and table of
+contents links take its alert and pill outlines; the series bar its
+progress outline; the copy button its button corners; and the author's
+avatar the uneven circle of its radios. The full-screen search dialog below
+`sm` has square corners. Quartz keeps its gradient page and the frosted glass of
 its menus, alerts, cards, list groups, toasts and popovers, and Vapor its
 neon glows, gradient page and borderless controls. Quartz's purple page
 leaves white at 4.77:1, and its secondary text, link hover and focus colors
