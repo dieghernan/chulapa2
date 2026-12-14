@@ -65,3 +65,46 @@ test("renders Disfora options, preserves an explicit thread and verifies the hom
   await expect(page.locator("meta[name=disfora-site-verification]")).toHaveAttribute("content", 'verify"&fixture');
   await expect(script).toHaveCount(0);
 });
+
+// Disfora reads its --dfs-* variables inside a shadow root on each host.
+async function readDisforaHost(page) {
+  return page.evaluate(() => {
+    let host = document.querySelector("[data-disfora-shadow-host]");
+    if (!host) {
+      host = document.createElement("div");
+      host.setAttribute("data-disfora-shadow-host", "");
+      host.attachShadow({ mode: "open" }).innerHTML =
+        '<p style="background: var(--dfs-surface, rgb(1, 2, 3)); color: var(--dfs-accent, rgb(1, 2, 3)); ' +
+        'border: 1px solid; border-radius: var(--dfs-btn-radius, 3px); font-family: var(--dfs-font-family, serif)">x</p>';
+      document.querySelector("#chulapa-comments").append(host);
+    }
+    const probe = document.createElement("span");
+    document.body.append(probe);
+    probe.style.cssText = "background: var(--bs-bg-body); color: var(--bs-primary-fg-emphasis); border: 1px solid; " +
+      "border-radius: var(--bs-btn-input-border-radius); font-family: var(--bs-body-font-family)";
+    const read = element => {
+      const style = getComputedStyle(element);
+      return [style.backgroundColor, style.color, style.borderTopLeftRadius, style.fontFamily];
+    };
+    const result = { widget: read(host.shadowRoot.querySelector("p")), theme: read(probe) };
+    probe.remove();
+    return result;
+  });
+}
+
+test("maps the skin tokens to Disfora's public variables in both color modes", async ({ page }) => {
+  await page.route(loader, route => route.fulfill({ contentType: "text/javascript", body: "" }));
+  await page.goto("test/comments/disfora/enabled/");
+  for (const mode of ["light", "dark"]) {
+    await page.evaluate(theme => document.documentElement.setAttribute("data-bs-theme", theme), mode);
+    const { widget, theme } = await readDisforaHost(page);
+    expect(widget, mode).toEqual(theme);
+  }
+  const { widget } = await readDisforaHost(page);
+  expect(widget[0]).not.toBe("rgb(1, 2, 3)");
+
+  await page.goto("test/comments/disfora-options/enabled/");
+  const dashboard = await readDisforaHost(page);
+  expect(dashboard.widget.slice(0, 3)).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)", "3px"]);
+  expect(dashboard.widget[3]).toBe("serif");
+});

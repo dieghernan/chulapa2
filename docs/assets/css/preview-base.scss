@@ -4,3 +4,6 @@ layout: null
 {% include css/brand.css %}
 {% include css/highlighter.css palette='theme' %}
 {% include css/layout.css %}
+{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
+{% include css/disfora.css %}
+{%- endif %}

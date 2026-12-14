@@ -15,7 +15,8 @@ variants = {
       "ratings" => true,
       "floating_button" => true,
       "floating_button_position" => "bottom-left",
-      "lang" => "en"
+      "lang" => "en",
+      "theme_styles" => false
     }
   }
 }
@@ -37,7 +38,9 @@ variants.each do |variant, comments|
     site.define_singleton_method(:includes_load_paths) { [site_includes, *theme_includes] }
   end
   site.read
+  stylesheet = site.pages.find { |page| page.relative_path == "assets/css/main.scss" }
   site.pages.clear
+  site.pages << stylesheet
   site.posts.docs.clear
   site.static_files.clear
 

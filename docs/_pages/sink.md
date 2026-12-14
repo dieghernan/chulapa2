@@ -8,6 +8,7 @@ show_sidetoc: true
 h_max: 3
 mathjax: true
 mermaid: true
+show_comments: true
 include_on_search: true
 show_breadcrumb: true
 breadcrumb_list:

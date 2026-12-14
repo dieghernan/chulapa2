@@ -204,6 +204,7 @@ Set these options under `comments.disfora` in `_config.yml`.
 | `floating_button` | Show the floating sign-in and account button. Default `false`. The comment box offers its own sign-in prompt. |
 | `floating_button_position` | `bottom-right` (default) or `bottom-left`. Applies when the floating button is on. |
 | `lang` | Optional widget language code, such as `es`. By default Disfora reads the page's `lang` attribute. |
+| `theme_styles` | Style the widget with the skin's colors, fonts and corners in both color modes. Default `true`. Set `false` to keep the styles from your Disfora dashboard. |
 
 Disfora uses the page's absolute permalink, including the site's
 `baseurl`, to identify the thread. To keep a thread when a permalink
