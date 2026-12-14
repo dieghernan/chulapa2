@@ -809,6 +809,11 @@ graph, <code class="language-plaintext highlighter-rouge">article:author</code> 
 footer shows the copyright, <code class="language-plaintext highlighter-rouge">og:image</code> names the sharing image, and X reads
 <code class="language-plaintext highlighter-rouge">og:description</code>. Pages without <code class="language-plaintext highlighter-rouge">robots</code> remain indexable.</p>
 
+<p>The home page now links each <code class="language-plaintext highlighter-rouge">http</code> or <code class="language-plaintext highlighter-rouge">https</code> URL in <code class="language-plaintext highlighter-rouge">author.links</code>, and
+<code class="language-plaintext highlighter-rouge">author.url</code>, as <code class="language-plaintext highlighter-rouge">&lt;link rel="me"&gt;</code>. If <code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code>
+adds the same links, wrap them in <code class="language-plaintext highlighter-rouge">{%- unless page.url == '/' %}</code>
+so the home page lists each profile once.</p>
+
 <p>Use <code class="language-plaintext highlighter-rouge">author.name</code> for a page author. If your front matter used a plain
 <code class="language-plaintext highlighter-rouge">author: "Name"</code> value, move it to <code class="language-plaintext highlighter-rouge">author.name</code> for the whole page or to
 <code class="language-plaintext highlighter-rouge">citation.author</code> for the citation widget and Google Scholar.</p>
@@ -1074,18 +1079,54 @@ steps of the same size:</p>
   </tbody>
 </table></div>
 
+<p><span class="chulapa">chulapa</span>’s own helper classes are gone. Content that used them needs the
+Bootstrap 6 utility or a rule in your custom CSS:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th><span class="chulapa">chulapa</span></th>
+      <th><span class="chulapa">chulapa2</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.chulapa-text-body-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.fg-body</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.chulapa-bg-transparent</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.bg-transparent</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.chulapa-rounded-lg</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.rounded-4</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.chulapa-text-line-through</code></td>
+      <td><code class="language-plaintext highlighter-rouge">.text-decoration-line-through</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">.chulapa-headingfont</code></td>
+      <td>Custom CSS with <code class="language-plaintext highlighter-rouge">font-family: var(--bs-heading-font-family)</code></td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The table of contents of the <code class="language-plaintext highlighter-rouge">default</code> layout has <code class="language-plaintext highlighter-rouge">id="chulapa-toc"</code>
+instead of <code class="language-plaintext highlighter-rouge">id="toc"</code>. Update links such as “Back to the index” from
+<code class="language-plaintext highlighter-rouge">#toc</code> to <code class="language-plaintext highlighter-rouge">#chulapa-toc</code>.</p>
+
 <h3 id="responsive-iframes" aria-label="Responsive iframes">Responsive iframes<a href="#responsive-iframes" class="chulapa-heading-anchor" title="Permalink to Responsive iframes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Responsive iframes</span></a></h3>
 
 <p>Remove the old responsive wrapper and put the width and aspect ratio on
 the iframe itself. Use <code class="language-plaintext highlighter-rouge">ratio-4x3</code> for a 4:3 embed such as a map. Keep
 <code class="language-plaintext highlighter-rouge">allowfullscreen</code> if the embedded page offers a fullscreen control.</p>
 
-<p>{% raw %}</p>
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;iframe</span> <span class="na">class=</span><span class="s">"d-block w-100 ratio-4x3"</span>
         <span class="na">src=</span><span class="s">"{{ '/demo/map/' | relative_url }}"</span>
         <span class="na">title=</span><span class="s">"Interactive map"</span> <span class="na">loading=</span><span class="s">"lazy"</span> <span class="na">allowfullscreen</span><span class="nt">&gt;&lt;/iframe&gt;</span>
 </code></pre></div></div>
-<p>{% endraw %}</p>
 
 <p>Preview the built page at a narrow width with your site’s base path. Check
 that the iframe fills its column, keeps its aspect ratio, and allows
@@ -1144,6 +1185,9 @@ pagination’s <code class="language-plaintext highlighter-rouge">&lt;nav&gt;</c
     </tr>
   </tbody>
 </table></div>
+
+<p>The 404 template’s suggestion, “Perhaps you’re looking for”, is in
+English. Translate it in your copy on a site in another language.</p>
 
 <p>Keep a copied 404 template as an <code class="language-plaintext highlighter-rouge">.html</code> page. In a <code class="language-plaintext highlighter-rouge">.md</code> page, Kramdown
 turns the template’s indented <code class="language-plaintext highlighter-rouge">&lt;script&gt;</code> line into a code block, and
@@ -1268,11 +1312,33 @@ utilities:</p>
 <span class="p">}</span>
 </code></pre></div></div>
 
+<p>A rule can also lose to a more specific theme selector. <span class="chulapa">chulapa2</span>
+shows each article image as a centered block through
+<code class="language-plaintext highlighter-rouge">article img:not([class])</code>, so a rule such as <code class="language-plaintext highlighter-rouge">.badges img { display:
+inline-block; }</code> no longer keeps a row of badges on one line. Match the
+theme’s selector to restore it:</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">.badges</span> <span class="nt">img</span><span class="nd">:not</span><span class="o">([</span><span class="nt">class</span><span class="o">])</span> <span class="p">{</span>
+  <span class="nl">display</span><span class="p">:</span> <span class="nb">inline-block</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
 <p><span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at <span class="chulapa">chulapa</span>’s
 <code class="language-plaintext highlighter-rouge">assets/css/main.css</code> path, including the code highlighting that <span class="chulapa">chulapa</span>
 published separately at <code class="language-plaintext highlighter-rouge">assets/css/highlighter.css</code>. A custom layout or
 script that links or replaces <code class="language-plaintext highlighter-rouge">highlighter.css</code>, or uses its <code class="language-plaintext highlighter-rouge">csshigh</code> id,
 no longer finds it. <code class="language-plaintext highlighter-rouge">custom.css</code> still loads after <code class="language-plaintext highlighter-rouge">main.css</code>.</p>
+
+<p><span class="chulapa">chulapa</span>’s Sass settings in <code class="language-plaintext highlighter-rouge">_config.yml</code>, such as <code class="language-plaintext highlighter-rouge">quiet_deps</code> and
+<code class="language-plaintext highlighter-rouge">silence_deprecations</code>, silenced warnings from its own Sass. <span class="chulapa">chulapa2</span>’s
+stylesheets need neither, so remove them. Keep <code class="language-plaintext highlighter-rouge">sass_dir</code> only if your
+<code class="language-plaintext highlighter-rouge">custom.scss</code> imports partials from it. Add <code class="language-plaintext highlighter-rouge">sourcemap: never</code> to avoid
+publishing a <code class="language-plaintext highlighter-rouge">.map</code> file next to each stylesheet:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">sass</span><span class="pi">:</span>
+  <span class="na">style</span><span class="pi">:</span> <span class="s">compressed</span>
+  <span class="na">sourcemap</span><span class="pi">:</span> <span class="s">never</span>
+</code></pre></div></div>
 
 <p>If you left <code class="language-plaintext highlighter-rouge">highlight</code> unset in <span class="chulapa">chulapa</span>, <span class="chulapa">chulapa2</span> uses the active skin’s
 colors for syntax highlighting. Set <code class="language-plaintext highlighter-rouge">chulapa-skin.highlight: default</code> to keep

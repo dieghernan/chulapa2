@@ -1825,6 +1825,11 @@ graph, `article:author` and the author's `h-card` identify the author, the
 footer shows the copyright, `og:image` names the sharing image, and X reads
 `og:description`. Pages without `robots` remain indexable.
 
+The home page now links each `http` or `https` URL in `author.links`, and
+`author.url`, as `<link rel="me">`. If `_includes/custom/custom_head.html`
+adds the same links, wrap them in `{%- unless page.url == '/' %}`
+so the home page lists each profile once.
+
 Use `author.name` for a page author. If your front matter used a plain
 `author: "Name"` value, move it to `author.name` for the whole page or to
 `citation.author` for the citation widget and Google Scholar.
@@ -1989,19 +1994,32 @@ steps of the same size:
 | `*-4` | 1.5rem | `*-7` |
 | `*-5` | 3rem | `*-12` |
 
+chulapa's own helper classes are gone. Content that used them needs the
+Bootstrap 6 utility or a rule in your custom CSS:
+
+| chulapa | chulapa2 |
+| --- | --- |
+| `.chulapa-text-body-color` | `.fg-body` |
+| `.chulapa-bg-transparent` | `.bg-transparent` |
+| `.chulapa-rounded-lg` | `.rounded-4` |
+| `.chulapa-text-line-through` | `.text-decoration-line-through` |
+| `.chulapa-headingfont` | Custom CSS with `font-family: var(--bs-heading-font-family)` |
+
+The table of contents of the `default` layout has `id="chulapa-toc"`
+instead of `id="toc"`. Update links such as "Back to the index" from
+`#toc` to `#chulapa-toc`.
+
 ### Responsive iframes
 
 Remove the old responsive wrapper and put the width and aspect ratio on
 the iframe itself. Use `ratio-4x3` for a 4:3 embed such as a map. Keep
 `allowfullscreen` if the embedded page offers a fullscreen control.
 
-{% raw %}
 ```html
 <iframe class="d-block w-100 ratio-4x3"
         src="{{ '/demo/map/' | relative_url }}"
         title="Interactive map" loading="lazy" allowfullscreen></iframe>
 ```
-{% endraw %}
 
 Preview the built page at a narrow width with your site's base path. Check
 that the iframe fills its column, keeps its aspect ratio, and allows
@@ -2028,6 +2046,9 @@ pagination's `<nav>` and update the copied markup:
 | A 404 wrapper such as `<div class="my-auto text-center">` | `<main class="container flex-fill d-flex flex-column justify-content-center py-7 text-center">`. chulapa's `minimal` layout centered it; chulapa2's does not. |
 | `display-1 font-weight-bold`, `fa-times-circle` | `fs-6xl fw-bold`, `bi bi-x-circle`, plus a visually hidden `0` so the heading reads "404". |
 | The `search/algolia.html` or `search/google.html` include and its scripts on the 404 page | `{% include search/local.html %}`, which lists the first results and links to the search page. The theme loads its script. |
+
+The 404 template's suggestion, "Perhaps you're looking for", is in
+English. Translate it in your copy on a site in another language.
 
 Keep a copied 404 template as an `.html` page. In a `.md` page, Kramdown
 turns the template's indented `<script>` line into a code block, and
@@ -2120,11 +2141,35 @@ article img:not([class]) {
 }
 ```
 
+A rule can also lose to a more specific theme selector. chulapa2
+shows each article image as a centered block through
+`article img:not([class])`, so a rule such as `.badges img { display:
+inline-block; }` no longer keeps a row of badges on one line. Match the
+theme's selector to restore it:
+
+```css
+.badges img:not([class]) {
+  display: inline-block;
+}
+```
+
 chulapa2 publishes its styles in one stylesheet at chulapa's
 `assets/css/main.css` path, including the code highlighting that chulapa
 published separately at `assets/css/highlighter.css`. A custom layout or
 script that links or replaces `highlighter.css`, or uses its `csshigh` id,
 no longer finds it. `custom.css` still loads after `main.css`.
+
+chulapa's Sass settings in `_config.yml`, such as `quiet_deps` and
+`silence_deprecations`, silenced warnings from its own Sass. chulapa2's
+stylesheets need neither, so remove them. Keep `sass_dir` only if your
+`custom.scss` imports partials from it. Add `sourcemap: never` to avoid
+publishing a `.map` file next to each stylesheet:
+
+```yaml
+sass:
+  style: compressed
+  sourcemap: never
+```
 
 If you left `highlight` unset in chulapa, chulapa2 uses the active skin's
 colors for syntax highlighting. Set `chulapa-skin.highlight: default` to keep
