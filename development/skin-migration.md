@@ -222,7 +222,11 @@ do the same with text: their body grays read below 4.5:1 on the template's
 raised and tinted surfaces, such as callouts, code blocks, tables of
 contents and, in Solar, index cards, recommendations and series, so text
 there takes the skin's lighter gray. Cyborg, Slate and Solar draw the focus
-ring of the tables of contents in a color that reads on their surface.
+ring of the tables of contents in a color that reads on their surface, as
+do Materia, Minty and Yeti. Minty fills the series progress bar in a darker
+mint, and Yeti drops the footer's blend so its text reads on the navbar's
+blue. Materia's transitions run only without a reduced motion preference,
+as Bootstrap's own do.
 Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
 the other skins with its skin adapter. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)

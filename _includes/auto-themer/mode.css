@@ -9,7 +9,7 @@
         {%- endif -%}
       {%- endunless -%}
       {%- comment -%} Bootswatch v6 skins keep Bootswatch's control colors in their stock mode. {%- endcomment -%}
-      {%- assign bootswatch_v6 = 'skins/cerulean.css,skins/darkly.css,skins/flatly.css,skins/journal.css,skins/litera.css,skins/lux.css,skins/pulse.css,skins/united.css,skins/cyborg.css,skins/slate.css,skins/solar.css' | split: ',' -%}
+      {%- assign bootswatch_v6 = 'skins/cerulean.css,skins/darkly.css,skins/flatly.css,skins/journal.css,skins/litera.css,skins/lux.css,skins/pulse.css,skins/united.css,skins/cyborg.css,skins/slate.css,skins/solar.css,skins/materia.css,skins/minty.css,skins/yeti.css' | split: ',' -%}
       {%- assign stock_controls = false -%}
       {%- if bootswatch_v6 contains include.skin -%}
         {%- unless include.variant_scheme -%}{%- assign stock_controls = true -%}{%- endunless -%}
