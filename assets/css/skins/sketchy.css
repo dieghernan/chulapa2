@@ -280,6 +280,70 @@ color-scheme: light;
 }
 
 
+/* The template's own compositions take the hand-drawn corners Sketchy gives
+   its components instead of a uniform radius (#248). These rules leave
+   Bootswatch's components as they are. */
+
+/* Code blocks keep Sketchy's framed pre shape. With linenos, Rouge nests two
+   pre elements inside the block: only the outer one keeps the frame, and the
+   gutter keeps its rule. */
+& .highlight pre {
+  border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+}
+& .highlight .rouge-table pre {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Panels, images, players and thumbnails take the corners of Sketchy's
+   cards. PhotoSwipe links share their image's corners, so the keyboard focus
+   ring follows it. */
+& :is(#chulapa-toc, #markdown-toc, .chulapa-series-indices, .chulapa-masonry-img,
+  .chulapa-carousel-img, .chulapa-photoswipe-item, .chulapa-search-img,
+  .chulapa-simplelist-img, .chulapa-cloud-img, .chulapa-spotify),
+& article img:not([class]),
+& [itemtype="https://schema.org/VideoObject"] > :is(video, iframe, [data-chulapa-youtube]) {
+  border-radius: 5px / 25px 25px 25px 5px;
+}
+
+/* The series bar takes the outline of Sketchy's progress bars, the copy
+   button that of its buttons, and the author's avatar the uneven circle of
+   its radios. */
+& .chulapa-series-progress {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+& .chulapa-copy-code {
+  border-radius: var(--bs-btn-input-border-radius);
+}
+& .chulapa-author .avatar-img {
+  border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+}
+
+/* Disfora's cards and menus take the corners of Sketchy's cards. */
+& [data-disfora-shadow-host] {
+  --dfs-card-radius: 5px / 25px 25px 25px 5px;
+  --dfs-menu-radius: 5px / 25px 25px 25px 5px;
+}
+
+/* Table of contents links in both indexes take the shape of Sketchy's pills,
+   so both draw the same focus ring. */
+& :is(.chulapa-toc .nav-link, #markdown-toc a) {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+
+/* Callouts take the hand-drawn outline of Sketchy's alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+
+/* Below sm the search dialog fills the viewport, where Bootstrap leaves no
+   corners. Above it, the dialog keeps Sketchy's shape. */
+@media (width < 576px) {
+  & .chulapa-search-dialog {
+    border-radius: 0;
+  }
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.
@@ -1022,6 +1086,70 @@ color-scheme: light;
 
 
 
+
+/* The template's own compositions take the hand-drawn corners Sketchy gives
+   its components instead of a uniform radius (#248). These rules leave
+   Bootswatch's components as they are. */
+
+/* Code blocks keep Sketchy's framed pre shape. With linenos, Rouge nests two
+   pre elements inside the block: only the outer one keeps the frame, and the
+   gutter keeps its rule. */
+& .highlight pre {
+  border-radius: 15px 5px 5px 25px / 5px 25px 25px 5px;
+}
+& .highlight .rouge-table pre {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Panels, images, players and thumbnails take the corners of Sketchy's
+   cards. PhotoSwipe links share their image's corners, so the keyboard focus
+   ring follows it. */
+& :is(#chulapa-toc, #markdown-toc, .chulapa-series-indices, .chulapa-masonry-img,
+  .chulapa-carousel-img, .chulapa-photoswipe-item, .chulapa-search-img,
+  .chulapa-simplelist-img, .chulapa-cloud-img, .chulapa-spotify),
+& article img:not([class]),
+& [itemtype="https://schema.org/VideoObject"] > :is(video, iframe, [data-chulapa-youtube]) {
+  border-radius: 5px / 25px 25px 25px 5px;
+}
+
+/* The series bar takes the outline of Sketchy's progress bars, the copy
+   button that of its buttons, and the author's avatar the uneven circle of
+   its radios. */
+& .chulapa-series-progress {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+& .chulapa-copy-code {
+  border-radius: var(--bs-btn-input-border-radius);
+}
+& .chulapa-author .avatar-img {
+  border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+}
+
+/* Disfora's cards and menus take the corners of Sketchy's cards. */
+& [data-disfora-shadow-host] {
+  --dfs-card-radius: 5px / 25px 25px 25px 5px;
+  --dfs-menu-radius: 5px / 25px 25px 25px 5px;
+}
+
+/* Table of contents links in both indexes take the shape of Sketchy's pills,
+   so both draw the same focus ring. */
+& :is(.chulapa-toc .nav-link, #markdown-toc a) {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+
+/* Callouts take the hand-drawn outline of Sketchy's alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+}
+
+/* Below sm the search dialog fills the viewport, where Bootstrap leaves no
+   corners. Above it, the dialog keeps Sketchy's shape. */
+@media (width < 576px) {
+  & .chulapa-search-dialog {
+    border-radius: 0;
+  }
+}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
