@@ -1,0 +1,533 @@
+/*!
+ * Bootswatch Sketchy 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/sketchy
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+
+{% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6610f2,purple:#6f42c1,pink:#e83e8c,red:#dc3545,orange:#fd7e14,yellow:#ffc107,green:#28a745,teal:#20c997,cyan:#17a2b8,gray:#aaa' %}
+--bs-gray-100: #f8f9fa;
+--bs-gray-200: #f7f7f9;
+--bs-gray-300: #dee2e6;
+--bs-gray-400: #ccc;
+--bs-gray-600: #868e96;
+--bs-gray-700: #555;
+--bs-gray-800: #333;
+--bs-gray-900: #212529;
+
+--bs-body-font-family: Neucha, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+--bs-body-font-weight: var(--bs-font-weight-bold);
+--bs-border-width: 2px;
+--bs-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+--bs-btn-input-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+--bs-btn-input-xs-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+--bs-btn-input-sm-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+--bs-btn-input-lg-border-radius: 55px 225px 15px 25px / 25px 25px 35px 355px;
+--bs-primary-base: var(--bs-gray-800);
+--bs-primary-fg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+--bs-primary-fg-emphasis: light-dark(var(--bs-black), var(--bs-white));
+--bs-primary-bg: var(--bs-gray-800);
+--bs-primary-bg-subtle: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-primary-bg-muted: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+--bs-primary-border: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-gray-800) 25%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-700);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-bg: var(--bs-gray-700);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+--bs-radius-1: 6.25px;
+--bs-radius-2: 9.375px;
+--bs-radius-3: 12.5px;
+--bs-radius-4: 18.75px;
+--bs-radius-5: 25px;
+--bs-radius-6: 31.25px;
+--bs-radius-7: 37.5px;
+--bs-radius-8: 43.75px;
+--bs-radius-9: 50px;
+--bs-heading-font-family: 'Cabin Sketch', cursive;
+
+/* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
+   links. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+{% include skins/navbar.css %}
+
+{% unless include.variant_scheme %}
+/* Sketchy's focus color reads 1.62:1 to 1.69:1 on white, so the template's
+   own compositions draw their focus ring in the body text. Bootswatch's
+   tokens stay as they are everywhere else. */
+& :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
+  .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
+  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, .chulapa-cloud,
+  .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
+  .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
+  .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+  --bs-focus-ring-color: var(--bs-fg-body);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+{% endunless %}
+
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer content {
+  :where(&) .table {
+    --bs-table-border-width: 2px;
+    --bs-table-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+}
+
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-lg, .form-control-plaintext, .form-control-sm)) {
+    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-disabled-border-color: var(--bs-gray-600);
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control, .form-control-lg, .form-control-sm)) {
+    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-disabled-border-color: var(--bs-gray-600);
+  }
+}
+
+@layer components {
+  :where(&) .badge:where(:not(.badge-lg)) {
+    --bs-badge-padding-x: 1.2em;
+    --bs-badge-padding-y: 0.5em;
+  }
+  :where(&) .badge {
+    --bs-badge-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  }
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-divider-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .card {
+    --bs-card-border-width: 2px;
+    --bs-card-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .dialog {
+    --bs-dialog-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-dialog-header-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .menu {
+    --bs-menu-divider-bg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-menu-item-hover-color: light-dark(var(--bs-white), var(--bs-black));
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .list-group {
+    --bs-list-group-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-list-group-action-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-list-group-action-hover-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-list-group-active-color: light-dark(var(--bs-white), var(--bs-black));
+    --bs-list-group-active-bg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-nav-tabs-link-hover-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-nav-tabs-link-active-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .nav-pills {
+    --bs-nav-pills-link-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  }
+  :where(&) .pagination {
+    --bs-pagination-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-pagination-hover-color: light-dark(var(--bs-white), var(--bs-black));
+    --bs-pagination-hover-bg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-pagination-hover-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-pagination-disabled-color: var(--bs-gray-400);
+    --bs-pagination-disabled-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .popover {
+    --bs-popover-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-bg: light-dark(var(--bs-white), var(--bs-gray-700));
+    --bs-progress-bar-bg: var(--bs-theme-bg, var(--bs-gray-400));
+  }
+  :where(&) .toast {
+    --bs-toast-border-width: 2px;
+    --bs-toast-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-toast-header-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-toast-header-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+  :where(&) .rounded-1 {
+    --bs-rounded-size: 6.25px;
+  }
+  :where(&) .rounded-2 {
+    --bs-rounded-size: 9.375px;
+  }
+  :where(&) .rounded-3 {
+    --bs-rounded-size: 12.5px;
+  }
+  :where(&) .rounded-4 {
+    --bs-rounded-size: 18.75px;
+  }
+  :where(&) .rounded-5 {
+    --bs-rounded-size: 25px;
+  }
+  :where(&) .rounded-6 {
+    --bs-rounded-size: 31.25px;
+  }
+  :where(&) .rounded-7 {
+    --bs-rounded-size: 37.5px;
+  }
+  :where(&) .rounded-8 {
+    --bs-rounded-size: 43.75px;
+  }
+  :where(&) .rounded-9 {
+    --bs-rounded-size: 50px;
+  }
+  :where(&) .rounded {
+    --bs-rounded-size: 25px;
+  }
+  :where(&) .rounded-size-1 {
+    --bs-rounded-size: 6.25px;
+  }
+  :where(&) .rounded-size-2 {
+    --bs-rounded-size: 9.375px;
+  }
+  :where(&) .rounded-size-3 {
+    --bs-rounded-size: 12.5px;
+  }
+  :where(&) .rounded-size-4 {
+    --bs-rounded-size: 18.75px;
+  }
+  :where(&) .rounded-size-5 {
+    --bs-rounded-size: 25px;
+  }
+  :where(&) .rounded-size-6 {
+    --bs-rounded-size: 31.25px;
+  }
+  :where(&) .rounded-size-7 {
+    --bs-rounded-size: 37.5px;
+  }
+  :where(&) .rounded-size-8 {
+    --bs-rounded-size: 43.75px;
+  }
+  :where(&) .rounded-size-9 {
+    --bs-rounded-size: 50px;
+  }
+  :where(&) .rounded-size {
+    --bs-rounded-size: 25px;
+  }
+  :where(&) .rounded-top-1 {
+    border-start-start-radius: 6.25px;
+    border-start-end-radius: 6.25px;
+  }
+  :where(&) .rounded-top-2 {
+    border-start-start-radius: 9.375px;
+    border-start-end-radius: 9.375px;
+  }
+  :where(&) .rounded-top-3 {
+    border-start-start-radius: 12.5px;
+    border-start-end-radius: 12.5px;
+  }
+  :where(&) .rounded-top-4 {
+    border-start-start-radius: 18.75px;
+    border-start-end-radius: 18.75px;
+  }
+  :where(&) .rounded-top-5 {
+    border-start-start-radius: 25px;
+    border-start-end-radius: 25px;
+  }
+  :where(&) .rounded-top-6 {
+    border-start-start-radius: 31.25px;
+    border-start-end-radius: 31.25px;
+  }
+  :where(&) .rounded-top-7 {
+    border-start-start-radius: 37.5px;
+    border-start-end-radius: 37.5px;
+  }
+  :where(&) .rounded-top-8 {
+    border-start-start-radius: 43.75px;
+    border-start-end-radius: 43.75px;
+  }
+  :where(&) .rounded-top-9 {
+    border-start-start-radius: 50px;
+    border-start-end-radius: 50px;
+  }
+  :where(&) .rounded-end-1 {
+    border-start-end-radius: 6.25px;
+    border-end-end-radius: 6.25px;
+  }
+  :where(&) .rounded-end-2 {
+    border-start-end-radius: 9.375px;
+    border-end-end-radius: 9.375px;
+  }
+  :where(&) .rounded-end-3 {
+    border-start-end-radius: 12.5px;
+    border-end-end-radius: 12.5px;
+  }
+  :where(&) .rounded-end-4 {
+    border-start-end-radius: 18.75px;
+    border-end-end-radius: 18.75px;
+  }
+  :where(&) .rounded-end-5 {
+    border-start-end-radius: 25px;
+    border-end-end-radius: 25px;
+  }
+  :where(&) .rounded-end-6 {
+    border-start-end-radius: 31.25px;
+    border-end-end-radius: 31.25px;
+  }
+  :where(&) .rounded-end-7 {
+    border-start-end-radius: 37.5px;
+    border-end-end-radius: 37.5px;
+  }
+  :where(&) .rounded-end-8 {
+    border-start-end-radius: 43.75px;
+    border-end-end-radius: 43.75px;
+  }
+  :where(&) .rounded-end-9 {
+    border-start-end-radius: 50px;
+    border-end-end-radius: 50px;
+  }
+  :where(&) .rounded-bottom-1 {
+    border-end-start-radius: 6.25px;
+    border-end-end-radius: 6.25px;
+  }
+  :where(&) .rounded-bottom-2 {
+    border-end-start-radius: 9.375px;
+    border-end-end-radius: 9.375px;
+  }
+  :where(&) .rounded-bottom-3 {
+    border-end-start-radius: 12.5px;
+    border-end-end-radius: 12.5px;
+  }
+  :where(&) .rounded-bottom-4 {
+    border-end-start-radius: 18.75px;
+    border-end-end-radius: 18.75px;
+  }
+  :where(&) .rounded-bottom-5 {
+    border-end-start-radius: 25px;
+    border-end-end-radius: 25px;
+  }
+  :where(&) .rounded-bottom-6 {
+    border-end-start-radius: 31.25px;
+    border-end-end-radius: 31.25px;
+  }
+  :where(&) .rounded-bottom-7 {
+    border-end-start-radius: 37.5px;
+    border-end-end-radius: 37.5px;
+  }
+  :where(&) .rounded-bottom-8 {
+    border-end-start-radius: 43.75px;
+    border-end-end-radius: 43.75px;
+  }
+  :where(&) .rounded-bottom-9 {
+    border-end-start-radius: 50px;
+    border-end-end-radius: 50px;
+  }
+  :where(&) .rounded-start-1 {
+    border-start-start-radius: 6.25px;
+    border-end-start-radius: 6.25px;
+  }
+  :where(&) .rounded-start-2 {
+    border-start-start-radius: 9.375px;
+    border-end-start-radius: 9.375px;
+  }
+  :where(&) .rounded-start-3 {
+    border-start-start-radius: 12.5px;
+    border-end-start-radius: 12.5px;
+  }
+  :where(&) .rounded-start-4 {
+    border-start-start-radius: 18.75px;
+    border-end-start-radius: 18.75px;
+  }
+  :where(&) .rounded-start-5 {
+    border-start-start-radius: 25px;
+    border-end-start-radius: 25px;
+  }
+  :where(&) .rounded-start-6 {
+    border-start-start-radius: 31.25px;
+    border-end-start-radius: 31.25px;
+  }
+  :where(&) .rounded-start-7 {
+    border-start-start-radius: 37.5px;
+    border-end-start-radius: 37.5px;
+  }
+  :where(&) .rounded-start-8 {
+    border-start-start-radius: 43.75px;
+    border-end-start-radius: 43.75px;
+  }
+  :where(&) .rounded-start-9 {
+    border-start-start-radius: 50px;
+    border-end-start-radius: 50px;
+  }
+}
+
+@layer custom {
+  :where(&) .navbar {
+    border-style: solid;
+    border-width: 2px;
+    border-radius: 25px 25px 55px 5px/5px 55px 25px 25px;
+  }
+  :where(&) .navbar-brand {
+    font-family: var(--bs-heading-font-family);
+    font-weight: var(--bs-font-weight-normal);
+    text-decoration: none;
+  }
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    text-decoration: none;
+  }
+  :where(&) .btn-solid.theme-primary {
+    border-color: light-dark(var(--bs-theme-bg), var(--bs-gray-100));
+  }
+  :where(&) button,
+  :where(&) input,
+  :where(&) optgroup,
+  :where(&) select,
+  :where(&) textarea {
+    font-family: var(--bs-body-font-family);
+  }
+  :where(&) b,
+  :where(&) strong {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) blockquote {
+    border-radius: 15px 27px 25px 25px/25px 25px 305px 635px;
+  }
+  :where(&) pre {
+    border: 2px solid var(--bs-border-color);
+    border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
+  }
+  :where(&) textarea.form-control,
+  :where(&) select.form-control {
+    border-radius: 55px 225px 15px 25px/25px 25px 35px 355px;
+  }
+  :where(&) .check {
+    border-color: var(--bs-border-color);
+    border-radius: 2px 8px 2px 4px/5px 3px;
+  }
+  :where(&) .radio {
+    border-color: var(--bs-border-color);
+    border-radius: 50% 45% 40% 50%/40% 50% 50% 45%;
+  }
+  :where(&) .switch {
+    border-color: var(--bs-border-color);
+    border-radius: 30% 35% 30% 30%/30% 50% 30% 45%;
+  }
+  :where(&) .menu {
+    overflow: hidden;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 555px 25px 25px/25px 25px 25px 555px;
+  }
+  :where(&) .menu-item {
+    border-radius: 0;
+  }
+  :where(&) .list-group {
+    overflow: hidden;
+    border-radius: 45px 15px 35px 5px/15px 5px 15px 65px;
+  }
+  :where(&) .nav-link,
+  :where(&) .page-link,
+  :where(&) .list-group-item,
+  :where(&) .menu-item {
+    text-decoration: none;
+  }
+  :where(&) .nav-tabs .nav-link {
+    border-radius: 45px 15px 225px 5px/25px 225px 25px 255px;
+  }
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+    border: 2px solid var(--bs-border-color);
+    border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  :where(&) .pagination {
+    gap: 2px;
+  }
+  :where(&) .pagination .page-link {
+    border-radius: 425px 255px 25px 25px/25px 25px 5px;
+  }
+  :where(&) .alert {
+    border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  :where(&) .progress {
+    border: 2px solid var(--bs-border-color);
+    border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  :where(&) .card {
+    border-radius: 5px/25px 25px 25px 5px;
+  }
+  :where(&) .card-header {
+    border-color: inherit;
+    border-bottom-width: 2px;
+  }
+  :where(&) .card-footer {
+    border-top-width: 2px;
+  }
+  :where(&) .toast {
+    border-radius: 10px 10px 15px 5px/5px 15px;
+  }
+  :where(&) .toast-header {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) .dialog {
+    border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
+  }
+  :where(&) .popover {
+    border-radius: 45px 85px 15px 25px/15px 10px 35px 555px;
+  }
+  :where(&) .tooltip-inner {
+    border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  :where(&) .img-thumbnail {
+    border-radius: 255px 25px 225px/25px 225px 25px 255px;
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}

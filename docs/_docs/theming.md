@@ -235,11 +235,11 @@ pair up with `use-dual-mode`:
 | Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `slate`, `solar`, `united`, `yeti` | Generated |
+| Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `quartz`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `yeti` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),
-Bootswatch skins from [Bootswatch](https://bootswatch.com/) 5.3.8 and
+Bootswatch skins from [Bootswatch](https://bootswatch.com/) 6 and
 Universal from
 [hugo-universal-theme](https://github.com/devcows/hugo-universal-theme),
 all under the MIT license, whose notice travels in the generated CSS.
@@ -256,6 +256,11 @@ their original colors and stay below the threshold:
 - Resting navigation links in Graymor, Hollar, Minco and Sunset, plus
   Hollar's navbar brand and hero text and Lymcha's hovered and focused
   navigation links. These read at 4.09:1 or higher.
+- Bootswatch skins and Universal keep the colors and states of their
+  original buttons, badges, alerts, forms and navigation, such as the
+  navbar links in Journal and Litera and white labels on light fills. The
+  template's own footer, hero, tables of contents and other components use
+  readable colors.
 
 The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
 describes the contrast checks.
