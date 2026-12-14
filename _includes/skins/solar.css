@@ -1,62 +1,241 @@
 /*!
- * Bootswatch Solar 5.3.8, adapted for chulapa2.
+ * Bootswatch Solar 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/solar
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: dark;
---bs-bg-body: #002b36;
-/* Solarized's body gray, base0, measures 4.75:1 on base03 and less on
-   any surface or mix. Text takes the emphasis gray, base1, and base0 stays
-   for muted text. Surfaces follow base02. */
---bs-fg-body: #93a1a1;
---bs-fg-3: #839496;
---bs-bg-1: color-mix(in srgb, #073642 15%, #002b36);
---bs-bg-2: color-mix(in srgb, #073642 70%, #002b36);
---bs-bg-3: #073642;
---bs-body-font-family: "Source Sans 3", system-ui, sans-serif;
---bs-heading-font-family: "Source Sans 3", system-ui, sans-serif;
---bs-primary-base: #b58900;
---bs-secondary-base: #839496;
---bs-success-base: #2aa198;
---bs-info-base: #268bd2;
---bs-warning-base: #cb4b16;
---bs-danger-base: #d33682;
-/* Bootswatch's cyan link. Chulapa kept it on hover, which lightens here. */
---bs-link-color: #2aa198;
---bs-link-hover-color: color-mix(in srgb, #2aa198 60%, #fff);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,white,black,black' %}
-{% unless include.variant_scheme %}
-/* Role text mixed into the body gray measured 4.22:1 on tinted alerts.
-   It mixes into a lighter gray between base1 and base2, and titles into
-   base2, which keeps callouts readable on their tinted surface. */
---bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #b0b8b4);
---bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #eee8d5);
---bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #b0b8b4);
---bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, #eee8d5);
---bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #b0b8b4);
---bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, #eee8d5);
---bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #b0b8b4);
---bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, #eee8d5);
---bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, #b0b8b4);
---bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, #eee8d5);
---bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, #b0b8b4);
---bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, #eee8d5);
-{% endunless %}
+{% include skins/bootswatch-hues.css hues='blue:#b58900,indigo:#6c71c4,purple:#6f42c1,pink:#e83e8c,red:#d33682,orange:#fd7e14,yellow:#cb4b16,green:#2aa198,teal:#20c997,cyan:#268bd2,gray:#adb5bd' %}
+--bs-gray-100: #fdf6e3;
+--bs-gray-200: #eee8d5;
+--bs-gray-300: #dee2e6;
+--bs-gray-400: #ced4da;
+--bs-gray-600: #839496;
+--bs-gray-700: #495057;
+--bs-gray-800: #073642;
+--bs-gray-900: #002b36;
 
-/* Chulapa drew the navbar links in the body gray at 4.11:1 on the base02
-   surface. They take its readable hover color, and hover turns white. */
---chulapa-skin-nav-bg: #073642;
---chulapa-skin-nav-fg: #c1cdd0;
---chulapa-skin-nav-hover: #fff;
---chulapa-skin-nav-active: #fff;
---chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-disabled: #385e68;
---chulapa-footer-color: #c1cdd0;
---chulapa-footer-link-color: #e6ebec;
---chulapa-footer-link-hover-color: #b9c6ca;
---chulapa-hero-color: #fff;
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-600);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-500));
+--bs-secondary-bg: var(--bs-gray-600);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+
+--bs-bg-body: light-dark(var(--bs-gray-100), var(--bs-gray-900));
+--bs-bg-1: light-dark(color-mix(in oklch, var(--bs-gray-100), var(--bs-gray-200)), color-mix(in oklch, var(--bs-gray-900), var(--bs-gray-800)));
+--bs-bg-2: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-bg-3: light-dark(color-mix(in oklch, var(--bs-gray-200), var(--bs-gray-300)), color-mix(in oklch, var(--bs-gray-800) 85%, var(--bs-gray-600)));
+--bs-bg-4: light-dark(var(--bs-gray-300), color-mix(in oklch, var(--bs-gray-800) 70%, var(--bs-gray-600)));
+--bs-fg-body: light-dark(#657b83, var(--bs-gray-600));
+--bs-fg-1: light-dark(var(--bs-gray-800), var(--bs-gray-500));
+--bs-fg-2: light-dark(#586e75, var(--bs-gray-600));
+--bs-fg-3: light-dark(var(--bs-gray-600), #657b83);
+--bs-fg-4: light-dark(var(--bs-gray-500), #586e75);
+--bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-border-body: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-border-subtle: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+--bs-body-font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-link-color: var(--bs-success-base);
+--bs-link-hover-color: var(--bs-success-base);
+--bs-btn-input-bg: light-dark(var(--bs-white), var(--bs-gray-800));
+
+/* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
+   turn 75% white on hover and white when active. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
 {% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,success:#ffffff,info:#ffffff,danger:#ffffff' outlines='info:#3094da,warning:#e8652e,danger:#dd629d' vars=include.vars variant_scheme=include.variant_scheme %}
+/* Solar's body text, Solarized's base0, reads 4.75:1 on the page and less
+   on the template's raised and tinted surfaces. Inside its tables of
+   contents, callouts, code blocks, index cards, recommendations and series,
+   text takes Solar's emphasized gray and links its readable green, and the
+   tables of contents draw their focus ring in the primary foreground.
+   Bootswatch's tokens stay as they are everywhere else. */
+& :where(#chulapa-toc, #markdown-toc, .chulapa-sidetoc, .callout-note,
+  .callout-tip, .callout-important, .callout-warning, .callout-caution,
+  .highlight, .chulapa-indexcard, .chulapa-recommendations,
+  .chulapa-series-indices, .chulapa-series):where(:not(.chulapa-landing *)) {
+  --bs-fg-body: var(--bs-fg-1);
+  --bs-fg-2: var(--bs-fg-1);
+  --bs-link-color: color-mix(in oklch, var(--bs-success-fg) 85%, var(--bs-fg-1));
+  --bs-link-hover-color: color-mix(in oklch, var(--bs-success-fg) 70%, var(--bs-fg-1));
+  color: var(--bs-fg-body);
+}
+
+& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-focus-ring-color: var(--bs-primary-fg);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
 {% endunless %}
+
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+}
+
+@layer components {
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-bg: var(--bs-bg-2);
+    --bs-breadcrumb-link-active-color: light-dark(var(--bs-fg-1), var(--bs-gray-500));
+  }
+  :where(&) .card {
+    --bs-card-border-color: light-dark(var(--bs-border-color), color-mix(in srgb, var(--bs-gray-900) 95%, transparent));
+    --bs-card-cap-bg: light-dark(var(--bs-bg-1), color-mix(in srgb, var(--bs-gray-800) 25%, transparent));
+    --bs-card-bg: light-dark(var(--bs-bg-body), color-mix(in srgb, var(--bs-gray-200) 12.5%, transparent));
+  }
+  :where(&) .dialog {
+    --bs-dialog-bg: var(--bs-bg-2);
+    --bs-dialog-border-color: var(--bs-bg-body);
+    --bs-dialog-header-border-color: var(--bs-bg-body);
+    --bs-dialog-footer-border-color: var(--bs-bg-body);
+  }
+  :where(&) .menu {
+    --bs-menu-bg: var(--bs-bg-2);
+    --bs-menu-divider-bg: var(--bs-bg-body);
+    --bs-menu-item-color: var(--bs-fg-body);
+    --bs-menu-item-hover-color: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-bg-body);
+  }
+  :where(&) .list-group {
+    --bs-list-group-color: light-dark(var(--bs-fg-1), var(--bs-white));
+    --bs-list-group-bg: transparent;
+    --bs-list-group-action-color: var(--bs-fg-body);
+    --bs-list-group-action-hover-color: light-dark(var(--bs-fg-1), var(--bs-white));
+    --bs-list-group-action-hover-bg: var(--bs-bg-2);
+    --bs-list-group-disabled-color: var(--bs-gray-600);
+    --bs-list-group-disabled-bg: transparent;
+  }
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-link-hover-border-color: var(--bs-border-color);
+    --bs-nav-tabs-link-active-color: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
+    --bs-nav-tabs-link-active-border-color: var(--bs-border-color) var(--bs-border-color) transparent;
+  }
+  :where(&) .pagination {
+    --bs-pagination-bg: transparent;
+    --bs-pagination-hover-bg: var(--bs-bg-2);
+    --bs-pagination-active-color: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
+    --bs-pagination-active-bg: var(--bs-bg-2);
+    --bs-pagination-active-border-color: var(--bs-border-color);
+    --bs-pagination-disabled-color: light-dark(var(--bs-gray-400), var(--bs-gray-800));
+    --bs-pagination-disabled-bg: transparent;
+  }
+  :where(&) .popover {
+    --bs-popover-bg: var(--bs-bg-2);
+    --bs-popover-border-color: var(--bs-bg-body);
+    --bs-popover-header-bg: var(--bs-bg-2);
+  }
+  :where(&) .toast {
+    --bs-toast-bg: var(--bs-bg-1);
+    --bs-toast-header-color: var(--bs-fg-body);
+  }
+  :where(&) .tooltip {
+    --bs-tooltip-color: light-dark(var(--bs-bg-body), var(--bs-white));
+    --bs-tooltip-bg: light-dark(var(--bs-fg-body), var(--bs-gray-800));
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-500));
+  }
+}
+
+@layer custom {
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+  }
+  :where(&) .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border: none;
+  }
+  :where(&) .alert a,
+  :where(&) .alert .alert-link {
+    color: inherit;
+    text-decoration: underline;
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
+}

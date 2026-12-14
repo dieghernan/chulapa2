@@ -1,51 +1,426 @@
 /*!
- * Bootswatch Yeti 5.3.8, adapted for chulapa2.
+ * Bootswatch Yeti 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/yeti
 {% include skins/bootswatch-license.txt %}
 */
 color-scheme: light;
---bs-fg-body: #222;
---bs-body-font-family: "Open Sans", system-ui, sans-serif;
---bs-heading-font-family: "Open Sans", system-ui, sans-serif;
---bs-heading-font-weight: 300;
-{% for step in (1..9) %}
---bs-radius-{{ step }}: 0;
-{% endfor %}
---bs-primary-base: #008cba;
---bs-secondary-base: #ccc;
---bs-success-base: #43ac6a;
---bs-info-base: #5bc0de;
---bs-warning-base: #e99002;
---bs-danger-base: #d93b21;
-/* Yeti's blue measures 3.85:1 as text on white. Links take Chulapa's
-   readable outline label of the same hue. */
---bs-link-color: #007ea7;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,black' %}
+{% include skins/bootswatch-hues.css hues='blue:#008cba,indigo:#5b64e5,purple:#6f42c1,pink:#e83e8c,red:#f04124,orange:#fd7e14,yellow:#e99002,green:#43ac6a,teal:#20c997,cyan:#44c2e5' %}
+--bs-gray-025: #fafbfc;
+--bs-gray-050: #f6f7f8;
+--bs-gray-100: #f1f2f3;
+--bs-gray-200: #eee;
+--bs-gray-300: #d8dbdd;
+--bs-gray-400: #ccc;
+--bs-gray-500: #a2a5a7;
+--bs-gray-600: #888;
+--bs-gray-700: #535658;
+--bs-gray-800: #36383a;
+--bs-gray-900: #222426;
+--bs-gray-950: #17191a;
+--bs-gray-975: #0e1011;
+--bs-body-font-family: Figtree, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+--bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
+--bs-btn-input-padding-x: 0.5rem;
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: #2da961;
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: #ea8d10;
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-300));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-bg: #2ea1c0;
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-bg: var(--bs-gray-200);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-gray-800);
+--bs-radius-1: 0.0625rem;
+--bs-radius-2: 0.09375rem;
+--bs-radius-3: 0.125rem;
+--bs-radius-4: 0.1875rem;
+--bs-radius-5: 0.25rem;
+--bs-radius-6: 0.3125rem;
+--bs-radius-7: 0.375rem;
+--bs-radius-8: 0.4375rem;
+--bs-radius-9: 0.5rem;
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
 
-/* Chulapa drew white and light blue navbar text on the blue, below
-   3.85:1. The links take a dark shade of the blue, and hover, active and
-   brand turn black. */
---chulapa-skin-nav-bg: #008cba;
---chulapa-skin-nav-fg: #00151c;
---chulapa-skin-nav-hover: #000;
---chulapa-skin-nav-active: #000;
---chulapa-skin-nav-brand: #000;
---chulapa-skin-nav-disabled: #00465d;
---chulapa-footer-color: #00151c;
---chulapa-footer-link-color: #000;
---chulapa-footer-link-hover-color: #00151c;
---chulapa-hero-color: #000;
+/* Bootswatch's dark navbar on the primary, with the colors its compiled
+   theme gives the dark navbar. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 70%, transparent);
+--chulapa-skin-nav-hover: var(--bs-white);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-& :where(.chulapa-navbar) {
-  font-weight: 300;
+/* The template's footer takes the navbar's blue, and its text derived from
+   it with the blend read 4.26:1. Without the blend, the text reads at full
+   contrast. The tables of contents draw their focus ring in the text color:
+   Yeti's focus color reads 1.77:1 on their surface. */
+--chulapa-footer-blend: 0;
+& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-focus-ring-color: var(--bs-fg-body);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
 }
 
-& :where(table, .nav, .breadcrumb, .alert, .list-group) {
-  font-size: 0.875em;
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
 }
 
-{% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='success:#ffffff,info:#ffffff,warning:#ffffff' outlines='primary:#007ea7,secondary:#707070,success:#328150,info:#3b7d90,warning:#a36501' vars=include.vars variant_scheme=include.variant_scheme %}
-{% endunless %}
+@layer components {
+  :where(&) .btn,
+  :where(&) .btn-link,
+  :where(&) .btn-icon,
+  :where(&) .btn-solid,
+  :where(&) .btn-outline,
+  :where(&) .btn-subtle,
+  :where(&) .btn-text {
+    --bs-btn-font-weight: var(--bs-font-weight-normal);
+  }
+  :where(&) .badge {
+    --bs-badge-padding-x: 0.625rem;
+  }
+  :where(&) .menu {
+    --bs-menu-divider-bg: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-padding-y: 0.75rem;
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+  :where(&) .navbar[data-bs-theme=dark] {
+    --bs-navbar-color: color-mix(in oklch, var(--bs-white) 70%, transparent);
+    --bs-navbar-hover-color: var(--bs-white);
+  }
+  :where(&) .pagination {
+    --bs-pagination-color: var(--bs-gray-600);
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-active-border-color: color-mix(in srgb, var(--bs-black) 5%, var(--bs-primary-bg));
+    --bs-pagination-disabled-color: light-dark(var(--bs-gray-400), var(--bs-gray-700));
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-cyan-700), var(--bs-cyan-300));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+  :where(&) .rounded-1 {
+    --bs-rounded-size: 0.0625rem;
+  }
+  :where(&) .rounded-2 {
+    --bs-rounded-size: 0.09375rem;
+  }
+  :where(&) .rounded-3 {
+    --bs-rounded-size: 0.125rem;
+  }
+  :where(&) .rounded-4 {
+    --bs-rounded-size: 0.1875rem;
+  }
+  :where(&) .rounded-5 {
+    --bs-rounded-size: 0.25rem;
+  }
+  :where(&) .rounded-6 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-7 {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-8 {
+    --bs-rounded-size: 0.4375rem;
+  }
+  :where(&) .rounded-9 {
+    --bs-rounded-size: 0.5rem;
+  }
+  :where(&) .rounded {
+    --bs-rounded-size: 0.25rem;
+  }
+  :where(&) .rounded-size-1 {
+    --bs-rounded-size: 0.0625rem;
+  }
+  :where(&) .rounded-size-2 {
+    --bs-rounded-size: 0.09375rem;
+  }
+  :where(&) .rounded-size-3 {
+    --bs-rounded-size: 0.125rem;
+  }
+  :where(&) .rounded-size-4 {
+    --bs-rounded-size: 0.1875rem;
+  }
+  :where(&) .rounded-size-5 {
+    --bs-rounded-size: 0.25rem;
+  }
+  :where(&) .rounded-size-6 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-size-7 {
+    --bs-rounded-size: 0.375rem;
+  }
+  :where(&) .rounded-size-8 {
+    --bs-rounded-size: 0.4375rem;
+  }
+  :where(&) .rounded-size-9 {
+    --bs-rounded-size: 0.5rem;
+  }
+  :where(&) .rounded-size {
+    --bs-rounded-size: 0.25rem;
+  }
+  :where(&) .rounded-top-1 {
+    border-start-start-radius: 0.0625rem;
+    border-start-end-radius: 0.0625rem;
+  }
+  :where(&) .rounded-top-2 {
+    border-start-start-radius: 0.09375rem;
+    border-start-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-top-3 {
+    border-start-start-radius: 0.125rem;
+    border-start-end-radius: 0.125rem;
+  }
+  :where(&) .rounded-top-4 {
+    border-start-start-radius: 0.1875rem;
+    border-start-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-top-5 {
+    border-start-start-radius: 0.25rem;
+    border-start-end-radius: 0.25rem;
+  }
+  :where(&) .rounded-top-6 {
+    border-start-start-radius: 0.3125rem;
+    border-start-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-top-7 {
+    border-start-start-radius: 0.375rem;
+    border-start-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-top-8 {
+    border-start-start-radius: 0.4375rem;
+    border-start-end-radius: 0.4375rem;
+  }
+  :where(&) .rounded-top-9 {
+    border-start-start-radius: 0.5rem;
+    border-start-end-radius: 0.5rem;
+  }
+  :where(&) .rounded-end-1 {
+    border-start-end-radius: 0.0625rem;
+    border-end-end-radius: 0.0625rem;
+  }
+  :where(&) .rounded-end-2 {
+    border-start-end-radius: 0.09375rem;
+    border-end-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-end-3 {
+    border-start-end-radius: 0.125rem;
+    border-end-end-radius: 0.125rem;
+  }
+  :where(&) .rounded-end-4 {
+    border-start-end-radius: 0.1875rem;
+    border-end-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-end-5 {
+    border-start-end-radius: 0.25rem;
+    border-end-end-radius: 0.25rem;
+  }
+  :where(&) .rounded-end-6 {
+    border-start-end-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-end-7 {
+    border-start-end-radius: 0.375rem;
+    border-end-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-end-8 {
+    border-start-end-radius: 0.4375rem;
+    border-end-end-radius: 0.4375rem;
+  }
+  :where(&) .rounded-end-9 {
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+  }
+  :where(&) .rounded-bottom-1 {
+    border-end-start-radius: 0.0625rem;
+    border-end-end-radius: 0.0625rem;
+  }
+  :where(&) .rounded-bottom-2 {
+    border-end-start-radius: 0.09375rem;
+    border-end-end-radius: 0.09375rem;
+  }
+  :where(&) .rounded-bottom-3 {
+    border-end-start-radius: 0.125rem;
+    border-end-end-radius: 0.125rem;
+  }
+  :where(&) .rounded-bottom-4 {
+    border-end-start-radius: 0.1875rem;
+    border-end-end-radius: 0.1875rem;
+  }
+  :where(&) .rounded-bottom-5 {
+    border-end-start-radius: 0.25rem;
+    border-end-end-radius: 0.25rem;
+  }
+  :where(&) .rounded-bottom-6 {
+    border-end-start-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-bottom-7 {
+    border-end-start-radius: 0.375rem;
+    border-end-end-radius: 0.375rem;
+  }
+  :where(&) .rounded-bottom-8 {
+    border-end-start-radius: 0.4375rem;
+    border-end-end-radius: 0.4375rem;
+  }
+  :where(&) .rounded-bottom-9 {
+    border-end-start-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+  }
+  :where(&) .rounded-start-1 {
+    border-start-start-radius: 0.0625rem;
+    border-end-start-radius: 0.0625rem;
+  }
+  :where(&) .rounded-start-2 {
+    border-start-start-radius: 0.09375rem;
+    border-end-start-radius: 0.09375rem;
+  }
+  :where(&) .rounded-start-3 {
+    border-start-start-radius: 0.125rem;
+    border-end-start-radius: 0.125rem;
+  }
+  :where(&) .rounded-start-4 {
+    border-start-start-radius: 0.1875rem;
+    border-end-start-radius: 0.1875rem;
+  }
+  :where(&) .rounded-start-5 {
+    border-start-start-radius: 0.25rem;
+    border-end-start-radius: 0.25rem;
+  }
+  :where(&) .rounded-start-6 {
+    border-start-start-radius: 0.3125rem;
+    border-end-start-radius: 0.3125rem;
+  }
+  :where(&) .rounded-start-7 {
+    border-start-start-radius: 0.375rem;
+    border-end-start-radius: 0.375rem;
+  }
+  :where(&) .rounded-start-8 {
+    border-start-start-radius: 0.4375rem;
+    border-end-start-radius: 0.4375rem;
+  }
+  :where(&) .rounded-start-9 {
+    border-start-start-radius: 0.5rem;
+    border-end-start-radius: 0.5rem;
+  }
+}
+
+@layer custom {
+  :where(&) .btn-solid {
+    border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-btn-bg));
+  }
+  :where(&) .blockquote-footer {
+    color: var(--bs-gray-600);
+  }
+  :where(&) table {
+    font-size: var(--bs-font-size-sm);
+  }
+  :where(&) label,
+  :where(&) .form-label,
+  :where(&) .form-text {
+    font-size: var(--bs-font-size-sm);
+  }
+  :where(&) .nav-pills .nav-link.active {
+    border: 1px solid color-mix(in srgb, var(--bs-black) 10%, var(--bs-nav-pills-link-active-bg));
+  }
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+    font-size: var(--bs-font-size-sm);
+    text-transform: uppercase;
+    border: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+  }
+  :where(&) .pagination .page-link {
+    margin-right: 0.1em;
+    margin-left: 0.1em;
+  }
+  :where(&) .pagination .page-link:hover,
+  :where(&) .pagination .page-link:focus {
+    text-decoration: none;
+  }
+  :where(&) .alert {
+    font-size: var(--bs-font-size-sm);
+  }
+  :where(&) .alert .alert-link {
+    font-weight: var(--bs-font-weight-normal);
+    text-decoration: underline;
+  }
+  :where(&) .list-group {
+    font-size: var(--bs-font-size-sm);
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}
