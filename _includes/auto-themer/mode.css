@@ -11,7 +11,9 @@
       {%- comment -%} Bootswatch v6 skins keep Bootswatch's control colors in their stock mode. {%- endcomment -%}
       {%- assign bootswatch_v6 = 'skins/cerulean.css,skins/darkly.css,skins/flatly.css,skins/journal.css,skins/litera.css,skins/lux.css,skins/pulse.css,skins/united.css,skins/cyborg.css,skins/slate.css,skins/solar.css' | split: ',' -%}
       {%- assign stock_controls = false -%}
+      {%- assign bootswatch_skin = false -%}
       {%- if bootswatch_v6 contains include.skin -%}
+        {%- assign bootswatch_skin = true -%}
         {%- unless include.variant_scheme -%}{%- assign stock_controls = true -%}{%- endunless -%}
       {%- endif -%}
       {% unless stock_controls %}
@@ -19,7 +21,7 @@
       {% endunless %}
       {% include {{ include.skin }} variant_scheme=include.variant_scheme vars=include.vars %}
       {%- if include.variant_scheme -%}
-        {% include skins/adapt-scheme.css scheme=include.variant_scheme %}
+        {% include skins/adapt-scheme.css scheme=include.variant_scheme keep_headings=bootswatch_skin %}
       {%- endif -%}
     {% endif -%}
   {%- when 'base' -%}
