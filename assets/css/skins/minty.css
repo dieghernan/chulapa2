@@ -274,6 +274,12 @@ color-scheme: light;
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
 }
 
+/* The floating navigation button and its links' hover sweep take the text
+   color: the white brand reads 2.08:1 on the mint navbar. */
+& :where(.chulapa-navbar-fab) {
+  --chulapa-fab-color: var(--bs-fg-body);
+}
+
 & :where(.chulapa-series-progress) {
   --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
 }
@@ -940,6 +946,12 @@ color-scheme: light;
 & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
   --bs-focus-ring-color: var(--bs-fg-body);
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+/* The floating navigation button and its links' hover sweep take the text
+   color: the white brand reads 2.08:1 on the mint navbar. */
+& :where(.chulapa-navbar-fab) {
+  --chulapa-fab-color: var(--bs-fg-body);
 }
 
 & :where(.chulapa-series-progress) {

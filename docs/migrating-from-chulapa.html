@@ -140,12 +140,12 @@
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
                 </li>
-                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                <li class="nav-item position-relative" id="site-color-mode-control" data-color-mode-control hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
                           aria-label="Color mode"
                           data-state-label="Color mode: %mode%">
-                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
                   <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
@@ -405,7 +405,11 @@ A color mode that a visitor chose on the <span class="chulapa">chulapa</span> si
   <li>The <code class="language-plaintext highlighter-rouge">maincss</code> id on the theme’s stylesheet link, for scripts that swap
 it. See <a href="custom-css-and-html#swap-the-stylesheet-with-a-script">Swap the stylesheet with a script</a>.</li>
   <li>Google Fonts, <code class="language-plaintext highlighter-rouge">navbar</code> and <code class="language-plaintext highlighter-rouge">footer</code>. When the expanded navbar runs out of
-room, its last menu items now move into a “More” menu instead of wrapping.</li>
+room, its last menu items now move into a “More” menu instead of wrapping.
+<code class="language-plaintext highlighter-rouge">navbar.style: fab</code> and <code class="language-plaintext highlighter-rouge">dual</code> keep <span class="chulapa">chulapa</span>’s floating button and its
+animation. Its menu now also holds the color mode control and a search link
+that opens the search dialog. In <code class="language-plaintext highlighter-rouge">dual</code>, <code class="language-plaintext highlighter-rouge">navbar.expand: always</code> keeps the
+top navbar at every width and <code class="language-plaintext highlighter-rouge">never</code> the floating button.</li>
   <li>The <code class="language-plaintext highlighter-rouge">default</code>, <code class="language-plaintext highlighter-rouge">landingpage</code> and <code class="language-plaintext highlighter-rouge">minimal</code> layouts, and
 <code class="language-plaintext highlighter-rouge">header_in_content: true</code> for custom layouts that render their own header.
 As in <span class="chulapa">chulapa</span>, <code class="language-plaintext highlighter-rouge">landingpage</code> paints the page in the hero’s colors. Its

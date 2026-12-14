@@ -703,6 +703,26 @@ Set the width where they show in the bar with `navbar.expand`: `sm`, `md`
 (default), `lg`, `xl`, `always` or `never`. When the bar runs out of room,
 its last links move into a **More** menu.
 
+## Use a floating menu button
+
+Replace the top navbar with a round button that opens the navigation over
+the page:
+
+```yaml
+navbar:
+  style: fab
+```
+
+- `fab` shows the button at every width: at the bottom end of the screen on
+  phones and tablets, and at the top end on wider screens.
+- `dual` keeps the top navbar from `navbar.expand` up and shows the button
+  below that width.
+- The menu holds the brand, the links, the search and the color mode
+  control. Without JavaScript, the links show in a plain bar instead.
+
+If you also turn on the Disfora comments button, move it to the other
+corner with `comments.disfora.floating_button_position: bottom-left`.
+
 ## Change the brand
 
 The brand on the left shows `title` and links to the home page. Replace it
@@ -1458,6 +1478,10 @@ These settings and front matter keys behave as in chulapa:
   it. See [Swap the stylesheet with a script](custom-css-and-html#swap-the-stylesheet-with-a-script).
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
+  `navbar.style: fab` and `dual` keep chulapa's floating button and its
+  animation. Its menu now also holds the color mode control and a search link
+  that opens the search dialog. In `dual`, `navbar.expand: always` keeps the
+  top navbar at every width and `never` the floating button.
 - The `default`, `landingpage` and `minimal` layouts, and
   `header_in_content: true` for custom layouts that render their own header.
   As in chulapa, `landingpage` paints the page in the hero's colors. Its
@@ -2244,6 +2268,7 @@ noindex`, stays out of the local index. To add a search box to a page, see
 | `navbar.brand.title` | `title`, escaped | Brand text in the navbar, the mobile drawer and the breadcrumb's first link. Accepts inline HTML. |
 | `navbar.brand.img` | | Logo shown before the brand text, at 30 × 30 pixels. Also the feeds' icon. |
 | `navbar.brand.url` | `/` | Brand link. |
+| `navbar.style` | `classic` | `classic`: the top navbar. `fab`: a floating button that opens the navigation at every width. `dual`: the top navbar from `navbar.expand` up and the floating button below. |
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
 | `navbar.nav` | | Menu items, each with `title` and `url`, or `title` and a `child` list of `title` and `url` for a submenu. |
 

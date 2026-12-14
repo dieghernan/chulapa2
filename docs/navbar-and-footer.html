@@ -140,12 +140,12 @@
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
                 </li>
-                <li class="nav-item position-relative" id="site-color-mode-control" hidden>
+                <li class="nav-item position-relative" id="site-color-mode-control" data-color-mode-control hidden>
                   <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
                           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
                           aria-label="Color mode"
                           data-state-label="Color mode: %mode%">
-                    <span class="bi bi-sun-fill" id="site-color-mode-icon" aria-hidden="true"></span>
+                    <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
                     <span class="bi bi-chevron-expand" aria-hidden="true"></span>
                   </button>
                   <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
@@ -306,6 +306,27 @@ Set the width where they show in the bar with <code class="language-plaintext hi
 (default), <code class="language-plaintext highlighter-rouge">lg</code>, <code class="language-plaintext highlighter-rouge">xl</code>, <code class="language-plaintext highlighter-rouge">always</code> or <code class="language-plaintext highlighter-rouge">never</code>. When the bar runs out of room,
 its last links move into a <strong>More</strong> menu.</p>
 
+<h2 id="use-a-floating-menu-button" aria-label="Use a floating menu button">Use a floating menu button<a href="#use-a-floating-menu-button" class="chulapa-heading-anchor" title="Permalink to Use a floating menu button"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Use a floating menu button</span></a></h2>
+
+<p>Replace the top navbar with a round button that opens the navigation over
+the page:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">navbar</span><span class="pi">:</span>
+  <span class="na">style</span><span class="pi">:</span> <span class="s">fab</span>
+</code></pre></div></div>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">fab</code> shows the button at every width: at the bottom end of the screen on
+phones and tablets, and at the top end on wider screens.</li>
+  <li><code class="language-plaintext highlighter-rouge">dual</code> keeps the top navbar from <code class="language-plaintext highlighter-rouge">navbar.expand</code> up and shows the button
+below that width.</li>
+  <li>The menu holds the brand, the links, the search and the color mode
+control. Without JavaScript, the links show in a plain bar instead.</li>
+</ul>
+
+<p>If you also turn on the Disfora comments button, move it to the other
+corner with <code class="language-plaintext highlighter-rouge">comments.disfora.floating_button_position: bottom-left</code>.</p>
+
 <h2 id="change-the-brand" aria-label="Change the brand">Change the brand<a href="#change-the-brand" class="chulapa-heading-anchor" title="Permalink to Change the brand"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Change the brand</span></a></h2>
 
 <p>The brand on the left shows <code class="language-plaintext highlighter-rouge">title</code> and links to the home page. Replace it
@@ -383,7 +404,7 @@ footer key.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-menu-links" class="nav-link">Add menu links</a></li><li class="nav-item d-block"><a href="#change-the-brand" class="nav-link">Change the brand</a></li><li class="nav-item d-block"><a href="#add-footer-links" class="nav-link">Add footer links</a></li><li class="nav-item d-block"><a href="#change-the-copyright-line" class="nav-link">Change the copyright line</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-menu-links" class="nav-link">Add menu links</a></li><li class="nav-item d-block"><a href="#use-a-floating-menu-button" class="nav-link">Use a floating menu button</a></li><li class="nav-item d-block"><a href="#change-the-brand" class="nav-link">Change the brand</a></li><li class="nav-item d-block"><a href="#add-footer-links" class="nav-link">Add footer links</a></li><li class="nav-item d-block"><a href="#change-the-copyright-line" class="nav-link">Change the copyright line</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
                 </nav>
               </div>
             </dialog>
