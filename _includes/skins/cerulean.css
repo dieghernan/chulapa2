@@ -73,6 +73,27 @@ color-scheme: light;
 }
 {% endunless %}
 
+/* On white, Cerulean's link, primary foreground and heading colors fall
+   below 4.5:1 for small text. The template's own compositions take its cyan
+   one step darker, except on the landing page's own surface. Bootswatch's
+   tokens stay as they are everywhere else. */
+& :where(.chulapa-breadcrumb, .chulapa-author, .chulapa-share-links,
+  .chulapa-citation, .chulapa-archive-years, .chulapa-archive,
+  .chulapa-simplelist, .chulapa-indexcard, .chulapa-cloud-entry,
+  .chulapa-recommendations, .chulapa-series-index, #chulapa-toc,
+  #markdown-toc, .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+  --bs-primary-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+  --bs-link-color: var(--bs-primary-fg);
+  --bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, var(--bs-black));
+  --bs-heading-color: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+}
+
+/* The tables of contents draw their focus ring in the same cyan. */
+& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-focus-ring-color: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.

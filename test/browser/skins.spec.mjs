@@ -304,9 +304,7 @@ for (const [skin] of audited) {
     await page.setViewportSize({ width: 1280, height: 900 });
     const index = page.getByRole("navigation", { name: "Side table of contents" });
     await expect(index).toBeVisible();
-    const titleException = recordedExceptions(skin)["normal/sidetoc-title/text"];
-    expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`)
-      .toBeGreaterThanOrEqual(titleException === undefined ? 4.5 : titleException - 0.005);
+    expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`).toBeGreaterThanOrEqual(4.5);
     for (const name of ["The market", "The tables"]) {
       expect((await readContrast(index.getByRole("link", { name, exact: true }))).text, `${skin} column ${name}`).toBeGreaterThanOrEqual(4.5);
     }

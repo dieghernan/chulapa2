@@ -210,8 +210,13 @@ The navbar takes Bootswatch's dark navbar on the primary, and Cerulean
 keeps its navbar gradient. The footer, hero and other `.chulapa-*`
 compositions are chulapa2's own. Bootswatch does not style them, so they
 keep the template's behavior: the navbar surface with foregrounds derived
-from it. Darkly is Flatly's dark pair, and chulapa2 generates the alternate
-mode of Cerulean and Journal with its skin adapter. The
+from it. Cerulean's link, primary foreground and heading colors read
+below 4.5:1 on white, so its skin gives the template's link and title
+compositions, such as the breadcrumb, author card, archive, index cards,
+recommendations and tables of contents, the cyan one step darker. The
+Bootstrap components inside them keep the stock reading. Darkly is
+Flatly's dark pair, and chulapa2 generates the alternate mode of Cerulean
+and Journal with its skin adapter. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
