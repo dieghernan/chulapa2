@@ -7,12 +7,8 @@ color-scheme: light;
 --bs-primary-base: #D80E70;
 --bs-secondary-base: #dddddd;
 --bs-success-base: #4EF037;
---bs-danger-base: #fa4a5c;
+--bs-danger-base: #FA4659;
 --bs-info-base: #00BBF0;
 --bs-warning-base: #f4f133;
 
 {% include skins/tophat.css labels='white,black,black,black,black,black,var(--tophat-inverse-label)' %}
-
-{% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='info:#ffffff,danger:#ffffff' outlines='secondary:#6e6e6e,success:#2b841e,info:#007a9c,warning:#7a781a,danger:#c83b4a' vars=include.vars variant_scheme=include.variant_scheme %}
-{% endunless %}

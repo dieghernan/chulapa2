@@ -1,4 +1,8 @@
-/*! Universal, adapted from Bootstrapious as in Chulapa. */
+/*!
+ * Universal: the violet style of hugo-universal-theme, a port of
+ * Bootstrapious Universal, as adapted in Chulapa.
+{% include skins/universal-license.txt %}
+*/
 color-scheme: light;
 --bs-fg-body: #212529;
 --bs-body-font-family: Roboto, system-ui, sans-serif;
@@ -21,11 +25,11 @@ color-scheme: light;
 
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,black,black' %}
 
-/* Chulapa's white navbar used 50% gray links, below 4.5:1. They take the
-   lightest readable gray, with the original hover and a readable active
-   purple. */
+/* The Hugo theme's navbar links are #555555. Its hover adds a #cab3dd
+   background, 3.91:1 with the link text, so the links darken instead. The
+   active link takes the readable purple of the outline buttons. */
 --chulapa-skin-nav-bg: #fff;
---chulapa-skin-nav-fg: #767676;
+--chulapa-skin-nav-fg: #555555;
 --chulapa-skin-nav-hover: #404040;
 --chulapa-skin-nav-active: #8962aa;
 --chulapa-skin-nav-brand: #000;
@@ -66,5 +70,6 @@ color-scheme: light;
 }
 
 {% unless include.variant_scheme %}
+{% comment %} The white Primary label is the Hugo theme's; Bootstrap 4 color-yiq() also derives it with Secondary, Info and Danger. Outline colors come from Chulapa's Universal adaptation. {% endcomment %}
 {% include skins/tophat-buttons.css labels='primary:#ffffff,secondary:#ffffff,info:#ffffff,danger:#ffffff' outlines='primary:#8962aa,success:#627c0c,info:#117a8a,warning:#8c6a04' vars=include.vars variant_scheme=include.variant_scheme %}
 {% endunless %}

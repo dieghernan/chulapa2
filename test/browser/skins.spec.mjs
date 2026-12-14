@@ -367,7 +367,7 @@ test("keeps Chulapa's navbar typography in the skins that customize it", async (
   }
 });
 
-test("preserves TopHat's explicit button geometry and Chulapa fill overrides", async ({ page }) => {
+test("preserves TopHat's explicit button geometry and Hollar's original primary button", async ({ page }) => {
   const button = page.locator('[data-contrast="solid-primary"]');
   await page.goto("test/skins/electro/");
   await expect(button).toHaveCSS("border-top-left-radius", "20.8px");
@@ -378,8 +378,8 @@ test("preserves TopHat's explicit button geometry and Chulapa fill overrides", a
 
   await page.goto("test/skins/graymor/");
   await expect(button).toHaveCSS("border-top-left-radius", "0px");
-  await page.goto("test/skins/hootstrap/");
-  await expect(button).toHaveCSS("background-color", "rgb(81, 126, 119)");
+  await page.goto("test/skins/hollar/");
+  await expect(button).toHaveCSS("background-color", "rgb(82, 129, 101)");
   await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 

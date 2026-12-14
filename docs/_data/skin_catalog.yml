@@ -328,14 +328,14 @@ journal:
   url: https://bootswatch.com/journal/
   date: '2015-03-05'
   image: "/assets/img/skins/journal.webp"
-hootstrap:
-  name: hootstrap
-  title: Hootstrap
-  subtitle: It’s a hootin, hollarin ho-down y’all!
-  author: Themes.guide
-  url: https://bootstrap.themes.guide/hootstrap/
+hollar:
+  name: hollar
+  title: Hollar
+  subtitle: Nature-inspired colors and large type
+  author: Tophat Themes
+  url: https://themesguide.github.io/top-hat/dist/hollar/
   date: '2015-03-04'
-  image: "/assets/img/skins/hootstrap.webp"
+  image: "/assets/img/skins/hollar.webp"
 deeply:
   name: deeply
   title: Deeply

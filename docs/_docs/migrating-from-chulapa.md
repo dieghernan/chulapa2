@@ -315,14 +315,17 @@ corner radii, with these changes:
   as the outline labels in United and Universal, the navbar text in
   Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
   text in Minty and Solar.
+- TopHat outline buttons use Bootstrap 6's role foreground and border
+  colors, so the text and border can differ from the original palette.
 - Lux uses its light 300 body weight: <span class="chulapa">chulapa</span>'s build asked for 200 but
   loaded only 400 and 600.
 - Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
   Solar and Cyborg their solid table rows and alerts. Materia keeps its
   elevated navbar and raised buttons, without Material's underlined inputs
   and ripples.
-- TopHat skins keep <span class="chulapa">chulapa</span>'s palette overrides and fonts. `hootstrap`
-  maps to TopHat's Hollar.
+- TopHat skins use the original TopHat palettes and typography. This
+  restores Minco's Nunito body font. Existing `hootstrap` settings select `hollar` with
+  TopHat's original green (`#528165`).
 - `deeply` follows the original TopHat theme instead of
   <span class="chulapa">chulapa</span>'s adaptation: TopHat's danger and info colors, a
   `#111111` navbar, transparent pagination, and Bootstrap's own alerts, table

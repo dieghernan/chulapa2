@@ -2,11 +2,15 @@
 {%- assign resolved_scheme = nil -%}
 {%- assign resolved_skin_variant = nil -%}
 {%- assign resolved_skin_fonts = nil -%}
+{%- assign requested_skin = include.name -%}
+{%- if requested_skin == 'hootstrap' -%}
+  {%- assign requested_skin = 'hollar' -%}
+{%- endif -%}
 {%- capture skin_catalog -%}{%- include skins/catalog.html -%}{%- endcapture -%}
 {%- assign skin_records = skin_catalog | newline_to_br | split: '<br />' -%}
 {%- for record in skin_records -%}
   {%- assign fields = record | strip | split: '|' -%}
-  {%- if fields[0] == include.name and fields[0] != nil -%}
+  {%- if fields[0] == requested_skin and fields[0] != nil -%}
     {%- assign resolved_skin = fields[0] | prepend: 'skins/' | append: '.css' -%}
     {%- assign resolved_scheme = fields[1] -%}
     {%- assign resolved_skin_variant = fields[2] -%}

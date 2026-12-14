@@ -1,5 +1,5 @@
 ---
-# The hootstrap skin over the site stylesheet, for its catalog page.
+# Keep the original preview stylesheet URL working as an alias for Hollar.
 layout: null
 ---
-{% include catalog/skin.css skin="hootstrap" %}
+{% include catalog/skin.css skin="hollar" %}
