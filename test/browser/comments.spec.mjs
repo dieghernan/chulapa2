@@ -103,6 +103,34 @@ test("maps the skin tokens to Disfora's public variables in both color modes", a
   const { widget } = await readDisforaHost(page);
   expect(widget[0]).not.toBe("rgb(1, 2, 3)");
 
+  // Code blocks take a shade of the page with code in the body text, and the
+  // main buttons keep the emphasized accent through the widget's own fill.
+  for (const mode of ["light", "dark"]) {
+    await page.evaluate(theme => document.documentElement.setAttribute("data-bs-theme", theme), mode);
+    const fills = await page.evaluate(() => {
+      const host = document.querySelector("[data-disfora-shadow-host]");
+      const read = (background, color) => {
+        const probe = document.createElement("span");
+        probe.style.cssText = `background-color: ${background}; color: ${color}`;
+        host.append(probe);
+        const style = getComputedStyle(probe);
+        const value = [style.backgroundColor, style.color];
+        probe.remove();
+        return value;
+      };
+      return {
+        code: read("var(--dfs-fill)", "var(--dfs-fill-content)"),
+        shade: read("color-mix(in oklch, var(--bs-fg-body) 10%, var(--bs-bg-body))", "var(--bs-fg-body)"),
+        button: read("var(--df-color-fill)", "var(--df-color-fill-content)"),
+        layerButton: read("var(--dfa-color-fill)", "var(--dfa-color-fill-content)"),
+        accent: read("var(--bs-accent-fg-emphasis)", "var(--bs-bg-body)"),
+      };
+    });
+    expect(fills.code, mode).toEqual(fills.shade);
+    expect(fills.button, mode).toEqual(fills.accent);
+    expect(fills.layerButton, mode).toEqual(fills.accent);
+  }
+
   await page.goto("test/comments/disfora-options/enabled/");
   const dashboard = await readDisforaHost(page);
   expect(dashboard.widget.slice(0, 3)).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)", "3px"]);

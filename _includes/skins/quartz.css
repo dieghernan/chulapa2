@@ -113,7 +113,8 @@ color-scheme: dark;
    - the footer takes its text straight from the navbar pink, and the
      series bar fills in a lighter pink on Quartz's own progress track;
    - the Disfora comments widget takes the darker purple for its raised
-     surfaces and white for its accent and links.
+     surfaces and code blocks, and white for its accent, links and main
+     buttons.
    Bootswatch's tokens stay as they are everywhere else. */
 --chulapa-footer-blend: 0;
 
@@ -132,9 +133,12 @@ color-scheme: dark;
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
 }
 
-/* Disfora's accent also colors its links: white, as Quartz's links. */
+/* Disfora's accent also colors its links: white, as Quartz's links. Its
+   main buttons take white too, and its code blocks the darker purple. */
 & [data-disfora-shadow-host] {
   --bs-primary-fg-emphasis: var(--bs-fg-body);
+  --bs-accent-fg-emphasis: var(--bs-fg-body);
+  --dfs-fill: var(--bs-purple-600);
 }
 
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
