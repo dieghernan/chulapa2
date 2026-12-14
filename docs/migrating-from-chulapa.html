@@ -685,21 +685,19 @@ styles or custom CSS.</p>
 corner radii, with these changes:</p>
 
 <ul>
-  <li>Bootswatch skins adapt Bootswatch 5.3.8, whose palettes match the 4.6.2
-build that <span class="chulapa">chulapa</span> bundled. They take Bootswatch 5’s 16px body text, or
-17.6px in Litera.</li>
-  <li>Colors below 4.5:1 for text take a readable color of the same hue, such
-as the outline labels in United and Universal, the navbar text in
-Cerulean, Journal, Litera, Minty, Yeti, Materia and United, and the body
-text in Minty and Solar.</li>
+  <li>Bootswatch skins follow Bootswatch 6, the theme’s Bootstrap 6 port.
+Their colors, fonts and component styles can differ from the Bootstrap
+4.6 build that <span class="chulapa">chulapa</span> bundled: Journal’s headings use Newsreader,
+for example, and Flatly’s hero takes the navbar color. They keep
+Bootswatch’s colors even where text reads below 4.5:1, such as the
+navbar links in Journal and Litera. The footer, hero, tables of contents
+and other theme components use readable colors.</li>
+  <li>Sketchy keeps its hand-drawn borders and its Neucha and Cabin Sketch
+typography. Two Bootswatch 6 skins are new: <code class="language-plaintext highlighter-rouge">quartz</code> and <code class="language-plaintext highlighter-rouge">vapor</code>.</li>
+  <li>Universal’s links and outline button labels take a readable color of the
+same hue.</li>
   <li>TopHat outline buttons use Bootstrap 6’s role foreground and border
 colors, so the text and border can differ from the original palette.</li>
-  <li>Lux uses its light 300 body weight: <span class="chulapa">chulapa</span>’s build asked for 200 but
-loaded only 400 and 600.</li>
-  <li>Cerulean, Slate, Solar and Cyborg drop their button gradients, and Litera,
-Solar and Cyborg their solid table rows and alerts. Materia keeps its
-elevated navbar and raised buttons, without Material’s underlined inputs
-and ripples.</li>
   <li>TopHat skins use the original TopHat palettes and typography. This
 restores Minco’s Nunito body font. Existing <code class="language-plaintext highlighter-rouge">hootstrap</code> settings select <code class="language-plaintext highlighter-rouge">hollar</code> with
 TopHat’s original green (<code class="language-plaintext highlighter-rouge">#528165</code>).</li>
@@ -707,7 +705,6 @@ TopHat’s original green (<code class="language-plaintext highlighter-rouge">#5
 <span class="chulapa">chulapa</span>’s adaptation: TopHat’s danger and info colors, a
 <code class="language-plaintext highlighter-rouge">#111111</code> navbar, transparent pagination, and Bootstrap’s own alerts, table
 rows, cards, breadcrumbs and code blocks.</li>
-  <li>Sketchy is not bundled.</li>
   <li>A skin without a dark counterpart gets a generated one with
 <code class="language-plaintext highlighter-rouge">use-dual-mode</code>.</li>
   <li>JavaScript sets <code class="language-plaintext highlighter-rouge">theme-color</code> to the rendered navbar background in each

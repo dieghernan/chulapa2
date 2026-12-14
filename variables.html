@@ -91,7 +91,7 @@
       (() => {
         const requestedSkin = new URLSearchParams(location.search).get("skin");
         const skin = requestedSkin === "hootstrap" ? "hollar" : requestedSkin;
-        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply"];
+        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply","sketchy","quartz","vapor"];
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
@@ -333,7 +333,9 @@ The links below the selector carry your skin choice to the other previews.</p>
         <option value="pear" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css">pear</option>
         <option value="preptor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css">preptor</option>
         <option value="pulse" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css">pulse</option>
+        <option value="quartz" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css">quartz</option>
         <option value="skeeblu" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css">skeeblu</option>
+        <option value="sketchy" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css">sketchy</option>
         <option value="slate" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css">slate</option>
         <option value="solar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css">solar</option>
         <option value="sunset" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css">sunset</option>
@@ -343,6 +345,7 @@ The links below the selector carry your skin choice to the other previews.</p>
         <option value="twitter-lights-out" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css">twitter-lights-out</option>
         <option value="united" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css">united</option>
         <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css">universal</option>
+        <option value="vapor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css">vapor</option>
         <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css">wandoo</option>
         <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css">yeti</option>
       </select>
