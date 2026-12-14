@@ -93,6 +93,12 @@ color-scheme: light;
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
 }
 
+/* The floating navigation button draws its icon and border in the text
+   color: the white brand reads 2.08:1 on the mint navbar. */
+& :where(.chulapa-fab-toggle) {
+  --chulapa-fab-color: var(--bs-fg-body);
+}
+
 & :where(.chulapa-series-progress) {
   --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
 }

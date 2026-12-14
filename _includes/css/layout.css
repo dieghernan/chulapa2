@@ -72,6 +72,278 @@
 }
 
 /* ==========================================================================
+   Floating navigation button (navbar.style: fab and dual)
+   ========================================================================== */
+
+/* As in chulapa: a round button in the navbar's colors, at the bottom end
+   below lg and at the top end from lg. Its menu covers the page with the
+   navbar surface, grown as a circle from the button, and the links slide in
+   with a bounce. The nav takes no room of its own. */
+.chulapa-navbar-fab {
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-min-height: 0;
+  --chulapa-fab-size: 3.5rem;
+  --chulapa-fab-inset-x: var(--bs-spacer-7);
+  --chulapa-fab-inset-y: var(--bs-spacer-12);
+  --chulapa-fab-center-x: calc(100% - var(--chulapa-fab-inset-x) - var(--chulapa-fab-size) / 2);
+  --chulapa-fab-center-y: calc(100% - var(--chulapa-fab-inset-y) - var(--chulapa-fab-size) / 2);
+  --chulapa-fab-slide-from: -100vw;
+  min-height: 0;
+  padding: 0;
+}
+
+.chulapa-navbar-fab:dir(rtl) {
+  --chulapa-fab-center-x: calc(var(--chulapa-fab-inset-x) + var(--chulapa-fab-size) / 2);
+  --chulapa-fab-slide-from: 100vw;
+}
+
+@media (width >= 1024px) {
+  .chulapa-navbar-fab {
+    --chulapa-fab-inset-y: var(--bs-spacer-7);
+    --chulapa-fab-center-y: calc(var(--chulapa-fab-inset-y) + var(--chulapa-fab-size) / 2);
+  }
+}
+
+/* From lg the button sits at the top end, over the column of the side table
+   of contents, which keeps clear of it while it sticks. In dual, the button
+   shows only below navbar.expand. */
+@media (width >= 1024px) {
+  :root:has(.chulapa-navbar-fab:not(.sm\:d-none, .md\:d-none, .lg\:d-none)) {
+    --chulapa-fab-clearance: calc(var(--bs-spacer-7) + 3.5rem);
+  }
+}
+
+@media (width >= 1280px) {
+  :root:has(.chulapa-navbar-fab.xl\:d-none) {
+    --chulapa-fab-clearance: 0px;
+  }
+}
+
+/* The dialog needs JavaScript; noscript shows the links instead. */
+@media (scripting: none), print {
+  .chulapa-navbar-fab {
+    display: none;
+  }
+}
+
+/* The page button and the dialog's own close button share the place. They
+   draw the icon and border in the brand color, which reads at 3:1 on the
+   navbar surface where the link color of some skins does not. The border
+   keeps the button apart from pages of the navbar's own color. The colors
+   are set on the button itself, so skins that restyle buttons keep them. */
+.chulapa-navbar .chulapa-fab-toggle {
+  --_fab-color: var(--chulapa-fab-color, var(--bs-navbar-brand-color));
+  position: fixed;
+  inset-block: auto var(--chulapa-fab-inset-y);
+  inset-inline: auto var(--chulapa-fab-inset-x);
+  z-index: var(--bs-z-fixed);
+  inline-size: var(--chulapa-fab-size);
+  color: var(--_fab-color);
+  background-color: var(--bs-bg-1);
+  /* Skins without borders, such as Lux and Vapor, still draw this one. */
+  border: max(var(--bs-border-width), 1px) solid currentColor;
+  border-radius: 50%;
+  box-shadow: var(--bs-box-shadow);
+}
+
+.chulapa-navbar .chulapa-fab-toggle:is(:hover, :active) {
+  color: var(--_fab-color);
+  background-color: color-mix(in oklch, var(--_fab-color) 12%, var(--bs-bg-1));
+  border-color: currentColor;
+}
+
+@media (width >= 1024px) {
+  .chulapa-navbar .chulapa-fab-toggle {
+    inset-block: var(--chulapa-fab-inset-y) auto;
+  }
+}
+
+/* On the page, the ring takes the page text color; on the menu, the navbar
+   text color. */
+.chulapa-navbar .chulapa-fab-toggle:focus-visible {
+  outline-color: var(--bs-fg-body);
+  outline-offset: 2px;
+}
+
+.chulapa-fab-menu .chulapa-fab-toggle:focus-visible {
+  outline-color: currentColor;
+}
+
+/* Chulapa's hamburger, three bars that cross into an X in the open menu. */
+.chulapa-fab-icon,
+.chulapa-fab-icon::before,
+.chulapa-fab-icon::after {
+  display: block;
+  inline-size: 1.5rem;
+  block-size: 2px;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+
+.chulapa-fab-icon {
+  position: relative;
+}
+
+.chulapa-fab-icon::before,
+.chulapa-fab-icon::after {
+  position: absolute;
+  inset-inline-start: 0;
+  content: "";
+}
+
+.chulapa-fab-icon::before {
+  translate: 0 -0.45rem;
+}
+
+.chulapa-fab-icon::after {
+  translate: 0 0.45rem;
+}
+
+.chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon {
+  background-color: transparent;
+}
+
+.chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon::before {
+  translate: 0;
+  rotate: 135deg;
+}
+
+.chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon::after {
+  translate: 0;
+  rotate: -135deg;
+}
+
+.chulapa-fab-menu {
+  --bs-dialog-bg: var(--bs-bg-1);
+  --bs-dialog-color: var(--bs-navbar-color);
+  --bs-dialog-box-shadow: none;
+  --bs-dialog-transition-property: clip-path, visibility;
+  --bs-dialog-transition-duration: 0.8s;
+  --bs-dialog-transition-timing: cubic-bezier(0.86, 0, 0.07, 1);
+  overflow: hidden;
+  opacity: 1;
+  clip-path: circle(calc(var(--chulapa-fab-size) / 2) at var(--chulapa-fab-center-x) var(--chulapa-fab-center-y));
+}
+
+.chulapa-fab-menu[open]:not(.hiding) {
+  overflow: hidden;
+  clip-path: circle(150% at var(--chulapa-fab-center-x) var(--chulapa-fab-center-y));
+}
+
+.chulapa-fab-menu .dialog-body {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--chulapa-fab-inset-y) + var(--chulapa-fab-size)) var(--bs-spacer-7);
+  overflow-y: auto;
+}
+
+.chulapa-fab-content {
+  margin: auto;
+  text-align: center;
+}
+
+.chulapa-fab-content:where(.chulapa-fab-menu:not([open]) *, .chulapa-fab-menu.hiding *) {
+  opacity: 0;
+  translate: var(--chulapa-fab-slide-from) 0;
+}
+
+.chulapa-fab-brand {
+  margin-block-end: var(--bs-spacer-5);
+  font-size: inherit;
+}
+
+.chulapa-fab-brand .navbar-brand {
+  margin-inline-end: 0;
+}
+
+.chulapa-fab-nav {
+  align-items: center;
+  font-size: var(--bs-font-size-lg);
+}
+
+/* Chulapa's links fill with a diagonal sweep of the hover color and shift
+   to the end. */
+.chulapa-fab-nav .nav-link {
+  background-image: linear-gradient(120deg, transparent 50%, var(--bs-navbar-hover-color) 50%);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-size: 280% 100%;
+  background-position: 0;
+}
+
+.chulapa-fab-nav .nav-link:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--bs-bg-1);
+  background-position: 100%;
+  translate: var(--bs-spacer-3) 0;
+}
+
+.chulapa-fab-nav .nav-link:focus-visible {
+  outline: var(--bs-focus-ring-width) solid var(--bs-navbar-hover-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chulapa-fab-content {
+    transition: translate 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.8s;
+  }
+
+  .chulapa-fab-icon,
+  .chulapa-fab-icon::before,
+  .chulapa-fab-icon::after {
+    transition: background-color 0.2s, translate 0.2s, rotate 0.2s;
+  }
+
+  .chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon {
+    animation: chulapa-fab-bar-middle 0.2s backwards;
+  }
+
+  .chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon::before {
+    animation: chulapa-fab-bar-start 0.2s backwards;
+  }
+
+  .chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-icon::after {
+    animation: chulapa-fab-bar-end 0.2s backwards;
+  }
+
+  .chulapa-fab-nav .nav-link {
+    transition: color 0.4s, background-position 0.4s, translate 0.4s;
+  }
+
+  /* As specific as the open state, which they start from. */
+  @starting-style {
+    .chulapa-fab-menu[open]:not(.hiding) {
+      clip-path: circle(calc(var(--chulapa-fab-size) / 2) at var(--chulapa-fab-center-x) var(--chulapa-fab-center-y));
+    }
+
+    .chulapa-fab-menu[open]:not(.hiding) .chulapa-fab-content {
+      opacity: 0;
+      translate: var(--chulapa-fab-slide-from) 0;
+    }
+  }
+}
+
+/* The menu opens on the hamburger; the transitions take it back on close. */
+@keyframes chulapa-fab-bar-middle {
+  from {
+    background-color: currentColor;
+  }
+}
+
+@keyframes chulapa-fab-bar-start {
+  from {
+    translate: 0 -0.45rem;
+    rotate: 0deg;
+  }
+}
+
+@keyframes chulapa-fab-bar-end {
+  from {
+    translate: 0 0.45rem;
+    rotate: 0deg;
+  }
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 
@@ -614,9 +886,9 @@ body {
 @media (width >= 1024px) {
   .chulapa-sidetoc {
     position: sticky;
-    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + var(--bs-spacer-5));
+    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + var(--chulapa-fab-clearance, 0px) + var(--bs-spacer-5));
     align-self: flex-start;
-    max-block-size: calc(100dvh - var(--chulapa-navbar-height, 4rem) - var(--bs-spacer-5) * 2);
+    max-block-size: calc(100dvh - var(--chulapa-navbar-height, 4rem) - var(--chulapa-fab-clearance, 0px) - var(--bs-spacer-5) * 2);
     padding-block: var(--bs-spacer-5);
     overflow-y: auto;
     font-size: var(--bs-font-size-sm);

@@ -30,6 +30,8 @@ const builds = [
   [["test/_font-awesome.yml"], "/test/font-awesome", ["--unpublished"]],
   [["test/_font-awesome.yml", "test/_font-awesome-kit.yml"], "/test/font-awesome-kit", ["--unpublished"]],
   [["test/_navbar-overflow.yml"], "/test/navbar-overflow", ["--unpublished"]],
+  [["test/_navbar-overflow.yml", "test/_search.yml", "test/_navbar-fab.yml"], "/test/navbar-fab", ["--unpublished"]],
+  [["test/_navbar-overflow.yml", "test/_search.yml", "test/_navbar-dual.yml"], "/test/navbar-dual", ["--unpublished"]],
   [["test/_archive.yml"], "/test/archive-notes", ["--unpublished"]],
   [["test/_primary.yml", "test/_dual.yml", "test/_search.yml"], "/test/search-fuse", ["--unpublished"]],
   [["test/_search.yml", "test/_minisearch.yml"], "/test/search-minisearch", ["--unpublished"]],

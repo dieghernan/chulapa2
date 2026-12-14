@@ -1,0 +1,5 @@
+# navbar.style: dual (issue #246): the top navbar from navbar.expand (md)
+# up, the floating button below it. Built at /test/navbar-dual with the long
+# menu of test/_navbar-overflow.yml, its colored navbar and the site search.
+navbar:
+  style: dual

@@ -111,6 +111,7 @@ noindex`, stays out of the local index. To add a search box to a page, see
 | `navbar.brand.title` | `title`, escaped | Brand text in the navbar, the mobile drawer and the breadcrumb's first link. Accepts inline HTML. |
 | `navbar.brand.img` | | Logo shown before the brand text, at 30 × 30 pixels. Also the feeds' icon. |
 | `navbar.brand.url` | `/` | Brand link. |
+| `navbar.style` | `classic` | `classic`: the top navbar. `fab`: a floating button that opens the navigation at every width. `dual`: the top navbar from `navbar.expand` up and the floating button below. |
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
 | `navbar.nav` | | Menu items, each with `title` and `url`, or `title` and a `child` list of `title` and `url` for a submenu. |
 

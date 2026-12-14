@@ -1,0 +1,18 @@
+{%- comment -%}
+  The search dialog, opened from the navbar's search icon or from the floating
+  button's menu. The search page itself has no dialog.
+{%- endcomment -%}
+{%- include snippets/search-options.html -%}
+{%- if search_provider != '' %}
+{%- unless page.layout == 'search' -%}
+<dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
+  <div class="dialog-header">
+    <h2 class="dialog-title fs-md" id="chulapa-search-title">{{ search_label | escape }}</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="{{ ui.search.close | default: ui_en.search.close | escape }}"></button>
+  </div>
+  <div class="dialog-body">
+{% include search/local.html mode='dialog' indent='    ' %}
+  </div>
+</dialog>
+{%- endunless %}
+{%- endif %}
