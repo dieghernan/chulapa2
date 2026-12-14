@@ -33,6 +33,28 @@ const offline = (page) => page.route(/(youtube-nocookie|spotify)\.com|tile\.open
 test.use({ reducedMotion: "reduce" });
 test.describe.configure({ mode: "parallel" });
 
+// Skins that filled Markdown table heads in Chulapa keep those colors; the
+// others take the theme's soft head. Generated dark variants use the soft one.
+const tableHeads = {
+  media: ["rgb(255, 255, 255)", "rgb(0, 0, 0)"],
+  butterfly: ["rgb(255, 255, 255)", "rgb(0, 0, 0)"],
+  focal: ["rgb(38, 38, 38)", "rgb(255, 255, 255)"],
+  navi: ["rgb(0, 0, 51)", "rgb(255, 255, 255)"],
+  listen: ["rgb(30, 215, 96)", "rgb(0, 0, 0)"],
+  "butterfly-dark": ["rgb(16, 131, 254)", "rgb(0, 0, 0)"],
+  "butterfly-dim": ["rgb(32, 139, 254)", "rgb(0, 0, 0)"],
+};
+
+for (const [skin, [background, color]] of Object.entries(tableHeads)) {
+  test(`${skin} keeps Chulapa's table head colors`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const head = page.locator("article .table thead th").first();
+    await expect(head).toHaveCSS("background-color", background);
+    await expect(head).toHaveCSS("color", color);
+  });
+}
+
 test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
