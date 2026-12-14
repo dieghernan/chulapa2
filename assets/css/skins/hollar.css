@@ -462,7 +462,8 @@ color-scheme: dark;
 /* Skin heading colors suit the original scheme only. As in Bootstrap,
    `inherit` takes the root's unset value, so headings inherit the text
    color around them. This relies on the variant scope being the root
-   (#164). */
+   (#164). Bootswatch v6 skins set theirs for both modes with
+   `light-dark()`, so they keep them. */
 --bs-heading-color: inherit;
 /* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
 --bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);

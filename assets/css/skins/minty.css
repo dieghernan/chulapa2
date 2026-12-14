@@ -1,41 +1,12 @@
 /* minty */
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
   }
-        --bs-control-checked-bg: var(--bs-primary-bg);
---bs-control-active-bg: var(--bs-primary-bg);
-
-& :where(.switch) {
-  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
-}
-
-& :where(.btn-outline) {
-  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(:is(.btn-solid, .btn-outline):focus-visible) {
-  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(.chulapa-navbar .nav-link:focus-visible) {
-  outline-color: currentColor;
-}
-
-@supports (color: contrast-color(white)) {
-  & :where(:is(.btn-solid, .btn-outline):hover) {
-    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
-  }
-
-  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
-    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
-  }
-}
-
-      
       /*!
- * Bootswatch Minty 5.3.8, adapted for chulapa2.
+ * Bootswatch Minty 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/minty
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -60,122 +31,216 @@ THE SOFTWARE.
 
 */
 color-scheme: light;
-/* Minty's #888 body measures 3.54:1 on white, and less on tinted
-   surfaces and callouts. Text takes Minty's heading gray. */
---bs-fg-body: #5a5a5a;
---bs-heading-font-family: Montserrat, system-ui, sans-serif;
---bs-primary-base: #78c2ad;
---bs-secondary-base: #f3969a;
---bs-success-base: #56cc9d;
---bs-info-base: #6cc3d5;
---bs-warning-base: #ffce67;
---bs-danger-base: #ff7851;
-/* Minty's mint measures 2.08:1 as text on white. Links take Chulapa's
-   readable outline label of the same hue. */
---bs-link-color: #4e7e70;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, #000);
 
-
---bs-primary-bg: var(--bs-primary-base);
---bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
---bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
---bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
---bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
---bs-primary-border: var(--bs-primary-fg);
---bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
-
---bs-secondary-bg: var(--bs-secondary-base);
---bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
---bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
---bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
---bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
---bs-secondary-border: var(--bs-secondary-fg);
---bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
---bs-secondary-contrast: black;
-
---bs-success-bg: var(--bs-success-base);
---bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
---bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
---bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
---bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
---bs-success-border: var(--bs-success-fg);
---bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
-
---bs-warning-bg: var(--bs-warning-base);
---bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
---bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
---bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
---bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
---bs-warning-border: var(--bs-warning-fg);
---bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
---bs-warning-contrast: black;
-
---bs-danger-bg: var(--bs-danger-base);
---bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
---bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
---bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
---bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
---bs-danger-border: var(--bs-danger-fg);
---bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
-
---bs-info-bg: var(--bs-info-base);
---bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
---bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
---bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
---bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
---bs-info-border: var(--bs-info-fg);
---bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
-
-
-@supports (color: contrast-color(white)) {
+--bs-blue-500: #007bff;
+  --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
+  --bs-blue-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-blue-500));
+  --bs-blue-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-blue-500));
+  --bs-blue-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-blue-500));
+  --bs-blue-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-blue-500));
+  --bs-blue-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-blue-500));
+  --bs-blue-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-blue-500));
+  --bs-blue-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-blue-500));
+  --bs-blue-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-blue-500));
+  --bs-blue-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-blue-500));
+  --bs-blue-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-blue-500));
+  --bs-blue-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-blue-500));
+  --bs-indigo-500: #6610f2;
+  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-indigo-500));
+  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-indigo-500));
+  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-indigo-500));
+  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-indigo-500));
+  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-indigo-500));
+  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-indigo-500));
+  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-indigo-500));
+  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-indigo-500));
+  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-indigo-500));
+  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-indigo-500));
+  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-indigo-500));
+  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-indigo-500));
+  --bs-purple-500: #a78bda;
+  --bs-purple-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-purple-500));
+  --bs-purple-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-purple-500));
+  --bs-purple-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-purple-500));
+  --bs-purple-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-purple-500));
+  --bs-purple-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-purple-500));
+  --bs-purple-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-purple-500));
+  --bs-purple-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-purple-500));
+  --bs-purple-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-purple-500));
+  --bs-purple-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-purple-500));
+  --bs-purple-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-purple-500));
+  --bs-purple-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-purple-500));
+  --bs-purple-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-purple-500));
+  --bs-pink-500: #f3969a;
+  --bs-pink-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-pink-500));
+  --bs-pink-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-pink-500));
+  --bs-pink-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-pink-500));
+  --bs-pink-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-pink-500));
+  --bs-pink-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-pink-500));
+  --bs-pink-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-pink-500));
+  --bs-pink-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-pink-500));
+  --bs-pink-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-pink-500));
+  --bs-pink-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-pink-500));
+  --bs-pink-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-pink-500));
+  --bs-pink-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-pink-500));
+  --bs-pink-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-pink-500));
+  --bs-red-500: #ff7851;
+  --bs-red-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-red-500));
+  --bs-red-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-red-500));
+  --bs-red-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-red-500));
+  --bs-red-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-red-500));
+  --bs-red-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-red-500));
+  --bs-red-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-red-500));
+  --bs-red-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-red-500));
+  --bs-red-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-red-500));
+  --bs-red-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-red-500));
+  --bs-red-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-red-500));
+  --bs-red-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-red-500));
+  --bs-red-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-red-500));
+  --bs-orange-500: #fd7e14;
+  --bs-orange-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-orange-500));
+  --bs-orange-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-orange-500));
+  --bs-orange-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-orange-500));
+  --bs-orange-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-orange-500));
+  --bs-orange-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-orange-500));
+  --bs-orange-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-orange-500));
+  --bs-orange-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-orange-500));
+  --bs-orange-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-orange-500));
+  --bs-orange-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-orange-500));
+  --bs-orange-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-orange-500));
+  --bs-orange-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-orange-500));
+  --bs-orange-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-orange-500));
+  --bs-yellow-500: #ffce67;
+  --bs-yellow-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-yellow-500));
+  --bs-yellow-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-yellow-500));
+  --bs-yellow-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-yellow-500));
+  --bs-yellow-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-yellow-500));
+  --bs-yellow-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-yellow-500));
+  --bs-yellow-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-yellow-500));
+  --bs-yellow-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-yellow-500));
+  --bs-yellow-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-yellow-500));
+  --bs-yellow-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-yellow-500));
+  --bs-yellow-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-yellow-500));
+  --bs-yellow-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-yellow-500));
+  --bs-yellow-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-yellow-500));
+  --bs-green-500: #56cc9d;
+  --bs-green-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-green-500));
+  --bs-green-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-green-500));
+  --bs-green-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-green-500));
+  --bs-green-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-green-500));
+  --bs-green-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-green-500));
+  --bs-green-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-green-500));
+  --bs-green-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-green-500));
+  --bs-green-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-green-500));
+  --bs-green-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-green-500));
+  --bs-green-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-green-500));
+  --bs-green-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-green-500));
+  --bs-green-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-green-500));
+  --bs-teal-500: #78c2ad;
+  --bs-teal-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-teal-500));
+  --bs-teal-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-teal-500));
+  --bs-teal-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-teal-500));
+  --bs-teal-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-teal-500));
+  --bs-teal-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-teal-500));
+  --bs-teal-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-teal-500));
+  --bs-teal-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-teal-500));
+  --bs-teal-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-teal-500));
+  --bs-teal-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-teal-500));
+  --bs-teal-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-teal-500));
+  --bs-teal-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-teal-500));
+  --bs-teal-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-teal-500));
+  --bs-cyan-500: #6cc3d5;
+  --bs-cyan-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-cyan-500));
+  --bs-cyan-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-cyan-500));
+  --bs-cyan-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-cyan-500));
+  --bs-cyan-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-cyan-500));
+  --bs-cyan-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-cyan-500));
+  --bs-cyan-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-cyan-500));
+  --bs-cyan-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-cyan-500));
+  --bs-cyan-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-cyan-500));
+  --bs-cyan-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-cyan-500));
+  --bs-cyan-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-cyan-500));
+  --bs-cyan-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-cyan-500));
+  --bs-cyan-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-cyan-500));
   
-  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
-  
-  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
-  
-  --bs-success-contrast: contrast-color(var(--bs-success-bg));
-  
-  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
-  
-  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
-  
-  --bs-info-contrast: contrast-color(var(--bs-info-bg));
-  
-}
 
+--bs-gray-025: #f9fcfb;
+--bs-gray-050: #f5f7f6;
+--bs-gray-100: #f0f2f1;
+--bs-gray-200: #f5f8f7;
+--bs-gray-300: #e9eeec;
+--bs-gray-400: #c0c5c3;
+--bs-gray-500: #a3adaa;
+--bs-gray-600: #7d8784;
+--bs-gray-700: #56605d;
+--bs-gray-800: #353937;
+--bs-gray-900: #212523;
+--bs-gray-950: #161918;
+--bs-gray-975: #0d100f;
+--bs-heading-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+--bs-link-color: light-dark(var(--bs-teal-700), var(--bs-teal-400));
+--bs-btn-input-font-weight: var(--bs-font-weight-medium);
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-primary-base: var(--bs-teal-500);
+--bs-primary-fg: light-dark(var(--bs-teal-500), var(--bs-teal-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200));
+--bs-primary-bg: var(--bs-teal-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900));
+--bs-primary-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800));
+--bs-primary-border: light-dark(var(--bs-teal-300), var(--bs-teal-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-teal-500) 50%, var(--bs-bg-body));
+--bs-accent-base: var(--bs-purple-500);
+--bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-accent-bg: var(--bs-purple-500);
+--bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-success-fg: light-dark(var(--bs-green-500), var(--bs-green-400));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg: light-dark(var(--bs-red-500), var(--bs-red-400));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-500), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-gray-800);
+--bs-info-fg: light-dark(var(--bs-cyan-500), var(--bs-cyan-400));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-pink-500);
+--bs-secondary-fg: light-dark(var(--bs-pink-500), var(--bs-pink-400));
+--bs-secondary-fg-emphasis: light-dark(var(--bs-pink-800), var(--bs-pink-200));
+--bs-secondary-bg: var(--bs-pink-500);
+--bs-secondary-bg-subtle: light-dark(var(--bs-pink-100), var(--bs-pink-900));
+--bs-secondary-bg-muted: light-dark(var(--bs-pink-200), var(--bs-pink-800));
+--bs-secondary-border: light-dark(var(--bs-pink-300), var(--bs-pink-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-pink-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+--bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+--bs-radius-1: 0.15625rem;
+--bs-radius-2: 0.234375rem;
+--bs-radius-3: 0.3125rem;
+--bs-radius-4: 0.46875rem;
+--bs-radius-5: 0.625rem;
+--bs-radius-6: 0.78125rem;
+--bs-radius-7: 0.9375rem;
+--bs-radius-8: 1.09375rem;
+--bs-radius-9: 1.25rem;
+--bs-heading-font-family: Montserrat, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-/* Role text and callout titles mixed into the gray body measured below
-   4.5:1 on tinted alerts. They mix into black instead, as in Litera. */
---bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, #000);
---bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, #000);
---bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, #000);
---bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, #000);
---bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, #000);
---bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, #000);
---bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, #000);
---bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, #000);
---bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, #000);
---bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, #000);
---bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, #000);
---bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, #000);
-
-
-/* Chulapa drew white navbar text on the mint at 2.08:1. The links take a
-   dark shade of the mint, and hover, active and brand turn black. */
---chulapa-skin-nav-bg: #78c2ad;
---chulapa-skin-nav-fg: #1e302b;
---chulapa-skin-nav-hover: #000;
---chulapa-skin-nav-active: #000;
---chulapa-skin-nav-brand: #000;
---chulapa-skin-nav-disabled: #3c6156;
---chulapa-footer-color: #1e302b;
---chulapa-footer-link-color: #000;
---chulapa-footer-link-hover-color: #1e302b;
---chulapa-hero-color: #000;
+/* Bootswatch's dark navbar on the primary, with the colors its compiled
+   theme gives the dark navbar. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -201,159 +266,376 @@ color-scheme: light;
 
 
 
-& :where(.chulapa-navbar, .btn, legend) {
+/* The template's tables of contents draw their focus ring in the text
+   color, and the series progress bar fills in a darker mint: Minty's focus
+   color and primary read 1.37:1 and 1.85:1 there. */
+& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-focus-ring-color: var(--bs-fg-body);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
+}
+
+/* Minty sets its buttons in Montserrat. The template's disabled series
+   button inherits the text face, so it follows the enabled link here. */
+& .chulapa-series-link:disabled {
   font-family: var(--bs-heading-font-family);
 }
 
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
 
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-solid, .theme-primary.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
 }
-  
 
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-solid, .theme-secondary.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
+@layer components {
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-bg: var(--bs-primary-bg-subtle);
+    --bs-breadcrumb-divider-color: var(--bs-primary-fg);
+    --bs-breadcrumb-link-color: var(--bs-primary-fg);
+    --bs-breadcrumb-link-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-breadcrumb-link-hover-bg: transparent;
+    --bs-breadcrumb-link-active-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
+  }
+  :where(&) .pagination {
+    --bs-pagination-color: var(--bs-fg-1);
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-width: 0;
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-pagination-hover-bg: var(--bs-primary-bg-subtle);
+    --bs-pagination-hover-border-color: transparent;
+    --bs-pagination-active-border-color: transparent;
+    --bs-pagination-disabled-color: var(--bs-fg-4);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+  }
 }
-  
 
-  
-  
-  
-  
-  
-& :where(.theme-success .btn-solid, .theme-success.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-teal-500), var(--bs-teal-400));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  }
+  :where(&) .underline-success {
+    --bs-underline-color: light-dark(var(--bs-green-500), var(--bs-green-400));
+  }
+  :where(&) .underline-danger {
+    --bs-underline-color: light-dark(var(--bs-red-500), var(--bs-red-400));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-500), var(--bs-yellow-400));
+  }
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-cyan-500), var(--bs-cyan-400));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-pink-500), var(--bs-pink-400));
+  }
+  :where(&) .rounded-1 {
+    --bs-rounded-size: 0.15625rem;
+  }
+  :where(&) .rounded-2 {
+    --bs-rounded-size: 0.234375rem;
+  }
+  :where(&) .rounded-3 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-4 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-5 {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-6 {
+    --bs-rounded-size: 0.78125rem;
+  }
+  :where(&) .rounded-7 {
+    --bs-rounded-size: 0.9375rem;
+  }
+  :where(&) .rounded-8 {
+    --bs-rounded-size: 1.09375rem;
+  }
+  :where(&) .rounded-9 {
+    --bs-rounded-size: 1.25rem;
+  }
+  :where(&) .rounded {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-size-1 {
+    --bs-rounded-size: 0.15625rem;
+  }
+  :where(&) .rounded-size-2 {
+    --bs-rounded-size: 0.234375rem;
+  }
+  :where(&) .rounded-size-3 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-size-4 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-size-5 {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-size-6 {
+    --bs-rounded-size: 0.78125rem;
+  }
+  :where(&) .rounded-size-7 {
+    --bs-rounded-size: 0.9375rem;
+  }
+  :where(&) .rounded-size-8 {
+    --bs-rounded-size: 1.09375rem;
+  }
+  :where(&) .rounded-size-9 {
+    --bs-rounded-size: 1.25rem;
+  }
+  :where(&) .rounded-size {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-top-1 {
+    border-start-start-radius: 0.15625rem;
+    border-start-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-top-2 {
+    border-start-start-radius: 0.234375rem;
+    border-start-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-top-3 {
+    border-start-start-radius: 0.3125rem;
+    border-start-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-top-4 {
+    border-start-start-radius: 0.46875rem;
+    border-start-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-top-5 {
+    border-start-start-radius: 0.625rem;
+    border-start-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-top-6 {
+    border-start-start-radius: 0.78125rem;
+    border-start-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-top-7 {
+    border-start-start-radius: 0.9375rem;
+    border-start-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-top-8 {
+    border-start-start-radius: 1.09375rem;
+    border-start-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-top-9 {
+    border-start-start-radius: 1.25rem;
+    border-start-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-end-1 {
+    border-start-end-radius: 0.15625rem;
+    border-end-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-end-2 {
+    border-start-end-radius: 0.234375rem;
+    border-end-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-end-3 {
+    border-start-end-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-end-4 {
+    border-start-end-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-end-5 {
+    border-start-end-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-end-6 {
+    border-start-end-radius: 0.78125rem;
+    border-end-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-end-7 {
+    border-start-end-radius: 0.9375rem;
+    border-end-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-end-8 {
+    border-start-end-radius: 1.09375rem;
+    border-end-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-end-9 {
+    border-start-end-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-bottom-1 {
+    border-end-start-radius: 0.15625rem;
+    border-end-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-bottom-2 {
+    border-end-start-radius: 0.234375rem;
+    border-end-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-bottom-3 {
+    border-end-start-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-bottom-4 {
+    border-end-start-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-bottom-5 {
+    border-end-start-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-bottom-6 {
+    border-end-start-radius: 0.78125rem;
+    border-end-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-bottom-7 {
+    border-end-start-radius: 0.9375rem;
+    border-end-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-bottom-8 {
+    border-end-start-radius: 1.09375rem;
+    border-end-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-bottom-9 {
+    border-end-start-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-start-1 {
+    border-start-start-radius: 0.15625rem;
+    border-end-start-radius: 0.15625rem;
+  }
+  :where(&) .rounded-start-2 {
+    border-start-start-radius: 0.234375rem;
+    border-end-start-radius: 0.234375rem;
+  }
+  :where(&) .rounded-start-3 {
+    border-start-start-radius: 0.3125rem;
+    border-end-start-radius: 0.3125rem;
+  }
+  :where(&) .rounded-start-4 {
+    border-start-start-radius: 0.46875rem;
+    border-end-start-radius: 0.46875rem;
+  }
+  :where(&) .rounded-start-5 {
+    border-start-start-radius: 0.625rem;
+    border-end-start-radius: 0.625rem;
+  }
+  :where(&) .rounded-start-6 {
+    border-start-start-radius: 0.78125rem;
+    border-end-start-radius: 0.78125rem;
+  }
+  :where(&) .rounded-start-7 {
+    border-start-start-radius: 0.9375rem;
+    border-end-start-radius: 0.9375rem;
+  }
+  :where(&) .rounded-start-8 {
+    border-start-start-radius: 1.09375rem;
+    border-end-start-radius: 1.09375rem;
+  }
+  :where(&) .rounded-start-9 {
+    border-start-start-radius: 1.25rem;
+    border-end-start-radius: 1.25rem;
+  }
 }
-  
 
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-solid, .theme-info.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-solid, .theme-warning.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-solid, .theme-danger.btn-solid) {
-  --bs-btn-color: #ffffff;
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-disabled-color: #ffffff;
-}
-  
-
-
-
-
-
-
-  
-  
-  
-  
-  
-& :where(.theme-primary .btn-outline, .theme-primary.btn-outline) {
-  --bs-btn-color: #4e7e70;
-  --bs-btn-border-color: #4e7e70;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-secondary .btn-outline, .theme-secondary.btn-outline) {
-  --bs-btn-color: #9e6264;
-  --bs-btn-border-color: #9e6264;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-success .btn-outline, .theme-success.btn-outline) {
-  --bs-btn-color: #347a5e;
-  --bs-btn-border-color: #347a5e;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-info .btn-outline, .theme-info.btn-outline) {
-  --bs-btn-color: #417580;
-  --bs-btn-border-color: #417580;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-warning .btn-outline, .theme-warning.btn-outline) {
-  --bs-btn-color: #8c7139;
-  --bs-btn-border-color: #8c7139;
-}
-  
-
-  
-  
-  
-  
-  
-& :where(.theme-danger .btn-outline, .theme-danger.btn-outline) {
-  --bs-btn-color: #b25439;
-  --bs-btn-border-color: #b25439;
+@layer custom {
+  :where(&) .navbar {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) legend {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) .menu {
+    font-family: var(--bs-body-font-family);
+  }
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+  }
+  :where(&) .card h1,
+  :where(&) .card h2,
+  :where(&) .card h3,
+  :where(&) .card h4,
+  :where(&) .card h5,
+  :where(&) .card h6,
+  :where(&) .list-group-item h1,
+  :where(&) .list-group-item h2,
+  :where(&) .list-group-item h3,
+  :where(&) .list-group-item h4,
+  :where(&) .list-group-item h5,
+  :where(&) .list-group-item h6 {
+    color: inherit;
+  }
+  :where(&) .pagination {
+    gap: 0.25rem;
+  }
+  :where(&) .pagination .page-link {
+    min-width: var(--bs-pagination-min-height);
+    border-radius: var(--bs-pagination-border-radius);
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -391,7 +673,8 @@ color-scheme: light;
 
       
       /*!
- * Bootswatch Minty 5.3.8, adapted for chulapa2.
+ * Bootswatch Minty 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
+ * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/minty
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -416,107 +699,216 @@ THE SOFTWARE.
 
 */
 color-scheme: light;
-/* Minty's #888 body measures 3.54:1 on white, and less on tinted
-   surfaces and callouts. Text takes Minty's heading gray. */
---bs-fg-body: #5a5a5a;
---bs-heading-font-family: Montserrat, system-ui, sans-serif;
---bs-primary-base: #78c2ad;
---bs-secondary-base: #f3969a;
---bs-success-base: #56cc9d;
---bs-info-base: #6cc3d5;
---bs-warning-base: #ffce67;
---bs-danger-base: #ff7851;
-/* Minty's mint measures 2.08:1 as text on white. Links take Chulapa's
-   readable outline label of the same hue. */
---bs-link-color: #4e7e70;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 80%, #000);
 
-
---bs-primary-bg: var(--bs-primary-base);
---bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-base) 12%, var(--bs-bg-body));
---bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-base) 20%, var(--bs-bg-body));
---bs-primary-fg: color-mix(in srgb, var(--bs-primary-base) 30%, var(--bs-fg-body));
---bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
---bs-primary-border: var(--bs-primary-fg);
---bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
-
---bs-secondary-bg: var(--bs-secondary-base);
---bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
---bs-secondary-bg-muted: color-mix(in srgb, var(--bs-secondary-base) 20%, var(--bs-bg-body));
---bs-secondary-fg: color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body));
---bs-secondary-fg-emphasis: color-mix(in srgb, var(--bs-secondary-base) 15%, var(--bs-fg-body));
---bs-secondary-border: var(--bs-secondary-fg);
---bs-secondary-focus-ring: var(--bs-secondary-fg-emphasis);
---bs-secondary-contrast: black;
-
---bs-success-bg: var(--bs-success-base);
---bs-success-bg-subtle: color-mix(in srgb, var(--bs-success-base) 12%, var(--bs-bg-body));
---bs-success-bg-muted: color-mix(in srgb, var(--bs-success-base) 20%, var(--bs-bg-body));
---bs-success-fg: color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body));
---bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
---bs-success-border: var(--bs-success-fg);
---bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
-
---bs-warning-bg: var(--bs-warning-base);
---bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
---bs-warning-bg-muted: color-mix(in srgb, var(--bs-warning-base) 20%, var(--bs-bg-body));
---bs-warning-fg: color-mix(in srgb, var(--bs-warning-base) 30%, var(--bs-fg-body));
---bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
---bs-warning-border: var(--bs-warning-fg);
---bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
---bs-warning-contrast: black;
-
---bs-danger-bg: var(--bs-danger-base);
---bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
---bs-danger-bg-muted: color-mix(in srgb, var(--bs-danger-base) 20%, var(--bs-bg-body));
---bs-danger-fg: color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body));
---bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
---bs-danger-border: var(--bs-danger-fg);
---bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
-
---bs-info-bg: var(--bs-info-base);
---bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
---bs-info-bg-muted: color-mix(in srgb, var(--bs-info-base) 20%, var(--bs-bg-body));
---bs-info-fg: color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body));
---bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
---bs-info-border: var(--bs-info-fg);
---bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
-
-
-@supports (color: contrast-color(white)) {
+--bs-blue-500: #007bff;
+  --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
+  --bs-blue-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-blue-500));
+  --bs-blue-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-blue-500));
+  --bs-blue-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-blue-500));
+  --bs-blue-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-blue-500));
+  --bs-blue-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-blue-500));
+  --bs-blue-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-blue-500));
+  --bs-blue-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-blue-500));
+  --bs-blue-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-blue-500));
+  --bs-blue-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-blue-500));
+  --bs-blue-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-blue-500));
+  --bs-blue-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-blue-500));
+  --bs-indigo-500: #6610f2;
+  --bs-indigo-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-indigo-500));
+  --bs-indigo-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-indigo-500));
+  --bs-indigo-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-indigo-500));
+  --bs-indigo-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-indigo-500));
+  --bs-indigo-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-indigo-500));
+  --bs-indigo-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-indigo-500));
+  --bs-indigo-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-indigo-500));
+  --bs-indigo-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-indigo-500));
+  --bs-indigo-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-indigo-500));
+  --bs-indigo-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-indigo-500));
+  --bs-indigo-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-indigo-500));
+  --bs-indigo-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-indigo-500));
+  --bs-purple-500: #a78bda;
+  --bs-purple-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-purple-500));
+  --bs-purple-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-purple-500));
+  --bs-purple-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-purple-500));
+  --bs-purple-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-purple-500));
+  --bs-purple-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-purple-500));
+  --bs-purple-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-purple-500));
+  --bs-purple-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-purple-500));
+  --bs-purple-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-purple-500));
+  --bs-purple-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-purple-500));
+  --bs-purple-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-purple-500));
+  --bs-purple-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-purple-500));
+  --bs-purple-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-purple-500));
+  --bs-pink-500: #f3969a;
+  --bs-pink-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-pink-500));
+  --bs-pink-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-pink-500));
+  --bs-pink-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-pink-500));
+  --bs-pink-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-pink-500));
+  --bs-pink-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-pink-500));
+  --bs-pink-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-pink-500));
+  --bs-pink-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-pink-500));
+  --bs-pink-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-pink-500));
+  --bs-pink-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-pink-500));
+  --bs-pink-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-pink-500));
+  --bs-pink-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-pink-500));
+  --bs-pink-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-pink-500));
+  --bs-red-500: #ff7851;
+  --bs-red-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-red-500));
+  --bs-red-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-red-500));
+  --bs-red-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-red-500));
+  --bs-red-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-red-500));
+  --bs-red-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-red-500));
+  --bs-red-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-red-500));
+  --bs-red-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-red-500));
+  --bs-red-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-red-500));
+  --bs-red-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-red-500));
+  --bs-red-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-red-500));
+  --bs-red-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-red-500));
+  --bs-red-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-red-500));
+  --bs-orange-500: #fd7e14;
+  --bs-orange-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-orange-500));
+  --bs-orange-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-orange-500));
+  --bs-orange-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-orange-500));
+  --bs-orange-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-orange-500));
+  --bs-orange-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-orange-500));
+  --bs-orange-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-orange-500));
+  --bs-orange-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-orange-500));
+  --bs-orange-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-orange-500));
+  --bs-orange-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-orange-500));
+  --bs-orange-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-orange-500));
+  --bs-orange-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-orange-500));
+  --bs-orange-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-orange-500));
+  --bs-yellow-500: #ffce67;
+  --bs-yellow-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-yellow-500));
+  --bs-yellow-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-yellow-500));
+  --bs-yellow-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-yellow-500));
+  --bs-yellow-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-yellow-500));
+  --bs-yellow-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-yellow-500));
+  --bs-yellow-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-yellow-500));
+  --bs-yellow-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-yellow-500));
+  --bs-yellow-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-yellow-500));
+  --bs-yellow-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-yellow-500));
+  --bs-yellow-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-yellow-500));
+  --bs-yellow-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-yellow-500));
+  --bs-yellow-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-yellow-500));
+  --bs-green-500: #56cc9d;
+  --bs-green-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-green-500));
+  --bs-green-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-green-500));
+  --bs-green-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-green-500));
+  --bs-green-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-green-500));
+  --bs-green-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-green-500));
+  --bs-green-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-green-500));
+  --bs-green-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-green-500));
+  --bs-green-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-green-500));
+  --bs-green-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-green-500));
+  --bs-green-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-green-500));
+  --bs-green-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-green-500));
+  --bs-green-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-green-500));
+  --bs-teal-500: #78c2ad;
+  --bs-teal-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-teal-500));
+  --bs-teal-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-teal-500));
+  --bs-teal-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-teal-500));
+  --bs-teal-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-teal-500));
+  --bs-teal-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-teal-500));
+  --bs-teal-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-teal-500));
+  --bs-teal-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-teal-500));
+  --bs-teal-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-teal-500));
+  --bs-teal-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-teal-500));
+  --bs-teal-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-teal-500));
+  --bs-teal-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-teal-500));
+  --bs-teal-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-teal-500));
+  --bs-cyan-500: #6cc3d5;
+  --bs-cyan-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-cyan-500));
+  --bs-cyan-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-cyan-500));
+  --bs-cyan-100: color-mix(in oklch, var(--bs-white) 80%, var(--bs-cyan-500));
+  --bs-cyan-200: color-mix(in oklch, var(--bs-white) 60%, var(--bs-cyan-500));
+  --bs-cyan-300: color-mix(in oklch, var(--bs-white) 40%, var(--bs-cyan-500));
+  --bs-cyan-400: color-mix(in oklch, var(--bs-white) 20%, var(--bs-cyan-500));
+  --bs-cyan-600: color-mix(in oklch, var(--bs-black) 16%, var(--bs-cyan-500));
+  --bs-cyan-700: color-mix(in oklch, var(--bs-black) 32%, var(--bs-cyan-500));
+  --bs-cyan-800: color-mix(in oklch, var(--bs-black) 48%, var(--bs-cyan-500));
+  --bs-cyan-900: color-mix(in oklch, var(--bs-black) 64%, var(--bs-cyan-500));
+  --bs-cyan-950: color-mix(in oklch, var(--bs-black) 70%, var(--bs-cyan-500));
+  --bs-cyan-975: color-mix(in oklch, var(--bs-black) 76%, var(--bs-cyan-500));
   
-  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
-  
-  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
-  
-  --bs-success-contrast: contrast-color(var(--bs-success-bg));
-  
-  --bs-warning-contrast: contrast-color(var(--bs-warning-bg));
-  
-  --bs-danger-contrast: contrast-color(var(--bs-danger-bg));
-  
-  --bs-info-contrast: contrast-color(var(--bs-info-bg));
-  
-}
 
+--bs-gray-025: #f9fcfb;
+--bs-gray-050: #f5f7f6;
+--bs-gray-100: #f0f2f1;
+--bs-gray-200: #f5f8f7;
+--bs-gray-300: #e9eeec;
+--bs-gray-400: #c0c5c3;
+--bs-gray-500: #a3adaa;
+--bs-gray-600: #7d8784;
+--bs-gray-700: #56605d;
+--bs-gray-800: #353937;
+--bs-gray-900: #212523;
+--bs-gray-950: #161918;
+--bs-gray-975: #0d100f;
+--bs-heading-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+--bs-link-color: light-dark(var(--bs-teal-700), var(--bs-teal-400));
+--bs-btn-input-font-weight: var(--bs-font-weight-medium);
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-primary-base: var(--bs-teal-500);
+--bs-primary-fg: light-dark(var(--bs-teal-500), var(--bs-teal-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200));
+--bs-primary-bg: var(--bs-teal-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900));
+--bs-primary-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800));
+--bs-primary-border: light-dark(var(--bs-teal-300), var(--bs-teal-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-teal-500) 50%, var(--bs-bg-body));
+--bs-accent-base: var(--bs-purple-500);
+--bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-accent-bg: var(--bs-purple-500);
+--bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-success-fg: light-dark(var(--bs-green-500), var(--bs-green-400));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg: light-dark(var(--bs-red-500), var(--bs-red-400));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-500), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-gray-800);
+--bs-info-fg: light-dark(var(--bs-cyan-500), var(--bs-cyan-400));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-pink-500);
+--bs-secondary-fg: light-dark(var(--bs-pink-500), var(--bs-pink-400));
+--bs-secondary-fg-emphasis: light-dark(var(--bs-pink-800), var(--bs-pink-200));
+--bs-secondary-bg: var(--bs-pink-500);
+--bs-secondary-bg-subtle: light-dark(var(--bs-pink-100), var(--bs-pink-900));
+--bs-secondary-bg-muted: light-dark(var(--bs-pink-200), var(--bs-pink-800));
+--bs-secondary-border: light-dark(var(--bs-pink-300), var(--bs-pink-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-pink-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+--bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+--bs-radius-1: 0.15625rem;
+--bs-radius-2: 0.234375rem;
+--bs-radius-3: 0.3125rem;
+--bs-radius-4: 0.46875rem;
+--bs-radius-5: 0.625rem;
+--bs-radius-6: 0.78125rem;
+--bs-radius-7: 0.9375rem;
+--bs-radius-8: 1.09375rem;
+--bs-radius-9: 1.25rem;
+--bs-heading-font-family: Montserrat, -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-
-/* Chulapa drew white navbar text on the mint at 2.08:1. The links take a
-   dark shade of the mint, and hover, active and brand turn black. */
---chulapa-skin-nav-bg: #78c2ad;
---chulapa-skin-nav-fg: #1e302b;
---chulapa-skin-nav-hover: #000;
---chulapa-skin-nav-active: #000;
---chulapa-skin-nav-brand: #000;
---chulapa-skin-nav-disabled: #3c6156;
---chulapa-footer-color: #1e302b;
---chulapa-footer-link-color: #000;
---chulapa-footer-link-hover-color: #1e302b;
---chulapa-hero-color: #000;
+/* Bootswatch's dark navbar on the primary, with the colors its compiled
+   theme gives the dark navbar. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
+--chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-brand-hover: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -542,11 +934,377 @@ color-scheme: light;
 
 
 
-& :where(.chulapa-navbar, .btn, legend) {
+/* The template's tables of contents draw their focus ring in the text
+   color, and the series progress bar fills in a darker mint: Minty's focus
+   color and primary read 1.37:1 and 1.85:1 there. */
+& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-focus-ring-color: var(--bs-fg-body);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
+}
+
+/* Minty sets its buttons in Montserrat. The template's disabled series
+   button inherits the text face, so it follows the enabled link here. */
+& .chulapa-series-link:disabled {
   font-family: var(--bs-heading-font-family);
 }
 
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
 
+@layer forms {
+  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control:where(:not(.form-control-plaintext)) {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+  :where(&) .form-control-plaintext {
+    --bs-control-box-shadow: none;
+  }
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+}
+
+@layer components {
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-bg: var(--bs-primary-bg-subtle);
+    --bs-breadcrumb-divider-color: var(--bs-primary-fg);
+    --bs-breadcrumb-link-color: var(--bs-primary-fg);
+    --bs-breadcrumb-link-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-breadcrumb-link-hover-bg: transparent;
+    --bs-breadcrumb-link-active-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
+  }
+  :where(&) .menu:where(:not(.menu-translucent)) {
+    --bs-menu-item-hover-bg: var(--bs-primary-bg-subtle);
+  }
+  :where(&) .pagination {
+    --bs-pagination-color: var(--bs-fg-1);
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-width: 0;
+    --bs-pagination-border-color: transparent;
+    --bs-pagination-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-pagination-hover-bg: var(--bs-primary-bg-subtle);
+    --bs-pagination-hover-border-color: transparent;
+    --bs-pagination-active-border-color: transparent;
+    --bs-pagination-disabled-color: var(--bs-fg-4);
+    --bs-pagination-disabled-bg: transparent;
+    --bs-pagination-disabled-border-color: transparent;
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-teal-500), var(--bs-teal-400));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  }
+  :where(&) .underline-success {
+    --bs-underline-color: light-dark(var(--bs-green-500), var(--bs-green-400));
+  }
+  :where(&) .underline-danger {
+    --bs-underline-color: light-dark(var(--bs-red-500), var(--bs-red-400));
+  }
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-500), var(--bs-yellow-400));
+  }
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-cyan-500), var(--bs-cyan-400));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-pink-500), var(--bs-pink-400));
+  }
+  :where(&) .rounded-1 {
+    --bs-rounded-size: 0.15625rem;
+  }
+  :where(&) .rounded-2 {
+    --bs-rounded-size: 0.234375rem;
+  }
+  :where(&) .rounded-3 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-4 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-5 {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-6 {
+    --bs-rounded-size: 0.78125rem;
+  }
+  :where(&) .rounded-7 {
+    --bs-rounded-size: 0.9375rem;
+  }
+  :where(&) .rounded-8 {
+    --bs-rounded-size: 1.09375rem;
+  }
+  :where(&) .rounded-9 {
+    --bs-rounded-size: 1.25rem;
+  }
+  :where(&) .rounded {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-size-1 {
+    --bs-rounded-size: 0.15625rem;
+  }
+  :where(&) .rounded-size-2 {
+    --bs-rounded-size: 0.234375rem;
+  }
+  :where(&) .rounded-size-3 {
+    --bs-rounded-size: 0.3125rem;
+  }
+  :where(&) .rounded-size-4 {
+    --bs-rounded-size: 0.46875rem;
+  }
+  :where(&) .rounded-size-5 {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-size-6 {
+    --bs-rounded-size: 0.78125rem;
+  }
+  :where(&) .rounded-size-7 {
+    --bs-rounded-size: 0.9375rem;
+  }
+  :where(&) .rounded-size-8 {
+    --bs-rounded-size: 1.09375rem;
+  }
+  :where(&) .rounded-size-9 {
+    --bs-rounded-size: 1.25rem;
+  }
+  :where(&) .rounded-size {
+    --bs-rounded-size: 0.625rem;
+  }
+  :where(&) .rounded-top-1 {
+    border-start-start-radius: 0.15625rem;
+    border-start-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-top-2 {
+    border-start-start-radius: 0.234375rem;
+    border-start-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-top-3 {
+    border-start-start-radius: 0.3125rem;
+    border-start-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-top-4 {
+    border-start-start-radius: 0.46875rem;
+    border-start-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-top-5 {
+    border-start-start-radius: 0.625rem;
+    border-start-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-top-6 {
+    border-start-start-radius: 0.78125rem;
+    border-start-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-top-7 {
+    border-start-start-radius: 0.9375rem;
+    border-start-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-top-8 {
+    border-start-start-radius: 1.09375rem;
+    border-start-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-top-9 {
+    border-start-start-radius: 1.25rem;
+    border-start-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-end-1 {
+    border-start-end-radius: 0.15625rem;
+    border-end-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-end-2 {
+    border-start-end-radius: 0.234375rem;
+    border-end-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-end-3 {
+    border-start-end-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-end-4 {
+    border-start-end-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-end-5 {
+    border-start-end-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-end-6 {
+    border-start-end-radius: 0.78125rem;
+    border-end-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-end-7 {
+    border-start-end-radius: 0.9375rem;
+    border-end-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-end-8 {
+    border-start-end-radius: 1.09375rem;
+    border-end-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-end-9 {
+    border-start-end-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-bottom-1 {
+    border-end-start-radius: 0.15625rem;
+    border-end-end-radius: 0.15625rem;
+  }
+  :where(&) .rounded-bottom-2 {
+    border-end-start-radius: 0.234375rem;
+    border-end-end-radius: 0.234375rem;
+  }
+  :where(&) .rounded-bottom-3 {
+    border-end-start-radius: 0.3125rem;
+    border-end-end-radius: 0.3125rem;
+  }
+  :where(&) .rounded-bottom-4 {
+    border-end-start-radius: 0.46875rem;
+    border-end-end-radius: 0.46875rem;
+  }
+  :where(&) .rounded-bottom-5 {
+    border-end-start-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+  :where(&) .rounded-bottom-6 {
+    border-end-start-radius: 0.78125rem;
+    border-end-end-radius: 0.78125rem;
+  }
+  :where(&) .rounded-bottom-7 {
+    border-end-start-radius: 0.9375rem;
+    border-end-end-radius: 0.9375rem;
+  }
+  :where(&) .rounded-bottom-8 {
+    border-end-start-radius: 1.09375rem;
+    border-end-end-radius: 1.09375rem;
+  }
+  :where(&) .rounded-bottom-9 {
+    border-end-start-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
+  }
+  :where(&) .rounded-start-1 {
+    border-start-start-radius: 0.15625rem;
+    border-end-start-radius: 0.15625rem;
+  }
+  :where(&) .rounded-start-2 {
+    border-start-start-radius: 0.234375rem;
+    border-end-start-radius: 0.234375rem;
+  }
+  :where(&) .rounded-start-3 {
+    border-start-start-radius: 0.3125rem;
+    border-end-start-radius: 0.3125rem;
+  }
+  :where(&) .rounded-start-4 {
+    border-start-start-radius: 0.46875rem;
+    border-end-start-radius: 0.46875rem;
+  }
+  :where(&) .rounded-start-5 {
+    border-start-start-radius: 0.625rem;
+    border-end-start-radius: 0.625rem;
+  }
+  :where(&) .rounded-start-6 {
+    border-start-start-radius: 0.78125rem;
+    border-end-start-radius: 0.78125rem;
+  }
+  :where(&) .rounded-start-7 {
+    border-start-start-radius: 0.9375rem;
+    border-end-start-radius: 0.9375rem;
+  }
+  :where(&) .rounded-start-8 {
+    border-start-start-radius: 1.09375rem;
+    border-end-start-radius: 1.09375rem;
+  }
+  :where(&) .rounded-start-9 {
+    border-start-start-radius: 1.25rem;
+    border-end-start-radius: 1.25rem;
+  }
+}
+
+@layer custom {
+  :where(&) .navbar {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) legend {
+    font-family: var(--bs-heading-font-family);
+  }
+  :where(&) .menu {
+    font-family: var(--bs-body-font-family);
+  }
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+  }
+  :where(&) .card h1,
+  :where(&) .card h2,
+  :where(&) .card h3,
+  :where(&) .card h4,
+  :where(&) .card h5,
+  :where(&) .card h6,
+  :where(&) .list-group-item h1,
+  :where(&) .list-group-item h2,
+  :where(&) .list-group-item h3,
+  :where(&) .list-group-item h4,
+  :where(&) .list-group-item h5,
+  :where(&) .list-group-item h6 {
+    color: inherit;
+  }
+  :where(&) .pagination {
+    gap: 0.25rem;
+  }
+  :where(&) .pagination .page-link {
+    min-width: var(--bs-pagination-min-height);
+    border-radius: var(--bs-pagination-border-radius);
+  }
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: -0.015em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(
@@ -586,11 +1344,6 @@ color-scheme: dark;
 );
 
 --bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
-/* Skin heading colors suit the original scheme only. As in Bootstrap,
-   `inherit` takes the root's unset value, so headings inherit the text
-   color around them. This relies on the variant scope being the root
-   (#164). */
---bs-heading-color: inherit;
 /* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
 --bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
 --bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
