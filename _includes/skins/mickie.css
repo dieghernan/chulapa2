@@ -1,25 +1,13 @@
 color-scheme: light;
-font-variant-ligatures: none;
 --bs-heading-font-family: Raleway;
 --tophat-light: #eAeAeA;
 --tophat-dark: #223322;
 --bs-primary-base: #f6648C;
 --bs-secondary-base: #CACACA;
 --bs-success-base: #035668;
---bs-danger-base: #ff4953;
---bs-info-base: #3b78ba;
+--bs-danger-base: #FF444F;
+--bs-info-base: #3F81C7;
 --bs-warning-base: #0DE2EA;
 
-{% include skins/tophat.css labels='black,black,white,black,white,black,var(--tophat-inverse-label)' %}
---chulapa-skin-nav-fg: #fff;
---chulapa-skin-nav-brand: #fff;
---chulapa-skin-nav-active: #fff;
+{% include skins/tophat.css labels='black,black,white,black,black,black,var(--tophat-inverse-label)' %}
 --chulapa-hero-color: #000000;
-
-{% unless include.variant_scheme %}
-{% include skins/tophat-buttons.css labels='primary:#ffffff,danger:#ffffff' outlines='primary:#b84b69,secondary:#6f6f6f,warning:#077c81,danger:#cc3a42' vars=include.vars variant_scheme=include.variant_scheme %}
-{% endunless %}
-
-& :where(.card.bg-primary) {
-  --bs-card-color: #fff;
-}

@@ -1,0 +1,29 @@
+color-scheme: light;
+--chulapa-footer-blend: 0;
+--bs-body-font-family: Open Sans;
+--bs-heading-font-family: 'Autour One';
+--tophat-light: #FDFBF7;
+--tophat-dark: #555555;
+--bs-primary-base: #528165;
+--bs-secondary-base: #eed75a;
+--bs-success-base: #FEC100;
+--bs-danger-base: #703B3B;
+--bs-info-base: #63e792;
+--bs-warning-base: #FFE869;
+
+{% include skins/tophat.css labels='black,black,black,white,black,black,var(--tophat-inverse-label)' %}
+
+{% unless include.variant_scheme %}
+--chulapa-skin-nav-brand: #ffffff;
+--chulapa-skin-nav-fg: var(--tophat-light);
+--chulapa-skin-nav-hover: #ffffff;
+--chulapa-skin-nav-active: #ffffff;
+--chulapa-hero-color: var(--tophat-light);
+
+{% include skins/tophat-buttons.css labels='primary:#fff' vars=include.vars variant_scheme=include.variant_scheme %}
+
+/* A lighter tint keeps the note readable on Hollar's landing surface. */
+& .chulapa-landing .callout-note {
+  background-color: color-mix(in oklab, var(--chulapa-callout-accent) 4%, var(--bs-bg-body));
+}
+{% endunless %}

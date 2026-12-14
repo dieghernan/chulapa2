@@ -5,48 +5,29 @@ import { readContrasts } from "./contrast.mjs";
 export const topHatContrast = JSON.parse(readFileSync(new URL("./tophat-contrast.json", import.meta.url)));
 // Third-party skins keep their recorded stock colors and component states.
 const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contrast.json", import.meta.url)));
-// Skeeblu's explicit footer colors, kept from the original skin.
-const skeebluFooterContrast = {
-  "normal/footer-copy/text": 2.38,
-  "normal/footer-attribution/text": 1.30,
-  "hover/footer-attribution/text": 1.22,
-  "focus/footer-attribution/text": 1.22,
-  "active/footer-attribution/text": 1.22,
-};
 
 // The contrast exceptions recorded for a skin's own colors.
 export function recordedExceptions(skin) {
   return {
-    ...topHatContrast[skin], ...thirdPartyContrast[skin], ...(skin === "skeeblu" ? skeebluFooterContrast : {}),
+    ...topHatContrast[skin], ...thirdPartyContrast[skin],
   };
 }
 
-// The header project link is a solid primary button. Footer icons use the
-// footer text color at rest and the attribution link's normal color when
-// interactive. Text fallbacks use the attribution link's colors.
+// The header project link and tag cloud buttons use the solid primary colors.
 export function componentExceptions(skin) {
   const recorded = recordedExceptions(skin);
   const inherited = {};
   for (const [key, ratio] of Object.entries(recorded)) {
     const [state, name, metric] = key.split("/");
-    if (name === "solid-primary") inherited[`${state}/project-link/${metric}`] = ratio;
+    if (name !== "solid-primary") continue;
+    inherited[`${state}/project-link/${metric}`] = ratio;
+    inherited[`${state}/cloud-button/${metric}`] = ratio;
+    inherited[`${state}/pagination-current/${metric}`] = ratio;
     // The blog pagination fills with the same colors on hover, focus, press
     // and on the current page.
-    if (name === "solid-primary" && state !== "normal") {
+    if (state !== "normal") {
       for (const link of ["pagination-number", "pagination-arrow"]) inherited[`${state}/${link}/${metric}`] = ratio;
     }
-    if (name === "solid-primary") inherited[`${state}/pagination-current/${metric}`] = ratio;
-    // The tag cloud buttons are solid primary buttons.
-    if (name === "solid-primary") inherited[`${state}/cloud-button/${metric}`] = ratio;
-    if (name === "footer-attribution") {
-      inherited[`${state}/footer-icon-fallback/${metric}`] = ratio;
-      if (state === "normal") {
-        for (const interactive of ["hover", "focus", "active"]) {
-          inherited[`${interactive}/footer-icon-link/${metric}`] = ratio;
-        }
-      }
-    }
-    if (name === "footer-copy" && state === "normal") inherited[`normal/footer-icon-link/${metric}`] = ratio;
   }
   // A component's own recorded reading can sit below the one it inherits.
   const merged = { ...recorded };

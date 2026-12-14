@@ -35,18 +35,18 @@
     "--tophat-light": "#eceeec",
     "--tophat-dark": "#1e2b37",
     "--bs-primary-base": "#2f3c48",
-    "--bs-secondary-base": "#687884",
+    "--bs-secondary-base": "#6f7f8c",
     "--bs-success-base": "#3e4d59",
     "--bs-danger-base": "#cc330d",
-    "--bs-info-base": "#639498",
+    "--bs-info-base": "#5c8f94",
     "--bs-warning-base": "#6e9fa5"
   },
-  "hootstrap": {
+  "hollar": {
     "--bs-body-font-family": "Open Sans",
     "--bs-heading-font-family": "'Autour One'",
     "--tophat-light": "#FDFBF7",
     "--tophat-dark": "#555555",
-    "--bs-primary-base": "#528078",
+    "--bs-primary-base": "#528165",
     "--bs-secondary-base": "#eed75a",
     "--bs-success-base": "#FEC100",
     "--bs-danger-base": "#703B3B",
@@ -71,21 +71,21 @@
     "--bs-primary-base": "#f6648C",
     "--bs-secondary-base": "#CACACA",
     "--bs-success-base": "#035668",
-    "--bs-danger-base": "#ff4953",
-    "--bs-info-base": "#3b78ba",
+    "--bs-danger-base": "#FF444F",
+    "--bs-info-base": "#3F81C7",
     "--bs-warning-base": "#0DE2EA"
   },
   "minco": {
-    "--bs-body-font-family": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "--bs-body-font-family": "Nunito",
     "--bs-heading-font-family": "'Crete Round'",
     "--tophat-light": "#F2F2F0",
     "--tophat-dark": "#072247",
     "--bs-primary-base": "#083358",
     "--bs-secondary-base": "#F67280",
     "--bs-success-base": "#0074E4",
-    "--bs-danger-base": "#ff475d",
+    "--bs-danger-base": "#FF4057",
     "--bs-info-base": "#74DBEF",
-    "--bs-warning-base": "#fc4c4c"
+    "--bs-warning-base": "#FC3C3C"
   },
   "monotone": {
     "--bs-body-font-family": "Montserrat",
@@ -107,7 +107,7 @@
     "--bs-primary-base": "#D80E70",
     "--bs-secondary-base": "#dddddd",
     "--bs-success-base": "#4EF037",
-    "--bs-danger-base": "#fa4a5c",
+    "--bs-danger-base": "#FA4659",
     "--bs-info-base": "#00BBF0",
     "--bs-warning-base": "#f4f133"
   },
@@ -119,7 +119,7 @@
     "--bs-primary-base": "#27a2fc",
     "--bs-secondary-base": "#a0b7bc",
     "--bs-success-base": "#37bd74",
-    "--bs-danger-base": "#df2667",
+    "--bs-danger-base": "#e8286b",
     "--bs-info-base": "#7ebcfa",
     "--bs-warning-base": "#ff9b37"
   },
@@ -130,7 +130,7 @@
     "--bs-primary-base": "#2F414A",
     "--bs-secondary-base": "#F47B53",
     "--bs-success-base": "#420084",
-    "--bs-danger-base": "#d83e0c",
+    "--bs-danger-base": "#f2460d",
     "--bs-info-base": "#7ebcfa",
     "--bs-warning-base": "#ff9933"
   },
@@ -144,7 +144,7 @@
     "--bs-secondary-base": "#CACACA",
     "--bs-success-base": "#015668",
     "--bs-danger-base": "#06648C",
-    "--bs-info-base": "#0e7bbe",
+    "--bs-info-base": "#0F81C7",
     "--bs-warning-base": "#0DE2EA",
     "--bs-link-color": "#cc2640"
   }
