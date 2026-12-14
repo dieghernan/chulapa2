@@ -250,3 +250,36 @@ test("enables PhotoSwipe in the Chulapa skin sink", async ({ page }) => {
   await expect(page.locator('.chulapa-masonry[data-photoswipe-gallery="masonry"] img[alt="Illustrated dunes"]')).toHaveCount(1);
   await expect(page.locator('.chulapa-carousel[data-photoswipe-gallery="carousel"] img[alt="Illustrated dunes"]')).toHaveCount(1);
 });
+
+test("gives repeated carousels their own ids and controls", async ({ page }) => {
+  await page.goto("test/snippets/gallery/");
+  const [first, second] = await page.getByRole("region", { name: "Repeated gallery" }).all();
+  const html = await page.evaluate(async () => (await fetch(location.href)).text());
+  const served = [...html.matchAll(/id="(chulapa-carousel-\d+)"/g)].map((match) => match[1]);
+  // The server repeats the id; the script makes each one unique.
+  expect(new Set(served).size).toBeLessThan(served.length);
+  const ids = await page.locator(".chulapa-carousel").evaluateAll((carousels) => carousels.map((carousel) => carousel.id));
+  expect(new Set(ids).size).toBe(ids.length);
+
+  for (const carousel of [first, second]) {
+    const id = await carousel.getAttribute("id");
+    const targets = await carousel.locator("[data-bs-target]").evaluateAll((controls) => controls.map((control) => control.dataset.bsTarget));
+    expect(targets.length).toBeGreaterThan(0);
+    expect(new Set(targets)).toEqual(new Set([`#${id}`]));
+  }
+
+  // Each control asks only its own carousel to slide.
+  for (const carousel of [first, second]) {
+    await carousel.evaluate((element) => {
+      element.dataset.requestedSlides = "";
+      element.addEventListener("slide.bs.carousel", (event) => {
+        element.dataset.requestedSlides += String(event.to);
+      });
+    });
+  }
+  await second.getByRole("button", { name: "Next image" }).click();
+  await expect(second).toHaveAttribute("data-requested-slides", "1");
+  await first.getByRole("button", { name: "Show image 3" }).click();
+  await expect(first).toHaveAttribute("data-requested-slides", "2");
+  await expect(second).toHaveAttribute("data-requested-slides", "1");
+});

@@ -34,3 +34,12 @@ PhotoSwipe; the external galleries remain ordinary images.
 ## Carousel, manual navigation
 
 {% include snippets/carousel.html internal="madrid" image_alts=page.gallery_alts label="Manual gallery" index_items=3 controls=true indicators=true interval=0 photoswipe=true %}
+
+## Repeated carousels
+
+The same include twice renders the same HTML and the same `id`, as
+jekyll-include-cache's `include_cached` does.
+
+{% include snippets/carousel.html internal="madrid" label="Repeated gallery" index_items=3 controls=true indicators=true interval=0 %}
+
+{% include snippets/carousel.html internal="madrid" label="Repeated gallery" index_items=3 controls=true indicators=true interval=0 %}
