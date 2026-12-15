@@ -283,12 +283,6 @@ color-scheme: light;
   --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
 }
 
-/* Minty sets its buttons in Montserrat. The template's disabled series
-   button inherits the text face, so it follows the enabled link here. */
-& .chulapa-series-link:disabled {
-  font-family: var(--bs-heading-font-family);
-}
-
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.
@@ -954,12 +948,6 @@ color-scheme: light;
 
 & :where(.chulapa-series-progress) {
   --bs-progress-bar-bg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
-}
-
-/* Minty sets its buttons in Montserrat. The template's disabled series
-   button inherits the text face, so it follows the enabled link here. */
-& .chulapa-series-link:disabled {
-  font-family: var(--bs-heading-font-family);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
