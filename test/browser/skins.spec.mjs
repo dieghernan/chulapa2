@@ -312,10 +312,12 @@ for (const [skin] of audited) {
       const fill = await bar.evaluate((bar) => getComputedStyle(bar).getPropertyValue("--bs-progress-bar-bg"));
       expect(fill).toContain("color-mix(in oklch");
     }
-    // The disabled step is a button, yet it keeps the links' type.
+    // Both steps use the same type.
     const font = (control) => control.evaluate((element) => getComputedStyle(element).fontFamily);
     const walk = page.locator(".chulapa-series").first();
-    expect(await font(walk.locator("button.chulapa-series-link")), skin).toBe(await font(walk.locator("a.chulapa-series-link")));
+    const unavailable = walk.locator('.chulapa-series-link[aria-disabled="true"]');
+    const available = walk.locator(".chulapa-series-link[href]");
+    expect(await font(unavailable), skin).toBe(await font(available));
   });
 
   test(`${skin} keeps the side table of contents readable on the page colors`, async ({ page }) => {

@@ -82,13 +82,13 @@
         {%- capture series_previous_title %}{% include snippets/series-chapter-title.html chapter=series_previous %}{% endcapture %}
         <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_previous.url | relative_url | escape }}" title="{{ series_previous_title }}"><i class="bi bi-chevron-left" aria-hidden="true"></i>{{ series_previous_text }}<span class="visually-hidden">: {{ series_previous_title }}</span></a>
         {%- else %}
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled><i class="bi bi-chevron-left" aria-hidden="true"></i>{{ series_previous_text }}</button>
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i>{{ series_previous_text }}</a>
         {%- endif %}
         {%- if series_next %}
         {%- capture series_next_title %}{% include snippets/series-chapter-title.html chapter=series_next %}{% endcapture %}
         <a class="btn-outline btn-sm chulapa-series-link" href="{{ series_next.url | relative_url | escape }}" title="{{ series_next_title }}">{{ series_next_text }}<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: {{ series_next_title }}</span></a>
         {%- else %}
-        <button type="button" class="btn-outline btn-sm chulapa-series-link" disabled>{{ series_next_text }}<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">{{ series_next_text }}<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
         {%- endif %}
       </nav>
     </div>

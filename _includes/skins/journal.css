@@ -67,12 +67,6 @@ color-scheme: light;
   font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
 }
 
-/* The disabled series step inherits the page font. Journal sets every
-   button in News Cycle, so it keeps the links' type. */
-& .chulapa-series-link:disabled {
-  font-family: "News Cycle", "Arial Narrow Bold", sans-serif;
-}
-
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.

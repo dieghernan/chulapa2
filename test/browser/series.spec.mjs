@@ -63,8 +63,14 @@ test("shows a page's position in each of its series", async ({ page }) => {
   await expect(walk.locator("p em")).toHaveText("markets");
   await expect(walk.getByText("Part 1 of 4")).toBeVisible();
   await expect(walk.locator("progress")).toHaveAttribute("aria-label", "A walk through the markets progress, Part 1 of 4");
-  await expect(walk.getByRole("button", { name: "Previous" })).toBeDisabled();
-  await expect(walk.getByRole("link", { name: /^Next\W+walk middle$/ })).toHaveAttribute("href", /\/test\/series\/walk-middle\/$/);
+  const unavailablePrevious = walk.getByRole("link", { name: "Previous", exact: true });
+  const nextChapter = walk.getByRole("link", { name: /^Next\W+walk middle$/ });
+  await expect(unavailablePrevious).toBeDisabled();
+  await expect(unavailablePrevious).not.toHaveAttribute("href");
+  await expect(nextChapter).toHaveAttribute("href", /\/test\/series\/walk-middle\/$/);
+  await nextChapter.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(unavailablePrevious).not.toBeFocused();
   // Previous and next share one width; the step that does not apply looks disabled.
   const [previous, next] = await walk.locator(".chulapa-series-link").evaluateAll((links) =>
     links.map((link) => {
@@ -93,8 +99,14 @@ test("shows a page's position in each of its series", async ({ page }) => {
   const tapas = series(page, "Tapas tour");
   await expect(tapas.getByText("Stop 2 of 2")).toBeVisible();
   await expect(tapas.locator("summary")).toHaveText("Stops: Tapas tour");
-  await expect(tapas.getByRole("link", { name: /^Previous\W+Tapas at the market bars$/ })).toBeVisible();
-  await expect(tapas.getByRole("button", { name: "Next" })).toBeDisabled();
+  const previousChapter = tapas.getByRole("link", { name: /^Previous\W+Tapas at the market bars$/ });
+  await expect(previousChapter).toBeVisible();
+  const unavailableNext = tapas.getByRole("link", { name: "Next", exact: true });
+  await expect(unavailableNext).toBeDisabled();
+  await expect(unavailableNext).not.toHaveAttribute("href");
+  await previousChapter.focus();
+  await page.keyboard.press("Tab");
+  await expect(tapas.locator("summary")).toBeFocused();
 });
 
 test("moves through a series and reports duplicate orders", async ({ page }) => {
