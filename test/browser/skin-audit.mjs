@@ -209,8 +209,8 @@ const paginationTargets = {
 const seriesTargets = {
   "series-label": (page) => page.locator(".chulapa-series p.fw-bold").first(),
   "series-position": (page) => page.locator(".chulapa-series p").nth(1),
-  "series-next": (page) => page.getByRole("link", { name: /^Next/ }).first(),
-  "series-previous": (page) => page.getByRole("link", { name: /^Previous/ }).first(),
+  "series-next": (page) => page.locator(".chulapa-series-nav").getByRole("link", { name: /^Next/, disabled: false }),
+  "series-previous": (page) => page.locator(".chulapa-series-nav").getByRole("link", { name: /^Previous/, disabled: false }),
   "series-summary": (page) => page.locator(".chulapa-series-index summary").first(),
   "series-index-link": (page) => page.locator(".chulapa-series-index a").first(),
 };

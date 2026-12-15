@@ -67,8 +67,10 @@ test("shows a page's position in each of its series", async ({ page }) => {
   const nextChapter = walk.getByRole("link", { name: /^Next\W+walk middle$/ });
   await expect(unavailablePrevious).toBeDisabled();
   await expect(unavailablePrevious).not.toHaveAttribute("href");
-  await expect(unavailablePrevious).toHaveJSProperty("tabIndex", -1);
   await expect(nextChapter).toHaveAttribute("href", /\/test\/series\/walk-middle\/$/);
+  await nextChapter.focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(unavailablePrevious).not.toBeFocused();
   // Previous and next share one width; the step that does not apply looks disabled.
   const [previous, next] = await walk.locator(".chulapa-series-link").evaluateAll((links) =>
     links.map((link) => {
