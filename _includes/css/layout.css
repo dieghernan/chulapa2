@@ -1187,11 +1187,8 @@ body {
   --bs-theme-contrast: var(--bs-bg-body);
 }
 
-/* The step that does not apply on the first or last chapter. It is a button,
-   so it keeps the links' type where a skin styles buttons, as Chulapa's does. */
-.chulapa-series-link:disabled {
-  font-family: inherit;
-  font-variant-ligatures: inherit;
+/* The step that does not apply on the first or last chapter. */
+.chulapa-series-link[aria-disabled="true"] {
   --bs-theme-fg: var(--bs-fg-3);
   --bs-theme-border: var(--bs-border-color);
   cursor: not-allowed;
