@@ -100,8 +100,9 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["solar", "dark", { "--bs-blue-500": "#b58900", "--bs-gray-800": "#073642", "--bs-link-color": "#2aa198" }, "rgb(181, 137, 0)", "600", "600"],
   ["materia", "light", { "--bs-blue-500": "#2196f3", "--bs-gray-600": "#666", "--bs-btn-input-padding-y": "0.625rem" }, "rgb(33, 150, 243)", "500", "500"],
   ["minty", "light", { "--bs-teal-500": "#78c2ad", "--bs-pink-500": "#f3969a", "--bs-radius-5": "0.625rem" }, "rgb(120, 194, 173)", "600", "600"],
+  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(217, 227, 241)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
-  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "25px" }, "rgb(51, 51, 51)", "500", "500"],
+  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
   ["vapor", "dark", { "--bs-purple-500": "#6f42c1", "--bs-cyan-500": "#32fbe2", "--bs-border-width": "0px" }, "rgb(111, 66, 193)", "500", "500"],
 ]) {
@@ -202,9 +203,9 @@ test("sketchy follows the outline at card edges and keeps card group joins squar
         await expect(cards.locator(selector).first()).toHaveCSS(`border-${corner}-radius`, curve);
       }
       await expect(cards.locator(".card-footer").first()).toHaveCSS("border-bottom-left-radius", "3px");
-      const join = width === 1280 ? "0px" : curve;
+      const join = width === 1280 ? "3px 23px" : curve;
       const group = cards.locator(".card-group");
-      await expect(group.locator(".card").first()).toHaveCSS("border-top-right-radius", width === 1280 ? "0px" : "5px 25px");
+      await expect(group.locator(".card").first()).toHaveCSS("border-top-right-radius", width === 1280 ? "5px 25px" : "5px 25px");
       await expect(group.locator(".card-img-top").last()).toHaveCSS("border-top-left-radius", join);
       await expect(group.locator(".card-footer").first()).toHaveCSS("border-bottom-right-radius", join);
     }
@@ -779,4 +780,80 @@ test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ pag
       expect(text, `${name} in ${mode} mode`).toBeGreaterThanOrEqual(3);
     }
   }
+});
+test("morph follows color rules on hero page with title and subtitle", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/morph/test/headers/hero/", { waitUntil: "domcontentloaded" });
+
+  const root = page.locator("html");
+  const header = page.locator(".chulapa-hero");
+  await expect(header).not.toHaveClass(/chulapa-hero-photo/);
+  
+  await root.evaluate((element) => { element.dataset.bsTheme = "light"; });
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await expect(header).toHaveCSS("background-color", "rgb(217, 227, 241)");
+  await expect(header.locator("h1")).toHaveCSS("color", "rgb(123, 138, 184)");
+  await expect(header.locator(".chulapa-subtitle")).toHaveCSS("color", "rgb(123, 138, 184)");
+  
+    const button = header.locator(".chulapa-btn-project").first();
+
+  // Default state
+  await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(button).toHaveCSS("color", "rgb(123, 138, 184)");
+  await expect(button).toHaveCSS("border-top-left-radius", "12px");
+  await expect(button).toHaveCSS("border-top-right-radius", "12px");
+  await expect(button).toHaveCSS("border-bottom-left-radius", "12px");
+  await expect(button).toHaveCSS("border-bottom-right-radius", "12px");
+  
+  // Hover state
+  await button.hover();
+  await expect(button).toHaveCSS("background-color", "rgb(123, 138, 184)");
+  await expect(button).toHaveCSS("color", "rgb(217, 227, 241)");
+  
+});
+test("morph follows color rules on hero with image page with title and subtitle", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/morph/test/headers/hero-photo/", { waitUntil: "domcontentloaded" });
+
+  const root = page.locator("html");
+  const header = page.locator(".chulapa-hero");
+  await expect(header).toHaveClass(/chulapa-hero-photo/);
+  
+  await root.evaluate((element) => { element.dataset.bsTheme = "light"; });
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await expect(header).toHaveCSS("background-color", "rgb(32, 32, 32)");
+  await expect(header.locator("h1")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(header.locator(".chulapa-subtitle")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(header.locator(".btn-group-vertical")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(header.locator(".chulapa-btn-project").first()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(header.locator(".chulapa-btn-project").first()).toHaveCSS("color", "rgb(255, 255, 255)");
+  
+  const button = header.locator(".chulapa-btn-project").first();
+
+  // Default state
+  await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(button).toHaveCSS("border-top-left-radius", "12px");
+  await expect(button).toHaveCSS("border-top-right-radius", "12px");
+  await expect(button).toHaveCSS("border-bottom-left-radius", "0px");
+  await expect(button).toHaveCSS("border-bottom-right-radius", "0px");
+  
+  // Hover state
+  await button.hover();
+  await expect(button).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(button).toHaveCSS("color", "rgb(0, 0, 0)");
+  
+  const button2 = header.locator(".chulapa-btn-project").last();
+  // Default state
+  await expect(button2).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(button2).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(button2).toHaveCSS("border-top-left-radius", "0px");
+  await expect(button2).toHaveCSS("border-top-right-radius", "0px");
+  await expect(button2).toHaveCSS("border-bottom-left-radius", "12px");
+  await expect(button2).toHaveCSS("border-bottom-right-radius", "12px");
+  
+  // Hover state
+  await button2.hover();
+  await expect(button2).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(button2).toHaveCSS("color", "rgb(0, 0, 0)");
 });

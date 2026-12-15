@@ -524,6 +524,23 @@
   color: inherit;
 }
 
+/* Prevent mid-word breaks on mobile and scale hero titles fluidly.
+   Splash = larger range, hero = slightly smaller. */
+.chulapa-hero h1 {
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  line-height: 1.15;
+}
+
+.chulapa-hero.chulapa-splash h1 {
+  font-size: clamp(2.5rem, 9vw + 1rem, 5rem);
+}
+
+.chulapa-hero:not(.chulapa-splash) h1 {
+  font-size: clamp(2.25rem, 8vw + 1rem, 4rem);
+}
+
 /* Chulapa's overlay barely darkens a light photo at the title's height. A
    centered halo keeps the white text readable around every glyph. */
 .chulapa-hero-photo :is(h1, .chulapa-subtitle) {
