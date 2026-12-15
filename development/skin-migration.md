@@ -173,7 +173,7 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 
 Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia, Minty,
 Pulse, Quartz, Sketchy, Slate, Solar, United, Vapor and Yeti follow
-Bootswatch 6.0.0-alpha.2 at one pinned commit. Each skin restates the
+Bootswatch 6.0.0-alpha.2 at pinned revisions. Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
 Bootstrap 6, including the stock contrast of its colors and states.
 `skins/bootswatch-hues.css` rebuilds the color scales from each changed 500
@@ -214,7 +214,10 @@ mint, and Yeti drops the footer's blend so its text reads on the navbar's
 blue. Materia's transitions run only without a reduced motion preference,
 as Bootstrap's own do.
 Sketchy keeps its hand-drawn borders and corners and its Neucha and Cabin
-Sketch typography. The template's own compositions draw the same corners:
+Sketch typography. [Bootswatch's card fix](https://github.com/thomaspark/bootswatch/commit/0af5803032480fdad0ce896f6a0e63bffdfd6f4a)
+derives the inner corners of headers, footers and edge images from the
+card's border width. Card groups keep their square joins.
+The template's own compositions draw the same corners:
 code blocks take its framed `pre` shape, with no frame on the two inner
 `pre` elements of numbered blocks; panels, article and gallery images,
 players and thumbnails take its card corners; callouts and table of

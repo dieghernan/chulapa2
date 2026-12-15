@@ -150,6 +150,67 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
   });
 }
 
+test("sketchy follows the outline at card edges and keeps card group joins square", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sketchy/", { waitUntil: "domcontentloaded" });
+  await page.locator("main").evaluate((main) => {
+    const photo = "test/assets/img/kitchen-sink/forest.webp";
+    main.insertAdjacentHTML("beforeend", `
+      <div id="card-corners">
+        <div class="card">
+          <div class="card-header">Header</div>
+          <div class="card-body">Body</div>
+          <div class="card-footer">Footer</div>
+        </div>
+        <div class="card">
+          <img class="card-img-top" src="${photo}" alt="">
+          <img class="card-img-bottom" src="${photo}" alt="">
+          <div class="card-img-overlay">Overlay</div>
+        </div>
+        <div class="card" dir="ltr">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card" dir="rtl">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card-group">
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">First</div></div>
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">Last</div></div>
+        </div>
+      </div>`);
+  });
+  const cards = page.locator("#card-corners");
+  const curve = "3px 23px";
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["light", "dark"]) {
+      await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+      await expect(cards.locator(".card").first()).toHaveCSS("border-top-left-radius", "5px 25px");
+      for (const [selector, corner] of [
+        [".card-header", "top-left"],
+        [".card-footer", "bottom-right"],
+        [".card-img-top", "top-right"],
+        [".card-img-bottom", "bottom-right"],
+        [".card-img-overlay", "top-left"],
+        ['[dir="ltr"] .card-img-start', "top-left"],
+        ['[dir="ltr"] .card-img-end', "bottom-right"],
+        ['[dir="rtl"] .card-img-start', "bottom-right"],
+        ['[dir="rtl"] .card-img-end', "top-left"],
+      ]) {
+        await expect(cards.locator(selector).first()).toHaveCSS(`border-${corner}-radius`, curve);
+      }
+      await expect(cards.locator(".card-footer").first()).toHaveCSS("border-bottom-left-radius", "3px");
+      const join = width === 1280 ? "0px" : curve;
+      const group = cards.locator(".card-group");
+      await expect(group.locator(".card").first()).toHaveCSS("border-top-right-radius", width === 1280 ? "0px" : "5px 25px");
+      await expect(group.locator(".card-img-top").last()).toHaveCSS("border-top-left-radius", join);
+      await expect(group.locator(".card-footer").first()).toHaveCSS("border-bottom-right-radius", join);
+    }
+  }
+});
+
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
   const skins = ["chulapa", "butterfly-dark", "butterfly-dim", "listen", "twitter-dim", "twitter-lights-out"];

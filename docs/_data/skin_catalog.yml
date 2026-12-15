@@ -49,7 +49,7 @@ united:
 butterfly-dim:
   name: butterfly-dim
   title: Butterfly Dim
-  subtitle: A dark Butterfly
+  subtitle: A midnight butterfly
   author: dieghernan
   url: https://dieghernan.github.io/
   date: '2025-03-03'
@@ -177,7 +177,7 @@ minco:
 monotone:
   name: monotone
   title: Monotone
-  subtitle: Resigned to the monotony of one color
+  subtitle: You become resigned to the monotony of one color
   author: Tophat Themes
   url: https://themesguide.github.io/top-hat/dist/monotone/
   date: '2025-02-10'
@@ -193,7 +193,7 @@ gitdev-dark:
 gitdev:
   name: gitdev
   title: GitDev
-  subtitle: Happy Coding
+  subtitle: Happy coding
   author: dieghernan
   url: https://dieghernan.github.io/
   date: '2022-03-20'
@@ -201,7 +201,7 @@ gitdev:
 universal:
   name: universal
   title: Universal
-  subtitle: Clean & Stylish
+  subtitle: Clean & stylish
   author: Bootstrapious
   date: '2022-03-07'
   image: "/assets/img/skins/universal.webp"
@@ -331,7 +331,7 @@ journal:
 hollar:
   name: hollar
   title: Hollar
-  subtitle: Nature-inspired colors and large type
+  subtitle: A nature toned theme with big font
   author: Tophat Themes
   url: https://themesguide.github.io/top-hat/dist/hollar/
   date: '2015-03-04'
@@ -347,7 +347,7 @@ deeply:
 sketchy:
   name: sketchy
   title: Sketchy
-  subtitle: Drawn by hand
+  subtitle: A hand-drawn look for mockups and mirth
   author: Bootswatch
   url: https://bootswatch.com/sketchy/
   date: '2026-12-14'
@@ -355,7 +355,7 @@ sketchy:
 quartz:
   name: quartz
   title: Quartz
-  subtitle: Glass over a gradient
+  subtitle: A glassmorphic layer
   author: Bootswatch
   url: https://bootswatch.com/quartz/
   date: '2026-12-14'
@@ -363,8 +363,16 @@ quartz:
 vapor:
   name: vapor
   title: Vapor
-  subtitle: A neon glow
+  subtitle: A cyberpunk aesthetic
   author: Bootswatch
   url: https://bootswatch.com/vapor/
   date: '2026-12-14'
   image: "/assets/img/skins/vapor.webp"
+morph:
+  name: morph
+  title: Morph
+  subtitle: A neumorphic layer
+  author: Bootswatch
+  url: https://bootswatch.com/morph/
+  date: '2026-12-15'
+  image: "/assets/img/skins/morph.webp"
