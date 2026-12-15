@@ -256,9 +256,8 @@ color-scheme: light;
   --bs-drawer-color: var(--chulapa-skin-nav-fg);
 }
 
-& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
-  --bs-btn-color: var(--chulapa-skin-nav-fg);
-  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+/* The toggler takes the navbar text color from layout.css. */
+& :where(.chulapa-navbar .btn-close) {
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
 
@@ -271,7 +270,7 @@ color-scheme: light;
    tokens stay as they are everywhere else. */
 & :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
   .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
-  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, .chulapa-cloud,
+  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, [class^="chulapa-cloud"],
   .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
   .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
   .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
@@ -1076,9 +1075,8 @@ color-scheme: light;
   --bs-drawer-color: var(--chulapa-skin-nav-fg);
 }
 
-& :where(.chulapa-navbar :is(.navbar-toggler, .btn-close)) {
-  --bs-btn-color: var(--chulapa-skin-nav-fg);
-  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+/* The toggler takes the navbar text color from layout.css. */
+& :where(.chulapa-navbar .btn-close) {
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
 

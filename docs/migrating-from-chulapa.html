@@ -407,8 +407,8 @@ it. See <a href="custom-css-and-html#swap-the-stylesheet-with-a-script">Swap the
   <li>Google Fonts, <code class="language-plaintext highlighter-rouge">navbar</code> and <code class="language-plaintext highlighter-rouge">footer</code>. When the expanded navbar runs out of
 room, its last menu items now move into a “More” menu instead of wrapping.
 <code class="language-plaintext highlighter-rouge">navbar.style: fab</code> and <code class="language-plaintext highlighter-rouge">dual</code> keep <span class="chulapa">chulapa</span>’s floating button and its
-animation. Its menu now also holds the color mode control and a search link
-that opens the search dialog. In <code class="language-plaintext highlighter-rouge">dual</code>, <code class="language-plaintext highlighter-rouge">navbar.expand: always</code> keeps the
+animation. Its menu keeps the color mode control and the search link, which
+now opens the search dialog. In <code class="language-plaintext highlighter-rouge">dual</code>, <code class="language-plaintext highlighter-rouge">navbar.expand: always</code> keeps the
 top navbar at every width and <code class="language-plaintext highlighter-rouge">never</code> the floating button.</li>
   <li>The <code class="language-plaintext highlighter-rouge">default</code>, <code class="language-plaintext highlighter-rouge">landingpage</code> and <code class="language-plaintext highlighter-rouge">minimal</code> layouts, and
 <code class="language-plaintext highlighter-rouge">header_in_content: true</code> for custom layouts that render their own header.
@@ -641,8 +641,8 @@ and maps the common Sass names to them:</p>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-active</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-disabled</code></td>
     </tr>
     <tr>
-      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-color</code>, <code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-hover-color</code></td>
-      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand</code>, <code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand-hover</code></td>
+      <td><code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-color</code></td>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-skin-nav-brand</code></td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">footer-chulapa-bg-color</code>, <code class="language-plaintext highlighter-rouge">footer-chulapa-text-color</code></td>
@@ -672,6 +672,8 @@ they use, such as <code class="language-plaintext highlighter-rouge">--bs-table-
 surface and text tokens, such as <code class="language-plaintext highlighter-rouge">bg-1</code> and <code class="language-plaintext highlighter-rouge">fg-body</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">border-radius</code>. Set the <code class="language-plaintext highlighter-rouge">radius-*</code> tokens.</li>
   <li><code class="language-plaintext highlighter-rouge">enable-responsive-font-sizes</code>. Bootstrap 6 sizes the headings.</li>
+  <li><code class="language-plaintext highlighter-rouge">navbar-chulapa-brand-hover-color</code>. The navbar brand keeps its color on
+hover.</li>
   <li><code class="language-plaintext highlighter-rouge">navbar-chulapa-toggler-*</code> and <code class="language-plaintext highlighter-rouge">footer-chulapa-icon-*</code>. The toggler
 follows the navbar text color and the footer icons follow the footer
 link color.</li>
@@ -869,8 +871,9 @@ values to RGB for the Disqus embed. See <a href="configuration#disqus-appearance
 If you want to keep one of them, move its embed into a site-owned include,
 render that include from a layout on the pages where you want comments,
 and remove the old <code class="language-plaintext highlighter-rouge">comments.provider</code> value. Keep your existing provider
-settings and thread mapping. A shared custom comments include is planned
-in <a href="https://github.com/dieghernan/chulapa2/issues/116">issue #116</a>.</p>
+settings and thread mapping. To render it in the theme’s comments section,
+put the embed in <code class="language-plaintext highlighter-rouge">_includes/custom/comments.html</code> and set
+<code class="language-plaintext highlighter-rouge">comments.provider: custom</code>. See <a href="configuration#comments">Comments</a>.</p>
 
 <h2 id="analytics" aria-label="Analytics">Analytics<a href="#analytics" class="chulapa-heading-anchor" title="Permalink to Analytics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Analytics</span></a></h2>
 
