@@ -77,7 +77,7 @@ color-scheme: light;
    tokens stay as they are everywhere else. */
 & :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
   .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
-  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, .chulapa-cloud,
+  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, [class^="chulapa-cloud"],
   .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
   .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
   .chulapa-sidetoc):where(:not(.chulapa-landing *)) {

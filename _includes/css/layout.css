@@ -58,17 +58,18 @@
   outline-offset: calc(-1 * var(--bs-focus-ring-width));
 }
 
-/* Opinionated: don't change color when hovering brand */
-.chulapa-navbar .navbar-brand:hover,
-.chulapa-navbar .navbar-brand:focus {
-  color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
-}
 @supports (color: contrast-color(white)) {
   @media (forced-colors: none) {
     :where(.chulapa-navbar .menu-item:focus-visible:not(.disabled, :disabled)) {
       outline-color: contrast-color(var(--bs-menu-item-focus-bg));
     }
   }
+}
+
+/* Opinionated: the brand keeps its color on hover and focus. */
+.chulapa-navbar .navbar-brand:hover,
+.chulapa-navbar .navbar-brand:focus {
+  color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
 }
 
 /* ==========================================================================
@@ -154,6 +155,7 @@
   border-color: currentColor;
 }
 
+/* After the base rule, which it overrides from lg. */
 @media (width >= 1024px) {
   .chulapa-navbar .chulapa-fab-toggle {
     inset-block: var(--chulapa-fab-inset-y) auto;
@@ -228,7 +230,6 @@
 }
 
 .chulapa-fab-menu[open]:not(.hiding) {
-  overflow: hidden;
   clip-path: circle(150% at var(--chulapa-fab-center-x) var(--chulapa-fab-center-y));
 }
 
@@ -477,7 +478,7 @@
   max-block-size: 30vh;
 }
 
-@media (min-width: 1024px) {
+@media (width >= 1024px) {
   .chulapa-header-image {
     max-block-size: 25vh;
   }
@@ -676,7 +677,7 @@ body {
   background-color: color-mix(in oklch, var(--bs-primary-base) 30%, transparent);
 }
 
-@media (min-width: 576px) {
+@media (width >= 576px) {
   .chulapa-indexcard {
     flex-direction: row;
   }
@@ -747,7 +748,7 @@ body {
 }
 
 .chulapa-author .avatar-img {
-  border-radius: var(--bs-avatar-border-radius, 50%);
+  border-radius: var(--bs-avatar-border-radius);
 }
 
 /* Chulapa's author card and share links keep links in the text color until hovered. */
@@ -813,7 +814,7 @@ body {
 
 #markdown-toc a {
   display: block;
-  padding-block: 0.25rem;
+  padding-block: var(--bs-spacer-1);
   color: var(--bs-fg-body);
   text-decoration: none;
   border: var(--bs-border-width) solid transparent;
@@ -856,7 +857,7 @@ body {
 #sidetoc .nav {
   --bs-nav-gap: 0;
   --bs-nav-link-padding-x: var(--bs-spacer-4);
-  --bs-nav-link-padding-y: 0.25rem;
+  --bs-nav-link-padding-y: var(--bs-spacer-1);
   --bs-nav-link-color: var(--bs-fg-2);
   --bs-nav-link-hover-color: var(--bs-link-hover-color);
   --bs-nav-link-hover-bg: transparent;
@@ -883,7 +884,7 @@ body {
 }
 
 #sidetoc .nav .nav .nav .nav-link {
-  padding-inline-start: calc(var(--bs-nav-link-padding-x) + 1.5rem);
+  padding-inline-start: calc(var(--bs-nav-link-padding-x) + 2 * var(--bs-spacer-4));
 }
 
 /* Bootstrap's ScrollSpy also marks the parent of the current subsection;
@@ -1075,7 +1076,7 @@ body {
 /* Bootstrap's link button keeps the whole column clickable and accents only
    its text and chevron on hover. At rest it takes the text color. */
 .chulapa-post-nav .btn-link {
-  --bs-btn-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
+  --bs-btn-color: var(--bs-fg-body);
 }
 
 /* The landing page's hover color is its text color, so the title takes the
@@ -1090,7 +1091,7 @@ body {
 .chulapa-pagination .pagination {
   --_pagination-fill: var(--chulapa-post-nav-hover-bg, var(--bs-primary-bg));
   --_pagination-fill-color: var(--chulapa-post-nav-hover-color, var(--bs-primary-contrast));
-  --bs-pagination-color: var(--chulapa-post-nav-color, var(--bs-fg-body));
+  --bs-pagination-color: var(--bs-fg-body);
   --bs-pagination-bg: transparent;
   --bs-pagination-border-color: transparent;
   --bs-pagination-hover-color: var(--_pagination-fill-color);
@@ -1128,7 +1129,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-@media (min-width: 992px) {
+@media (width >= 1024px) {
   .chulapa-series-columns-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1289,7 +1290,7 @@ details:not(.accordion-item)[open] > summary::before {
   column-gap: var(--bs-spacer-2);
 }
 
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .chulapa-masonry {
     column-count: 3;
   }
@@ -1387,7 +1388,7 @@ details:not(.accordion-item)[open] > summary::before {
   background-position: left var(--bs-spacer-3) center;
   background-repeat: no-repeat;
   background-size: 0.25rem calc(100% - 2 * var(--bs-spacer-3));
-  border: 1px solid color-mix(in oklab, var(--chulapa-callout-accent) 45%, var(--bs-bg-body));
+  border: var(--bs-border-width) solid color-mix(in oklab, var(--chulapa-callout-accent) 45%, var(--bs-bg-body));
   border-radius: var(--bs-radius-5);
   overflow-wrap: anywhere;
 }
@@ -1403,7 +1404,7 @@ details:not(.accordion-item)[open] > summary::before {
 }
 
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) a {
-  font-weight: var(--bs-font-weight-medium, 500);
+  font-weight: var(--bs-font-weight-medium);
 }
 
 :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution)
@@ -1418,7 +1419,7 @@ details:not(.accordion-item)[open] > summary::before {
   margin-block-end: var(--bs-spacer-3);
   padding-inline-start: 1.5em;
   color: var(--chulapa-callout-title-color);
-  font-weight: var(--bs-font-weight-semibold, 600);
+  font-weight: var(--bs-font-weight-semibold);
   content: var(--chulapa-callout-title);
 }
 
@@ -1724,6 +1725,8 @@ pre.chulapa-copy-pre,
 article .table > thead > tr > th {
   border-block-end: 2px solid var(--bs-primary-bg);
 }
+
+/* The Giscus frame follows the page color scheme. */
 #chulapa-comments iframe.giscus-frame {
   color-scheme: inherit;
 }

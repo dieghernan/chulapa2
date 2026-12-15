@@ -84,8 +84,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Google Fonts, `navbar` and `footer`. When the expanded navbar runs out of
   room, its last menu items now move into a "More" menu instead of wrapping.
   `navbar.style: fab` and `dual` keep <span class="chulapa">chulapa</span>'s floating button and its
-  animation. Its menu now also holds the color mode control and a search link
-  that opens the search dialog. In `dual`, `navbar.expand: always` keeps the
+  animation. Its menu keeps the color mode control and the search link, which
+  now opens the search dialog. In `dual`, `navbar.expand: always` keeps the
   top navbar at every width and `never` the floating button.
 - The `default`, `landingpage` and `minimal` layouts, and
   `header_in_content: true` for custom layouts that render their own header.
@@ -277,7 +277,7 @@ and maps the common Sass names to them:
 | `navbar-chulapa-bg-color`, `navbar-chulapa-text-color` | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` |
 | `navbar-chulapa-hover-color`, `navbar-chulapa-hover-bg-color` | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` |
 | `navbar-chulapa-active-color`, `navbar-chulapa-disabled-color` | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` |
-| `navbar-chulapa-brand-color`, `navbar-chulapa-brand-hover-color` | `--chulapa-skin-nav-brand`, `--chulapa-skin-nav-brand-hover` |
+| `navbar-chulapa-brand-color` | `--chulapa-skin-nav-brand` |
 | `footer-chulapa-bg-color`, `footer-chulapa-text-color` | `--chulapa-footer-bg`, `--chulapa-footer-color` |
 | `footer-chulapa-link-color`, `footer-chulapa-hover-color` | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` |
 
@@ -297,6 +297,8 @@ These names build without effect:
   surface and text tokens, such as `bg-1` and `fg-body`.
 - `border-radius`. Set the `radius-*` tokens.
 - `enable-responsive-font-sizes`. Bootstrap 6 sizes the headings.
+- `navbar-chulapa-brand-hover-color`. The navbar brand keeps its color on
+  hover.
 - `navbar-chulapa-toggler-*` and `footer-chulapa-icon-*`. The toggler
   follows the navbar text color and the footer icons follow the footer
   link color.
@@ -490,8 +492,9 @@ Cusdis, Cactus Comments and Welcomments are no longer built-in providers.
 If you want to keep one of them, move its embed into a site-owned include,
 render that include from a layout on the pages where you want comments,
 and remove the old `comments.provider` value. Keep your existing provider
-settings and thread mapping. A shared custom comments include is planned
-in [issue #116](https://github.com/dieghernan/chulapa2/issues/116).
+settings and thread mapping. To render it in the theme's comments section,
+put the embed in `_includes/custom/comments.html` and set
+`comments.provider: custom`. See [Comments](configuration#comments).
 
 ## Analytics
 

@@ -126,7 +126,7 @@ test("keeps the series readable in both color modes at every width", async ({ pa
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/dual/test/series/walk-start/");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    if (width < 992) {
+    if (width < 1024) {
       await expect(page.locator(".chulapa-series-indices")).toHaveCSS("grid-template-columns", /^\d+(\.\d+)?px$/);
       continue;
     }
