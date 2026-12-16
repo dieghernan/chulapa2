@@ -161,12 +161,11 @@ test("offers the configured palette selector at small, medium and large widths",
   for (const width of [640, 820, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/themed/");
+    // The color mode button stays in the navbar, next to the toggler on the
+    // collapsed one.
     const menu = page.getByRole("button", { name: "Toggle navigation" });
-    if (width === 640) {
-      await menu.click();
-    } else {
-      await expect(menu).toBeHidden();
-    }
+    if (width === 640) await expect(menu).toBeVisible();
+    else await expect(menu).toBeHidden();
 
     const themeMenu = colorMode(page);
     await expect(themeMenu.trigger).toBeVisible();

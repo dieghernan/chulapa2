@@ -65,11 +65,7 @@ for (const width of [390, 1280]) {
   test(`fills the navbar from the primary color without a skin at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/legacy-vars/");
-    const toggle = page.getByRole("button", { name: "Toggle navigation" });
-    const collapsed = await toggle.isVisible();
-    if (collapsed) await toggle.click();
     await colorMode(page).choose("dark");
-    if (collapsed) await page.getByRole("button", { name: "Close menu" }).click();
     await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
 
     const { navigation, brand } = await expectReadableNavbar(page, "dark");

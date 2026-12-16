@@ -154,9 +154,6 @@ test("inherits the navbar palette in the theme menu at mobile and desktop widths
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/skins/towards/");
     const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
-    const drawer = navbar.getByRole("button", { name: "Toggle navigation" });
-    if (await drawer.isVisible()) await drawer.click();
-
     const selector = colorMode(page);
     const menu = navbar.locator("#site-color-mode-options");
     const dark = menu.getByRole("button", { name: "Dark theme" });

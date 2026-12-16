@@ -3,11 +3,7 @@ import { colorMode } from "./color-mode-control.mjs";
 import { readContrast } from "./contrast.mjs";
 
 async function selectDarkMode(page) {
-  const toggle = page.getByRole("button", { name: "Toggle navigation" });
-  const isCollapsed = await toggle.isVisible();
-  if (isCollapsed) await toggle.click();
   await colorMode(page).choose("dark");
-  if (isCollapsed) await page.getByRole("button", { name: "Close menu" }).click();
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
 }
 

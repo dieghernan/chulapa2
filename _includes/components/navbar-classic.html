@@ -17,20 +17,16 @@
 {%- case expand -%}
   {%- when 'always' -%}
     {%- assign nav_expand = ' navbar-expand' -%}
-    {%- assign button_order = ' order-last' -%}
   {%- when 'never' -%}
     {%- assign nav_expand = '' -%}
-    {%- assign button_order = '' -%}
   {%- when 'sm', 'md', 'lg', 'xl' -%}
     {%- assign nav_expand = expand | prepend: ' ' | append: ':navbar-expand' -%}
-    {%- assign button_order = expand | prepend: ' ' | append: ':order-last' -%}
   {%- else -%}
     {%- assign nav_expand = ' md:navbar-expand' -%}
-    {%- assign button_order = ' md:order-last' -%}
 {%- endcase %}
 {%- comment %} navbar.style: dual shows this navbar from its breakpoint up. {% endcomment %}
 {%- if include.from %}{% assign nav_expand = nav_expand | append: ' d-none ' | append: include.from | append: ':d-flex' %}{% endif %}
-<nav class="chulapa-navbar navbar{{ nav_expand }} gap-1 bg-1 border-bottom" aria-label="{{ ui.navbar.label | default: ui_en.navbar.label | escape }}">
+<nav class="chulapa-navbar navbar{{ nav_expand }} bg-1 border-bottom" aria-label="{{ ui.navbar.label | default: ui_en.navbar.label | escape }}">
   <div class="lg:container">
     <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="{{ brand_url | absolute_url | escape }}">
       {%- if site.navbar.brand.img %}
@@ -38,38 +34,7 @@
       {%- endif %}
       <span>{{ brand_title }}</span>
     </a>
-    {%- if search_provider != '' or  show_color_mode_selector %}
-    {%- comment %}
-      The search and color selector icons stay out of the drawer, so they show 
-      at every width; in the expanded navbar they follow the menu. Without 
-      JavaScript the search icon opens the search page. The search page itself 
-      has no dialog.
-      
-      A small margin is needed in the navbar toggler to account for the space of
-      the buttons.
-    {%- endcomment %}
-    {%- assign toggle_margin = " ms-1" %}
-    <div class="d-flex gap-1 ms-auto{{ button_order }}">
-    {%- if search_provider != '' %}
-      <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="{{ search_url | absolute_url | escape }}"
-         aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
-         data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endunless %}>
-        <i class="bi bi-search" aria-hidden="true"></i>
-      </a>
-    {%- endif %}
-    {%- if show_color_mode_selector %}
-      {%- capture navbar_theme_selector -%}{% include components/theme-selector.html mode = 'button' %}{%- endcapture %}
-{% include snippets/indent-markup.html html=navbar_theme_selector prefix='      ' %}
-    {%- endif %}
-    </div>
-    {%- endif %}
-    {%- if nav_items.size > 0 or show_color_mode_selector %}
-    {%- comment %}
-      The toggler should be always last to win over the search and color icons.
-    {%- endcomment %}
-    <button class="btn-icon navbar-toggler chulapa-navbar-action order-last{{ toggle_margin }}" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="{{ ui.navbar.toggle | default: ui_en.navbar.toggle | escape }}">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
+    {%- if nav_items.size > 0 %}
     <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
             data-more-label="{{ ui.navbar.more | default: ui_en.navbar.more | escape }}">
       <div class="drawer-header">
@@ -83,6 +48,33 @@
         </ul>
       </div>
     </dialog>
+    {%- endif %}
+    {%- if search_provider != '' or show_color_mode_selector or nav_items.size > 0 %}
+    {%- comment %}
+      The search and color mode buttons stay out of the drawer, so they show
+      at every width. They follow the menu, as in the source order: the
+      collapsed drawer takes no room, and the toggler hides once the navbar
+      expands. Without JavaScript the search button opens the search page,
+      which has no dialog of its own.
+    {%- endcomment %}
+    <div class="d-flex align-items-center gap-1 ms-auto">
+      {%- if search_provider != '' %}
+      <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="{{ search_url | absolute_url | escape }}"
+         aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
+         data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search"{% endunless %}>
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </a>
+      {%- endif %}
+      {%- if show_color_mode_selector %}
+      {%- capture navbar_theme_selector -%}{% include components/theme-selector.html mode='button' %}{%- endcapture %}
+{% include snippets/indent-markup.html html=navbar_theme_selector prefix='      ' %}
+      {%- endif %}
+      {%- if nav_items.size > 0 %}
+      <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="{{ ui.navbar.toggle | default: ui_en.navbar.toggle | escape }}">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      {%- endif %}
+    </div>
     {%- endif %}
   </div>
 </nav>

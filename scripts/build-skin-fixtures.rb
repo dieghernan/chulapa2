@@ -59,6 +59,8 @@ index = Jekyll::Site.new(Jekyll.configuration(
   "url" => url,
   # The site's Home and About links have no page among the previews.
   "navbar" => { "nav" => [] },
+  # The color mode button then shows in a navbar without a menu.
+  "chulapa-skin" => { "use-dual-mode" => true },
   "unpublished" => true,
   "quiet" => true
 ))
