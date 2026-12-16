@@ -154,7 +154,7 @@ test("loads the icons for a post whose only icons are in the footer", async ({ p
 
 test("adds no footer row to pages without the options", async ({ page }) => {
   await page.goto("test/article/toc/");
-  await expect(page.locator("main > .container > .row")).toHaveCount(1);
+  await expect(page.locator("main > .lg\\:container > .row")).toHaveCount(1);
 });
 
 test("shows related documents in a carousel of text cards (#33, #136, #205)", async ({ page }) => {

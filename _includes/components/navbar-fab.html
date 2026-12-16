@@ -51,7 +51,7 @@
           </li>
           {%- endif %}
           {%- if show_color_mode_selector %}
-          {%- capture fab_theme_selector -%}{% include components/theme-selector.html id='fab-color-mode' %}{%- endcapture %}
+          {%- capture fab_theme_selector -%}{% include components/theme-selector.html id='fab-color-mode' mode='list' %}{%- endcapture %}
 {% include snippets/indent-markup.html html=fab_theme_selector prefix='          ' %}
           {%- endif %}
         </ul>
@@ -62,7 +62,7 @@
 {%- comment %} Without JavaScript the button cannot open its dialog, so the links show in a plain bar. {% endcomment %}
 <noscript>
   <nav class="chulapa-navbar navbar bg-1 border-bottom{{ fab_hide }}" aria-label="{{ fab_label }}">
-    <div class="container flex-wrap">
+    <div class="lg:container flex-wrap">
       <a class="navbar-brand fs-lg fw-bold" href="{{ brand_url | absolute_url | escape }}"><span>{{ brand_title }}</span></a>
       <ul class="navbar-nav flex-row flex-wrap column-gap-3">
         {%- for item in site.navbar.nav %}

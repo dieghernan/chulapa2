@@ -57,18 +57,18 @@ chulapa_citable: true
       {%- if page_header != empty %}
       {{ page_header }}
       {%- endif %}
-      <div class="container">
+      <div class="lg:container">
         {%- if page.show_breadcrumb or page.show_date or page.show_sociallinks %}
         {% include components/breadcrumbdatesocial.html %}
         {%- endif %}
         <div class="row{% unless page.show_author %} justify-content-center{% endunless %}">
           {%- if page.show_author %}
-          <aside class="col-12 lg:col-2 pt-5" aria-label="{{ ui.author | default: ui_en.author | escape }}">
+          <aside class="lg:col-2 pt-5" aria-label="{{ ui.author | default: ui_en.author | escape }}">
             {% include components/author.html %}
           </aside>
           {%- endif %}
           {%- comment %} Without the author column, the offset keeps the article centered next to the side table of contents. {% endcomment %}
-          <article class="col-12 lg:col-8{% if page_sidetoc contains '<li' %}{% unless page.show_author %} lg:offset-2{% endunless %}{% endif %} py-5"{% if page_toc contains '<li' %} data-bs-spy="scroll" data-bs-target="#chulapa-toc"{% endif %}>
+          <article class="lg:col-8{% if page_sidetoc contains '<li' %}{% unless page.show_author %} lg:offset-2{% endunless %}{% endif %} py-5"{% if page_toc contains '<li' %} data-bs-spy="scroll" data-bs-target="#chulapa-toc"{% endif %}>
             {%- if page_header == empty and page.title %}
             <h1 class="p-name">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
             {%- endif %}
@@ -97,7 +97,7 @@ chulapa_citable: true
         </div>
         {%- if footer_nav != '' or footer_categories != '' or footer_tags != '' or footer_related != '' or footer_random != '' %}
         <div class="row justify-content-center">
-          <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+          <div class="lg:col-8 d-flex flex-column gap-5 pb-5">
             {%- if footer_nav != '' %}
             {{ footer_nav }}
             {%- endif %}

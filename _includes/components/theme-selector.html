@@ -10,6 +10,7 @@
 {% comment %} In navbar.style: dual, the floating button's menu repeats the control with its own id. {% endcomment %}
 {% assign color_mode_id = include.id | default: 'site-color-mode' %}
 {% assign alternate_scheme = dark_skin_scheme | default: alternate_mode %}
+{% assign selector_mode = include.mode | default: 'list' %}
 {% assign main_mode_icon = 'bi-sun-fill' %}
 {% if main_mode == 'dark' %}{% assign main_mode_icon = 'bi-moon-stars-fill' %}{% endif %}
 {% assign alternate_mode_icon = 'bi-sun-fill' %}
@@ -21,6 +22,7 @@
   {% assign main_mode_label = ui.color_mode[main_mode] | default: ui_en.color_mode[main_mode] %}
   {% assign alternate_mode_label = ui.color_mode[alternate_scheme] | default: ui_en.color_mode[alternate_scheme] %}
 {% endif %}
+{% if selector_mode == 'list' %}
 <li class="nav-item position-relative" id="{{ color_mode_id }}-control" data-color-mode-control hidden>
   <button class="nav-link" type="button" id="{{ color_mode_id }}" data-bs-toggle="menu"
           data-bs-placement="bottom-end" aria-expanded="false" aria-controls="{{ color_mode_id }}-options"
@@ -41,4 +43,25 @@
     </button>
   </div>
 </li>
+{% else if selector_mode == 'button' %}
+<div id="{{ color_mode_id }}-control" data-color-mode-control hidden>
+  <button class="btn-icon chulapa-navbar-action" type="button" id="{{ color_mode_id }}" data-bs-toggle="menu"
+          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="{{ color_mode_id }}-options"
+          aria-label="{{ ui.color_mode.label | default: ui_en.color_mode.label | escape }}"
+          data-state-label="{{ ui.color_mode.state | default: ui_en.color_mode.state | escape }}">
+    <span class="bi {{ main_mode_icon }}" id="{{ color_mode_id }}-icon" data-color-mode-icon aria-hidden="true"></span>
+  </button>
+  <div class="menu" id="{{ color_mode_id }}-options" aria-labelledby="{{ color_mode_id }}">
+    <button type="button" class="menu-item" data-color-mode="{{ main_mode }}" aria-pressed="false">
+      <span class="bi {{ main_mode_icon }}" aria-hidden="true"></span> {{ main_mode_label | escape }}
+    </button>
+    <button type="button" class="menu-item" data-color-mode="{{ alternate_mode }}" aria-pressed="false">
+      <span class="bi {{ alternate_mode_icon }}" aria-hidden="true"></span> {{ alternate_mode_label | escape }}
+    </button>
+    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+      <span class="bi bi-circle-half" aria-hidden="true"></span> {{ ui.color_mode.system | default: ui_en.color_mode.system | escape }}
+    </button>
+  </div>
+</div>
+{% endif %}
 {% endif %}
