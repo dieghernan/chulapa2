@@ -500,8 +500,8 @@ chulapa-skin:
   use-dual-mode: true
 ```
 
-The navbar gains a selector with **Light theme**, **Dark theme** and
-**System theme**. The alternate appearance comes from:
+The navbar gains a button, shown at every width, with **Light theme**,
+**Dark theme** and **System theme**. The alternate appearance comes from:
 
 - The skin's named counterpart, when it has one, such as `gitdev-dark` for
   `gitdev`. The [theming reference](theming#bundled-skins) lists the pairs.
@@ -2320,9 +2320,9 @@ noindex`, stays out of the local index. To add a search box to a page, see
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
 | `navbar.nav` | | Menu items, each with `title` and `url`, or `title` and a `child` list of `title` and `url` for a submenu. |
 
-When the expanded navbar runs out of room, its last items move into a
-"More" menu. The current page's item and the color mode selector stay in the
-bar.
+The search and color mode buttons stay out of the drawer, so they show at
+every width. When the expanded navbar runs out of room, its last items move
+into a "More" menu. The current page's item stays in the bar.
 
 ## Footer
 

@@ -129,40 +129,11 @@
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
     <header class="sticky-top" id="site-header">
-      <nav class="chulapa-navbar navbar md:navbar-expand gap-1 bg-1 border-bottom" aria-label="Primary">
+      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
         <div class="lg:container">
           <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
             <span><span class="chulapa">chulapa2</span></span>
           </a>
-          <div class="d-flex gap-1 ms-auto md:order-last">
-            <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="https://dieghernan.github.io/chulapa2/search"
-               aria-label="Search" title="Search"
-               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
-              <i class="bi bi-search" aria-hidden="true"></i>
-            </a>
-            <div id="site-color-mode-control" data-color-mode-control hidden>
-              <button class="btn-icon chulapa-navbar-action" type="button" id="site-color-mode" data-bs-toggle="menu"
-                      data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                      aria-label="Color mode"
-                      data-state-label="Color mode: %mode%">
-                <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
-              </button>
-              <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
-                <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
-                  <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
-                </button>
-                <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
-                  <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
-                </button>
-                <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
-                  <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
-                </button>
-              </div>
-            </div>
-          </div>
-          <button class="btn-icon navbar-toggler chulapa-navbar-action order-last ms-1" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon" aria-hidden="true"></span>
-          </button>
           <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
                   data-more-label="More">
             <div class="drawer-header">
@@ -189,6 +160,35 @@
               </ul>
             </div>
           </dialog>
+          <div class="d-flex align-items-center gap-1 ms-auto">
+            <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="https://dieghernan.github.io/chulapa2/search"
+               aria-label="Search" title="Search"
+               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </a>
+            <div class="position-relative" id="site-color-mode-control" data-color-mode-control hidden>
+              <button class="btn-icon chulapa-navbar-action" type="button" id="site-color-mode" data-bs-toggle="menu"
+                      data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                      aria-label="Color mode"
+                      data-state-label="Color mode: %mode%">
+                <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
+              </button>
+              <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                  <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                  <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                  <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                </button>
+              </div>
+            </div>
+            <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
       </nav>
       <dialog class="dialog dialog-lg dialog-scrollable sm-down:dialog-fullscreen chulapa-search-dialog" id="chulapa-search" aria-labelledby="chulapa-search-title">
@@ -402,22 +402,22 @@
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/05/02/dean-village.html">Dean Village</a></p>
-                    <p class="card-text small mb-0">Dean Village (from dene, meaning ‘deep valley’) is a former village immediately northwest of the city centre of Edinburgh, Scotland....</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2018/11/09/urban_art.html">Urban art</a></p>
+                    <p class="card-text small mb-0">Creativity is everywhere</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-05-02T00:00:00+00:00">May 2019</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2018-11-09T00:00:00+00:00">November 2018</time>
                   </div>
                 </div>
               </li>
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2018/11/09/urban_art.html">Urban art</a></p>
-                    <p class="card-text small mb-0">Creativity is everywhere</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/05/02/dean-village.html">Dean Village</a></p>
+                    <p class="card-text small mb-0">Dean Village (from dene, meaning ‘deep valley’) is a former village immediately northwest of the city centre of Edinburgh, Scotland....</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2018-11-09T00:00:00+00:00">November 2018</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-05-02T00:00:00+00:00">May 2019</time>
                   </div>
                 </div>
               </li>
