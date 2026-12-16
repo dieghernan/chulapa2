@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-15 -->
+    <!-- Page build 2026-12-16 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,17 +134,38 @@
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
     <header class="sticky-top" id="site-header">
-      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
-        <div class="container">
+      <nav class="chulapa-navbar navbar md:navbar-expand gap-1 bg-1 border-bottom" aria-label="Primary">
+        <div class="lg:container">
           <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
             <span><span class="chulapa">chulapa2</span></span>
           </a>
-          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
-             aria-label="Search" title="Search"
-             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
-            <i class="bi bi-search" aria-hidden="true"></i>
-          </a>
-          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+          <div class="d-flex gap-1 ms-auto md:order-last">
+            <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="https://dieghernan.github.io/chulapa2/search"
+               aria-label="Search" title="Search"
+               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </a>
+            <div id="site-color-mode-control" data-color-mode-control hidden>
+              <button class="btn-icon chulapa-navbar-action" type="button" id="site-color-mode" data-bs-toggle="menu"
+                      data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                      aria-label="Color mode"
+                      data-state-label="Color mode: %mode%">
+                <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
+              </button>
+              <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                  <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                  <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                  <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action order-last ms-1" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
           <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
@@ -154,7 +175,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
             </div>
             <div class="drawer-body">
-              <ul class="navbar-nav text-start md:ms-auto">
+              <ul class="navbar-nav text-start">
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
                 </li>
@@ -169,26 +190,6 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
-                </li>
-                <li class="nav-item position-relative" id="site-color-mode-control" data-color-mode-control hidden>
-                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
-                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode"
-                          data-state-label="Color mode: %mode%">
-                    <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
-                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-                  </button>
-                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
-                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
-                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
-                    </button>
-                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
-                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
-                    </button>
-                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
-                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
-                    </button>
-                  </div>
                 </li>
               </ul>
             </div>
@@ -239,7 +240,7 @@
       <data class="u-photo u-featured" value="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" hidden></data>
       <data class="dt-published" value="2015-01-15T00:00:00+00:00" hidden></data>
       <header class="chulapa-header text-start">
-        <div class="container pt-7">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
             <div class="col-12 lg:col-8">
               <h1 class="p-name fs-4xl">Pirates arrrr</h1>
@@ -248,7 +249,7 @@
           </div>
         </div>
       </header>
-      <div class="container">
+      <div class="lg:container">
         <div class="row my-1 small">
           <div class="col lg:col-5 lg:offset-2">
             <nav class="chulapa-breadcrumb" aria-label="Breadcrumb">
@@ -271,7 +272,7 @@
           </div>
         </div>
         <div class="row">
-          <aside class="col-12 lg:col-2 pt-5" aria-label="Author">
+          <aside class="lg:col-2 pt-5" aria-label="Author">
             <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
                 <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
@@ -289,7 +290,7 @@
               </div>
             </div>
           </aside>
-          <article class="col-12 lg:col-8 py-5">
+          <article class="lg:col-8 py-5">
             <div class="e-content">
               <p>Piracy is typically an act of robbery or criminal violence at sea. The term can
 include acts committed on land, in the air, or in other major bodies of water or
@@ -324,7 +325,7 @@ refer to raids across land borders by non-state agents.</p>
           </article>
         </div>
         <div class="row justify-content-center">
-          <div class="col-12 lg:col-8 d-flex flex-column gap-5 pb-5">
+          <div class="lg:col-8 d-flex flex-column gap-5 pb-5">
             <nav class="chulapa-post-nav" aria-label="Adjacent pages">
           <ul class="row g-3 list-unstyled mb-0">
             <li class="col-6">
@@ -403,9 +404,9 @@ refer to raids across land borders by non-state agents.</p>
         </div>
       </div>
     
-      <section id="chulapa-comments" class="container my-4" aria-label="Comments">
+      <section id="chulapa-comments" class="lg:container my-4" aria-label="Comments">
         <div class="row justify-content-center">
-          <div class="col-12 lg:col-8">
+          <div class="lg:col-8">
             <div id="disfora-widget" data-page-url="https://dieghernan.github.io/chulapa2/blog/2015/01/15/pirates.html"></div>
             <script src="https://disfora.com/public/disfora.js" async
                     data-floating-button="true"></script>
@@ -415,7 +416,7 @@ refer to raids across land borders by non-state agents.</p>
     </main>
 
     <footer class="chulapa-footer mt-auto py-6">
-      <div class="container d-flex flex-column gap-5 text-center">
+      <div class="lg:container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
             <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>

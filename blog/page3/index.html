@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-15 -->
+    <!-- Page build 2026-12-16 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -89,17 +89,38 @@
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
     <header class="sticky-top" id="site-header">
-      <nav class="chulapa-navbar navbar md:navbar-expand bg-1 border-bottom" aria-label="Primary">
-        <div class="container">
+      <nav class="chulapa-navbar navbar md:navbar-expand gap-1 bg-1 border-bottom" aria-label="Primary">
+        <div class="lg:container">
           <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="https://dieghernan.github.io/chulapa2/">
             <span><span class="chulapa">chulapa2</span></span>
           </a>
-          <a class="btn-icon chulapa-navbar-action chulapa-search-toggle ms-auto md:order-last" href="https://dieghernan.github.io/chulapa2/search"
-             aria-label="Search" title="Search"
-             data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
-            <i class="bi bi-search" aria-hidden="true"></i>
-          </a>
-          <button class="btn-icon navbar-toggler chulapa-navbar-action" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
+          <div class="d-flex gap-1 ms-auto md:order-last">
+            <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="https://dieghernan.github.io/chulapa2/search"
+               aria-label="Search" title="Search"
+               data-bs-toggle="dialog" data-bs-target="#chulapa-search" aria-controls="chulapa-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </a>
+            <div id="site-color-mode-control" data-color-mode-control hidden>
+              <button class="btn-icon chulapa-navbar-action" type="button" id="site-color-mode" data-bs-toggle="menu"
+                      data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
+                      aria-label="Color mode"
+                      data-state-label="Color mode: %mode%">
+                <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
+              </button>
+              <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
+                <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
+                  <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
+                  <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
+                </button>
+                <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
+                  <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-icon navbar-toggler chulapa-navbar-action order-last ms-1" type="button" data-bs-toggle="drawer" data-bs-target="#primary-menu" aria-controls="primary-menu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
           <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
@@ -109,7 +130,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
             </div>
             <div class="drawer-body">
-              <ul class="navbar-nav text-start md:ms-auto">
+              <ul class="navbar-nav text-start">
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/blog/"><span>Blog</span></a>
                 </li>
@@ -124,26 +145,6 @@
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
-                </li>
-                <li class="nav-item position-relative" id="site-color-mode-control" data-color-mode-control hidden>
-                  <button class="nav-link" type="button" id="site-color-mode" data-bs-toggle="menu"
-                          data-bs-placement="bottom-end" aria-expanded="false" aria-controls="site-color-mode-options"
-                          aria-label="Color mode"
-                          data-state-label="Color mode: %mode%">
-                    <span class="bi bi-sun-fill" id="site-color-mode-icon" data-color-mode-icon aria-hidden="true"></span>
-                    <span class="bi bi-chevron-expand" aria-hidden="true"></span>
-                  </button>
-                  <div class="menu" id="site-color-mode-options" aria-labelledby="site-color-mode">
-                    <button type="button" class="menu-item" data-color-mode="light" aria-pressed="false">
-                      <span class="bi bi-sun-fill" aria-hidden="true"></span> Light theme
-                    </button>
-                    <button type="button" class="menu-item" data-color-mode="dark" aria-pressed="false">
-                      <span class="bi bi-moon-stars-fill" aria-hidden="true"></span> Dark theme
-                    </button>
-                    <button type="button" class="menu-item" data-color-mode="system" aria-pressed="false">
-                      <span class="bi bi-circle-half" aria-hidden="true"></span> System theme
-                    </button>
-                  </div>
                 </li>
               </ul>
             </div>
@@ -201,7 +202,7 @@
 <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0 chulapa-hero-photo">
   <img class="chulapa-hero-img" src="https://dieghernan.github.io/chulapa2/assets/img/site/home.webp" fetchpriority="high"
        alt="Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.">
-  <div class="container py-7">
+  <div class="lg:container py-7">
     <div class="row justify-content-center">
       <div class="col-12">
         <h1 class="p-name fs-5xl">Blog</h1>
@@ -211,9 +212,9 @@
     </div>
   </div>
 </header>
-<main class="container pb-5 flex-fill" id="chulapa-content" tabindex="-1">
+<main class="lg:container pb-5 flex-fill" id="chulapa-content" tabindex="-1">
   <div class="row pt-3 mt-5">
-    <section class="col-12 md:col-8 md:offset-2" aria-label="Posts">
+    <section class="md:col-8 md:offset-2" aria-label="Posts">
       <ul class="list-unstyled d-flex flex-column gap-3 chulapa-indexcards">
   <li class="card chulapa-indexcard h-entry">
     <span class="p-author h-card" hidden>
@@ -289,7 +290,7 @@
   </div>
 </main>
 </div>
-<nav class="container chulapa-pagination my-5" aria-label="Blog pages">
+<nav class="lg:container chulapa-pagination my-5" aria-label="Blog pages">
   <ul class="pagination justify-content-around md:col-8 md:offset-2">
     <li class="page-item">
       <a class="page-link border-0 px-3 sm:px-4" href="/chulapa2/blog/"><i class="bi bi-skip-start-fill" aria-hidden="true"></i><span class="visually-hidden">First page</span></a>
@@ -319,21 +320,8 @@
   </ul>
 </nav>
 
-<div class="container pb-5 flex-fill">
-  <div class="row">
-    <div class="col-12 md:col-8 md:offset-2">
-      <p class="photo-credit mt-5 fst-italic fs-xs fg-secondary">
-  Header photo by
-  Alejandro De Roa on
-  <a class="fg-secondary" href="https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/">Pexels</a>.
-</p>
-
-    </div>
-  </div>
-</div>
-
     <footer class="chulapa-footer mt-auto py-6">
-      <div class="container d-flex flex-column gap-5 text-center">
+      <div class="lg:container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
             <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>
