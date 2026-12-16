@@ -60,7 +60,10 @@ test("leaves the mobile drawer menu intact across resizes", async ({ page }) => 
   await page.getByRole("button", { name: "Toggle navigation" }).click();
   const drawer = page.locator("#primary-menu");
   await expect(drawer).toBeVisible();
-  await expect(items(page)).toHaveCount(10);
+  // The color mode button stays in the navbar, out of the drawer.
+  await expect(drawer.locator("[data-color-mode-control]")).toHaveCount(0);
+  await expect(page.locator("#site-color-mode")).toBeVisible();
+  await expect(items(page)).toHaveCount(9);
   for (const item of await items(page).all()) await expect(item).toBeVisible();
   await expect(drawer.locator(".navbar-nav")).toHaveCSS("flex-direction", "column");
   await page.keyboard.press("Escape");

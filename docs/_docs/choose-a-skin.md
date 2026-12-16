@@ -35,8 +35,8 @@ chulapa-skin:
   use-dual-mode: true
 ```
 
-The navbar gains a selector with **Light theme**, **Dark theme** and
-**System theme**. The alternate appearance comes from:
+The navbar gains a button, shown at every width, with **Light theme**,
+**Dark theme** and **System theme**. The alternate appearance comes from:
 
 - The skin's named counterpart, when it has one, such as `gitdev-dark` for
   `gitdev`. The [theming reference](theming#bundled-skins) lists the pairs.

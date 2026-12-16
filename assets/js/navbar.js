@@ -82,8 +82,6 @@ if (bundle && menu) {
   menu.before(wrapper);
   wrapper.append(menu);
 
-  const colorMode = document.getElementById("site-color-mode-control");
-  colorMode?.classList.add("nav-overflow-keep");
   menu.querySelector(".nav-link.active")?.closest(".nav-item")?.classList.add("nav-overflow-keep");
 
   // navbar-classic.html writes the label in the page's language.
@@ -101,8 +99,7 @@ if (bundle && menu) {
       '</svg></button>' +
       '<div class="menu nav-overflow-menu"></div>';
     toggleItem.querySelector(".nav-overflow-toggle").setAttribute("aria-label", moreLabel);
-    if (colorMode) colorMode.before(toggleItem);
-    else menu.append(toggleItem);
+    menu.append(toggleItem);
     wrapper.classList.remove("d-contents");
     NavOverflow.getOrCreateInstance(wrapper);
   };
@@ -123,9 +120,11 @@ if (bundle && menu) {
     else if (!inline && instance) disable();
     else instance?.update();
   }).observe(menu.closest("nav"));
-  // Measure again once late content changes the items' widths: web fonts and
-  // the color mode control, which appears after the first measurement.
+  // Measure again once late content changes the room for the items: web fonts
+  // and the color mode button next to the menu, which appears after the first
+  // measurement.
   const update = () => NavOverflow.getInstance(wrapper)?.update();
   document.fonts.ready.then(update);
+  const colorMode = document.getElementById("site-color-mode-control");
   if (colorMode) new ResizeObserver(update).observe(colorMode);
 }

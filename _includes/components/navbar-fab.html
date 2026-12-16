@@ -51,7 +51,7 @@
           </li>
           {%- endif %}
           {%- if show_color_mode_selector %}
-          {%- capture fab_theme_selector -%}{% include components/theme-selector.html id='fab-color-mode' mode='list' %}{%- endcapture %}
+          {%- capture fab_theme_selector -%}{% include components/theme-selector.html id='fab-color-mode' %}{%- endcapture %}
 {% include snippets/indent-markup.html html=fab_theme_selector prefix='          ' %}
           {%- endif %}
         </ul>

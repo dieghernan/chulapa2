@@ -408,13 +408,30 @@ test("opens and dismisses the mobile drawer with the keyboard", async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("test/themed/");
 
+  const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
   const toggle = page.getByRole("button", { name: "Toggle navigation" });
   const drawer = page.getByRole("dialog", { name: "chulapa2", exact: true });
   await expect(toggle).toBeVisible();
   await expect(drawer).toBeHidden();
 
+  // The color mode button sits in the collapsed navbar, before the toggler.
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const themeToggle = colorMode(page).trigger;
+  await expect(themeToggle).toBeFocused();
+  await themeToggle.press("Enter");
+  await expect(themeToggle).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("ArrowDown");
+  await expect(navbar.getByRole("button", { name: "Light theme", exact: true })).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(navbar.getByRole("button", { name: "Dark theme", exact: true })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "dark");
+  await expect(themeToggle).toBeFocused();
+  await expect(themeToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(navbar.locator("#site-color-mode-icon")).toHaveClass("bi bi-moon-stars-fill");
+
   await page.keyboard.press("Tab");
   await expect(toggle).toBeFocused();
   await page.keyboard.press("Enter");
@@ -428,23 +445,20 @@ test("opens and dismisses the mobile drawer with the keyboard", async ({ page })
   await expect(drawer.getByRole("link", { name: "Home" })).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(drawer.getByRole("link", { name: "About" })).toBeFocused();
-  await page.keyboard.press("Tab");
-  const themeToggle = colorMode(page).trigger;
-  await expect(themeToggle).toBeFocused();
-  await themeToggle.press("Enter");
-  await expect(themeToggle).toHaveAttribute("aria-expanded", "true");
-  await page.keyboard.press("ArrowDown");
-  await expect(drawer.getByRole("button", { name: "Light theme", exact: true })).toBeFocused();
-  await page.keyboard.press("ArrowDown");
-  await expect(drawer.getByRole("button", { name: "Dark theme", exact: true })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "dark");
-  await expect(themeToggle).toBeFocused();
-  await expect(themeToggle).toHaveAttribute("aria-expanded", "false");
-  await expect(drawer.locator("#site-color-mode-icon")).toHaveClass("bi bi-moon-stars-fill");
+  await expect(drawer.locator("[data-color-mode-control]")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(drawer).toBeHidden();
   await expect(toggle).toBeFocused();
+});
+
+test("leaves out the toggler and drawer when the navbar has no menu items", async ({ page }) => {
+  // The skins index sets navbar.nav to an empty list and keeps the color mode.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("test/skins/");
+  const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(colorMode(page).trigger).toBeVisible();
+  await expect(navbar.getByRole("button", { name: "Toggle navigation" })).toHaveCount(0);
+  await expect(page.locator("#primary-menu")).toHaveCount(0);
 });
 
 test("closes the classic mobile drawer before following an in-page link", async ({ page }) => {

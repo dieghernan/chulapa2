@@ -115,9 +115,9 @@ noindex`, stays out of the local index. To add a search box to a page, see
 | `navbar.expand` | `md` | `sm`, `md`, `lg`, `xl`, `always` or `never`: the width from which the links show in the bar instead of a drawer. |
 | `navbar.nav` | | Menu items, each with `title` and `url`, or `title` and a `child` list of `title` and `url` for a submenu. |
 
-When the expanded navbar runs out of room, its last items move into a
-"More" menu. The current page's item and the color mode selector stay in the
-bar.
+The search and color mode buttons stay out of the drawer, so they show at
+every width. When the expanded navbar runs out of room, its last items move
+into a "More" menu. The current page's item stays in the bar.
 
 ## Footer
 
