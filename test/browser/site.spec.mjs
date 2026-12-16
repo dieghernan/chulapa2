@@ -451,6 +451,22 @@ test("opens and dismisses the mobile drawer with the keyboard", async ({ page })
   await expect(toggle).toBeFocused();
 });
 
+test("follows the visual order with the keyboard on the expanded navbar", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/themed/");
+  const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
+  await navbar.locator(".navbar-brand").focus();
+  // Brand, menu and then the buttons, as they show.
+  for (const control of [
+    navbar.getByRole("link", { name: "Home", exact: true }),
+    navbar.getByRole("link", { name: "About", exact: true }),
+    colorMode(page).trigger,
+  ]) {
+    await page.keyboard.press("Tab");
+    await expect(control).toBeFocused();
+  }
+});
+
 test("leaves out the toggler and drawer when the navbar has no menu items", async ({ page }) => {
   // The skins index sets navbar.nav to an empty list and keeps the color mode.
   await page.setViewportSize({ width: 390, height: 844 });

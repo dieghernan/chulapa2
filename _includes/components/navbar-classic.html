@@ -18,19 +18,15 @@
   {%- when 'always' -%}
     {%- assign nav_expand = ' navbar-expand' -%}
     {%- assign menu_expand = ' ms-auto' -%}
-    {%- assign button_order = ' order-last' -%}
   {%- when 'never' -%}
     {%- assign nav_expand = '' -%}
     {%- assign menu_expand = '' -%}
-    {%- assign button_order = '' -%}
   {%- when 'sm', 'md', 'lg', 'xl' -%}
     {%- assign nav_expand = expand | prepend: ' ' | append: ':navbar-expand' -%}
     {%- assign menu_expand = expand | prepend: ' ' | append: ':ms-auto' -%}
-    {%- assign button_order = expand | prepend: ' ' | append: ':order-last' -%}
   {%- else -%}
     {%- assign nav_expand = ' md:navbar-expand' -%}
     {%- assign menu_expand = ' md:ms-auto' -%}
-    {%- assign button_order = ' md:order-last' -%}
 {%- endcase %}
 {%- comment %} navbar.style: dual shows this navbar from its breakpoint up. {% endcomment %}
 {%- if include.from %}{% assign nav_expand = nav_expand | append: ' d-none ' | append: include.from | append: ':d-flex' %}{% endif %}
@@ -42,14 +38,30 @@
       {%- endif %}
       <span>{{ brand_title }}</span>
     </a>
+    {%- if nav_items.size > 0 %}
+    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+            data-more-label="{{ ui.navbar.more | default: ui_en.navbar.more | escape }}">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="primary-menu-title"><span>{{ brand_title }}</span></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.navbar.close | default: ui_en.navbar.close | escape }}"></button>
+      </div>
+      <div class="drawer-body">
+        <ul class="navbar-nav text-start{{ menu_expand }}">
+          {%- capture navbar_items -%}{% include snippets/navbar-items.html id='primary-submenu' placement='bottom-end' %}{%- endcapture %}
+{% include snippets/indent-markup.html html=navbar_items prefix='          ' %}
+        </ul>
+      </div>
+    </dialog>
+    {%- endif %}
     {%- if search_provider != '' or show_color_mode_selector or nav_items.size > 0 %}
     {%- comment %}
       The search and color mode buttons stay out of the drawer, so they show
-      at every width, next to the toggler; in the expanded navbar they follow
-      the menu. Without JavaScript the search button opens the search page,
+      at every width. They follow the menu, as in the source order: the
+      collapsed drawer takes no room, and the toggler hides once the navbar
+      expands. Without JavaScript the search button opens the search page,
       which has no dialog of its own.
     {%- endcomment %}
-    <div class="d-flex align-items-center gap-1 ms-auto{{ button_order }}">
+    <div class="d-flex align-items-center gap-1 ms-auto">
       {%- if search_provider != '' %}
       <a class="btn-icon chulapa-navbar-action chulapa-search-toggle" href="{{ search_url | absolute_url | escape }}"
          aria-label="{{ search_label | escape }}" title="{{ search_label | escape }}"{% unless page.layout == 'search' %}
@@ -67,21 +79,6 @@
       </button>
       {%- endif %}
     </div>
-    {%- endif %}
-    {%- if nav_items.size > 0 %}
-    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
-            data-more-label="{{ ui.navbar.more | default: ui_en.navbar.more | escape }}">
-      <div class="drawer-header">
-        <h2 class="drawer-title" id="primary-menu-title"><span>{{ brand_title }}</span></h2>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.navbar.close | default: ui_en.navbar.close | escape }}"></button>
-      </div>
-      <div class="drawer-body">
-        <ul class="navbar-nav text-start{{ menu_expand }}">
-          {%- capture navbar_items -%}{% include snippets/navbar-items.html id='primary-submenu' placement='bottom-end' %}{%- endcapture %}
-{% include snippets/indent-markup.html html=navbar_items prefix='          ' %}
-        </ul>
-      </div>
-    </dialog>
     {%- endif %}
   </div>
 </nav>
