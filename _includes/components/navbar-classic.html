@@ -17,16 +17,12 @@
 {%- case expand -%}
   {%- when 'always' -%}
     {%- assign nav_expand = ' navbar-expand' -%}
-    {%- assign menu_expand = ' ms-auto' -%}
   {%- when 'never' -%}
     {%- assign nav_expand = '' -%}
-    {%- assign menu_expand = '' -%}
   {%- when 'sm', 'md', 'lg', 'xl' -%}
     {%- assign nav_expand = expand | prepend: ' ' | append: ':navbar-expand' -%}
-    {%- assign menu_expand = expand | prepend: ' ' | append: ':ms-auto' -%}
   {%- else -%}
     {%- assign nav_expand = ' md:navbar-expand' -%}
-    {%- assign menu_expand = ' md:ms-auto' -%}
 {%- endcase %}
 {%- comment %} navbar.style: dual shows this navbar from its breakpoint up. {% endcomment %}
 {%- if include.from %}{% assign nav_expand = nav_expand | append: ' d-none ' | append: include.from | append: ':d-flex' %}{% endif %}
@@ -46,7 +42,7 @@
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.navbar.close | default: ui_en.navbar.close | escape }}"></button>
       </div>
       <div class="drawer-body">
-        <ul class="navbar-nav text-start{{ menu_expand }}">
+        <ul class="navbar-nav text-start">
           {%- capture navbar_items -%}{% include snippets/navbar-items.html id='primary-submenu' placement='bottom-end' %}{%- endcapture %}
 {% include snippets/indent-markup.html html=navbar_items prefix='          ' %}
         </ul>

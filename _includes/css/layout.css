@@ -995,6 +995,39 @@ body {
   }
 }
 
+/* Bootstrap expands the navbar from the navbar's own width, which leaves out
+   the scrollbar, while md:ms-auto and other utilities follow the viewport.
+   Push the expanded menu to the end with the same container queries, so the
+   collapsed drawer keeps its column up to a scrollbar's width past the
+   breakpoint (#24). */
+.chulapa-navbar.navbar-expand .navbar-nav {
+  margin-inline-start: auto;
+}
+
+@container (width >= 576px) {
+  .chulapa-navbar.sm\:navbar-expand .navbar-nav {
+    margin-inline-start: auto;
+  }
+}
+
+@container (width >= 768px) {
+  .chulapa-navbar.md\:navbar-expand .navbar-nav {
+    margin-inline-start: auto;
+  }
+}
+
+@container (width >= 1024px) {
+  .chulapa-navbar.lg\:navbar-expand .navbar-nav {
+    margin-inline-start: auto;
+  }
+}
+
+@container (width >= 1280px) {
+  .chulapa-navbar.xl\:navbar-expand .navbar-nav {
+    margin-inline-start: auto;
+  }
+}
+
 /* Bootstrap's nav overflow is a query container, so the navbar's expansion
    query measures it instead of the navbar. navbar.js only runs it on the
    expanded navbar: keep the row layout there and the menu at the end. */
