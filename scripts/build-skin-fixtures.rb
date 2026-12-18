@@ -21,8 +21,14 @@ end
 Jekyll::Hooks.register :pages, :post_render do |page|
   skin = page.site.config["chulapa-skin"]
   next unless skin.is_a?(Hash) && page.output.include?('id="site-header"')
-  # The catalog image shows the skin alone.
-  next if page.data["skin_preview_image"]
+  # The catalog image shows the skin alone, with Bootstrap selected.
+  if page.data["skin_preview_image"]
+    page.output = page.output.sub(
+      /<a class="nav-link"( href="[^"]+"><span>Bootstrap<\/span><\/a>)/,
+      '<a class="nav-link active fw-bold" aria-current="page"\1'
+    )
+    next
+  end
 
   current = skin["skin"]
   options = skins.map do |name|
