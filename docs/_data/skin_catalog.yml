@@ -392,3 +392,19 @@ sandstone:
   url: https://bootswatch.com/sandstone/
   date: '2026-12-18'
   image: "/assets/img/skins/sandstone.webp"
+versa:
+  name: versa
+  title: Versa
+  subtitle: Versatile modern
+  author: Bootswatch
+  url: https://bootswatch.com/versa/
+  date: '2026-12-18'
+  image: "/assets/img/skins/versa.webp"
+zephyr:
+  name: zephyr
+  title: Zephyr
+  subtitle: Breezy and beautiful
+  author: Bootswatch
+  url: https://bootswatch.com/zephyr/
+  date: '2026-12-18'
+  image: "/assets/img/skins/zephyr.webp"

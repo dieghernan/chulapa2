@@ -50,6 +50,7 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-white);
 --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-050));
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: -0.02em;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
    colors. */
@@ -196,7 +197,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

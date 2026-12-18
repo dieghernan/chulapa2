@@ -90,6 +90,7 @@ color-scheme: light;
 --bs-link-color: var(--chulapa-variant-link-color);
 
 --bs-heading-font-weight: var(--bs-font-weight-medium);
+--chulapa-heading-letter-spacing: -.015em;
 --chulapa-hero-bg: var(--bs-bg-body);
 
 /* Use white text on the primary navbar. */
@@ -144,13 +145,9 @@ color-scheme: light;
   }
 }
 
-/* Callouts without border and with uppercase labels. */
+/* Callouts follow Sandstone's borderless alerts. */
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
   border: none;
-
-  &::before {
-    text-transform: uppercase;
-  }
 }
 
 @layer forms {
@@ -336,7 +333,7 @@ color-scheme: light;
   .h2,
   h3,
   .h3 {
-    letter-spacing: -.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
 
   /* Vertical pills */

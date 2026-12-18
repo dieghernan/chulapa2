@@ -1471,7 +1471,11 @@ details:not(.accordion-item)[open] > summary::before {
   margin-block-end: var(--bs-spacer-3);
   padding-inline-start: 1.5em;
   color: var(--chulapa-callout-title-color);
-  font-weight: var(--bs-font-weight-semibold);
+  font-family: var(--bs-heading-font-family, var(--bs-body-font-family));
+  font-style: var(--bs-heading-font-style, normal);
+  font-weight: var(--bs-heading-font-weight, var(--bs-font-weight-medium));
+  letter-spacing: var(--chulapa-heading-letter-spacing, normal);
+  text-transform: var(--chulapa-heading-text-transform, none);
   content: var(--chulapa-callout-title);
 }
 

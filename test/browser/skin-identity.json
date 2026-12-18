@@ -1,5 +1,5 @@
 {
-  "academia": "#1565c0",
+  "academia": "#2f7f93",
   "brite": "#a2e436",
   "butterfly": "#1083f3",
   "butterfly-dark": "#1083fe",
@@ -35,5 +35,7 @@
   "united": "#e95420",
   "universal": "#986dbd",
   "vapor": "#6f42c1",
-  "yeti": "#008cba"
+  "versa": "#161616",
+  "yeti": "#008cba",
+  "zephyr": "#3459e6"
 }

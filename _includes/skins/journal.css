@@ -44,6 +44,7 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-white);
 
 --bs-heading-font-family: Newsreader, Georgia, 'Times New Roman', serif;
+--chulapa-heading-letter-spacing: -0.01em;
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
 --bs-heading-line-height: 1.1;
 --bs-link-color: light-dark(var(--bs-blue-700), var(--bs-blue-400));
@@ -162,7 +163,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.01em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

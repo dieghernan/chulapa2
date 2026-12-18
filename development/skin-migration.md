@@ -173,8 +173,8 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 
 Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia,
 Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, United,
-Vapor and Yeti follow Bootswatch 6.0.0-alpha.2 at pinned revisions. Each
-skin restates the
+Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at pinned
+revisions. Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
 Bootstrap 6, including the stock contrast of its colors and states.
 `skins/bootswatch-hues.css` rebuilds the color scales from each changed 500
@@ -269,6 +269,25 @@ and the generated dark variant, where the focused field outline reads
 at 1.52:1. Chulapa2 uses
 stronger focus outlines in its own compositions and keeps the footer
 links at full contrast on the blue surface.
+
+Versa keeps its near-black primary, system typeface, fine borders and
+small control shadows. Its stock outline button borders read at 1.26:1
+in light mode and 1.21:1 on the generated dark surface. Zephyr keeps
+its blue primary, Inter typography, uppercase table headings and soft
+shadows. Its stock success button label reads at 3.01:1 in both modes.
+The [contrast register](../test/browser/third-party-contrast.json) records
+the other stock and generated readings. Chulapa2 gives its project and
+tag cloud links stronger focus rings in both skins. Zephyr also uses
+high-contrast text in the navbar and footer and a lighter active
+navbar tint on the primary blue. Callouts take the surface, border and
+corners of each skin's alerts and keep their semantic accent and icon.
+
+Callout titles follow the skin's article headings for font family, style,
+weight, letter spacing and capitalization. Keep the callout's text size
+and reserve underlining for links. Use the Bootstrap heading tokens for
+family, style and weight. Share any custom heading letter spacing and
+capitalization through `--chulapa-heading-letter-spacing` and
+`--chulapa-heading-text-transform`.
 
 Quartz's page gradient is a known limitation. White text straight on the
 page reads 2.33:1 at the cyan start of the gradient, 5.45:1 at its purple

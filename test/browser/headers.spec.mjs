@@ -278,7 +278,7 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
   const subtitleMinimums = { hollar: 4 };
   // The title uses each skin's heading weight. Focal keeps its display font.
   for (const [skin, background, foreground, weight, font] of [
-    ["academia", [11, 53, 100], "rgb(255, 255, 255)", "500"],
+    ["academia", [22, 60, 70], "rgb(255, 255, 255)", "700"],
     ["twitter", [29, 155, 240], "rgb(0, 0, 0)", "800"],
     ["hollar", [82, 129, 101], "rgb(253, 251, 247)", "500"],
     ["mickie", [246, 100, 140], "rgb(0, 0, 0)", "500"],

@@ -266,6 +266,10 @@ defaults:
     values:
       image_col: kitchen-sink
   - scope:
+      path: assets/img/skins/*.webp
+    values:
+      image_col: skins
+  - scope:
       path: ""
       type: posts
     values:

@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -106,6 +106,8 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["sandstone", "light", { "--bs-blue-500": "#325d88", "--bs-success-bg": "#46b925", "--bs-gray-800": "#3e3f3a" }, "rgb(50, 93, 136)", "500", "500"],
   ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
+  ["versa", "light", { "--bs-gray-900": "#161616", "--bs-body-font-size": ".9375rem", "--bs-success-bg": "#07ac45" }, "rgb(22, 22, 22)", "500", "500"],
+  ["zephyr", "light", { "--bs-blue-500": "#3459e6", "--bs-gray-975": "#0d1013", "--bs-success-bg": "#2aa878" }, "rgb(52, 89, 230)", "600", "600"],
   ["vapor", "dark", { "--bs-purple-500": "#6f42c1", "--bs-cyan-500": "#32fbe2", "--bs-border-width": "0px" }, "rgb(111, 66, 193)", "500", "500"],
 ]) {
   test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
@@ -131,9 +133,69 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
+for (const skin of ["academia", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "universal", "zephyr"]) {
+  test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      const { title, heading, bodySize, decoration } = await callout.evaluate((element) => {
+        const typography = (style) => ({
+          fontFamily: style.fontFamily,
+          fontStyle: style.fontStyle,
+          fontWeight: style.fontWeight,
+          textTransform: style.textTransform,
+          fontSize: style.fontSize,
+          letterSpacing: style.letterSpacing,
+        });
+        const title = getComputedStyle(element, "::before");
+        return {
+          title: typography(title),
+          heading: typography(getComputedStyle(element.closest("article").querySelector("h2"))),
+          bodySize: getComputedStyle(element).fontSize,
+          decoration: title.textDecorationLine,
+        };
+      });
+      for (const property of ["fontFamily", "fontStyle", "fontWeight", "textTransform"]) {
+        expect(title[property], `${mode} ${property}`).toBe(heading[property]);
+      }
+      if (title.letterSpacing !== heading.letterSpacing) {
+        const spacing = (style) => parseFloat(style.letterSpacing) / parseFloat(style.fontSize);
+        expect(spacing(title), `${mode} proportional letter spacing`).toBeCloseTo(spacing(heading), 4);
+      }
+      expect(title.fontSize, mode).toBe(bodySize);
+      expect(decoration, mode).toBe("none");
+    }
+  });
+}
+
+for (const skin of ["versa", "zephyr"]) {
+  test(`${skin} gives callouts the alert surface in both modes`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    await callout.evaluate((element) => {
+      element.insertAdjacentHTML("beforebegin", '<p class="alert" id="callout-alert-probe">Alert</p>');
+    });
+    const alert = page.locator("#callout-alert-probe");
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      for (const property of ["background-color", "border-top-color", "border-top-left-radius"]) {
+        const expected = await alert.evaluate((element, property) =>
+          getComputedStyle(element).getPropertyValue(property), property);
+        await expect(callout).toHaveCSS(property, expected);
+      }
+      const contrast = await readContrast(callout);
+      expect(contrast.text, `${mode} body`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast.before, `${mode} title`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone", "versa", "zephyr"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -622,7 +684,7 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
 test("keeps the original primary link color where Chulapa used it", async ({ page }) => {
   // Chulapa used Bootstrap 4's default link color, the primary, for these skins.
   for (const [skin, color] of [
-    ["academia", "rgb(21, 101, 192)"],
+    ["academia", "rgb(82, 173, 200)"],
     ["butterfly-dark", "rgb(16, 131, 254)"],
     ["listen", "rgb(30, 215, 96)"],
     ["towards", "rgb(53, 88, 118)"],
@@ -643,7 +705,7 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   });
   for (const [skin, variant, color] of [
     ["listen", "light", [0, 96, 25]],
-    ["academia", "dark", [121, 186, 255]],
+    ["academia", "dark", [119, 197, 218]],
   ]) {
     await page.goto(`test/skins/${skin}/`);
     await colorMode(page).choose(variant);

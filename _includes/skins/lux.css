@@ -67,6 +67,8 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-gray-900);
 --bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-300));
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: 0.12em;
+--chulapa-heading-text-transform: uppercase;
 
 /* Bootswatch's dark navbar: the primary navbar turns near-black, with 50%
    white links that turn white. */
@@ -260,9 +262,9 @@ color-scheme: light;
   :where(&) h4,
   :where(&) h5,
   :where(&) h6 {
-    text-transform: uppercase;
+    text-transform: var(--chulapa-heading-text-transform);
     text-wrap: balance;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) .h1 {
