@@ -265,6 +265,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
         <button type="button" class="btn-solid theme-primary">Solid</button>
         <a class="btn btn-solid theme-primary" href="#">Combined</a>
         <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a>
+        <table class="table"><tbody><tr><td>123</td></tr></tbody></table>
       </div>`));
     const probe = page.locator("#cascade-probe");
     const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
@@ -282,6 +283,10 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
     const root = page.locator("html");
     expect(await token(large, "--bs-btn-font-size"), skin).toBe(await token(root, "--bs-btn-input-lg-font-size"));
     expect(await token(large, "--bs-btn-min-height"), skin).toBe(await token(root, "--bs-btn-input-lg-min-height"));
+
+    // The skin scope adds no specificity to Bootswatch's .table selector.
+    await page.addStyleTag({ content: "@layer custom { main .table { font-variant-numeric: proportional-nums; } }" });
+    await expect(probe.locator(".table")).toHaveCSS("font-variant-numeric", "proportional-nums");
   });
 }
 

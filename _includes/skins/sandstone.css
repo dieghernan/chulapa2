@@ -257,14 +257,14 @@ color-scheme: light;
 @layer custom {
   /* Navbar */
 
-  .navbar .nav-link,
-  :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
-  .nav-tabs .nav-link,
-  .nav-pills .nav-link,
-  .breadcrumb,
-  .pagination,
-  .menu-item,
-  .tooltip {
+  :where(&) .navbar .nav-link,
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  :where(&) .nav-tabs .nav-link,
+  :where(&) .nav-pills .nav-link,
+  :where(&) .breadcrumb,
+  :where(&) .pagination,
+  :where(&) .menu-item,
+  :where(&) .tooltip {
     font-size: 13px;
     font-weight: var(--bs-font-weight-medium);
     line-height: 22px;
@@ -274,14 +274,14 @@ color-scheme: light;
 
   /* Navs */
 
-  .nav-tabs {
+  :where(&) .nav-tabs {
     .nav-link:not(.active) {
       background-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
       border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
     }
   }
 
-  .nav-pills {
+  :where(&) .nav-pills {
     .nav-link {
       border: 1px solid transparent;
     }
@@ -299,13 +299,13 @@ color-scheme: light;
     }
   }
 
-  .breadcrumb {
+  :where(&) .breadcrumb {
     --bs-breadcrumb-padding-y: .375rem;
     --bs-breadcrumb-padding-x: .75rem;
     border: 1px solid light-dark(var(--bs-gray-300), var(--bs-gray-700));
   }
 
-  .pagination {
+  :where(&) .pagination {
     a:hover {
       text-decoration: none;
     }
@@ -313,7 +313,7 @@ color-scheme: light;
 
   /* Indicators */
 
-  .alert {
+  :where(&) .alert {
     color: var(--bs-theme-contrast, var(--bs-alert-color));
     background-color: var(--bs-theme-bg, var(--bs-alert-bg));
     border: none;
@@ -327,41 +327,41 @@ color-scheme: light;
 
   /* Headings */
 
-  h1,
-  .h1,
-  h2,
-  .h2,
-  h3,
-  .h3 {
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
     letter-spacing: var(--chulapa-heading-letter-spacing);
   }
 
   /* Vertical pills */
 
-  .nav-pills-vertical {
+  :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
 
   /* Typography */
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
     text-wrap: balance;
   }
 
-  .table {
+  :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
 
   /* Bootstrap darkens hover and active fills with relative colors, which turn
      a tinted gray pinkish. Mix toward black instead. */
 
-  :is(.btn-solid, .btn-outline).theme-secondary {
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
     --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));

@@ -281,11 +281,11 @@ color-scheme: light;
 }
 
 @layer custom {
-  a {
+  :where(&) a {
     font-weight: var(--bs-font-weight-medium);
   }
 
-  .alert {
+  :where(&) .alert {
     color: var(--bs-theme-contrast, var(--bs-alert-color));
     background-color: var(--bs-theme-bg, var(--bs-alert-bg));
     border: 2px solid var(--bs-border-color);
@@ -297,15 +297,15 @@ color-scheme: light;
     }
   }
 
-  .breadcrumb {
+  :where(&) .breadcrumb {
     --bs-breadcrumb-padding-y: .5rem;
     --bs-breadcrumb-padding-x: 1rem;
     font-weight: var(--bs-font-weight-medium);
     border: 2px solid var(--bs-border-color);
   }
 
-  .btn-group,
-  .btn-group-vertical {
+  :where(&) .btn-group,
+  :where(&) .btn-group-vertical {
     > .btn-solid,
     > .btn-outline {
       margin-left: 0;
@@ -318,7 +318,7 @@ color-scheme: light;
     }
   }
 
-  .btn-outline {
+  :where(&) .btn-outline {
     margin: 3px 0 0 3px;
     color: var(--bs-theme-contrast, var(--bs-fg-body));
     background-color: var(--bs-theme-bg, var(--bs-bg-body));
@@ -334,7 +334,7 @@ color-scheme: light;
     }
   }
 
-  .btn-solid {
+  :where(&) .btn-solid {
     margin: 3px 0 0 3px;
     border-color: var(--bs-border-color);
     box-shadow: 3px 3px 0 0 var(--bs-border-color);
@@ -360,33 +360,33 @@ color-scheme: light;
     }
   }
 
-  .form-label {
+  :where(&) .form-label {
     font-weight: var(--bs-font-weight-medium);
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
     text-wrap: balance;
   }
 
-  hr {
+  :where(&) hr {
     border-top-width: 2px;
     opacity: 1;
   }
 
-  .menu {
+  :where(&) .menu {
     border: 2px solid var(--bs-border-color);
   }
 
-  .menu-header {
+  :where(&) .menu-header {
     font-weight: var(--bs-font-weight-bold);
   }
 
-  .nav-pills {
+  :where(&) .nav-pills {
     gap: 4px;
     font-weight: var(--bs-font-weight-medium);
 
@@ -400,7 +400,7 @@ color-scheme: light;
     }
   }
 
-  .nav-tabs {
+  :where(&) .nav-tabs {
     gap: 4px;
     padding: .4rem .4rem calc(.4rem + 2px);
     font-weight: var(--bs-font-weight-medium);
@@ -418,26 +418,26 @@ color-scheme: light;
     }
   }
 
-  .navbar {
+  :where(&) .navbar {
     font-size: var(--bs-font-size-md);
     font-weight: var(--bs-font-weight-medium);
     border: 2px solid var(--bs-border-color);
   }
 
-  .progress {
+  :where(&) .progress {
     border: 2px solid var(--bs-border-color);
   }
 
-  .progress-bar {
+  :where(&) .progress-bar {
     border-right: 2px solid var(--bs-border-color);
   }
 
-  .table {
+  :where(&) .table {
     font-variant-numeric: tabular-nums;
     border: 2px solid var(--bs-border-color);
   }
 
-  .vr {
+  :where(&) .vr {
     width: 2px;
     background-color: var(--bs-border-color);
   }

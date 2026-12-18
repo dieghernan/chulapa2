@@ -348,7 +348,7 @@ color-scheme: light;
 
 @layer custom {
 
-  .btn-solid {
+  :where(&) .btn-solid {
     --bs-btn-color: var(--bs-theme-fg, var(--bs-fg-body));
     --bs-btn-bg: light-dark(var(--bs-gray-200), var(--bs-gray-900));
     --bs-btn-border-color: transparent;
@@ -375,7 +375,7 @@ color-scheme: light;
     }
   }
 
-  .btn-outline {
+  :where(&) .btn-outline {
     --bs-btn-color: var(--bs-theme-contrast);
     --bs-btn-bg: var(--bs-theme-bg);
     --bs-btn-border-color: transparent;
@@ -394,8 +394,8 @@ color-scheme: light;
     }
   }
 
-  .btn-group,
-  .btn-group-vertical {
+  :where(&) .btn-group,
+  :where(&) .btn-group-vertical {
     background-color: light-dark(var(--bs-gray-200), var(--bs-gray-900));
     border-radius: var(--bs-radius-pill);
     box-shadow: 5px 5px 10px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%));
@@ -416,16 +416,16 @@ color-scheme: light;
     }
   }
 
-  .btn-group-vertical {
+  :where(&) .btn-group-vertical {
     border-radius: 1rem;
   }
 
-  .form-label {
+  :where(&) .form-label {
     font-weight: var(--bs-font-weight-semibold);
   }
 
-  .check,
-  .radio {
+  :where(&) .check,
+  :where(&) .radio {
     background-color: var(--bs-gray-400);
     border: none;
     box-shadow: inset 1px 1px 7px rgb(0 0 0 / 20%);
@@ -435,20 +435,20 @@ color-scheme: light;
     }
   }
 
-  .menu {
+  :where(&) .menu {
     backdrop-filter: blur(3px);
   }
 
-  .nav-tabs,
-  .nav-pills,
-  .breadcrumb,
-  .pagination {
+  :where(&) .nav-tabs,
+  :where(&) .nav-pills,
+  :where(&) .breadcrumb,
+  :where(&) .pagination {
     background-color: light-dark(var(--bs-gray-200), var(--bs-gray-900));
     border-radius: var(--bs-radius-5);
     box-shadow: 5px 5px 10px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), -5px -5px 10px light-dark(rgb(255 255 255 / 40%), rgb(255 255 255 / 5%));
   }
 
-  .nav-tabs {
+  :where(&) .nav-tabs {
     .nav-item {
       box-shadow: 1px 0 var(--bs-border-color);
 
@@ -463,7 +463,7 @@ color-scheme: light;
     }
   }
 
-  .nav-pills {
+  :where(&) .nav-pills {
     padding: 1rem;
 
     .nav-link.active {
@@ -471,17 +471,17 @@ color-scheme: light;
     }
   }
 
-  .breadcrumb {
+  :where(&) .breadcrumb {
     --bs-breadcrumb-padding-y: 1rem;
     --bs-breadcrumb-padding-x: .75rem;
   }
 
-  .pagination {
+  :where(&) .pagination {
     justify-content: center;
     width: fit-content;
   }
 
-  .alert {
+  :where(&) .alert {
     background-color: color-mix(in srgb, var(--bs-theme-bg, var(--bs-bg-2)) 75%, transparent);
     backdrop-filter: blur(3px);
     box-shadow: 8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%);
@@ -495,22 +495,22 @@ color-scheme: light;
     }
   }
 
-  .tooltip-inner,
-  .popover,
-  .toast,
-  .dialog {
+  :where(&) .tooltip-inner,
+  :where(&) .popover,
+  :where(&) .toast,
+  :where(&) .dialog {
     backdrop-filter: blur(3px);
   }
 
-  .tooltip-inner {
+  :where(&) .tooltip-inner {
     box-shadow: 8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%);
   }
 
-  .progress {
+  :where(&) .progress {
     box-shadow: inset 2px 4px 6px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 30%)), inset -3px -2px 5px light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 5%));
   }
 
-  .progress-bar {
+  :where(&) .progress-bar {
     box-shadow: 2px 2px 5px rgb(0 0 0 / 20%);
 
     &:first-child {
@@ -524,16 +524,16 @@ color-scheme: light;
     }
   }
 
-  .card,
-  .list-group {
+  :where(&) .card,
+  :where(&) .list-group {
     box-shadow: inset 2px 2px 6px light-dark(rgb(74 103 146 / 20%), rgb(0 0 0 / 20%)), inset -3px -2px 4px light-dark(rgb(255 255 255 / 20%), rgb(255 255 255 / 5%));
   }
 
-  .card-header {
+  :where(&) .card-header {
     border-bottom: 1px solid var(--bs-border-color);
   }
 
-  .card {
+  :where(&) .card {
     h1,
     h2,
     h3,
@@ -544,24 +544,24 @@ color-scheme: light;
     }
   }
 
-  .list-group {
+  :where(&) .list-group {
     background-color: var(--bs-card-bg, var(--bs-bg-1));
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
     text-wrap: balance;
   }
 
-  .table {
+  :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
 
-  .nav-pills-vertical {
+  :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
