@@ -34,7 +34,7 @@
   <div class="lg:container {% if is_hero %}py-7{% else %}pt-7{% endif %}">
     <div class="row justify-content-center">
       <div class="col-12{% unless is_hero %} lg:col-8{% endunless %}">
-        <h1 class="p-name {% if header_type == 'splash' %}fs-6xl{% elsif is_hero %}fs-5xl{% else %}fs-4xl{% endif %}">{{ header_title | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</h1>
+        <h1 class="p-name{% if header_type == 'splash' %}{% elsif is_hero %}{% else %} fs-4xl{% endif %}">{{ header_title | markdownify | strip | remove_first: '<p>' | remove: '</p>' }}</h1>
         {%- if header_subtitle %}
         {%- if is_hero %}
         <hr class="chulapa-hero-divider mx-auto my-5">
@@ -49,7 +49,7 @@
             {%- if project.icon %}
             {% include snippets/icon.html icon=project.icon class="me-1" label_shown=true %}
             {%- endif %}
-            {{ project.label | escape }}
+            {{ project.label }}
           </a>
           {%- endif %}
           {%- endfor %}

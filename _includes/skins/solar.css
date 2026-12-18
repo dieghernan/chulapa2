@@ -51,6 +51,7 @@ color-scheme: dark;
 --bs-border-subtle: light-dark(var(--bs-gray-200), var(--bs-gray-800));
 --bs-body-font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 --bs-link-color: var(--bs-success-base);
 --bs-link-hover-color: var(--bs-success-base);
 --bs-btn-input-bg: light-dark(var(--bs-white), var(--bs-gray-800));
@@ -64,6 +65,11 @@ color-scheme: dark;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
+
+/* Additional styles for menus in navbar */
+& .chulapa-navbar .menu-item:not(.active) {
+  color: var(--chulapa-skin-nav-fg);
+}
 
 {% unless include.variant_scheme %}
 /* Solar's body text, Solarized's base0, reads 4.75:1 on the page and less
@@ -222,7 +228,7 @@ color-scheme: dark;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

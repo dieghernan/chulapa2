@@ -5,6 +5,8 @@
 */
 color-scheme: light;
 
+--chulapa-heading-letter-spacing: 0.1px;
+
 {% include skins/bootswatch-hues.css hues='blue:#2196f3,indigo:#ff4081,purple:#6f42c1,pink:#e83e8c,red:#e51c23,orange:#fd7e14,yellow:#ff9800,green:#39b242,teal:#20c997,cyan:#9c27b0' %}
 --bs-gray-025: #fbfbfc;
 --bs-gray-050: #f6f7f8;
@@ -208,7 +210,7 @@ color-scheme: light;
   :where(&) body,
   :where(&) input,
   :where(&) button {
-    letter-spacing: 0.1px;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .form-control:where(:not(.form-control-plaintext)) {
     box-shadow: inset 0 -1px 0 light-dark(#ddd, var(--bs-gray-600));

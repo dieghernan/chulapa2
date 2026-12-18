@@ -9,7 +9,7 @@ url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md test/skins/preview.html]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/headers/hero-photo.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md test/skins/preview.html]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|
@@ -21,8 +21,14 @@ end
 Jekyll::Hooks.register :pages, :post_render do |page|
   skin = page.site.config["chulapa-skin"]
   next unless skin.is_a?(Hash) && page.output.include?('id="site-header"')
-  # The catalog image shows the skin alone.
-  next if page.data["skin_preview_image"]
+  # The catalog image shows the skin alone, with Bootstrap selected.
+  if page.data["skin_preview_image"]
+    page.output = page.output.sub(
+      /<a class="nav-link"( href="[^"]+"><span>Bootstrap<\/span><\/a>)/,
+      '<a class="nav-link active fw-bold" aria-current="page"\1'
+    )
+    next
+  end
 
   current = skin["skin"]
   options = skins.map do |name|

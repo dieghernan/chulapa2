@@ -55,6 +55,13 @@ try {
   const page = await context.newPage();
   for (const skin of skins) {
     await page.goto(`${url}${basePath}/${skin}/test/skins/preview/`, { waitUntil: "networkidle" });
+    const bootstrapLink = page.getByRole("navigation", { name: "Primary", exact: true })
+      .getByRole("link", { name: "Bootstrap", exact: true });
+    const active = await bootstrapLink.evaluate(link =>
+      link.classList.contains("active") && link.getAttribute("aria-current") === "page");
+    if (!active) {
+      throw new Error(`${skin}: the preview must show Bootstrap as active`);
+    }
     await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
     await page.evaluate(() => document.fonts.ready);
     const failed = await page.evaluate(() => [...document.fonts].filter((font) => font.status === "error").map((font) => font.family));

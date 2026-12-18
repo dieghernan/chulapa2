@@ -23,6 +23,8 @@ configuration. Update it with a fast-forward pull before reading it.
 5. Apply verified values through project-owned CSS and existing theme tokens.
    Check user overrides, named and generated modes, and mobile and desktop
    renderings using the [test guide](../../test/README.md).
+   Always check navbar menus, Project links and callouts in both modes using
+   the [skin migration checklist](../../development/skin-migration.md#component-checks).
 6. Record measured contrast exceptions, intentional differences, and open
    work in the migration guide. Keep the skin migration issue current.
    Add chulapa issues found on the way, such as contrast failures, to the

@@ -11,11 +11,14 @@
 .chulapa-navbar .chulapa-navbar-action {
   --bs-btn-color: var(--bs-navbar-color);
   --bs-btn-bg: transparent;
-  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: currentColor;
-  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-color: var(--bs-theme-fg,var(--bs-navbar-active-color));
   --bs-btn-active-bg: transparent;
+  /* Force button width, some skins remove this. Needed for hover/focus in
+     buttons. */
+  --bs-border-width: 1px;
 }
 
 .chulapa-navbar .chulapa-navbar-action:focus-visible {
@@ -23,11 +26,13 @@
   outline-color: currentColor;
 }
 
+/* REVIEW: This does not adapt to all skins, seems that remove it is harmless
 @supports (color: contrast-color(white)) {
   .chulapa-navbar .chulapa-navbar-action {
     --bs-btn-hover-color: contrast-color(var(--bs-bg-1));
   }
 }
+*/
 
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
@@ -522,6 +527,23 @@
 
 .chulapa-hero :is(h1, .chulapa-subtitle) {
   color: inherit;
+}
+
+/* Prevent mid-word breaks on mobile and scale hero titles fluidly.
+   Splash = larger range, hero = slightly smaller. */
+.chulapa-hero h1 {
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+  line-height: 1.15;
+}
+
+.chulapa-hero.chulapa-splash h1 {
+  font-size: clamp(2.5rem, 9vw + 1rem, 5rem);
+}
+
+.chulapa-hero:not(.chulapa-splash) h1 {
+  font-size: clamp(2.25rem, 8vw + 1rem, 4rem);
 }
 
 /* Chulapa's overlay barely darkens a light photo at the title's height. A
@@ -1449,7 +1471,11 @@ details:not(.accordion-item)[open] > summary::before {
   margin-block-end: var(--bs-spacer-3);
   padding-inline-start: 1.5em;
   color: var(--chulapa-callout-title-color);
-  font-weight: var(--bs-font-weight-semibold);
+  font-family: var(--bs-heading-font-family, var(--bs-body-font-family));
+  font-style: var(--bs-heading-font-style, normal);
+  font-weight: var(--bs-heading-font-weight, var(--bs-font-weight-medium));
+  letter-spacing: var(--chulapa-heading-letter-spacing, normal);
+  text-transform: var(--chulapa-heading-text-transform, none);
   content: var(--chulapa-callout-title);
 }
 

@@ -1,0 +1,25 @@
+--bs-body-font-family: "Roboto", sans-serif;
+--bs-heading-font-family: var(--bs-body-font-family);
+--bs-heading-line-height: 1.2;
+--bs-heading-font-weight: var(--bs-font-weight-bold);
+--bs-font-mono: "Roboto Mono", monospace;
+--bs-secondary-base: #7a8288;
+--bs-success-base: #62c462;
+--bs-warning-base: #f89406;
+--bs-info-base: #2f7f93;
+--bs-danger-base: #ee5f5b;
+
+/* Chulapa2's own compositions use the higher-contrast link colors. */
+& :where(.chulapa-author, .chulapa-share-links,
+  .chulapa-citation, .chulapa-spotify + p, .chulapa-cloud-entry, .chulapa-indexcard,
+  .chulapa-recommendations, .chulapa-post-nav, .chulapa-archive,
+  .chulapa-archive-years, .chulapa-series, #chulapa-toc, #markdown-toc,
+  .chulapa-sidetoc, .footnotes, a.footnote):not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--_academia-link-color);
+  --bs-link-hover-color: var(--_academia-link-hover-color);
+}
+
+/* Icons use the readable primary foreground on both page surfaces. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+  color: var(--bs-primary-fg);
+}

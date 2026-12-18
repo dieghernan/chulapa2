@@ -55,6 +55,7 @@ color-scheme: light;
 --bs-radius-8: 0.4375rem;
 --bs-radius-9: 0.5rem;
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 
 /* Bootswatch's dark navbar on the primary, with the colors its compiled
    theme gives the dark navbar. */
@@ -410,7 +411,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) h2,

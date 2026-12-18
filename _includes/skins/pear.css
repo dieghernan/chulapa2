@@ -34,3 +34,9 @@ font-variant-ligatures: none;
 
 & :where(.btn-sm) { --bs-btn-border-radius: 1rem; }
 & :where(.btn-lg) { --bs-btn-border-radius: 10rem; }
+
+/* Project buttons. */
+
+& .chulapa-header .chulapa-btn-project {
+  --bs-btn-border-radius: 1rem;
+}

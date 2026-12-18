@@ -18,11 +18,12 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "lumen", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia", "academia-dark"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
 const footerBackgrounds = {
+  academia: "rgb(242, 243, 243)",
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
   universal: "rgb(51, 51, 51)",
@@ -59,6 +60,104 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
+});
+
+test("academia keeps the Academic Pages grays in light mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.getByRole("link", { name: "Components" })).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", "rgb(53, 112, 130)");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toHaveCSS("background-color", "rgb(242, 243, 243)");
+  await expect(footer).toHaveCSS("color", "rgb(73, 78, 82)");
+});
+
+test("academia switches to the named Academic Pages dark palette", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const menu = colorMode(page);
+  await menu.choose("dark");
+  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#0ea1c5");
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  const article = page.locator('[data-contrast="article-link"]');
+  await expect(article).toHaveCSS("color", "rgb(14, 161, 197)");
+  await menu.choose("light");
+  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#2f7f93");
+  await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
+});
+
+test("lumen keeps its raised controls and native dark palette", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/lumen/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(button).toHaveCSS("text-transform", "uppercase");
+    const menu = colorMode(page);
+    await menu.choose({ label: "Dark theme" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(root).toHaveCSS("--bs-primary-base", "#158cba");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^"Source Sans 3",/);
+    await audit(page, `lumen-dark at ${width}px`, recordedExceptions("lumen-dark"));
+    await menu.choose("light");
+  }
+});
+
+test("lumen keeps navbar menu options readable in both modes", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/lumen/", { waitUntil: "domcontentloaded" });
+    const menu = colorMode(page);
+    for (const mode of ["light", "dark"]) {
+      await menu.choose(mode);
+      await menu.trigger.click();
+      const options = page.locator("#site-color-mode-options .menu-item");
+      for (const option of await options.all()) {
+        expect((await readContrast(option)).text, `${mode} at ${width}px`).toBeGreaterThanOrEqual(4.5);
+      }
+      await page.keyboard.press("Escape");
+    }
+    await menu.choose("light");
+  }
+});
+
+test("superhero keeps the native Bootswatch palettes and filled alerts", async ({ page }) => {
+  await offline(page);
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/superhero/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const menu = colorMode(page);
+    const alert = page.locator('[data-contrast="alert-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 37, 55)");
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await expect(alert).toHaveCSS("color", "rgb(255, 255, 255)");
+    await menu.choose({ label: "Light theme" });
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(root).toHaveCSS("--bs-primary-base", "#df6919");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^Barlow,/);
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await audit(page, `superhero-light at ${width}px`, recordedExceptions("superhero-light"));
+    await menu.choose("system");
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await menu.choose("dark");
+    await page.emulateMedia({ colorScheme: "light" });
+  }
 });
 
 test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
@@ -100,9 +199,14 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["solar", "dark", { "--bs-blue-500": "#b58900", "--bs-gray-800": "#073642", "--bs-link-color": "#2aa198" }, "rgb(181, 137, 0)", "600", "600"],
   ["materia", "light", { "--bs-blue-500": "#2196f3", "--bs-gray-600": "#666", "--bs-btn-input-padding-y": "0.625rem" }, "rgb(33, 150, 243)", "500", "500"],
   ["minty", "light", { "--bs-teal-500": "#78c2ad", "--bs-pink-500": "#f3969a", "--bs-radius-5": "0.625rem" }, "rgb(120, 194, 173)", "600", "600"],
+  ["brite", "light", { "--bs-lime-500": "#a2e436", "--bs-border-width": "2px", "--bs-body-font-size": ".875rem" }, "rgb(162, 228, 54)", "500", "500"],
+  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-gray-900": "#212529", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
-  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "25px" }, "rgb(51, 51, 51)", "500", "500"],
+  ["sandstone", "light", { "--bs-blue-500": "#325d88", "--bs-success-bg": "#46b925", "--bs-gray-800": "#3e3f3a" }, "rgb(50, 93, 136)", "500", "500"],
+  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
+  ["versa", "light", { "--bs-gray-900": "#161616", "--bs-body-font-size": ".9375rem", "--bs-success-bg": "#07ac45" }, "rgb(22, 22, 22)", "500", "500"],
+  ["zephyr", "light", { "--bs-blue-500": "#3459e6", "--bs-gray-975": "#0d1013", "--bs-success-bg": "#2aa878" }, "rgb(52, 89, 230)", "600", "600"],
   ["vapor", "dark", { "--bs-purple-500": "#6f42c1", "--bs-cyan-500": "#32fbe2", "--bs-border-width": "0px" }, "rgb(111, 66, 193)", "500", "500"],
 ]) {
   test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
@@ -117,9 +221,80 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   });
 }
 
+test("sandstone keeps the Bootswatch body color and control typography", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  const body = page.locator("body");
+  await expect(body).toHaveCSS("color", "rgb(62, 63, 58)");
+  await expect(body).toHaveCSS("font-family", /^"DM Sans"/);
+  const primary = page.locator('[data-contrast="solid-primary"]');
+  await expect(primary).toHaveCSS("font-size", "13px");
+  await expect(primary).toHaveCSS("text-transform", "uppercase");
+});
+
+for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
+  test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      const { title, heading, bodySize, decoration } = await callout.evaluate((element) => {
+        const typography = (style) => ({
+          fontFamily: style.fontFamily,
+          fontStyle: style.fontStyle,
+          fontWeight: style.fontWeight,
+          textTransform: style.textTransform,
+          fontSize: style.fontSize,
+          letterSpacing: style.letterSpacing,
+        });
+        const title = getComputedStyle(element, "::before");
+        return {
+          title: typography(title),
+          heading: typography(getComputedStyle(element.closest("article").querySelector("h2"))),
+          bodySize: getComputedStyle(element).fontSize,
+          decoration: title.textDecorationLine,
+        };
+      });
+      for (const property of ["fontFamily", "fontStyle", "fontWeight", "textTransform"]) {
+        expect(title[property], `${mode} ${property}`).toBe(heading[property]);
+      }
+      if (title.letterSpacing !== heading.letterSpacing) {
+        const spacing = (style) => parseFloat(style.letterSpacing) / parseFloat(style.fontSize);
+        expect(spacing(title), `${mode} proportional letter spacing`).toBeCloseTo(spacing(heading), 4);
+      }
+      expect(title.fontSize, mode).toBe(bodySize);
+      expect(decoration, mode).toBe("none");
+    }
+  });
+}
+
+for (const skin of ["versa", "zephyr"]) {
+  test(`${skin} gives callouts the alert surface in both modes`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    await callout.evaluate((element) => {
+      element.insertAdjacentHTML("beforebegin", '<p class="alert" id="callout-alert-probe">Alert</p>');
+    });
+    const alert = page.locator("#callout-alert-probe");
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      for (const property of ["background-color", "border-top-color", "border-top-left-radius"]) {
+        const expected = await alert.evaluate((element, property) =>
+          getComputedStyle(element).getPropertyValue(property), property);
+        await expect(callout).toHaveCSS(property, expected);
+      }
+      const contrast = await readContrast(callout);
+      expect(contrast.text, `${mode} body`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast.before, `${mode} title`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lumen", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone", "versa", "zephyr"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -130,6 +305,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
         <button type="button" class="btn-solid theme-primary">Solid</button>
         <a class="btn btn-solid theme-primary" href="#">Combined</a>
         <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a>
+        <table class="table"><tbody><tr><td>123</td></tr></tbody></table>
       </div>`));
     const probe = page.locator("#cascade-probe");
     const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
@@ -147,8 +323,73 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
     const root = page.locator("html");
     expect(await token(large, "--bs-btn-font-size"), skin).toBe(await token(root, "--bs-btn-input-lg-font-size"));
     expect(await token(large, "--bs-btn-min-height"), skin).toBe(await token(root, "--bs-btn-input-lg-min-height"));
+
+    // The skin scope adds no specificity to Bootswatch's .table selector.
+    await page.addStyleTag({ content: "@layer custom { main .table { font-variant-numeric: proportional-nums; } }" });
+    await expect(probe.locator(".table")).toHaveCSS("font-variant-numeric", "proportional-nums");
   });
 }
+
+test("sketchy follows the outline at card edges and keeps card group joins square", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sketchy/", { waitUntil: "domcontentloaded" });
+  await page.locator("main").evaluate((main) => {
+    const photo = "test/assets/img/kitchen-sink/forest.webp";
+    main.insertAdjacentHTML("beforeend", `
+      <div id="card-corners">
+        <div class="card">
+          <div class="card-header">Header</div>
+          <div class="card-body">Body</div>
+          <div class="card-footer">Footer</div>
+        </div>
+        <div class="card">
+          <img class="card-img-top" src="${photo}" alt="">
+          <img class="card-img-bottom" src="${photo}" alt="">
+          <div class="card-img-overlay">Overlay</div>
+        </div>
+        <div class="card" dir="ltr">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card" dir="rtl">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card-group">
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">First</div></div>
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">Last</div></div>
+        </div>
+      </div>`);
+  });
+  const cards = page.locator("#card-corners");
+  const curve = "3px 23px";
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["light", "dark"]) {
+      await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+      await expect(cards.locator(".card").first()).toHaveCSS("border-top-left-radius", "5px 25px");
+      for (const [selector, corner] of [
+        [".card-header", "top-left"],
+        [".card-footer", "bottom-right"],
+        [".card-img-top", "top-right"],
+        [".card-img-bottom", "bottom-right"],
+        [".card-img-overlay", "top-left"],
+        ['[dir="ltr"] .card-img-start', "top-left"],
+        ['[dir="ltr"] .card-img-end', "bottom-right"],
+        ['[dir="rtl"] .card-img-start', "bottom-right"],
+        ['[dir="rtl"] .card-img-end', "top-left"],
+      ]) {
+        await expect(cards.locator(selector).first()).toHaveCSS(`border-${corner}-radius`, curve);
+      }
+      await expect(cards.locator(".card-footer").first()).toHaveCSS("border-bottom-left-radius", "3px");
+      const join = width === 1280 ? "3px 23px" : curve;
+      const group = cards.locator(".card-group");
+      await expect(group.locator(".card").first()).toHaveCSS("border-top-right-radius", width === 1280 ? "5px 25px" : "5px 25px");
+      await expect(group.locator(".card-img-top").last()).toHaveCSS("border-top-left-radius", join);
+      await expect(group.locator(".card-footer").first()).toHaveCSS("border-bottom-right-radius", join);
+    }
+  }
+});
 
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
@@ -278,7 +519,8 @@ for (const [skin, scheme] of audited) {
   });
 }
 
-for (const [skin] of audited) {
+for (const [skin, scheme, alternate] of audited) {
+  const exceptions = alternate === skin ? recordedExceptions : componentExceptions;
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
@@ -287,7 +529,14 @@ for (const [skin] of audited) {
         await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
         await markTargets(page, targets);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} ${label} overflow`).toBe(true);
-        await audit(page, `${skin} ${label} at ${width}px`, componentExceptions(skin));
+        await audit(page, `${skin} ${label} at ${width}px`, exceptions(skin));
+        if (alternate === skin) {
+          const alternateMode = scheme === "dark" ? "light" : "dark";
+          await colorMode(page).choose(alternateMode);
+          const variant = `${skin}-${alternateMode}`;
+          await audit(page, `${variant} ${label} at ${width}px`, exceptions(variant));
+          await colorMode(page).choose(scheme);
+        }
       }
     });
   }
@@ -544,10 +793,9 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
   });
 }
 
-test("keeps the original primary link color where Chulapa used it", async ({ page }) => {
-  // Chulapa used Bootstrap 4's default link color, the primary, for these skins.
+test("keeps the intended article link colors of the skins", async ({ page }) => {
   for (const [skin, color] of [
-    ["academia", "rgb(21, 101, 192)"],
+    ["academia", "rgb(82, 173, 200)"],
     ["butterfly-dark", "rgb(16, 131, 254)"],
     ["listen", "rgb(30, 215, 96)"],
     ["towards", "rgb(53, 88, 118)"],
@@ -568,7 +816,7 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   });
   for (const [skin, variant, color] of [
     ["listen", "light", [0, 96, 25]],
-    ["academia", "dark", [121, 186, 255]],
+    ["morph", "dark", [122, 185, 255]],
   ]) {
     await page.goto(`test/skins/${skin}/`);
     await colorMode(page).choose(variant);
@@ -586,6 +834,30 @@ test("keeps the primary hue in generated variant links and navigation", async ({
     expect((await readContrast(article)).text, skin).toBeGreaterThanOrEqual(4.5);
     await page.mouse.move(0, 0);
   }
+});
+
+test("sandstone keeps green content links and blue navigation in its generated dark mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  await colorMode(page).choose("dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  const [green, blue] = await page.locator("body").evaluate((body) => {
+    const probe = body.appendChild(document.createElement("span"));
+    const colors = ["--bs-green-400", "--bs-primary-fg"].map((token) => {
+      probe.style.color = `var(${token})`;
+      return getComputedStyle(probe).color;
+    });
+    probe.remove();
+    return colors;
+  });
+  const article = page.locator('[data-contrast="article-link"]');
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(article).toHaveCSS("color", green);
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", blue);
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
+  await article.hover();
+  await expect(article).not.toHaveCSS("color", green);
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
 });
 
 test("sets Media's interface elements in its heading face", async ({ page }) => {
@@ -675,7 +947,7 @@ test("uses the named dark skin when a family provides one", async ({ page }) => 
   }
 });
 
-test("uses the named light skin when starting from its dark counterpart", async ({ page }) => {
+test("uses the named or native light palette when starting from dark", async ({ page }) => {
   for (const [skin, , alternate] of catalog.filter(([, scheme, pair]) => scheme === "dark" && pair)) {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(`test/skins/${skin}/`);
@@ -719,3 +991,36 @@ test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ pag
     }
   }
 });
+for (const [skin, surface] of [["morph", "rgb(55, 141, 252)"], ["brite", "rgb(255, 255, 255)"], ["lumen", "rgb(21, 140, 186)"]]) {
+  for (const [fixture, background, foreground] of [
+    ["hero", surface, "rgb(0, 0, 0)"],
+    ["hero-photo", "rgb(32, 32, 32)", "rgb(255, 255, 255)"],
+  ]) {
+    test(`${skin} keeps project links readable on the ${fixture} in light mode`, async ({ page }) => {
+      await offline(page);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`test/skins/${skin}/test/headers/${fixture}/`, { waitUntil: "domcontentloaded" });
+        await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+        const hero = page.locator(".chulapa-hero");
+        await expect(hero).toHaveCSS("background-color", background);
+        await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("color", foreground);
+        await expect(hero.locator(".chulapa-subtitle")).toHaveCSS("color", foreground);
+        const links = hero.locator(".chulapa-btn-project");
+        await expect(links).toHaveCount(fixture === "hero-photo" ? 2 : 1);
+        for (const link of await links.all()) {
+          await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+          await expect(link).toHaveCSS("color", foreground);
+          expect((await readContrast(link)).text, `${width}px, default`).toBeGreaterThanOrEqual(4.5);
+          await link.hover();
+          await expect(link).toHaveCSS("background-color", foreground);
+          expect((await readContrast(link)).text, `${width}px, hover`).toBeGreaterThanOrEqual(4.5);
+          await page.mouse.move(0, 0);
+          await link.focus();
+          expect((await readContrast(link)).text, `${width}px, focus`).toBeGreaterThanOrEqual(4.5);
+          await link.evaluate((element) => element.blur());
+        }
+      }
+    });
+  }
+}

@@ -7,7 +7,7 @@
   {%- assign alternative_label = 'Bootstrap' -%}
 {%- endif %}
 <div class="catalog-picker sticky-top my-7">
-  <form class="theme-info theme-subtle theme-border p-3" id="skin-preview" aria-label="Skin preview">
+  <form class="form-control d-block theme-accent theme-subtle theme-border p-3" id="skin-preview" aria-label="Skin preview">
     <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
       <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
       <select class="form-control form-control-sm flex-grow-1" id="skin-palette"

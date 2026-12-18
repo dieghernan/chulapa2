@@ -23,6 +23,7 @@ color-scheme: light;
 --bs-link-color: light-dark(var(--bs-teal-700), var(--bs-teal-400));
 --bs-btn-input-font-weight: var(--bs-font-weight-medium);
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 --bs-primary-base: var(--bs-teal-500);
 --bs-primary-fg: light-dark(var(--bs-teal-500), var(--bs-teal-400));
 --bs-primary-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200));
@@ -438,7 +439,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
