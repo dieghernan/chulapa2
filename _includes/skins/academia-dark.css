@@ -1,0 +1,34 @@
+/* Based on the default dark palette of Academic Pages. */
+color-scheme: dark;
+--bs-bg-body: #474747;
+--bs-bg-1: #414141;
+--bs-bg-2: #3b3b3b;
+--bs-bg-3: #555555;
+--bs-bg-4: #626262;
+--bs-fg-body: #ffffff;
+--bs-fg-1: var(--bs-fg-body);
+--bs-fg-2: #e5e5e5;
+--bs-fg-3: #bdc1c4;
+{% include skins/academia-common.css %}
+--bs-primary-base: #0ea1c5;
+--bs-accent-fg: color-mix(in srgb, var(--bs-accent-base) 30%, var(--bs-fg-body));
+--bs-accent-fg-emphasis: color-mix(in srgb, var(--bs-accent-base) 15%, var(--bs-fg-body));
+
+--bs-link-color: #0ea1c5;
+--bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 75%, black);
+--_academia-link-color: #77d6e8;
+--_academia-link-hover-color: #b5eff6;
+
+{% include skins/roles.css names='primary,secondary,success,warning,info,danger' labels='black,black,black,black,white,black' %}
+
+--chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-body);
+--chulapa-skin-nav-hover: var(--_academia-link-hover-color);
+--chulapa-skin-nav-active: var(--_academia-link-color);
+--chulapa-skin-nav-brand: var(--bs-fg-body);
+--chulapa-skin-nav-disabled: #999999;
+--chulapa-footer-bg: var(--bs-bg-body);
+--chulapa-footer-color: var(--bs-fg-body);
+--chulapa-footer-link-color: var(--_academia-link-color);
+--chulapa-footer-link-hover-color: var(--_academia-link-hover-color);
+{% include skins/navbar.css %}

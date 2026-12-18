@@ -1,5 +1,6 @@
 {
-  "academia": ["rgb(255, 255, 255)", "rgb(0, 0, 0)"],
+  "academia": ["rgb(255, 255, 255)", "rgb(73, 78, 82)"],
+  "academia-dark": ["rgb(71, 71, 71)", "rgb(255, 255, 255)"],
   "brite": ["rgb(162, 228, 54)", "rgb(0, 0, 0)"],
   "butterfly": ["rgb(255, 255, 255)", "rgb(0, 0, 0)"],
   "butterfly-dark": ["rgb(0, 0, 0)", "rgb(255, 255, 255)"],

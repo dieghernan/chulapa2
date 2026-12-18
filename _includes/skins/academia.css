@@ -1,34 +1,25 @@
 color-scheme: light;
 --bs-bg-body: #ffffff;
---bs-body-font-family: "Roboto", sans-serif;
---bs-heading-font-family: "Roboto", sans-serif;
---bs-heading-line-height: 1.2;
---bs-font-mono: "Roboto Mono", monospace;
---bs-heading-font-weight: var(--bs-font-weight-bold);
+--bs-fg-body: #494e52;
+{% include skins/academia-common.css %}
 --bs-primary-base: #2f7f93;
---bs-secondary-base: #7a8288;
---bs-success-base: #62c462;
---bs-warning-base: #f89406;
---bs-info-base: var(--bs-primary-base);
 --bs-link-color: #52adc8;
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+--bs-link-hover-color: color-mix(in srgb, #2f7f93 75%, black);
+--_academia-link-color: #357082;
+--_academia-link-hover-color: color-mix(in srgb, var(--_academia-link-color) 85%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,info' labels='white,black,black,black,white' %}
-
+{% include skins/roles.css names='primary,secondary,success,warning,info,danger' labels='white,black,black,black,white,black' %}
 
 --chulapa-skin-nav-bg: #ffffff;
 --chulapa-hero-bg: hsl(from var(--bs-primary-base) h s calc(l - 20));
---chulapa-skin-nav-fg: #757575;
---chulapa-skin-nav-hover: #404040;
---chulapa-skin-nav-active: #2962ff;
---chulapa-skin-nav-brand: #000000;
---chulapa-skin-nav-brand-hover: #2962ff;
+--chulapa-skin-nav-fg: var(--bs-fg-body);
+--chulapa-skin-nav-hover: var(--_academia-link-hover-color);
+--chulapa-skin-nav-active: var(--_academia-link-color);
+--chulapa-skin-nav-brand: var(--bs-fg-body);
+--chulapa-skin-nav-brand-hover: var(--_academia-link-hover-color);
 --chulapa-skin-nav-disabled: #cccccc;
+--chulapa-footer-bg: #f2f3f3;
+--chulapa-footer-color: var(--bs-fg-body);
+--chulapa-footer-link-color: var(--_academia-link-color);
+--chulapa-footer-link-hover-color: var(--_academia-link-hover-color);
 {% include skins/navbar.css %}
-
-
-/* Chulapa's Academia set the icons of links that keep the text color in the
-   primary color. The primary's foreground keeps them readable. */
-& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
-  color: var(--bs-primary-fg);
-}

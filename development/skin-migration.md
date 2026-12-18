@@ -599,19 +599,34 @@ Chulapa did. See the [theming reference](theming.md#configure-tokens).
 
 ## Body links
 
-Bootstrap 4 sets `$link-color` to the primary. Academia, Butterfly Dark,
+Bootstrap 4 sets `$link-color` to the primary. Butterfly Dark,
 Listen, Towards and Twitter Lights Out leave it unset, so their links use
 the original primary color in chulapa2 as well. Each pair already
 measures at least 5.7:1 on its page background.
+
+Academia adapts the palette and typography of
+[Academic Pages](https://academicpages.github.io/).
+In light mode, the body text and navbar use the source's `#494e52` gray
+and the footer uses its `#f2f3f3` surface. Academia Dark uses the source's
+`#474747` background, white text and `#0ea1c5` primary.
+Both modes keep the source's `#2f7f93` info and `#ee5f5b` danger colors.
+Content links keep the upstream colors. In light mode, `#52adc8` on white
+measures 2.57:1 at rest and on keyboard focus. In dark mode, `#0ea1c5` on
+`#474747` measures 3.06:1 at rest and on keyboard focus, and the original
+darkened color measures 1.85:1 on hover and while pressed. The
+[browser contrast audit](../test/browser/third-party-contrast.json) records
+these exceptions at mobile and desktop widths.
+Chulapa2's own compositions, including the navbar, footer and table of
+contents, use teal shades that meet their contrast targets.
+With dual mode enabled, Academia and Academia Dark select each other.
 
 Generated variants keep each role's OKLCH hue and chroma, capped at 0.14,
 for role foregrounds, body links and the navbar's hover and active links.
 Only the lightness changes: at most 0.42 on a light surface and at least
 0.78 on a dark one, as in the Auto Themer. Hover uses 0.34 and 0.86,
-since Bootstrap underlines links in every state. Listen's light variant uses green and
-Academia's dark variant uses blue. Skins with a gray primary keep gray
-links. Academia's original navbar accent is its secondary color, and the
-variant uses the closely matching primary instead.
+since Bootstrap underlines links in every state. Listen's light variant
+uses green. Skins with a gray primary keep gray links in their generated
+variants.
 
 ## Footer and attribution
 

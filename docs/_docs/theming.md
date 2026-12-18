@@ -232,7 +232,8 @@ pair up with `use-dual-mode`:
 | GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
 | Flatly | `flatly`, `darkly` | The other skin |
-| Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Academic Pages | `academia`, `academia-dark` | The other Academia skin |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
 | Bootswatch | `brite`, `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `morph`, `pulse`, `quartz`, `sandstone`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `versa`, `yeti`, `zephyr` | Generated |

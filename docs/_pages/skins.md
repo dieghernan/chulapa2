@@ -40,6 +40,7 @@ gallery_alts:
   "/assets/img/skins/gitdev-dark.webp": "GitDev Dark: I develop better in the shadows"
   "/assets/img/skins/gitdev.webp": "GitDev: Happy coding"
   "/assets/img/skins/universal.webp": "Universal: Clean & stylish"
+  "/assets/img/skins/academia-dark.webp": "Academia Dark: Academic Pages in dark mode"
   "/assets/img/skins/academia.webp": "Academia: It purifies, it fixes, and it dignifies"
   "/assets/img/skins/towards.webp": "Towards: Data Science is great"
   "/assets/img/skins/pear.webp": "Pear: A juicy and fresh skin on nice greens"

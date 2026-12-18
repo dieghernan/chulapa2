@@ -18,11 +18,12 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr", "academia", "academia-dark"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
 const footerBackgrounds = {
+  academia: "rgb(242, 243, 243)",
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
   universal: "rgb(51, 51, 51)",
@@ -59,6 +60,35 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
+});
+
+test("academia keeps the Academic Pages grays in light mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.getByRole("link", { name: "Components" })).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", "rgb(53, 112, 130)");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toHaveCSS("background-color", "rgb(242, 243, 243)");
+  await expect(footer).toHaveCSS("color", "rgb(73, 78, 82)");
+});
+
+test("academia switches to the named Academic Pages dark palette", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const menu = colorMode(page);
+  await menu.choose("dark");
+  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#0ea1c5");
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  const article = page.locator('[data-contrast="article-link"]');
+  await expect(article).toHaveCSS("color", "rgb(14, 161, 197)");
+  await menu.choose("light");
+  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#2f7f93");
+  await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
 });
 
 test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
@@ -133,7 +163,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["academia", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "universal", "zephyr"]) {
+for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "universal", "zephyr"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -681,8 +711,7 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
   });
 }
 
-test("keeps the original primary link color where Chulapa used it", async ({ page }) => {
-  // Chulapa used Bootstrap 4's default link color, the primary, for these skins.
+test("keeps the intended article link colors of the skins", async ({ page }) => {
   for (const [skin, color] of [
     ["academia", "rgb(82, 173, 200)"],
     ["butterfly-dark", "rgb(16, 131, 254)"],
@@ -705,7 +734,7 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   });
   for (const [skin, variant, color] of [
     ["listen", "light", [0, 96, 25]],
-    ["academia", "dark", [119, 197, 218]],
+    ["morph", "dark", [122, 185, 255]],
   ]) {
     await page.goto(`test/skins/${skin}/`);
     await colorMode(page).choose(variant);

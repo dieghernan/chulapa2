@@ -1,4 +1,20 @@
 {
+  "academia": {
+    "focus/article-link/text": 2.57,
+    "focus/content-link/text": 2.57,
+    "normal/article-link/text": 2.57,
+    "normal/content-link/text": 2.57
+  },
+  "academia-dark": {
+    "active/article-link/text": 1.85,
+    "active/content-link/text": 1.85,
+    "focus/article-link/text": 3.06,
+    "focus/content-link/text": 3.06,
+    "hover/article-link/text": 1.85,
+    "hover/content-link/text": 1.85,
+    "normal/article-link/text": 3.06,
+    "normal/content-link/text": 3.06
+  },
   "brite": {
     "focus/outline-accent/outline": 1.58,
     "focus/outline-danger/outline": 1.68,

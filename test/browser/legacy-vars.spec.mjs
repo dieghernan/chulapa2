@@ -50,10 +50,10 @@ for (const width of [390, 1280]) {
 
     const tokens = await page.locator("html").evaluate((root) => {
       const styles = getComputedStyle(root);
-      return ["--bs-primary-base", "--bs-fg-3", "--bs-green-500"]
+      return ["--bs-primary-base", "--bs-info-base", "--bs-fg-3", "--bs-green-500"]
         .map((name) => styles.getPropertyValue(name).trim());
     });
-    expect(tokens).toEqual(["lightskyblue", "#595959", "#1f7a3a"]);
+    expect(tokens).toEqual(["lightskyblue", "#2f7f93", "#595959", "#1f7a3a"]);
     // enable-rounded: false flattens Bootstrap 6's whole radius scale.
     const radii = await page.locator("html").evaluate((root) => {
       const styles = getComputedStyle(root);
