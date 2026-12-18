@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia", "academia-dark"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "lumen", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia", "academia-dark"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -89,6 +89,46 @@ test("academia switches to the named Academic Pages dark palette", async ({ page
   await menu.choose("light");
   await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#2f7f93");
   await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
+});
+
+test("lumen keeps its raised controls and native dark palette", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/lumen/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(button).toHaveCSS("text-transform", "uppercase");
+    const menu = colorMode(page);
+    await menu.choose({ label: "Dark theme" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(root).toHaveCSS("--bs-primary-base", "#158cba");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^"Source Sans 3",/);
+    await audit(page, `lumen-dark at ${width}px`, recordedExceptions("lumen-dark"));
+    await menu.choose("light");
+  }
+});
+
+test("lumen keeps navbar menu options readable in both modes", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/lumen/", { waitUntil: "domcontentloaded" });
+    const menu = colorMode(page);
+    for (const mode of ["light", "dark"]) {
+      await menu.choose(mode);
+      await menu.trigger.click();
+      const options = page.locator("#site-color-mode-options .menu-item");
+      for (const option of await options.all()) {
+        expect((await readContrast(option)).text, `${mode} at ${width}px`).toBeGreaterThanOrEqual(4.5);
+      }
+      await page.keyboard.press("Escape");
+    }
+    await menu.choose("light");
+  }
 });
 
 test("superhero keeps the native Bootswatch palettes and filled alerts", async ({ page }) => {
@@ -192,7 +232,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
+for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -254,7 +294,7 @@ for (const skin of ["versa", "zephyr"]) {
 
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone", "versa", "zephyr"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lumen", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone", "versa", "zephyr"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -951,7 +991,7 @@ test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ pag
     }
   }
 });
-for (const [skin, surface] of [["morph", "rgb(55, 141, 252)"], ["brite", "rgb(255, 255, 255)"]]) {
+for (const [skin, surface] of [["morph", "rgb(55, 141, 252)"], ["brite", "rgb(255, 255, 255)"], ["lumen", "rgb(21, 140, 186)"]]) {
   for (const [fixture, background, foreground] of [
     ["hero", surface, "rgb(0, 0, 0)"],
     ["hero-photo", "rgb(32, 32, 32)", "rgb(255, 255, 255)"],

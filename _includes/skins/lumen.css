@@ -1,0 +1,329 @@
+/*!
+ * Bootswatch Lumen 6.0.0-alpha.2 (0af5803032480fdad0ce896f6a0e63bffdfd6f4a).
+ * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/lumen
+{% include skins/bootswatch-license.txt %}
+*/
+{% include skins/bootswatch-hues.css hues='blue:#158cba,indigo:#7051e3,purple:#6f42c1,pink:#e83e8c,red:#ff4136,orange:#fd7e14,yellow:#ff851b,green:#28b62c,teal:#20c997,cyan:#60ccf4' %}
+
+--bs-gray-025: #fafbfc;
+--bs-gray-050: #f6f7f8;
+--bs-gray-100: #f6f6f6;
+--bs-gray-200: #f0f0f0;
+--bs-gray-300: #d9dbdd;
+--bs-gray-400: #c3c4c6;
+--bs-gray-500: #a3a5a7;
+--bs-gray-600: #797a7c;
+--bs-gray-700: #545557;
+--bs-gray-800: #373839;
+--bs-gray-900: #232425;
+--bs-gray-950: #17181a;
+--bs-gray-975: #0e0f11;
+
+--bs-body-font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+--bs-link-color: light-dark(var(--bs-blue-600), var(--bs-cyan-400));
+
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
+
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: #26aa2a;
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: #e77401;
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+
+--bs-info-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-300));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-bg: #30a0c6;
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-bg: var(--bs-gray-200);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-gray-700);
+
+--chulapa-heading-letter-spacing: -.015em;
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: var(--bs-black);
+--chulapa-skin-nav-hover: var(--bs-black);
+--chulapa-skin-nav-active: var(--bs-black);
+--chulapa-footer-blend: 0;
+{% include skins/navbar.css %}
+
+& .chulapa-navbar .navbar-nav {
+  --bs-nav-link-color: var(--bs-navbar-color);
+  --bs-nav-link-hover-color: var(--bs-navbar-hover-color);
+  --bs-nav-link-active-color: var(--bs-navbar-active-color);
+}
+
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link.active {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+& :is(.chulapa-header .btn-solid, #tags .btn-solid,
+  #chulapa-toc .nav-link, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+& .chulapa-pagination {
+  --chulapa-post-nav-hover-color: var(--bs-black);
+}
+
+& :where(.chulapa-figure > figcaption, .footnotes) {
+  --bs-fg-3: var(--bs-fg-2);
+}
+
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
+}
+
+/* Keep the alerts' raised bottom edge and the callouts' semantic inks. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-width: 0 1px 3px;
+  border-color: color-mix(in srgb, var(--bs-black) 10%, var(--chulapa-callout-accent));
+  border-radius: var(--bs-radius-5);
+}
+
+@layer forms {
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+  }
+
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+}
+
+@layer components {
+  :where(&) .btn,
+  :where(&) .btn-link,
+  :where(&) .btn-icon,
+  :where(&) .btn-solid,
+  :where(&) .btn-outline,
+  :where(&) .btn-subtle,
+  :where(&) .btn-text {
+    --bs-btn-font-weight: var(--bs-font-weight-bold);
+  }
+
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-bg: var(--bs-bg-1);
+  }
+
+  :where(&) .card {
+    --bs-card-box-shadow: var(--bs-box-shadow-sm);
+  }
+
+  :where(&) .menu {
+    --bs-menu-box-shadow: var(--bs-box-shadow);
+    --bs-menu-item-color: var(--bs-fg-2);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+
+  :where(&) .nav {
+    --bs-nav-link-color: var(--bs-link-color);
+  }
+
+  :where(&) .pagination {
+    --bs-pagination-color: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+    --bs-pagination-bg: var(--bs-bg-1);
+    --bs-pagination-hover-color: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+    --bs-pagination-active-border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-primary-bg));
+    --bs-pagination-disabled-color: var(--bs-gray-600);
+    --bs-pagination-disabled-bg: var(--bs-bg-1);
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+
+  :where(&) .underline-info {
+    --bs-underline-color: light-dark(var(--bs-cyan-700), var(--bs-cyan-300));
+  }
+
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+}
+
+@layer custom {
+  :where(&) .navbar {
+    border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-bg, var(--bs-bg-body)));
+    border-style: solid;
+    border-width: 0 1px 3px;
+  }
+
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    font-size: 0.875em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  :where(&) .btn-solid {
+    border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-theme-bg));
+    border-style: solid;
+    border-width: 0 1px 3px;
+  }
+
+  :where(&) .btn-solid:not(.disabled):hover {
+    margin-top: 1px;
+    background-color: var(--bs-theme-bg);
+    border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-theme-bg));
+    border-bottom-width: 2px;
+  }
+
+  :where(&) .btn-solid:not(.disabled):active {
+    margin-top: 2px;
+    border-bottom-width: 1px;
+  }
+
+  :where(&) .btn-group-vertical > .btn-solid + .btn-solid:hover,
+  :where(&) .btn-group-vertical > .btn-solid + .btn-solid:active {
+    margin-top: 0;
+  }
+
+  :where(&) .blockquote-footer {
+    color: var(--bs-gray-600);
+  }
+
+  :where(&) .form-control {
+    box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  :where(&) .nav-tabs .nav-link {
+    margin-top: 6px;
+    color: var(--bs-fg-body);
+    border-color: var(--bs-nav-tabs-border-color);
+    transition: padding-bottom 0.2s ease-in-out, margin-top 0.2s ease-in-out, border-bottom 0.2s ease-in-out;
+  }
+
+  :where(&) .nav-tabs .nav-link:not(.disabled):hover,
+  :where(&) .nav-tabs .nav-link:not(.disabled):focus,
+  :where(&) .nav-tabs .nav-link.active {
+    padding-bottom: calc(var(--bs-nav-link-padding-y) + 6px);
+    margin-top: 0;
+    color: var(--bs-fg-body);
+    border-bottom-color: transparent;
+  }
+
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+    border-color: var(--bs-border-color);
+    border-style: solid;
+    border-width: 0 1px 3px;
+  }
+
+  :where(&) .pagination .page-link {
+    position: relative;
+    top: 0;
+    font-weight: var(--bs-font-weight-bold);
+    text-transform: uppercase;
+    border-style: solid;
+    border-width: 0 1px 3px;
+  }
+
+  :where(&) .pagination .page-link:hover,
+  :where(&) .pagination .page-link:focus {
+    top: 1px;
+    text-decoration: none;
+    border-bottom-width: 2px;
+  }
+
+  :where(&) .pagination .page-link:active {
+    top: 2px;
+    border-bottom-width: 1px;
+  }
+
+  :where(&) .pagination .disabled > .page-link,
+  :where(&) .pagination .page-link.disabled {
+    top: 0;
+    border-bottom-width: 3px;
+  }
+
+  :where(&) .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border-color: color-mix(in srgb, var(--bs-black) 10%, var(--bs-theme-bg, var(--bs-alert-bg)));
+    border-style: solid;
+    border-width: 0 1px 3px;
+  }
+
+  :where(&) .alert a,
+  :where(&) .alert .alert-link {
+    font-weight: var(--bs-font-weight-normal);
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: var(--chulapa-heading-letter-spacing);
+  }
+
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}

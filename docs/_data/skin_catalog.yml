@@ -428,3 +428,11 @@ superhero:
   url: https://bootswatch.com/superhero/
   date: '2026-12-18'
   image: "/assets/img/skins/superhero.webp"
+lumen:
+  name: lumen
+  title: Lumen
+  subtitle: Light and shadow
+  author: Bootswatch
+  url: https://bootswatch.com/lumen/
+  date: '2026-12-18'
+  image: "/assets/img/skins/lumen.webp"

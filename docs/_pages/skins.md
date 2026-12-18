@@ -67,6 +67,7 @@ gallery_alts:
   "/assets/img/skins/versa.webp": "Versa: Versatile modern"
   "/assets/img/skins/zephyr.webp": "Zephyr: Breezy and beautiful"
   "/assets/img/skins/superhero.webp": "Superhero: The brave and the blue"
+  "/assets/img/skins/lumen.webp": "Lumen: Light and shadow"
 ---
 
 <span class="chulapa">chulapa2</span> bundles the skins of <span class="chulapa">chulapa</span>, from

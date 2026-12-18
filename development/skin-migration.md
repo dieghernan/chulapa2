@@ -171,7 +171,7 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 
 ## Bootswatch v6
 
-Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia,
+Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lumen, Lux, Materia,
 Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, Superhero, United,
 Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at pinned
 revisions. Each skin restates the
@@ -303,7 +303,12 @@ without a surface of their own, such as the breadcrumb, author, dates and
 archive lists, read below 4.5:1 near the edges of the viewport. This is
 Bootswatch's design and chulapa2 keeps it. The contrast audit composites
 background colors only, so it reads these against the purple body color.
-Darkly is Flatly's dark pair, and Superhero supplies both modes. Chulapa2
+Lumen keeps the raised controls, uppercase button labels and Source Sans 3.
+Its native dark palette uses cyan links. The stock primary alert text reads
+at 3.82:1 in both modes. The contrast register records the stock readings,
+and Chulapa2 uses stronger foregrounds and focus rings in its compositions.
+
+Darkly is Flatly's dark pair. Lumen and Superhero supply both modes. Chulapa2
 generates the other alternate palettes with its skin adapter. Bootswatch
 sets heading colors for
 both modes with `light-dark()`, so the adapter keeps them: Cerulean's
@@ -311,6 +316,21 @@ headings stay cyan in the dark variant. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
+
+### Component checks
+
+For every skin migration or review, check these Chulapa2 components in both
+color modes at mobile and desktop widths:
+
+- Open the navbar's navigation submenus and color mode menu. Check item
+  labels and focus rings on the open menu surface, including the selected
+  item, hover and keyboard focus.
+- Check Project links on a regular page and on heroes with and without a
+  photo. Check the label, control boundary and focus ring in their normal,
+  hover, keyboard focus and pressed states.
+- Check all five callouts. Compare the surface, border and corners with the
+  corresponding alerts and the title typography with the article headings.
+  Check the body, title, links and keyboard focus on the callout surface.
 
 ### Reviewing earlier Bootswatch migrations
 
