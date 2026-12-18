@@ -172,7 +172,7 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 ## Bootswatch v6
 
 Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia,
-Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, United,
+Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, Superhero, United,
 Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at pinned
 revisions. Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
@@ -282,6 +282,13 @@ high-contrast text in the navbar and footer and a lighter active
 navbar tint on the primary blue. Callouts take the surface, border and
 corners of each skin's alerts and keep their semantic accent and icon.
 
+Superhero defaults to Bootswatch's navy surface and uses the source's native
+light palette as its alternate mode. Both keep the orange primary, Barlow
+type and filled alerts. Stock primary alert text reads at 3.40:1 in both
+modes, and the light content link reads at 3.40:1 at rest. The contrast
+register records these readings. Chulapa2's own callouts use the alert
+fills with readable text and focus rings.
+
 Callout titles follow the skin's article headings for font family, style,
 weight, letter spacing and capitalization. Keep the callout's text size
 and reserve underlining for links. Use the Bootstrap heading tokens for
@@ -296,8 +303,9 @@ without a surface of their own, such as the breadcrumb, author, dates and
 archive lists, read below 4.5:1 near the edges of the viewport. This is
 Bootswatch's design and chulapa2 keeps it. The contrast audit composites
 background colors only, so it reads these against the purple body color.
-Darkly is Flatly's dark pair, and chulapa2 generates the alternate mode of
-the other skins with its skin adapter. Bootswatch sets heading colors for
+Darkly is Flatly's dark pair, and Superhero supplies both modes. Chulapa2
+generates the other alternate palettes with its skin adapter. Bootswatch
+sets heading colors for
 both modes with `light-dark()`, so the adapter keeps them: Cerulean's
 headings stay cyan in the dark variant. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)

@@ -234,6 +234,7 @@ pair up with `use-dual-mode`:
 | Flatly | `flatly`, `darkly` | The other skin |
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia`, `academia-dark` | The other Academia skin |
+| Superhero | `superhero` | Bootswatch's native light palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
 | Bootswatch | `brite`, `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `morph`, `pulse`, `quartz`, `sandstone`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `versa`, `yeti`, `zephyr` | Generated |

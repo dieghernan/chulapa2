@@ -420,3 +420,11 @@ zephyr:
   url: https://bootswatch.com/zephyr/
   date: '2026-12-18'
   image: "/assets/img/skins/zephyr.webp"
+superhero:
+  name: superhero
+  title: Superhero
+  subtitle: The brave and the blue
+  author: Bootswatch
+  url: https://bootswatch.com/superhero/
+  date: '2026-12-18'
+  image: "/assets/img/skins/superhero.webp"

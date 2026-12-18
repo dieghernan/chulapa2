@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr", "academia", "academia-dark"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia", "academia-dark"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -89,6 +89,35 @@ test("academia switches to the named Academic Pages dark palette", async ({ page
   await menu.choose("light");
   await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#2f7f93");
   await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
+});
+
+test("superhero keeps the native Bootswatch palettes and filled alerts", async ({ page }) => {
+  await offline(page);
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/superhero/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const menu = colorMode(page);
+    const alert = page.locator('[data-contrast="alert-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 37, 55)");
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await expect(alert).toHaveCSS("color", "rgb(255, 255, 255)");
+    await menu.choose({ label: "Light theme" });
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(root).toHaveCSS("--bs-primary-base", "#df6919");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^Barlow,/);
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await audit(page, `superhero-light at ${width}px`, recordedExceptions("superhero-light"));
+    await menu.choose("system");
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await menu.choose("dark");
+    await page.emulateMedia({ colorScheme: "light" });
+  }
 });
 
 test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
@@ -163,7 +192,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "universal", "zephyr"]) {
+for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -445,7 +474,8 @@ for (const [skin, scheme] of audited) {
   });
 }
 
-for (const [skin] of audited) {
+for (const [skin, scheme, alternate] of audited) {
+  const exceptions = alternate === skin ? recordedExceptions : componentExceptions;
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
@@ -454,7 +484,14 @@ for (const [skin] of audited) {
         await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
         await markTargets(page, targets);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} ${label} overflow`).toBe(true);
-        await audit(page, `${skin} ${label} at ${width}px`, componentExceptions(skin));
+        await audit(page, `${skin} ${label} at ${width}px`, exceptions(skin));
+        if (alternate === skin) {
+          const alternateMode = scheme === "dark" ? "light" : "dark";
+          await colorMode(page).choose(alternateMode);
+          const variant = `${skin}-${alternateMode}`;
+          await audit(page, `${variant} ${label} at ${width}px`, exceptions(variant));
+          await colorMode(page).choose(scheme);
+        }
       }
     });
   }
@@ -865,7 +902,7 @@ test("uses the named dark skin when a family provides one", async ({ page }) => 
   }
 });
 
-test("uses the named light skin when starting from its dark counterpart", async ({ page }) => {
+test("uses the named or native light palette when starting from dark", async ({ page }) => {
   for (const [skin, , alternate] of catalog.filter(([, scheme, pair]) => scheme === "dark" && pair)) {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(`test/skins/${skin}/`);
