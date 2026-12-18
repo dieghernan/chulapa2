@@ -100,6 +100,37 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
+/* Outline project buttons. */
+/* TODO: Confirm on later reviews */
+& .chulapa-header {
+  &:not(.chulapa-hero-photo) {
+    --_project-color: var(--_hero-color);
+    --_project-hover-color: var(--bs-primary-bg);
+  }
+
+  &.chulapa-hero-photo {
+    --_project-color: var(--_hero-color);
+    --_project-hover-color: var(--bs-black);
+  }
+
+  &:is(.chulapa-hero-photo, :not(.chulapa-hero-photo)) {
+    :is(.btn-group-vertical, .chulapa-btn-project) {
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .chulapa-btn-project {
+      color: var(--_project-color);
+      border: 2px solid var(--_project-color);
+
+      &:is(:hover, :focus) {
+        background-color: var(--_project-color);
+        color: var(--_project-hover-color);
+      }
+    }
+  }
+}
+
 {% unless include.variant_scheme %}
 /* Vapor's focus color reads 1.46:1 to 1.55:1 on its page, so the template's
    own compositions draw their focus ring in the cyan body text. The footer

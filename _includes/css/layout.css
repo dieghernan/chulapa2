@@ -11,11 +11,14 @@
 .chulapa-navbar .chulapa-navbar-action {
   --bs-btn-color: var(--bs-navbar-color);
   --bs-btn-bg: transparent;
-  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
   --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: currentColor;
-  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-color: var(--bs-theme-fg,var(--bs-navbar-active-color));
   --bs-btn-active-bg: transparent;
+  /* Force button width, some skins remove this. Needed for hover/focus in
+     buttons. */
+  --bs-border-width: 1px;
 }
 
 .chulapa-navbar .chulapa-navbar-action:focus-visible {
@@ -23,11 +26,13 @@
   outline-color: currentColor;
 }
 
+/* REVIEW: This does not adapt to all skins, seems that remove it is harmless
 @supports (color: contrast-color(white)) {
   .chulapa-navbar .chulapa-navbar-action {
     --bs-btn-hover-color: contrast-color(var(--bs-bg-1));
   }
 }
+*/
 
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);

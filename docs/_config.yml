@@ -54,7 +54,13 @@ navbar:
     - title: Skins
       url: /skins
     - title: Demos
-      url: /demo
+      child:
+        - title: "Explore our examples"
+          url: /demo
+        - title:  "<span class='chulapa'>chulapa2</span> components"
+          url: /sink
+        - title: Bootstrap 6 showcase
+          url: /skins/demo
     - title: Source code
       url: "https://github.com/dieghernan/chulapa2"
 

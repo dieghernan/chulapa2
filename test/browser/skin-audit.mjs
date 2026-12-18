@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 import { readContrasts } from "./contrast.mjs";
 
 export const topHatContrast = JSON.parse(readFileSync(new URL("./tophat-contrast.json", import.meta.url)));
-// Third-party skins keep their recorded stock colors and component states.
+// Recorded limitations cover stock styles and the theme's compositions.
 const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contrast.json", import.meta.url)));
 
 // The contrast exceptions recorded for a skin's own colors.
@@ -73,11 +73,18 @@ export async function audit(page, context, exceptions = {}) {
       await Promise.all(nodeIds.map((nodeId) => session.send("CSS.forcePseudoState", {
         nodeId, forcedPseudoClasses: pseudoClasses,
       })));
-      const readings = await readContrasts(state === "normal" ? fixture : page.locator(interactive));
+      const targets = state === "normal" ? fixture : page.locator(interactive);
+      // Measure the settled colors, including skins that transition outlines.
+      await targets.evaluateAll(async (elements) => {
+        const transitions = elements.flatMap((element) => element.getAnimations()
+          .filter((animation) => animation instanceof CSSTransition));
+        await Promise.allSettled(transitions.map((animation) => animation.finished));
+      });
+      const readings = await readContrasts(targets);
       for (const reading of readings) {
         function checkContrast(metric, ratio, minimum) {
           const exception = exceptions[`${state}/${reading.name}/${metric}`];
-          // Recorded stock color ratios are rounded to two decimal places.
+          // Recorded color ratios are rounded to two decimal places.
           const floor = exception === undefined ? minimum : exception - 0.005;
           if (ratio < floor) failures.push(`${state}/${reading.name} ${metric} ${ratio.toFixed(2)}`);
         }

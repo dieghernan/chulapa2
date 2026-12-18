@@ -65,6 +65,11 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
+/* Additional styles for menus in navbar */
+& .chulapa-navbar .menu-item:not(.active) {
+  color: var(--chulapa-skin-nav-fg);
+}
+
 {% unless include.variant_scheme %}
 /* Solar's body text, Solarized's base0, reads 4.75:1 on the page and less
    on the template's raised and tinted surfaces. Inside its tables of

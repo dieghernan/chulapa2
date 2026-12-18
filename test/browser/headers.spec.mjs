@@ -296,6 +296,7 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     ["cyborg", [0, 158, 218], "rgb(0, 0, 0)", "500"],
     ["minty", [120, 194, 173], "rgb(0, 0, 0)", "600"],
     ["yeti", [0, 140, 186], "rgb(0, 0, 0)", "600"],
+    ["morph", [55, 141, 252], "rgb(0, 0, 0)", "500"],
     ["sketchy", [51, 51, 51], "rgb(255, 255, 255)", "500"],
     ["quartz", [232, 50, 131], "rgb(0, 0, 0)", "700"],
     ["vapor", [111, 66, 193], "rgb(255, 255, 255)", "500"],

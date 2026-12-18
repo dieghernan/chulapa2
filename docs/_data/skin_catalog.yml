@@ -376,3 +376,11 @@ morph:
   url: https://bootswatch.com/morph/
   date: '2026-12-15'
   image: "/assets/img/skins/morph.webp"
+brite:
+  name: brite
+  title: Brite
+  subtitle: Neobrutalist form
+  author: Bootswatch
+  url: https://bootswatch.com/brite/
+  date: '2026-12-17'
+  image: "/assets/img/skins/brite.webp"

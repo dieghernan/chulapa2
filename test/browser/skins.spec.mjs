@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -100,7 +100,8 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["solar", "dark", { "--bs-blue-500": "#b58900", "--bs-gray-800": "#073642", "--bs-link-color": "#2aa198" }, "rgb(181, 137, 0)", "600", "600"],
   ["materia", "light", { "--bs-blue-500": "#2196f3", "--bs-gray-600": "#666", "--bs-btn-input-padding-y": "0.625rem" }, "rgb(33, 150, 243)", "500", "500"],
   ["minty", "light", { "--bs-teal-500": "#78c2ad", "--bs-pink-500": "#f3969a", "--bs-radius-5": "0.625rem" }, "rgb(120, 194, 173)", "600", "600"],
-  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(217, 227, 241)", "500", "500"],
+  ["brite", "light", { "--bs-lime-500": "#a2e436", "--bs-border-width": "2px", "--bs-body-font-size": ".875rem" }, "rgb(162, 228, 54)", "500", "500"],
+  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
   ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
@@ -120,7 +121,7 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
 
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -781,79 +782,36 @@ test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ pag
     }
   }
 });
-test("morph follows color rules on hero page with title and subtitle", async ({ page }) => {
-  await offline(page);
-  await page.goto("test/skins/morph/test/headers/hero/", { waitUntil: "domcontentloaded" });
-
-  const root = page.locator("html");
-  const header = page.locator(".chulapa-hero");
-  await expect(header).not.toHaveClass(/chulapa-hero-photo/);
-  
-  await root.evaluate((element) => { element.dataset.bsTheme = "light"; });
-  await expect(root).toHaveCSS("color-scheme", "light");
-  await expect(header).toHaveCSS("background-color", "rgb(217, 227, 241)");
-  await expect(header.locator("h1")).toHaveCSS("color", "rgb(123, 138, 184)");
-  await expect(header.locator(".chulapa-subtitle")).toHaveCSS("color", "rgb(123, 138, 184)");
-  
-    const button = header.locator(".chulapa-btn-project").first();
-
-  // Default state
-  await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(button).toHaveCSS("color", "rgb(123, 138, 184)");
-  await expect(button).toHaveCSS("border-top-left-radius", "12px");
-  await expect(button).toHaveCSS("border-top-right-radius", "12px");
-  await expect(button).toHaveCSS("border-bottom-left-radius", "12px");
-  await expect(button).toHaveCSS("border-bottom-right-radius", "12px");
-  
-  // Hover state
-  await button.hover();
-  await expect(button).toHaveCSS("background-color", "rgb(123, 138, 184)");
-  await expect(button).toHaveCSS("color", "rgb(217, 227, 241)");
-  
-});
-test("morph follows color rules on hero with image page with title and subtitle", async ({ page }) => {
-  await offline(page);
-  await page.goto("test/skins/morph/test/headers/hero-photo/", { waitUntil: "domcontentloaded" });
-
-  const root = page.locator("html");
-  const header = page.locator(".chulapa-hero");
-  await expect(header).toHaveClass(/chulapa-hero-photo/);
-  
-  await root.evaluate((element) => { element.dataset.bsTheme = "light"; });
-  await expect(root).toHaveCSS("color-scheme", "light");
-  await expect(header).toHaveCSS("background-color", "rgb(32, 32, 32)");
-  await expect(header.locator("h1")).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(header.locator(".chulapa-subtitle")).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(header.locator(".btn-group-vertical")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(header.locator(".chulapa-btn-project").first()).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(header.locator(".chulapa-btn-project").first()).toHaveCSS("color", "rgb(255, 255, 255)");
-  
-  const button = header.locator(".chulapa-btn-project").first();
-
-  // Default state
-  await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(button).toHaveCSS("border-top-left-radius", "12px");
-  await expect(button).toHaveCSS("border-top-right-radius", "12px");
-  await expect(button).toHaveCSS("border-bottom-left-radius", "0px");
-  await expect(button).toHaveCSS("border-bottom-right-radius", "0px");
-  
-  // Hover state
-  await button.hover();
-  await expect(button).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(button).toHaveCSS("color", "rgb(0, 0, 0)");
-  
-  const button2 = header.locator(".chulapa-btn-project").last();
-  // Default state
-  await expect(button2).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(button2).toHaveCSS("color", "rgb(255, 255, 255)");
-  await expect(button2).toHaveCSS("border-top-left-radius", "0px");
-  await expect(button2).toHaveCSS("border-top-right-radius", "0px");
-  await expect(button2).toHaveCSS("border-bottom-left-radius", "12px");
-  await expect(button2).toHaveCSS("border-bottom-right-radius", "12px");
-  
-  // Hover state
-  await button2.hover();
-  await expect(button2).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(button2).toHaveCSS("color", "rgb(0, 0, 0)");
-});
+for (const [skin, surface] of [["morph", "rgb(55, 141, 252)"], ["brite", "rgb(255, 255, 255)"]]) {
+  for (const [fixture, background, foreground] of [
+    ["hero", surface, "rgb(0, 0, 0)"],
+    ["hero-photo", "rgb(32, 32, 32)", "rgb(255, 255, 255)"],
+  ]) {
+    test(`${skin} keeps project links readable on the ${fixture} in light mode`, async ({ page }) => {
+      await offline(page);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`test/skins/${skin}/test/headers/${fixture}/`, { waitUntil: "domcontentloaded" });
+        await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+        const hero = page.locator(".chulapa-hero");
+        await expect(hero).toHaveCSS("background-color", background);
+        await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("color", foreground);
+        await expect(hero.locator(".chulapa-subtitle")).toHaveCSS("color", foreground);
+        const links = hero.locator(".chulapa-btn-project");
+        await expect(links).toHaveCount(fixture === "hero-photo" ? 2 : 1);
+        for (const link of await links.all()) {
+          await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+          await expect(link).toHaveCSS("color", foreground);
+          expect((await readContrast(link)).text, `${width}px, default`).toBeGreaterThanOrEqual(4.5);
+          await link.hover();
+          await expect(link).toHaveCSS("background-color", foreground);
+          expect((await readContrast(link)).text, `${width}px, hover`).toBeGreaterThanOrEqual(4.5);
+          await page.mouse.move(0, 0);
+          await link.focus();
+          expect((await readContrast(link)).text, `${width}px, focus`).toBeGreaterThanOrEqual(4.5);
+          await link.evaluate((element) => element.blur());
+        }
+      }
+    });
+  }
+}

@@ -1,0 +1,444 @@
+/*!
+ * Bootswatch Brite 6.0.0-alpha.2 (0af5803032480fdad0ce896f6a0e63bffdfd6f4a).
+ * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/brite
+{% include skins/bootswatch-license.txt %}
+*/
+color-scheme: light;
+
+{% include skins/bootswatch-hues.css hues='blue:#61bcff,indigo:#828df9,purple:#be82fa,pink:#ea4998 ,red:#f56565,orange:#fa984a,yellow:#ffc700 ,lime:#a2e436,green:#68d391,teal:#2ed3be,cyan:#22d2ed ,gray:#adb5bd' %}
+
+--bs-gray-100: #f8f9fa;
+--bs-gray-200: #e9ecef;
+--bs-gray-300: #dee2e6;
+--bs-gray-400: #ced4da;
+--bs-gray-500: #adb5bd;
+--bs-gray-600: #868e96;
+--bs-gray-700: #495057;
+--bs-gray-800: #343a40;
+--bs-gray-900: #212529;
+
+--bs-primary-base: var(--bs-lime-500);
+--bs-primary-fg: light-dark(var(--bs-lime-700), var(--bs-lime-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-lime-800), var(--bs-lime-200));
+--bs-primary-bg: var(--bs-lime-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-lime-100), var(--bs-lime-900));
+--bs-primary-bg-muted: light-dark(var(--bs-lime-200), var(--bs-lime-800));
+--bs-primary-border: light-dark(var(--bs-lime-300), var(--bs-lime-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-lime-500) 50%, var(--bs-bg-body));
+--bs-primary-contrast: var(--bs-black);
+
+--bs-accent-base: var(--bs-purple-500);
+--bs-accent-fg: light-dark(var(--bs-purple-700), var(--bs-purple-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-accent-bg: var(--bs-purple-500);
+--bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-accent-contrast: var(--bs-black);
+
+--bs-secondary-base: var(--bs-gray-600);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+--bs-secondary-fg-emphasis: light-dark(var(--bs-gray-800), var(--bs-gray-200));
+--bs-secondary-bg: var(--bs-white);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: var(--bs-black);
+--bs-secondary-focus-ring: var(--bs-black);
+--bs-secondary-contrast: var(--bs-black);
+
+--bs-success-base: var(--bs-green-500);
+--bs-success-fg: light-dark(var(--bs-green-700), var(--bs-green-400));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: var(--bs-green-500);
+--bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
+--bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
+--bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-success-contrast: var(--bs-black);
+
+--bs-info-base: var(--bs-cyan-500);
+--bs-info-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-bg: var(--bs-cyan-500);
+--bs-info-bg-subtle: light-dark(var(--bs-cyan-100), var(--bs-cyan-900));
+--bs-info-bg-muted: light-dark(var(--bs-cyan-200), var(--bs-cyan-800));
+--bs-info-border: light-dark(var(--bs-cyan-300), var(--bs-cyan-600));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-black);
+
+--bs-warning-base: var(--bs-yellow-500);
+--bs-warning-fg: light-dark(var(--bs-yellow-700), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: var(--bs-yellow-500);
+--bs-warning-bg-subtle: light-dark(var(--bs-yellow-100), var(--bs-yellow-900));
+--bs-warning-bg-muted: light-dark(var(--bs-yellow-200), var(--bs-yellow-800));
+--bs-warning-border: light-dark(var(--bs-yellow-300), var(--bs-yellow-600));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-black);
+
+--bs-danger-base: var(--bs-red-500);
+--bs-danger-fg: light-dark(var(--bs-red-700), var(--bs-red-400));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-bg: var(--bs-red-500);
+--bs-danger-bg-subtle: light-dark(var(--bs-red-100), var(--bs-red-900));
+--bs-danger-bg-muted: light-dark(var(--bs-red-200), var(--bs-red-800));
+--bs-danger-border: light-dark(var(--bs-red-300), var(--bs-red-600));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-danger-contrast: var(--bs-black);
+
+--bs-radius: .375rem;
+
+--bs-body-font-size: .875rem;
+
+/* Use dark text on the primary navbar. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: var(--bs-black);
+--chulapa-skin-nav-hover: var(--bs-black);
+--chulapa-skin-nav-active: var(--bs-black);
+--chulapa-skin-nav-brand: var(--bs-black);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-black) 35%, transparent);
+{% include skins/navbar.css %}
+
+--chulapa-hero-bg: var(--bs-bg-body);
+
+/* Outline project buttons. */
+& .chulapa-hero {
+  --_project-color: var(--_hero-color);
+  --_project-hover-color: var(--_hero-bg);
+
+  &.chulapa-hero-photo {
+    --_project-color: var(--_hero-color);
+    --_project-hover-color: var(--bs-black);
+  }
+
+  :is(.btn-group-vertical, .chulapa-btn-project) {
+    background-color: transparent;
+  }
+
+  .chulapa-btn-project {
+    color: var(--_project-color);
+
+    &:is(:hover, :focus) {
+      background-color: var(--_project-color);
+      color: var(--_project-hover-color);
+    }
+  }
+}
+
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
+}
+
+& .chulapa-series-link[href] {
+  transition-property: background-color, border-color, box-shadow, color, transform;
+
+  &:focus-visible {
+    outline: var(--bs-focus-ring-width) solid var(--bs-fg-body);
+  }
+}
+
+& .chulapa-breadcrumb .breadcrumb {
+  --bs-breadcrumb-link-color: light-dark(var(--bs-black), var(--bs-white));
+  --bs-breadcrumb-link-hover-color: var(--bs-breadcrumb-link-color);
+}
+
+/* Callouts take the backdrop of the alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border: 2px solid var(--chulapa-callout-accent);
+  box-shadow: 3px 3px 0 0 var(--chulapa-callout-accent);
+}
+
+/* Links */
+--bs-link-color: light-dark(var(--bs-black), var(--bs-white));
+--bs-link-hover-color: light-dark(var(--bs-black), var(--bs-white));
+
+/* Everything is outlined in black */
+--bs-border-width: 2px;
+--bs-border-color: var(--bs-black);
+--bs-hr-border-color: var(--bs-black);
+--bs-focus-ring-width: 1px;
+--bs-focus-ring-color: light-dark(var(--bs-black), var(--bs-white));
+
+/* Buttons and inputs */
+/* Keep the height in step with the padding; Bootstrap derives combobox
+   chip and OTP sizes from it. */
+--bs-btn-input-min-height: calc(var(--bs-btn-input-line-height) * var(--bs-btn-input-font-size) + 2 * (var(--bs-btn-input-padding-y) + var(--bs-border-width)));
+--bs-btn-input-padding-y: .5rem;
+--bs-btn-input-padding-x: 1rem;
+--bs-btn-input-sm-padding-y: .25rem;
+--bs-btn-input-sm-padding-x: .75rem;
+--bs-btn-input-lg-padding-y: .75rem;
+--bs-btn-input-lg-padding-x: 1.25rem;
+--bs-btn-input-lg-font-size: var(--bs-body-font-size);
+--bs-heading-font-weight: var(--bs-font-weight-medium);
+
+@layer content {
+  :where(&) .table {
+    --bs-table-cell-padding-y: .75rem;
+    --bs-table-cell-padding-x: .75rem;
+    --bs-table-border-color: var(--bs-black);
+  }
+}
+
+@layer forms {
+--bs-check-checked-bg: var(--bs-lime-500);
+  :where(&) .check {
+    --bs-check-checked-border-color: var(--bs-black);
+  }
+
+  :where(&) .form-control {
+    --bs-control-active-border-color: light-dark(var(--bs-black), var(--bs-white));
+  }
+
+  :where(&) .radio {
+    --bs-radio-checked-border-color: var(--bs-black);
+  }
+}
+
+@layer components {
+  :where(&) .accordion {
+    --bs-accordion-active-bg: var(--bs-primary-bg);
+    --bs-accordion-active-color: var(--bs-black);
+  }
+
+  :where(&) .badge {
+    --bs-badge-border-width: 2px;
+    --bs-badge-border-color: var(--bs-black);
+  }
+
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-link-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-breadcrumb-link-hover-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-breadcrumb-link-active-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-breadcrumb-divider-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-breadcrumb-border-radius: var(--bs-radius-7);
+  }
+
+  :where(&) .dialog {
+    --bs-dialog-box-shadow: 3px 3px 0 0 var(--bs-border-color);
+  }
+
+  :where(&) .list-group {
+    --bs-list-group-active-color: var(--bs-black);
+    --bs-list-group-active-bg: var(--bs-primary-bg);
+    --bs-list-group-active-border-color: var(--bs-black);
+  }
+
+  :where(&) .menu {
+    --bs-menu-box-shadow: 3px 3px 0 0 var(--bs-border-color);
+    --bs-menu-item-hover-color: var(--bs-black);
+    --bs-menu-item-hover-bg: var(--bs-primary-bg);
+    --bs-menu-header-color: light-dark(var(--bs-black), var(--bs-white));
+  }
+
+  :where(&) .nav:where(:not(.navbar-nav)) {
+    --bs-nav-link-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-nav-link-hover-color: light-dark(var(--bs-black), var(--bs-white));
+  }
+
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-link-hover-border-color: transparent;
+  }
+
+  :where(&) .navbar {
+    --bs-navbar-padding-y: .75rem;
+    --bs-navbar-nav-link-padding-x: 1rem;
+    --bs-navbar-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-navbar-hover-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-navbar-active-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-navbar-disabled-color: light-dark(rgb(0 0 0 / 30%), rgb(255 255 255 / 30%));
+  }
+
+  :where(&) .navbar[data-bs-theme=dark] {
+    --bs-navbar-color: var(--bs-white);
+    --bs-navbar-hover-color: var(--bs-white);
+    --bs-navbar-active-color: var(--bs-white);
+  }
+
+  :where(&) .pagination {
+    --bs-pagination-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-pagination-hover-color: light-dark(var(--bs-black), var(--bs-white));
+    --bs-pagination-hover-bg: transparent;
+    --bs-pagination-active-color: var(--bs-black);
+    --bs-pagination-active-bg: var(--bs-primary-bg);
+    --bs-pagination-active-border-color: var(--bs-black);
+  }
+
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-bar-color: var(--bs-black);
+  }
+
+  :where(&) .toast {
+    --bs-toast-box-shadow: 3px 3px 0 0 var(--bs-border-color);
+    --bs-toast-header-color: light-dark(var(--bs-black), var(--bs-white));
+  }
+
+  :where(&) .tooltip {
+    --bs-tooltip-opacity: 1;
+  }
+}
+
+@layer custom {
+  a {
+    font-weight: var(--bs-font-weight-medium);
+  }
+
+  .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border: 2px solid var(--bs-border-color);
+    box-shadow: 3px 3px 0 0 var(--bs-border-color);
+
+    a,
+    .alert-link {
+      color: inherit;
+    }
+  }
+
+  .breadcrumb {
+    --bs-breadcrumb-padding-y: .5rem;
+    --bs-breadcrumb-padding-x: 1rem;
+    font-weight: var(--bs-font-weight-medium);
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .btn-group,
+  .btn-group-vertical {
+    > .btn-solid,
+    > .btn-outline {
+      margin-left: 0;
+
+      &:hover,
+      &:active,
+      &:focus {
+        z-index: 0;
+      }
+    }
+  }
+
+  .btn-outline {
+    margin: 3px 0 0 3px;
+    color: var(--bs-theme-contrast, var(--bs-fg-body));
+    background-color: var(--bs-theme-bg, var(--bs-bg-body));
+    border-color: var(--bs-border-color);
+    transition: all .3s;
+
+    &:hover {
+      --bs-btn-hover-bg: var(--bs-theme-bg, var(--bs-bg-body));
+      --bs-btn-hover-color: var(--bs-theme-contrast, var(--bs-fg-body));
+      --bs-btn-hover-border-color: var(--bs-border-color);
+      box-shadow: 3px 3px 0 0 var(--bs-border-color);
+      transform: translate(-3px, -3px);
+    }
+  }
+
+  .btn-solid {
+    margin: 3px 0 0 3px;
+    border-color: var(--bs-border-color);
+    box-shadow: 3px 3px 0 0 var(--bs-border-color);
+    transition: all .3s;
+    transform: translate(-3px, -3px);
+
+    &:hover,
+    &:active,
+    &.active,
+    &.show,
+    &.btn-check:has(input:checked) {
+      --bs-btn-hover-bg: var(--bs-theme-bg);
+      --bs-btn-hover-color: var(--bs-theme-contrast);
+      --bs-btn-hover-border-color: var(--bs-border-color);
+      --bs-btn-active-border-color: var(--bs-border-color);
+      box-shadow: none;
+      transform: translate(0, 0);
+    }
+
+    &:disabled,
+    &.disabled {
+      border-color: var(--bs-border-color);
+    }
+  }
+
+  .form-label {
+    font-weight: var(--bs-font-weight-medium);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  hr {
+    border-top-width: 2px;
+    opacity: 1;
+  }
+
+  .menu {
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .menu-header {
+    font-weight: var(--bs-font-weight-bold);
+  }
+
+  .nav-pills {
+    gap: 4px;
+    font-weight: var(--bs-font-weight-medium);
+
+    .nav-link {
+      border: 2px solid var(--bs-border-color);
+    }
+
+    .nav-link.active {
+      color: var(--bs-black);
+      background-color: var(--bs-primary-bg);
+    }
+  }
+
+  .nav-tabs {
+    gap: 4px;
+    padding: .4rem .4rem calc(.4rem + 2px);
+    font-weight: var(--bs-font-weight-medium);
+    border: 2px solid var(--bs-border-color);
+    border-radius: var(--bs-radius-7);
+
+    .nav-link {
+      border-width: 2px;
+      border-radius: var(--bs-radius-5);
+
+      &.active,
+      &:hover {
+        border: 2px solid var(--bs-border-color);
+      }
+    }
+  }
+
+  .navbar {
+    font-size: var(--bs-font-size-md);
+    font-weight: var(--bs-font-weight-medium);
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .progress {
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .progress-bar {
+    border-right: 2px solid var(--bs-border-color);
+  }
+
+  .table {
+    font-variant-numeric: tabular-nums;
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .vr {
+    width: 2px;
+    background-color: var(--bs-border-color);
+  }
+}

@@ -49,7 +49,7 @@
             {%- if project.icon %}
             {% include snippets/icon.html icon=project.icon class="me-1" label_shown=true %}
             {%- endif %}
-            {{ project.label | escape }}
+            {{ project.label }}
           </a>
           {%- endif %}
           {%- endfor %}

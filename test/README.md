@@ -84,9 +84,12 @@ themed fixtures.
 Compare computed colors at mobile and desktop widths. The suite pins the
 original primary colors and checks text, control boundaries and focus in
 normal, hover, focus and active states. It also exercises the named and
-generated variants, including system mode. Record original stock contrast
-exceptions with measured ratios. Custom tokens and user content need their
-own contrast review.
+generated variants, including system mode. The audit measures each state
+after its CSS transitions settle. The
+[contrast register](browser/third-party-contrast.json) records measured
+minimums for third-party skins and their generated variants, including
+known limitations of the theme's own compositions. Custom tokens and user
+content need their own contrast review.
 
 [`browser/skin-audit.mjs`](browser/skin-audit.mjs) holds the contrast audit
 and the component pages audited in every skin, each with its targets. To audit

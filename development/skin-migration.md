@@ -235,6 +235,29 @@ sit on `purple-600`, callout titles are white, the footer drops its blend
 and the series bar fills in `pink-100` on a darker track. Sketchy and Vapor
 draw the focus rings of those compositions in the body text, and Vapor's
 footer drops its blend.
+
+Morph keeps its pale surfaces and soft shadows. Its stock body text reads
+at 2.63:1 in light mode, and its primary button focus ring reads at 1.54:1.
+The navbar, footer and plain hero use the primary blue with dark text.
+The side table of contents, series navigation and tag cloud use darker
+text on light surfaces. Known limitations recorded for the remaining
+compositions include callout text from 2.22:1 to 2.44:1, article
+navigation links at 2.63:1 and pagination links from 2.63:1 to 3.29:1.
+The inverse alert reads 2.03:1 in chulapa2 and 2.05:1 in the pinned
+Bootswatch CSS on the audit fixture.
+
+Brite keeps its lime primary, black outlines and raised buttons. Its
+stock primary button focus ring reads at 1.23:1 in light mode. The
+breadcrumb uses dark text in light mode and white in dark mode, and
+the series controls use a stronger progress fill and focus outline.
+In the generated dark mode, the stock black outline button borders read
+at 1.23:1 on the generated surface.
+
+The [contrast register](../test/browser/third-party-contrast.json) lists
+the measured exceptions for both skins, including their generated dark
+variants. Entries for the theme's own compositions record known local
+limitations alongside the stock Bootswatch readings.
+
 Quartz's page gradient is a known limitation. White text straight on the
 page reads 2.33:1 at the cyan start of the gradient, 5.45:1 at its purple
 middle and 4.41:1 at its pink end, so article text and the compositions
