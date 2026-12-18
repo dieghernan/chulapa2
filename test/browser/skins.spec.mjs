@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "morph", "brite", "sandstone"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -101,8 +101,9 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["materia", "light", { "--bs-blue-500": "#2196f3", "--bs-gray-600": "#666", "--bs-btn-input-padding-y": "0.625rem" }, "rgb(33, 150, 243)", "500", "500"],
   ["minty", "light", { "--bs-teal-500": "#78c2ad", "--bs-pink-500": "#f3969a", "--bs-radius-5": "0.625rem" }, "rgb(120, 194, 173)", "600", "600"],
   ["brite", "light", { "--bs-lime-500": "#a2e436", "--bs-border-width": "2px", "--bs-body-font-size": ".875rem" }, "rgb(162, 228, 54)", "500", "500"],
-  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
+  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-gray-900": "#212529", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
+  ["sandstone", "light", { "--bs-blue-500": "#325d88", "--bs-success-bg": "#46b925", "--bs-gray-800": "#3e3f3a" }, "rgb(50, 93, 136)", "500", "500"],
   ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
   ["vapor", "dark", { "--bs-purple-500": "#6f42c1", "--bs-cyan-500": "#32fbe2", "--bs-border-width": "0px" }, "rgb(111, 66, 193)", "500", "500"],
@@ -119,9 +120,20 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   });
 }
 
+test("sandstone keeps the Bootswatch body color and control typography", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  const body = page.locator("body");
+  await expect(body).toHaveCSS("color", "rgb(62, 63, 58)");
+  await expect(body).toHaveCSS("font-family", /^"DM Sans"/);
+  const primary = page.locator('[data-contrast="solid-primary"]');
+  await expect(primary).toHaveCSS("font-size", "13px");
+  await expect(primary).toHaveCSS("text-transform", "uppercase");
+});
+
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -649,6 +661,30 @@ test("keeps the primary hue in generated variant links and navigation", async ({
     expect((await readContrast(article)).text, skin).toBeGreaterThanOrEqual(4.5);
     await page.mouse.move(0, 0);
   }
+});
+
+test("sandstone keeps green content links and blue navigation in its generated dark mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  await colorMode(page).choose("dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  const [green, blue] = await page.locator("body").evaluate((body) => {
+    const probe = body.appendChild(document.createElement("span"));
+    const colors = ["--bs-green-400", "--bs-primary-fg"].map((token) => {
+      probe.style.color = `var(${token})`;
+      return getComputedStyle(probe).color;
+    });
+    probe.remove();
+    return colors;
+  });
+  const article = page.locator('[data-contrast="article-link"]');
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(article).toHaveCSS("color", green);
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", blue);
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
+  await article.hover();
+  await expect(article).not.toHaveCSS("color", green);
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
 });
 
 test("sets Media's interface elements in its heading face", async ({ page }) => {

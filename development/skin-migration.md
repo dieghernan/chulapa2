@@ -171,9 +171,10 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 
 ## Bootswatch v6
 
-Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia, Minty,
-Pulse, Quartz, Sketchy, Slate, Solar, United, Vapor and Yeti follow
-Bootswatch 6.0.0-alpha.2 at pinned revisions. Each skin restates the
+Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lux, Materia,
+Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, United,
+Vapor and Yeti follow Bootswatch 6.0.0-alpha.2 at pinned revisions. Each
+skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
 Bootstrap 6, including the stock contrast of its colors and states.
 `skins/bootswatch-hues.css` rebuilds the color scales from each changed 500
@@ -243,8 +244,8 @@ The side table of contents, series navigation and tag cloud use darker
 text on light surfaces. Known limitations recorded for the remaining
 compositions include callout text from 2.22:1 to 2.44:1, article
 navigation links at 2.63:1 and pagination links from 2.63:1 to 3.29:1.
-The inverse alert reads 2.03:1 in chulapa2 and 2.05:1 in the pinned
-Bootswatch CSS on the audit fixture.
+The inverse alert reads 2.05:1 in light mode with Bootswatch's
+`#212529` gray-900.
 
 Brite keeps its lime primary, black outlines and raised buttons. Its
 stock primary button focus ring reads at 1.23:1 in light mode. The
@@ -257,6 +258,17 @@ The [contrast register](../test/browser/third-party-contrast.json) lists
 the measured exceptions for both skins, including their generated dark
 variants. Entries for the theme's own compositions record known local
 limitations alongside the stock Bootswatch readings.
+
+Sandstone keeps Bootswatch's blue primary, warm grays, DM Sans typography
+and uppercase control labels. Its light body text uses the stock
+`#3e3f3a`. In the generated dark mode, content links use Sandstone's
+green and navigation uses the blue primary. In light mode, the white label
+on a success fill reads at 2.55:1 and the primary button focus ring reads
+at 2.34:1. The contrast register includes the matching stock readings
+and the generated dark variant, where the focused field outline reads
+at 1.52:1. Chulapa2 uses
+stronger focus outlines in its own compositions and keeps the footer
+links at full contrast on the blue surface.
 
 Quartz's page gradient is a known limitation. White text straight on the
 page reads 2.33:1 at the cyan start of the gradient, 5.45:1 at its purple
@@ -272,6 +284,26 @@ headings stay cyan in the dark variant. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
+
+### Reviewing earlier Bootswatch migrations
+
+- Compare computed styles with the pinned Bootswatch CSS using the same
+  markup, color mode and interaction state. Check palette steps that feed
+  more than one component. Restoring Morph's explicit gray-900 brought
+  its inverse alert from 2.03:1 to Bootswatch's 2.05:1 in light mode.
+- Let CSS transitions settle before measuring focus, hover and active
+  states. Brite's inverse buttons measured about 1.13:1 during the focus
+  transition and 3.50:1 afterward. Record the settled reading for any
+  remaining exception and document whether it comes from Bootswatch or
+  from the adaptation.
+- Test Chulapa2's own compositions on their rendered surfaces. Prioritize
+  the navbar and its menus, the footer and project links on heroes with
+  and without photos. Check mobile and desktop widths, keyboard focus
+  and both color modes.
+- Check which authored choices the generated variant keeps. Sandstone
+  carries its green content links into dark mode and keeps the navbar
+  states on the blue primary. Use measured differences like this to
+  guide targeted changes to earlier skins.
 
 ## Contrast rules for maintainer-authored skins
 

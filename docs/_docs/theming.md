@@ -235,7 +235,7 @@ pair up with `use-dual-mode`:
 | Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `brite`, `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `morph`, `pulse`, `quartz`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `yeti` | Generated |
+| Bootswatch | `brite`, `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `morph`, `pulse`, `quartz`, `sandstone`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `yeti` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),

@@ -322,7 +322,8 @@ corner radii, with these changes:
   navbar links in Journal and Litera. Some theme components also have known
   contrast limitations with [third-party skins](theming#contrast-exceptions).
 - Sketchy keeps its hand-drawn borders and its Neucha and Cabin Sketch
-  typography. Four Bootswatch 6 skins are new: `quartz`, `vapor`, `morph` and `brite`.
+  typography. Bootswatch 6 adds `quartz`, `vapor`, `morph`, `brite` and
+  `sandstone`.
 - Universal's links and outline button labels take a readable color of the
   same hue.
 - TopHat outline buttons use Bootstrap 6's role foreground and border

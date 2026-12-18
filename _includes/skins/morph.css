@@ -15,6 +15,7 @@ color-scheme: light;
 --bs-gray-600: #7f8a99;
 --bs-gray-700: #7b8ab8;
 --bs-gray-800: #444b40;
+--bs-gray-900: #212529;
 
 --bs-primary-base: var(--bs-blue-500);
 --bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400));

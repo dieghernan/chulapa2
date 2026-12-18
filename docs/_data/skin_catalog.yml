@@ -384,3 +384,11 @@ brite:
   url: https://bootswatch.com/brite/
   date: '2026-12-17'
   image: "/assets/img/skins/brite.webp"
+sandstone:
+  name: sandstone
+  title: Sandstone
+  subtitle: A touch of warmth
+  author: Bootswatch
+  url: https://bootswatch.com/sandstone/
+  date: '2026-12-18'
+  image: "/assets/img/skins/sandstone.webp"
