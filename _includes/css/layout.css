@@ -521,10 +521,10 @@
 }
 
 /* Hero titles scale with the viewport and keep their words whole on narrow
-   screens. Splash titles use a larger range. */
+   screens. A word that cannot fit, such as a URL, still wraps rather than
+   overflowing. Splash titles use a larger range. */
 .chulapa-hero h1 {
-  overflow-wrap: normal;
-  word-break: keep-all;
+  overflow-wrap: break-word;
   hyphens: none;
   line-height: 1.15;
 }
