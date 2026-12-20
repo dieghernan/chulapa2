@@ -217,7 +217,7 @@ for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "sol
   });
 }
 
-for (const skin of ["quartz", "slate", "solar", "vapor"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
   test(`${skin} keeps its navigation submenu readable in both modes`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -252,7 +252,7 @@ for (const skin of ["quartz", "slate", "solar", "vapor"]) {
   });
 }
 
-for (const skin of ["quartz", "slate", "solar", "vapor"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
   test(`${skin} keeps its article Project link readable and visible`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -363,6 +363,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "cyborg"]) {
 }
 
 for (const [skin, surface, link] of [
+  ["cyborg", "rgb(255, 255, 255)", [42, 159, 214]],
   ["quartz", "rgb(255, 255, 255)", [232, 50, 131]],
   ["slate", "rgb(255, 255, 255)", [0, 96, 202]],
   ["solar", "rgb(253, 246, 227)", [42, 161, 152]],
@@ -391,7 +392,7 @@ for (const [skin, surface, link] of [
   });
 }
 
-for (const skin of ["quartz", "slate", "solar", "vapor"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
   test(`${skin} audits Chulapa components in native light and dark modes`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {

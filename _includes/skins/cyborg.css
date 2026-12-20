@@ -74,21 +74,40 @@
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
 
-& .chulapa-navbar .menu {
-  --bs-menu-item-color: light-dark(var(--bs-navbar-color), var(--bs-black));
-  --bs-menu-item-hover-color: light-dark(var(--bs-navbar-hover-color), var(--bs-black));
-  --bs-menu-item-active-color: light-dark(var(--bs-navbar-active-color), var(--bs-black));
+/* Below md, where the menu opens as a drawer, its links take black ink.
+   The expanded navbar keeps Bootswatch's 55% white links. */
+@media (width < 768px) {
+  & .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in black. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--bs-black);
 }
 
 & .chulapa-header .btn-solid.theme-primary {
-  --bs-primary-contrast: var(--bs-black);
   --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+}
 
-  &:focus-visible {
-    outline-color: var(--bs-fg-body);
-  }
+/* White reads poorly on the primary, so the template's primary labels take black. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
 }
 
 {% include skins/filled-callouts.css %}

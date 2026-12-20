@@ -95,7 +95,7 @@
 --chulapa-skin-nav-hover: var(--bs-black);
 --chulapa-skin-nav-active: var(--bs-black);
 --chulapa-skin-nav-disabled: color-mix(in srgb, var(--bs-black) 50%, transparent);
-{% include skins/navbar.css %}
+{% include skins/navbar.css dark_menu_ink='black' %}
 
 --chulapa-footer-blend: 0;
 --chulapa-heading-letter-spacing: -.015em;
@@ -107,7 +107,8 @@
   --bs-nav-link-active-color: var(--bs-navbar-active-color);
 }
 
-& .chulapa-navbar .nav-link:focus-visible {
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
   outline-color: var(--bs-navbar-color);
 }
 
@@ -163,6 +164,7 @@
   color: var(--bs-black);
   background-color: var(--_superhero-callout-bg);
   border: none;
+  border-radius: var(--bs-radius-7);
 
   &::before {
     letter-spacing: var(--chulapa-heading-letter-spacing);

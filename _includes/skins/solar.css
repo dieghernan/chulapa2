@@ -65,8 +65,20 @@
 {% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
 {% include skins/filled-callouts.css %}
 
-&:where([data-bs-theme="light"]) .chulapa-navbar .nav-link:focus-visible {
-  outline-color: var(--bs-fg-1);
+/* Below md in dark mode, where the menu opens as a drawer on the primary,
+   its links take black ink. The expanded navbar keeps Bootswatch's 55% white
+   links. */
+@media (width < 768px) {
+  &:where([data-bs-theme="dark"]) .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: light-dark(var(--bs-fg-1), var(--bs-black));
 }
 
 &:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
@@ -76,7 +88,7 @@
 }
 
 &:where([data-bs-theme="light"]) .chulapa-header :is(.btn-solid, .btn-outline).theme-primary:focus-visible,
-&:where([data-bs-theme="light"]) .chulapa-header .chulapa-btn-project:focus-visible {
+&:where([data-bs-theme="light"]) .chulapa-header:not(.chulapa-hero-photo) .chulapa-btn-project:focus-visible {
   outline-color: var(--bs-black);
 }
 
