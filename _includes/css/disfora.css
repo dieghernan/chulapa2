@@ -13,19 +13,21 @@
    background on it, through the widget's own --df-color-fill and
    --dfa-color-fill. Those two are not public, so a Disfora update may drop
    them, and the buttons would then take the shade too.
+   A skin can set --chulapa-comments-accent and --chulapa-comments-fill to
+   change the accent and the main buttons of both comment widgets.
    See https://disfora.com/docs/styles. */
 [data-disfora-shadow-host] {
   --dfs-surface: var(--bs-bg-body);
   --dfs-surface-content: var(--bs-fg-body);
   --dfs-surface-alt: var(--bs-bg-1);
   --dfs-surface-alt-content: var(--bs-fg-1);
-  --dfs-accent: var(--bs-primary-fg-emphasis);
+  --dfs-accent: var(--chulapa-comments-accent, var(--bs-primary-fg-emphasis));
   --dfs-accent-content: var(--bs-bg-body);
   --dfs-fill: color-mix(in oklch, var(--bs-fg-body) 10%, var(--bs-bg-body));
   --dfs-fill-content: var(--bs-fg-body);
-  --df-color-fill: var(--bs-accent-fg-emphasis);
+  --df-color-fill: var(--chulapa-comments-fill, var(--bs-accent-fg-emphasis));
   --df-color-fill-content: var(--bs-bg-body);
-  --dfa-color-fill: var(--bs-accent-fg-emphasis);
+  --dfa-color-fill: var(--chulapa-comments-fill, var(--bs-accent-fg-emphasis));
   --dfa-color-fill-content: var(--bs-bg-body);
   --dfs-edge: var(--bs-border-color);
   --dfs-font-family: var(--bs-body-font-family);

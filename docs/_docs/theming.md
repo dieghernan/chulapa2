@@ -105,6 +105,7 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |
 | `--chulapa-heading-letter-spacing`, `--chulapa-heading-text-transform` | Letter spacing and capitalization of the callout titles. Skins set them to match their headings. |
+| `--chulapa-comments-accent`, `--chulapa-comments-fill` | Links and main buttons of the Giscus and Disfora comments, whose button text takes the page background. They default to the emphasized primary and accent colors. |
 | `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page background and text. Without them, the landing page takes the hero's colors. Set both, so the text keeps its contrast. |
 
 With only a navbar or footer background, the missing text, link and brand

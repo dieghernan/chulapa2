@@ -147,12 +147,16 @@
      fill in white with that purple;
    - the footer takes its text straight from the navbar pink, and the
      series bar fills in a lighter pink on Quartz's own progress track;
-   - the Disfora comments widget takes the darker purple for its raised
-     surfaces and code blocks, and white for its accent, links and main
-     buttons.
+   - the Disfora and Giscus comments take white for their accent, links and
+     main buttons, and Disfora the darker purple for its raised surfaces and
+     code blocks.
    Bootswatch's tokens stay as they are everywhere else. */
 &:where([data-bs-theme="dark"]) {
   --chulapa-footer-blend: 0;
+  /* The comment widgets' links and main buttons take white, as Quartz's
+     links. */
+  --chulapa-comments-accent: var(--bs-fg-body);
+  --chulapa-comments-fill: var(--bs-fg-body);
 
   & :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
     .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
@@ -169,12 +173,6 @@
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
 
-  /* Disfora's accent also colors its links: white, as Quartz's links. Its
-     main buttons take white too, and its code blocks the darker purple. */
-  & [data-disfora-shadow-host] {
-    --bs-primary-fg-emphasis: var(--bs-fg-body);
-    --bs-accent-fg-emphasis: var(--bs-fg-body);
-  }
   {%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
   & [data-disfora-shadow-host] {
     --dfs-fill: var(--bs-purple-600);
