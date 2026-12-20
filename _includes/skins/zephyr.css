@@ -110,6 +110,27 @@
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 35%, transparent);
 {% include skins/navbar.css %}
 
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The drawer title takes the navbar ink instead of the heading color. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
+}
+
+/* The series bar keeps 3:1 on its dark track. */
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-primary-fg-emphasis));
+}
+
+/* The Project link keeps a 3:1 boundary when hovered or pressed in dark mode. */
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--bs-primary-fg-emphasis));
+}
+
 --chulapa-footer-blend: 0;
 
 & .chulapa-navbar .navbar-nav {
@@ -174,7 +195,6 @@
   :where(&) .btn-outline,
   :where(&) .btn-subtle,
   :where(&) .btn-text,
-  :where(&) .btn-link,
   :where(&) .btn-icon {
     --bs-btn-font-weight: var(--bs-font-weight-medium);
   }
@@ -210,6 +230,17 @@
     --bs-pagination-hover-bg: var(--bs-bg-2);
     --bs-pagination-disabled-color: var(--bs-fg-3);
     --bs-pagination-disabled-bg: var(--bs-bg-1);
+  }
+
+  /* Bootstrap's later size modifiers still win over the padding above. */
+  :where(&) .pagination-sm {
+    --bs-pagination-padding-y: var(--bs-btn-input-sm-padding-y);
+    --bs-pagination-padding-x: var(--bs-btn-input-sm-padding-x);
+  }
+
+  :where(&) .pagination-lg {
+    --bs-pagination-padding-y: var(--bs-btn-input-lg-padding-y);
+    --bs-pagination-padding-x: var(--bs-btn-input-lg-padding-x);
   }
 
   :where(&) .card {

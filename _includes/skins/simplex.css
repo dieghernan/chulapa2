@@ -69,6 +69,11 @@
 --chulapa-footer-blend: 0;
 {% include skins/navbar.css %}
 
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
 & .chulapa-navbar .navbar-nav {
   --bs-nav-link-color: var(--bs-navbar-color);
   --bs-nav-link-hover-color: var(--bs-navbar-hover-color);

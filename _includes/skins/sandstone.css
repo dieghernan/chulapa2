@@ -99,7 +99,26 @@
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus take white ink on the primary navbar instead of Bootswatch's
+   gray menu items. */
+{% include skins/navbar.css light_menu_ink='white' dark_menu_ink='white' %}
+
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The series bar keeps 3:1 on its dark track. */
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-primary-fg-emphasis));
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--bs-primary-fg-emphasis));
+}
 
 --chulapa-footer-blend: 0;
 

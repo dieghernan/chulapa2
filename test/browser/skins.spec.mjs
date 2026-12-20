@@ -105,6 +105,7 @@ test("academia switches to the native Academic Pages dark palette", async ({ pag
 for (const [skin, primary, native] of [
   ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
   ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
+  ["sandstone", "light", "dark"], ["yeti", "light", "dark"], ["zephyr", "light", "dark"],
 ]) {
   test(`${skin} keeps its native ${native} palette`, async ({ page }) => {
     await offline(page);
@@ -1130,14 +1131,14 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   }
 });
 
-test("sandstone keeps green content links and blue navigation in its generated dark mode", async ({ page }) => {
+test("sandstone keeps green content links and its primary navbar in its native dark mode", async ({ page }) => {
   await offline(page);
   await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
   await colorMode(page).choose("dark");
   await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
-  const [green, blue] = await page.locator("body").evaluate((body) => {
+  const [green, navbar] = await page.locator("body").evaluate((body) => {
     const probe = body.appendChild(document.createElement("span"));
-    const colors = ["--bs-green-400", "--bs-primary-fg"].map((token) => {
+    const colors = ["--bs-green-400", "--bs-primary-bg"].map((token) => {
       probe.style.color = `var(${token})`;
       return getComputedStyle(probe).color;
     });
@@ -1147,7 +1148,8 @@ test("sandstone keeps green content links and blue navigation in its generated d
   const article = page.locator('[data-contrast="article-link"]');
   const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
   await expect(article).toHaveCSS("color", green);
-  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", blue);
+  await expect(navigation).toHaveCSS("background-color", navbar);
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", "rgb(255, 255, 255)");
   expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
   await article.hover();
   await expect(article).not.toHaveCSS("color", green);
