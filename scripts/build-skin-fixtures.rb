@@ -82,6 +82,18 @@ index.write
 Jekyll::StaticFile.reset_cache
 
 skins.each do |skin|
+  navbar_items = [
+    { "title" => "Bootstrap", "url" => "/" },
+    { "title" => "Components", "url" => "/test/article/sink/" },
+    { "title" => "Hero", "url" => "/test/headers/hero/" },
+    { "title" => "Tags", "url" => "/test/tags/" }
+  ]
+  if %w[quartz slate solar vapor].include?(skin)
+    navbar_items << {
+      "title" => "More",
+      "child" => [{ "title" => "Skin home", "url" => "/" }]
+    }
+  end
   config = Jekyll.configuration(
     "config" => config_files,
     "source" => root,
@@ -92,14 +104,7 @@ skins.each do |skin|
     "skin_preview_path" => preview_path,
     "chulapa-skin" => { "skin" => skin, "use-dual-mode" => true },
     # Links between the four preview pages of the skin.
-    "navbar" => {
-      "nav" => [
-        { "title" => "Bootstrap", "url" => "/" },
-        { "title" => "Components", "url" => "/test/article/sink/" },
-        { "title" => "Hero", "url" => "/test/headers/hero/" },
-        { "title" => "Tags", "url" => "/test/tags/" }
-      ]
-    },
+    "navbar" => { "nav" => navbar_items },
     # Footer links cover both the Bootstrap Icons and the Font Awesome fallback.
     "footer" => {
       "links" => [

@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/versa
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#2b80ff,indigo:#605fff,purple:#ac47ff,pink:#d63384,red:#e7020b,orange:#ff6801,yellow:#efb100,green:#04c951,teal:#02bba7,cyan:#00b9db,gray:#adb5bd' %}
 

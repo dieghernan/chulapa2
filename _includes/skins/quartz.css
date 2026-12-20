@@ -3,8 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/quartz
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
-
 {% include skins/bootswatch-hues.css hues='blue:#3a8fd9,indigo:#6610f2,purple:#686dc3,pink:#e83283,red:#fc346f,orange:#fd7e14,yellow:#ffc107,green:#41d7a7,teal:#528fb3,cyan:#39cbfb,gray:#adb5bd' %}
 --bs-gray-100: #f8f9fa;
 --bs-gray-200: #e9e9e8;
@@ -86,16 +84,38 @@ color-scheme: dark;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
    links. */
---chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
---chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+--chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-fg: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 55%, transparent));
+--chulapa-skin-nav-hover: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 75%, transparent));
+--chulapa-skin-nav-active: light-dark(var(--bs-fg-body), var(--bs-white));
+--chulapa-skin-nav-brand: light-dark(var(--bs-fg-body), var(--bs-white));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-fg-body), var(--bs-white));
+--chulapa-skin-nav-disabled: light-dark(var(--bs-fg-3), color-mix(in oklch, var(--bs-white) 25%, transparent));
+{% include skins/navbar.css dark_menu_ink='black' %}
 
-{% unless include.variant_scheme %}
+&:where([data-bs-theme="light"]) .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+&:where([data-bs-theme="light"]) .chulapa-header :is(.btn-solid, .btn-outline).theme-primary:focus-visible,
+&:where([data-bs-theme="light"]) .chulapa-header .chulapa-btn-project:focus-visible {
+  outline-color: var(--bs-black);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-white);
+  --bs-btn-hover-border-color: var(--bs-white);
+  --bs-btn-active-border-color: var(--bs-white);
+
+  &:focus-visible {
+    outline-color: var(--bs-white);
+  }
+}
+
 /* Quartz's purple page leaves little room: white reads 4.77:1 on its body
    color and less on the lighter raised surfaces, and Bootswatch's secondary
    text, pink foreground, link hover and focus colors read 1.06:1 to 4.11:1.
@@ -116,63 +136,64 @@ color-scheme: dark;
      surfaces and code blocks, and white for its accent, links and main
      buttons.
    Bootswatch's tokens stay as they are everywhere else. */
---chulapa-footer-blend: 0;
+&:where([data-bs-theme="dark"]) {
+  --chulapa-footer-blend: 0;
 
-& :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
-  .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
-  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard,
-  [class^="chulapa-cloud"], .footnotes, .chulapa-recommendations,
-  .chulapa-post-nav, .chulapa-series, .chulapa-series-index,
-  .chulapa-series-indices, #chulapa-toc, #markdown-toc, .chulapa-sidetoc,
-  .highlight, [data-disfora-shadow-host]):where(:not(.chulapa-landing *)) {
-  --bs-bg-1: var(--bs-purple-600);
-  --bs-fg-2: var(--bs-fg-body);
-  --bs-fg-3: var(--bs-fg-body);
-  --bs-link-hover-color: var(--bs-fg-body);
-  --bs-focus-ring-color: var(--bs-white);
-  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
-}
+  & :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
+    .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
+    .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard,
+    [class^="chulapa-cloud"], .footnotes, .chulapa-recommendations,
+    .chulapa-post-nav, .chulapa-series, .chulapa-series-index,
+    .chulapa-series-indices, #chulapa-toc, #markdown-toc, .chulapa-sidetoc,
+    .highlight, [data-disfora-shadow-host]):where(:not(.chulapa-landing *)) {
+    --bs-bg-1: var(--bs-purple-600);
+    --bs-fg-2: var(--bs-fg-body);
+    --bs-fg-3: var(--bs-fg-body);
+    --bs-link-hover-color: var(--bs-fg-body);
+    --bs-focus-ring-color: var(--bs-white);
+    --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  }
 
-/* Disfora's accent also colors its links: white, as Quartz's links. Its
-   main buttons take white too, and its code blocks the darker purple. */
-& [data-disfora-shadow-host] {
-  --bs-primary-fg-emphasis: var(--bs-fg-body);
-  --bs-accent-fg-emphasis: var(--bs-fg-body);
-}
-{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
-& [data-disfora-shadow-host] {
-  --dfs-fill: var(--bs-purple-600);
-}
-{%- endif %}
+  /* Disfora's accent also colors its links: white, as Quartz's links. Its
+     main buttons take white too, and its code blocks the darker purple. */
+  & [data-disfora-shadow-host] {
+    --bs-primary-fg-emphasis: var(--bs-fg-body);
+    --bs-accent-fg-emphasis: var(--bs-fg-body);
+  }
+  {%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
+  & [data-disfora-shadow-host] {
+    --dfs-fill: var(--bs-purple-600);
+  }
+  {%- endif %}
 
-& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
-  .callout-caution):where(:not(.chulapa-landing *)) {
-  --bs-bg-body: var(--bs-purple-600);
-  --chulapa-callout-title-color: var(--bs-fg-body);
-}
+  & :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+    .callout-caution):where(:not(.chulapa-landing *)) {
+    --bs-bg-body: var(--bs-purple-600);
+    --chulapa-callout-title-color: var(--bs-fg-body);
+  }
 
-& article .table > thead {
-  --bs-table-bg: var(--bs-purple-600);
-}
+  & article .table > thead {
+    --bs-table-bg: var(--bs-purple-600);
+  }
 
-& .chulapa-series-link {
-  --bs-theme-contrast: var(--bs-purple-600);
-}
+  & .chulapa-series-link {
+    --bs-theme-contrast: var(--bs-purple-600);
+  }
 
-& .chulapa-breadcrumb .breadcrumb {
-  --bs-breadcrumb-link-color: var(--bs-fg-body);
-  --bs-breadcrumb-link-hover-color: var(--bs-fg-body);
-}
+  & .chulapa-breadcrumb .breadcrumb {
+    --bs-breadcrumb-link-color: var(--bs-fg-body);
+    --bs-breadcrumb-link-hover-color: var(--bs-fg-body);
+  }
 
-& .chulapa-series-progress {
-  --bs-progress-bar-bg: var(--bs-pink-100);
-}
+  & .chulapa-series-progress {
+    --bs-progress-bar-bg: var(--bs-pink-100);
+  }
 
-& .chulapa-series-progress,
-& .chulapa-series-progress::-webkit-progress-bar {
-  background-color: rgb(0 0 0 / 20%);
+  & .chulapa-series-progress,
+  & .chulapa-series-progress::-webkit-progress-bar {
+    background-color: rgb(0 0 0 / 20%);
+  }
 }
-{% endunless %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more

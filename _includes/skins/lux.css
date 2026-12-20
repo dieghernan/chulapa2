@@ -3,8 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/lux
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
-
 {% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#d6ae24,purple:#6f42c1,pink:#e83e8c,red:#e74041,orange:#fd7e14,yellow:#f9a927,green:#4bbf73,teal:#20c997,cyan:#1f9bcf' %}
 --bs-gray-025: #fafbfc;
 --bs-gray-050: #f6f7f8;
@@ -70,20 +68,55 @@ color-scheme: light;
 --chulapa-heading-letter-spacing: 0.12em;
 --chulapa-heading-text-transform: uppercase;
 
+/* Match Bootswatch's disabled rounding. */
+--bs-btn-input-border-radius: 0;
+--bs-btn-input-xs-border-radius: 0;
+--bs-btn-input-sm-border-radius: 0;
+--bs-btn-input-lg-border-radius: 0;
+--bs-radius-0: 0;
+--bs-radius-1: var(--bs-radius-0);
+--bs-radius-2: var(--bs-radius-0);
+--bs-radius-3: var(--bs-radius-0);
+--bs-radius-4: var(--bs-radius-0);
+--bs-radius-5: var(--bs-radius-0);
+--bs-radius-6: var(--bs-radius-0);
+--bs-radius-7: var(--bs-radius-0);
+--bs-radius-8: var(--bs-radius-0);
+--bs-radius-9: var(--bs-radius-0);
+--bs-radius-pill: 0;
+
 /* Bootswatch's dark navbar: the primary navbar turns near-black, with 50%
    white links that turn white. */
---chulapa-skin-nav-bg: var(--bs-gray-900);
---chulapa-skin-nav-fg: rgba(255, 255, 255, 0.5);
---chulapa-skin-nav-hover: var(--bs-white);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+--chulapa-skin-nav-bg: light-dark(var(--bs-gray-900), var(--bs-bg-body));
+--chulapa-skin-nav-fg: light-dark(rgba(255, 255, 255, 0.5), var(--bs-fg-body));
+--chulapa-skin-nav-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-active: light-dark(var(--bs-white), var(--bs-link-color));
+--chulapa-skin-nav-brand: light-dark(var(--bs-white), var(--bs-fg-body));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
+--chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 {% include skins/navbar.css %}
+{% include skins/native-mode-compositions.css %}
 
 /* Additional styles for buttons and menus in navbar */
 & .chulapa-navbar button, .chulapa-navbar .menu-item {
   text-transform: uppercase;
+}
+
+/* The drawer title uses the navbar foreground on its dark surface. */
+& .chulapa-navbar .drawer-title {
+  color: inherit;
+}
+
+/* Callouts use the same square corners as alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-radius: 0;
+}
+
+/* Stock Lux uses a black fill on hover and press. */
+&:where([data-bs-theme="dark"]) :is(.chulapa-header, #tags) .btn-solid.theme-primary {
+  --bs-btn-hover-color: var(--bs-fg-body);
+  --bs-btn-active-color: var(--bs-fg-body);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
@@ -143,6 +176,17 @@ color-scheme: light;
 }
 
 @layer components {
+  /* Match Bootswatch's disabled rounding. */
+  :where(&) .stepper-item::before {
+    border-radius: 0;
+  }
+  :where(&) .chip-img {
+    border-radius: 0;
+  }
+  :where(&) .avatar-status {
+    border-radius: 0;
+  }
+
   :where(&) [data-vc-date-btn]:where(:not(.alert, .avatar, .avatar-img, .avatar-status, .badge, .breadcrumb, .breadcrumb-link, .btn, .btn-close, .btn-group, .btn-icon, .btn-link, .btn-outline, .btn-solid, .btn-subtle, .btn-text, .card, .card-img, .card-img-overlay, .chip, .chip-img, .dialog, .drawer, .list-group, .list-group-flush, .menu, .menu-item, .nav-link, .nav-pills, .placeholder, .popover, .progress, .progress-stacked, .spinner-border, .spinner-grow, .toast, .tooltip-inner)) {
     border-radius: 0;
   }
@@ -152,6 +196,7 @@ color-scheme: light;
   :where(&) [data-vc-date-selected=first-and-last] [data-vc-date-btn]:where(:not(.accordion-flush > .accordion-item, .accordion-gap > .accordion-item, .avatar-status.status-busy, .avatar-status.status-offline, .card-footer:last-child, .card-header:first-child, .carousel-indicators [data-bs-target], .lg\:drawer, .md\:drawer, .nav-pills .nav-link, .nav-tabs .nav-link, .nav-underline .nav-link, .sm\:drawer, .tooltip.invalid-tooltip, .tooltip.valid-tooltip, .xl\:drawer)) {
     border-radius: 0;
   }
+
   :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-icon:where(:not(.btn-lg, .btn-sm, .btn-xs)),

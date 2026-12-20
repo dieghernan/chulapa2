@@ -234,11 +234,11 @@ pair up with `use-dual-mode`:
 | Flatly | `flatly`, `darkly` | The other skin |
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
-| Superhero | `superhero` | Bootswatch's native light palette |
-| Lumen | `lumen` | Bootswatch's native dark palette |
+| Bootswatch with native light palettes | `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
+| Bootswatch with native dark palettes | `cosmo`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `simplex`, `spacelab`, `united` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `brite`, `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `morph`, `pulse`, `quartz`, `sandstone`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `versa`, `yeti`, `zephyr` | Generated |
+| Bootswatch | `brite`, `cerulean`, `cyborg`, `materia`, `minty`, `morph`, `sandstone`, `sketchy`, `versa`, `yeti`, `zephyr` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),

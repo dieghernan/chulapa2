@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/cyborg
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
 
 {% include skins/bootswatch-hues.css hues='blue:#2a9fd6,indigo:#6610f2,purple:#6f42c1,pink:#e83e8c,red:#cc0000,orange:#fd7e14,yellow:#ff8800,green:#3abd00,teal:#20c997,cyan:#9933cc,gray:#888' %}
 --bs-gray-100: #f8f9fa;
@@ -76,6 +75,23 @@ color-scheme: dark;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
+
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: light-dark(var(--bs-navbar-color), var(--bs-black));
+  --bs-menu-item-hover-color: light-dark(var(--bs-navbar-hover-color), var(--bs-black));
+  --bs-menu-item-active-color: light-dark(var(--bs-navbar-active-color), var(--bs-black));
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-primary-contrast: var(--bs-black);
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+{% include skins/filled-callouts.css %}
 
 {% unless include.variant_scheme %}
 /* The template's tables of contents draw their focus ring in the primary

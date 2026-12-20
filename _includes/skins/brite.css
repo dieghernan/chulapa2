@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/brite
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#61bcff,indigo:#828df9,purple:#be82fa,pink:#ea4998 ,red:#f56565,orange:#fa984a,yellow:#ffc700 ,lime:#a2e436,green:#68d391,teal:#2ed3be,cyan:#22d2ed ,gray:#adb5bd' %}
 

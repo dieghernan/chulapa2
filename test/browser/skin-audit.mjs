@@ -8,9 +8,13 @@ const thirdPartyContrast = JSON.parse(readFileSync(new URL("./third-party-contra
 
 // The contrast exceptions recorded for a skin's own colors.
 export function recordedExceptions(skin) {
-  return {
-    ...topHatContrast[skin], ...thirdPartyContrast[skin],
+  const nativeLight = skin.endsWith("-light")
+    ? thirdPartyContrast[skin.replace(/-light$/, "-native-light")]
+    : undefined;
+  const exceptions = {
+    ...topHatContrast[skin], ...(nativeLight ?? thirdPartyContrast[skin]),
   };
+  return exceptions;
 }
 
 // The header project link and tag cloud buttons use the solid primary colors.

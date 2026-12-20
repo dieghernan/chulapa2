@@ -3,8 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/slate
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
-
 {% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6870db,purple:#6f42c1,pink:#e83e8c,red:#ee5f5b,orange:#fd7e14,yellow:#f89406,green:#4ac84e,teal:#20c997,cyan:#44c2e5,gray:#999' %}
 --bs-gray-100: #f8f9fa;
 --bs-gray-200: #e9ecef;
@@ -72,31 +70,49 @@ color-scheme: dark;
 
 /* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
    turn 75% white on hover and white when active. */
---chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
---chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+--chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-fg: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 55%, transparent));
+--chulapa-skin-nav-hover: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 75%, transparent));
+--chulapa-skin-nav-active: light-dark(var(--bs-fg-body), var(--bs-white));
+--chulapa-skin-nav-brand: light-dark(var(--bs-fg-body), var(--bs-white));
+--chulapa-skin-nav-disabled: light-dark(var(--bs-fg-3), color-mix(in oklch, var(--bs-white) 25%, transparent));
+{% include skins/navbar.css dark_drawer_ink='white' %}
+{% include skins/filled-callouts.css %}
 
-{% unless include.variant_scheme %}
+&:where([data-bs-theme="light"]) .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+&:where([data-bs-theme="light"]) .chulapa-header :is(.btn-solid, .btn-outline).theme-primary:focus-visible,
+&:where([data-bs-theme="light"]) .chulapa-header .chulapa-btn-project:focus-visible {
+  outline-color: var(--bs-black);
+}
+
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  border-color: var(--bs-white);
+
+  &:focus-visible {
+    outline-color: var(--bs-white);
+  }
+}
+
 /* Slate's body gray reads below 4.5:1 on the raised and tinted surfaces of
    the template's citation, callouts, code blocks and side table of contents.
    Inside them, text takes Slate's lighter gray. The tables of contents draw
    their focus ring in the text color, since Slate's focus color reads 2.08:1
    on their surface. Bootswatch's tokens stay as they are everywhere else. */
-& :where(.chulapa-citation, .callout-note, .callout-tip, .callout-important,
-  .callout-warning, .callout-caution, .highlight, #sidetoc):where(:not(.chulapa-landing *)) {
-  --bs-fg-body: var(--bs-gray-400);
-  --bs-fg-2: var(--bs-fg-body);
-}
+&:where([data-bs-theme="dark"]) {
+  & :where(.chulapa-citation, .callout-note, .callout-tip, .callout-important,
+    .callout-warning, .callout-caution, .highlight, #sidetoc):where(:not(.chulapa-landing *)) {
+    --bs-fg-body: var(--bs-gray-400);
+    --bs-fg-2: var(--bs-fg-body);
+  }
 
-& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
-  --bs-focus-ring-color: var(--bs-fg-body);
-  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+    --bs-focus-ring-color: var(--bs-fg-body);
+    --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  }
 }
-{% endunless %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more

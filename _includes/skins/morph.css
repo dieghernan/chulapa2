@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/c51bfd7cea2e98affb571574fe9c68ee07d64d18/dist/morph
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#378dfc,indigo:#6610f2,purple:#5b62f4,pink:#d63384,red:#e52527,orange:#fd7e14,yellow:#ffc107,green:#43cc29,teal:#20c997,cyan:#0dcaf0,gray:#adb5bd' %}
 

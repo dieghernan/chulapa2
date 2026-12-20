@@ -1,0 +1,41 @@
+{% if include.light_project_ink == 'black' %}
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-primary-contrast: var(--bs-black);
+
+  &:focus-visible {
+    outline-color: var(--bs-gray-900);
+  }
+}
+{% endif %}
+
+/* Keep Chulapa2's own controls readable on the native dark palette. */
+&:where([data-bs-theme="dark"]) {
+  & :is(.chulapa-navbar .nav-link, .chulapa-header .btn-solid,
+    #chulapa-toc .nav-link, #tags .btn-solid, .chulapa-cloudtag .btn-icon,
+    .chulapa-carousel .btn-icon, .chulapa-recommendations .btn-icon,
+    .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+
+  & .chulapa-header .btn-solid.theme-primary {
+    --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  }
+
+  {% if include.dark_primary_ink == 'black' %}
+  & :where(.chulapa-header .btn-solid, #tags .btn-solid,
+    .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+    .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary) {
+    --bs-primary-contrast: var(--bs-black);
+  }
+
+  & .chulapa-pagination {
+    --chulapa-post-nav-hover-color: var(--bs-black);
+  }
+  {% endif %}
+
+  {% if include.dark_secondary_ink == 'black' %}
+  & :where(.chulapa-indexcard, [data-chulapa-terms]) .badge.theme-secondary {
+    --bs-secondary-contrast: var(--bs-black);
+  }
+  {% endif %}
+}

@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/zephyr
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#3459e6,indigo:#6610f2,purple:#6f42c1,pink:#d63384,red:#da292e,orange:#f8765f,yellow:#fcba43,green:#2fb380,teal:#20c997,cyan:#287bb5,gray:#adb5bd' %}
 

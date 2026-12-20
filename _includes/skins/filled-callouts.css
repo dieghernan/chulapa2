@@ -1,0 +1,24 @@
+/* Use the skin's alert fills and keep the semantic callout icons. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  border: none;
+  border-radius: var(--bs-radius-7);
+
+  @supports (color: contrast-color(white)) {
+    --chulapa-callout-title-color: contrast-color(var(--_callout-fill));
+    --chulapa-callout-accent: var(--chulapa-callout-title-color);
+    --bs-link-hover-color: var(--chulapa-callout-title-color);
+    color: var(--chulapa-callout-title-color);
+    background-color: var(--_callout-fill);
+
+    & a:focus-visible {
+      outline-color: currentColor;
+    }
+  }
+}
+
+& .callout-note { --_callout-fill: var(--bs-info-bg); }
+& .callout-tip { --_callout-fill: var(--bs-success-bg); }
+& .callout-important { --_callout-fill: var(--bs-primary-bg); }
+& .callout-warning { --_callout-fill: var(--bs-warning-bg); }
+& .callout-caution { --_callout-fill: var(--bs-danger-bg); }

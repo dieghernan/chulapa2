@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/sandstone
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#325d88,indigo:#8a4fd6,purple:#6f42c1,pink:#e83e8c,red:#e74041,orange:#f47c3c,yellow:#ffc107,green:#52d22e,teal:#20c997,cyan:#29abe0 ,gray:#98978b' %}
 

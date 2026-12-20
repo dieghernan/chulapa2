@@ -67,7 +67,11 @@ gallery_alts:
   "/assets/img/skins/zephyr.webp": "Zephyr: Breezy and beautiful"
   "/assets/img/skins/superhero.webp": "Superhero: The brave and the blue"
   "/assets/img/skins/lumen.webp": "Lumen: Light and shadow"
+  "/assets/img/skins/spacelab.webp": "Spacelab: Silvery and sleek"
+  "/assets/img/skins/simplex.webp": "Simplex: Mini and minimalist"
+  "/assets/img/skins/cosmo.webp": "Cosmo: An ode to Metro"
 ---
+
 
 <span class="chulapa">chulapa2</span> bundles the skins of <span class="chulapa">chulapa</span>, from
 [Bootswatch](https://bootswatch.com/), [TopHat](https://themesguide.github.io/top-hat/dist/)
@@ -102,18 +106,18 @@ Click or tap the image to enlarge.
   {%- assign preview_url = '/skins/demo?skin=' | append: skin.name | relative_url %}
   <div class="col-12 sm:col-6 md:col-4">
     <div class="card h-100">
-      <a href="{{ preview_url | escape }}">
-        <img class="card-img-top img-fluid" src="{{ skin.image | relative_url }}" width="960" height="540" loading="lazy" alt="{{ skin.title | strip_html | escape }} skin preview">
-      </a>
-      <div class="card-body text-center">
-        <h3 id="{{ skin.name | slugify }}" class="card-title fw-bold mb-1">{{ skin.title }}</h3>
+      <div class="card-body text-center p-2">
+        <h3 id="{{ skin.name | slugify }}" class="fs-sm card-title fw-bold mb-1">{{ skin.title }}</h3>
         <p class="card-text fs-sm fst-italic fg-secondary mb-0">
           by {{ skin.author | escape }}{% if skin.adapter %}, adapted for <span class="chulapa">chulapa</span> by {{ skin.adapter | escape }}{% endif %}
         </p>
       </div>
-      <div class="card-footer text-center bg-transparent border-0 pb-5">
-        <a href="{{ preview_url | escape }}" class="btn btn-solid theme-primary btn-sm" aria-label="Preview the {{ skin.title | strip_html | escape }} skin">Preview</a>
+      <div class="card-footer text-center bg-transparent border-0 mb-2">
+        <a href="{{ preview_url | escape }}" class="badge theme-primary" aria-label="Preview the {{ skin.title | strip_html | escape }} skin">Preview</a>
       </div>
+      <a href="{{ preview_url | escape }}">
+        <img class="card-img-bottom img-fluid" src="{{ skin.image | relative_url }}" width="960" height="540" loading="lazy" alt="{{ skin.title | strip_html | escape }} skin preview">
+      </a>
     </div>
   </div>
   {%- endfor %}

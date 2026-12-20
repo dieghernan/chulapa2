@@ -3,8 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/pulse
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
-
 {% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6610f2,violet:#ac8ce1,purple:#593196,pink:#e83e8c,red:#fc3939,orange:#fd7e14,yellow:#efa31d,green:#13b955,teal:#20c997,cyan:#009cdc' %}
 --bs-gray-025: #fbfafe;
 --bs-gray-050: #f7f6fa;
@@ -74,14 +72,16 @@ color-scheme: light;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
    colors. */
---chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
---chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+--chulapa-skin-nav-bg: light-dark(var(--bs-primary-bg), var(--bs-bg-body));
+--chulapa-skin-nav-fg: light-dark(color-mix(in oklch, var(--bs-white) 55%, transparent), var(--bs-fg-body));
+--chulapa-skin-nav-hover: light-dark(color-mix(in oklch, var(--bs-white) 75%, transparent), var(--bs-link-hover-color));
+--chulapa-skin-nav-active: light-dark(var(--bs-white), var(--bs-link-color));
+--chulapa-skin-nav-brand: light-dark(var(--bs-white), var(--bs-fg-body));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
+--chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
+{% include skins/navbar.css light_menu_ink='white' %}
+{% include skins/native-mode-compositions.css %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more

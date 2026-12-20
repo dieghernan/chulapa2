@@ -76,6 +76,20 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-white);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+{% include skins/filled-callouts.css %}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.

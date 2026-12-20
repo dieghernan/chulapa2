@@ -171,8 +171,9 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 
 ## Bootswatch v6
 
-Brite, Cerulean, Cyborg, Darkly, Flatly, Journal, Litera, Lumen, Lux, Materia,
-Minty, Morph, Pulse, Quartz, Sandstone, Sketchy, Slate, Solar, Superhero, United,
+Brite, Cerulean, Cosmo, Cyborg, Darkly, Flatly, Journal, Litera, Lumen, Lux,
+Materia, Minty, Morph, Pulse, Quartz, Sandstone, Simplex, Sketchy, Slate, Solar,
+Spacelab, Superhero, United,
 Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at pinned
 revisions. Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
@@ -214,6 +215,13 @@ do Materia, Minty and Yeti. Minty fills the series progress bar in a darker
 mint, and Yeti drops the footer's blend so its text reads on the navbar's
 blue. Materia's transitions run only without a reduced motion preference,
 as Bootstrap's own do.
+
+Cerulean, Flatly, Darkly and Cyborg use readable foregrounds in their
+navbar menus and stronger focus rings on Project links. The Project link
+in page headers also uses a readable label and control boundary on its
+surface. Flatly, Darkly and Cyborg use filled, borderless callouts with the
+alert colors and corners while retaining their semantic icons.
+
 Sketchy keeps its hand-drawn borders and corners and its Neucha and Cabin
 Sketch typography. [Bootswatch's card fix](https://github.com/thomaspark/bootswatch/commit/0af5803032480fdad0ce896f6a0e63bffdfd6f4a)
 derives the inner corners of headers, footers and edge images from the
@@ -308,11 +316,20 @@ Its native dark palette uses cyan links. The stock primary alert text reads
 at 3.82:1 in both modes. The contrast register records the stock readings,
 and Chulapa2 uses stronger foregrounds and focus rings in its compositions.
 
-Darkly is Flatly's dark pair. Lumen and Superhero supply both modes. Chulapa2
-generates the other alternate palettes with its skin adapter. Bootswatch
-sets heading colors for
-both modes with `light-dark()`, so the adapter keeps them: Cerulean's
-headings stay cyan in the dark variant. The
+Cosmo keeps its Metro-style alert stripe, Simplex keeps its red primary and
+fine borders, and Spacelab keeps the sheen on its filled buttons. Their
+Chulapa2 compositions follow the same contrast checks as the other skins.
+The stock readings include Cosmo's primary button text at 3.97:1, the
+Simplex dark content link on hover at 4.32:1 and Spacelab's secondary
+button text at 4.27:1 on its base fill.
+
+Darkly is Flatly's dark pair. Cosmo, Journal, Litera, Lumen, Lux, Pulse,
+Simplex, Spacelab, Superhero and United use both palettes from Bootswatch.
+Lux keeps its square corners on Bootstrap controls and Chulapa2 callouts.
+In dark mode its Chulapa2 Project and tag cloud links use pale text on the
+black hover and pressed fills. Chulapa2 generates the other alternate
+palettes with its skin adapter. Bootswatch sets heading colors for both modes
+with `light-dark()`, so Cerulean's headings stay cyan in the dark variant. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
@@ -325,6 +342,10 @@ color modes at mobile and desktop widths:
 - Open the navbar's navigation submenus and color mode menu. Check item
   labels and focus rings on the open menu surface, including the selected
   item, hover and keyboard focus.
+- Open the mobile drawer in both color modes and check that its heading
+  reaches 4.5:1 against the drawer background. Check skins that set heading
+  colors explicitly. In Lux, the light-mode heading had 1:1 contrast on
+  the dark drawer before it inherited the navbar foreground.
 - Check Project links on a regular page and on heroes with and without a
   photo. Check the label, control boundary and focus ring in their normal,
   hover, keyboard focus and pressed states.
@@ -351,6 +372,53 @@ color modes at mobile and desktop widths:
   carries its green content links into dark mode and keeps the navbar
   states on the blue primary. Use measured differences like this to
   guide targeted changes to earlier skins.
+
+#### Review batches
+
+This review covers the Bootswatch skins already present before PR #259.
+For each batch, compare the pinned source and the rendered skin, run the
+[component checks](#component-checks) at 390 and 1280 px in both color modes,
+and record any stock contrast exceptions with the component, state and
+measured ratio. Report the findings at the end of the batch and wait for
+maintainer direction before applying fixes or starting another batch.
+
+| Batch | Skins | Status |
+| --- | --- | --- |
+| 1 | Cerulean, Cyborg, Flatly, Darkly | Reviewed. Applied the approved menu, Project and callout adjustments where needed. Passed 62 focused browser tests. |
+| 2 | Journal, Litera, Lux, Pulse, United | Reviewed. Switched all five to their native dark palettes and recorded stock dark contrast exceptions. Verified Lux's square corners against Bootswatch and corrected dark Project and tag cloud link states. Corrected light-mode menus and drawer headings in Journal, Litera, Pulse and United, and Project link states in Journal, Litera and United. |
+| 3 | Quartz, Slate, Solar, Vapor | Reviewed. Corrected dark menu and drawer contrast, article Project links and callout details, then activated each skin's native light palette. Verified the selected navigation submenu, color-mode menu, mobile drawer, Project links, callouts and component contrast in both modes at 390 and 1280 px. Native-light Project links use a black focus outline where the stock outline fell below 3:1. The Bootswatch component styles still match the pinned source. |
+| 4 | Materia, Minty, Sketchy, Yeti | Pending. Compare both modes and check that each skin's component styling carries through to Chulapa2's compositions. |
+
+Batch 3 found dark drawer headings at 2.10:1 in Quartz, 1.98:1 in Solar,
+3.12:1 in Vapor and just under 4.5:1 in Slate. Dark menu labels fell below
+4.5:1 in Quartz, Solar and Vapor. The article Project links had low text
+contrast in Quartz and Solar and weak outlines or focus rings in all four
+skins. The callouts were readable but differed from their companion alerts
+in fills, borders or corners.
+
+After the fixes, the lowest measured menu and drawer text ratios were
+4.58:1 and 5.22:1. Article Project links reached at least 4.57:1 for text,
+3.08:1 for the control boundary and 4.60:1 for the focus ring. Slate and
+Solar callouts use their alert fills and corners with semantic icons. Vapor
+uses the alert corners on its callouts. Quartz keeps an opaque callout
+surface so its text contrast is independent of the page gradient. Across
+the four skins, callout text, titles and links reached at least 4.61:1.
+
+The four native light palettes now use Bootswatch's `light-dark()` values;
+the dark-only composition fixes remain scoped to dark mode. Solar's native
+light link is teal, unlike its generated light alternate's ochre. The
+contrast register keeps generated and native light readings separate.
+Native-light audits record the stock Bootswatch exceptions: Quartz's link is
+4.03:1 and its weakest outline focus is 1.00:1; Slate's weakest tested text
+is 2.18:1 and its outline focus is 1.42:1; Solar's body text is 4.13:1,
+its link is 2.93:1 and its weakest outline focus is 1.37:1; Vapor's weakest
+text is 2.12:1 and its outline focus is 1.14:1. These are source-palette
+limitations in Bootstrap controls or body links, not chulapa2 overrides.
+Chulapa2's own navbar labels, focus rings and Project link boundaries were
+adjusted where needed. In native light, the Chulapa Project-link focus outline
+uses black where the stock outline did not reach 3:1. The four skins' selected
+submenu items, callouts, Project-link labels, boundaries and focus indicators
+passed their two-mode component checks.
 
 ## Contrast rules for maintainer-authored skins
 

@@ -426,3 +426,27 @@ lumen:
   url: https://bootswatch.com/lumen/
   date: '2026-12-18'
   image: "/assets/img/skins/lumen.webp"
+cosmo:
+  name: cosmo
+  title: Cosmo
+  subtitle: An ode to Metro
+  author: Bootswatch
+  url: https://bootswatch.com/cosmo/
+  date: '2026-12-19'
+  image: "/assets/img/skins/cosmo.webp"
+simplex:
+  name: simplex
+  title: Simplex
+  subtitle: Mini and minimalist
+  author: Bootswatch
+  url: https://bootswatch.com/simplex/
+  date: '2026-12-19'
+  image: "/assets/img/skins/simplex.webp"
+spacelab:
+  name: spacelab
+  title: Spacelab
+  subtitle: Silvery and sleek
+  author: Bootswatch
+  url: https://bootswatch.com/spacelab/
+  date: '2026-12-19'
+  image: "/assets/img/skins/spacelab.webp"
