@@ -103,9 +103,9 @@
   text-transform: uppercase;
 }
 
-/* The drawer title uses the navbar foreground on its dark surface. */
+/* The drawer title uses the navbar brand color on its dark surface. */
 & .chulapa-navbar .drawer-title {
-  color: inherit;
+  color: var(--chulapa-skin-nav-brand);
 }
 
 /* Callouts use the same square corners as alerts. */

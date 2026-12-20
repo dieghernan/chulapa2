@@ -12,4 +12,7 @@
   font-family: Chulapa, sans-serif;
   font-weight: 700;
   font-variant-ligatures: common-ligatures discretionary-ligatures;
+  /* Letter spacing turns off the ligatures, so headings and skins with
+     tracked text keep the wordmark intact. */
+  letter-spacing: normal;
 }

@@ -433,6 +433,18 @@ test("superhero keeps the native Bootswatch palettes and filled alerts", async (
   }
 });
 
+test("lux keeps the wordmark ligatures and brand color in its tracked drawer title", async ({ page }) => {
+  await offline(page);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("test/skins/lux/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Toggle navigation" }).click();
+  const title = page.locator("#primary-menu-title");
+  // Letter spacing turns off the Chulapa ligatures.
+  await expect(title.locator(".chulapa")).toHaveCSS("letter-spacing", "normal");
+  await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.locator(".chulapa-navbar .navbar-brand .chulapa").first()).toHaveCSS("letter-spacing", "normal");
+});
+
 test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
   await offline(page);
   for (const width of [390, 1280]) {
