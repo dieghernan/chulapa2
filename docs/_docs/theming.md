@@ -231,14 +231,13 @@ pair up with `use-dual-mode`:
 | Butterfly | `butterfly`, `butterfly-dark`, `butterfly-dim` | Butterfly Dark from Butterfly, or Butterfly from either dark skin |
 | GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
-| Flatly | `flatly`, `darkly` | The other skin |
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
-| Bootswatch with native light palettes | `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
-| Bootswatch with native dark palettes | `cosmo`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `simplex`, `spacelab`, `united` | Bootswatch's native dark palette |
+| Bootswatch with native light palettes | `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
+| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `simplex`, `spacelab`, `united` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `brite`, `cerulean`, `cyborg`, `materia`, `minty`, `morph`, `sandstone`, `sketchy`, `versa`, `yeti`, `zephyr` | Generated |
+| Bootswatch | `brite`, `cyborg`, `materia`, `minty`, `morph`, `sandstone`, `sketchy`, `versa`, `yeti`, `zephyr` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),

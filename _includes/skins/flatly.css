@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/flatly
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#2c3e50,indigo:#6610f2,purple:#a34cc5,pink:#e83e8c,red:#f13c2d,orange:#fd7e14,yellow:#f58105,green:#18bc9c,teal:#20c997,cyan:#3498db' %}
 --bs-gray-025: #fafbfc;
@@ -74,8 +73,26 @@ color-scheme: light;
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
-& .chulapa-header .btn-solid.theme-primary:focus-visible {
-  outline-color: var(--bs-fg-body);
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--bs-primary-fg-emphasis));
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+/* On the dark page the success focus ring darkens below 3:1 on the navbar;
+   the navbar keeps Bootswatch's turquoise. */
+& .chulapa-navbar {
+  --bs-focus-ring-color: light-dark(var(--bs-success-focus-ring), var(--bs-success-base));
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+/* The series bar keeps 3:1 on its dark track. */
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-blue-200));
 }
 
 {% include skins/filled-callouts.css %}

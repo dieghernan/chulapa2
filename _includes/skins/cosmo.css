@@ -23,6 +23,24 @@
 --bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
 --bs-btn-input-font-weight: var(--bs-font-weight-semibold);
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+
+/* Match Bootswatch's disabled rounding. */
+--bs-btn-input-border-radius: 0;
+--bs-btn-input-xs-border-radius: 0;
+--bs-btn-input-sm-border-radius: 0;
+--bs-btn-input-lg-border-radius: 0;
+--bs-radius-0: 0;
+--bs-radius-1: var(--bs-radius-0);
+--bs-radius-2: var(--bs-radius-0);
+--bs-radius-3: var(--bs-radius-0);
+--bs-radius-4: var(--bs-radius-0);
+--bs-radius-5: var(--bs-radius-0);
+--bs-radius-6: var(--bs-radius-0);
+--bs-radius-7: var(--bs-radius-0);
+--bs-radius-8: var(--bs-radius-0);
+--bs-radius-9: var(--bs-radius-0);
+--bs-radius-pill: 0;
+
 --bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
 --bs-accent-base: var(--bs-purple-500);
 --bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
@@ -61,6 +79,10 @@
 --chulapa-skin-nav-active: var(--bs-black);
 --chulapa-footer-blend: 0;
 {% include skins/navbar.css %}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
 
 & .chulapa-navbar .navbar-nav {
   --bs-nav-link-color: var(--bs-navbar-color);
@@ -130,6 +152,7 @@
   }
 
   :where(&) .check {
+    --bs-check-border-radius: 0;
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
 
@@ -148,6 +171,15 @@
 }
 
 @layer components {
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 0;
+  }
+
+  :where(&) .nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-border-radius: 0;
+  }
+
   :where(&) [data-vc-date-btn],
   :where(&) [data-vc-date-hover=first-and-last] [data-vc-date-btn],
   :where(&) [data-vc-date-selected=first-and-last] [data-vc-date-btn] {

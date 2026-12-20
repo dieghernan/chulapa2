@@ -328,13 +328,16 @@ The stock readings include Cosmo's primary button text at 3.97:1, the
 Simplex dark content link on hover at 4.32:1 and Spacelab's secondary
 button text at 4.27:1 on its base fill.
 
-Darkly is Flatly's dark pair. Cosmo, Journal, Litera, Lumen, Lux, Pulse,
+Cerulean, Cosmo, Darkly, Flatly, Journal, Litera, Lumen, Lux, Pulse,
 Simplex, Spacelab, Superhero and United use both palettes from Bootswatch.
-Lux keeps its square corners on Bootstrap controls and Chulapa2 callouts.
+Cosmo and Lux keep the square corners of Bootswatch's compiled CSS, which
+leaves out the component radii, on Bootstrap controls and Chulapa2
+callouts.
 In dark mode its Chulapa2 Project and tag cloud links use pale text on the
 black hover and pressed fills. Chulapa2 generates the other alternate
 palettes with its skin adapter. Bootswatch sets heading colors for both modes
-with `light-dark()`, so Cerulean's headings stay cyan in the dark variant. The
+with `light-dark()`, so Cerulean's headings stay cyan in dark mode, and
+Cerulean's primary navbar keeps its gradient there. The
 [Bootswatch migration issue](https://github.com/dieghernan/chulapa2/issues/236)
 records each source revision, the component mappings and the measured
 contrast limitations.
@@ -393,7 +396,7 @@ United, then Quartz, Slate, Solar and Vapor; its findings follow the table.
 | Batch | Skins | Status |
 | --- | --- | --- |
 | 0 | All | Done. Updated every pin to `5f700abb`, which changes Morph's border width and control height and Sketchy's component corners. The skin fixtures add the search dialog and a navigation submenu to every skin. |
-| 1 | Cerulean, Cosmo, Flatly, Darkly, Lumen | Pending. |
+| 1 | Cerulean, Cosmo, Flatly, Darkly, Lumen | Done. Flatly and Darkly use their own native palettes. Corrected Cosmo's square corners and Lumen's normal-weight `.btn-link` to match Bootswatch. Cerulean's menus and drawer title take black ink in both modes (1.38:1 before). Flatly's dark Project link boundary (1.40:1) and series bar (2.64:1) and its dark navbar focus ring (1.79:1) now pass. Darkly's navbar links take 75% white (3.74:1 before, now 4.87:1) with a white focus ring. Cosmo and Lumen draw the drawer close focus ring in the navbar ink. Recorded the stock readings of Cerulean's and Flatly's dark palettes and Darkly's light palette. |
 | 2 | Journal, Litera, Lux, Pulse, United | Pending. |
 | 3 | Simplex, Spacelab, Sandstone, Yeti, Zephyr | Pending. |
 | 4 | Materia, Minty, Brite, Morph, Sketchy, Versa | Pending. |

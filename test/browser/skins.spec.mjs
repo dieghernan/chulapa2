@@ -102,19 +102,22 @@ test("academia switches to the native Academic Pages dark palette", async ({ pag
   await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
 });
 
-for (const skin of ["cosmo", "simplex", "spacelab"]) {
-  test(`${skin} keeps its native dark palette`, async ({ page }) => {
+for (const [skin, primary, native] of [
+  ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
+  ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
+]) {
+  test(`${skin} keeps its native ${native} palette`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
       const menu = colorMode(page);
-      await menu.choose({ label: "Dark theme" });
+      await menu.choose(native);
       const root = page.locator("html");
-      await expect(root).toHaveCSS("color-scheme", "dark");
+      await expect(root).toHaveCSS("color-scheme", native);
       await expect(root).toHaveCSS("--bs-primary-base", identity[skin]);
-      await audit(page, `${skin}-dark at ${width}px`, recordedExceptions(`${skin}-dark`));
-      await menu.choose("light");
+      await audit(page, `${skin}-${native} at ${width}px`, recordedExceptions(`${skin}-${native}`));
+      await menu.choose(primary);
     }
   });
 
@@ -449,10 +452,11 @@ test("Cerulean keeps the Bootswatch v6 palette and component treatments", async 
     await page.mouse.down();
     await expect(button).toHaveCSS("background-image", "none");
     await page.mouse.up();
+    // The primary navbar keeps Bootswatch's gradient in the native dark palette.
     await root.evaluate((element) => { element.dataset.bsTheme = "dark"; });
     await expect(root).toHaveCSS("color-scheme", "dark");
     await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
-    await expect(navigation).toHaveCSS("background-image", "none");
+    await expect(navigation).toHaveCSS("background-image", /^linear-gradient\(100deg/);
   }
 });
 

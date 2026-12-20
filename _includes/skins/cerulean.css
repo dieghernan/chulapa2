@@ -64,12 +64,11 @@
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus and the drawer title take black ink on the primary navbar. */
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
 
-& .chulapa-navbar .menu {
-  --bs-menu-item-color: light-dark(var(--bs-black), var(--bs-navbar-color));
-  --bs-menu-item-hover-color: light-dark(var(--bs-black), var(--bs-navbar-hover-color));
-  --bs-menu-item-active-color: light-dark(var(--bs-black), var(--bs-navbar-active-color));
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--bs-white);
 }
 
 & .chulapa-header .btn-solid.theme-primary {
