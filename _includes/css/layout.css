@@ -26,14 +26,6 @@
   outline-color: currentColor;
 }
 
-/* REVIEW: This does not adapt to all skins, seems that remove it is harmless
-@supports (color: contrast-color(white)) {
-  .chulapa-navbar .chulapa-navbar-action {
-    --bs-btn-hover-color: contrast-color(var(--bs-bg-1));
-  }
-}
-*/
-
 :where(.chulapa-navbar .menu) {
   --bs-menu-bg: var(--bs-bg-1);
   --bs-menu-color: var(--bs-navbar-color);

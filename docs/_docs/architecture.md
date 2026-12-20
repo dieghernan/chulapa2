@@ -7,10 +7,6 @@ series:
 render_with_liquid: false
 ---
 
-
-
-
-
 <span class="chulapa">chulapa2</span> is a Jekyll theme with as little of
 its own machinery as possible. Bootstrap 6 supplies the components, the
 utilities and the color modes. The theme adds layouts, a few components of
