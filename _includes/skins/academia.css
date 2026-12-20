@@ -1,25 +1,73 @@
-color-scheme: light;
---bs-bg-body: #ffffff;
---bs-fg-body: #494e52;
-{% include skins/academia-common.css %}
---bs-primary-base: #2f7f93;
---bs-link-color: #52adc8;
---bs-link-hover-color: color-mix(in srgb, #2f7f93 75%, black);
---_academia-link-color: #357082;
---_academia-link-hover-color: color-mix(in srgb, var(--_academia-link-color) 85%, var(--bs-fg-body));
+/* Based on the default light and dark palettes of Academic Pages:
+   https://github.com/academicpages/academicpages.github.io/tree/master/_sass/theme */
+--bs-bg-body: light-dark(#ffffff, #474747);
+--bs-bg-1: light-dark(var(--bs-gray-025), #414141);
+--bs-bg-2: light-dark(var(--bs-gray-050), #3b3b3b);
+--bs-bg-3: light-dark(var(--bs-gray-100), #555555);
+--bs-bg-4: light-dark(var(--bs-gray-200), #626262);
+--bs-fg-body: light-dark(#494e52, #ffffff);
+--bs-fg-1: light-dark(var(--bs-gray-800), var(--bs-fg-body));
+--bs-fg-2: light-dark(var(--bs-gray-700), #e5e5e5);
+--bs-fg-3: light-dark(var(--bs-gray-600), #bdc1c4);
+--bs-border-color: light-dark(var(--bs-gray-200), #bdc1c4);
+--bs-body-font-family: "Roboto", sans-serif;
+--bs-heading-font-family: var(--bs-body-font-family);
+--bs-heading-line-height: 1.2;
+--bs-heading-font-weight: var(--bs-font-weight-bold);
+--bs-font-mono: "Roboto Mono", monospace;
+--bs-primary-base: light-dark(#2f7f93, #0ea1c5);
+--bs-secondary-base: #7a8288;
+--bs-success-base: #62c462;
+--bs-warning-base: #f89406;
+--bs-info-base: #2f7f93;
+--bs-danger-base: #ee5f5b;
+--bs-accent-fg: light-dark(var(--bs-indigo-600), color-mix(in srgb, var(--bs-accent-base) 30%, var(--bs-fg-body)));
+--bs-accent-fg-emphasis: light-dark(var(--bs-indigo-800), color-mix(in srgb, var(--bs-accent-base) 15%, var(--bs-fg-body)));
+--bs-link-color: light-dark(#52adc8, #0ea1c5);
+--bs-link-hover-color: color-mix(in srgb, light-dark(#2f7f93, #0ea1c5) 75%, black);
+--_academia-link-color: light-dark(#357082, #77d6e8);
+--_academia-link-hover-color: light-dark(color-mix(in srgb, #357082 85%, #494e52), #b5eff6);
 
 {% include skins/roles.css names='primary,secondary,success,warning,info,danger' labels='white,black,black,black,white,black' %}
+/* The dark primary is light, so its label turns black. */
+--bs-primary-contrast: light-dark(white, black);
+@supports (color: contrast-color(white)) {
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+}
 
---chulapa-skin-nav-bg: #ffffff;
---chulapa-hero-bg: hsl(from var(--bs-primary-base) h s calc(l - 20));
+--chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-hero-bg: light-dark(hsl(from #2f7f93 h s calc(l - 20)), var(--bs-bg-body));
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-hover: var(--_academia-link-hover-color);
 --chulapa-skin-nav-active: var(--_academia-link-color);
 --chulapa-skin-nav-brand: var(--bs-fg-body);
---chulapa-skin-nav-brand-hover: var(--_academia-link-hover-color);
---chulapa-skin-nav-disabled: #cccccc;
---chulapa-footer-bg: #f2f3f3;
+--chulapa-skin-nav-brand-hover: light-dark(var(--_academia-link-hover-color), var(--bs-fg-body));
+--chulapa-skin-nav-disabled: light-dark(#cccccc, #999999);
+--chulapa-footer-bg: light-dark(#f2f3f3, var(--bs-bg-body));
 --chulapa-footer-color: var(--bs-fg-body);
 --chulapa-footer-link-color: var(--_academia-link-color);
 --chulapa-footer-link-hover-color: var(--_academia-link-hover-color);
 {% include skins/navbar.css %}
+
+/* Chulapa2's own compositions use the higher-contrast link colors. */
+& :where(.chulapa-author, .chulapa-share-links,
+  .chulapa-citation, .chulapa-spotify + p, .chulapa-cloud-entry, .chulapa-indexcard,
+  .chulapa-recommendations, .chulapa-post-nav, .chulapa-archive,
+  .chulapa-archive-years, .chulapa-series, #chulapa-toc, #markdown-toc,
+  .chulapa-sidetoc, .chulapa-search-dialog, .footnotes,
+  a.footnote):not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--_academia-link-color);
+  --bs-link-hover-color: var(--_academia-link-hover-color);
+}
+
+/* On the dark surface, the darker hover and pressed fills of the primary
+   Project and tag cloud links keep a visible boundary. */
+& :where(.chulapa-header, #tags) .btn-solid.theme-primary:is(:hover, :active) {
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--_academia-link-color));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--_academia-link-color));
+}
+
+/* Icons use the readable primary foreground on both page surfaces. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+  color: var(--bs-primary-fg);
+}

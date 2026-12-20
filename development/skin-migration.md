@@ -635,8 +635,12 @@ measures at least 5.7:1 on its page background.
 Academia adapts the palette and typography of
 [Academic Pages](https://academicpages.github.io/).
 In light mode, the body text and navbar use the source's `#494e52` gray
-and the footer uses its `#f2f3f3` surface. Academia Dark uses the source's
-`#474747` background, white text and `#0ea1c5` primary.
+and the footer uses its `#f2f3f3` surface. Its native dark palette uses the
+source's `#474747` background, white text and `#0ea1c5` primary through
+`light-dark()`, so one skin supplies both modes. Dark mode also takes the
+source's `#bdc1c4` border color: Bootstrap's dark border measured 1.05:1 on
+`#474747`, so form fields, tables and rules disappeared, and the source
+color reaches 5.13:1.
 Both modes keep the source's `#2f7f93` info and `#ee5f5b` danger colors.
 Content links keep the upstream colors. In light mode, `#52adc8` on white
 measures 2.57:1 at rest and on keyboard focus. In dark mode, `#0ea1c5` on
@@ -644,9 +648,11 @@ measures 2.57:1 at rest and on keyboard focus. In dark mode, `#0ea1c5` on
 darkened color measures 1.85:1 on hover and while pressed. The
 [browser contrast audit](../test/browser/third-party-contrast.json) records
 these exceptions at mobile and desktop widths.
-Chulapa2's own compositions, including the navbar, footer and table of
-contents, use teal shades that meet their contrast targets.
-With dual mode enabled, Academia and Academia Dark select each other.
+Chulapa2's own compositions, including the navbar, footer, table of
+contents and search dialog, use teal shades that meet their contrast
+targets. In dark mode, the darker hover and pressed fills of the primary
+Project and tag cloud links measured 2.76:1 against the page, so their
+border takes the composition link color, at 5.56:1.
 
 Generated variants keep each role's OKLCH hue and chroma, capped at 0.14,
 for role foregrounds, body links and the navbar's hover and active links.

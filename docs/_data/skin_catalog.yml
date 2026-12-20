@@ -218,16 +218,6 @@ academia:
   adapter_url: https://github.com/dieghernan/
   date: '2021-03-20'
   image: "/assets/img/skins/academia.webp"
-academia-dark:
-  name: academia-dark
-  title: Academia Dark
-  subtitle: Academic Pages in dark mode
-  author: Academic Pages
-  url: https://academicpages.github.io/
-  adapter: dieghernan
-  adapter_url: https://github.com/dieghernan/
-  date: '2026-12-18'
-  image: "/assets/img/skins/academia-dark.webp"
 towards:
   name: towards
   title: Towards

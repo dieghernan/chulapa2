@@ -18,7 +18,7 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "lumen", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia", "academia-dark"];
+const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "lumen", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
@@ -75,19 +75,30 @@ test("academia keeps the Academic Pages grays in light mode", async ({ page }) =
   await expect(footer).toHaveCSS("color", "rgb(73, 78, 82)");
 });
 
-test("academia switches to the named Academic Pages dark palette", async ({ page }) => {
+test("academia switches to the native Academic Pages dark palette", async ({ page }) => {
   await offline(page);
   await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
   const menu = colorMode(page);
+  const primary = page.locator('[data-contrast="solid-primary"]');
   await menu.choose("dark");
-  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#0ea1c5");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await expect(primary).toHaveCSS("background-color", "rgb(14, 161, 197)");
+  await expect(primary).toHaveCSS("color", "rgb(0, 0, 0)");
   await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(71, 71, 71)");
   await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", "rgb(71, 71, 71)");
   const article = page.locator('[data-contrast="article-link"]');
   await expect(article).toHaveCSS("color", "rgb(14, 161, 197)");
+  // The darker hover fill of the Project link keeps a visible boundary.
+  await page.goto("test/skins/academia/test/article/sink/", { waitUntil: "domcontentloaded" });
+  const project = page.locator(".chulapa-header").getByRole("link", { name: "Read the guide" });
+  await project.hover();
+  await expect(project).toHaveCSS("border-top-color", "rgb(119, 214, 232)");
+  await page.mouse.move(0, 0);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
   await menu.choose("light");
-  await expect(page.locator("html")).toHaveCSS("--bs-primary-base", "#2f7f93");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(primary).toHaveCSS("background-color", "rgb(47, 127, 147)");
   await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
 });
 
@@ -232,7 +243,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["academia", "academia-dark", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
+for (const skin of ["academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });

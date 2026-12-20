@@ -233,7 +233,7 @@ pair up with `use-dual-mode`:
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
 | Flatly | `flatly`, `darkly` | The other skin |
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
-| Academic Pages | `academia`, `academia-dark` | The other Academia skin |
+| Academic Pages | `academia` | Academic Pages' native dark palette |
 | Superhero | `superhero` | Bootswatch's native light palette |
 | Lumen | `lumen` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
