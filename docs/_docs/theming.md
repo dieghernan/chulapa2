@@ -104,6 +104,7 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | `--chulapa-footer-bg`, `--chulapa-footer-color` | Footer background and text. The footer defaults to the navbar background. |
 | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |
+| `--chulapa-heading-letter-spacing`, `--chulapa-heading-text-transform` | Letter spacing and capitalization of the callout titles. Skins set them to match their headings. |
 | `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page background and text. Without them, the landing page takes the hero's colors. Set both, so the text keeps its contrast. |
 
 With only a navbar or footer background, the missing text, link and brand

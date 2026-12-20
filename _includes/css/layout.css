@@ -11,13 +11,12 @@
 .chulapa-navbar .chulapa-navbar-action {
   --bs-btn-color: var(--bs-navbar-color);
   --bs-btn-bg: transparent;
-  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--chulapa-skin-nav-fg));
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--bs-navbar-hover-color));
   --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: currentColor;
-  --bs-btn-active-color: var(--bs-theme-fg,var(--bs-navbar-active-color));
+  --bs-btn-active-color: var(--bs-theme-fg, var(--bs-navbar-active-color));
   --bs-btn-active-bg: transparent;
-  /* Force button width, some skins remove this. Needed for hover/focus in
-     buttons. */
+  /* Some skins set a zero border width, which would hide the hover border. */
   --bs-border-width: 1px;
 }
 
@@ -521,8 +520,8 @@
   color: inherit;
 }
 
-/* Prevent mid-word breaks on mobile and scale hero titles fluidly.
-   Splash = larger range, hero = slightly smaller. */
+/* Hero titles scale with the viewport and keep their words whole on narrow
+   screens. Splash titles use a larger range. */
 .chulapa-hero h1 {
   overflow-wrap: normal;
   word-break: keep-all;
