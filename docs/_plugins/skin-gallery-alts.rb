@@ -7,7 +7,8 @@
 Jekyll::Hooks.register :site, :post_read do |site|
   catalog = site.data["skin_catalog"] || {}
   alts = catalog.each_value.to_h do |skin|
-    title = skin["title"].to_s.gsub(/<[^>]*>/, "")
+    # Drop the markup of titles such as Chulapa's, and any stray angle bracket.
+    title = skin["title"].to_s.gsub(/<[^>]*>/, "").delete("<>")
     [skin["image"], "#{title}: #{skin['subtitle']}"]
   end
 

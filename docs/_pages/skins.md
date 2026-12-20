@@ -38,7 +38,7 @@ To see the colors and fonts behind a skin, open the
 
 Click or tap the image to enlarge.
 
-{% include snippets/carousel.html internal="skins" label="Skins preview" random="true" interval=2 controls=true photoswipe=true image_alts=page.gallery_alts %}
+{% include snippets/carousel.html internal="skins" label="Skins preview" random="true" interval=2000 controls=true photoswipe=true image_alts=page.gallery_alts %}
 
 <h2 id="explore">Explore</h2>
 

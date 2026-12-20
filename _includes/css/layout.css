@@ -11,7 +11,7 @@
 .chulapa-navbar .chulapa-navbar-action {
   --bs-btn-color: var(--bs-navbar-color);
   --bs-btn-bg: transparent;
-  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--bs-navbar-hover-color));
+  --bs-btn-hover-color: var(--chulapa-skin-nav-hover, var(--bs-navbar-color));
   --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: currentColor;
   --bs-btn-active-color: var(--bs-theme-fg, var(--bs-navbar-active-color));
