@@ -73,6 +73,16 @@
 --chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
 --chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 {% include skins/navbar.css light_menu_ink='black' %}
+
+/* The drawer close button draws its focus ring in the menu ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: light-dark(var(--bs-black), var(--chulapa-skin-nav-fg));
+}
+
+/* The dark menu items turn to the body text on hover and focus. */
+&:where([data-bs-theme="dark"]) .chulapa-navbar .menu {
+  --bs-menu-item-hover-color: var(--bs-fg-body);
+}
 {% include skins/native-mode-compositions.css light_project_ink='black' dark_primary_ink='black' dark_secondary_ink='black' %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

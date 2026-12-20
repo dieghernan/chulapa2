@@ -117,6 +117,13 @@
 &:where([data-bs-theme="dark"]) :is(.chulapa-header, #tags) .btn-solid.theme-primary {
   --bs-btn-hover-color: var(--bs-fg-body);
   --bs-btn-active-color: var(--bs-fg-body);
+  --bs-btn-hover-border-color: var(--bs-fg-body);
+  --bs-btn-active-border-color: var(--bs-fg-body);
+}
+
+/* The pale stock focus ring reads 1.53:1 on white. */
+& :is(.chulapa-header, #tags) .btn-solid.theme-primary:focus-visible {
+  outline-color: var(--bs-fg-body);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
@@ -144,6 +151,7 @@
     --bs-control-disabled-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
   }
   :where(&) .check {
+    --bs-check-border-radius: 0;
     --bs-check-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
@@ -182,6 +190,13 @@
   }
   :where(&) .chip-img {
     border-radius: 0;
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 0;
+  }
+  :where(&) .nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-border-radius: 0;
   }
   :where(&) .avatar-status {
     border-radius: 0;

@@ -81,6 +81,26 @@
 --chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
 --chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 {% include skins/navbar.css light_menu_ink='white' %}
+
+/* The drawer close button draws its focus ring in the menu ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: light-dark(var(--bs-white), var(--chulapa-skin-nav-fg));
+}
+
+/* The Project link and tag cloud keep a 3:1 focus ring and boundary. */
+& :is(.chulapa-header, #tags) .btn-solid.theme-primary {
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--bs-primary-fg-emphasis));
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+/* The series bar keeps 3:1 on its dark track. */
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-primary-fg-emphasis));
+}
 {% include skins/native-mode-compositions.css %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
