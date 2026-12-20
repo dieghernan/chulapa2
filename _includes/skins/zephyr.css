@@ -158,12 +158,7 @@
   --bs-fg-3: var(--bs-fg-body);
 }
 
-/* Use the alert surface while keeping the callout's semantic accent. */
-& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  background-color: var(--bs-bg-1);
-  border-color: var(--bs-border-color);
-  border-radius: var(--bs-radius-7);
-}
+{% include skins/subtle-callouts.css %}
 
 @layer forms {
   :where(&) .form-control {

@@ -86,7 +86,17 @@
 --bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
 --bs-danger-contrast: var(--bs-black);
 
---bs-radius: .375rem;
+--bs-radius-0: 0;
+--bs-radius-1: 0.09375rem;
+--bs-radius-2: 0.140625rem;
+--bs-radius-3: 0.1875rem;
+--bs-radius-4: 0.28125rem;
+--bs-radius-5: 0.375rem;
+--bs-radius-6: 0.46875rem;
+--bs-radius-7: 0.5625rem;
+--bs-radius-8: 0.65625rem;
+--bs-radius-9: 0.75rem;
+--bs-radius-pill: 50rem;
 
 --bs-body-font-size: .875rem;
 
@@ -98,6 +108,18 @@
 --chulapa-skin-nav-brand: var(--bs-black);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-black) 35%, transparent);
 {% include skins/navbar.css %}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 --chulapa-hero-bg: var(--bs-bg-body);
 
@@ -116,7 +138,14 @@
   }
 
   .chulapa-btn-project {
+    /* Brite's black outline vanishes on a dark or photo hero. */
+    border-color: var(--_project-color);
     color: var(--_project-color);
+
+    /* Bootswatch animates every button property, even with reduced motion. */
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     &:is(:hover, :focus) {
       background-color: var(--_project-color);
@@ -142,10 +171,14 @@
   --bs-breadcrumb-link-hover-color: var(--bs-breadcrumb-link-color);
 }
 
-/* Callouts take the backdrop of the alerts. */
-& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  border: 2px solid var(--chulapa-callout-accent);
-  box-shadow: 3px 3px 0 0 var(--chulapa-callout-accent);
+/* Callouts take the fill of the alerts. */
+{% include skins/filled-callouts.css %}
+
+/* Keep the alerts' black outline and offset shadow. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  border: 2px solid var(--bs-black);
+  box-shadow: 3px 3px 0 0 var(--bs-black);
 }
 
 /* Links */

@@ -68,6 +68,8 @@
 /* The menus and the drawer title take black ink on the primary navbar. */
 {% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
 
+{% include skins/subtle-callouts.css %}
+
 /* The drawer close button draws its focus ring in the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--bs-black);

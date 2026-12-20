@@ -106,11 +106,12 @@
   --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
 }
 
-/* Keep the alerts' raised bottom edge and the callouts' semantic inks. */
-& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  border-width: 0 1px 3px;
-  border-color: color-mix(in srgb, var(--bs-black) 10%, var(--chulapa-callout-accent));
-  border-radius: var(--bs-radius-5);
+{% include skins/filled-callouts.css %}
+
+/* Keep the alerts' raised bottom edge. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  border-bottom: 3px solid color-mix(in srgb, var(--bs-black) 10%, var(--_callout-fill));
 }
 
 @layer forms {

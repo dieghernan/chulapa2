@@ -71,6 +71,18 @@
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
 
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--chulapa-skin-nav-brand);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
 {% unless include.variant_scheme %}
 /* Sketchy's focus color reads 1.62:1 to 1.69:1 on white, so the template's
    own compositions draw their focus ring in the body text. Bootswatch's
@@ -206,6 +218,16 @@
   }
   :where(&) :is(.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
     --bs-btn-border-radius: var(--bs-btn-input-border-radius);
+  }
+  /* Bootswatch's later size modifiers still win over the rule above. */
+  :where(&) :is(.btn-xs, .btn-group-xs > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-xs-border-radius);
+  }
+  :where(&) :is(.btn-sm, .btn-group-sm > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) :is(.btn-lg, .btn-group-lg > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-lg-border-radius);
   }
   :where(&) .accordion {
     --bs-accordion-border-radius: var(--bs-accordion-radius, 5px);

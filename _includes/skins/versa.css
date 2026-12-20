@@ -107,6 +107,17 @@
   outline-color: var(--bs-fg-body);
 }
 
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* Versa's faint dark outline vanishes on the hero, so the hero Project
+   links keep the hero's text color for their border. */
+& .chulapa-hero .chulapa-btn-project {
+  border-color: var(--_hero-color);
+}
+
 /* Use the alert surface while keeping the callout's semantic accent. */
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
   background-color: light-dark(transparent, var(--bs-gray-900));
@@ -155,7 +166,6 @@
   :where(&) .btn-outline,
   :where(&) .btn-subtle,
   :where(&) .btn-text,
-  :where(&) .btn-link,
   :where(&) .btn-icon {
     --bs-btn-font-weight: var(--bs-font-weight-medium);
   }
@@ -205,6 +215,15 @@
     --bs-pagination-active-border-color: light-dark(var(--bs-gray-200), rgb(255 255 255 / 8%));
     --bs-pagination-disabled-bg: transparent;
     --bs-pagination-disabled-border-color: transparent;
+  }
+
+  /* Bootstrap's later size modifiers still win over the padding above. */
+  :where(&) .pagination-sm {
+    --bs-pagination-padding-x: var(--bs-btn-input-sm-padding-x);
+  }
+
+  :where(&) .pagination-lg {
+    --bs-pagination-padding-x: var(--bs-btn-input-lg-padding-x);
   }
 
   :where(&) .card {
@@ -354,11 +373,10 @@
   :where(&) .page-link {
     margin-inline: .375rem;
     border-radius: var(--bs-radius-5);
+  }
 
-    &.active,
-    .active > & {
-      box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
-    }
+  :where(&) :is(.page-link.active, .active > .page-link) {
+    box-shadow: rgb(0 0 0 / 5%) 0 1px 2px 0;
   }
 
   :where(&) .menu-item {

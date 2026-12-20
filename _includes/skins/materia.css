@@ -3,7 +3,6 @@
  * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/materia
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 --chulapa-heading-letter-spacing: 0.1px;
 
@@ -60,7 +59,40 @@ color-scheme: light;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-brand-hover: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus and the drawer title take black ink on the primary navbar. */
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+
+{% include skins/filled-callouts.css %}
+
+/* Below md, where the menu opens as a drawer, its links take black ink.
+   The expanded navbar keeps Bootswatch's white links. */
+@media (width < 768px) {
+  & .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--bs-black);
+}
+
+/* White reads poorly on the primary, so the template's primary labels take black. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 /* The template's tables of contents draw their focus ring in the text
    color: Materia's focus color reads 1.63:1 on their surface. */
@@ -100,6 +132,17 @@ color-scheme: light;
   }
   :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
     --bs-control-border-color: transparent;
+  }
+
+  /* Bootswatch's later size modifiers still win over the flat field above. */
+  :where(&) .form-control-sm {
+    --bs-control-padding-x: var(--bs-btn-input-sm-padding-x);
+    --bs-control-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+
+  :where(&) .form-control-lg {
+    --bs-control-padding-x: var(--bs-btn-input-lg-padding-x);
+    --bs-control-border-radius: var(--bs-btn-input-lg-border-radius);
   }
   :where(&) .check {
     --bs-check-border-color: var(--bs-gray-400);

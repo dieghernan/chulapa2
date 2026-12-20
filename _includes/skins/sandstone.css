@@ -164,9 +164,7 @@
 }
 
 /* Callouts follow Sandstone's borderless alerts. */
-& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  border: none;
-}
+{% include skins/filled-callouts.css %}
 
 @layer forms {
   :where(&) .check {

@@ -82,6 +82,8 @@
 --chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 {% include skins/navbar.css light_menu_ink='white' %}
 
+{% include skins/subtle-callouts.css %}
+
 /* The drawer close button draws its focus ring in the menu ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: light-dark(var(--bs-white), var(--chulapa-skin-nav-fg));

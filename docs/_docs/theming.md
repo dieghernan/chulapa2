@@ -234,10 +234,10 @@ pair up with `use-dual-mode`:
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
 | Bootswatch with native light palettes | `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
-| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr` | Bootswatch's native dark palette |
+| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `brite`, `cyborg`, `materia`, `minty`, `morph`, `sketchy`, `versa` | Generated |
+| Bootswatch | `cyborg` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),
@@ -264,8 +264,8 @@ their original colors and stay below the threshold:
 - Morph and Brite retain some low-contrast Bootstrap states in both color
   modes. In light mode, Morph's body text reads at 2.63:1 and Brite's
   primary button focus ring reads at 1.23:1. Some of Morph's theme components
-  also fall below the thresholds, including callouts, article navigation
-  and pagination.
+  also fall below the thresholds, including article navigation and
+  pagination.
 
 The [contrast register](https://github.com/dieghernan/chulapa2/blob/main/test/browser/third-party-contrast.json)
 lists the measured exceptions by skin, color mode and interaction state.

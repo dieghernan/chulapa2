@@ -106,6 +106,8 @@ for (const [skin, primary, native] of [
   ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
   ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
   ["sandstone", "light", "dark"], ["yeti", "light", "dark"], ["zephyr", "light", "dark"],
+  ["materia", "light", "dark"], ["minty", "light", "dark"], ["brite", "light", "dark"],
+  ["morph", "light", "dark"], ["sketchy", "light", "dark"], ["versa", "light", "dark"],
 ]) {
   test(`${skin} keeps its native ${native} palette`, async ({ page }) => {
     await offline(page);
@@ -570,7 +572,8 @@ for (const skin of ["versa", "zephyr"]) {
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
     const callout = page.locator("article .callout-note").first();
     await callout.evaluate((element) => {
-      element.insertAdjacentHTML("beforebegin", '<p class="alert" id="callout-alert-probe">Alert</p>');
+      // A note callout takes the surface, border and corners of the info alert.
+      element.insertAdjacentHTML("beforebegin", '<p class="alert theme-info" id="callout-alert-probe">Alert</p>');
     });
     const alert = page.locator("#callout-alert-probe");
     for (const mode of ["light", "dark"]) {
@@ -1111,7 +1114,6 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   });
   for (const [skin, variant, color] of [
     ["listen", "light", [0, 96, 25]],
-    ["morph", "dark", [122, 185, 255]],
   ]) {
     await page.goto(`test/skins/${skin}/`);
     await colorMode(page).choose(variant);

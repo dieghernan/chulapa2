@@ -154,11 +154,45 @@
   --bs-btn-active-color: var(--bs-fg-body);
 }
 
-& .chulapa-navbar .nav-link:focus-visible {
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
   outline-color: var(--chulapa-skin-nav-active);
 }
 
-/* Callouts take the backdrop of the alerts. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* White reads poorly on the primary, so the template's primary labels take black. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination, .chulapa-indexcard .badge, [data-chulapa-terms] .badge,
+  .badge.p-category) {
+  --bs-secondary-contrast: var(--bs-black);
+  --bs-primary-contrast: var(--bs-black);
+}
+
+& :is(.chulapa-pagination .page-link, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-post-nav .btn-link,
+  :is(#chulapa-toc, #markdown-toc, #sidetoc) .nav-link):focus-visible {
+  outline-color: light-dark(var(--bs-gray-800), var(--bs-fg-body));
+}
+
+/* The article Project links take the emphasized primary on Morph's pale
+   buttons, and a focus ring in the text color. */
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-color: var(--bs-primary-fg-emphasis);
+
+  &:focus-visible {
+    outline-color: light-dark(var(--bs-gray-800), var(--bs-fg-body));
+  }
+}
+
+/* Callouts take the fill and backdrop of the alerts. */
+{% include skins/filled-callouts.css %}
+
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
   backdrop-filter: blur(3px);
   box-shadow: 8px 8px 40px rgb(0 0 0 / 15%), inset 1px 1px 3px rgb(255 255 255 / 50%), inset -5px -5px 20px rgb(0 0 0 / 5%);
@@ -231,6 +265,23 @@
     --bs-btn-font-weight: var(--bs-font-weight-semibold);
     --bs-btn-border-radius: var(--bs-radius-pill);
   }
+
+  /* Bootswatch's later rules still win over the pill and the weight above. */
+  :where(&) .btn-link {
+    --bs-btn-font-weight: var(--bs-font-weight-normal);
+  }
+
+  :where(&) :is(.btn-xs, .btn-group-xs > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-xs-border-radius);
+  }
+
+  :where(&) :is(.btn-sm, .btn-group-sm > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+
+  :where(&) :is(.btn-lg, .btn-group-lg > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-lg-border-radius);
+  }
   :where(&) .nav:where(:not(.chulapa-navbar *)) {
     --bs-nav-link-color: var(--bs-fg-body);
     --bs-nav-link-hover-color: var(--bs-fg-body);
@@ -282,6 +333,16 @@
     --bs-pagination-disabled-bg: transparent;
   }
 
+  :where(&) .pagination-sm {
+    --bs-pagination-padding-y: var(--bs-btn-input-sm-padding-y);
+    --bs-pagination-padding-x: var(--bs-btn-input-sm-padding-x);
+  }
+
+  :where(&) .pagination-lg {
+    --bs-pagination-padding-y: var(--bs-btn-input-lg-padding-y);
+    --bs-pagination-padding-x: var(--bs-btn-input-lg-padding-x);
+  }
+
   :where(&) .card {
     --bs-card-spacer-y: 1.5rem;
     --bs-card-spacer-x: 1.5rem;
@@ -316,7 +377,7 @@
     --bs-badge-padding-x: 1.25em;
   }
 
-  :where(&) .progress {
+  :where(&) :is(.progress, .progress-stacked) {
     --bs-progress-height: 1.5rem;
     --bs-progress-border-radius: var(--bs-radius-pill);
     --bs-progress-bg: transparent;
