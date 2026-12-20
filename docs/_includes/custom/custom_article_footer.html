@@ -1,13 +1,13 @@
 {%- comment -%}
-  The site's custom_article_footer hook. Blog posts end with the Disfora
-  newsletter sign-up form. The Disfora comments on posts already load
-  disfora.js, so the script is only added when they are off.
+  The site's custom_article_footer hook. Every page with comments ends with
+  the Disfora newsletter sign-up form. The Disfora comments already load
+  disfora.js, so the script is only added with another comments provider.
 {%- endcomment -%}
-{%- if page.collection == 'posts' %}
+{%- if page.show_comments %}
 <aside class="newsletter-signup mt-5" aria-label="Get new posts by email">
   <div data-disfora-newsletter="d7c33d0a-f616-4449-b80c-78b11096bbad"></div>
 </aside>
-{%- unless site.comments.provider == 'disfora' and page.show_comments %}
+{%- unless site.comments.provider == 'disfora' %}
 <script src="https://disfora.com/public/disfora.js" async></script>
 {%- endunless %}
 {%- endif %}
