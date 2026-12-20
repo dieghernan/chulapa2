@@ -29,7 +29,7 @@ execFileSync("bundle", ["exec", "ruby", "scripts/build-skin-fixtures.rb"], {
   cwd: root,
   stdio: "inherit",
   shell: process.platform === "win32",
-  env: { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site },
+  env: { ...process.env, CHULAPA2_TEST_URL: url, CHULAPA2_TEST_SITE: site, CHULAPA2_SKIN_CATALOG_IMAGES: "1" },
 });
 
 // A static server for the built previews, which use absolute URLs.

@@ -174,8 +174,9 @@ For `dark-bg`, set `bg-body: "#000"`, `fg-body: "#fff"` and
 Brite, Cerulean, Cosmo, Cyborg, Darkly, Flatly, Journal, Litera, Lumen, Lux,
 Materia, Minty, Morph, Pulse, Quartz, Sandstone, Simplex, Sketchy, Slate, Solar,
 Spacelab, Superhero, United,
-Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at pinned
-revisions. Each skin restates the
+Vapor, Versa, Yeti and Zephyr follow Bootswatch 6.0.0-alpha.2 at revision
+[`5f700abb`](https://github.com/thomaspark/bootswatch/commit/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+Each skin restates the
 tokens and component rules that its compiled `bootstrap.css` changes from
 Bootstrap 6, including the stock contrast of its colors and states.
 `skins/bootswatch-hues.css` rebuilds the color scales from each changed 500
@@ -226,6 +227,10 @@ Sketchy keeps its hand-drawn borders and corners and its Neucha and Cabin
 Sketch typography. [Bootswatch's card fix](https://github.com/thomaspark/bootswatch/commit/0af5803032480fdad0ce896f6a0e63bffdfd6f4a)
 derives the inner corners of headers, footers and edge images from the
 card's border width. Card groups keep their square joins.
+[Bootswatch's radius fix](https://github.com/thomaspark/bootswatch/commit/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee)
+gives buttons, badges, chips, avatars, accordions, ranges, password
+strength meters, one-time code slots and stepper marks their own
+hand-drawn corners, and keeps Bootstrap's radius scale for the rest.
 The template's own compositions draw the same corners:
 code blocks take its framed `pre` shape, with no frame on the two inner
 `pre` elements of numbered blocks; panels, article and gallery images,
@@ -375,21 +380,27 @@ color modes at mobile and desktop widths:
 
 #### Review batches
 
-This review covers the Bootswatch skins already present before PR #259.
-For each batch, compare the pinned source and the rendered skin, run the
-[component checks](#component-checks) at 390 and 1280 px in both color modes,
-and record any stock contrast exceptions with the component, state and
-measured ratio. Report the findings at the end of the batch and wait for
-maintainer direction before applying fixes or starting another batch.
+This review covers every Bootswatch skin at revision `5f700abb`, with each
+skin's native light and dark palettes. For each batch, compare the pinned
+source and the rendered skin, run the [component checks](#component-checks)
+at 390 and 1280 px in both color modes, and record any stock contrast
+exceptions with the component, state and measured ratio. Report the
+findings at the end of the batch and wait for maintainer direction before
+applying fixes or starting another batch. An earlier pass reviewed
+Cerulean, Cyborg, Flatly and Darkly, then Journal, Litera, Lux, Pulse and
+United, then Quartz, Slate, Solar and Vapor; its findings follow the table.
 
 | Batch | Skins | Status |
 | --- | --- | --- |
-| 1 | Cerulean, Cyborg, Flatly, Darkly | Reviewed. Applied the approved menu, Project and callout adjustments where needed. Passed 62 focused browser tests. |
-| 2 | Journal, Litera, Lux, Pulse, United | Reviewed. Switched all five to their native dark palettes and recorded stock dark contrast exceptions. Verified Lux's square corners against Bootswatch and corrected dark Project and tag cloud link states. Corrected light-mode menus and drawer headings in Journal, Litera, Pulse and United, and Project link states in Journal, Litera and United. |
-| 3 | Quartz, Slate, Solar, Vapor | Reviewed. Corrected dark menu and drawer contrast, article Project links and callout details, then activated each skin's native light palette. Verified the selected navigation submenu, color-mode menu, mobile drawer, Project links, callouts and component contrast in both modes at 390 and 1280 px. Native-light Project links use a black focus outline where the stock outline fell below 3:1. The Bootswatch component styles still match the pinned source. |
-| 4 | Materia, Minty, Sketchy, Yeti | Pending. Compare both modes and check that each skin's component styling carries through to Chulapa2's compositions. |
+| 0 | All | Done. Updated every pin to `5f700abb`, which changes Morph's border width and control height and Sketchy's component corners. The skin fixtures add the search dialog and a navigation submenu to every skin. |
+| 1 | Cerulean, Cosmo, Flatly, Darkly, Lumen | Pending. |
+| 2 | Journal, Litera, Lux, Pulse, United | Pending. |
+| 3 | Simplex, Spacelab, Sandstone, Yeti, Zephyr | Pending. |
+| 4 | Materia, Minty, Brite, Morph, Sketchy, Versa | Pending. |
+| 5 | Cyborg, Slate, Solar, Superhero | Pending. |
+| 6 | Quartz, Vapor | Pending. |
 
-Batch 3 found dark drawer headings at 2.10:1 in Quartz, 1.98:1 in Solar,
+The earlier Quartz, Slate, Solar and Vapor pass found dark drawer headings at 2.10:1 in Quartz, 1.98:1 in Solar,
 3.12:1 in Vapor and just under 4.5:1 in Slate. Dark menu labels fell below
 4.5:1 in Quartz, Solar and Vapor. The article Project links had low text
 contrast in Quartz and Solar and weak outlines or focus rings in all four

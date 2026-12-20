@@ -473,7 +473,7 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-gray-900": "#212529", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
   ["sandstone", "light", { "--bs-blue-500": "#325d88", "--bs-success-bg": "#46b925", "--bs-gray-800": "#3e3f3a" }, "rgb(50, 93, 136)", "500", "500"],
-  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "55px 225px 15px 25px / 25px 25px 35px 355px" }, "rgb(51, 51, 51)", "500", "500"],
+  ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "25px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
   ["versa", "light", { "--bs-gray-900": "#161616", "--bs-body-font-size": ".9375rem", "--bs-success-bg": "#07ac45" }, "rgb(22, 22, 22)", "500", "500"],
   ["zephyr", "light", { "--bs-blue-500": "#3459e6", "--bs-gray-975": "#0d1013", "--bs-success-bg": "#2aa878" }, "rgb(52, 89, 230)", "600", "600"],
@@ -490,6 +490,14 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
     await expect(page.locator("h1").first()).toHaveCSS("font-weight", heading);
   });
 }
+
+test("sketchy draws hand-drawn corners on its components", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sketchy/", { waitUntil: "domcontentloaded" });
+  // Bootswatch gives buttons the input outline instead of the radius scale.
+  await expect(page.locator('[data-contrast="solid-primary"]')).toHaveCSS("border-top-left-radius", "255px 25px");
+  await expect(page.locator(".badge").first()).toHaveCSS("border-top-left-radius", "255px 25px");
+});
 
 test("sandstone keeps the Bootswatch body color and control typography", async ({ page }) => {
   await offline(page);

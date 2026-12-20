@@ -1,6 +1,6 @@
 /*!
- * Bootswatch Morph 6.0.0-alpha.2 (c51bfd7cea2e98affb571574fe9c68ee07d64d18).
- * Source: https://github.com/thomaspark/bootswatch/tree/c51bfd7cea2e98affb571574fe9c68ee07d64d18/dist/morph
+ * Bootswatch Morph 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/morph
 {% include skins/bootswatch-license.txt %}
 */
 
@@ -204,13 +204,14 @@
 --bs-link-color: light-dark(#626e93, var(--bs-white));
 
 /* Shapes come from shadows, not borders */
---bs-border-width: 0;
+--bs-border-width: 0px;
 --bs-border-color: light-dark(rgb(74 103 146 / 10%), rgb(255 255 255 / 10%));
 
 /* Buttons and inputs */
 --bs-btn-input-bg: light-dark(var(--bs-gray-100), color-mix(in srgb, var(--bs-black) 10%, var(--bs-gray-900)));
 --bs-btn-input-padding-y: 1rem;
 --bs-btn-input-padding-x: 1.5rem;
+--bs-btn-input-min-height: calc(var(--bs-btn-input-line-height) * var(--bs-btn-input-font-size) + 2 * (var(--bs-btn-input-padding-y) + var(--bs-border-width)));
 --bs-btn-input-lg-padding-y: 1.5rem;
 --bs-btn-input-lg-padding-x: 2.25rem;
 

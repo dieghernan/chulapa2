@@ -1,6 +1,6 @@
 /*!
- * Bootswatch Sketchy 6.0.0-alpha.2 (0af5803032480fdad0ce896f6a0e63bffdfd6f4a).
- * Source: https://github.com/thomaspark/bootswatch/tree/0af5803032480fdad0ce896f6a0e63bffdfd6f4a/dist/sketchy
+ * Bootswatch Sketchy 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/sketchy
 {% include skins/bootswatch-license.txt %}
 */
 
@@ -48,7 +48,6 @@
 --bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
 --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
 --bs-secondary-contrast: var(--bs-white);
-/* FIX: Try adding radius, should land the upstream skin
 --bs-radius-1: 6.25px;
 --bs-radius-2: 9.375px;
 --bs-radius-3: 12.5px;
@@ -58,19 +57,6 @@
 --bs-radius-7: 37.5px;
 --bs-radius-8: 43.75px;
 --bs-radius-9: 50px;
-*/
---bs-rounded-size: var(--bs-btn-input-sm-border-radius);
---bs-radius-1: var(--bs-btn-input-sm-border-radius);
---bs-radius-2: var(--bs-btn-input-sm-border-radius);
---bs-radius-3: var(--bs-btn-input-sm-border-radius);
---bs-radius-4: var(--bs-btn-input-sm-border-radius);
---bs-radius-5: var(--bs-btn-input-lg-border-radius);
---bs-radius-6: var(--bs-btn-input-lg-border-radius);
---bs-radius-7: var(--bs-btn-input-lg-border-radius);
---bs-radius-8: var(--bs-btn-input-lg-border-radius);
---bs-radius-9: var(--bs-btn-input-lg-border-radius);
---bs-radius-pill: var(--bs-btn-input-sm-border-radius);
-/* ENDFIX */
 
 --bs-heading-font-family: 'Cabin Sketch', cursive;
 
@@ -197,6 +183,14 @@
   :where(&) .form-control-plaintext {
     --bs-control-disabled-border-color: var(--bs-gray-600);
   }
+  :where(&) .form-range {
+    --bs-range-track-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
+    --bs-range-thumb-border-radius: 35% 20% 30% 25% / 25% 35% 20% 30%;
+  }
+  :where(&) .strength,
+  :where(&) .strength-bar {
+    --bs-strength-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
+  }
 }
 
 @layer components {
@@ -207,6 +201,21 @@
   :where(&) .badge {
     --bs-badge-border-radius: var(--bs-btn-input-sm-border-radius);
   }
+  :where(&) .otp {
+    --bs-otp-slot-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) :is(.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --bs-btn-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) .accordion {
+    --bs-accordion-border-radius: var(--bs-accordion-radius, 5px);
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+  }
+  :where(&) .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
   :where(&) .breadcrumb {
     --bs-breadcrumb-divider-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
@@ -216,6 +225,15 @@
     --bs-card-border-radius: 5px / 25px 25px 25px 5px;
     --bs-card-inner-border-radius: calc(5px - var(--bs-card-border-width));
     --bs-card-inner-curve: var(--bs-card-inner-border-radius) calc(25px - var(--bs-card-border-width));
+  }
+  :where(&) .accordion-sm {
+    --bs-accordion-border-radius: 3px;
+  }
+  :where(&) .combobox-control {
+    --bs-control-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) .combobox-control > .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .card-header:first-child,
   :where(&) .card-img-top,
@@ -540,6 +558,16 @@
     border: 2px solid var(--bs-border-color);
     border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
   }
+  :where(&) .otp-connected .otp-slot:first-child,
+  :where(&) .otp-connected .otp-separator + .otp-slot {
+    border-start-start-radius: 255px 25px;
+    border-end-start-radius: 25px 255px;
+  }
+  :where(&) .otp-connected .otp-slot:last-child,
+  :where(&) .otp-connected .otp-slot:has(+ .otp-separator) {
+    border-start-end-radius: 25px 225px;
+    border-end-end-radius: 225px 25px;
+  }
   :where(&) textarea.form-control,
   :where(&) select.form-control {
     border-radius: 55px 225px 15px 25px/25px 25px 35px 355px;
@@ -550,6 +578,9 @@
   }
   :where(&) .radio {
     border-color: var(--bs-border-color);
+  }
+  :where(&) .radio,
+  :where(&) .stepper-item::before {
     border-radius: 50% 45% 40% 50%/40% 50% 50% 45%;
   }
   :where(&) .switch {
@@ -588,6 +619,9 @@
   }
   :where(&) .pagination .page-link {
     border-radius: 425px 255px 25px 25px/25px 25px 5px;
+  }
+  :where(&) :is(.badge, .chip).rounded-pill {
+    --bs-radius-pill: 7rem 8rem 8rem 8rem / 4rem 5rem 6rem 6rem;
   }
   :where(&) .alert {
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
@@ -631,12 +665,5 @@
   }
   :where(&) .table {
     font-variant-numeric: tabular-nums;
-  }
-  /* REVIEW: Additional items */
-  :where(&) .stepper-item::before {
-    border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
-  }
-  :where(&) .avatar{
-  --bs-avatar-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
   }
 }
