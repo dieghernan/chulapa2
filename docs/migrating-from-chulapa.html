@@ -849,9 +849,12 @@ shape need to flatten <code class="language-plaintext highlighter-rouge">@graph<
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
-matter is the exception: <span class="chulapa">chulapa2</span> identifies it on the post’s URL, while
-<span class="chulapa">chulapa</span> used the author’s own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
-adds <code class="language-plaintext highlighter-rouge">author</code> to pages other than posts. Series chapters now also point to
+matter is identified on their own <code class="language-plaintext highlighter-rouge">url</code>, as in <span class="chulapa">chulapa</span>, so a guest keeps
+one identifier across posts. Without a <code class="language-plaintext highlighter-rouge">url</code>, <span class="chulapa">chulapa2</span> uses the post’s
+URL, while <span class="chulapa">chulapa</span> took the author’s first profile link. <span class="chulapa">chulapa2</span> no longer
+adds <code class="language-plaintext highlighter-rouge">author</code> to pages other than posts, and writes a <code class="language-plaintext highlighter-rouge">Person</code> entity only
+where the graph references it. Pages whose <code class="language-plaintext highlighter-rouge">robots</code> contains <code class="language-plaintext highlighter-rouge">noindex</code> or
+<code class="language-plaintext highlighter-rouge">none</code> carry no JSON-LD. Series chapters now also point to
 their series with <code class="language-plaintext highlighter-rouge">isPartOf</code>. A copy of the <span class="chulapa">chulapa</span> documentation’s
 <code class="language-plaintext highlighter-rouge">custom/series-jsonld.html</code> hook relied on variables that
 <code class="language-plaintext highlighter-rouge">snippets/series-data.html</code> no longer sets, such as <code class="language-plaintext highlighter-rouge">series_entity_id</code>, and
@@ -861,7 +864,15 @@ use <code class="language-plaintext highlighter-rouge">'/' | absolute_url | uri_
 
 <p>The article header keeps its Microformats2 classes, such as <code class="language-plaintext highlighter-rouge">p-name</code>,
 <code class="language-plaintext highlighter-rouge">p-summary</code> and <code class="language-plaintext highlighter-rouge">dt-published</code>, but the breadcrumb drops its Schema.org
-microdata. The <code class="language-plaintext highlighter-rouge">BreadcrumbList</code> in the JSON-LD graph replaces it.</p>
+microdata. The <code class="language-plaintext highlighter-rouge">BreadcrumbList</code> in the JSON-LD graph replaces it. The
+author’s <code class="language-plaintext highlighter-rouge">h-card</code> gives its photo as <code class="language-plaintext highlighter-rouge">&lt;data class="u-photo" value="..."&gt;</code>
+instead of an <code class="language-plaintext highlighter-rouge">&lt;img&gt;</code>, so a Microformats2 parser returns the photo as a URL
+string rather than an object with <code class="language-plaintext highlighter-rouge">value</code> and <code class="language-plaintext highlighter-rouge">alt</code>.</p>
+
+<p>The theme’s markup changes on every page, including around the article
+text. Tools that detect changes from the generated HTML, such as update
+notifications, caches or content checksums, treat every page as changed
+once, on the first deployment after the migration.</p>
 
 <p>Video includes mark each player as a <code class="language-plaintext highlighter-rouge">VideoObject</code>. Supply the video’s
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -1248,6 +1259,16 @@ the title bar, links in the title color, and Bootstrap Icons instead of Font
 Awesome. Screen readers announce the title, so <code class="language-plaintext highlighter-rouge">role</code> and <code class="language-plaintext highlighter-rouge">aria-label</code> become
 optional.</p>
 
+<h3 id="liquid-tags-in-markdown" aria-label="Liquid tags in Markdown">Liquid tags in Markdown<a href="#liquid-tags-in-markdown" class="chulapa-heading-anchor" title="Permalink to Liquid tags in Markdown"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Liquid tags in Markdown</span></a></h3>
+
+<p><span class="chulapa">chulapa2</span>’s includes trim the whitespace around their HTML. In a
+Markdown page, a tag with whitespace control, such as
+<code class="language-plaintext highlighter-rouge">{%- assign posts = site.posts %}</code>, can now remove the blank line that
+Kramdown needs between two blocks. The next block then joins the previous
+paragraph, and an attribute list such as <code class="language-plaintext highlighter-rouge">{: .mb-5 }</code> shows as text. Keep a
+blank line before each block, and drop the <code class="language-plaintext highlighter-rouge">-</code> from tags that sit between
+blocks.</p>
+
 <h2 id="update-custom-css" aria-label="Update custom CSS">Update custom CSS<a href="#update-custom-css" class="chulapa-heading-anchor" title="Permalink to Update custom CSS"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Update custom CSS</span></a></h2>
 
 <p><span class="chulapa">chulapa2</span> names its own classes <code class="language-plaintext highlighter-rouge">.chulapa-&lt;name&gt;</code>. These <span class="chulapa">chulapa</span> classes
@@ -1301,6 +1322,8 @@ are renamed:</p>
 </table></div>
 
 <p>Page subtitles use <code class="language-plaintext highlighter-rouge">.chulapa-subtitle</code>, as in <span class="chulapa">chulapa</span>, without <code class="language-plaintext highlighter-rouge">.lead</code>.
+Index card subtitles use the body font at medium weight instead of an <code class="language-plaintext highlighter-rouge">h6</code>
+heading.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through <code class="language-plaintext highlighter-rouge">vars</code> or the custom properties in the
 <a href="theming">theming reference</a>.</p>
@@ -1337,6 +1360,12 @@ theme’s selector to restore it:</p>
   <span class="nl">display</span><span class="p">:</span> <span class="nb">inline-block</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div></div>
+
+<p>Bootstrap 4’s CSS variables, such as <code class="language-plaintext highlighter-rouge">--light</code>, <code class="language-plaintext highlighter-rouge">--dark</code> and <code class="language-plaintext highlighter-rouge">--primary</code>,
+no longer exist. A rule with a fallback, such as
+<code class="language-plaintext highlighter-rouge">border-color: var(--light, #fff)</code>, silently uses the fallback in both color
+modes. Use the Bootstrap 6 tokens instead, such as <code class="language-plaintext highlighter-rouge">--bs-bg-body</code> for the
+page background and <code class="language-plaintext highlighter-rouge">--bs-primary-base</code> for the primary color.</p>
 
 <p><span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at <span class="chulapa">chulapa</span>’s
 <code class="language-plaintext highlighter-rouge">assets/css/main.css</code> path, including the code highlighting that <span class="chulapa">chulapa</span>
@@ -1402,7 +1431,7 @@ classes, or use Bootstrap Icons.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#legacy-vars-names" class="nav-link">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a></li><li class="nav-item d-block"><a href="#skins" class="nav-link">Skins</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#responsive-iframes" class="nav-link">Responsive iframes</a></li><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#breaking-changes-at-a-glance" class="nav-link">Breaking changes at a glance</a></li><li class="nav-item d-block"><a href="#renamed-yaml-keys" class="nav-link">Renamed YAML keys</a></li><li class="nav-item d-block"><a href="#what-keeps-working" class="nav-link">What keeps working</a></li><li class="nav-item d-block"><a href="#legacy-vars-names" class="nav-link">Legacy <code class="language-plaintext highlighter-rouge">vars</code> names</a></li><li class="nav-item d-block"><a href="#skins" class="nav-link">Skins</a></li><li class="nav-item d-block"><a href="#web-fonts" class="nav-link">Web fonts</a></li><li class="nav-item d-block"><a href="#mathjax" class="nav-link">MathJax</a></li><li class="nav-item d-block"><a href="#search-provider-migration" class="nav-link">Search provider migration</a></li><li class="nav-item d-block"><a href="#search-and-sharing-metadata" class="nav-link">Search and sharing metadata</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#structured-data" class="nav-link">Structured data</a></li></ul></li><li class="nav-item d-block"><a href="#comments" class="nav-link">Comments</a></li><li class="nav-item d-block"><a href="#analytics" class="nav-link">Analytics</a></li><li class="nav-item d-block"><a href="#switch-the-theme" class="nav-link">Switch the theme</a></li><li class="nav-item d-block"><a href="#build-with-github-actions" class="nav-link">Build with GitHub Actions</a></li><li class="nav-item d-block"><a href="#retired-features" class="nav-link">Retired features</a></li><li class="nav-item d-block"><a href="#update-layout-overrides-and-includes" class="nav-link">Update layout overrides and includes</a></li><li class="nav-item d-block"><a href="#update-custom-html" class="nav-link">Update custom HTML</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#responsive-iframes" class="nav-link">Responsive iframes</a></li><li class="nav-item d-block"><a href="#blog-index-and-404-pages" class="nav-link">Blog index and 404 pages</a></li><li class="nav-item d-block"><a href="#alerts-and-callouts-in-markdown" class="nav-link">Alerts and callouts in Markdown</a></li><li class="nav-item d-block"><a href="#liquid-tags-in-markdown" class="nav-link">Liquid tags in Markdown</a></li></ul></li><li class="nav-item d-block"><a href="#update-custom-css" class="nav-link">Update custom CSS</a></li><li class="nav-item d-block"><a href="#font-awesome" class="nav-link">Font Awesome</a></li><li class="nav-item d-block"><a href="#not-available-yet" class="nav-link">Not available yet</a></li></ul>
                 </nav>
               </div>
             </dialog>

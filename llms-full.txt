@@ -1867,9 +1867,12 @@ The graph keeps chulapa's identifiers, so search engines can match entities
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
-matter is the exception: chulapa2 identifies it on the post's URL, while
-chulapa used the author's own URL or first profile link. chulapa2 no longer
-adds `author` to pages other than posts. Series chapters now also point to
+matter is identified on their own `url`, as in chulapa, so a guest keeps
+one identifier across posts. Without a `url`, chulapa2 uses the post's
+URL, while chulapa took the author's first profile link. chulapa2 no longer
+adds `author` to pages other than posts, and writes a `Person` entity only
+where the graph references it. Pages whose `robots` contains `noindex` or
+`none` carry no JSON-LD. Series chapters now also point to
 their series with `isPartOf`. A copy of the chulapa documentation's
 `custom/series-jsonld.html` hook relied on variables that
 `snippets/series-data.html` no longer sets, such as `series_entity_id`, and
@@ -1879,7 +1882,15 @@ use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_ancho
 
 The article header keeps its Microformats2 classes, such as `p-name`,
 `p-summary` and `dt-published`, but the breadcrumb drops its Schema.org
-microdata. The `BreadcrumbList` in the JSON-LD graph replaces it.
+microdata. The `BreadcrumbList` in the JSON-LD graph replaces it. The
+author's `h-card` gives its photo as `<data class="u-photo" value="...">`
+instead of an `<img>`, so a Microformats2 parser returns the photo as a URL
+string rather than an object with `value` and `alt`.
+
+The theme's markup changes on every page, including around the article
+text. Tools that detect changes from the generated HTML, such as update
+notifications, caches or content checksums, treat every page as changed
+once, on the first deployment after the migration.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -2113,6 +2124,16 @@ the title bar, links in the title color, and Bootstrap Icons instead of Font
 Awesome. Screen readers announce the title, so `role` and `aria-label` become
 optional.
 
+### Liquid tags in Markdown
+
+chulapa2's includes trim the whitespace around their HTML. In a
+Markdown page, a tag with whitespace control, such as
+`{%- assign posts = site.posts %}`, can now remove the blank line that
+Kramdown needs between two blocks. The next block then joins the previous
+paragraph, and an attribute list such as `{: .mb-5 }` shows as text. Keep a
+blank line before each block, and drop the `-` from tags that sit between
+blocks.
+
 ## Update custom CSS
 
 chulapa2 names its own classes `.chulapa-<name>`. These chulapa classes
@@ -2131,6 +2152,8 @@ are renamed:
 | `.splash-chulapa-image` | `.chulapa-splash.chulapa-hero-photo` |
 
 Page subtitles use `.chulapa-subtitle`, as in chulapa, without `.lead`.
+Index card subtitles use the body font at medium weight instead of an `h6`
+heading.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming).
@@ -2169,6 +2192,12 @@ theme's selector to restore it:
   display: inline-block;
 }
 ```
+
+Bootstrap 4's CSS variables, such as `--light`, `--dark` and `--primary`,
+no longer exist. A rule with a fallback, such as
+`border-color: var(--light, #fff)`, silently uses the fallback in both color
+modes. Use the Bootstrap 6 tokens instead, such as `--bs-bg-body` for the
+page background and `--bs-primary-base` for the primary color.
 
 chulapa2 publishes its styles in one stylesheet at chulapa's
 `assets/css/main.css` path, including the code highlighting that chulapa
