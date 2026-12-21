@@ -1,9 +1,8 @@
 /*!
- * Bootswatch Cerulean 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/cerulean
+ * Bootswatch Cerulean 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/cerulean
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#033c73,indigo:#4a5ce6,purple:#6f42c1,pink:#e83e8c,red:#c71c22,orange:#fd7e14,yellow:#dd5600,green:#44b125,teal:#20c997,cyan:#2fa4e7' %}
 --bs-gray-025: #fafcfe;
@@ -52,6 +51,7 @@ color-scheme: light;
 --bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-100));
 --bs-heading-color: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.02em;
 --bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
 --bs-shadow-color: light-dark(var(--bs-blue-500), var(--bs-black));
 --bs-btn-input-font-weight: var(--bs-font-weight-medium);
@@ -64,7 +64,22 @@ color-scheme: light;
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus and the drawer title take black ink on the primary navbar. */
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--bs-white);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-primary-contrast: var(--bs-black);
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+{% include skins/subtle-callouts.css %}
 
 {% unless include.variant_scheme %}
 /* The template's navbar takes the gradient of Bootswatch's primary navbar. */
@@ -183,7 +198,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h1,
   :where(&) :is(.bg-primary, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-danger, .bg-inverse, .list-group-item.active) h2,

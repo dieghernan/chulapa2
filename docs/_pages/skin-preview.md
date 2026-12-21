@@ -20,6 +20,13 @@ series:
     order: 2
   - id: appearance-previews
     order: 1
+project_links:
+  - label: "<span class='chulapa'>chulapa2</span> on GitHub"
+    url: "https://github.com/dieghernan/chulapa2"
+    icon: bi bi-github
+  - label: Skin variables
+    url: /variables
+    icon: bi bi-sliders2-vertical
 ---
 
 {% include snippets/series-chapters.html series_id="appearance-previews" %}

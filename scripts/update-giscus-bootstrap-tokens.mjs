@@ -30,8 +30,8 @@ const required = [
   "cyan-500", "green-500", "red-500", "yellow-500",
   "bg-body", "bg-1", "bg-2", "fg-body", "fg-2",
   "border-color", "border-subtle", "link-color", "link-hover-color",
-  "primary-fg", "primary-bg", "primary-bg-subtle", "primary-border",
-  "primary-contrast",
+  "primary-fg", "primary-fg-emphasis", "primary-bg", "primary-bg-subtle",
+  "primary-border", "primary-contrast", "accent-base", "accent-fg-emphasis",
 ];
 const selected = new Set(required.map((name) => `--bs-${name}`));
 const declarations = [];

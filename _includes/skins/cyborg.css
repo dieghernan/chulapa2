@@ -1,9 +1,8 @@
 /*!
- * Bootswatch Cyborg 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/cyborg
+ * Bootswatch Cyborg 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/cyborg
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
 
 {% include skins/bootswatch-hues.css hues='blue:#2a9fd6,indigo:#6610f2,purple:#6f42c1,pink:#e83e8c,red:#cc0000,orange:#fd7e14,yellow:#ff8800,green:#3abd00,teal:#20c997,cyan:#9933cc,gray:#888' %}
 --bs-gray-100: #f8f9fa;
@@ -62,6 +61,7 @@ color-scheme: dark;
 --bs-body-font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 --bs-heading-color: light-dark(var(--bs-fg-1), var(--bs-white));
 --bs-heading-font-weight: var(--bs-font-weight-medium);
+--chulapa-heading-letter-spacing: -0.02em;
 --bs-btn-input-bg: light-dark(var(--bs-white), color-mix(in oklch, #060606, var(--bs-gray-800)));
 --bs-btn-input-padding-x: 1rem;
 --bs-btn-input-font-weight: var(--bs-font-weight-medium);
@@ -74,7 +74,43 @@ color-scheme: dark;
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+
+/* Below md, where the menu opens as a drawer, its links take black ink.
+   The expanded navbar keeps Bootswatch's 55% white links. */
+@media (width < 768px) {
+  & .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in black. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--bs-black);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+}
+
+/* White reads poorly on the primary, so the template's primary labels take black. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+{% include skins/filled-callouts.css %}
 
 {% unless include.variant_scheme %}
 /* The template's tables of contents draw their focus ring in the primary
@@ -253,7 +289,7 @@ color-scheme: dark;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

@@ -104,6 +104,8 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | `--chulapa-footer-bg`, `--chulapa-footer-color` | Footer background and text. The footer defaults to the navbar background. |
 | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |
+| `--chulapa-heading-letter-spacing`, `--chulapa-heading-text-transform` | Letter spacing and capitalization of the callout titles. Skins set them to match their headings. |
+| `--chulapa-comments-accent`, `--chulapa-comments-fill` | Links and main buttons of the Giscus and Disfora comments, whose button text takes the page background. They default to the emphasized primary and accent colors. |
 | `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page background and text. Without them, the landing page takes the hero's colors. Set both, so the text keeps its contrast. |
 
 With only a navbar or footer background, the missing text, link and brand
@@ -231,11 +233,12 @@ pair up with `use-dual-mode`:
 | Butterfly | `butterfly`, `butterfly-dark`, `butterfly-dim` | Butterfly Dark from Butterfly, or Butterfly from either dark skin |
 | GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
-| Flatly | `flatly`, `darkly` | The other skin |
-| Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Academic Pages | `academia` | Academic Pages' native dark palette |
+| Bootswatch with native light palettes | `cyborg`, `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
+| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `quartz`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `yeti` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),
@@ -258,12 +261,15 @@ their original colors and stay below the threshold:
   navigation links. These read at 4.09:1 or higher.
 - Bootswatch skins and Universal keep the colors and states of their
   original buttons, badges, alerts, forms and navigation, such as the
-  navbar links in Journal and Litera and white labels on light fills. The
-  template's own footer, hero, tables of contents and other components use
-  readable colors.
+  navbar links in Journal and Litera and white labels on light fills.
+- Morph and Brite retain some low-contrast Bootstrap states in both color
+  modes. In light mode, Morph's body text reads at 2.63:1 and Brite's
+  primary button focus ring reads at 1.23:1. Some of Morph's theme components
+  also fall below the thresholds, including article navigation and
+  pagination.
 
-The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
-describes the contrast checks.
+The [contrast register](https://github.com/dieghernan/chulapa2/blob/main/test/browser/third-party-contrast.json)
+lists the measured exceptions by skin, color mode and interaction state.
 
 [bootstrap-dist]: https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css
 [bootstrap-vars]: https://getbootstrap.com/docs/6.0/getting-started/css-variables/

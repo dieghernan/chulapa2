@@ -20,10 +20,10 @@
     {%- assign navbars = 'primary,dark,light,translucent' | split: ',' -%}
     {%- for variant in navbars %}
     {%- case variant -%}
-      {%- when 'primary' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-primary rounded-5" data-bs-theme="dark"' -%}
-      {%- when 'dark' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="dark"' -%}
-      {%- when 'light' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="light"' -%}
-      {%- else -%}{%- assign navbar_attrs = 'class="navbar navbar-translucent md:navbar-expand border rounded-5"' -%}
+      {%- when 'primary' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-primary" data-bs-theme="dark"' -%}
+      {%- when 'dark' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1" data-bs-theme="dark"' -%}
+      {%- when 'light' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1" data-bs-theme="light"' -%}
+      {%- else -%}{%- assign navbar_attrs = 'class="navbar navbar-translucent md:navbar-expand border"' -%}
     {%- endcase %}
     <nav {{ navbar_attrs }} aria-label="{{ variant | capitalize }} navbar example">
       <div class="container-fluid">
@@ -282,7 +282,7 @@
       <h3 class="h6 fg-2">Code block</h3>
 <pre><code>&lt;button class="btn-solid theme-primary"&gt;Save&lt;/button&gt;</code></pre>
     </div>
-    <article class="prose border rounded-5 p-5" aria-labelledby="bsd-prose-title">
+    <article class="prose border p-5" aria-labelledby="bsd-prose-title">
       <h3 id="bsd-prose-title">Prose wrapper</h3>
       <p>The <code>.prose</code> class styles long-form content without component classes. It suits <a href="#bsd-typography">Markdown output</a> and adds rhythm to lists, quotes and tables.</p>
       <ul>
@@ -1115,7 +1115,7 @@
         </ul>
       </div>
       <div class="col-12 lg:col-4">
-        <ul class="list-group list-group-flush border rounded-5">
+        <ul class="list-group list-group-flush border">
           <li class="list-group-item">Flush item</li>
           <li class="list-group-item">Flush item</li>
           <li class="list-group-item">Flush item</li>
@@ -1277,7 +1277,7 @@
           </button>
         </div>
       </div>
-      <div class="carousel-inner rounded-5">
+      <div class="carousel-inner">
         {%- for photo in photos %}
         <div class="carousel-item{% if forloop.first %} active{% endif %}">
           <img class="d-block w-100" src="https://picsum.photos/seed/{{ photo }}/1200/500" loading="lazy" alt="Sample photo {{ forloop.index }}">

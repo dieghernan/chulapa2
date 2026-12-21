@@ -1,0 +1,251 @@
+/*!
+ * Bootswatch Simplex 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/simplex
+{% include skins/bootswatch-license.txt %}
+*/
+{% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#236ebd,purple:#a338a9,pink:#e83e8c,red:#d9230f,orange:#f28402,yellow:#ffc107,green:#30970b,teal:#20c997,cyan:#029acf,gray:#adb5bd' %}
+
+--bs-gray-025: #fbfbfb;
+--bs-gray-050: #f7f7f7;
+--bs-gray-100: #f2f2f2;
+--bs-gray-200: #e5e5e5;
+--bs-gray-300: #d4d4d4;
+--bs-gray-400: #bbb;
+--bs-gray-500: #a4a4a4;
+--bs-gray-600: #777;
+--bs-gray-700: #444;
+--bs-gray-800: #383838;
+--bs-gray-900: #242424;
+--bs-gray-950: #181818;
+--bs-gray-975: #0f0f0f;
+
+--bs-body-font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+--bs-btn-input-font-weight: var(--bs-font-weight-semibold);
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+--bs-primary-base: var(--bs-red-500);
+--bs-primary-fg: light-dark(var(--bs-red-600), var(--bs-red-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-primary-bg: var(--bs-red-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-red-100), var(--bs-red-900));
+--bs-primary-bg-muted: light-dark(var(--bs-red-200), var(--bs-red-800));
+--bs-primary-border: light-dark(var(--bs-red-300), var(--bs-red-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-base: var(--bs-purple-500);
+--bs-danger-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+--bs-danger-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-danger-bg: var(--bs-purple-500);
+--bs-danger-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-danger-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-danger-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-warning-base: var(--bs-orange-500);
+--bs-warning-fg: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-orange-800), var(--bs-orange-200));
+--bs-warning-bg: var(--bs-orange-500);
+--bs-warning-bg-subtle: light-dark(var(--bs-orange-100), var(--bs-orange-900));
+--bs-warning-bg-muted: light-dark(var(--bs-orange-200), var(--bs-orange-800));
+--bs-warning-border: light-dark(var(--bs-orange-300), var(--bs-orange-600));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-orange-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-600);
+--bs-secondary-bg: var(--bs-white);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-200) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-gray-800);
+--bs-bg-body: light-dark(#fcfcfc, var(--bs-gray-975));
+
+--chulapa-heading-letter-spacing: -.015em;
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: var(--bs-white);
+--chulapa-skin-nav-hover: var(--bs-white);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-footer-blend: 0;
+{% include skins/navbar.css %}
+
+{% include skins/subtle-callouts.css %}
+
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+& .chulapa-navbar .navbar-nav {
+  --bs-nav-link-color: var(--bs-navbar-color);
+  --bs-nav-link-hover-color: var(--bs-navbar-hover-color);
+  --bs-nav-link-active-color: var(--bs-navbar-active-color);
+}
+
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link.active {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+& :is(.chulapa-header .btn-solid, #tags .btn-solid,
+  #chulapa-toc .nav-link, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-citation,
+  .chulapa-spotify + p, .chulapa-post-nav, .chulapa-archive,
+  .chulapa-archive-years, .chulapa-cloud-entry, .chulapa-indexcard,
+  .chulapa-related, #chulapa-toc, #markdown-toc,
+  a.footnote):not(:where(.chulapa-landing *)) {
+  --bs-link-hover-color: light-dark(var(--bs-red-700), var(--bs-red-200));
+}
+
+& :where(.chulapa-figure > figcaption, .footnotes) {
+  --bs-fg-3: var(--bs-fg-2);
+}
+
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
+}
+
+@layer forms {
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+}
+
+@layer components {
+  :where(&) .card {
+    --bs-card-border-color: light-dark(#eee, var(--bs-gray-700));
+  }
+
+  :where(&) .dialog {
+    --bs-dialog-border-color: light-dark(#eee, var(--bs-gray-700));
+    --bs-dialog-header-border-color: light-dark(#eee, var(--bs-gray-700));
+  }
+
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+
+  :where(&) .list-group {
+    --bs-list-group-border-color: light-dark(#eee, var(--bs-gray-700));
+    --bs-list-group-disabled-bg: light-dark(#eee, var(--bs-gray-700));
+  }
+
+  :where(&) .nav {
+    --bs-nav-link-padding-y: 0.625rem;
+    --bs-nav-link-disabled-color: var(--bs-gray-400);
+  }
+
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-border-color: light-dark(#eee, var(--bs-gray-700));
+  }
+
+  :where(&) .pagination {
+    --bs-pagination-border-color: light-dark(#eee, var(--bs-gray-700));
+    --bs-pagination-hover-color: var(--bs-primary-fg-emphasis);
+    --bs-pagination-hover-bg: var(--bs-primary-bg-subtle);
+    --bs-pagination-hover-border-color: light-dark(#eee, var(--bs-gray-700));
+    --bs-pagination-disabled-color: var(--bs-gray-400);
+    --bs-pagination-disabled-border-color: light-dark(#eee, var(--bs-gray-700));
+  }
+
+  :where(&) .popover {
+    --bs-popover-border-color: light-dark(#eee, var(--bs-gray-700));
+  }
+}
+
+@layer custom {
+  :where(&) .navbar {
+    border: 1px solid color-mix(in srgb, var(--bs-black) 13%, var(--bs-bg, var(--bs-bg-body)));
+  }
+
+  :where(&) .btn-solid {
+    border-color: color-mix(in srgb, var(--bs-black) 13%, var(--bs-btn-bg));
+  }
+
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+    border: 1px solid color-mix(in srgb, var(--bs-black) 13%, var(--bs-bg-body));
+  }
+
+  :where(&) .pagination a:hover {
+    text-decoration: none;
+  }
+
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: var(--chulapa-heading-letter-spacing);
+  }
+
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-red-600), var(--bs-red-400));
+  }
+
+  :where(&) .underline-danger {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  }
+
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+  }
+}

@@ -1,0 +1,265 @@
+/*!
+ * Bootswatch Cosmo 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/cosmo
+{% include skins/bootswatch-license.txt %}
+*/
+{% include skins/bootswatch-hues.css hues='blue:#2780e3,indigo:#6610f2,purple:#663588,pink:#e83e8c,red:#ff0039,orange:#f0ad4e,yellow:#ff7518,green:#3fb618,teal:#20c997,cyan:#a146ca,gray:#adb5bd' %}
+
+--bs-gray-025: #f9fbfe;
+--bs-gray-050: #f5f7f9;
+--bs-gray-100: #f0f2f4;
+--bs-gray-200: #e4e8ed;
+--bs-gray-300: #d7dbe0;
+--bs-gray-400: #c0c5c9;
+--bs-gray-500: #a0a5ab;
+--bs-gray-600: #767b80;
+--bs-gray-700: #51565b;
+--bs-gray-800: #35383c;
+--bs-gray-900: #212428;
+--bs-gray-950: #16191c;
+--bs-gray-975: #0d1013;
+
+--bs-body-font-family: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+--bs-link-color: light-dark(var(--bs-blue-600), var(--bs-blue-400));
+--bs-btn-input-font-weight: var(--bs-font-weight-semibold);
+--bs-heading-font-weight: var(--bs-font-weight-semibold);
+
+/* Match Bootswatch's disabled rounding. */
+--bs-btn-input-border-radius: 0;
+--bs-btn-input-xs-border-radius: 0;
+--bs-btn-input-sm-border-radius: 0;
+--bs-btn-input-lg-border-radius: 0;
+--bs-radius-0: 0;
+--bs-radius-1: var(--bs-radius-0);
+--bs-radius-2: var(--bs-radius-0);
+--bs-radius-3: var(--bs-radius-0);
+--bs-radius-4: var(--bs-radius-0);
+--bs-radius-5: var(--bs-radius-0);
+--bs-radius-6: var(--bs-radius-0);
+--bs-radius-7: var(--bs-radius-0);
+--bs-radius-8: var(--bs-radius-0);
+--bs-radius-9: var(--bs-radius-0);
+--bs-radius-pill: 0;
+
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
+--bs-accent-base: var(--bs-purple-500);
+--bs-accent-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+--bs-accent-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+--bs-accent-bg: var(--bs-purple-500);
+--bs-accent-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+--bs-accent-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+--bs-accent-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+--bs-accent-focus-ring: color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-warning-fg: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-yellow-800), var(--bs-yellow-200));
+--bs-warning-bg: #f36b01;
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-yellow-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+--bs-secondary-base: var(--bs-gray-800);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-bg: var(--bs-gray-800);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+--bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-050));
+
+--chulapa-heading-letter-spacing: -.015em;
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: var(--bs-black);
+--chulapa-skin-nav-hover: var(--bs-black);
+--chulapa-skin-nav-active: var(--bs-black);
+--chulapa-footer-blend: 0;
+{% include skins/navbar.css %}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+& .chulapa-navbar .navbar-nav {
+  --bs-nav-link-color: var(--bs-navbar-color);
+  --bs-nav-link-hover-color: var(--bs-navbar-hover-color);
+  --bs-nav-link-active-color: var(--bs-navbar-active-color);
+}
+
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--bs-navbar-color);
+}
+
+& .chulapa-navbar .nav-link.active {
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+& :is(.chulapa-header .btn-solid, #tags .btn-solid,
+  #chulapa-toc .nav-link, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+& .chulapa-pagination {
+  --chulapa-post-nav-hover-color: var(--bs-black);
+}
+
+& :where(.chulapa-figure > figcaption, .footnotes) {
+  --bs-fg-3: var(--bs-fg-2);
+}
+
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
+}
+
+
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border: 0;
+  border-inline-start: .25rem solid var(--chulapa-callout-accent);
+  background-image: none;
+  border-radius: var(--bs-radius-5);
+}
+
+@layer forms {
+  :where(&) .combobox-control {
+    border-radius: 0;
+  }
+
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+    border-radius: 0;
+  }
+
+  :where(&) .form-control-plaintext {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+
+  :where(&) .check {
+    --bs-check-border-radius: 0;
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+}
+
+@layer components {
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 0;
+  }
+
+  :where(&) .nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-border-radius: 0;
+  }
+
+  :where(&) [data-vc-date-btn],
+  :where(&) [data-vc-date-hover=first-and-last] [data-vc-date-btn],
+  :where(&) [data-vc-date-selected=first-and-last] [data-vc-date-btn] {
+    border-radius: 0;
+  }
+
+  :where(&) .alert {
+    --bs-alert-border-width: 0;
+  }
+
+  :where(&) .menu {
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-hover-bg: var(--bs-bg-2);
+  }
+
+  :where(&) .navbar[data-bs-theme=dark] {
+    --bs-navbar-hover-color: var(--bs-white);
+  }
+
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-height: 0.5rem;
+    --bs-progress-font-size: 8px;
+    --bs-progress-box-shadow: none;
+  }
+}
+
+@layer custom {
+  :where(&) body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(&) .progress-bar {
+    line-height: 8px;
+  }
+
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: var(--chulapa-heading-letter-spacing);
+  }
+
+  :where(&) .alert {
+    border-inline-start: 0.25rem solid var(--bs-theme-bg, var(--bs-border-emphasized));
+  }
+
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
+}
+
+@layer utilities {
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  }
+
+  :where(&) .underline-warning {
+    --bs-underline-color: light-dark(var(--bs-yellow-600), var(--bs-yellow-400));
+  }
+
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+}

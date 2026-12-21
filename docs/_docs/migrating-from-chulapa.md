@@ -319,10 +319,12 @@ corner radii, with these changes:
   4.6 build that <span class="chulapa">chulapa</span> bundled: Journal's headings use Newsreader,
   for example, and Flatly's hero takes the navbar color. They keep
   Bootswatch's colors even where text reads below 4.5:1, such as the
-  navbar links in Journal and Litera. The footer, hero, tables of contents
-  and other theme components use readable colors.
+  navbar links in Journal and Litera. Some theme components also have known
+  contrast limitations with [third-party skins](theming#contrast-exceptions).
 - Sketchy keeps its hand-drawn borders and its Neucha and Cabin Sketch
-  typography. Two Bootswatch 6 skins are new: `quartz` and `vapor`.
+  typography. Bootswatch 6 adds `quartz`, `vapor`, `morph`, `brite`,
+  `cosmo`, `lumen`, `sandstone`, `simplex`, `spacelab`, `superhero`,
+  `versa` and `zephyr`.
 - Universal's links and outline button labels take a readable color of the
   same hue.
 - TopHat outline buttons use Bootstrap 6's role foreground and border

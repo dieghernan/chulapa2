@@ -1,9 +1,8 @@
 /*!
- * Bootswatch Darkly 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/darkly
+ * Bootswatch Darkly 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/darkly
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
 
 {% include skins/bootswatch-hues.css hues='blue:#375a7f,indigo:#6610f2,purple:#a34cc5,pink:#e83e8c,red:#f13c2d,orange:#fd7e14,yellow:#f58105,green:#00bc8c,teal:#20c997,cyan:#3498db,gray:#adb5bd' %}
 --bs-gray-100: #f8f9fa;
@@ -53,6 +52,7 @@ color-scheme: dark;
 --bs-fg-3: var(--bs-gray-600);
 --bs-body-font-family: Lato, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: -0.015em;
 --bs-link-color: light-dark(var(--bs-green-700), var(--bs-green-500));
 --bs-link-hover-color: light-dark(var(--bs-green-800), var(--bs-green-400));
 --bs-border-color: light-dark(var(--bs-gray-300), color-mix(in oklch, var(--bs-gray-700), var(--bs-gray-800)));
@@ -65,15 +65,36 @@ color-scheme: dark;
 --bs-control-checked-bg: var(--bs-success-base);
 --bs-focus-ring-color: var(--bs-success-focus-ring);
 
-/* Bootswatch's dark navbar on the primary: 60% white links that turn white
-   on hover and when active. */
+/* Bootswatch's dark navbar on the primary: links that turn white on hover
+   and when active. Its 60% white links read 3.74:1, so they take 75%. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 60%, transparent);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 75%, transparent);
 --chulapa-skin-nav-hover: var(--bs-white);
 --chulapa-skin-nav-active: var(--bs-white);
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
 {% include skins/navbar.css %}
+
+& .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-white);
+}
+
+& .chulapa-navbar {
+  --bs-focus-ring-color: var(--bs-white);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
+{% include skins/filled-callouts.css %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
@@ -215,7 +236,7 @@ color-scheme: dark;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) .h1 {

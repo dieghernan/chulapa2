@@ -1,9 +1,8 @@
 /*!
- * Bootswatch Minty 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/minty
+ * Bootswatch Minty 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/minty
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#007bff,indigo:#6610f2,purple:#a78bda,pink:#f3969a,red:#ff7851,orange:#fd7e14,yellow:#ffce67,green:#56cc9d,teal:#78c2ad,cyan:#6cc3d5' %}
 --bs-gray-025: #f9fcfb;
@@ -23,6 +22,7 @@ color-scheme: light;
 --bs-link-color: light-dark(var(--bs-teal-700), var(--bs-teal-400));
 --bs-btn-input-font-weight: var(--bs-font-weight-medium);
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 --bs-primary-base: var(--bs-teal-500);
 --bs-primary-fg: light-dark(var(--bs-teal-500), var(--bs-teal-400));
 --bs-primary-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200));
@@ -83,7 +83,48 @@ color-scheme: light;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-brand-hover: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus and the drawer title take black ink on the primary navbar. */
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+
+{% include skins/subtle-callouts.css %}
+
+/* Below md, where the menu opens as a drawer, its links take black ink.
+   The expanded navbar keeps Bootswatch's white links. */
+@media (width < 768px) {
+  & .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--bs-black);
+}
+
+/* White reads poorly on the primary, so the template's primary labels take black. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination, .badge.p-category) {
+  --bs-primary-contrast: var(--bs-black);
+  --bs-secondary-contrast: var(--bs-black);
+}
+
+/* The Project link keeps a 3:1 boundary on the light page. */
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: light-dark(var(--bs-primary-fg-emphasis), var(--bs-primary-bg));
+  --bs-btn-hover-border-color: light-dark(var(--bs-primary-fg-emphasis), var(--bs-btn-hover-bg));
+  --bs-btn-active-border-color: light-dark(var(--bs-primary-fg-emphasis), var(--bs-btn-active-bg));
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 /* The template's tables of contents draw their focus ring in the text
    color, and the series progress bar fills in a darker mint: Minty's focus
@@ -438,7 +479,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

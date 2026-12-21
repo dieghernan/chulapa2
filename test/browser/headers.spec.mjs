@@ -219,7 +219,7 @@ for (const width of [390, 1280]) {
     expect(new Set(widths).size).toBe(1);
     await expect(projects.first()).toHaveClass(/\bbtn-lg\b/);
     await expect(heading).toHaveCSS("font-weight", "800");
-    await expect(heading).toHaveCSS("font-size", width === 390 ? "51.5px" : "64px");
+    await expect(heading).toHaveCSS("font-size", width === 390 ? "47.2px" : "64px");
     // Large text: 90% of the pixels around the title reach 3:1 on a white photo.
     expect(await readHaloContrast(page, heading)).toBeGreaterThanOrEqual(3);
     expect(await readHaloContrast(page, hero.locator(".chulapa-subtitle"))).toBeGreaterThanOrEqual(3);
@@ -258,7 +258,7 @@ for (const width of [390, 1280]) {
     await expect(splash).toHaveCSS("min-block-size", "900px");
     await expect.poll(() => photo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
     await expect(heading).toHaveCSS("color", "rgb(255, 255, 255)");
-    await expect(heading).toHaveCSS("font-size", width === 390 ? "64.375px" : "80px");
+    await expect(heading).toHaveCSS("font-size", width === 390 ? "51.1px" : "80px");
     await expect(splash.locator(".chulapa-subtitle")).toHaveCSS("font-size", width === 390 ? "32px" : "40px");
     await expect(splash.locator("hr")).toHaveCSS("border-top-color", "rgb(255, 255, 255)");
     await expect(group).toHaveClass(/\bbtn-group-vertical\b/);
@@ -278,7 +278,7 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
   const subtitleMinimums = { hollar: 4 };
   // The title uses each skin's heading weight. Focal keeps its display font.
   for (const [skin, background, foreground, weight, font] of [
-    ["academia", [11, 53, 100], "rgb(255, 255, 255)", "500"],
+    ["academia", [22, 60, 70], "rgb(255, 255, 255)", "700"],
     ["twitter", [29, 155, 240], "rgb(0, 0, 0)", "800"],
     ["hollar", [82, 129, 101], "rgb(253, 251, 247)", "500"],
     ["mickie", [246, 100, 140], "rgb(0, 0, 0)", "500"],
@@ -296,6 +296,7 @@ test("preserves hero skin colors and resolves legacy YAML aliases", async ({ pag
     ["cyborg", [0, 158, 218], "rgb(0, 0, 0)", "500"],
     ["minty", [120, 194, 173], "rgb(0, 0, 0)", "600"],
     ["yeti", [0, 140, 186], "rgb(0, 0, 0)", "600"],
+    ["morph", [55, 141, 252], "rgb(0, 0, 0)", "500"],
     ["sketchy", [51, 51, 51], "rgb(255, 255, 255)", "500"],
     ["quartz", [232, 50, 131], "rgb(0, 0, 0)", "700"],
     ["vapor", [111, 66, 193], "rgb(255, 255, 255)", "500"],

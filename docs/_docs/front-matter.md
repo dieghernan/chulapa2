@@ -58,7 +58,7 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `excerpt` | first paragraph | Summary for blog cards, the subscription page, the feeds and, without a [`description`](seo-and-feeds#page-metadata), the page description. A written excerpt accepts inline Markdown and HTML and shows whole. The first paragraph shows as plain text, cut to 50 words on cards and 32 on the subscription page. |
 | `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
 | `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |
-| `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
+| `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). The `label` accepts inline HTML, such as `<span class='chulapa'>`. |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
 See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-header),

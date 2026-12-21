@@ -1,9 +1,8 @@
 /*!
- * Bootswatch Yeti 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/yeti
+ * Bootswatch Yeti 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/yeti
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
 
 {% include skins/bootswatch-hues.css hues='blue:#008cba,indigo:#5b64e5,purple:#6f42c1,pink:#e83e8c,red:#f04124,orange:#fd7e14,yellow:#e99002,green:#43ac6a,teal:#20c997,cyan:#44c2e5' %}
 --bs-gray-025: #fafbfc;
@@ -55,6 +54,7 @@ color-scheme: light;
 --bs-radius-8: 0.4375rem;
 --bs-radius-9: 0.5rem;
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 
 /* Bootswatch's dark navbar on the primary, with the colors its compiled
    theme gives the dark navbar. */
@@ -65,7 +65,30 @@ color-scheme: light;
 --chulapa-skin-nav-brand: var(--bs-white);
 --chulapa-skin-nav-brand-hover: var(--bs-white);
 --chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+/* The menus and the drawer title take black ink on the primary navbar. */
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+
+{% include skins/subtle-callouts.css %}
+
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--bs-black);
+}
+
+/* White reads 3.85:1 on Yeti's primary, so the template's primary labels
+   take black, and its focus rings the text color. */
+& :where(.chulapa-header .btn-solid, #tags .btn-solid,
+  .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
+  .chulapa-indexcard .badge.theme-primary, [data-chulapa-terms] .badge.theme-primary,
+  .chulapa-pagination) {
+  --bs-primary-contrast: var(--bs-black);
+}
+
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 /* The template's footer takes the navbar's blue, and its text derived from
    it with the blend read 4.26:1. Without the blend, the text reads at full
@@ -410,7 +433,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) h2,

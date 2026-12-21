@@ -4,12 +4,15 @@ root = File.expand_path("..", __dir__)
 catalog = File.join(root, "_includes/skins/catalog.html")
 skins = File.readlines(catalog, chomp: true).map { |line| line.split("|").first }
 preview_catalog = SafeYAML.load_file(File.join(root, "docs/_data/skin_catalog.yml"))
-config_files = %w[test/_config.yml].map { |file| File.join(root, file) }
+# The catalog images capture the navbar without the search button and the
+# submenu that the browser tests open.
+catalog_images = ENV["CHULAPA2_SKIN_CATALOG_IMAGES"] == "1"
+config_files = (catalog_images ? %w[test/_config.yml] : %w[test/_config.yml test/_search.yml]).map { |file| File.join(root, file) }
 url = ENV.fetch("CHULAPA2_TEST_URL", "http://127.0.0.1:4173")
 # The browser fixtures use this base path by default.
 preview_path = ENV.fetch("CHULAPA2_SKIN_BASEURL", "/chulapa2/test/skins")
 destination = ENV.fetch("CHULAPA2_SKIN_DESTINATION", File.join(root, ENV.fetch("CHULAPA2_TEST_SITE", "_site_test"), "test", "skins"))
-fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md test/skins/preview.html]
+fixture_pages = %w[test/auto-themer/skin.html test/headers/hero.md test/headers/hero-photo.md test/article/sink.md test/tags.md test/article/landing.md test/snippets/indexcards.md test/archive.md test/blog/index.html test/series/walk-start.md test/series/walk-middle.md test/series/walk-detour.md test/series/walk-end.md test/series/tapas-first.md test/skins/preview.html test/search.md]
 
 # The previews are development fixtures, so search engines skip them.
 Jekyll::Hooks.register :pages, :post_render do |page|
@@ -21,8 +24,14 @@ end
 Jekyll::Hooks.register :pages, :post_render do |page|
   skin = page.site.config["chulapa-skin"]
   next unless skin.is_a?(Hash) && page.output.include?('id="site-header"')
-  # The catalog image shows the skin alone.
-  next if page.data["skin_preview_image"]
+  # The catalog image shows the skin alone, with Bootstrap selected.
+  if page.data["skin_preview_image"]
+    page.output = page.output.sub(
+      /<a class="nav-link"( href="[^"]+"><span>Bootstrap<\/span><\/a>)/,
+      '<a class="nav-link active fw-bold" aria-current="page"\1'
+    )
+    next
+  end
 
   current = skin["skin"]
   options = skins.map do |name|
@@ -76,6 +85,19 @@ index.write
 Jekyll::StaticFile.reset_cache
 
 skins.each do |skin|
+  navbar_items = [
+    { "title" => "Bootstrap", "url" => "/" },
+    { "title" => "Components", "url" => "/test/article/sink/" },
+    { "title" => "Hero", "url" => "/test/headers/hero/" },
+    { "title" => "Tags", "url" => "/test/tags/" }
+  ]
+  # A submenu with the current page, for the menu contrast checks.
+  unless catalog_images
+    navbar_items << {
+      "title" => "More",
+      "child" => [{ "title" => "Skin home", "url" => "/" }]
+    }
+  end
   config = Jekyll.configuration(
     "config" => config_files,
     "source" => root,
@@ -86,14 +108,7 @@ skins.each do |skin|
     "skin_preview_path" => preview_path,
     "chulapa-skin" => { "skin" => skin, "use-dual-mode" => true },
     # Links between the four preview pages of the skin.
-    "navbar" => {
-      "nav" => [
-        { "title" => "Bootstrap", "url" => "/" },
-        { "title" => "Components", "url" => "/test/article/sink/" },
-        { "title" => "Hero", "url" => "/test/headers/hero/" },
-        { "title" => "Tags", "url" => "/test/tags/" }
-      ]
-    },
+    "navbar" => { "nav" => navbar_items },
     # Footer links cover both the Bootstrap Icons and the Font Awesome fallback.
     "footer" => {
       "links" => [

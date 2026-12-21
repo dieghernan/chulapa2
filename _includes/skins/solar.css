@@ -1,10 +1,8 @@
 /*!
- * Bootswatch Solar 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/solar
+ * Bootswatch Solar 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/solar
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: dark;
-
 {% include skins/bootswatch-hues.css hues='blue:#b58900,indigo:#6c71c4,purple:#6f42c1,pink:#e83e8c,red:#d33682,orange:#fd7e14,yellow:#cb4b16,green:#2aa198,teal:#20c997,cyan:#268bd2,gray:#adb5bd' %}
 --bs-gray-100: #fdf6e3;
 --bs-gray-200: #eee8d5;
@@ -51,21 +49,57 @@ color-scheme: dark;
 --bs-border-subtle: light-dark(var(--bs-gray-200), var(--bs-gray-800));
 --bs-body-font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 --bs-heading-font-weight: var(--bs-font-weight-semibold);
+--chulapa-heading-letter-spacing: -0.015em;
 --bs-link-color: var(--bs-success-base);
 --bs-link-hover-color: var(--bs-success-base);
 --bs-btn-input-bg: light-dark(var(--bs-white), var(--bs-gray-800));
 
 /* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
    turn 75% white on hover and white when active. */
---chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
---chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+--chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-fg: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 55%, transparent));
+--chulapa-skin-nav-hover: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
+--chulapa-skin-nav-active: light-dark(var(--bs-fg-1), var(--bs-white));
+--chulapa-skin-nav-brand: light-dark(var(--bs-fg-1), var(--bs-white));
+--chulapa-skin-nav-disabled: light-dark(var(--bs-fg-3), color-mix(in oklch, var(--bs-white) 25%, transparent));
+{% include skins/navbar.css light_menu_ink='black' dark_menu_ink='black' %}
+{% include skins/filled-callouts.css %}
 
-{% unless include.variant_scheme %}
+/* Below md in dark mode, where the menu opens as a drawer on the primary,
+   its links take black ink. The expanded navbar keeps Bootswatch's 55% white
+   links. */
+@media (width < 768px) {
+  &:where([data-bs-theme="dark"]) .chulapa-navbar .drawer {
+    --bs-navbar-color: var(--bs-black);
+    --bs-navbar-hover-color: var(--bs-black);
+    --bs-navbar-active-color: var(--bs-black);
+  }
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: light-dark(var(--bs-fg-1), var(--bs-black));
+}
+
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-fg-1);
+  --bs-btn-hover-border-color: var(--bs-fg-1);
+  --bs-btn-active-border-color: var(--bs-fg-1);
+}
+
+&:where([data-bs-theme="light"]) .chulapa-header :is(.btn-solid, .btn-outline).theme-primary:focus-visible,
+&:where([data-bs-theme="light"]) .chulapa-header:not(.chulapa-hero-photo) .chulapa-btn-project:focus-visible {
+  outline-color: var(--bs-black);
+}
+
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-primary-contrast: var(--bs-black);
+
+  &:focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+}
+
 /* Solar's body text, Solarized's base0, reads 4.75:1 on the page and less
    on the template's raised and tinted surfaces. Inside its tables of
    contents, callouts, code blocks, index cards, recommendations and series,
@@ -73,28 +107,29 @@ color-scheme: dark;
    tables of contents draw their focus ring in the primary foreground.
    Disfora's code blocks take the same emphasized gray.
    Bootswatch's tokens stay as they are everywhere else. */
-& :where(#chulapa-toc, #markdown-toc, .chulapa-sidetoc, .callout-note,
-  .callout-tip, .callout-important, .callout-warning, .callout-caution,
-  .highlight, .chulapa-indexcard, .chulapa-recommendations,
-  .chulapa-series-indices, .chulapa-series):where(:not(.chulapa-landing *)) {
-  --bs-fg-body: var(--bs-fg-1);
-  --bs-fg-2: var(--bs-fg-1);
-  --bs-link-color: color-mix(in oklch, var(--bs-success-fg) 85%, var(--bs-fg-1));
-  --bs-link-hover-color: color-mix(in oklch, var(--bs-success-fg) 70%, var(--bs-fg-1));
-  color: var(--bs-fg-body);
-}
+&:where([data-bs-theme="dark"]) {
+  & :where(#chulapa-toc, #markdown-toc, .chulapa-sidetoc, .callout-note,
+    .callout-tip, .callout-important, .callout-warning, .callout-caution,
+    .highlight, .chulapa-indexcard, .chulapa-recommendations,
+    .chulapa-series-indices, .chulapa-series):where(:not(.chulapa-landing *)) {
+    --bs-fg-body: var(--bs-fg-1);
+    --bs-fg-2: var(--bs-fg-1);
+    --bs-link-color: color-mix(in oklch, var(--bs-success-fg) 85%, var(--bs-fg-1));
+    --bs-link-hover-color: color-mix(in oklch, var(--bs-success-fg) 70%, var(--bs-fg-1));
+    color: var(--bs-fg-body);
+  }
 
-{%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
-& [data-disfora-shadow-host] {
-  --dfs-fill-content: var(--bs-fg-1);
-}
-{%- endif %}
+  {%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
+  & [data-disfora-shadow-host] {
+    --dfs-fill-content: var(--bs-fg-1);
+  }
+  {%- endif %}
 
-& :where(#chulapa-toc, #markdown-toc, #sidetoc) {
-  --bs-focus-ring-color: var(--bs-primary-fg);
-  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+    --bs-focus-ring-color: var(--bs-primary-fg);
+    --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  }
 }
-{% endunless %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
@@ -222,7 +257,7 @@ color-scheme: dark;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.015em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

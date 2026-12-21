@@ -18,11 +18,12 @@ const catalog = readFileSync(new URL("../../_includes/skins/catalog.html", impor
 // Local runs audit a sample that covers each kind of skin: authored light and
 // dark, a named pair, TopHat and explicit contrast exceptions, and custom fonts.
 // CI and `npm run test:skins` audit every skin.
-const sampleSkins = ["chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean"];
+const sampleSkins = ["cosmo", "simplex", "spacelab", "chulapa", "listen", "gitdev", "gitdev-dark", "deeply", "skeeblu", "media", "cerulean", "lumen", "morph", "brite", "sandstone", "versa", "zephyr", "superhero", "academia"];
 const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
   ? catalog
   : catalog.filter(([name]) => sampleSkins.includes(name));
 const footerBackgrounds = {
+  academia: "rgb(242, 243, 243)",
   gitdev: "rgb(13, 17, 23)",
   media: "rgb(36, 36, 36)",
   universal: "rgb(51, 51, 51)",
@@ -61,6 +62,396 @@ test("registers exactly the skins with a recorded identity", () => {
   expect(sampleSkins.filter((name) => !identity[name])).toEqual([]);
 });
 
+test("academia keeps the Academic Pages grays in light mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.getByRole("link", { name: "Components" })).toHaveCSS("color", "rgb(73, 78, 82)");
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", "rgb(53, 112, 130)");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toHaveCSS("background-color", "rgb(242, 243, 243)");
+  await expect(footer).toHaveCSS("color", "rgb(73, 78, 82)");
+});
+
+test("academia switches to the native Academic Pages dark palette", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  const menu = colorMode(page);
+  const primary = page.locator('[data-contrast="solid-primary"]');
+  await menu.choose("dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await expect(primary).toHaveCSS("background-color", "rgb(14, 161, 197)");
+  await expect(primary).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(page.locator("html")).toHaveCSS("--bs-danger-base", "#ee5f5b");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  await expect(page.getByRole("contentinfo")).toHaveCSS("background-color", "rgb(71, 71, 71)");
+  const article = page.locator('[data-contrast="article-link"]');
+  await expect(article).toHaveCSS("color", "rgb(14, 161, 197)");
+  // The darker hover fill of the Project link keeps a visible boundary.
+  await page.goto("test/skins/academia/test/article/sink/", { waitUntil: "domcontentloaded" });
+  const project = page.locator(".chulapa-header").getByRole("link", { name: "Read the guide" });
+  await project.hover();
+  await expect(project).toHaveCSS("border-top-color", "rgb(119, 214, 232)");
+  await page.mouse.move(0, 0);
+  await page.goto("test/skins/academia/", { waitUntil: "domcontentloaded" });
+  await menu.choose("light");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(primary).toHaveCSS("background-color", "rgb(47, 127, 147)");
+  await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
+});
+
+for (const [skin, primary, native] of [
+  ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
+  ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
+  ["sandstone", "light", "dark"], ["yeti", "light", "dark"], ["zephyr", "light", "dark"],
+  ["materia", "light", "dark"], ["minty", "light", "dark"], ["brite", "light", "dark"],
+  ["morph", "light", "dark"], ["sketchy", "light", "dark"], ["versa", "light", "dark"],
+]) {
+  test(`${skin} keeps its native ${native} palette`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      const menu = colorMode(page);
+      await menu.choose(native);
+      const root = page.locator("html");
+      await expect(root).toHaveCSS("color-scheme", native);
+      await expect(root).toHaveCSS("--bs-primary-base", identity[skin]);
+      await audit(page, `${skin}-${native} at ${width}px`, recordedExceptions(`${skin}-${native}`));
+      await menu.choose(primary);
+    }
+  });
+
+  test(`${skin} keeps Project links readable on heroes in both modes`, async ({ page }) => {
+    await offline(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const fixture of ["hero", "hero-photo"]) {
+        await page.goto(`test/skins/${skin}/test/headers/${fixture}/`, { waitUntil: "domcontentloaded" });
+        for (const mode of ["light", "dark"]) {
+          await colorMode(page).choose(mode);
+          const label = `${fixture} in ${mode} at ${width}px`;
+          const links = page.locator(".chulapa-btn-project");
+          await expect(links).toHaveCount(fixture === "hero-photo" ? 2 : 1);
+          for (const link of await links.all()) {
+            const normal = await readContrast(link);
+            expect(normal.text, label).toBeGreaterThanOrEqual(4.5);
+            expect(Math.max(normal.border, normal.fill), label).toBeGreaterThanOrEqual(3);
+            await link.hover();
+            expect((await readContrast(link)).text, label).toBeGreaterThanOrEqual(4.5);
+            await page.mouse.move(0, 0);
+            await page.keyboard.press("Tab");
+            await link.focus();
+            const focus = await readContrast(link);
+            expect(focus.text, label).toBeGreaterThanOrEqual(4.5);
+            expect(focus.showsFocus ? focus.focus : 0, label).toBeGreaterThanOrEqual(3);
+            await link.blur();
+          }
+        }
+      }
+    }
+  });
+}
+
+for (const [skin, surface, link] of [
+  ["journal", "rgb(17, 15, 12)", [243, 136, 130]],
+  ["litera", "rgb(14, 16, 17)", [106, 156, 242]],
+  ["lux", "rgb(14, 15, 17)", [241, 242, 243]],
+  ["pulse", "rgb(16, 14, 19)", [188, 163, 232]],
+  ["united", "rgb(28, 6, 20)", [242, 123, 87]],
+]) {
+  test(`${skin} keeps its native dark surface and article links`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      const menu = colorMode(page);
+      await menu.choose({ label: "Dark theme" });
+      await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+      await expect(page.locator("body")).toHaveCSS("background-color", surface);
+      const articleLink = page.locator('[data-contrast="article-link"]');
+      const color = await articleLink.evaluate(element => {
+        const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+        const context = canvas.getContext("2d");
+        context.fillStyle = getComputedStyle(element).color;
+        context.fillRect(0, 0, 1, 1);
+        return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+      });
+      expect(color).toEqual(link);
+      await audit(page, `${skin}-dark at ${width}px`, recordedExceptions(`${skin}-dark`));
+      await menu.choose("light");
+    }
+  });
+}
+
+for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "solar", "united", "vapor"]) {
+  test(`${skin} keeps its navbar menu and drawer heading readable`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      const modeMenu = colorMode(page);
+      for (const mode of ["light", "dark"]) {
+        await modeMenu.choose(mode);
+        await modeMenu.trigger.click();
+        const choices = page.locator("#site-color-mode-options .menu-item");
+        await expect(choices.first()).toBeVisible();
+        for (const choice of await choices.all()) {
+          expect((await readContrast(choice)).text, `${skin} ${mode} menu item`).toBeGreaterThanOrEqual(4.5);
+        }
+        await page.keyboard.press("Escape");
+
+        const toggle = page.getByRole("button", { name: "Toggle navigation" });
+        if (await toggle.isVisible()) {
+          await toggle.click();
+          const title = page.locator("#primary-menu-title");
+          await expect(title).toBeVisible();
+          expect((await readContrast(title)).text, `${skin} ${mode} drawer heading`).toBeGreaterThanOrEqual(4.5);
+          await page.keyboard.press("Escape");
+        }
+      }
+    }
+  });
+}
+
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
+  test(`${skin} keeps its navigation submenu readable in both modes`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+      const modeMenu = colorMode(page);
+      for (const mode of ["light", "dark"]) {
+        await modeMenu.choose(mode);
+        if (width === 390) await navigation.getByRole("button", { name: "Toggle navigation" }).click();
+        const trigger = navigation.getByRole("button", { name: "More" });
+        await trigger.click();
+        const submenu = page.locator(`#${await trigger.getAttribute("aria-controls")}`);
+        await expect(submenu).toBeVisible();
+        const items = submenu.getByRole("link");
+        const selected = submenu.getByRole("link", { name: "Skin home", exact: true });
+        await expect(selected).toHaveAttribute("aria-current", "page");
+        for (const item of await items.all()) {
+          expect((await readContrast(item)).text, `${skin} ${mode} submenu item`).toBeGreaterThanOrEqual(4.5);
+          await item.hover();
+          expect((await readContrast(item)).text, `${skin} ${mode} hovered submenu item`).toBeGreaterThanOrEqual(4.5);
+          await page.keyboard.press("Tab");
+          await item.focus();
+          const focus = await readContrast(item);
+          expect(focus.text, `${skin} ${mode} focused submenu item`).toBeGreaterThanOrEqual(4.5);
+          expect(focus.showsFocus ? focus.focus : 0, `${skin} ${mode} submenu focus ring`).toBeGreaterThanOrEqual(3);
+        }
+        await page.keyboard.press("Escape");
+        if (width === 390) await page.keyboard.press("Escape");
+      }
+    }
+  });
+}
+
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
+  test(`${skin} keeps its article Project link readable and visible`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+      const link = page.locator(".chulapa-header").getByRole("link", { name: "Read the guide" });
+      for (const mode of ["dark", "light"]) {
+        await colorMode(page).choose(mode);
+        const label = `${skin} ${mode} Project link at ${width}px`;
+        const normal = await readContrast(link);
+        expect(normal.text, label).toBeGreaterThanOrEqual(4.5);
+        expect(Math.max(normal.fill, normal.border), label).toBeGreaterThanOrEqual(3);
+        await link.hover();
+        await link.evaluate(async (element) => {
+          await Promise.allSettled(element.getAnimations().map((animation) => animation.finished));
+        });
+        const hover = await readContrast(link);
+        expect(hover.text, `${label} on hover`).toBeGreaterThanOrEqual(4.5);
+        expect(Math.max(hover.fill, hover.border), `${label} on hover`).toBeGreaterThanOrEqual(3);
+        await page.mouse.move(0, 0);
+        await page.keyboard.press("Tab");
+        await link.focus();
+        const focus = await readContrast(link);
+        expect(focus.text, `${label} on focus`).toBeGreaterThanOrEqual(4.5);
+        expect(focus.showsFocus ? focus.focus : 0, `${label} focus ring`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+}
+
+test("lumen keeps its raised controls and native dark palette", async ({ page }) => {
+  await offline(page);
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/lumen/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(button).toHaveCSS("text-transform", "uppercase");
+    const menu = colorMode(page);
+    await menu.choose({ label: "Dark theme" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(root).toHaveCSS("--bs-primary-base", "#158cba");
+    await expect(button).toHaveCSS("border-bottom-width", "3px");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^"Source Sans 3",/);
+    await audit(page, `lumen-dark at ${width}px`, recordedExceptions("lumen-dark"));
+    await menu.choose("light");
+  }
+});
+
+for (const skin of ["cerulean", "flatly", "darkly", "cyborg", "cosmo", "lumen", "simplex", "spacelab"]) {
+  test(`${skin} keeps navbar menu options readable in both modes`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      const menu = colorMode(page);
+      for (const mode of ["light", "dark"]) {
+        await menu.choose(mode);
+        await menu.trigger.click();
+        const options = page.locator("#site-color-mode-options .menu-item");
+        for (const option of await options.all()) {
+          expect((await readContrast(option)).text, `${mode} at ${width}px`).toBeGreaterThanOrEqual(4.5);
+        }
+        await page.keyboard.press("Escape");
+      }
+      await menu.choose("light");
+    }
+  });
+}
+
+for (const skin of ["cerulean", "flatly", "darkly", "cyborg"]) {
+  test(`${skin} keeps regular Project links and callouts readable in both modes`, async ({ page }) => {
+    await offline(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+      const link = page.locator(".chulapa-header .btn-solid.theme-primary");
+      for (const mode of ["light", "dark"]) {
+        await colorMode(page).choose(mode);
+        const label = `${mode} at ${width}px`;
+        const normal = await readContrast(link);
+        expect(normal.text, label).toBeGreaterThanOrEqual(4.5);
+        expect(Math.max(normal.border, normal.fill), label).toBeGreaterThanOrEqual(3);
+        await link.hover();
+        expect((await readContrast(link)).text, label).toBeGreaterThanOrEqual(4.5);
+        await page.mouse.move(0, 0);
+        await page.keyboard.press("Tab");
+        await link.focus();
+        const focus = await readContrast(link);
+        expect(focus.text, label).toBeGreaterThanOrEqual(4.5);
+        expect(focus.showsFocus ? focus.focus : 0, label).toBeGreaterThanOrEqual(3);
+        await link.blur();
+
+        for (const kind of ["note", "tip", "important", "warning", "caution"]) {
+          const callout = page.locator(`.callout-${kind}`);
+          const contrast = await readContrast(callout);
+          expect(contrast.text, `${kind}, ${label}`).toBeGreaterThanOrEqual(4.5);
+          expect(contrast.before, `${kind} title, ${label}`).toBeGreaterThanOrEqual(4.5);
+          await expect(callout).toHaveCSS("border-top-left-radius", "12px");
+        }
+      }
+      await colorMode(page).choose(skin === "cyborg" || skin === "darkly" ? "dark" : "light");
+    }
+  });
+}
+
+for (const [skin, surface, link] of [
+  ["cyborg", "rgb(255, 255, 255)", [42, 159, 214]],
+  ["quartz", "rgb(255, 255, 255)", [232, 50, 131]],
+  ["slate", "rgb(255, 255, 255)", [0, 96, 202]],
+  ["solar", "rgb(253, 246, 227)", [42, 161, 152]],
+  ["vapor", "rgb(255, 255, 255)", [111, 66, 193]],
+]) {
+  test(`${skin} keeps its native light surface and article links`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+      await colorMode(page).choose("light");
+      await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+      await expect(page.locator("body")).toHaveCSS("background-color", surface);
+      const actualLink = await page.locator('[data-contrast="article-link"]').evaluate((element) => {
+        const canvas = Object.assign(document.createElement("canvas"), { width: 1, height: 1 });
+        const context = canvas.getContext("2d");
+        context.fillStyle = getComputedStyle(element).color;
+        context.fillRect(0, 0, 1, 1);
+        return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+      });
+      expect(actualLink).toEqual(link);
+      await audit(page, `${skin}-native-light at ${width}px`, recordedExceptions(`${skin}-native-light`));
+      await colorMode(page).choose("dark");
+    }
+  });
+}
+
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
+  test(`${skin} audits Chulapa components in native light and dark modes`, async ({ page }) => {
+    await offline(page);
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+      for (const mode of ["light", "dark"]) {
+        await colorMode(page).choose(mode);
+        await expect(page.locator("html")).toHaveCSS("color-scheme", mode);
+        const exceptionSet = mode === "light" ? `${skin}-native-light` : skin;
+        await audit(page, `${skin}-${mode} component sink at ${width}px`, recordedExceptions(exceptionSet));
+      }
+    }
+  });
+}
+
+test("superhero keeps the native Bootswatch palettes and filled alerts", async ({ page }) => {
+  await offline(page);
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("test/skins/superhero/", { waitUntil: "domcontentloaded" });
+    const root = page.locator("html");
+    const menu = colorMode(page);
+    const alert = page.locator('[data-contrast="alert-primary"]');
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 37, 55)");
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await expect(alert).toHaveCSS("color", "rgb(255, 255, 255)");
+    await menu.choose({ label: "Light theme" });
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await expect(root).toHaveCSS("--bs-primary-base", "#df6919");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(page.locator("body")).toHaveCSS("font-family", /^Barlow,/);
+    await expect(alert).toHaveCSS("background-color", "rgb(223, 105, 25)");
+    await audit(page, `superhero-light at ${width}px`, recordedExceptions("superhero-light"));
+    await menu.choose("system");
+    await expect(root).toHaveCSS("color-scheme", "light");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(root).toHaveCSS("color-scheme", "dark");
+    await menu.choose("dark");
+    await page.emulateMedia({ colorScheme: "light" });
+  }
+});
+
+// The drawer title takes the brand color, not the dimmed link ink.
+for (const skin of ["lux", "sketchy"]) {
+  test(`${skin} keeps the wordmark ligatures and brand color in its drawer title`, async ({ page }) => {
+    await offline(page);
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Toggle navigation" }).click();
+    const title = page.locator("#primary-menu-title");
+    // Letter spacing turns off the Chulapa ligatures.
+    await expect(title.locator(".chulapa")).toHaveCSS("letter-spacing", "normal");
+    await expect(title).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect(page.locator(".chulapa-navbar .navbar-brand .chulapa").first()).toHaveCSS("letter-spacing", "normal");
+  });
+}
+
 test("Cerulean keeps the Bootswatch v6 palette and component treatments", async ({ page }) => {
   await offline(page);
   for (const width of [390, 1280]) {
@@ -80,10 +471,11 @@ test("Cerulean keeps the Bootswatch v6 palette and component treatments", async 
     await page.mouse.down();
     await expect(button).toHaveCSS("background-image", "none");
     await page.mouse.up();
+    // The primary navbar keeps Bootswatch's gradient in the native dark palette.
     await root.evaluate((element) => { element.dataset.bsTheme = "dark"; });
     await expect(root).toHaveCSS("color-scheme", "dark");
     await expect(root).toHaveCSS("--bs-primary-base", "#2fa4e7");
-    await expect(navigation).toHaveCSS("background-image", "none");
+    await expect(navigation).toHaveCSS("background-image", /^linear-gradient\(100deg/);
   }
 });
 
@@ -100,9 +492,14 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   ["solar", "dark", { "--bs-blue-500": "#b58900", "--bs-gray-800": "#073642", "--bs-link-color": "#2aa198" }, "rgb(181, 137, 0)", "600", "600"],
   ["materia", "light", { "--bs-blue-500": "#2196f3", "--bs-gray-600": "#666", "--bs-btn-input-padding-y": "0.625rem" }, "rgb(33, 150, 243)", "500", "500"],
   ["minty", "light", { "--bs-teal-500": "#78c2ad", "--bs-pink-500": "#f3969a", "--bs-radius-5": "0.625rem" }, "rgb(120, 194, 173)", "600", "600"],
+  ["brite", "light", { "--bs-lime-500": "#a2e436", "--bs-border-width": "2px", "--bs-body-font-size": ".875rem" }, "rgb(162, 228, 54)", "500", "500"],
+  ["morph", "light", { "--bs-blue-500": "#378dfc", "--bs-gray-200": "#d9e3f1", "--bs-gray-900": "#212529", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(55, 141, 252)", "500", "500"],
   ["yeti", "light", { "--bs-blue-500": "#008cba", "--bs-gray-200": "#eee", "--bs-radius-5": "0.25rem" }, "rgb(0, 140, 186)", "600", "600"],
+  ["sandstone", "light", { "--bs-blue-500": "#325d88", "--bs-success-bg": "#46b925", "--bs-gray-800": "#3e3f3a" }, "rgb(50, 93, 136)", "500", "500"],
   ["sketchy", "light", { "--bs-gray-800": "#333", "--bs-border-width": "2px", "--bs-radius-5": "25px" }, "rgb(51, 51, 51)", "500", "500"],
   ["quartz", "dark", { "--bs-pink-500": "#e83283", "--bs-purple-500": "#686dc3", "--bs-btn-input-padding-x": "1.5rem" }, "rgb(232, 50, 131)", "700", "700"],
+  ["versa", "light", { "--bs-gray-900": "#161616", "--bs-body-font-size": ".9375rem", "--bs-success-bg": "#07ac45" }, "rgb(22, 22, 22)", "500", "500"],
+  ["zephyr", "light", { "--bs-blue-500": "#3459e6", "--bs-gray-975": "#0d1013", "--bs-success-bg": "#2aa878" }, "rgb(52, 89, 230)", "600", "600"],
   ["vapor", "dark", { "--bs-purple-500": "#6f42c1", "--bs-cyan-500": "#32fbe2", "--bs-border-width": "0px" }, "rgb(111, 66, 193)", "500", "500"],
 ]) {
   test(`${skin} keeps the Bootswatch v6 palette and typography`, async ({ page }) => {
@@ -117,9 +514,89 @@ for (const [skin, scheme, tokens, navbar, h2, heading] of [
   });
 }
 
+test("sketchy draws hand-drawn corners on its components", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sketchy/", { waitUntil: "domcontentloaded" });
+  // Bootswatch gives buttons the input outline instead of the radius scale.
+  await expect(page.locator('[data-contrast="solid-primary"]')).toHaveCSS("border-top-left-radius", "255px 25px");
+  await expect(page.locator(".badge").first()).toHaveCSS("border-top-left-radius", "255px 25px");
+});
+
+test("sandstone keeps the Bootswatch body color and control typography", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  const body = page.locator("body");
+  await expect(body).toHaveCSS("color", "rgb(62, 63, 58)");
+  await expect(body).toHaveCSS("font-family", /^"DM Sans"/);
+  const primary = page.locator('[data-contrast="solid-primary"]');
+  await expect(primary).toHaveCSS("font-size", "13px");
+  await expect(primary).toHaveCSS("text-transform", "uppercase");
+});
+
+for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
+  test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      const { title, heading, bodySize, decoration } = await callout.evaluate((element) => {
+        const typography = (style) => ({
+          fontFamily: style.fontFamily,
+          fontStyle: style.fontStyle,
+          fontWeight: style.fontWeight,
+          textTransform: style.textTransform,
+          fontSize: style.fontSize,
+          letterSpacing: style.letterSpacing,
+        });
+        const title = getComputedStyle(element, "::before");
+        return {
+          title: typography(title),
+          heading: typography(getComputedStyle(element.closest("article").querySelector("h2"))),
+          bodySize: getComputedStyle(element).fontSize,
+          decoration: title.textDecorationLine,
+        };
+      });
+      for (const property of ["fontFamily", "fontStyle", "fontWeight", "textTransform"]) {
+        expect(title[property], `${mode} ${property}`).toBe(heading[property]);
+      }
+      if (title.letterSpacing !== heading.letterSpacing) {
+        const spacing = (style) => parseFloat(style.letterSpacing) / parseFloat(style.fontSize);
+        expect(spacing(title), `${mode} proportional letter spacing`).toBeCloseTo(spacing(heading), 4);
+      }
+      expect(title.fontSize, mode).toBe(bodySize);
+      expect(decoration, mode).toBe("none");
+    }
+  });
+}
+
+for (const skin of ["versa", "zephyr"]) {
+  test(`${skin} gives callouts the alert surface in both modes`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    const callout = page.locator("article .callout-note").first();
+    await callout.evaluate((element) => {
+      // A note callout takes the surface, border and corners of the info alert.
+      element.insertAdjacentHTML("beforebegin", '<p class="alert theme-info" id="callout-alert-probe">Alert</p>');
+    });
+    const alert = page.locator("#callout-alert-probe");
+    for (const mode of ["light", "dark"]) {
+      await colorMode(page).choose(mode);
+      for (const property of ["background-color", "border-top-color", "border-top-left-radius"]) {
+        const expected = await alert.evaluate((element, property) =>
+          getComputedStyle(element).getPropertyValue(property), property);
+        await expect(callout).toHaveCSS(property, expected);
+      }
+      const contrast = await readContrast(callout);
+      expect(contrast.text, `${mode} body`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast.before, `${mode} title`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 // Bootswatch compiles its changes into Bootstrap's cascade layers, so the
 // utilities and Bootstrap's later or more specific rules still win over them.
-for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor"]) {
+for (const skin of ["cosmo", "simplex", "spacelab", "cerulean", "flatly", "darkly", "journal", "litera", "lumen", "lux", "pulse", "united", "cyborg", "slate", "solar", "materia", "minty", "yeti", "sketchy", "quartz", "vapor", "morph", "brite", "sandstone", "versa", "zephyr"]) {
   test(`${skin} keeps Bootstrap's cascade over the Bootswatch v6 rules`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
@@ -130,6 +607,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
         <button type="button" class="btn-solid theme-primary">Solid</button>
         <a class="btn btn-solid theme-primary" href="#">Combined</a>
         <a class="btn btn-solid btn-lg theme-primary" href="#">Large</a>
+        <table class="table"><tbody><tr><td>123</td></tr></tbody></table>
       </div>`));
     const probe = page.locator("#cascade-probe");
     const style = (locator, property) => locator.evaluate((element, name) => getComputedStyle(element)[name], property);
@@ -147,8 +625,73 @@ for (const skin of ["cerulean", "flatly", "darkly", "journal", "litera", "lux", 
     const root = page.locator("html");
     expect(await token(large, "--bs-btn-font-size"), skin).toBe(await token(root, "--bs-btn-input-lg-font-size"));
     expect(await token(large, "--bs-btn-min-height"), skin).toBe(await token(root, "--bs-btn-input-lg-min-height"));
+
+    // The skin scope adds no specificity to Bootswatch's .table selector.
+    await page.addStyleTag({ content: "@layer custom { main .table { font-variant-numeric: proportional-nums; } }" });
+    await expect(probe.locator(".table")).toHaveCSS("font-variant-numeric", "proportional-nums");
   });
 }
+
+test("sketchy follows the outline at card edges and keeps card group joins square", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sketchy/", { waitUntil: "domcontentloaded" });
+  await page.locator("main").evaluate((main) => {
+    const photo = "test/assets/img/kitchen-sink/forest.webp";
+    main.insertAdjacentHTML("beforeend", `
+      <div id="card-corners">
+        <div class="card">
+          <div class="card-header">Header</div>
+          <div class="card-body">Body</div>
+          <div class="card-footer">Footer</div>
+        </div>
+        <div class="card">
+          <img class="card-img-top" src="${photo}" alt="">
+          <img class="card-img-bottom" src="${photo}" alt="">
+          <div class="card-img-overlay">Overlay</div>
+        </div>
+        <div class="card" dir="ltr">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card" dir="rtl">
+          <img class="card-img-start" src="${photo}" alt="">
+          <img class="card-img-end" src="${photo}" alt="">
+        </div>
+        <div class="card-group">
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">First</div></div>
+          <div class="card"><img class="card-img-top" src="${photo}" alt=""><div class="card-footer">Last</div></div>
+        </div>
+      </div>`);
+  });
+  const cards = page.locator("#card-corners");
+  const curve = "3px 23px";
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const mode of ["light", "dark"]) {
+      await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+      await expect(cards.locator(".card").first()).toHaveCSS("border-top-left-radius", "5px 25px");
+      for (const [selector, corner] of [
+        [".card-header", "top-left"],
+        [".card-footer", "bottom-right"],
+        [".card-img-top", "top-right"],
+        [".card-img-bottom", "bottom-right"],
+        [".card-img-overlay", "top-left"],
+        ['[dir="ltr"] .card-img-start', "top-left"],
+        ['[dir="ltr"] .card-img-end', "bottom-right"],
+        ['[dir="rtl"] .card-img-start', "bottom-right"],
+        ['[dir="rtl"] .card-img-end', "top-left"],
+      ]) {
+        await expect(cards.locator(selector).first()).toHaveCSS(`border-${corner}-radius`, curve);
+      }
+      await expect(cards.locator(".card-footer").first()).toHaveCSS("border-bottom-left-radius", "3px");
+      const join = width === 1280 ? "3px 23px" : curve;
+      const group = cards.locator(".card-group");
+      await expect(group.locator(".card").first()).toHaveCSS("border-top-right-radius", width === 1280 ? "5px 25px" : "5px 25px");
+      await expect(group.locator(".card-img-top").last()).toHaveCSS("border-top-left-radius", join);
+      await expect(group.locator(".card-footer").first()).toHaveCSS("border-bottom-right-radius", join);
+    }
+  }
+});
 
 test("preserves authored inline code colors and contrast in both modes", async ({ page }) => {
   await offline(page);
@@ -278,7 +821,8 @@ for (const [skin, scheme] of audited) {
   });
 }
 
-for (const [skin] of audited) {
+for (const [skin, scheme, alternate] of audited) {
+  const exceptions = alternate === skin ? recordedExceptions : componentExceptions;
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
@@ -287,7 +831,14 @@ for (const [skin] of audited) {
         await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
         await markTargets(page, targets);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${skin} ${label} overflow`).toBe(true);
-        await audit(page, `${skin} ${label} at ${width}px`, componentExceptions(skin));
+        await audit(page, `${skin} ${label} at ${width}px`, exceptions(skin));
+        if (alternate === skin) {
+          const alternateMode = scheme === "dark" ? "light" : "dark";
+          await colorMode(page).choose(alternateMode);
+          const variant = `${skin}-${alternateMode}`;
+          await audit(page, `${variant} ${label} at ${width}px`, exceptions(variant));
+          await colorMode(page).choose(scheme);
+        }
       }
     });
   }
@@ -544,10 +1095,9 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
   });
 }
 
-test("keeps the original primary link color where Chulapa used it", async ({ page }) => {
-  // Chulapa used Bootstrap 4's default link color, the primary, for these skins.
+test("keeps the intended article link colors of the skins", async ({ page }) => {
   for (const [skin, color] of [
-    ["academia", "rgb(21, 101, 192)"],
+    ["academia", "rgb(82, 173, 200)"],
     ["butterfly-dark", "rgb(16, 131, 254)"],
     ["listen", "rgb(30, 215, 96)"],
     ["towards", "rgb(53, 88, 118)"],
@@ -568,7 +1118,6 @@ test("keeps the primary hue in generated variant links and navigation", async ({
   });
   for (const [skin, variant, color] of [
     ["listen", "light", [0, 96, 25]],
-    ["academia", "dark", [121, 186, 255]],
   ]) {
     await page.goto(`test/skins/${skin}/`);
     await colorMode(page).choose(variant);
@@ -586,6 +1135,31 @@ test("keeps the primary hue in generated variant links and navigation", async ({
     expect((await readContrast(article)).text, skin).toBeGreaterThanOrEqual(4.5);
     await page.mouse.move(0, 0);
   }
+});
+
+test("sandstone keeps green content links and its primary navbar in its native dark mode", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/sandstone/", { waitUntil: "domcontentloaded" });
+  await colorMode(page).choose("dark");
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  const [green, navbar] = await page.locator("body").evaluate((body) => {
+    const probe = body.appendChild(document.createElement("span"));
+    const colors = ["--bs-green-400", "--bs-primary-bg"].map((token) => {
+      probe.style.color = `var(${token})`;
+      return getComputedStyle(probe).color;
+    });
+    probe.remove();
+    return colors;
+  });
+  const article = page.locator('[data-contrast="article-link"]');
+  const navigation = page.getByRole("navigation", { name: "Primary", exact: true });
+  await expect(article).toHaveCSS("color", green);
+  await expect(navigation).toHaveCSS("background-color", navbar);
+  await expect(navigation.locator(".nav-link[aria-current]").first()).toHaveCSS("color", "rgb(255, 255, 255)");
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
+  await article.hover();
+  await expect(article).not.toHaveCSS("color", green);
+  expect((await readContrast(article)).text).toBeGreaterThanOrEqual(4.5);
 });
 
 test("sets Media's interface elements in its heading face", async ({ page }) => {
@@ -675,7 +1249,7 @@ test("uses the named dark skin when a family provides one", async ({ page }) => 
   }
 });
 
-test("uses the named light skin when starting from its dark counterpart", async ({ page }) => {
+test("uses the named or native light palette when starting from dark", async ({ page }) => {
   for (const [skin, , alternate] of catalog.filter(([, scheme, pair]) => scheme === "dark" && pair)) {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(`test/skins/${skin}/`);
@@ -719,3 +1293,36 @@ test("Towards keeps its landing callout bands at 3:1 in each mode", async ({ pag
     }
   }
 });
+for (const [skin, surface] of [["morph", "rgb(55, 141, 252)"], ["brite", "rgb(255, 255, 255)"], ["lumen", "rgb(21, 140, 186)"]]) {
+  for (const [fixture, background, foreground] of [
+    ["hero", surface, "rgb(0, 0, 0)"],
+    ["hero-photo", "rgb(32, 32, 32)", "rgb(255, 255, 255)"],
+  ]) {
+    test(`${skin} keeps project links readable on the ${fixture} in light mode`, async ({ page }) => {
+      await offline(page);
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`test/skins/${skin}/test/headers/${fixture}/`, { waitUntil: "domcontentloaded" });
+        await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+        const hero = page.locator(".chulapa-hero");
+        await expect(hero).toHaveCSS("background-color", background);
+        await expect(hero.getByRole("heading", { level: 1 })).toHaveCSS("color", foreground);
+        await expect(hero.locator(".chulapa-subtitle")).toHaveCSS("color", foreground);
+        const links = hero.locator(".chulapa-btn-project");
+        await expect(links).toHaveCount(fixture === "hero-photo" ? 2 : 1);
+        for (const link of await links.all()) {
+          await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+          await expect(link).toHaveCSS("color", foreground);
+          expect((await readContrast(link)).text, `${width}px, default`).toBeGreaterThanOrEqual(4.5);
+          await link.hover();
+          await expect(link).toHaveCSS("background-color", foreground);
+          expect((await readContrast(link)).text, `${width}px, hover`).toBeGreaterThanOrEqual(4.5);
+          await page.mouse.move(0, 0);
+          await link.focus();
+          expect((await readContrast(link)).text, `${width}px, focus`).toBeGreaterThanOrEqual(4.5);
+          await link.evaluate((element) => element.blur());
+        }
+      }
+    });
+  }
+}

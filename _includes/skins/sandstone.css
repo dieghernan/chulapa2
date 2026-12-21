@@ -1,0 +1,386 @@
+/*!
+ * Bootswatch Sandstone 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/sandstone
+{% include skins/bootswatch-license.txt %}
+*/
+
+{% include skins/bootswatch-hues.css hues='blue:#325d88,indigo:#8a4fd6,purple:#6f42c1,pink:#e83e8c,red:#e74041,orange:#f47c3c,yellow:#ffc107,green:#52d22e,teal:#20c997,cyan:#29abe0 ,gray:#98978b' %}
+
+--bs-gray-025: #fdfbf7;
+--bs-gray-050: #f9f6f2;
+--bs-gray-100: #f4f1ed;
+--bs-gray-200: #f8f5f0;
+--bs-gray-300: #dfd7ca;
+--bs-gray-400: #c8c4bc;
+--bs-gray-500: #98978b;
+--bs-gray-600: #8e8c84;
+--bs-gray-700: #59554c;
+--bs-gray-800: #3e3f3a;
+--bs-gray-900: #27241e;
+--bs-gray-950: #1b1812;
+--bs-gray-975: #120f09;
+
+--bs-primary-base: var(--bs-blue-500);
+--bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400));
+--bs-primary-fg-emphasis: light-dark(var(--bs-blue-800), var(--bs-blue-200));
+--bs-primary-bg: var(--bs-blue-500);
+--bs-primary-bg-subtle: light-dark(var(--bs-blue-100), var(--bs-blue-900));
+--bs-primary-bg-muted: light-dark(var(--bs-blue-200), var(--bs-blue-800));
+--bs-primary-border: light-dark(var(--bs-blue-300), var(--bs-blue-600));
+--bs-primary-focus-ring: color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body));
+--bs-primary-contrast: var(--bs-white);
+
+--bs-secondary-base: var(--bs-gray-600);
+--bs-secondary-fg: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+--bs-secondary-fg-emphasis: light-dark(var(--bs-gray-800), var(--bs-gray-200));
+--bs-secondary-bg: var(--bs-gray-600);
+--bs-secondary-bg-subtle: light-dark(var(--bs-gray-100), var(--bs-gray-800));
+--bs-secondary-bg-muted: light-dark(var(--bs-gray-200), var(--bs-gray-700));
+--bs-secondary-border: light-dark(var(--bs-gray-400), var(--bs-gray-600));
+--bs-secondary-focus-ring: color-mix(in oklch, var(--bs-gray-500) 50%, var(--bs-bg-body));
+--bs-secondary-contrast: var(--bs-white);
+
+--bs-success-base: var(--bs-green-500);
+--bs-success-fg: light-dark(var(--bs-green-600), var(--bs-green-400));
+--bs-success-fg-emphasis: light-dark(var(--bs-green-800), var(--bs-green-200));
+--bs-success-bg: #46b925;
+--bs-success-bg-subtle: light-dark(var(--bs-green-100), var(--bs-green-900));
+--bs-success-bg-muted: light-dark(var(--bs-green-200), var(--bs-green-800));
+--bs-success-border: light-dark(var(--bs-green-300), var(--bs-green-600));
+--bs-success-focus-ring: color-mix(in oklch, var(--bs-green-500) 50%, var(--bs-bg-body));
+--bs-success-contrast: var(--bs-white);
+
+--bs-info-base: var(--bs-cyan-500);
+--bs-info-fg: light-dark(var(--bs-cyan-600), var(--bs-cyan-400));
+--bs-info-fg-emphasis: light-dark(var(--bs-cyan-800), var(--bs-cyan-200));
+--bs-info-bg: #239fd1;
+--bs-info-bg-subtle: light-dark(var(--bs-cyan-100), var(--bs-cyan-900));
+--bs-info-bg-muted: light-dark(var(--bs-cyan-200), var(--bs-cyan-800));
+--bs-info-border: light-dark(var(--bs-cyan-300), var(--bs-cyan-600));
+--bs-info-focus-ring: color-mix(in oklch, var(--bs-cyan-500) 50%, var(--bs-bg-body));
+--bs-info-contrast: var(--bs-white);
+
+--bs-warning-base: var(--bs-orange-500);
+--bs-warning-fg: light-dark(var(--bs-orange-600), var(--bs-orange-400));
+--bs-warning-fg-emphasis: light-dark(var(--bs-orange-800), var(--bs-orange-200));
+--bs-warning-bg: #ed712a;
+--bs-warning-bg-subtle: light-dark(var(--bs-orange-100), var(--bs-orange-900));
+--bs-warning-bg-muted: light-dark(var(--bs-orange-200), var(--bs-orange-800));
+--bs-warning-border: light-dark(var(--bs-orange-300), var(--bs-orange-600));
+--bs-warning-focus-ring: color-mix(in oklch, var(--bs-orange-500) 50%, var(--bs-bg-body));
+--bs-warning-contrast: var(--bs-white);
+
+--bs-danger-base: var(--bs-red-500);
+--bs-danger-fg: light-dark(var(--bs-red-600), var(--bs-red-400));
+--bs-danger-fg-emphasis: light-dark(var(--bs-red-800), var(--bs-red-200));
+--bs-danger-bg: var(--bs-red-500);
+--bs-danger-bg-subtle: light-dark(var(--bs-red-100), var(--bs-red-900));
+--bs-danger-bg-muted: light-dark(var(--bs-red-200), var(--bs-red-800));
+--bs-danger-border: light-dark(var(--bs-red-300), var(--bs-red-600));
+--bs-danger-focus-ring: color-mix(in oklch, var(--bs-red-500) 50%, var(--bs-bg-body));
+--bs-danger-contrast: var(--bs-white);
+
+--bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-050));
+--bs-body-font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+--chulapa-variant-link-color: light-dark(var(--bs-green-700), var(--bs-green-400));
+--chulapa-variant-link-hover-color: color-mix(in oklch, var(--chulapa-variant-link-color) 80%, var(--bs-fg-body));
+--chulapa-variant-nav-hover: var(--bs-primary-fg-emphasis);
+--chulapa-variant-nav-active: var(--bs-primary-fg);
+--bs-link-color: var(--chulapa-variant-link-color);
+
+--bs-heading-font-weight: var(--bs-font-weight-medium);
+--chulapa-heading-letter-spacing: -.015em;
+--chulapa-hero-bg: var(--bs-bg-body);
+
+/* Use white text on the primary navbar. */
+--chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 75%, transparent);
+--chulapa-skin-nav-hover: var(--bs-white);
+--chulapa-skin-nav-active: var(--bs-white);
+--chulapa-skin-nav-brand: var(--bs-white);
+--chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+/* The menus take white ink on the primary navbar instead of Bootswatch's
+   gray menu items. */
+{% include skins/navbar.css light_menu_ink='white' dark_menu_ink='white' %}
+
+/* The drawer close button draws its focus ring in the navbar ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The series bar keeps 3:1 on its dark track. */
+& .chulapa-series-progress {
+  --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-primary-fg-emphasis));
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+& .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-hover-border-color: light-dark(var(--bs-btn-hover-bg), var(--bs-primary-fg-emphasis));
+  --bs-btn-active-border-color: light-dark(var(--bs-btn-active-bg), var(--bs-primary-fg-emphasis));
+}
+
+--chulapa-footer-blend: 0;
+
+& .chulapa-navbar .nav-link:focus-visible {
+  outline-color: var(--chulapa-skin-nav-active);
+}
+
+& :is(.chulapa-header .btn-solid, #chulapa-toc .nav-link,
+  .chulapa-carousel .btn-icon, .chulapa-recommendations .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link,
+  #tags .btn-solid, .chulapa-cloudtag .btn-icon):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+& :where(.chulapa-figure > figcaption, .footnotes) {
+  --bs-fg-3: light-dark(var(--bs-gray-700), var(--bs-gray-300));
+}
+
+/* Outline project buttons. */
+& .chulapa-hero {
+  --_project-color: var(--bs-fg-body);
+  --_project-hover-bg: light-dark(var(--bs-primary-bg), var(--bs-fg-body));
+  --_project-hover-color: light-dark(var(--bs-primary-contrast), var(--bs-bg-body));
+
+  &.chulapa-hero-photo {
+    --_project-color: var(--_hero-color);
+    --_project-hover-bg: var(--_hero-color);
+    --_project-hover-color: var(--bs-black);
+  }
+
+  :is(.btn-group-vertical, .chulapa-btn-project) {
+    background-color: transparent;
+  }
+
+  .chulapa-btn-project {
+    color: var(--_project-color);
+
+    &:is(:hover, :focus) {
+      background-color: var(--_project-hover-bg);
+      color: var(--_project-hover-color);
+    }
+  }
+}
+
+/* Callouts follow Sandstone's borderless alerts. */
+{% include skins/filled-callouts.css %}
+
+@layer forms {
+  :where(&) .check {
+    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .form-control {
+    --bs-control-border-color: var(--bs-border-emphasized);
+    --bs-control-box-shadow: none;
+  }
+
+  :where(&) .form-range:where(:not(.form-range-input)) {
+    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
+  }
+
+  :where(&) .radio {
+    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
+  }
+
+  :where(&) .switch {
+    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
+    --bs-switch-border-color: var(--bs-switch-bg);
+  }
+}
+
+@layer components {
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+  }
+
+  :where(&) .card {
+    --bs-card-border-color: color-mix(in srgb, light-dark(var(--bs-gray-300), var(--bs-gray-700)) 75%, transparent);
+    --bs-card-cap-bg: color-mix(in srgb, light-dark(var(--bs-gray-200), var(--bs-gray-800)) 25%, transparent);
+  }
+
+  :where(&) .dialog {
+    --bs-dialog-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-dialog-header-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+  }
+
+  :where(&) .list-group {
+    --bs-list-group-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-list-group-action-color: var(--bs-fg-body);
+    --bs-list-group-action-hover-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+    --bs-list-group-action-active-color: var(--bs-fg-body);
+    --bs-list-group-action-active-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-list-group-active-color: var(--bs-fg-body);
+    --bs-list-group-active-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+    --bs-list-group-active-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-list-group-disabled-color: var(--bs-gray-500);
+    --bs-list-group-disabled-bg: var(--bs-bg-body);
+  }
+
+  :where(&) .menu {
+    --bs-menu-item-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-menu-item-hover-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-menu-item-hover-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+    --bs-menu-item-active-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-menu-item-active-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+  }
+
+  :where(&) .nav:where(:not(.navbar-nav)) {
+    --bs-nav-link-padding-x: .9rem;
+    --bs-nav-link-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-nav-link-hover-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-nav-link-disabled-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+  }
+
+  :where(&) .nav-pills {
+    --bs-nav-pills-link-active-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-nav-pills-link-active-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+  }
+
+  :where(&) .nav-tabs {
+    --bs-nav-tabs-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-nav-tabs-link-hover-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-nav-tabs-link-active-bg: var(--bs-bg-body);
+  }
+
+  :where(&) .pagination {
+    --bs-pagination-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-pagination-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+    --bs-pagination-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-hover-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-pagination-hover-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-hover-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-active-color: light-dark(var(--bs-gray-600), var(--bs-gray-300));
+    --bs-pagination-active-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-active-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-disabled-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-pagination-disabled-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+    --bs-pagination-disabled-border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+  }
+
+  :where(&) .popover {
+    --bs-popover-header-bg: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+  }
+
+  :where(&) .progress,
+  :where(&) .progress-stacked {
+    --bs-progress-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    --bs-progress-border-radius: 10px;
+  }
+}
+
+@layer custom {
+  /* Navbar */
+
+  :where(&) .navbar .nav-link,
+  :where(&) :is(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text),
+  :where(&) .nav-tabs .nav-link,
+  :where(&) .nav-pills .nav-link,
+  :where(&) .breadcrumb,
+  :where(&) .pagination,
+  :where(&) .menu-item,
+  :where(&) .tooltip {
+    font-size: 13px;
+    font-weight: var(--bs-font-weight-medium);
+    line-height: 22px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+  }
+
+  /* Navs */
+
+  :where(&) .nav-tabs {
+    .nav-link:not(.active) {
+      background-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+      border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    }
+  }
+
+  :where(&) .nav-pills {
+    .nav-link {
+      border: 1px solid transparent;
+    }
+
+    .nav-link.active,
+    .nav-link:hover,
+    .nav-link:focus {
+      background-color: light-dark(var(--bs-gray-200), var(--bs-gray-800));
+      border-color: light-dark(var(--bs-gray-300), var(--bs-gray-700));
+    }
+
+    .nav-link.disabled {
+      background-color: transparent;
+      border-color: transparent;
+    }
+  }
+
+  :where(&) .breadcrumb {
+    --bs-breadcrumb-padding-y: .375rem;
+    --bs-breadcrumb-padding-x: .75rem;
+    border: 1px solid light-dark(var(--bs-gray-300), var(--bs-gray-700));
+  }
+
+  :where(&) .pagination {
+    a:hover {
+      text-decoration: none;
+    }
+  }
+
+  /* Indicators */
+
+  :where(&) .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border: none;
+
+    a,
+    .alert-link {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  /* Headings */
+
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: var(--chulapa-heading-letter-spacing);
+  }
+
+  /* Vertical pills */
+
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+
+  /* Typography */
+
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Bootstrap darkens hover and active fills with relative colors, which turn
+     a tinted gray pinkish. Mix toward black instead. */
+
+  :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
+    --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: color-mix(in oklab, var(--bs-theme-bg) 86%, var(--bs-black));
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+  }
+}

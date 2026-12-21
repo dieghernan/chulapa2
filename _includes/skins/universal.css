@@ -7,6 +7,8 @@ color-scheme: light;
 --bs-fg-body: #212529;
 --bs-body-font-family: Roboto, system-ui, sans-serif;
 --bs-heading-font-family: Roboto, system-ui, sans-serif;
+--chulapa-heading-letter-spacing: 0.08em;
+--chulapa-heading-text-transform: uppercase;
 --bs-heading-font-weight: 700;
 --bs-font-mono: "Roboto Mono", ui-monospace, monospace;
 --bs-primary-base: #986dbd;
@@ -44,8 +46,8 @@ color-scheme: light;
 {% include skins/navbar.css %}
 
 & :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: var(--chulapa-heading-letter-spacing);
+  text-transform: var(--chulapa-heading-text-transform);
 }
 
 & :where(.chulapa-navbar :is(.navbar-brand, .nav-link)) {

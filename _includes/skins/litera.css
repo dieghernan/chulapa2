@@ -1,10 +1,8 @@
 /*!
- * Bootswatch Litera 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/litera
+ * Bootswatch Litera 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/litera
 {% include skins/bootswatch-license.txt %}
 */
-color-scheme: light;
-
 {% include skins/bootswatch-hues.css hues='blue:#4582ec,indigo:#7f52e9,purple:#6f42c1,pink:#e83e8c,red:#e74041,orange:#fd7e14,yellow:#f9a927,green:#02b875,teal:#20c997,cyan:#17a2b8' %}
 --bs-gray-025: #fafbfc;
 --bs-gray-050: #f6f7f8;
@@ -50,17 +48,32 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-white);
 --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-050));
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: -0.02em;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
    colors. */
---chulapa-skin-nav-bg: var(--bs-primary-bg);
---chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
---chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
-{% include skins/navbar.css %}
+--chulapa-skin-nav-bg: light-dark(var(--bs-primary-bg), var(--bs-bg-body));
+--chulapa-skin-nav-fg: light-dark(color-mix(in oklch, var(--bs-white) 55%, transparent), var(--bs-fg-body));
+--chulapa-skin-nav-hover: light-dark(color-mix(in oklch, var(--bs-white) 75%, transparent), var(--bs-link-hover-color));
+--chulapa-skin-nav-active: light-dark(var(--bs-white), var(--bs-link-color));
+--chulapa-skin-nav-brand: light-dark(var(--bs-white), var(--bs-fg-body));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
+--chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
+{% include skins/navbar.css light_menu_ink='black' %}
+
+{% include skins/filled-callouts.css %}
+
+/* The drawer close button draws its focus ring in the menu ink. */
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: light-dark(var(--bs-black), var(--chulapa-skin-nav-fg));
+}
+
+/* The dark menu items turn to the body text on hover and focus. */
+&:where([data-bs-theme="dark"]) .chulapa-navbar .menu {
+  --bs-menu-item-hover-color: var(--bs-fg-body);
+}
+{% include skins/native-mode-compositions.css light_project_ink='black' dark_primary_ink='black' dark_secondary_ink='black' %}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
@@ -196,7 +209,7 @@ color-scheme: light;
   :where(&) .h2,
   :where(&) h3,
   :where(&) .h3 {
-    letter-spacing: -0.02em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);

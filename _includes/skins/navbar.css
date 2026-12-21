@@ -19,6 +19,35 @@
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
 
+{% if include.light_menu_ink %}
+&:where([data-bs-theme="light"]) {
+  & .chulapa-navbar .menu {
+    --bs-menu-item-color: var(--bs-{{ include.light_menu_ink }});
+    --bs-menu-item-hover-color: var(--bs-{{ include.light_menu_ink }});
+    --bs-menu-item-active-color: var(--bs-{{ include.light_menu_ink }});
+  }
+
+  & .chulapa-navbar .drawer-title {
+    color: var(--bs-{{ include.light_menu_ink }});
+  }
+}
+{% endif %}
+
+{% if include.dark_menu_ink %}
+&:where([data-bs-theme="dark"]) .chulapa-navbar .menu {
+  --bs-menu-item-color: var(--bs-{{ include.dark_menu_ink }});
+  --bs-menu-item-hover-color: var(--bs-{{ include.dark_menu_ink }});
+  --bs-menu-item-active-color: var(--bs-{{ include.dark_menu_ink }});
+}
+{% endif %}
+
+{% assign dark_drawer_ink = include.dark_drawer_ink | default: include.dark_menu_ink %}
+{% if dark_drawer_ink %}
+&:where([data-bs-theme="dark"]) .chulapa-navbar .drawer-title {
+  color: var(--bs-{{ dark_drawer_ink }});
+}
+{% endif %}
+
 {% if include.hover_background %}
 & :where(.chulapa-navbar .nav-link:is(:hover, :focus-visible)) {
   background-color: var(--chulapa-skin-nav-hover-bg);

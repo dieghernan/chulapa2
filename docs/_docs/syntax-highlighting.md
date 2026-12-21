@@ -17,7 +17,7 @@ this page. To use a palette on your site, copy the setting it shows into
 explains.
 
 <div class="catalog-picker sticky-top my-7">
-  <form class="theme-info theme-subtle theme-border p-3" id="highlight-preview" aria-label="Highlighting palette preview">
+  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="highlight-preview" aria-label="Highlighting palette preview">
     <div class="row align-items-center">
       <div class="col-auto">
         <label for="highlight-palette" class="col-form-label-sm">Palette</label>
