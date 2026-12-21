@@ -355,6 +355,17 @@ caption below it.</li>
 For a single image with a caption, see
 <a href="first-post-and-page#3-write-a-post">Add a post, a page and an image</a>.</p>
 
+<p>To open a single image in PhotoSwipe, link it to its file and mark the link
+with <code class="language-plaintext highlighter-rouge">data-photoswipe="image"</code>:</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="nv">![Rooftops of Madrid</span><span class="p">](</span><span class="sx">/assets/img/rooftops.jpg</span><span class="p">)</span>](/assets/img/rooftops.jpg){: data-photoswipe="image"}
+</code></pre></div></div>
+
+<p>The image opens on its own, with its alternative text as the caption. Write
+that text: it also names the link, which otherwise gets a numbered “Open
+image” label once the script runs. A caption paragraph below the image still
+works. Without JavaScript, the link opens the file.</p>
+
 <h2 id="video-and-audio" aria-label="Video and audio">Video and audio<a href="#video-and-audio" class="chulapa-heading-anchor" title="Permalink to Video and audio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video and audio</span></a></h2>
 
 <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/video.html<span class="w"> </span><span class="na">provider</span><span class="o">=</span><span class="s2">"youtube"</span><span class="w"> </span><span class="na">id</span><span class="o">=</span><span class="s2">"1hXYuWTWVww"</span><span class="w"> </span><span class="na">name</span><span class="o">=</span><span class="s2">"Menorca, Isla Bonita"</span><span class="w"> </span><span class="cp">%}</span>
@@ -503,6 +514,15 @@ see the <a href="configuration#icons">icons reference</a>.</p>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
+            data-viewer-label="Image gallery"
+            data-viewer-image="Image viewer"
+            data-viewer-open-number="Open image %number%"
+            data-viewer-close="Close"
+            data-viewer-zoom="Zoom"
+            data-viewer-previous="Previous"
+            data-viewer-next="Next"
+            data-viewer-error="The image cannot be loaded."></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard

@@ -1120,6 +1120,18 @@ See the [gallery demos](https://dieghernan.github.io/chulapa2/demo/12-image-gall
 For a single image with a caption, see
 [Add a post, a page and an image](first-post-and-page#3-write-a-post).
 
+To open a single image in PhotoSwipe, link it to its file and mark the link
+with `data-photoswipe="image"`:
+
+```markdown
+[![Rooftops of Madrid](/assets/img/rooftops.jpg)](/assets/img/rooftops.jpg){: data-photoswipe="image"}
+```
+
+The image opens on its own, with its alternative text as the caption. Write
+that text: it also names the link, which otherwise gets a numbered "Open
+image" label once the script runs. A caption paragraph below the image still
+works. Without JavaScript, the link opens the file.
+
 ## Video and audio
 
 ```liquid

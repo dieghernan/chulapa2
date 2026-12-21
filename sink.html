@@ -875,15 +875,16 @@ Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p"
 <h3 id="images-and-figures" aria-label="Images and figures">Images and figures<a href="#images-and-figures" class="chulapa-heading-anchor" title="Permalink to Images and figures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and figures</span></a></h3>
 
 <p>Put the caption in a paragraph after the image. Add <code class="language-plaintext highlighter-rouge">{: .caption}</code> on the
-next line.</p>
+next line. Link the image to its file and add <code class="language-plaintext highlighter-rouge">{: data-photoswipe="image"}</code>
+to open it full screen.</p>
 
-<figure class="chulapa-figure"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /><figcaption class="caption">A cobbled street in Madrid.</figcaption></figure>
+<figure class="chulapa-figure"><a href="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" data-photoswipe="image"><img src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A narrow cobbled street in Madrid lined with tall historic buildings" /></a><figcaption class="caption">A cobbled street in Madrid.</figcaption></figure>
 
 <details class="mt-3 mb-6">
   <summary class="fs-xs">View source</summary>
 
   <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
-<span class="p">![</span><span class="nv">A narrow cobbled street in Madrid lined with tall historic buildings</span><span class="p">](</span><span class="sx">https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</span><span class="p">)</span>
+<span class="p">[</span><span class="nv">![A narrow cobbled street in Madrid lined with tall historic buildings</span><span class="p">](</span><span class="sx">https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80</span><span class="p">)</span>](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80){: data-photoswipe="image"}
 
 A cobbled street in Madrid.
 {: .caption}
@@ -931,7 +932,7 @@ A cobbled street in Madrid.
 
 <p>Select an image to open it full screen in PhotoSwipe.</p>
 
-<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
+<div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
   <a class="chulapa-photoswipe-item d-block" href="https://picsum.photos/id/1015/1200/800" aria-label="Open image: A blue fjord between steep, rocky mountains">
     <img class="chulapa-masonry-img" src="https://picsum.photos/id/1015/1200/800" alt="A blue fjord between steep, rocky mountains" loading="lazy" />
   </a>
@@ -993,7 +994,7 @@ A cobbled street in Madrid.
 
 <h4 id="carousel" aria-label="Carousel">Carousel<a href="#carousel" class="chulapa-heading-anchor" title="Permalink to Carousel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Carousel</span></a></h4>
 
-<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Landscape illustrations" data-bs-autoplay="true" data-bs-interval="4000" data-photoswipe-gallery="carousel" data-viewer-label="Image gallery" data-viewer-close="Close" data-viewer-zoom="Zoom" data-viewer-previous="Previous" data-viewer-next="Next" data-viewer-error="The image cannot be loaded.">
+<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Landscape illustrations" data-bs-autoplay="true" data-bs-interval="4000" data-photoswipe-gallery="carousel">
   <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 3">
       <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image: Illustrated dunes">
         <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
@@ -1418,7 +1419,15 @@ Leaflet’s square corners.</p>
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/carousel.js"></script>
-    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_photoswipe.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_photoswipe.js" data-chulapa-photoswipe
+            data-viewer-label="Image gallery"
+            data-viewer-image="Image viewer"
+            data-viewer-open-number="Open image %number%"
+            data-viewer-close="Close"
+            data-viewer-zoom="Zoom"
+            data-viewer-previous="Previous"
+            data-viewer-next="Next"
+            data-viewer-error="The image cannot be loaded."></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/ch_ytdefer/ch_ytdefer.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
