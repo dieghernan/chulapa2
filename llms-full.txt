@@ -3308,7 +3308,8 @@ Each page has one Schema.org JSON-LD graph in `<head>`:
 Each entity has a stable `@id`: the canonical URL for the page, plus a
 fragment for its parts, such as `#article`, `#breadcrumb` and
 `#primaryimage`. Site-wide entities hang off the home URL: `#website`,
-`#publisher` and `#author`.
+`#publisher` and `#author`. A page author's `#author` hangs off their
+`url`, or off the page's canonical URL when they have none.
 
 ### Videos
 
