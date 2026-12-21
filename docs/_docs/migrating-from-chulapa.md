@@ -480,10 +480,10 @@ author's `h-card` gives its photo as `<data class="u-photo" value="...">`
 instead of an `<img>`, so a Microformats2 parser returns the photo as a URL
 string rather than an object with `value` and `alt`.
 
-The theme's markup around and inside the article text changes, so a tool
-that compares the HTML of each post sees every post as changed once after
-the migration. For example, a Webmention sender that keys its deliveries by
-a digest of the content resends each mention on the first deployment.
+The theme's markup changes on every page, including around the article
+text. Tools that detect changes from the generated HTML, such as update
+notifications, caches or content checksums, treat every page as changed
+once, on the first deployment after the migration.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -722,10 +722,10 @@ optional.
 <span class="chulapa">chulapa2</span>'s includes trim the whitespace around their HTML. In a
 Markdown page, a tag with whitespace control, such as
 `{%- assign posts = site.posts %}`, can now remove the blank line that
-Kramdown needs between two blocks. The
-next block then joins the previous paragraph, and an attribute list such as
-`{: .mb-5 }` shows as text. Keep a blank line before each block, and drop
-the `-` from tags that sit between blocks.
+Kramdown needs between two blocks. The next block then joins the previous
+paragraph, and an attribute list such as `{: .mb-5 }` shows as text. Keep a
+blank line before each block, and drop the `-` from tags that sit between
+blocks.
 
 ## Update custom CSS
 

@@ -258,9 +258,10 @@ chulapa2 opens in the site's primary color mode, so emulating
 `prefers-color-scheme` alone does not switch it. Store the mode before the
 page loads, for example with
 `localStorage.setItem("chulapa2-color-mode", "dark")` in an init script.
-Client-side integrations that query a service by the page's URL, such as
-webmention.io, find nothing for a local origin. Rewrite the target to the
-public URL in the browser test, or check them after deployment. Check:
+Client-side integrations that load data for the page's URL, such as
+comment, reaction or analytics widgets, find nothing for a local origin.
+Point their requests at the public URL in the browser test, or check them
+after deployment. Check:
 
 - Navigation, including the mobile menu and the search dialog.
 - Blog pagination links, the search results for a known word, and the 404
