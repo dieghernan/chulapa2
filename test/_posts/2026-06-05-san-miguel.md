@@ -15,6 +15,7 @@ description: 'Read about &lt;/script&gt; &amp; &quot;markets&quot;.'
 last_modified_at: 2026-11-20T12:00:00Z
 author:
   name: Guest Author
+  url: https://example.com/guest/
   avatar: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
   links:
     - url: https://example.com/guest-profile
