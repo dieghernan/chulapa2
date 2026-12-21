@@ -151,8 +151,9 @@ out. Add `mark_lines="3 4"` to highlight lines 3 and 4, with or without
 
 ## Copy buttons
 
-Code blocks get a copy button. Its icon turns into a check mark for two
-seconds after each copy. To copy any other text, such as a command, add a
+Code blocks get a copy button. For two seconds after each copy, its icon
+turns into a check mark, or a cross if the copy failed, and devices with a
+mouse also show a tooltip. To copy any other text, such as a command, add a
 hidden button with the text in `data-chulapa-copy`:
 
 ```html

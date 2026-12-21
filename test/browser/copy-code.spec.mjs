@@ -117,9 +117,13 @@ test("reports a failed copy and lets keyboard users scroll long lines", async ({
   });
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("test/snippets/code/");
-  await page.getByRole("button", { name: "Copy code to clipboard" }).first().click();
+  const button = page.getByRole("button", { name: "Copy code to clipboard" }).first();
+  await button.click();
   await expect(page.getByRole("tooltip")).toHaveText("Unable to copy");
   await expect(page.getByText("Unable to copy code")).toBeAttached();
+  // The icon shows the failure too, then returns.
+  await expect(button.locator(".bi-x-lg")).toHaveCount(1);
+  await expect(button.locator(".bi-copy")).toHaveCount(1, { timeout: 4000 });
   // Only code wider than its block takes a tab stop.
   const codes = page.locator("pre.chulapa-copy-pre > code");
   await expect(codes.first()).toHaveAttribute("tabindex", "0");
@@ -127,4 +131,20 @@ test("reports a failed copy and lets keyboard users scroll long lines", async ({
   // Printed pages leave the button out.
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("button", { name: "Copy code to clipboard" }).first()).toBeHidden();
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 900 }, hasTouch: true, isMobile: true });
+
+  test("confirms a copy with the icon and the live region, without a tooltip", async ({ page }) => {
+    await page.goto("test/snippets/code/");
+    expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(false);
+    const button = page.getByRole("button", { name: "Copy code to clipboard" }).first();
+    await button.tap();
+    expect(await clipboard(page)).toMatch(/^def market_hours\(stall\)\n/);
+    await expect(button.locator(".bi-check-lg")).toHaveCount(1);
+    await expect(page.getByText("Code copied to clipboard")).toBeAttached();
+    await expect(page.getByRole("tooltip")).toHaveCount(0);
+    await expect(button.locator(".bi-copy")).toHaveCount(1, { timeout: 4000 });
+  });
 });
