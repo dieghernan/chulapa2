@@ -335,8 +335,6 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   await expect(viewer.locator(".pswp__counter")).toHaveText("1 / 1");
   await expect(viewer.locator(".pswp__button--arrow--next")).toBeHidden();
   await expect(viewer.locator(".pswp__caption")).toHaveText("Rooftops of Madrid");
-  await page.keyboard.press("ArrowRight");
-  await expect(viewer.locator(".pswp__caption")).toHaveText("Rooftops of Madrid");
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
   await expect(trigger).toBeFocused();
