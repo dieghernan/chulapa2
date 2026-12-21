@@ -1283,6 +1283,13 @@ main {
    so leave it out. */
 /* The summary stays a block, so text and inline elements such as <code>
    flow as one line of text. The chevron sits in its start padding. */
+/* Bootstrap spaces paragraphs, code and figures but not native disclosures.
+   Give the ones without a class, in the content and the citation, the same
+   bottom margin; components with a class set their own spacing. */
+:where(main details:not([class])) {
+  margin-block: 0 var(--bs-spacer);
+}
+
 details:not(.accordion-item) > summary {
   display: block;
   inline-size: fit-content;

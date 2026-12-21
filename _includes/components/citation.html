@@ -61,7 +61,7 @@
 <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
               <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
               <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
-              <p class="chulapa-citation-text ps-5 mb-0">
+              <p class="chulapa-citation-text ps-5 mb-3">
                 {%- if citation_apa_authors != empty %}
                 {{ citation_apa_authors }}{% assign citation_last = citation_apa_authors | slice: -1 %}{% unless citation_last == '.' %}.{% endunless %} {{ citation_apa_date }} {{ citation_apa_title }}
                 {%- else %}
@@ -70,7 +70,7 @@
                 {%- if citation_apa_source != empty %} {{ citation_apa_source }}{% endif %}
                 {%- if citation_link != empty %} <a class="text-break" href="{{ citation_link | escape }}">{{ citation_link | escape }}</a>{% endif %}
               </p>
-              <details class="mt-3">
+              <details>
                 <summary>BibTeX</summary>
                 {%- assign citation_bib_container = 'howpublished' -%}
                 {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}

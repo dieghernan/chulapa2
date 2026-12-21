@@ -51,6 +51,19 @@ test("draws one chevron on native disclosures and leaves Bootstrap's accordion a
   expect(layout.textStart).toBeCloseTo(layout.paddingStart, 0);
   expect(layout.lines).toBeGreaterThan(1);
 
+  // A disclosure written in the content gets the paragraphs' bottom margin,
+  // and so does the citation's BibTeX disclosure.
+  const margins = await page.evaluate(() => {
+    const content = document.querySelector("main p");
+    const plain = document.createElement("details");
+    plain.innerHTML = "<summary>Plain</summary><p>Body</p>";
+    content.after(plain);
+    const read = (element) => { const style = getComputedStyle(element); return [style.marginTop, style.marginBottom]; };
+    return { plain: read(plain), paragraph: read(content), citation: read(document.querySelector(".chulapa-citation details")) };
+  });
+  expect(margins.plain).toEqual(["0px", margins.paragraph[1]]);
+  expect(margins.citation).toEqual(margins.plain);
+
   await page.goto("./");
   const header = page.locator("#bootstrap-kitchen-sink details.accordion-item > summary").first();
   await expect(header).toBeVisible();
