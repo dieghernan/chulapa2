@@ -720,8 +720,9 @@ optional.
 ### Liquid tags in Markdown
 
 <span class="chulapa">chulapa2</span>'s includes trim the whitespace around their HTML. In a
-Markdown page, a tag with whitespace control, such as `{%- assign posts = site.posts %}`,
-can now remove the blank line that Kramdown needs between two blocks. The
+Markdown page, a tag with whitespace control, such as
+`{%- assign posts = site.posts %}`, can now remove the blank line that
+Kramdown needs between two blocks. The
 next block then joins the previous paragraph, and an attribute list such as
 `{: .mb-5 }` shows as text. Keep a blank line before each block, and drop
 the `-` from tags that sit between blocks.
