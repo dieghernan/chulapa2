@@ -12,3 +12,5 @@ color-scheme: light;
 --bs-warning-base: #f4f133;
 
 {% include skins/tophat.css labels='white,black,black,black,black,black,var(--tophat-inverse-label)' %}
+
+{% include skins/subtle-callouts.css %}

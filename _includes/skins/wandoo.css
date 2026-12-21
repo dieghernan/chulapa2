@@ -15,3 +15,5 @@ color-scheme: light;
 {% include skins/tophat.css labels='black,black,white,white,black,black,var(--tophat-inverse-label)' %}
 --bs-link-color: #cc2640;
 --chulapa-hero-color: #000000;
+
+{% include skins/subtle-callouts.css %}
