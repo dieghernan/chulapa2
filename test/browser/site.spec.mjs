@@ -262,7 +262,7 @@ test("emits structured data for posts with their own author and images", async (
     description: webpage.description,
     datePublished: expect.stringMatching(/^2026-06-05T/),
     dateModified: expect.stringMatching(/^2026-11-20T/),
-    author: { "@id": `${page.url()}#author` },
+    author: { "@id": "https://example.com/guest/#author" },
     keywords: ["madrid", "markets"],
     articleSection: expect.arrayContaining(["food"]),
     image: [
@@ -271,9 +271,10 @@ test("emits structured data for posts with their own author and images", async (
     ],
     publisher: { "@id": `${base}/#publisher` },
   });
-  // A page author gets an ID on its page, as in chulapa.
+  // A page author's ID hangs off their own URL, as in chulapa.
   expect(author).toEqual({
-    "@type": "Person", "@id": `${page.url()}#author`, name: "Guest Author",
+    "@type": "Person", "@id": "https://example.com/guest/#author", name: "Guest Author",
+    url: "https://example.com/guest/",
     image: `${base}/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg`,
     sameAs: ["https://example.com/guest-profile"],
   });
@@ -281,7 +282,7 @@ test("emits structured data for posts with their own author and images", async (
     "@type": "Person", "@id": article.publisher["@id"],
     name: "Fixture Author", url: `${base}/`, image: `${base}/test/assets/img/kitchen-sink/harbor.webp`,
   });
-  await expect(page.locator('head meta[property="article:author"]')).toHaveCount(0);
+  await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", "https://example.com/guest/");
   await page.goto("test/tokens/test/posts/tapas/");
   await expect(page.locator('head meta[property="article:author"]')).toHaveAttribute("content", `${base}/test/article/`);
   await expect(page.locator("main > .p-author.h-card .p-name")).toHaveText("Fixture Author");

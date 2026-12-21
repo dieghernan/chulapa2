@@ -42,7 +42,9 @@
     {%- assign jsonld_author = resolved_author -%}
     {%- assign jsonld_author_name = jsonld_author.name | strip_html | normalize_whitespace -%}
     {%- if resolved_page_author -%}
-      {%- assign jsonld_author_id = metadata_canonical | append: '#author' -%}
+      {%- comment -%} As in chulapa, a page author's ID hangs off their own URL, so a guest keeps one ID across posts. {%- endcomment -%}
+      {%- capture jsonld_author_url -%}{%- include snippets/jsonld-url.html value=jsonld_author.url -%}{%- endcapture -%}
+      {%- assign jsonld_author_id = jsonld_author_url | default: metadata_canonical | split: '#' | first | append: '#author' -%}
     {%- else -%}
       {%- assign jsonld_author_id = jsonld_home | append: '#author' -%}
     {%- endif -%}
