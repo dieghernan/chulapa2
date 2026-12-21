@@ -12,6 +12,7 @@ https://dieghernan.github.io/chulapa2/demo/11-mermaid-diagrams
 https://dieghernan.github.io/chulapa2/demo/12-image-galleries
 https://dieghernan.github.io/chulapa2/demo/13-video-and-audio
 https://dieghernan.github.io/chulapa2/demo/14-citation
+https://dieghernan.github.io/chulapa2/demo/15-full-page-app
 https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance
 https://dieghernan.github.io/chulapa2/docs/ai-tools
 https://dieghernan.github.io/chulapa2/docs/architecture

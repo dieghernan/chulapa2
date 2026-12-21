@@ -2583,7 +2583,7 @@ in `_config.yml`. Sharing and search engine keys are in
 | --- | --- |
 | `default` | The navbar, the [header](#header), the article with its options, and the footer. Use it for posts and pages. |
 | `landingpage` | `default` on the hero's colors, from the header to the footer. For a home or product page. |
-| `minimal` | Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page. |
+| `minimal` | Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page or a [full-page app](#full-page-apps). |
 | `archive` | `default` followed by every document by year, newest first. |
 | `indexcategory` | `default` followed by the documents as cards. |
 | `cloudtag`, `cloudcategory` | `default` followed by a tag or category cloud and each term's documents. |
@@ -2595,6 +2595,35 @@ Give every page a layout with a front matter default, as
 Compare the [default page](https://dieghernan.github.io/chulapa2/demo/01-plain-page),
 [landing page](https://dieghernan.github.io/chulapa2/demo/05-landing-page) and
 [minimal layout](https://dieghernan.github.io/chulapa2/demo/08-minimal-layout) demos.
+
+### Full-page apps
+
+A map, a viewer or another tool can take the whole screen below the navbar.
+Set `fill_viewport: true` on a `minimal` page. The page then fits the screen
+height, also on phones whose browser bars come and go. The navbar keeps its
+height and the content fills the rest.
+
+```yaml
+---
+layout: minimal
+title: Map
+fill_viewport: true
+show_footer: false
+---
+```
+
+When the page writes its own `<main>`, give it Bootstrap's `flex-fill` and
+`min-h-0` classes so it fills the space and can shrink to it:
+
+```html
+<main class="flex-fill min-h-0">
+  <div id="map" class="h-100"></div>
+</main>
+```
+
+A page without its own `<main>` gets one with these classes. With the
+footer on, the footer stays at the bottom of the screen. See the
+[full-page app demo](https://dieghernan.github.io/chulapa2/demo/15-full-page-app).
 
 ### Navbar and footer
 

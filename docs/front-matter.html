@@ -299,7 +299,7 @@ in <code class="language-plaintext highlighter-rouge">_config.yml</code>. Sharin
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">minimal</code></td>
-      <td>Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page.</td>
+      <td>Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page or a <a href="#full-page-apps">full-page app</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">archive</code></td>
@@ -326,6 +326,33 @@ in <code class="language-plaintext highlighter-rouge">_config.yml</code>. Sharin
 <p>Compare the <a href="../demo/01-plain-page">default page</a>,
 <a href="../demo/05-landing-page">landing page</a> and
 <a href="../demo/08-minimal-layout">minimal layout</a> demos.</p>
+
+<h3 id="full-page-apps" aria-label="Full-page apps">Full-page apps<a href="#full-page-apps" class="chulapa-heading-anchor" title="Permalink to Full-page apps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Full-page apps</span></a></h3>
+
+<p>A map, a viewer or another tool can take the whole screen below the navbar.
+Set <code class="language-plaintext highlighter-rouge">fill_viewport: true</code> on a <code class="language-plaintext highlighter-rouge">minimal</code> page. The page then fits the screen
+height, also on phones whose browser bars come and go. The navbar keeps its
+height and the content fills the rest.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">minimal</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Map</span>
+<span class="na">fill_viewport</span><span class="pi">:</span> <span class="kc">true</span>
+<span class="na">show_footer</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<p>When the page writes its own <code class="language-plaintext highlighter-rouge">&lt;main&gt;</code>, give it Bootstrap’s <code class="language-plaintext highlighter-rouge">flex-fill</code> and
+<code class="language-plaintext highlighter-rouge">min-h-0</code> classes so it fills the space and can shrink to it:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;main</span> <span class="na">class=</span><span class="s">"flex-fill min-h-0"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;div</span> <span class="na">id=</span><span class="s">"map"</span> <span class="na">class=</span><span class="s">"h-100"</span><span class="nt">&gt;&lt;/div&gt;</span>
+<span class="nt">&lt;/main&gt;</span>
+</code></pre></div></div>
+
+<p>A page without its own <code class="language-plaintext highlighter-rouge">&lt;main&gt;</code> gets one with these classes. With the
+footer on, the footer stays at the bottom of the screen. See the
+<a href="../demo/15-full-page-app">full-page app demo</a>.</p>
 
 <h3 id="navbar-and-footer" aria-label="Navbar and footer">Navbar and footer<a href="#navbar-and-footer" class="chulapa-heading-anchor" title="Permalink to Navbar and footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Navbar and footer</span></a></h3>
 
@@ -816,7 +843,7 @@ for the navbar and footer only.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#layouts" class="nav-link">Layouts</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#navbar-and-footer" class="nav-link">Navbar and footer</a></li><li class="nav-item d-block"><a href="#listing-layouts" class="nav-link">Listing layouts</a></li></ul></li><li class="nav-item d-block"><a href="#header" class="nav-link">Header</a></li><li class="nav-item d-block"><a href="#article-header" class="nav-link">Article header</a></li><li class="nav-item d-block"><a href="#tables-of-contents" class="nav-link">Tables of contents</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#article-footer" class="nav-link">Article footer</a></li><li class="nav-item d-block"><a href="#citation" class="nav-link">Citation</a></li><li class="nav-item d-block"><a href="#math-and-diagrams" class="nav-link">Math and diagrams</a></li><li class="nav-item d-block"><a href="#language-and-indexing" class="nav-link">Language and indexing</a></li><li class="nav-item d-block"><a href="#custom-layouts" class="nav-link">Custom layouts</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#layouts" class="nav-link">Layouts</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#full-page-apps" class="nav-link">Full-page apps</a></li><li class="nav-item d-block"><a href="#navbar-and-footer" class="nav-link">Navbar and footer</a></li><li class="nav-item d-block"><a href="#listing-layouts" class="nav-link">Listing layouts</a></li></ul></li><li class="nav-item d-block"><a href="#header" class="nav-link">Header</a></li><li class="nav-item d-block"><a href="#article-header" class="nav-link">Article header</a></li><li class="nav-item d-block"><a href="#tables-of-contents" class="nav-link">Tables of contents</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#article-footer" class="nav-link">Article footer</a></li><li class="nav-item d-block"><a href="#citation" class="nav-link">Citation</a></li><li class="nav-item d-block"><a href="#math-and-diagrams" class="nav-link">Math and diagrams</a></li><li class="nav-item d-block"><a href="#language-and-indexing" class="nav-link">Language and indexing</a></li><li class="nav-item d-block"><a href="#custom-layouts" class="nav-link">Custom layouts</a></li></ul>
                 </nav>
               </div>
             </dialog>
