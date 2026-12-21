@@ -159,6 +159,10 @@
 
 
 
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
 & :where(.table thead) {
   --bs-table-bg: #000033;
   --bs-table-color: white;
@@ -322,6 +326,10 @@
 
 
 
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
 
 & :where(.table thead) {
   --bs-table-bg: #000033;

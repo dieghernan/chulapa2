@@ -214,6 +214,32 @@ SOFTWARE.
 
 & :where(.btn-sm) { --bs-btn-border-radius: .8rem; }
 & :where(.btn-lg) { --bs-btn-border-radius: 1.6rem; }
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+/* Use the skin's tinted alert surfaces, borders and corners, and keep the
+   callout's band, title and icon. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  background-color: var(--_callout-subtle);
+  border-color: var(--_callout-border);
+  border-radius: var(--bs-radius-7);
+}
+
+& .callout-note { --_callout-subtle: var(--bs-info-bg-subtle); --_callout-border: var(--bs-info-border); }
+& .callout-tip { --_callout-subtle: var(--bs-success-bg-subtle); --_callout-border: var(--bs-success-border); }
+& .callout-important { --_callout-subtle: var(--bs-primary-bg-subtle); --_callout-border: var(--bs-primary-border); }
+& .callout-warning { --_callout-subtle: var(--bs-warning-bg-subtle); --_callout-border: var(--bs-warning-border); }
+& .callout-caution { --_callout-subtle: var(--bs-danger-bg-subtle); --_callout-border: var(--bs-danger-border); }
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -429,6 +455,33 @@ SOFTWARE.
 
 & :where(.btn-sm) { --bs-btn-border-radius: .8rem; }
 & :where(.btn-lg) { --bs-btn-border-radius: 1.6rem; }
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+/* Use the skin's tinted alert surfaces, borders and corners, and keep the
+   callout's band, title and icon. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  background-color: var(--_callout-subtle);
+  border-color: var(--_callout-border);
+  border-radius: var(--bs-radius-7);
+}
+
+& .callout-note { --_callout-subtle: var(--bs-info-bg-subtle); --_callout-border: var(--bs-info-border); }
+& .callout-tip { --_callout-subtle: var(--bs-success-bg-subtle); --_callout-border: var(--bs-success-border); }
+& .callout-important { --_callout-subtle: var(--bs-primary-bg-subtle); --_callout-border: var(--bs-primary-border); }
+& .callout-warning { --_callout-subtle: var(--bs-warning-bg-subtle); --_callout-border: var(--bs-warning-border); }
+& .callout-caution { --_callout-subtle: var(--bs-danger-bg-subtle); --_callout-border: var(--bs-danger-border); }
+
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(

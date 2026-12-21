@@ -169,6 +169,13 @@
 
 
 
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
 & :where(.table thead) {
   --bs-table-bg: #ffffff;
   --bs-table-color: black;
@@ -367,6 +374,13 @@
 }
 
 
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
 
 & :where(.table thead) {
   --bs-table-bg: #ffffff;

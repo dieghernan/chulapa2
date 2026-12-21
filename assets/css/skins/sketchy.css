@@ -271,11 +271,6 @@ THE SOFTWARE.
 
 
 
-/* The drawer title takes the brand color, not the dimmed link ink. */
-& .chulapa-navbar .drawer-title {
-  color: var(--chulapa-skin-nav-brand);
-}
-
 /* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
 & .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
   outline-color: var(--chulapa-skin-nav-brand);
@@ -1163,11 +1158,6 @@ THE SOFTWARE.
 
 
 
-
-/* The drawer title takes the brand color, not the dimmed link ink. */
-& .chulapa-navbar .drawer-title {
-  color: var(--chulapa-skin-nav-brand);
-}
 
 /* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
 & .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {

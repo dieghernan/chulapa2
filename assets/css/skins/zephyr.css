@@ -315,11 +315,6 @@ THE SOFTWARE.
   outline-color: var(--chulapa-skin-nav-fg);
 }
 
-/* The drawer title takes the navbar ink instead of the heading color. */
-& .chulapa-navbar .drawer-title {
-  color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
-}
-
 /* The series bar keeps 3:1 on its dark track. */
 & .chulapa-series-progress {
   --bs-progress-bar-bg: light-dark(var(--bs-primary-fg), var(--bs-primary-fg-emphasis));
@@ -939,11 +934,6 @@ THE SOFTWARE.
 /* The drawer close button draws its focus ring in the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
-}
-
-/* The drawer title takes the navbar ink instead of the heading color. */
-& .chulapa-navbar .drawer-title {
-  color: var(--chulapa-skin-nav-brand, var(--chulapa-skin-nav-fg));
 }
 
 /* The series bar keeps 3:1 on its dark track. */

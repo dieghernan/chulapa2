@@ -162,9 +162,27 @@
 
 
 
-& :where(.chulapa-navbar) {
+/* As in Chulapa, the site footer takes the navbar's heavier face. */
+& :where(.chulapa-navbar, .chulapa-footer) {
   font-family: "Inter Tight", Roboto, sans-serif;
   font-weight: var(--bs-heading-font-weight);
+}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+/* Chulapa's GitDev set the icons of links that keep the text color in the
+   link color. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+  color: var(--bs-link-color);
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -333,9 +351,27 @@
 
 
 
-& :where(.chulapa-navbar) {
+/* As in Chulapa, the site footer takes the navbar's heavier face. */
+& :where(.chulapa-navbar, .chulapa-footer) {
   font-family: "Inter Tight", Roboto, sans-serif;
   font-weight: var(--bs-heading-font-weight);
+}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+/* Chulapa's GitDev set the icons of links that keep the text color in the
+   link color. */
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+  color: var(--bs-link-color);
 }
 
 
