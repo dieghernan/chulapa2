@@ -27,6 +27,13 @@ color-scheme: dark;
 --chulapa-skin-nav-disabled: #414141;
 {% include skins/navbar.css %}
 
+/* The Project link keeps a 3:1 boundary on the light page. */
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
 & :where(.table thead) {
   --bs-table-bg: #1ed760;
   --bs-table-color: black;
