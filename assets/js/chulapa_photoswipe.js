@@ -80,25 +80,34 @@ function initializePhotoSwipe(root = document) {
     return bootstrap;
   };
 
-  // The gallery carries the viewer's labels in the page's language.
-  const viewerText = ({ dataset }) => ({
-    label: dataset.viewerLabel || "Image gallery",
+  // The module's script tag carries the viewer's labels in the page's language.
+  const labels = root.querySelector("script[data-chulapa-photoswipe]")?.dataset ?? {};
+  const text = {
+    label: labels.viewerLabel || "Image gallery",
     options: {
-      closeTitle: dataset.viewerClose || "Close",
-      zoomTitle: dataset.viewerZoom || "Zoom",
-      arrowPrevTitle: dataset.viewerPrevious || "Previous",
-      arrowNextTitle: dataset.viewerNext || "Next",
-      errorMsg: dataset.viewerError || "The image cannot be loaded.",
+      closeTitle: labels.viewerClose || "Close",
+      zoomTitle: labels.viewerZoom || "Zoom",
+      arrowPrevTitle: labels.viewerPrevious || "Previous",
+      arrowNextTitle: labels.viewerNext || "Next",
+      errorMsg: labels.viewerError || "The image cannot be loaded.",
     },
-  });
+  };
 
-  for (const gallery of root.querySelectorAll("[data-photoswipe-gallery]")) {
-    const text = viewerText(gallery);
-    const links = Array.from(gallery.querySelectorAll("a.chulapa-photoswipe-item"));
+  // A gallery opens its linked images together. A linked image marked with
+  // data-photoswipe outside a gallery opens on its own.
+  const groups = Array.from(root.querySelectorAll("[data-photoswipe-gallery]"), (gallery) => ({
+    gallery,
+    links: Array.from(gallery.querySelectorAll("a.chulapa-photoswipe-item")),
+  }));
+  for (const link of root.querySelectorAll("a[data-photoswipe]")) {
+    if (!link.closest("[data-photoswipe-gallery]") && link.querySelector("img")) groups.push({ gallery: link, links: [link] });
+  }
+
+  for (const { gallery, links } of groups) {
     if (!links.length) continue;
 
     gallery.addEventListener("click", async (event) => {
-      const target = event.target instanceof view.Element ? event.target.closest("a.chulapa-photoswipe-item") : null;
+      const target = event.target instanceof view.Element ? event.target.closest("a") : null;
       const index = links.indexOf(target);
       if (index < 0 || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       event.preventDefault();

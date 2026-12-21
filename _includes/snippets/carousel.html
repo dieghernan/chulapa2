@@ -38,12 +38,6 @@
 {%- endif %}
 {%- if include.photoswipe == true %}
   data-photoswipe-gallery="carousel"
-  data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
-  data-viewer-close="{{ ui.gallery.close | default: ui_en.gallery.close | escape }}"
-  data-viewer-zoom="{{ ui.gallery.zoom | default: ui_en.gallery.zoom | escape }}"
-  data-viewer-previous="{{ ui.gallery.previous | default: ui_en.gallery.previous | escape }}"
-  data-viewer-next="{{ ui.gallery.next | default: ui_en.gallery.next | escape }}"
-  data-viewer-error="{{ ui.gallery.error | default: ui_en.gallery.error | escape }}"
 {%- endif %}
 >
   <div class="carousel-inner">
