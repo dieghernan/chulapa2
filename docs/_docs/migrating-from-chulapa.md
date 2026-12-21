@@ -460,9 +460,12 @@ The graph keeps <span class="chulapa">chulapa</span>'s identifiers, so search en
 across both versions of the site. The page is identified by its canonical
 URL, and the site, publisher, site author, article, breadcrumb and primary
 image by the same fragments as before. A post author set in the front
-matter is the exception: <span class="chulapa">chulapa2</span> identifies it on the post's URL, while
-<span class="chulapa">chulapa</span> used the author's own URL or first profile link. <span class="chulapa">chulapa2</span> no longer
-adds `author` to pages other than posts. Series chapters now also point to
+matter is identified on their own `url`, as in <span class="chulapa">chulapa</span>, so a guest keeps
+one identifier across posts. Without a `url`, <span class="chulapa">chulapa2</span> uses the post's
+URL, while <span class="chulapa">chulapa</span> took the author's first profile link. <span class="chulapa">chulapa2</span> no longer
+adds `author` to pages other than posts, and writes a `Person` entity only
+where the graph references it. Pages whose `robots` contains `noindex` or
+`none` carry no JSON-LD. Series chapters now also point to
 their series with `isPartOf`. A copy of the <span class="chulapa">chulapa</span> documentation's
 `custom/series-jsonld.html` hook relied on variables that
 `snippets/series-data.html` no longer sets, such as `series_entity_id`, and
@@ -472,7 +475,15 @@ use `'/' | absolute_url | uri_escape | append: '#series-' | append: series_ancho
 
 The article header keeps its Microformats2 classes, such as `p-name`,
 `p-summary` and `dt-published`, but the breadcrumb drops its Schema.org
-microdata. The `BreadcrumbList` in the JSON-LD graph replaces it.
+microdata. The `BreadcrumbList` in the JSON-LD graph replaces it. The
+author's `h-card` gives its photo as `<data class="u-photo" value="...">`
+instead of an `<img>`, so a Microformats2 parser returns the photo as a URL
+string rather than an object with `value` and `alt`.
+
+The theme's markup around and inside the article text changes, so a tool
+that compares the HTML of each post sees every post as changed once after
+the migration. For example, a Webmention sender that keys its deliveries by
+a digest of the content resends each mention on the first deployment.
 
 Video includes mark each player as a `VideoObject`. Supply the video's
 own title, thumbnail, and publication date to also emit JSON-LD.
@@ -706,6 +717,15 @@ the title bar, links in the title color, and Bootstrap Icons instead of Font
 Awesome. Screen readers announce the title, so `role` and `aria-label` become
 optional.
 
+### Liquid tags in Markdown
+
+<span class="chulapa">chulapa2</span>'s includes trim the whitespace around their HTML. In a
+Markdown page, a tag with whitespace control, such as `{%- assign posts = site.posts %}`,
+can now remove the blank line that Kramdown needs between two blocks. The
+next block then joins the previous paragraph, and an attribute list such as
+`{: .mb-5 }` shows as text. Keep a blank line before each block, and drop
+the `-` from tags that sit between blocks.
+
 ## Update custom CSS
 
 <span class="chulapa">chulapa2</span> names its own classes `.chulapa-<name>`. These <span class="chulapa">chulapa</span> classes
@@ -724,6 +744,8 @@ are renamed:
 | `.splash-chulapa-image` | `.chulapa-splash.chulapa-hero-photo` |
 
 Page subtitles use `.chulapa-subtitle`, as in <span class="chulapa">chulapa</span>, without `.lead`.
+Index card subtitles use the body font at medium weight instead of an `h6`
+heading.
 Skins and colors are CSS custom properties instead of Sass variables.
 Set them through `vars` or the custom properties in the
 [theming reference](theming).
@@ -762,6 +784,12 @@ theme's selector to restore it:
   display: inline-block;
 }
 ```
+
+Bootstrap 4's CSS variables, such as `--light`, `--dark` and `--primary`,
+no longer exist. A rule with a fallback, such as
+`border-color: var(--light, #fff)`, silently uses the fallback in both color
+modes. Use the Bootstrap 6 tokens instead, such as `--bs-bg-body` for the
+page background and `--bs-primary-base` for the primary color.
 
 <span class="chulapa">chulapa2</span> publishes its styles in one stylesheet at <span class="chulapa">chulapa</span>'s
 `assets/css/main.css` path, including the code highlighting that <span class="chulapa">chulapa</span>

@@ -131,7 +131,9 @@ List the files the build publishes, not only the configured excludes.
 Look for project files that are not site content, such as `*.Rproj`,
 `renv.lock`, changelogs, citation files, intermediate images and `.map`
 files. Jekyll 4 already leaves out the `Gemfile`, its lockfile,
-`vendor/bundle` and dotfiles, so excludes for them are redundant.
+`vendor/bundle` and dotfiles, so excludes for them are redundant. Also look
+for vendored third-party files that no page loads, such as a Bootstrap 3
+copy next to an old Font Awesome folder.
 
 On Windows, if ESLint reports line-ending errors on unchanged files, use
 `git ls-files --eol` to compare index and working-tree line endings. Rerun
@@ -250,7 +252,15 @@ URLs, so also open `/404.html` directly. GitHub Pages serves `/about` from
 `.html` paths or a server that resolves them, so a 404 is not mistaken for a
 regression. `python -m http.server` can also reset connections when a page
 loads many images at once. Reload, or check the asset's status, before you
-report an image as broken. Check:
+report an image as broken.
+
+chulapa2 opens in the site's primary color mode, so emulating
+`prefers-color-scheme` alone does not switch it. Store the mode before the
+page loads, for example with
+`localStorage.setItem("chulapa2-color-mode", "dark")` in an init script.
+Client-side integrations that query a service by the page's URL, such as
+webmention.io, find nothing for a local origin. Rewrite the target to the
+public URL in the browser test, or check them after deployment. Check:
 
 - Navigation, including the mobile menu and the search dialog.
 - Blog pagination links, the search results for a known word, and the 404
