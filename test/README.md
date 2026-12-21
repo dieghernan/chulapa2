@@ -95,7 +95,7 @@ Record readings from the Chromium version that Playwright installs. From
 Chromium 160, `color-mix(in oklch, ...)` keeps the small hue of near-gray
 colors such as Bootstrap's `#0e0f11`, where Chromium 159 treated it as
 missing. Some focus rings and hover fills that Bootstrap 6 mixes from those
-colors measure 0.01 to 0.09 lower; the register keeps the lower reading.
+colors measure 0.01 to 0.11 lower; the register keeps the lower reading.
 
 [`browser/skin-audit.mjs`](browser/skin-audit.mjs) holds the contrast audit
 and the component pages audited in every skin, each with its targets. To audit
