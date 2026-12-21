@@ -25,16 +25,30 @@ test("draws one chevron on native disclosures and leaves Bootstrap's accordion a
   });
   expect(chevron).toBeCloseTo(line, 0);
 
-  // Text and inline elements flow as one line of text, not as columns.
-  await summary.evaluate((element) => { element.innerHTML = "Show <code>load_celestial()</code> and <strong>more</strong> words"; });
+  // Text and inline elements flow as one line of text, not as columns. With
+  // padding, the chevron still sits on the first line: it is an inline box at
+  // the top of that line, and the text starts after it at the content edge.
+  await summary.evaluate((element) => {
+    element.classList.add("py-4");
+    element.innerHTML = "Show <code>load_celestial()</code> and <strong>more</strong> words";
+  });
   const layout = await summary.evaluate((element) => {
-    const code = element.querySelector("code").getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
     const chevron = getComputedStyle(element, "::before");
-    return { display: getComputedStyle(element.querySelector("code")).display, lines: Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)),
-      codeTop: code.top - element.getBoundingClientRect().top, chevronTop: parseFloat(chevron.insetBlockStart) };
+    const range = document.createRange();
+    range.setStart(element.firstChild, 0);
+    range.setEnd(element.firstChild, 1);
+    const first = range.getBoundingClientRect();
+    return { display: getComputedStyle(element.querySelector("code")).display, chevron: [chevron.position, chevron.display, chevron.verticalAlign],
+      lines: Math.round((box.height - 2 * parseFloat(style.paddingTop)) / parseFloat(style.lineHeight)),
+      textTop: first.top - box.top, paddingTop: parseFloat(style.paddingTop),
+      textStart: first.left - box.left, paddingStart: parseFloat(style.paddingLeft) };
   });
   expect(layout.display).toBe("inline");
-  expect(layout.chevronTop).toBe(0);
+  expect(layout.chevron).toEqual(["static", "inline-block", "top"]);
+  expect(layout.textTop).toBeGreaterThanOrEqual(layout.paddingTop - 1);
+  expect(layout.textStart).toBeCloseTo(layout.paddingStart, 0);
   expect(layout.lines).toBeGreaterThan(1);
 
   await page.goto("./");
