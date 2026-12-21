@@ -15,3 +15,5 @@ color-scheme: dark;
 {% unless include.variant_scheme %}
 {% include skins/deeply-dark.css %}
 {% endunless %}
+
+{% include skins/subtle-callouts.css %}

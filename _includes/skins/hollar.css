@@ -27,3 +27,5 @@ color-scheme: light;
   background-color: color-mix(in oklab, var(--chulapa-callout-accent) 4%, var(--bs-bg-body));
 }
 {% endunless %}
+
+{% include skins/subtle-callouts.css %}

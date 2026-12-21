@@ -11,3 +11,12 @@ color-scheme: light;
 
 {% include skins/tophat.css labels='black,black,white,black,black,black,var(--tophat-inverse-label)' %}
 --chulapa-hero-color: #000000;
+
+/* The Project link keeps a 3:1 boundary on the light page. */
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+{% include skins/subtle-callouts.css %}
