@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-20 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,7 +97,7 @@
       (() => {
         const requestedSkin = new URLSearchParams(location.search).get("skin");
         const skin = requestedSkin === "hootstrap" ? "hollar" : requestedSkin;
-        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply","sketchy","quartz","vapor"];
+        const skins = ["pulse","litera","cerulean","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply","sketchy","quartz","vapor","morph","brite","sandstone","versa","zephyr","superhero","lumen","cosmo","simplex","spacelab"];
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
@@ -156,8 +156,17 @@
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
+                <li class="nav-item position-relative">
+                  <button class="nav-link active fw-bold" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-4"
+                          aria-controls="primary-submenu-4-items">
+                    <span>Demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-4-items" aria-labelledby="primary-submenu-4">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/demo"><span>Explore our examples</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class='chulapa'>chulapa2</span> components</span></a>
+                    <a class="menu-item active" href="https://dieghernan.github.io/chulapa2/skins/demo" aria-current="page"><span>Bootstrap 6 showcase</span></a>
+                  </div>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
@@ -248,9 +257,19 @@
         <div class="lg:container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Bootstrap 6 showcase</h1>
+              <h1 class="p-name">Bootstrap 6 showcase</h1>
               <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Preview Bootstrap components in the current site skin</p>
+              <div class="btn-group-vertical mt-3" role="group">
+                <a class="btn btn-outline btn-lg chulapa-btn-project" href="https://github.com/dieghernan/chulapa2">
+                  <i class="bi bi-github me-1" aria-hidden="true"></i>
+                  <span class='chulapa'>chulapa2</span> on GitHub
+                </a>
+                <a class="btn btn-outline btn-lg chulapa-btn-project" href="https://dieghernan.github.io/chulapa2/variables">
+                  <i class="bi bi-sliders2-vertical me-1" aria-hidden="true"></i>
+                  Skin variables
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -314,31 +333,34 @@ with Bootstrap defaults or with a bundled skin. Browse <a href="/chulapa2/skins"
 to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0/">Bootstrap 6 documentation</a> for component details.</p>
 
 <div class="catalog-picker sticky-top my-7">
-  <form class="theme-info theme-subtle theme-border p-3" id="skin-preview" aria-label="Skin preview">
+  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="skin-preview" aria-label="Skin preview">
     <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
       <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
       <select class="form-control form-control-sm flex-grow-1" id="skin-palette" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css" data-skin-details="">
         <option value="current" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components in the current site skin">Current site skin</option>
         <option value="none" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components with Bootstrap's default colors and styles">Bootstrap defaults</option>
-        <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css" data-title="Academia" data-subtitle="It purifies, it fixes, and it dignifies" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">academia</option>
+        <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css" data-title="Academia" data-subtitle="It purifies, it fixes, and it dignifies" data-author="Academic Pages" data-author-url="https://academicpages.github.io/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/">academia</option>
+        <option value="brite" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/brite.css" data-title="Brite" data-subtitle="Neobrutalist form" data-author="Bootswatch" data-author-url="https://bootswatch.com/brite/" data-adapter="" data-adapter-url="">brite</option>
         <option value="butterfly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css" data-title="Butterfly" data-subtitle="As it should be" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly</option>
         <option value="butterfly-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css" data-title="Butterfly Dark" data-subtitle="Night, night" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly-dark</option>
-        <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css" data-title="Butterfly Dim" data-subtitle="A dark Butterfly" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly-dim</option>
+        <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css" data-title="Butterfly Dim" data-subtitle="A midnight butterfly" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly-dim</option>
         <option value="cerulean" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css" data-title="Cerulean" data-subtitle="A calm blue sky" data-author="Bootswatch" data-author-url="https://bootswatch.com/cerulean/" data-adapter="" data-adapter-url="">cerulean</option>
         <option value="chulapa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css" data-title="Chulapa" data-subtitle="Get lost in Madrid" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">chulapa</option>
+        <option value="cosmo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css" data-title="Cosmo" data-subtitle="An ode to Metro" data-author="Bootswatch" data-author-url="https://bootswatch.com/cosmo/" data-adapter="" data-adapter-url="">cosmo</option>
         <option value="cyborg" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css" data-title="Cyborg" data-subtitle="Jet black and electric blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/cyborg/" data-adapter="" data-adapter-url="">cyborg</option>
         <option value="darkly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css" data-title="Darkly" data-subtitle="Flatly in night mode" data-author="Bootswatch" data-author-url="https://bootswatch.com/darkly/" data-adapter="" data-adapter-url="">darkly</option>
         <option value="deeply" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css" data-title="Deeply" data-subtitle="A dark background theme with bold contrasting colors" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/deeply/" data-adapter="" data-adapter-url="">deeply</option>
         <option value="electro" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css" data-title="Electro" data-subtitle="The intense, saturated blue theme with rounded buttons" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/electro/" data-adapter="" data-adapter-url="">electro</option>
         <option value="flatly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css" data-title="Flatly" data-subtitle="Flat and modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/flatly/" data-adapter="" data-adapter-url="">flatly</option>
         <option value="focal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css" data-title="Focal" data-subtitle="Stay focus" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">focal</option>
-        <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css" data-title="GitDev" data-subtitle="Happy Coding" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">gitdev</option>
+        <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css" data-title="GitDev" data-subtitle="Happy coding" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">gitdev</option>
         <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css" data-title="GitDev Dark" data-subtitle="I develop better in the shadows" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">gitdev-dark</option>
         <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css" data-title="Graymor" data-subtitle="Square corners with shades of gray and sea green" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/graymor/" data-adapter="" data-adapter-url="">graymor</option>
-        <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css" data-title="Hollar" data-subtitle="Nature-inspired colors and large type" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/hollar/" data-adapter="" data-adapter-url="">hollar</option>
+        <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css" data-title="Hollar" data-subtitle="A nature toned theme with big font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/hollar/" data-adapter="" data-adapter-url="">hollar</option>
         <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css" data-title="Journal" data-subtitle="Crisp like a new sheet of paper" data-author="Bootswatch" data-author-url="https://bootswatch.com/journal/" data-adapter="" data-adapter-url="">journal</option>
         <option value="listen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css" data-title="Listen" data-subtitle="A dark theme on spot" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">listen</option>
         <option value="litera" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css" data-title="Litera" data-subtitle="The medium is the message" data-author="Bootswatch" data-author-url="https://bootswatch.com/litera/" data-adapter="" data-adapter-url="">litera</option>
+        <option value="lumen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lumen.css" data-title="Lumen" data-subtitle="Light and shadow" data-author="Bootswatch" data-author-url="https://bootswatch.com/lumen/" data-adapter="" data-adapter-url="">lumen</option>
         <option value="lux" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css" data-title="LUX" data-subtitle="A touch of class" data-author="Bootswatch" data-author-url="https://bootswatch.com/lux/" data-adapter="" data-adapter-url="">lux</option>
         <option value="lymcha" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css" data-title="Lymcha" data-subtitle="Like a sunny summer day in Northern Italy" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/lymcha/" data-adapter="" data-adapter-url="">lymcha</option>
         <option value="materia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css" data-title="Materia" data-subtitle="Material is the metaphor" data-author="Bootswatch" data-author-url="https://bootswatch.com/materia/" data-adapter="" data-adapter-url="">materia</option>
@@ -346,26 +368,33 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         <option value="mickie" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css" data-title="Mickie" data-subtitle="Like a precocious child that doesn&#39;t go away" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/mickie/" data-adapter="" data-adapter-url="">mickie</option>
         <option value="minco" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css" data-title="Minco" data-subtitle="Unique and stylish with a readable font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/minco/" data-adapter="" data-adapter-url="">minco</option>
         <option value="minty" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css" data-title="Minty" data-subtitle="A fresh feel" data-author="Bootswatch" data-author-url="https://bootswatch.com/minty/" data-adapter="" data-adapter-url="">minty</option>
-        <option value="monotone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css" data-title="Monotone" data-subtitle="Resigned to the monotony of one color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/monotone/" data-adapter="" data-adapter-url="">monotone</option>
+        <option value="monotone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css" data-title="Monotone" data-subtitle="You become resigned to the monotony of one color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/monotone/" data-adapter="" data-adapter-url="">monotone</option>
+        <option value="morph" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/morph.css" data-title="Morph" data-subtitle="A neumorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/morph/" data-adapter="" data-adapter-url="">morph</option>
         <option value="navi" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css" data-title="Navi" data-subtitle="Finally we found each other" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">navi</option>
         <option value="pear" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css" data-title="Pear" data-subtitle="A juicy and fresh skin on nice greens" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">pear</option>
         <option value="preptor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css" data-title="Preptor" data-subtitle="A bright, hot pink theme in good taste." data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/preptor/" data-adapter="" data-adapter-url="">preptor</option>
         <option value="pulse" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css" data-title="Pulse" data-subtitle="A trace of purple" data-author="Bootswatch" data-author-url="https://bootswatch.com/pulse/" data-adapter="" data-adapter-url="">pulse</option>
-        <option value="quartz" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css" data-title="Quartz" data-subtitle="Glass over a gradient" data-author="Bootswatch" data-author-url="https://bootswatch.com/quartz/" data-adapter="" data-adapter-url="">quartz</option>
+        <option value="quartz" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css" data-title="Quartz" data-subtitle="A glassmorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/quartz/" data-adapter="" data-adapter-url="">quartz</option>
+        <option value="sandstone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sandstone.css" data-title="Sandstone" data-subtitle="A touch of warmth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sandstone/" data-adapter="" data-adapter-url="">sandstone</option>
+        <option value="simplex" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/simplex.css" data-title="Simplex" data-subtitle="Mini and minimalist" data-author="Bootswatch" data-author-url="https://bootswatch.com/simplex/" data-adapter="" data-adapter-url="">simplex</option>
         <option value="skeeblu" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css" data-title="Skeeblu" data-subtitle="A big, blue sky and no clouds in sight" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/skeeblu/" data-adapter="" data-adapter-url="">skeeblu</option>
-        <option value="sketchy" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css" data-title="Sketchy" data-subtitle="Drawn by hand" data-author="Bootswatch" data-author-url="https://bootswatch.com/sketchy/" data-adapter="" data-adapter-url="">sketchy</option>
+        <option value="sketchy" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css" data-title="Sketchy" data-subtitle="A hand-drawn look for mockups and mirth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sketchy/" data-adapter="" data-adapter-url="">sketchy</option>
         <option value="slate" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css" data-title="Slate" data-subtitle="Shades of gunmetal gray" data-author="Bootswatch" data-author-url="https://bootswatch.com/slate/" data-adapter="" data-adapter-url="">slate</option>
         <option value="solar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css" data-title="Solar" data-subtitle="A spin on Solarized" data-author="Bootswatch" data-author-url="https://bootswatch.com/solar/" data-adapter="" data-adapter-url="">solar</option>
+        <option value="spacelab" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/spacelab.css" data-title="Spacelab" data-subtitle="Silvery and sleek" data-author="Bootswatch" data-author-url="https://bootswatch.com/spacelab/" data-adapter="" data-adapter-url="">spacelab</option>
         <option value="sunset" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css" data-title="Sunset" data-subtitle="Hungover on the beach at sunrise" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/sunset/" data-adapter="" data-adapter-url="">sunset</option>
+        <option value="superhero" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/superhero.css" data-title="Superhero" data-subtitle="The brave and the blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/superhero/" data-adapter="" data-adapter-url="">superhero</option>
         <option value="towards" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css" data-title="Towards" data-subtitle="Data Science is great" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">towards</option>
         <option value="twitter" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css" data-title="Twitter" data-subtitle="Fly high with a light skin" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter</option>
         <option value="twitter-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css" data-title="Twitter Dim" data-subtitle="A skin for night owls" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter-dim</option>
         <option value="twitter-lights-out" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css" data-title="Twitter Lights Out" data-subtitle="Lights off, dream on" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter-lights-out</option>
         <option value="united" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css" data-title="United" data-subtitle="Ubuntu orange and unique font" data-author="Bootswatch" data-author-url="https://bootswatch.com/united/" data-adapter="" data-adapter-url="">united</option>
-        <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css" data-title="Universal" data-subtitle="Clean &amp; Stylish" data-author="Bootstrapious" data-author-url="https://ondrejsvestka.cz/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/">universal</option>
-        <option value="vapor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css" data-title="Vapor" data-subtitle="A neon glow" data-author="Bootswatch" data-author-url="https://bootswatch.com/vapor/" data-adapter="" data-adapter-url="">vapor</option>
+        <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css" data-title="Universal" data-subtitle="Clean &amp; stylish" data-author="Bootstrapious" data-author-url="https://ondrejsvestka.cz/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/">universal</option>
+        <option value="vapor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css" data-title="Vapor" data-subtitle="A cyberpunk aesthetic" data-author="Bootswatch" data-author-url="https://bootswatch.com/vapor/" data-adapter="" data-adapter-url="">vapor</option>
+        <option value="versa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/versa.css" data-title="Versa" data-subtitle="Versatile modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/versa/" data-adapter="" data-adapter-url="">versa</option>
         <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css" data-title="Wandoo" data-subtitle="A pleasant theme with red primary color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/wandoo/" data-adapter="" data-adapter-url="">wandoo</option>
         <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css" data-title="Yeti" data-subtitle="A friendly foundation" data-author="Bootswatch" data-author-url="https://bootswatch.com/yeti/" data-adapter="" data-adapter-url="">yeti</option>
+        <option value="zephyr" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/zephyr.css" data-title="Zephyr" data-subtitle="Breezy and beautiful" data-author="Bootswatch" data-author-url="https://bootswatch.com/zephyr/" data-adapter="" data-adapter-url="">zephyr</option>
       </select>
       <a id="alternative-skin-preview" data-skin-preview-link="" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs sm:fs-sm text-nowrap" href="/chulapa2/sink?skin=current">
         Components <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
@@ -404,7 +433,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
   <!-- Navbars -->
   <section class="vstack gap-5" aria-labelledby="bsd-navbars">
     <h2 id="bsd-navbars" aria-label="Navbars">Navbars<a href="#bsd-navbars" class="chulapa-heading-anchor" title="Permalink to Navbars"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Navbars</span></a></h2>
-    <nav class="navbar md:navbar-expand bg-primary rounded-5" data-bs-theme="dark" aria-label="Primary navbar example">
+    <nav class="navbar md:navbar-expand bg-primary" data-bs-theme="dark" aria-label="Primary navbar example">
       <div class="container-fluid">
         <a class="navbar-brand" href="#bsd-navbars">Primary</a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#bsd-navbar-primary" aria-controls="bsd-navbar-primary" aria-label="Toggle primary navigation">
@@ -440,7 +469,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         </dialog>
       </div>
     </nav>
-    <nav class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="dark" aria-label="Dark navbar example">
+    <nav class="navbar md:navbar-expand bg-1" data-bs-theme="dark" aria-label="Dark navbar example">
       <div class="container-fluid">
         <a class="navbar-brand" href="#bsd-navbars">Dark</a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#bsd-navbar-dark" aria-controls="bsd-navbar-dark" aria-label="Toggle dark navigation">
@@ -476,7 +505,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         </dialog>
       </div>
     </nav>
-    <nav class="navbar md:navbar-expand bg-1 rounded-5" data-bs-theme="light" aria-label="Light navbar example">
+    <nav class="navbar md:navbar-expand bg-1" data-bs-theme="light" aria-label="Light navbar example">
       <div class="container-fluid">
         <a class="navbar-brand" href="#bsd-navbars">Light</a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#bsd-navbar-light" aria-controls="bsd-navbar-light" aria-label="Toggle light navigation">
@@ -512,7 +541,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         </dialog>
       </div>
     </nav>
-    <nav class="navbar navbar-translucent md:navbar-expand border rounded-5" aria-label="Translucent navbar example">
+    <nav class="navbar navbar-translucent md:navbar-expand border" aria-label="Translucent navbar example">
       <div class="container-fluid">
         <a class="navbar-brand" href="#bsd-navbars">Translucent</a>
         <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#bsd-navbar-translucent" aria-controls="bsd-navbar-translucent" aria-label="Toggle translucent navigation">
@@ -896,7 +925,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
       <h3 class="h6 fg-2">Code block</h3>
 <pre><code>&lt;button class="btn-solid theme-primary"&gt;Save&lt;/button&gt;</code></pre>
     </div>
-    <article class="prose border rounded-5 p-5" aria-labelledby="bsd-prose-title">
+    <article class="prose border p-5" aria-labelledby="bsd-prose-title">
       <h3 id="bsd-prose-title" aria-label="Prose wrapper">Prose wrapper<a href="#bsd-prose-title" class="chulapa-heading-anchor" title="Permalink to Prose wrapper"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Prose wrapper</span></a></h3>
       <p>The <code>.prose</code> class styles long-form content without component classes. It suits <a href="#bsd-typography">Markdown output</a> and adds rhythm to lists, quotes and tables.</p>
       <ul>
@@ -1973,7 +2002,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
         </ul>
       </div>
       <div class="col-12 lg:col-4">
-        <ul class="list-group list-group-flush border rounded-5">
+        <ul class="list-group list-group-flush border">
           <li class="list-group-item">Flush item</li>
           <li class="list-group-item">Flush item</li>
           <li class="list-group-item">Flush item</li>
@@ -2320,7 +2349,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
           </button>
         </div>
       </div>
-      <div class="carousel-inner rounded-5">
+      <div class="carousel-inner">
         <div class="carousel-item active">
           <img class="d-block w-100" src="https://picsum.photos/seed/17/1200/500" loading="lazy" alt="Sample photo 1" />
         </div>

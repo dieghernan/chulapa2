@@ -1714,10 +1714,12 @@ corner radii, with these changes:
   4.6 build that chulapa bundled: Journal's headings use Newsreader,
   for example, and Flatly's hero takes the navbar color. They keep
   Bootswatch's colors even where text reads below 4.5:1, such as the
-  navbar links in Journal and Litera. The footer, hero, tables of contents
-  and other theme components use readable colors.
+  navbar links in Journal and Litera. Some theme components also have known
+  contrast limitations with [third-party skins](theming#contrast-exceptions).
 - Sketchy keeps its hand-drawn borders and its Neucha and Cabin Sketch
-  typography. Two Bootswatch 6 skins are new: `quartz` and `vapor`.
+  typography. Bootswatch 6 adds `quartz`, `vapor`, `morph`, `brite`,
+  `cosmo`, `lumen`, `sandstone`, `simplex`, `spacelab`, `superhero`,
+  `versa` and `zephyr`.
 - Universal's links and outline button labels take a readable color of the
   same hue.
 - TopHat outline buttons use Bootstrap 6's role foreground and border
@@ -2578,7 +2580,7 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `excerpt` | first paragraph | Summary for blog cards, the subscription page, the feeds and, without a [`description`](seo-and-feeds#page-metadata), the page description. A written excerpt accepts inline Markdown and HTML and shows whole. The first paragraph shows as plain text, cut to 50 words on cards and 32 on the subscription page. |
 | `header_image` | | Banner for `base` and `post`, centered image for `image`, background photo for `hero` and `splash`. |
 | `header_image_alt` | empty | Alternative text for `header_image`. Empty marks the image as decorative. |
-| `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). |
+| `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). The `label` accepts inline HTML, such as `<span class='chulapa'>`. |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
 See the [banner](https://dieghernan.github.io/chulapa2/demo/02-page-with-image), [post header](https://dieghernan.github.io/chulapa2/demo/03-post-header),
@@ -2835,6 +2837,8 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | `--chulapa-footer-bg`, `--chulapa-footer-color` | Footer background and text. The footer defaults to the navbar background. |
 | `--chulapa-footer-link-color`, `--chulapa-footer-link-hover-color` | Footer links, and on hover. |
 | `--chulapa-hero-bg`, `--chulapa-hero-color` | Hero and splash header background and text. |
+| `--chulapa-heading-letter-spacing`, `--chulapa-heading-text-transform` | Letter spacing and capitalization of the callout titles. Skins set them to match their headings. |
+| `--chulapa-comments-accent`, `--chulapa-comments-fill` | Links and main buttons of the Giscus and Disfora comments, whose button text takes the page background. They default to the emphasized primary and accent colors. |
 | `--chulapa-landing-bg`, `--chulapa-landing-color` | Landing page background and text. Without them, the landing page takes the hero's colors. Set both, so the text keeps its contrast. |
 
 With only a navbar or footer background, the missing text, link and brand
@@ -2962,11 +2966,12 @@ pair up with `use-dual-mode`:
 | Butterfly | `butterfly`, `butterfly-dark`, `butterfly-dim` | Butterfly Dark from Butterfly, or Butterfly from either dark skin |
 | GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
-| Flatly | `flatly`, `darkly` | The other skin |
-| Original light | `academia`, `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Academic Pages | `academia` | Academic Pages' native dark palette |
+| Bootswatch with native light palettes | `cyborg`, `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
+| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
-| Bootswatch | `cerulean`, `cyborg`, `journal`, `litera`, `lux`, `materia`, `minty`, `pulse`, `quartz`, `sketchy`, `slate`, `solar`, `united`, `vapor`, `yeti` | Generated |
 | Universal | `universal` | Generated |
 
 TopHat skins come from [TopHat](https://github.com/ThemesGuide/top-hat),
@@ -2989,12 +2994,15 @@ their original colors and stay below the threshold:
   navigation links. These read at 4.09:1 or higher.
 - Bootswatch skins and Universal keep the colors and states of their
   original buttons, badges, alerts, forms and navigation, such as the
-  navbar links in Journal and Litera and white labels on light fills. The
-  template's own footer, hero, tables of contents and other components use
-  readable colors.
+  navbar links in Journal and Litera and white labels on light fills.
+- Morph and Brite retain some low-contrast Bootstrap states in both color
+  modes. In light mode, Morph's body text reads at 2.63:1 and Brite's
+  primary button focus ring reads at 1.23:1. Some of Morph's theme components
+  also fall below the thresholds, including article navigation and
+  pagination.
 
-The [test guide](https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks)
-describes the contrast checks.
+The [contrast register](https://github.com/dieghernan/chulapa2/blob/main/test/browser/third-party-contrast.json)
+lists the measured exceptions by skin, color mode and interaction state.
 
 [bootstrap-dist]: https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.css
 [bootstrap-vars]: https://getbootstrap.com/docs/6.0/getting-started/css-variables/
@@ -3324,7 +3332,7 @@ this page. To use a palette on your site, copy the setting it shows into
 explains.
 
 <div class="catalog-picker sticky-top my-7">
-  <form class="theme-info theme-subtle theme-border p-3" id="highlight-preview" aria-label="Highlighting palette preview">
+  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="highlight-preview" aria-label="Highlighting palette preview">
     <div class="row align-items-center">
       <div class="col-auto">
         <label for="highlight-palette" class="col-form-label-sm">Palette</label>

@@ -5,8 +5,8 @@
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
   }
       /*!
- * Bootswatch Sketchy 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/sketchy
+ * Bootswatch Sketchy 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/sketchy
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -30,7 +30,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 */
-color-scheme: light;
 
 --bs-blue-500: #007bff;
   --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
@@ -191,8 +190,8 @@ color-scheme: light;
 --bs-border-width: 2px;
 --bs-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
 --bs-btn-input-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
---bs-btn-input-xs-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
---bs-btn-input-sm-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+--bs-btn-input-xs-border-radius: var(--bs-btn-input-border-radius);
+--bs-btn-input-sm-border-radius: var(--bs-btn-input-border-radius);
 --bs-btn-input-lg-border-radius: 55px 225px 15px 25px / 25px 25px 35px 355px;
 --bs-primary-base: var(--bs-gray-800);
 --bs-primary-fg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -229,6 +228,7 @@ color-scheme: light;
 --bs-radius-7: 37.5px;
 --bs-radius-8: 43.75px;
 --bs-radius-9: 50px;
+
 --bs-heading-font-family: 'Cabin Sketch', cursive;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
@@ -263,6 +263,30 @@ color-scheme: light;
 
 
 
+
+
+
+
+
+
+
+
+/* The drawer title takes the brand color, not the dimmed link ink. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--chulapa-skin-nav-brand);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 
 /* Sketchy's focus color reads 1.62:1 to 1.69:1 on white, so the template's
@@ -309,7 +333,7 @@ color-scheme: light;
    button that of its buttons, and the author's avatar the uneven circle of
    its radios. */
 & .chulapa-series-progress {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: var(--bs-btn-input-sm-border-radius);
 }
 & .chulapa-copy-code {
   border-radius: var(--bs-btn-input-border-radius);
@@ -327,12 +351,12 @@ color-scheme: light;
 /* Table of contents links in both indexes take the shape of Sketchy's pills,
    so both draw the same focus ring. */
 & :is(.chulapa-toc .nav-link, #markdown-toc a) {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: var(--bs-btn-input-sm-border-radius);
 }
 
 /* Callouts take the hand-drawn outline of Sketchy's alerts. */
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: 255px 25px 225px/25px 225px 25px 255px;
 }
 
 /* Below sm the search dialog fills the viewport, where Bootstrap leaves no
@@ -360,7 +384,7 @@ color-scheme: light;
     --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .form-control:where(:not(.combobox-control, .form-control-lg, .form-control-plaintext, .form-control-sm)) {
-    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-control-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .form-control:where(:not(.form-control-plaintext)) {
     --bs-control-disabled-border-color: var(--bs-gray-600);
@@ -369,10 +393,18 @@ color-scheme: light;
     --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .form-control-plaintext:where(:not(.combobox-control, .form-control-lg, .form-control-sm)) {
-    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-control-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .form-control-plaintext {
     --bs-control-disabled-border-color: var(--bs-gray-600);
+  }
+  :where(&) .form-range {
+    --bs-range-track-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
+    --bs-range-thumb-border-radius: 35% 20% 30% 25% / 25% 35% 20% 30%;
+  }
+  :where(&) .strength,
+  :where(&) .strength-bar {
+    --bs-strength-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
   }
 }
 
@@ -382,7 +414,32 @@ color-scheme: light;
     --bs-badge-padding-y: 0.5em;
   }
   :where(&) .badge {
-    --bs-badge-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-badge-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) .otp {
+    --bs-otp-slot-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) :is(.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --bs-btn-border-radius: var(--bs-btn-input-border-radius);
+  }
+  /* Bootswatch's later size modifiers still win over the rule above. */
+  :where(&) :is(.btn-xs, .btn-group-xs > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-xs-border-radius);
+  }
+  :where(&) :is(.btn-sm, .btn-group-sm > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) :is(.btn-lg, .btn-group-lg > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-lg-border-radius);
+  }
+  :where(&) .accordion {
+    --bs-accordion-border-radius: var(--bs-accordion-radius, 5px);
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+  }
+  :where(&) .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .breadcrumb {
     --bs-breadcrumb-divider-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -390,6 +447,38 @@ color-scheme: light;
   :where(&) .card {
     --bs-card-border-width: 2px;
     --bs-card-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-card-border-radius: 5px / 25px 25px 25px 5px;
+    --bs-card-inner-border-radius: calc(5px - var(--bs-card-border-width));
+    --bs-card-inner-curve: var(--bs-card-inner-border-radius) calc(25px - var(--bs-card-border-width));
+  }
+  :where(&) .accordion-sm {
+    --bs-accordion-border-radius: 3px;
+  }
+  :where(&) .combobox-control {
+    --bs-control-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) .combobox-control > .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) .card-header:first-child,
+  :where(&) .card-img-top,
+  :where(&) .card-img-overlay {
+    border-top-left-radius: var(--bs-card-inner-curve);
+    border-top-right-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-footer:last-child,
+  :where(&) .card-img-bottom,
+  :where(&) .card-img-overlay {
+    border-bottom-right-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-img-start:dir(ltr),
+  :where(&) .card-img-end:dir(rtl) {
+    border-top-left-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-img-end:dir(ltr),
+  :where(&) .card-img-start:dir(rtl) {
+    border-top-right-radius: var(--bs-card-inner-curve);
+    border-bottom-right-radius: var(--bs-card-inner-curve);
   }
   :where(&) .dialog {
     --bs-dialog-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -415,7 +504,7 @@ color-scheme: light;
     --bs-nav-tabs-link-active-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .nav-pills {
-    --bs-nav-pills-link-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-nav-pills-link-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .pagination {
     --bs-pagination-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -451,33 +540,35 @@ color-scheme: light;
   :where(&) .underline-secondary {
     --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
   }
+  /* REVIEW: chulapa2 fixes */
   :where(&) .rounded-1 {
-    --bs-rounded-size: 6.25px;
+    --bs-rounded-size: var(--bs-radius-1);
   }
   :where(&) .rounded-2 {
-    --bs-rounded-size: 9.375px;
+    --bs-rounded-size: var(--bs-radius-2);
   }
   :where(&) .rounded-3 {
-    --bs-rounded-size: 12.5px;
+    --bs-rounded-size: var(--bs-radius-3);
   }
   :where(&) .rounded-4 {
-    --bs-rounded-size: 18.75px;
+    --bs-rounded-size: var(--bs-radius-4);
   }
   :where(&) .rounded-5 {
-    --bs-rounded-size: 25px;
+    --bs-rounded-size: var(--bs-radius-5);
   }
   :where(&) .rounded-6 {
-    --bs-rounded-size: 31.25px;
+    --bs-rounded-size: var(--bs-radius-6);
   }
   :where(&) .rounded-7 {
-    --bs-rounded-size: 37.5px;
+    --bs-rounded-size: var(--bs-radius-7);
   }
   :where(&) .rounded-8 {
-    --bs-rounded-size: 43.75px;
+    --bs-rounded-size: var(--bs-radius-8);
   }
   :where(&) .rounded-9 {
-    --bs-rounded-size: 50px;
+    --bs-rounded-size: var(--bs-radius-9);
   }
+  /* ENDREVIEW */
   :where(&) .rounded {
     --bs-rounded-size: 25px;
   }
@@ -692,6 +783,16 @@ color-scheme: light;
     border: 2px solid var(--bs-border-color);
     border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
   }
+  :where(&) .otp-connected .otp-slot:first-child,
+  :where(&) .otp-connected .otp-separator + .otp-slot {
+    border-start-start-radius: 255px 25px;
+    border-end-start-radius: 25px 255px;
+  }
+  :where(&) .otp-connected .otp-slot:last-child,
+  :where(&) .otp-connected .otp-slot:has(+ .otp-separator) {
+    border-start-end-radius: 25px 225px;
+    border-end-end-radius: 225px 25px;
+  }
   :where(&) textarea.form-control,
   :where(&) select.form-control {
     border-radius: 55px 225px 15px 25px/25px 25px 35px 355px;
@@ -702,6 +803,9 @@ color-scheme: light;
   }
   :where(&) .radio {
     border-color: var(--bs-border-color);
+  }
+  :where(&) .radio,
+  :where(&) .stepper-item::before {
     border-radius: 50% 45% 40% 50%/40% 50% 50% 45%;
   }
   :where(&) .switch {
@@ -741,15 +845,15 @@ color-scheme: light;
   :where(&) .pagination .page-link {
     border-radius: 425px 255px 25px 25px/25px 25px 5px;
   }
+  :where(&) :is(.badge, .chip).rounded-pill {
+    --bs-radius-pill: 7rem 8rem 8rem 8rem / 4rem 5rem 6rem 6rem;
+  }
   :where(&) .alert {
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
   }
   :where(&) .progress {
     border: 2px solid var(--bs-border-color);
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
-  }
-  :where(&) .card {
-    border-radius: 5px/25px 25px 25px 5px;
   }
   :where(&) .card-header {
     border-color: inherit;
@@ -793,39 +897,9 @@ color-scheme: light;
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
   }
-        --bs-control-checked-bg: var(--bs-primary-bg);
---bs-control-active-bg: var(--bs-primary-bg);
-
-& :where(.switch) {
-  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
-}
-
-& :where(.btn-outline) {
-  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(:is(.btn-solid, .btn-outline):focus-visible) {
-  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(.chulapa-navbar .nav-link:focus-visible) {
-  outline-color: currentColor;
-}
-
-@supports (color: contrast-color(white)) {
-  & :where(:is(.btn-solid, .btn-outline):hover) {
-    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
-  }
-
-  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
-    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
-  }
-}
-
-      
       /*!
- * Bootswatch Sketchy 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/sketchy
+ * Bootswatch Sketchy 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/sketchy
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -849,7 +923,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 */
-color-scheme: light;
 
 --bs-blue-500: #007bff;
   --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
@@ -1010,8 +1083,8 @@ color-scheme: light;
 --bs-border-width: 2px;
 --bs-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
 --bs-btn-input-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
---bs-btn-input-xs-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
---bs-btn-input-sm-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+--bs-btn-input-xs-border-radius: var(--bs-btn-input-border-radius);
+--bs-btn-input-sm-border-radius: var(--bs-btn-input-border-radius);
 --bs-btn-input-lg-border-radius: 55px 225px 15px 25px / 25px 25px 35px 355px;
 --bs-primary-base: var(--bs-gray-800);
 --bs-primary-fg: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -1048,6 +1121,7 @@ color-scheme: light;
 --bs-radius-7: 37.5px;
 --bs-radius-8: 43.75px;
 --bs-radius-9: 50px;
+
 --bs-heading-font-family: 'Cabin Sketch', cursive;
 
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
@@ -1085,6 +1159,43 @@ color-scheme: light;
 
 
 
+
+
+
+
+
+/* The drawer title takes the brand color, not the dimmed link ink. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* The navbar links and the drawer close button draw their focus ring in the navbar ink. */
+& .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
+  outline-color: var(--chulapa-skin-nav-brand);
+}
+
+/* The template's focus rings take the text color. */
+& :is(.chulapa-header .btn-solid, #tags .btn-solid, .chulapa-carousel .btn-icon,
+  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
+  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
+
+/* Sketchy's focus color reads 1.62:1 to 1.69:1 on white, so the template's
+   own compositions draw their focus ring in the body text. Bootswatch's
+   tokens stay as they are everywhere else. */
+& :where(.chulapa-breadcrumb, .chulapa-page-date, .chulapa-author,
+  .chulapa-share-links, .chulapa-citation, .chulapa-archive-years,
+  .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, [class^="chulapa-cloud"],
+  .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
+  .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
+  .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+  --bs-focus-ring-color: var(--bs-fg-body);
+  --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+
 /* The template's own compositions take the hand-drawn corners Sketchy gives
    its components instead of a uniform radius (#248). These rules leave
    Bootswatch's components as they are. */
@@ -1115,7 +1226,7 @@ color-scheme: light;
    button that of its buttons, and the author's avatar the uneven circle of
    its radios. */
 & .chulapa-series-progress {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: var(--bs-btn-input-sm-border-radius);
 }
 & .chulapa-copy-code {
   border-radius: var(--bs-btn-input-border-radius);
@@ -1133,12 +1244,12 @@ color-scheme: light;
 /* Table of contents links in both indexes take the shape of Sketchy's pills,
    so both draw the same focus ring. */
 & :is(.chulapa-toc .nav-link, #markdown-toc a) {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: var(--bs-btn-input-sm-border-radius);
 }
 
 /* Callouts take the hand-drawn outline of Sketchy's alerts. */
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
-  border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+  border-radius: 255px 25px 225px/25px 225px 25px 255px;
 }
 
 /* Below sm the search dialog fills the viewport, where Bootstrap leaves no
@@ -1166,7 +1277,7 @@ color-scheme: light;
     --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .form-control:where(:not(.combobox-control, .form-control-lg, .form-control-plaintext, .form-control-sm)) {
-    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-control-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .form-control:where(:not(.form-control-plaintext)) {
     --bs-control-disabled-border-color: var(--bs-gray-600);
@@ -1175,10 +1286,18 @@ color-scheme: light;
     --bs-control-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .form-control-plaintext:where(:not(.combobox-control, .form-control-lg, .form-control-sm)) {
-    --bs-control-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-control-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .form-control-plaintext {
     --bs-control-disabled-border-color: var(--bs-gray-600);
+  }
+  :where(&) .form-range {
+    --bs-range-track-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
+    --bs-range-thumb-border-radius: 35% 20% 30% 25% / 25% 35% 20% 30%;
+  }
+  :where(&) .strength,
+  :where(&) .strength-bar {
+    --bs-strength-border-radius: 4px 2px 3px 1px / 1px 3px 1px 2px;
   }
 }
 
@@ -1188,7 +1307,32 @@ color-scheme: light;
     --bs-badge-padding-y: 0.5em;
   }
   :where(&) .badge {
-    --bs-badge-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-badge-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) .otp {
+    --bs-otp-slot-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) :is(.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    --bs-btn-border-radius: var(--bs-btn-input-border-radius);
+  }
+  /* Bootswatch's later size modifiers still win over the rule above. */
+  :where(&) :is(.btn-xs, .btn-group-xs > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-xs-border-radius);
+  }
+  :where(&) :is(.btn-sm, .btn-group-sm > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) :is(.btn-lg, .btn-group-lg > [class*=btn-]) {
+    --bs-btn-border-radius: var(--bs-btn-input-lg-border-radius);
+  }
+  :where(&) .accordion {
+    --bs-accordion-border-radius: var(--bs-accordion-radius, 5px);
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 50% 45% 40% 50% / 40% 50% 50% 45%;
+  }
+  :where(&) .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .breadcrumb {
     --bs-breadcrumb-divider-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -1196,6 +1340,38 @@ color-scheme: light;
   :where(&) .card {
     --bs-card-border-width: 2px;
     --bs-card-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
+    --bs-card-border-radius: 5px / 25px 25px 25px 5px;
+    --bs-card-inner-border-radius: calc(5px - var(--bs-card-border-width));
+    --bs-card-inner-curve: var(--bs-card-inner-border-radius) calc(25px - var(--bs-card-border-width));
+  }
+  :where(&) .accordion-sm {
+    --bs-accordion-border-radius: 3px;
+  }
+  :where(&) .combobox-control {
+    --bs-control-border-radius: var(--bs-btn-input-border-radius);
+  }
+  :where(&) .combobox-control > .chip {
+    --bs-chip-border-radius: var(--bs-btn-input-sm-border-radius);
+  }
+  :where(&) .card-header:first-child,
+  :where(&) .card-img-top,
+  :where(&) .card-img-overlay {
+    border-top-left-radius: var(--bs-card-inner-curve);
+    border-top-right-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-footer:last-child,
+  :where(&) .card-img-bottom,
+  :where(&) .card-img-overlay {
+    border-bottom-right-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-img-start:dir(ltr),
+  :where(&) .card-img-end:dir(rtl) {
+    border-top-left-radius: var(--bs-card-inner-curve);
+  }
+  :where(&) .card-img-end:dir(ltr),
+  :where(&) .card-img-start:dir(rtl) {
+    border-top-right-radius: var(--bs-card-inner-curve);
+    border-bottom-right-radius: var(--bs-card-inner-curve);
   }
   :where(&) .dialog {
     --bs-dialog-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -1221,7 +1397,7 @@ color-scheme: light;
     --bs-nav-tabs-link-active-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
   }
   :where(&) .nav-pills {
-    --bs-nav-pills-link-border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+    --bs-nav-pills-link-border-radius: var(--bs-btn-input-sm-border-radius);
   }
   :where(&) .pagination {
     --bs-pagination-border-color: light-dark(var(--bs-gray-800), var(--bs-gray-100));
@@ -1257,33 +1433,35 @@ color-scheme: light;
   :where(&) .underline-secondary {
     --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
   }
+  /* REVIEW: chulapa2 fixes */
   :where(&) .rounded-1 {
-    --bs-rounded-size: 6.25px;
+    --bs-rounded-size: var(--bs-radius-1);
   }
   :where(&) .rounded-2 {
-    --bs-rounded-size: 9.375px;
+    --bs-rounded-size: var(--bs-radius-2);
   }
   :where(&) .rounded-3 {
-    --bs-rounded-size: 12.5px;
+    --bs-rounded-size: var(--bs-radius-3);
   }
   :where(&) .rounded-4 {
-    --bs-rounded-size: 18.75px;
+    --bs-rounded-size: var(--bs-radius-4);
   }
   :where(&) .rounded-5 {
-    --bs-rounded-size: 25px;
+    --bs-rounded-size: var(--bs-radius-5);
   }
   :where(&) .rounded-6 {
-    --bs-rounded-size: 31.25px;
+    --bs-rounded-size: var(--bs-radius-6);
   }
   :where(&) .rounded-7 {
-    --bs-rounded-size: 37.5px;
+    --bs-rounded-size: var(--bs-radius-7);
   }
   :where(&) .rounded-8 {
-    --bs-rounded-size: 43.75px;
+    --bs-rounded-size: var(--bs-radius-8);
   }
   :where(&) .rounded-9 {
-    --bs-rounded-size: 50px;
+    --bs-rounded-size: var(--bs-radius-9);
   }
+  /* ENDREVIEW */
   :where(&) .rounded {
     --bs-rounded-size: 25px;
   }
@@ -1498,6 +1676,16 @@ color-scheme: light;
     border: 2px solid var(--bs-border-color);
     border-radius: 15px 5px 5px 25px/5px 25px 25px 5px;
   }
+  :where(&) .otp-connected .otp-slot:first-child,
+  :where(&) .otp-connected .otp-separator + .otp-slot {
+    border-start-start-radius: 255px 25px;
+    border-end-start-radius: 25px 255px;
+  }
+  :where(&) .otp-connected .otp-slot:last-child,
+  :where(&) .otp-connected .otp-slot:has(+ .otp-separator) {
+    border-start-end-radius: 25px 225px;
+    border-end-end-radius: 225px 25px;
+  }
   :where(&) textarea.form-control,
   :where(&) select.form-control {
     border-radius: 55px 225px 15px 25px/25px 25px 35px 355px;
@@ -1508,6 +1696,9 @@ color-scheme: light;
   }
   :where(&) .radio {
     border-color: var(--bs-border-color);
+  }
+  :where(&) .radio,
+  :where(&) .stepper-item::before {
     border-radius: 50% 45% 40% 50%/40% 50% 50% 45%;
   }
   :where(&) .switch {
@@ -1547,15 +1738,15 @@ color-scheme: light;
   :where(&) .pagination .page-link {
     border-radius: 425px 255px 25px 25px/25px 25px 5px;
   }
+  :where(&) :is(.badge, .chip).rounded-pill {
+    --bs-radius-pill: 7rem 8rem 8rem 8rem / 4rem 5rem 6rem 6rem;
+  }
   :where(&) .alert {
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
   }
   :where(&) .progress {
     border: 2px solid var(--bs-border-color);
     border-radius: 255px 25px 225px/25px 225px 25px 255px;
-  }
-  :where(&) .card {
-    border-radius: 5px/25px 25px 25px 5px;
   }
   :where(&) .card-header {
     border-color: inherit;
@@ -1593,81 +1784,6 @@ color-scheme: light;
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
-}
-color-scheme: dark;
-/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
---bs-bg-body: light-dark(
-  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
-);
-
-
-
-  
---bs-bg-1: light-dark(
-  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-2: light-dark(
-  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-3: light-dark(
-  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-4: light-dark(
-  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
-);
-
---bs-fg-body: light-dark(
-  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
-);
-
---bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
-/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
---bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-secondary-fg: oklch(from var(--bs-secondary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-success-fg: oklch(from var(--bs-success-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-success-fg-emphasis: oklch(from var(--bs-success-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-warning-fg: oklch(from var(--bs-warning-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-danger-fg: oklch(from var(--bs-danger-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-link-color: var(--bs-primary-fg);
-/* Bootstrap underlines links in every state, so hover needs its own color. */
---bs-link-hover-color: var(--bs-primary-fg-emphasis);
---chulapa-skin-nav-bg: var(--bs-bg-body);
---chulapa-skin-nav-fg: var(--bs-fg-body);
---chulapa-skin-nav-brand: initial;
---chulapa-skin-nav-brand-hover: initial;
---chulapa-skin-nav-disabled: initial;
---chulapa-skin-nav-hover: var(--bs-link-hover-color);
---chulapa-skin-nav-active: var(--bs-link-color);
---chulapa-skin-nav-hover-bg: var(--bs-bg-2);
---chulapa-footer-bg: initial;
---chulapa-footer-color: initial;
---chulapa-footer-link-color: initial;
---chulapa-footer-link-hover-color: initial;
---chulapa-footer-blend: initial;
---chulapa-hero-bg: initial;
---chulapa-hero-color: initial;
-
-& :where(.table thead) {
-  --bs-table-bg: var(--bs-bg-2);
-  --bs-table-color: var(--bs-fg-body);
 }
 }
 

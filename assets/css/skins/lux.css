@@ -5,8 +5,8 @@
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
   }
       /*!
- * Bootswatch Lux 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/lux
+ * Bootswatch Lux 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/lux
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -30,8 +30,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 */
-color-scheme: light;
-
 --bs-blue-500: #007bff;
   --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
   --bs-blue-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-blue-500));
@@ -225,16 +223,36 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-gray-900);
 --bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-300));
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: 0.12em;
+--chulapa-heading-text-transform: uppercase;
+
+/* Match Bootswatch's disabled rounding. */
+--bs-btn-input-border-radius: 0;
+--bs-btn-input-xs-border-radius: 0;
+--bs-btn-input-sm-border-radius: 0;
+--bs-btn-input-lg-border-radius: 0;
+--bs-radius-0: 0;
+--bs-radius-1: var(--bs-radius-0);
+--bs-radius-2: var(--bs-radius-0);
+--bs-radius-3: var(--bs-radius-0);
+--bs-radius-4: var(--bs-radius-0);
+--bs-radius-5: var(--bs-radius-0);
+--bs-radius-6: var(--bs-radius-0);
+--bs-radius-7: var(--bs-radius-0);
+--bs-radius-8: var(--bs-radius-0);
+--bs-radius-9: var(--bs-radius-0);
+--bs-radius-pill: 0;
 
 /* Bootswatch's dark navbar: the primary navbar turns near-black, with 50%
    white links that turn white. */
---chulapa-skin-nav-bg: var(--bs-gray-900);
---chulapa-skin-nav-fg: rgba(255, 255, 255, 0.5);
---chulapa-skin-nav-hover: var(--bs-white);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+--chulapa-skin-nav-bg: light-dark(var(--bs-gray-900), var(--bs-bg-body));
+--chulapa-skin-nav-fg: light-dark(rgba(255, 255, 255, 0.5), var(--bs-fg-body));
+--chulapa-skin-nav-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-active: light-dark(var(--bs-white), var(--bs-link-color));
+--chulapa-skin-nav-brand: light-dark(var(--bs-white), var(--bs-fg-body));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
+--chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -258,6 +276,61 @@ color-scheme: light;
 
 
 
+
+
+
+
+
+
+
+
+
+/* Keep Chulapa2's own controls readable on the native dark palette. */
+&:where([data-bs-theme="dark"]) {
+  & :is(.chulapa-navbar .nav-link, .chulapa-header .btn-solid,
+    #chulapa-toc .nav-link, #tags .btn-solid, .chulapa-cloudtag .btn-icon,
+    .chulapa-carousel .btn-icon, .chulapa-recommendations .btn-icon,
+    .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+
+  & .chulapa-header .btn-solid.theme-primary {
+    --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  }
+
+  
+
+  
+}
+
+
+/* Additional styles for buttons and menus in navbar */
+& .chulapa-navbar button, .chulapa-navbar .menu-item {
+  text-transform: uppercase;
+}
+
+/* The drawer title uses the navbar brand color on its dark surface. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* Callouts use the same square corners as alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-radius: 0;
+}
+
+/* Stock Lux uses a black fill on hover and press. */
+&:where([data-bs-theme="dark"]) :is(.chulapa-header, #tags) .btn-solid.theme-primary {
+  --bs-btn-hover-color: var(--bs-fg-body);
+  --bs-btn-active-color: var(--bs-fg-body);
+  --bs-btn-hover-border-color: var(--bs-fg-body);
+  --bs-btn-active-border-color: var(--bs-fg-body);
+}
+
+/* The pale stock focus ring reads 1.53:1 on white. */
+& :is(.chulapa-header, #tags) .btn-solid.theme-primary:focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
@@ -284,6 +357,7 @@ color-scheme: light;
     --bs-control-disabled-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
   }
   :where(&) .check {
+    --bs-check-border-radius: 0;
     --bs-check-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
@@ -316,6 +390,24 @@ color-scheme: light;
 }
 
 @layer components {
+  /* Match Bootswatch's disabled rounding. */
+  :where(&) .stepper-item::before {
+    border-radius: 0;
+  }
+  :where(&) .chip-img {
+    border-radius: 0;
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 0;
+  }
+  :where(&) .nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-border-radius: 0;
+  }
+  :where(&) .avatar-status {
+    border-radius: 0;
+  }
+
   :where(&) [data-vc-date-btn]:where(:not(.alert, .avatar, .avatar-img, .avatar-status, .badge, .breadcrumb, .breadcrumb-link, .btn, .btn-close, .btn-group, .btn-icon, .btn-link, .btn-outline, .btn-solid, .btn-subtle, .btn-text, .card, .card-img, .card-img-overlay, .chip, .chip-img, .dialog, .drawer, .list-group, .list-group-flush, .menu, .menu-item, .nav-link, .nav-pills, .placeholder, .popover, .progress, .progress-stacked, .spinner-border, .spinner-grow, .toast, .tooltip-inner)) {
     border-radius: 0;
   }
@@ -325,6 +417,7 @@ color-scheme: light;
   :where(&) [data-vc-date-selected=first-and-last] [data-vc-date-btn]:where(:not(.accordion-flush > .accordion-item, .accordion-gap > .accordion-item, .avatar-status.status-busy, .avatar-status.status-offline, .card-footer:last-child, .card-header:first-child, .carousel-indicators [data-bs-target], .lg\:drawer, .md\:drawer, .nav-pills .nav-link, .nav-tabs .nav-link, .nav-underline .nav-link, .sm\:drawer, .tooltip.invalid-tooltip, .tooltip.valid-tooltip, .xl\:drawer)) {
     border-radius: 0;
   }
+
   :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-icon:where(:not(.btn-lg, .btn-sm, .btn-xs)),
@@ -435,9 +528,9 @@ color-scheme: light;
   :where(&) h4,
   :where(&) h5,
   :where(&) h6 {
-    text-transform: uppercase;
+    text-transform: var(--chulapa-heading-text-transform);
     text-wrap: balance;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) .h1 {
@@ -538,39 +631,9 @@ color-scheme: light;
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
   }
-        --bs-control-checked-bg: var(--bs-primary-bg);
---bs-control-active-bg: var(--bs-primary-bg);
-
-& :where(.switch) {
-  --bs-switch-checked-indicator-bg: var(--bs-primary-contrast);
-}
-
-& :where(.btn-outline) {
-  --bs-btn-border-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(:is(.btn-solid, .btn-outline):focus-visible) {
-  outline-color: var(--bs-theme-fg, var(--bs-fg-body));
-}
-
-& :where(.chulapa-navbar .nav-link:focus-visible) {
-  outline-color: currentColor;
-}
-
-@supports (color: contrast-color(white)) {
-  & :where(:is(.btn-solid, .btn-outline):hover) {
-    --bs-btn-hover-color: contrast-color(var(--bs-btn-hover-bg, var(--bs-bg-3)));
-  }
-
-  & :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
-    --bs-btn-active-color: contrast-color(var(--bs-btn-active-bg, var(--bs-bg-3)));
-  }
-}
-
-      
       /*!
- * Bootswatch Lux 6.0.0-alpha.2 (ba90ac94ee128713d9eb4bd23a47b1404721f9a0).
- * Source: https://github.com/thomaspark/bootswatch/tree/ba90ac94ee128713d9eb4bd23a47b1404721f9a0/dist/lux
+ * Bootswatch Lux 6.0.0-alpha.2 (5f700abb4757c9d7e1d5f12bfcef0f58012b8fee).
+ * Source: https://github.com/thomaspark/bootswatch/tree/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee/dist/lux
 The MIT License (MIT)
 
 Copyright (c) 2013 Thomas Park
@@ -594,8 +657,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 */
-color-scheme: light;
-
 --bs-blue-500: #007bff;
   --bs-blue-025: color-mix(in oklch, var(--bs-white) 94%, var(--bs-blue-500));
   --bs-blue-050: color-mix(in oklch, var(--bs-white) 90%, var(--bs-blue-500));
@@ -789,16 +850,36 @@ color-scheme: light;
 --bs-secondary-contrast: var(--bs-gray-900);
 --bs-fg-body: light-dark(var(--bs-gray-700), var(--bs-gray-300));
 --bs-heading-font-weight: var(--bs-font-weight-bold);
+--chulapa-heading-letter-spacing: 0.12em;
+--chulapa-heading-text-transform: uppercase;
+
+/* Match Bootswatch's disabled rounding. */
+--bs-btn-input-border-radius: 0;
+--bs-btn-input-xs-border-radius: 0;
+--bs-btn-input-sm-border-radius: 0;
+--bs-btn-input-lg-border-radius: 0;
+--bs-radius-0: 0;
+--bs-radius-1: var(--bs-radius-0);
+--bs-radius-2: var(--bs-radius-0);
+--bs-radius-3: var(--bs-radius-0);
+--bs-radius-4: var(--bs-radius-0);
+--bs-radius-5: var(--bs-radius-0);
+--bs-radius-6: var(--bs-radius-0);
+--bs-radius-7: var(--bs-radius-0);
+--bs-radius-8: var(--bs-radius-0);
+--bs-radius-9: var(--bs-radius-0);
+--bs-radius-pill: 0;
 
 /* Bootswatch's dark navbar: the primary navbar turns near-black, with 50%
    white links that turn white. */
---chulapa-skin-nav-bg: var(--bs-gray-900);
---chulapa-skin-nav-fg: rgba(255, 255, 255, 0.5);
---chulapa-skin-nav-hover: var(--bs-white);
---chulapa-skin-nav-active: var(--bs-white);
---chulapa-skin-nav-brand: var(--bs-white);
---chulapa-skin-nav-brand-hover: var(--bs-white);
---chulapa-skin-nav-disabled: color-mix(in oklch, var(--bs-white) 25%, transparent);
+--chulapa-skin-nav-bg: light-dark(var(--bs-gray-900), var(--bs-bg-body));
+--chulapa-skin-nav-fg: light-dark(rgba(255, 255, 255, 0.5), var(--bs-fg-body));
+--chulapa-skin-nav-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-active: light-dark(var(--bs-white), var(--bs-link-color));
+--chulapa-skin-nav-brand: light-dark(var(--bs-white), var(--bs-fg-body));
+--chulapa-skin-nav-brand-hover: light-dark(var(--bs-white), var(--bs-link-hover-color));
+--chulapa-skin-nav-disabled: light-dark(color-mix(in oklch, var(--bs-white) 25%, transparent), var(--bs-fg-3));
+--chulapa-skin-nav-hover-bg: light-dark(var(--chulapa-skin-nav-bg), var(--bs-bg-2));
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -822,6 +903,61 @@ color-scheme: light;
 
 
 
+
+
+
+
+
+
+
+
+
+/* Keep Chulapa2's own controls readable on the native dark palette. */
+&:where([data-bs-theme="dark"]) {
+  & :is(.chulapa-navbar .nav-link, .chulapa-header .btn-solid,
+    #chulapa-toc .nav-link, #tags .btn-solid, .chulapa-cloudtag .btn-icon,
+    .chulapa-carousel .btn-icon, .chulapa-recommendations .btn-icon,
+    .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
+    outline-color: var(--bs-fg-body);
+  }
+
+  & .chulapa-header .btn-solid.theme-primary {
+    --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  }
+
+  
+
+  
+}
+
+
+/* Additional styles for buttons and menus in navbar */
+& .chulapa-navbar button, .chulapa-navbar .menu-item {
+  text-transform: uppercase;
+}
+
+/* The drawer title uses the navbar brand color on its dark surface. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* Callouts use the same square corners as alerts. */
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning, .callout-caution) {
+  border-radius: 0;
+}
+
+/* Stock Lux uses a black fill on hover and press. */
+&:where([data-bs-theme="dark"]) :is(.chulapa-header, #tags) .btn-solid.theme-primary {
+  --bs-btn-hover-color: var(--bs-fg-body);
+  --bs-btn-active-color: var(--bs-fg-body);
+  --bs-btn-hover-border-color: var(--bs-fg-body);
+  --bs-btn-active-border-color: var(--bs-fg-body);
+}
+
+/* The pale stock focus ring reads 1.53:1 on white. */
+& :is(.chulapa-header, #tags) .btn-solid.theme-primary:focus-visible {
+  outline-color: var(--bs-fg-body);
+}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
@@ -848,6 +984,7 @@ color-scheme: light;
     --bs-control-disabled-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
   }
   :where(&) .check {
+    --bs-check-border-radius: 0;
     --bs-check-bg: light-dark(var(--bs-gray-300), var(--bs-gray-700));
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
@@ -880,6 +1017,24 @@ color-scheme: light;
 }
 
 @layer components {
+  /* Match Bootswatch's disabled rounding. */
+  :where(&) .stepper-item::before {
+    border-radius: 0;
+  }
+  :where(&) .chip-img {
+    border-radius: 0;
+  }
+  :where(&) .avatar {
+    --bs-avatar-border-radius: 0;
+  }
+  :where(&) .nav-pills {
+    --bs-nav-pills-border-radius: 0;
+    --bs-nav-pills-link-border-radius: 0;
+  }
+  :where(&) .avatar-status {
+    border-radius: 0;
+  }
+
   :where(&) [data-vc-date-btn]:where(:not(.alert, .avatar, .avatar-img, .avatar-status, .badge, .breadcrumb, .breadcrumb-link, .btn, .btn-close, .btn-group, .btn-icon, .btn-link, .btn-outline, .btn-solid, .btn-subtle, .btn-text, .card, .card-img, .card-img-overlay, .chip, .chip-img, .dialog, .drawer, .list-group, .list-group-flush, .menu, .menu-item, .nav-link, .nav-pills, .placeholder, .popover, .progress, .progress-stacked, .spinner-border, .spinner-grow, .toast, .tooltip-inner)) {
     border-radius: 0;
   }
@@ -889,6 +1044,7 @@ color-scheme: light;
   :where(&) [data-vc-date-selected=first-and-last] [data-vc-date-btn]:where(:not(.accordion-flush > .accordion-item, .accordion-gap > .accordion-item, .avatar-status.status-busy, .avatar-status.status-offline, .card-footer:last-child, .card-header:first-child, .carousel-indicators [data-bs-target], .lg\:drawer, .md\:drawer, .nav-pills .nav-link, .nav-tabs .nav-link, .nav-underline .nav-link, .sm\:drawer, .tooltip.invalid-tooltip, .tooltip.valid-tooltip, .xl\:drawer)) {
     border-radius: 0;
   }
+
   :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-icon:where(:not(.btn-lg, .btn-sm, .btn-xs)),
@@ -999,9 +1155,9 @@ color-scheme: light;
   :where(&) h4,
   :where(&) h5,
   :where(&) h6 {
-    text-transform: uppercase;
+    text-transform: var(--chulapa-heading-text-transform);
     text-wrap: balance;
-    letter-spacing: 0.12em;
+    letter-spacing: var(--chulapa-heading-letter-spacing);
   }
   :where(&) h1,
   :where(&) .h1 {
@@ -1096,81 +1252,6 @@ color-scheme: light;
   :where(&) .popover-header {
     font-size: var(--bs-popover-header-font-size);
   }
-}
-color-scheme: dark;
-/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
---bs-bg-body: light-dark(
-  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
-);
-
-
-
-  
---bs-bg-1: light-dark(
-  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-2: light-dark(
-  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-3: light-dark(
-  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-4: light-dark(
-  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
-);
-
---bs-fg-body: light-dark(
-  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
-);
-
---bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
-/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
---bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-secondary-fg: oklch(from var(--bs-secondary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-success-fg: oklch(from var(--bs-success-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-success-fg-emphasis: oklch(from var(--bs-success-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-warning-fg: oklch(from var(--bs-warning-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-danger-fg: oklch(from var(--bs-danger-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-link-color: var(--bs-primary-fg);
-/* Bootstrap underlines links in every state, so hover needs its own color. */
---bs-link-hover-color: var(--bs-primary-fg-emphasis);
---chulapa-skin-nav-bg: var(--bs-bg-body);
---chulapa-skin-nav-fg: var(--bs-fg-body);
---chulapa-skin-nav-brand: initial;
---chulapa-skin-nav-brand-hover: initial;
---chulapa-skin-nav-disabled: initial;
---chulapa-skin-nav-hover: var(--bs-link-hover-color);
---chulapa-skin-nav-active: var(--bs-link-color);
---chulapa-skin-nav-hover-bg: var(--bs-bg-2);
---chulapa-footer-bg: initial;
---chulapa-footer-color: initial;
---chulapa-footer-link-color: initial;
---chulapa-footer-link-hover-color: initial;
---chulapa-footer-blend: initial;
---chulapa-hero-bg: initial;
---chulapa-hero-color: initial;
-
-& :where(.table thead) {
-  --bs-table-bg: var(--bs-bg-2);
-  --bs-table-color: var(--bs-fg-body);
 }
 }
 

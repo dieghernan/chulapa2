@@ -156,6 +156,13 @@
 
 
 
+
+
+
+
+
+
+
 & :where(.table thead) {
   --bs-table-bg: #1083fe;
   --bs-table-color: black;
@@ -319,6 +326,13 @@
 & :where(.chulapa-navbar .btn-close) {
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
+
+
+
+
+
+
+
 
 
 

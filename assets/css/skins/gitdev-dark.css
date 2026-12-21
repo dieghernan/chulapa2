@@ -159,6 +159,13 @@
 
 
 
+
+
+
+
+
+
+
 & :where(.chulapa-navbar) {
   font-family: "Inter Tight", Roboto, sans-serif;
   font-weight: var(--bs-heading-font-weight);
@@ -321,6 +328,13 @@
 & :where(.chulapa-navbar .btn-close) {
   --bs-btn-close-color: var(--chulapa-skin-nav-fg);
 }
+
+
+
+
+
+
+
 
 
 

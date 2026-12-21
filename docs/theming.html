@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-20 -->
+    <!-- Page build 2026-12-21 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,8 +122,17 @@
                 <li class="nav-item">
                   <a class="nav-link" href="https://dieghernan.github.io/chulapa2/skins"><span>Skins</span></a>
                 </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="https://dieghernan.github.io/chulapa2/demo"><span>Demos</span></a>
+                <li class="nav-item position-relative">
+                  <button class="nav-link" type="button" data-bs-toggle="menu"
+                          data-bs-placement="bottom-end" aria-expanded="false" id="primary-submenu-4"
+                          aria-controls="primary-submenu-4-items">
+                    <span>Demos</span> <span class="bi bi-chevron-expand" aria-hidden="true"></span>
+                  </button>
+                  <div class="menu" id="primary-submenu-4-items" aria-labelledby="primary-submenu-4">
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/demo"><span>Explore our examples</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/sink"><span><span class='chulapa'>chulapa2</span> components</span></a>
+                    <a class="menu-item" href="https://dieghernan.github.io/chulapa2/skins/demo"><span>Bootstrap 6 showcase</span></a>
+                  </div>
                 </li>
                 <li class="nav-item">
                   <a class="nav-link" href="https://github.com/dieghernan/chulapa2"><span>Source code</span></a>
@@ -214,7 +223,7 @@
         <div class="lg:container py-7">
           <div class="row justify-content-center">
             <div class="col-12">
-              <h1 class="p-name fs-5xl">Theming and skins</h1>
+              <h1 class="p-name">Theming and skins</h1>
               <hr class="chulapa-hero-divider mx-auto my-5">
               <p class="chulapa-subtitle p-summary fs-2xl">Skins, the Auto Themer, color modes and theme tokens</p>
             </div>
@@ -448,6 +457,14 @@ components. Set them in <code class="language-plaintext highlighter-rouge">vars<
       <td>Hero and splash header background and text.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-heading-letter-spacing</code>, <code class="language-plaintext highlighter-rouge">--chulapa-heading-text-transform</code></td>
+      <td>Letter spacing and capitalization of the callout titles. Skins set them to match their headings.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--chulapa-comments-accent</code>, <code class="language-plaintext highlighter-rouge">--chulapa-comments-fill</code></td>
+      <td>Links and main buttons of the Giscus and Disfora comments, whose button text takes the page background. They default to the emphasized primary and accent colors.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">--chulapa-landing-bg</code>, <code class="language-plaintext highlighter-rouge">--chulapa-landing-color</code></td>
       <td>Landing page background and text. Without them, the landing page takes the hero’s colors. Set both, so the text keeps its contrast.</td>
     </tr>
@@ -630,14 +647,24 @@ pair up with <code class="language-plaintext highlighter-rouge">use-dual-mode</c
       <td>Lights Out from Twitter, or Twitter from either dark skin</td>
     </tr>
     <tr>
-      <td>Flatly</td>
-      <td><code class="language-plaintext highlighter-rouge">flatly</code>, <code class="language-plaintext highlighter-rouge">darkly</code></td>
-      <td>The other skin</td>
+      <td>Original light</td>
+      <td><code class="language-plaintext highlighter-rouge">chulapa</code>, <code class="language-plaintext highlighter-rouge">focal</code>, <code class="language-plaintext highlighter-rouge">media</code>, <code class="language-plaintext highlighter-rouge">navi</code>, <code class="language-plaintext highlighter-rouge">pear</code>, <code class="language-plaintext highlighter-rouge">towards</code></td>
+      <td>Generated</td>
     </tr>
     <tr>
-      <td>Original light</td>
-      <td><code class="language-plaintext highlighter-rouge">academia</code>, <code class="language-plaintext highlighter-rouge">chulapa</code>, <code class="language-plaintext highlighter-rouge">focal</code>, <code class="language-plaintext highlighter-rouge">media</code>, <code class="language-plaintext highlighter-rouge">navi</code>, <code class="language-plaintext highlighter-rouge">pear</code>, <code class="language-plaintext highlighter-rouge">towards</code></td>
-      <td>Generated</td>
+      <td>Academic Pages</td>
+      <td><code class="language-plaintext highlighter-rouge">academia</code></td>
+      <td>Academic Pages’ native dark palette</td>
+    </tr>
+    <tr>
+      <td>Bootswatch with native light palettes</td>
+      <td><code class="language-plaintext highlighter-rouge">cyborg</code>, <code class="language-plaintext highlighter-rouge">darkly</code>, <code class="language-plaintext highlighter-rouge">quartz</code>, <code class="language-plaintext highlighter-rouge">slate</code>, <code class="language-plaintext highlighter-rouge">solar</code>, <code class="language-plaintext highlighter-rouge">superhero</code>, <code class="language-plaintext highlighter-rouge">vapor</code></td>
+      <td>Bootswatch’s native light palette</td>
+    </tr>
+    <tr>
+      <td>Bootswatch with native dark palettes</td>
+      <td><code class="language-plaintext highlighter-rouge">cerulean</code>, <code class="language-plaintext highlighter-rouge">cosmo</code>, <code class="language-plaintext highlighter-rouge">flatly</code>, <code class="language-plaintext highlighter-rouge">journal</code>, <code class="language-plaintext highlighter-rouge">litera</code>, <code class="language-plaintext highlighter-rouge">lumen</code>, <code class="language-plaintext highlighter-rouge">lux</code>, <code class="language-plaintext highlighter-rouge">pulse</code>, <code class="language-plaintext highlighter-rouge">sandstone</code>, <code class="language-plaintext highlighter-rouge">simplex</code>, <code class="language-plaintext highlighter-rouge">spacelab</code>, <code class="language-plaintext highlighter-rouge">united</code>, <code class="language-plaintext highlighter-rouge">yeti</code>, <code class="language-plaintext highlighter-rouge">zephyr</code>, <code class="language-plaintext highlighter-rouge">materia</code>, <code class="language-plaintext highlighter-rouge">minty</code>, <code class="language-plaintext highlighter-rouge">brite</code>, <code class="language-plaintext highlighter-rouge">morph</code>, <code class="language-plaintext highlighter-rouge">sketchy</code>, <code class="language-plaintext highlighter-rouge">versa</code></td>
+      <td>Bootswatch’s native dark palette</td>
     </tr>
     <tr>
       <td>Original dark</td>
@@ -647,11 +674,6 @@ pair up with <code class="language-plaintext highlighter-rouge">use-dual-mode</c
     <tr>
       <td>TopHat</td>
       <td><code class="language-plaintext highlighter-rouge">deeply</code>, <code class="language-plaintext highlighter-rouge">electro</code>, <code class="language-plaintext highlighter-rouge">graymor</code>, <code class="language-plaintext highlighter-rouge">hollar</code>, <code class="language-plaintext highlighter-rouge">lymcha</code>, <code class="language-plaintext highlighter-rouge">mickie</code>, <code class="language-plaintext highlighter-rouge">minco</code>, <code class="language-plaintext highlighter-rouge">monotone</code>, <code class="language-plaintext highlighter-rouge">preptor</code>, <code class="language-plaintext highlighter-rouge">skeeblu</code>, <code class="language-plaintext highlighter-rouge">sunset</code>, <code class="language-plaintext highlighter-rouge">wandoo</code></td>
-      <td>Generated</td>
-    </tr>
-    <tr>
-      <td>Bootswatch</td>
-      <td><code class="language-plaintext highlighter-rouge">cerulean</code>, <code class="language-plaintext highlighter-rouge">cyborg</code>, <code class="language-plaintext highlighter-rouge">journal</code>, <code class="language-plaintext highlighter-rouge">litera</code>, <code class="language-plaintext highlighter-rouge">lux</code>, <code class="language-plaintext highlighter-rouge">materia</code>, <code class="language-plaintext highlighter-rouge">minty</code>, <code class="language-plaintext highlighter-rouge">pulse</code>, <code class="language-plaintext highlighter-rouge">quartz</code>, <code class="language-plaintext highlighter-rouge">sketchy</code>, <code class="language-plaintext highlighter-rouge">slate</code>, <code class="language-plaintext highlighter-rouge">solar</code>, <code class="language-plaintext highlighter-rouge">united</code>, <code class="language-plaintext highlighter-rouge">vapor</code>, <code class="language-plaintext highlighter-rouge">yeti</code></td>
       <td>Generated</td>
     </tr>
     <tr>
@@ -683,13 +705,16 @@ Hollar’s navbar brand and hero text and Lymcha’s hovered and focused
 navigation links. These read at 4.09:1 or higher.</li>
   <li>Bootswatch skins and Universal keep the colors and states of their
 original buttons, badges, alerts, forms and navigation, such as the
-navbar links in Journal and Litera and white labels on light fills. The
-template’s own footer, hero, tables of contents and other components use
-readable colors.</li>
+navbar links in Journal and Litera and white labels on light fills.</li>
+  <li>Morph and Brite retain some low-contrast Bootstrap states in both color
+modes. In light mode, Morph’s body text reads at 2.63:1 and Brite’s
+primary button focus ring reads at 1.23:1. Some of Morph’s theme components
+also fall below the thresholds, including article navigation and
+pagination.</li>
 </ul>
 
-<p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/test/README.md#skin-checks">test guide</a>
-describes the contrast checks.</p>
+<p>The <a href="https://github.com/dieghernan/chulapa2/blob/main/test/browser/third-party-contrast.json">contrast register</a>
+lists the measured exceptions by skin, color mode and interaction state.</p>
 
             </div>
           </article>

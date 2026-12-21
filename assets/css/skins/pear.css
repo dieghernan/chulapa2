@@ -157,12 +157,25 @@ font-variant-ligatures: none;
 
 
 
+
+
+
+
+
+
+
 & :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
   --bs-btn-border-radius: 1.35rem;
 }
 
 & :where(.btn-sm) { --bs-btn-border-radius: 1rem; }
 & :where(.btn-lg) { --bs-btn-border-radius: 10rem; }
+
+/* Project buttons. */
+
+& .chulapa-header .chulapa-btn-project {
+  --bs-btn-border-radius: 1rem;
+}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -321,13 +334,25 @@ font-variant-ligatures: none;
 
 
 
+
+
+
+
+
+
+
 & :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
   --bs-btn-border-radius: 1.35rem;
 }
 
 & :where(.btn-sm) { --bs-btn-border-radius: 1rem; }
 & :where(.btn-lg) { --bs-btn-border-radius: 10rem; }
-color-scheme: dark;
+
+/* Project buttons. */
+
+& .chulapa-header .chulapa-btn-project {
+  --bs-btn-border-radius: 1rem;
+}color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(
   color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
@@ -385,16 +410,16 @@ color-scheme: dark;
 --bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
 --bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
 --bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-link-color: var(--bs-primary-fg);
+--bs-link-color: var(--chulapa-variant-link-color, var(--bs-primary-fg));
 /* Bootstrap underlines links in every state, so hover needs its own color. */
---bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--bs-link-hover-color: var(--chulapa-variant-link-hover-color, var(--bs-primary-fg-emphasis));
 --chulapa-skin-nav-bg: var(--bs-bg-body);
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-brand: initial;
 --chulapa-skin-nav-brand-hover: initial;
 --chulapa-skin-nav-disabled: initial;
---chulapa-skin-nav-hover: var(--bs-link-hover-color);
---chulapa-skin-nav-active: var(--bs-link-color);
+--chulapa-skin-nav-hover: var(--chulapa-variant-nav-hover, var(--bs-link-hover-color));
+--chulapa-skin-nav-active: var(--chulapa-variant-nav-active, var(--bs-link-color));
 --chulapa-skin-nav-hover-bg: var(--bs-bg-2);
 --chulapa-footer-bg: initial;
 --chulapa-footer-color: initial;
