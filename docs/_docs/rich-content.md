@@ -151,8 +151,9 @@ out. Add `mark_lines="3 4"` to highlight lines 3 and 4, with or without
 
 ## Copy buttons
 
-Code blocks get a copy button. To copy any other text, such as a command,
-add a hidden button with the text in `data-chulapa-copy`:
+Code blocks get a copy button. Its icon turns into a check mark for two
+seconds after each copy. To copy any other text, such as a command, add a
+hidden button with the text in `data-chulapa-copy`:
 
 ```html
 <button class="btn-outline btn-sm align-items-baseline" type="button" data-chulapa-copy="bundle exec jekyll serve" hidden>
@@ -160,9 +161,8 @@ add a hidden button with the text in `data-chulapa-copy`:
 </button>
 ```
 
-The theme shows the button once its script runs, and the button confirms
-each copy. Its `bi-copy` icon turns into a check mark for two seconds.
-Keep the button inside the page content.
+The theme shows the button once its script runs, and its `bi-copy` icon
+confirms each copy in the same way. Keep the button inside the page content.
 
 ## Math
 

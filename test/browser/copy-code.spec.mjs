@@ -18,7 +18,10 @@ test("copies each code block with a keyboard-operable button", async ({ page }) 
   // Bootstrap's tooltip shows the result, and a live region announces it.
   await expect(page.getByRole("tooltip")).toHaveText("Copied!");
   await expect(page.getByText("Code copied to clipboard")).toBeAttached();
+  // The icon confirms the copy too, then returns.
+  await expect(buttons.first().locator(".bi-check-lg")).toHaveCount(1);
   await expect(page.getByRole("tooltip")).toHaveCount(0, { timeout: 4000 });
+  await expect(buttons.first().locator(".bi-copy")).toHaveCount(1);
 
   await buttons.nth(1).click();
   expect(await clipboard(page)).toBe("plain text block\n");

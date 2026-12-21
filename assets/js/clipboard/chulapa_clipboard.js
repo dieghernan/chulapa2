@@ -1,5 +1,5 @@
-// Copy code blocks and explicit values. A Bootstrap tooltip and live region report
-// the result for two seconds.
+// Copy code blocks and explicit values. The icon turns into a check, and a
+// Bootstrap tooltip and live region report the result for two seconds.
 const bundle = document.querySelector("script[data-bootstrap-bundle]");
 // The page already loads Bootstrap's bundle, so importing it reuses that module.
 // Without it, copying still works and only the tooltip is missing.
@@ -20,7 +20,7 @@ const messages = {
 function bindCopy(button, readText, placement) {
   const tooltip = Tooltip ? new Tooltip(button, { trigger: "manual", placement, title: "" }) : null;
   const isExplicit = button.hasAttribute("data-chulapa-copy");
-  const icon = isExplicit ? button.querySelector(".bi-copy") : null;
+  const icon = button.querySelector(".bi-copy");
   let hide;
   button.addEventListener("click", async () => {
     let result = "done";
