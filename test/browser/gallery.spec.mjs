@@ -313,3 +313,56 @@ test("gives repeated carousels their own ids and controls", async ({ page }) => 
   await expect(first).toHaveAttribute("data-requested-slides", "2");
   await expect(second).toHaveAttribute("data-requested-slides", "1");
 });
+
+test("opens a single marked image on its own with the page's labels", async ({ page }) => {
+  await stubPhotoSwipe(page);
+  await page.goto("test/snippets/photoswipe-image/");
+  await expect(page.locator('script[src$="/assets/js/chulapa_photoswipe.js"]')).toHaveCount(1);
+
+  // A caption paragraph keeps the figure around the marked link.
+  const figure = page.locator("figure.chulapa-figure:has(a[data-photoswipe])");
+  await expect(figure).toHaveCount(1);
+  await expect(figure.locator("figcaption.caption")).toHaveText("The rooftops from the Círculo de Bellas Artes.");
+
+  const trigger = figure.locator("a[data-photoswipe]");
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  // A single image's viewer has its own name; the other labels match the galleries'.
+  const viewer = page.getByRole("dialog", { name: "Visor de imágenes" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Cerrar" })).toBeVisible();
+  // One image: no counter steps and no arrows.
+  await expect(viewer.locator(".pswp__counter")).toHaveText("1 / 1");
+  await expect(viewer.locator(".pswp__button--arrow--next")).toBeHidden();
+  await expect(viewer.locator(".pswp__caption")).toHaveText("Rooftops of Madrid");
+  // PhotoSwipe takes keys once its opening animation moves focus to it.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  // Without a caption paragraph the link stays in its paragraph.
+  const plain = page.locator('p > a[data-photoswipe]:has(img[alt="A nighttime view of Madrid"])');
+  await plain.click();
+  await expect(viewer.locator(".pswp__caption")).toHaveText("A nighttime view of Madrid");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+
+  // A decorative image shows no caption, and its link takes a numbered name.
+  const decorative = page.locator('a[data-photoswipe]:has(img[alt=""])');
+  await expect(decorative).toHaveAccessibleName("Abrir la imagen 3");
+  await expect(page.locator('a[data-photoswipe]:has(img[alt="Rooftops of Madrid"])')).not.toHaveAttribute("aria-label");
+  await decorative.click();
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator(".pswp__caption")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+
+  // An unmarked linked image stays an ordinary link.
+  const unmarked = page.locator('a:has(img[alt="A plain linked image"])');
+  const href = await unmarked.getAttribute("href");
+  await unmarked.click();
+  await expect(page).toHaveURL(new URL(href, page.url()).toString());
+});

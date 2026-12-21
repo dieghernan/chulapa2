@@ -396,11 +396,12 @@ Do not leave [bags](#lists) unattended.
 ### Images and figures
 
 Put the caption in a paragraph after the image. Add `{: .caption}` on the
-next line.
+next line. Link the image to its file and add `{: data-photoswipe="image"}`
+to open it full screen.
 
 {% capture example %}
 
-![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)
+[![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80){: data-photoswipe="image"}
 
 A cobbled street in Madrid.
 {: .caption}

@@ -7,8 +7,16 @@
     {%- if content contains 'data-bs-ends="stop"' or content contains 'chulapa-carousel' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains 'data-photoswipe-gallery="' %}
-    <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}"></script>
+    {%- if content contains 'data-photoswipe-gallery="' or content contains 'data-photoswipe="image"' %}
+    <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}" data-chulapa-photoswipe
+            data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
+            data-viewer-image="{{ ui.gallery.image | default: ui_en.gallery.image | escape }}"
+            data-viewer-open-number="{{ ui.gallery.open_number | default: ui_en.gallery.open_number | escape }}"
+            data-viewer-close="{{ ui.gallery.close | default: ui_en.gallery.close | escape }}"
+            data-viewer-zoom="{{ ui.gallery.zoom | default: ui_en.gallery.zoom | escape }}"
+            data-viewer-previous="{{ ui.gallery.previous | default: ui_en.gallery.previous | escape }}"
+            data-viewer-next="{{ ui.gallery.next | default: ui_en.gallery.next | escape }}"
+            data-viewer-error="{{ ui.gallery.error | default: ui_en.gallery.error | escape }}"></script>
     {%- endif %}
     {%- if content contains 'data-chulapa-youtube="' %}
     <script type="module" src="{{ '/assets/js/ch_ytdefer/ch_ytdefer.js' | absolute_url }}"></script>

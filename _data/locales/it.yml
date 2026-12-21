@@ -133,6 +133,7 @@ gallery:
   open: "Apri l’immagine: %alt%"
   open_number: Apri l’immagine %number%
   viewer: Galleria di immagini
+  image: Visualizzatore di immagini
   close: Chiudi
   zoom: Ingrandisci
   previous: Precedente

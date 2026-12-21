@@ -140,6 +140,7 @@ gallery:
   open: "Open image: %alt%"
   open_number: Open image %number%
   viewer: Image gallery
+  image: Image viewer
   close: Close
   zoom: Zoom
   previous: Previous
