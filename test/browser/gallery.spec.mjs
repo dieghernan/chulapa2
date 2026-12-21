@@ -171,6 +171,36 @@ test("opens opt-in carousel images without changing its active slide", async ({ 
   await expect(toggle).toHaveAttribute("aria-label", "Pause slideshow");
 });
 
+// #265: Bootstrap 6's carousel does not report a slide when its scroll
+// position already matches the requested slide. Closing the viewer must not
+// wait for that event, or every gallery on the page stops opening.
+test("keeps every gallery usable when the carousel reports no slide (#265)", async ({ page }) => {
+  await stubPhotoSwipe(page);
+  // Close at once, as the zero-interval test does.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("test/snippets/gallery/");
+  const carousel = page.locator('.chulapa-carousel[data-photoswipe-gallery="carousel"]').first();
+  await carousel.locator(".carousel-item.active a.chulapa-photoswipe-item")
+    .evaluate((link) => { link.dataset.opened = ""; });
+  const trigger = carousel.locator("a.chulapa-photoswipe-item[data-opened]");
+  await trigger.click();
+  const viewer = page.getByRole("dialog", { name: "Image gallery" });
+  const close = viewer.getByRole("button", { name: "Close", exact: true });
+  await expect(viewer).toHaveClass(/pswp--ui-visible/);
+  // Stand in for the carousel's lagging active state: the slide stays in
+  // view, so asking for it again reports nothing.
+  await trigger.evaluate((link) => link.closest(".carousel-item").classList.remove("active"));
+  await close.click();
+  await expect(viewer).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  const masonry = page.locator('.chulapa-masonry[data-photoswipe-gallery="masonry"]').first();
+  await masonry.locator("a.chulapa-photoswipe-item").first().click();
+  await expect(viewer).toHaveClass(/pswp--ui-visible/);
+  await close.click();
+  await expect(viewer).toHaveCount(0);
+});
+
 test("keeps a zero-interval carousel manual after closing PhotoSwipe", async ({ page }) => {
   await stubPhotoSwipe(page);
   await page.setViewportSize({ width: 390, height: 900 });
