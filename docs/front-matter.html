@@ -327,6 +327,45 @@ in <code class="language-plaintext highlighter-rouge">_config.yml</code>. Sharin
 <a href="../demo/05-landing-page">landing page</a> and
 <a href="../demo/08-minimal-layout">minimal layout</a> demos.</p>
 
+<h3 id="navbar-and-footer" aria-label="Navbar and footer">Navbar and footer<a href="#navbar-and-footer" class="chulapa-heading-anchor" title="Permalink to Navbar and footer"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Navbar and footer</span></a></h3>
+
+<p>Every layout shows the navbar and the site footer unless the page turns
+them off.</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">show_navbar</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code> removes the navbar, with its search and color mode controls.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">show_footer</code></td>
+      <td><code class="language-plaintext highlighter-rouge">false</code> removes the site footer. The theme’s scripts still load.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>With <code class="language-plaintext highlighter-rouge">layout: minimal</code> and both keys set to <code class="language-plaintext highlighter-rouge">false</code>, the page shows only its
+own content, while the page head, metadata and scripts stay:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">minimal</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">Standalone chart</span>
+<span class="na">show_navbar</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="na">show_footer</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<p>To turn them off for a whole folder or collection, set the keys in a
+<a href="https://jekyllrb.com/docs/configuration/front-matter-defaults/">front matter default</a>
+in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
+
 <h3 id="listing-layouts" aria-label="Listing layouts">Listing layouts<a href="#listing-layouts" class="chulapa-heading-anchor" title="Permalink to Listing layouts"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Listing layouts</span></a></h3>
 
 <p><code class="language-plaintext highlighter-rouge">archive</code>, <code class="language-plaintext highlighter-rouge">indexcategory</code>, <code class="language-plaintext highlighter-rouge">cloudtag</code> and <code class="language-plaintext highlighter-rouge">cloudcategory</code> list the
@@ -777,7 +816,7 @@ for the navbar and footer only.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#layouts" class="nav-link">Layouts</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#listing-layouts" class="nav-link">Listing layouts</a></li></ul></li><li class="nav-item d-block"><a href="#header" class="nav-link">Header</a></li><li class="nav-item d-block"><a href="#article-header" class="nav-link">Article header</a></li><li class="nav-item d-block"><a href="#tables-of-contents" class="nav-link">Tables of contents</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#article-footer" class="nav-link">Article footer</a></li><li class="nav-item d-block"><a href="#citation" class="nav-link">Citation</a></li><li class="nav-item d-block"><a href="#math-and-diagrams" class="nav-link">Math and diagrams</a></li><li class="nav-item d-block"><a href="#language-and-indexing" class="nav-link">Language and indexing</a></li><li class="nav-item d-block"><a href="#custom-layouts" class="nav-link">Custom layouts</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#layouts" class="nav-link">Layouts</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#navbar-and-footer" class="nav-link">Navbar and footer</a></li><li class="nav-item d-block"><a href="#listing-layouts" class="nav-link">Listing layouts</a></li></ul></li><li class="nav-item d-block"><a href="#header" class="nav-link">Header</a></li><li class="nav-item d-block"><a href="#article-header" class="nav-link">Article header</a></li><li class="nav-item d-block"><a href="#tables-of-contents" class="nav-link">Tables of contents</a></li><li class="nav-item d-block"><a href="#series" class="nav-link">Series</a></li><li class="nav-item d-block"><a href="#article-footer" class="nav-link">Article footer</a></li><li class="nav-item d-block"><a href="#citation" class="nav-link">Citation</a></li><li class="nav-item d-block"><a href="#math-and-diagrams" class="nav-link">Math and diagrams</a></li><li class="nav-item d-block"><a href="#language-and-indexing" class="nav-link">Language and indexing</a></li><li class="nav-item d-block"><a href="#custom-layouts" class="nav-link">Custom layouts</a></li></ul>
                 </nav>
               </div>
             </dialog>
