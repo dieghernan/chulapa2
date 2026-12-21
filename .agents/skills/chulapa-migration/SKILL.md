@@ -11,6 +11,12 @@ Prefer minimal, reviewable compatibility changes over unrelated
 modernization. Do not carry legacy implementations forward when chulapa2
 already provides the functionality.
 
+For each customization, identify the behavior or public contract it serves
+and who relies on it: visitors, search engines, feed readers, or a script or
+service that reads the output. Use chulapa2's native implementation when it
+meets that need. Add compatibility code only when a verified dependency
+needs the previous output and chulapa2 cannot provide it.
+
 This skill is portable. Use it from the site's repository, whether it was
 copied there or read from its URL.
 
@@ -183,6 +189,12 @@ and ask before replacing or dropping it.
   404 template with the chulapa2 template named in the migration guide, and
   keep the site's front matter. Adapt a customized copy with the guide's
   table instead.
+- **Customizations:** before you keep or recreate a customization, name
+  its need and its consumer from Step 1. Keep the site's own values and
+  identifiers, not the previous theme's markup. For example, chulapa2's
+  JSON-LD keeps a site's canonical URLs and the values and `@id`s of its
+  project-specific entities, so recreating Chulapa's separate nodes or
+  forcing its old title separator adds code that nothing needs.
 - **Overrides:** remove each site override that chulapa2 replaces, adapt
   those that use changed interfaces, and keep independent site features.
   Preserve the intent of each override, not its Chulapa implementation.
@@ -211,7 +223,14 @@ build pass. Run the site's own tests against the temporary destination.
 
 Compare the baseline and the migrated output by contract, not by identical
 HTML. Separate format changes, such as JSON-LD moving into an `@graph`, from
-contract changes before you classify a test failure. Classify each
+contract changes before you classify a test failure.
+
+When a site check fails, decide whether it detects a regression or asserts
+the previous theme's implementation, such as a node's position, a selector
+or the exact markup. Fix a regression in the migration. Rewrite an
+implementation-specific assertion to test the intended behavior, keep the
+check, and report the rewrite. Do not change a check that guards a contract
+a consumer relies on. Classify each
 difference as expected, authorized, pre-existing, a migration regression,
 or unresolved. Fix migration regressions before you
 report the migration as verified.
