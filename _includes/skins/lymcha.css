@@ -15,3 +15,16 @@ color-scheme: light;
 & :where(.card.bg-primary) {
   --bs-card-color: #fff;
 }
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+}
+
+{% include skins/subtle-callouts.css %}

@@ -798,6 +798,21 @@ underlines and the heading fonts of Focal, Media and Towards were already
 migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
 apply to markup that chulapa2's components do not use.
 
+### Reviewing the maintainer and TopHat skins
+
+After the Bootswatch review, the remaining skins go through the same checks
+in batches: navbar, menus, drawer, Project links, search dialog, callouts,
+comments, the brand and drawer captures, and a comparison with each skin's
+Chulapa stylesheet. Universal and Academia count as maintainer adaptations.
+
+| Batch | Skins | Status and findings |
+| --- | --- | --- |
+| 1 | Chulapa, Focal, Media, Navi, Pear, Towards | Done. The drawer title repeats the site brand, so `layout.css` now gives it the brand color in every skin; skins that set their own drawer ink keep it, and the per-skin rules of Lux, Morph, Sketchy, Spacelab and Zephyr became redundant. The light drawer titles of Chulapa, Focal, Navi, Pear and Towards no longer take the dimmed link or heading color, and every skin reads 4.5:1 or more except Hollar's light stock white (4.48:1, 4.34:1 before). The article Project link takes an emphasized primary border in Chulapa and Focal light (1.56 and 2.16:1 before) and in Media and Towards dark (1.26 and 2.59:1 before). Focal, Navi and Towards draw the drawer close focus ring in the navbar ink (1.33 to 1.76:1 before). Chulapa's link buttons, such as the article Project link, take the Chulapa typeface as its buttons did. Callouts, giscus and the wordmark ligatures passed. Media's drawer hover background reads 1.12:1; its text stays readable. |
+| 2 | Butterfly, Butterfly Dark, Butterfly Dim, Listen | Done. Every composition, callout, the giscus links and button and the wordmark passed in both modes. Listen's generated light mode gives its article Project link an emphasized primary border (1.88:1 before). Their Chulapa stylesheets add nothing that chulapa2 lacks. |
+| 3 | GitDev, GitDev Dark, Twitter, Twitter Dim, Twitter Lights Out, Universal | Done. The Twitter skins passed every check. GitDev's dark article Project link takes an emphasized primary border (1.36:1 before) and its light drawer close focus ring the navbar ink (2.89:1 before). Universal's light article Project link takes a black label (3.99:1 before); Bootstrap's filled buttons keep the Hugo theme's white, recorded in `third-party-contrast.json`. From their Chulapa stylesheets, GitDev's site footer takes the navbar's Inter Tight face and weight, its author, share, cloud and index card icons take the link color, and Universal hides the header divider. GitDev's square, link-colored quote border is not carried over: chulapa2's quotes follow Bootstrap's quote style by design. |
+| 4 | Deeply, Electro, Graymor, Hollar, Lymcha, Mickie | Done. Callouts follow the tinted alerts through `skins/subtle-callouts.css`: surface, border and corners match the alert of each role in both modes, with Graymor's square corners. The drawer close button of Electro, Graymor and Lymcha draws its focus ring in the navbar ink (1.47 to 2.58:1 before). The article Project link takes an emphasized primary border in Electro, Graymor and Lymcha dark (1.62 to 2.93:1 before) and in Mickie light (2.95:1 before). The menus and drawer links keep the TopHat navbar ink of Graymor (4.12:1), Hollar (4.34 to 4.48:1) and Lymcha's hover (4.11:1), and Hollar's Project links keep Hootstrap's white on green (4.34 and 4.48:1), as recorded. |
+| 5 | Minco, Monotone, Preptor, Skeeblu, Sunset, Wandoo | Done. Callouts follow the tinted alerts through `skins/subtle-callouts.css`, matching their surface, border and corners in both modes. The drawer close button of Minco, Monotone and Sunset draws its focus ring in the navbar ink (1.08 to 1.55:1 before). The article Project link takes an emphasized primary border in Minco, Monotone and Sunset dark (1.19 to 1.83:1 before) and in Skeeblu light (2.38:1 before). The menus and drawer links keep the TopHat navbar ink of Minco (4.38:1) and Sunset (4.09:1), as recorded. |
+
 ## Blockquotes
 
 TopHat leaves blockquotes unstyled. Chulapa's reboot gave every quote a

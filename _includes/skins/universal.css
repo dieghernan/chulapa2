@@ -67,6 +67,20 @@ color-scheme: light;
   text-align: center;
 }
 
+/* Chulapa's Universal hid the header divider. */
+& :where(.chulapa-hero-divider) {
+  display: none;
+}
+
+/* The Hugo theme's white label measures 3.99:1 on the purple. chulapa2's
+   article Project link takes a black label; Bootstrap's buttons keep the
+   original white. */
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-color: var(--bs-black);
+  --bs-btn-hover-color: var(--bs-black);
+  --bs-btn-active-color: var(--bs-black);
+}
+
 & :where(a:not([class]):is(:hover, :focus-visible)) {
   text-decoration: underline;
 }
