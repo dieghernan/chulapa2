@@ -20,13 +20,20 @@
     {%- endif -%}
   {%- endif -%}
 {%- endif -%}
+{%- comment -%}
+  fill_viewport fits the page to the screen for full-page apps, such as a map:
+  the body takes the dynamic viewport's height, the navbar keeps its own and
+  the main fills the rest.
+{%- endcomment -%}
+{%- assign fill_viewport = false -%}
+{%- if page.fill_viewport == true -%}{%- assign fill_viewport = true -%}{%- endif -%}
 <!doctype html>
 <html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   {% include head.html %}
-  <body class="d-flex flex-column min-vh-100">
+  <body class="d-flex flex-column {% if fill_viewport %}dvh-100{% else %}min-vh-100{% endif %}">
     <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">{{ ui.skip_to_content | default: ui_en.skip_to_content }}</a>
     {%- unless page.show_navbar == false %}
-    <header class="sticky-top" id="site-header">
+    <header class="sticky-top{% if fill_viewport %} flex-shrink-0{% endif %}" id="site-header">
 {%- capture site_navbar -%}{% include navbar.html %}{%- endcapture %}
 {% include snippets/indent-markup.html html=site_navbar prefix='      ' %}
     </header>
@@ -50,7 +57,7 @@
     {% endcomment %}
     {%- comment %} Markdown image captions become figures, so a caption takes its image's width. {% endcomment %}
     {%- capture main_open -%}
-      <main{% if has_main %}{{ main_attrs }}{% endif %}{% unless main_id.size > 1 %} id="chulapa-content"{% endunless %}{% unless main_attrs_normalized contains ' tabindex=' %} tabindex="-1"{% endunless %}>
+      <main{% if has_main %}{{ main_attrs }}{% elsif fill_viewport %} class="flex-fill min-h-0"{% endif %}{% unless main_id.size > 1 %} id="chulapa-content"{% endunless %}{% unless main_attrs_normalized contains ' tabindex=' %} tabindex="-1"{% endunless %}>
       {{- main_intro -}}
     {%- endcapture %}
     {%- if has_main %}

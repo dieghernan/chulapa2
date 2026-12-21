@@ -116,6 +116,36 @@ test("leaves only the page content when minimal hides the navbar and footer (#26
   expect(errors).toEqual([]);
 });
 
+for (const viewport of [{ width: 390, height: 664 }, { width: 1280, height: 720 }]) {
+  test(`fits a minimal page to the ${viewport.width}px viewport with fill_viewport`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("test/minimal-fill/");
+    await expect(page.locator("body")).toHaveClass(/\bdvh-100\b/);
+    await expect(page.locator("#site-header")).toHaveClass(/\bflex-shrink-0\b/);
+    const header = await page.locator("#site-header").boundingBox();
+    const main = await page.locator("#app-main").boundingBox();
+    // The navbar keeps its height and the main fills the rest, even with a long side list.
+    expect(header.height).toBeGreaterThan(40);
+    expect(main.y).toBeCloseTo(header.y + header.height, 0);
+    expect(main.y + main.height).toBeCloseTo(viewport.height, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(viewport.height);
+
+    // A page without its own main gets one that fills the space between the navbar and the footer.
+    await page.goto("test/minimal-fill-generated/");
+    const generated = page.getByRole("main");
+    await expect(generated).toHaveClass("flex-fill min-h-0");
+    const footer = await page.getByRole("contentinfo").boundingBox();
+    expect(footer.y + footer.height).toBeCloseTo(viewport.height, 0);
+    const canvas = await page.locator("#app-canvas").boundingBox();
+    expect(canvas.height).toBeGreaterThan(100);
+  });
+}
+
+test("keeps minimal pages at least as tall as the viewport without fill_viewport", async ({ page }) => {
+  await page.goto("test/minimal-bare/");
+  await expect(page.locator("body")).toHaveClass(/\bmin-vh-100\b/);
+});
+
 test("hides the navbar and the footer independently (#260)", async ({ page }) => {
   await page.goto("test/default-no-navbar/");
   await expect(page.locator("#site-header")).toHaveCount(0);

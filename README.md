@@ -103,6 +103,8 @@ See the [configured components preview](test/README.md#preview-the-fixtures) for
 
 Use `layout: default` for a page with a content container and title.
 Use `layout: minimal` when the page supplies its own content layout.
+Add `fill_viewport: true` to fit it to the screen for a full-page app, such
+as a map or a viewer.
 Both layouts share the page head, site navigation and footer.
 
 ```yaml
