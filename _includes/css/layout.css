@@ -1270,17 +1270,25 @@ body {
   color: color-mix(in oklch, var(--bs-link-hover-color) 70%, var(--bs-fg-body));
 }
 
+/* A word longer than the line, such as a URL, wraps instead of overflowing
+   the page. Ordinary words stay whole. */
+main {
+  overflow-wrap: break-word;
+}
+
 /* Replace the native details marker with a Bootstrap Icons chevron.
    Use an SVG mask to inherit currentColor without loading the icon font.
    Support RTL and respect reduced-motion preferences. Bootstrap's accordion
    draws its own icon, and Bootstrap's layered styles lose to these rules,
    so leave it out. */
+/* The summary stays a block, so text and inline elements such as <code>
+   flow as one line of text. The chevron sits in its start padding. */
 details:not(.accordion-item) > summary {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--bs-spacer-1);
+  position: relative;
+  display: block;
   inline-size: fit-content;
   min-block-size: 24px;
+  padding-inline-start: calc(1em + var(--bs-spacer-1));
   cursor: pointer;
   list-style: none;
 }
@@ -1292,7 +1300,9 @@ details:not(.accordion-item) > summary::-webkit-details-marker {
 /* One line tall, so the chevron centers on the first line of a wrapped summary. */
 details:not(.accordion-item) > summary::before {
   content: "";
-  flex-shrink: 0;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   inline-size: 1em;
   block-size: 1lh;
   background-color: currentColor;

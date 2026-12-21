@@ -202,6 +202,20 @@ test("wraps a long breadcrumb without overflowing on mobile", async ({ page }) =
   await expect(first).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });
 
+test("wraps a long URL in the article text instead of overflowing on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("test/article/long/");
+  const paragraph = await page.locator("main .e-content").evaluateHandle((content) => {
+    const element = document.createElement("p");
+    element.innerHTML = 'See <a href="#">https://example.com/a/very/long/path/that/does/not/fit/on/a/phone/screen/at/all</a> for details.';
+    return content.appendChild(element);
+  });
+  expect(await paragraph.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // Ordinary words stay whole: the sentence still starts on the first line.
+  expect(await paragraph.evaluate((element) => getComputedStyle(element).overflowWrap)).toBe("break-word");
+});
+
 test("keeps the space after the wordmark in the breadcrumb", async ({ page }) => {
   await page.goto("test/breadcrumb/wordmark/");
   const current = page.getByRole("navigation", { name: "Breadcrumb" }).locator('[aria-current="page"] a');
