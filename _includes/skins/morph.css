@@ -158,10 +158,6 @@
   outline-color: var(--chulapa-skin-nav-active);
 }
 
-& .chulapa-navbar .drawer-title {
-  color: var(--chulapa-skin-nav-brand);
-}
-
 /* White reads poorly on the primary, so the template's primary labels take black. */
 & :where(.chulapa-header .btn-solid, #tags .btn-solid,
   .chulapa-cloudtag .badge, .chulapa-archive-years .badge,

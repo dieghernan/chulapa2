@@ -23,6 +23,10 @@ color-scheme: light;
 --chulapa-skin-nav-disabled: #33335c;
 {% include skins/navbar.css %}
 
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
 & :where(.table thead) {
   --bs-table-bg: #000033;
   --bs-table-color: white;

@@ -798,6 +798,17 @@ underlines and the heading fonts of Focal, Media and Towards were already
 migrated. Rules for Bootstrap 4's `.card.bg-primary` and the floating navbar
 apply to markup that chulapa2's components do not use.
 
+### Reviewing the maintainer and TopHat skins
+
+After the Bootswatch review, the remaining skins go through the same checks
+in batches: navbar, menus, drawer, Project links, search dialog, callouts,
+comments, the brand and drawer captures, and a comparison with each skin's
+Chulapa stylesheet. Universal and Academia count as maintainer adaptations.
+
+| Batch | Skins | Status and findings |
+| --- | --- | --- |
+| 1 | Chulapa, Focal, Media, Navi, Pear, Towards | Done. The drawer title repeats the site brand, so `layout.css` now gives it the brand color in every skin; skins that set their own drawer ink keep it, and the per-skin rules of Lux, Morph, Sketchy, Spacelab and Zephyr became redundant. The light drawer titles of Chulapa, Focal, Navi, Pear and Towards no longer take the dimmed link or heading color, and every skin reads 4.5:1 or more except Hollar's light stock white (4.48:1, 4.34:1 before). The article Project link takes an emphasized primary border in Chulapa and Focal light (1.56 and 2.16:1 before) and in Media and Towards dark (1.26 and 2.59:1 before). Focal, Navi and Towards draw the drawer close focus ring in the navbar ink (1.33 to 1.76:1 before). Chulapa's link buttons, such as the article Project link, take the Chulapa typeface as its buttons did. Callouts, giscus and the wordmark ligatures passed. Media's drawer hover background reads 1.12:1; its text stays readable. |
+
 ## Blockquotes
 
 TopHat leaves blockquotes unstyled. Chulapa's reboot gave every quote a

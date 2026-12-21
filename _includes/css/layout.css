@@ -68,6 +68,13 @@
   color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
 }
 
+/* The drawer title repeats the site brand, so it takes the brand color
+   rather than the heading color or the dimmed link ink. Skins that set
+   their own drawer ink still win. */
+:where(.chulapa-navbar .drawer-title) {
+  color: var(--bs-theme-fg, var(--bs-navbar-brand-color));
+}
+
 /* ==========================================================================
    Floating navigation button (navbar.style: fab and dual)
    ========================================================================== */
