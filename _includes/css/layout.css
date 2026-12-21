@@ -6,6 +6,11 @@
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
 
+/* Pages that set show_navbar: false have no sticky header to clear. */
+:root:not(:has(#site-header)) {
+  --chulapa-navbar-height: 0px;
+}
+
 /* Use the navbar surface for search and menu controls in every state.
    The border gives hover feedback even when the icon color stays the same. */
 .chulapa-navbar .chulapa-navbar-action {

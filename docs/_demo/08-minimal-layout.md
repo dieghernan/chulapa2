@@ -14,7 +14,7 @@ header_image_alt: ""
   <div class="row align-items-center g-5 mb-5">
     <div class="md:col-6">
       <h2 class="fs-3xl">Your own layout</h2>
-      <p class="fs-lg">The <code>minimal</code> layout keeps the navbar and the footer and leaves everything between them to you. <code>show_header: true</code> adds the page header, here a <code>splash</code> header with a photo.</p>
+      <p class="fs-lg">The <code>minimal</code> layout keeps the navbar and the footer and leaves everything between them to you. <code>show_header: true</code> adds the page header, here a <code>splash</code> header with a photo, and <code>show_navbar: false</code> and <code>show_footer: false</code> remove the navbar and the footer.</p>
       <p>See the <a href="{{ '/docs/front-matter' | relative_url }}#layouts">layout reference</a>.</p>
     </div>
     <div class="md:col-6">
