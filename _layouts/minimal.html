@@ -25,10 +25,12 @@
   {% include head.html %}
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">{{ ui.skip_to_content | default: ui_en.skip_to_content }}</a>
+    {%- unless page.show_navbar == false %}
     <header class="sticky-top" id="site-header">
 {%- capture site_navbar -%}{% include navbar.html %}{%- endcapture %}
 {% include snippets/indent-markup.html html=site_navbar prefix='      ' %}
     </header>
+    {%- endunless %}
     {%- capture main_intro -%}
     {%- comment -%} Layouts that render their own header set header_in_content. {%- endcomment %}
     {%- if page.show_header == true and layout.header_in_content != true %}
@@ -67,7 +69,9 @@
       {%- endif %}
     {%- endif %}
     {{ page_body }}
+    {%- unless page.show_footer == false %}
     {% include footer.html %}
+    {%- endunless %}
     {% include components/scripts.html theme=true %}
     {%- capture custom_bottomscripts -%}{% include custom/custom_bottomscripts.html %}{%- endcapture %}
     {%- assign custom_bottomscripts = custom_bottomscripts | strip %}

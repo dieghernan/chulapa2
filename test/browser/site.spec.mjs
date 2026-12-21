@@ -92,6 +92,44 @@ test("keeps the header on minimal pages that supply their own main element", asy
   await expect(page).toHaveURL(/#minimal-main$/);
 });
 
+test("leaves only the page content when minimal hides the navbar and footer (#260)", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
+  await page.goto("test/minimal-bare/");
+  await expect(page.locator("#site-header")).toHaveCount(0);
+  await expect(page.locator(".chulapa-navbar")).toHaveCount(0);
+  await expect(page.locator(".chulapa-header")).toHaveCount(0);
+  await expect(page.getByRole("contentinfo")).toHaveCount(0);
+  const main = page.getByRole("main");
+  await expect(main).toHaveAttribute("id", "bare-main");
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText("Only this content");
+  // The document head and the end-of-body scripts stay.
+  await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator("script[data-bootstrap-bundle]")).toHaveCount(1);
+  await expect(page.locator('script[src$="/assets/js/navbar.js"]')).toHaveCount(1);
+  await expect(page.locator("html")).toHaveCSS("scroll-padding-block-start", "0px");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(main).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
+test("hides the navbar and the footer independently (#260)", async ({ page }) => {
+  await page.goto("test/default-no-navbar/");
+  await expect(page.locator("#site-header")).toHaveCount(0);
+  await expect(page.locator(".chulapa-header")).toHaveCount(1);
+  await expect(page.getByRole("contentinfo")).toHaveCount(1);
+
+  await page.goto("test/default-no-footer/");
+  await expect(page.locator("#site-header")).toHaveCount(1);
+  await expect(page.getByRole("main").getByRole("heading", { level: 1 }))
+    .toHaveText("Default page without the footer");
+  await expect(page.getByRole("contentinfo")).toHaveCount(0);
+  await expect(page.locator('script[src$="/assets/js/navbar.js"]')).toHaveCount(1);
+});
+
 test("renders one header when a layout sets header_in_content", async ({ page }) => {
   await page.goto("test/default-show-header/");
   await expect(page.locator(".chulapa-header")).toHaveCount(1);

@@ -32,6 +32,32 @@ Compare the [default page](../demo/01-plain-page),
 [landing page](../demo/05-landing-page) and
 [minimal layout](../demo/08-minimal-layout) demos.
 
+### Navbar and footer
+
+Every layout shows the navbar and the site footer unless the page turns
+them off.
+
+| Key | Effect |
+| --- | --- |
+| `show_navbar` | `false` removes the navbar, with its search and color mode controls. |
+| `show_footer` | `false` removes the site footer. The theme's scripts still load. |
+
+With `layout: minimal` and both keys set to `false`, the page shows only its
+own content, while the page head, metadata and scripts stay:
+
+```yaml
+---
+layout: minimal
+title: Standalone chart
+show_navbar: false
+show_footer: false
+---
+```
+
+To turn them off for a whole folder or collection, set the keys in a
+[front matter default](https://jekyllrb.com/docs/configuration/front-matter-defaults/)
+in `_config.yml`.
+
 ### Listing layouts
 
 `archive`, `indexcategory`, `cloudtag` and `cloudcategory` list the
