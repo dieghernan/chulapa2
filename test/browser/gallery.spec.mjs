@@ -335,6 +335,8 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   await expect(viewer.locator(".pswp__counter")).toHaveText("1 / 1");
   await expect(viewer.locator(".pswp__button--arrow--next")).toBeHidden();
   await expect(viewer.locator(".pswp__caption")).toHaveText("Rooftops of Madrid");
+  // PhotoSwipe takes keys once its opening animation moves focus to it.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
   await expect(trigger).toBeFocused();
@@ -343,6 +345,7 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   const plain = page.locator('p > a[data-photoswipe]:has(img[alt="A nighttime view of Madrid"])');
   await plain.click();
   await expect(viewer.locator(".pswp__caption")).toHaveText("A nighttime view of Madrid");
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
 
@@ -353,6 +356,7 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   await decorative.click();
   await expect(viewer).toBeVisible();
   await expect(viewer.locator(".pswp__caption")).toBeHidden();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
 
