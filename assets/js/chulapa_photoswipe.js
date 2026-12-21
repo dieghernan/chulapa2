@@ -84,6 +84,7 @@ function initializePhotoSwipe(root = document) {
   const labels = root.querySelector("script[data-chulapa-photoswipe]")?.dataset ?? {};
   const text = {
     label: labels.viewerLabel || "Image gallery",
+    image: labels.viewerImage || "Image viewer",
     options: {
       closeTitle: labels.viewerClose || "Close",
       zoomTitle: labels.viewerZoom || "Zoom",
@@ -98,12 +99,21 @@ function initializePhotoSwipe(root = document) {
   const groups = Array.from(root.querySelectorAll("[data-photoswipe-gallery]"), (gallery) => ({
     gallery,
     links: Array.from(gallery.querySelectorAll("a.chulapa-photoswipe-item")),
+    label: text.label,
   }));
+  // Name a link whose image has no alternative text, as the galleries do.
+  const openNumber = labels.viewerOpenNumber || "Open image %number%";
+  let single = 0;
   for (const link of root.querySelectorAll("a[data-photoswipe]")) {
-    if (!link.closest("[data-photoswipe-gallery]") && link.querySelector("img")) groups.push({ gallery: link, links: [link] });
+    if (link.closest("[data-photoswipe-gallery]") || !link.querySelector("img")) continue;
+    single += 1;
+    if (!link.getAttribute("aria-label") && !link.textContent.trim() && !link.querySelector("img[alt]:not([alt=''])")) {
+      link.setAttribute("aria-label", openNumber.replace("%number%", single));
+    }
+    groups.push({ gallery: link, links: [link], label: text.image });
   }
 
-  for (const { gallery, links } of groups) {
+  for (const { gallery, links, label } of groups) {
     if (!links.length) continue;
 
     gallery.addEventListener("click", async (event) => {
@@ -223,7 +233,7 @@ function initializePhotoSwipe(root = document) {
 
         viewer.init();
         viewer.element.setAttribute("aria-modal", "true");
-        viewer.element.setAttribute("aria-label", text.label);
+        viewer.element.setAttribute("aria-label", label);
       } catch (error) {
         release();
         console.warn("Unable to open PhotoSwipe; opening the original image", error);

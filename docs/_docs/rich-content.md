@@ -91,9 +91,10 @@ with `data-photoswipe="image"`:
 [![Rooftops of Madrid](/assets/img/rooftops.jpg)](/assets/img/rooftops.jpg){: data-photoswipe="image"}
 ```
 
-The image opens on its own, with its alternative text as the caption. A
-caption paragraph below it still works. Without JavaScript, the link opens
-the file.
+The image opens on its own, with its alternative text as the caption. Write
+that text: it also names the link, which otherwise gets a numbered "Open
+image" label once the script runs. A caption paragraph below the image still
+works. Without JavaScript, the link opens the file.
 
 ## Video and audio
 

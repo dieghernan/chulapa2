@@ -10,6 +10,8 @@
     {%- if content contains 'data-photoswipe-gallery="' or content contains 'data-photoswipe="' %}
     <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}" data-chulapa-photoswipe
             data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
+            data-viewer-image="{{ ui.gallery.image | default: ui_en.gallery.image | escape }}"
+            data-viewer-open-number="{{ ui.gallery.open_number | default: ui_en.gallery.open_number | escape }}"
             data-viewer-close="{{ ui.gallery.close | default: ui_en.gallery.close | escape }}"
             data-viewer-zoom="{{ ui.gallery.zoom | default: ui_en.gallery.zoom | escape }}"
             data-viewer-previous="{{ ui.gallery.previous | default: ui_en.gallery.previous | escape }}"

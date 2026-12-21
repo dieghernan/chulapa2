@@ -132,6 +132,7 @@ gallery:
   open: "Bild öffnen: %alt%"
   open_number: Bild %number% öffnen
   viewer: Bildergalerie
+  image: Bildbetrachter
   close: Schließen
   zoom: Zoomen
   previous: Zurück

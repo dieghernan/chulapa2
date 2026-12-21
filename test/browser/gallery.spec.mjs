@@ -327,7 +327,8 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   const trigger = figure.locator("a[data-photoswipe]");
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const viewer = page.getByRole("dialog", { name: "Galería de imágenes" });
+  // A single image's viewer has its own name; the other labels match the galleries'.
+  const viewer = page.getByRole("dialog", { name: "Visor de imágenes" });
   await expect(viewer).toBeVisible();
   await expect(viewer.getByRole("button", { name: "Cerrar" })).toBeVisible();
   // One image: no counter steps and no arrows.
@@ -347,8 +348,11 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
 
-  // A decorative image shows no caption.
-  await page.locator('a[data-photoswipe]:has(img[alt=""])').click();
+  // A decorative image shows no caption, and its link takes a numbered name.
+  const decorative = page.locator('a[data-photoswipe]:has(img[alt=""])');
+  await expect(decorative).toHaveAccessibleName("Abrir la imagen 3");
+  await expect(page.locator('a[data-photoswipe]:has(img[alt="Rooftops of Madrid"])')).not.toHaveAttribute("aria-label");
+  await decorative.click();
   await expect(viewer).toBeVisible();
   await expect(viewer.locator(".pswp__caption")).toBeHidden();
   await page.keyboard.press("Escape");
