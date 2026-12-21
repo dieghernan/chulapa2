@@ -25,6 +25,18 @@ test("draws one chevron on native disclosures and leaves Bootstrap's accordion a
   });
   expect(chevron).toBeCloseTo(line, 0);
 
+  // Text and inline elements flow as one line of text, not as columns.
+  await summary.evaluate((element) => { element.innerHTML = "Show <code>load_celestial()</code> and <strong>more</strong> words"; });
+  const layout = await summary.evaluate((element) => {
+    const code = element.querySelector("code").getBoundingClientRect();
+    const chevron = getComputedStyle(element, "::before");
+    return { display: getComputedStyle(element.querySelector("code")).display, lines: Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)),
+      codeTop: code.top - element.getBoundingClientRect().top, chevronTop: parseFloat(chevron.insetBlockStart) };
+  });
+  expect(layout.display).toBe("inline");
+  expect(layout.chevronTop).toBe(0);
+  expect(layout.lines).toBeGreaterThan(1);
+
   await page.goto("./");
   const header = page.locator("#bootstrap-kitchen-sink details.accordion-item > summary").first();
   await expect(header).toBeVisible();
