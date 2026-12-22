@@ -154,6 +154,11 @@
   --bs-btn-active-color: var(--bs-fg-body);
 }
 
+/* Morph's text color is too light for the ring of the content links. */
+& :where(main a:not([class])):focus-visible {
+  outline-color: light-dark(var(--bs-gray-800), var(--bs-fg-body));
+}
+
 & .chulapa-navbar :is(.nav-link, .btn-close):focus-visible {
   outline-color: var(--chulapa-skin-nav-active);
 }

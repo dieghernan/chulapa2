@@ -9,6 +9,8 @@ test("sizes Markdown image captions to their image at every width (#71)", async 
     const figures = page.locator("article .chulapa-figure");
     // The 600px image, the linked one, the narrow one and the photograph.
     await expect(figures).toHaveCount(4);
+    // Content images can finish after the page's load event.
+    await expect.poll(() => figures.locator("img").evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0))).toBe(true);
     for (const [index, figure] of (await figures.all()).entries()) {
       const caption = figure.locator("figcaption.caption");
       const [image, text] = await Promise.all([figure.locator("img").boundingBox(), caption.boundingBox()]);
