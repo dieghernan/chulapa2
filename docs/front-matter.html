@@ -719,7 +719,9 @@ carousels and their front matter.</p>
 
 <p>The map takes CSL fields: <code class="language-plaintext highlighter-rouge">type</code> (<code class="language-plaintext highlighter-rouge">post-weblog</code> by default for posts,
 <code class="language-plaintext highlighter-rouge">webpage</code> otherwise, or <code class="language-plaintext highlighter-rouge">article-journal</code>), <code class="language-plaintext highlighter-rouge">id</code>, <code class="language-plaintext highlighter-rouge">author</code>, <code class="language-plaintext highlighter-rouge">title</code>,
-<code class="language-plaintext highlighter-rouge">issued</code>, <code class="language-plaintext highlighter-rouge">container-title</code>, <code class="language-plaintext highlighter-rouge">volume</code>, <code class="language-plaintext highlighter-rouge">issue</code>, <code class="language-plaintext highlighter-rouge">page</code>, <code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">doi</code>.
+<code class="language-plaintext highlighter-rouge">issued</code>, <code class="language-plaintext highlighter-rouge">container-title</code>, <code class="language-plaintext highlighter-rouge">volume</code>, <code class="language-plaintext highlighter-rouge">issue</code>, <code class="language-plaintext highlighter-rouge">page</code>, <code class="language-plaintext highlighter-rouge">version</code>, <code class="language-plaintext highlighter-rouge">genre</code>,
+<code class="language-plaintext highlighter-rouge">url</code> and <code class="language-plaintext highlighter-rouge">doi</code>. <code class="language-plaintext highlighter-rouge">version</code> and <code class="language-plaintext highlighter-rouge">genre</code> follow the title, as in
+“(Version 1.0.0) [Data set]”.
 <code class="language-plaintext highlighter-rouge">author</code> takes a name or a list of names. A name is a string or a map with
 <code class="language-plaintext highlighter-rouge">given</code>, <code class="language-plaintext highlighter-rouge">family</code>, <code class="language-plaintext highlighter-rouge">literal</code> and the CSL particles.</p>
 
@@ -874,8 +876,6 @@ for the navbar and footer only.</p>
         </div>
       </div>
     </footer>
-    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/sidetoc.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
@@ -885,5 +885,7 @@ for the navbar and footer only.</p>
             data-copied-spoken="Code copied to clipboard"
             data-failed="Unable to copy"
             data-failed-spoken="Unable to copy code"></script>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
   </body>
 </html>

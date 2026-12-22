@@ -286,7 +286,7 @@
           <aside class="lg:col-2 pt-5" aria-label="Author">
             <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
-                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt=""></span>
+                <span class="avatar avatar-xl"><img class="avatar-img bg-body u-photo" src="https://dieghernan.github.io/assets/img/site/avatar.png" alt="" loading="lazy"></span>
                 <a class="fw-bold p-name u-url" href="https://dieghernan.github.io/">dieghernan</a>
               </div>
               <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
@@ -312,7 +312,7 @@
 <p>That was a blockquote with a footer added via kramdown. See <a href="https://getbootstrap.com/docs/6.0/content/typography/#sources">Bootstrap Typography</a>
 to learn about the <code class="language-plaintext highlighter-rouge">.blockquote-footer</code> class.</p>
 
-<p><img src="https://picsum.photos/id/1031/800/600" alt="Sample photo from Lorem Picsum" /></p>
+<p><img loading=lazy data-chulapa-deferred src="https://picsum.photos/id/1031/800/600" alt="Sample photo from Lorem Picsum" /></p>
 
             </div>
             <section class="chulapa-citation mt-7 border-start border-3 ps-5 small" aria-labelledby="chulapa-citation-label">
@@ -441,11 +441,11 @@ to learn about the <code class="language-plaintext highlighter-rouge">.blockquot
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html">A landing page</a></p>
-                    <p class="card-text small mb-0">With image header</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/11/27/acueduct-of-segovia.html">The Aqueduct of Segovia</a></p>
+                    <p class="card-text small mb-0">20 centuries ago</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-08-03T00:00:00+00:00">2019-08-03</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-11-27T00:00:00+00:00">2019-11-27</time>
                   </div>
                 </div>
               </li>
@@ -463,11 +463,11 @@ to learn about the <code class="language-plaintext highlighter-rouge">.blockquot
               <li class="carousel-item">
                 <div class="card chulapa-related h-100">
                   <div class="card-body p-5 pb-2">
-                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/11/27/acueduct-of-segovia.html">The Aqueduct of Segovia</a></p>
-                    <p class="card-text small mb-0">20 centuries ago</p>
+                    <p class="card-title fw-bold mb-0"><a class="stretched-link" href="https://dieghernan.github.io/chulapa2/blog/2019/08/03/landing-page.html">A landing page</a></p>
+                    <p class="card-text small mb-0">With image header</p>
                   </div>
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-11-27T00:00:00+00:00">2019-11-27</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="2019-08-03T00:00:00+00:00">2019-08-03</time>
                   </div>
                 </div>
               </li>
@@ -511,10 +511,9 @@ to learn about the <code class="language-plaintext highlighter-rouge">.blockquot
         </div>
       </div>
     </footer>
-    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/navbar.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/carousel.js"></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"
@@ -522,5 +521,7 @@ to learn about the <code class="language-plaintext highlighter-rouge">.blockquot
             data-copied-spoken="Code copied to clipboard"
             data-failed="Unable to copy"
             data-failed-spoken="Unable to copy code"></script>
+    <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
   </body>
 </html>

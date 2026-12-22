@@ -2786,7 +2786,9 @@ carousels and their front matter.
 
 The map takes CSL fields: `type` (`post-weblog` by default for posts,
 `webpage` otherwise, or `article-journal`), `id`, `author`, `title`,
-`issued`, `container-title`, `volume`, `issue`, `page`, `url` and `doi`.
+`issued`, `container-title`, `volume`, `issue`, `page`, `version`, `genre`,
+`url` and `doi`. `version` and `genre` follow the title, as in
+"(Version 1.0.0) [Data set]".
 `author` takes a name or a list of names. A name is a string or a map with
 `given`, `family`, `literal` and the CSL particles.
 
