@@ -123,7 +123,9 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   the result instead of jQuery's, and screen readers hear it. Code with line
   numbers copies without them.
 - The `citation` and `google-scholar` front matter, with the same fields,
-  APA reference, BibTeX entry and Google Scholar tags. The APA reference
+  APA reference, BibTeX entry and Google Scholar tags. The new `version` and
+  `genre` fields add text such as "(Version 1.0.0) [Data set]" after the
+  title. The APA reference
   puts a comma before the ampersand with two authors, as APA 7 does, which
   <span class="chulapa">chulapa</span> left out. BibTeX values keep balanced braces, such as `{R}` to
   protect capitalization, which <span class="chulapa">chulapa</span> escaped; unbalanced braces are still
@@ -155,6 +157,10 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Content images without a class are centered, rounded blocks at up to 95%
   of the column, as in chulapa. Captions, including the `{: .caption}`
   class, are small secondary text aligned to the left, as in chulapa.
+  Images in the `default` layout and the layouts based on it now load once
+  the page is parsed, so the text shows earlier. An image with its own
+  `loading` attribute keeps it. Scripts that measure images should wait for
+  each image, since some can finish after the page's `load` event.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
   the image and `<figcaption class="caption">`. The caption then takes the
