@@ -63,6 +63,7 @@
 /* Bootswatch's dark navbar on the primary, with Bootstrap's dark navbar
    links. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-border: var(--bs-border-color);
 --chulapa-skin-nav-fg: color-mix(in oklch, var(--bs-white) 55%, transparent);
 --chulapa-skin-nav-hover: color-mix(in oklch, var(--bs-white) 75%, transparent);
 --chulapa-skin-nav-active: var(--bs-white);

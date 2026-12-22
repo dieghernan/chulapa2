@@ -102,6 +102,7 @@
 
 /* Use dark text on the primary navbar. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-border: var(--bs-border-color);
 --chulapa-skin-nav-fg: var(--bs-black);
 --chulapa-skin-nav-hover: var(--bs-black);
 --chulapa-skin-nav-active: var(--bs-black);

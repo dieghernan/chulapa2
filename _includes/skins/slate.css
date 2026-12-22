@@ -71,6 +71,7 @@
 /* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
    turn 75% white on hover and white when active. */
 --chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 55%, transparent));
 --chulapa-skin-nav-hover: light-dark(var(--bs-fg-body), color-mix(in oklch, var(--bs-white) 75%, transparent));
 --chulapa-skin-nav-active: light-dark(var(--bs-fg-body), var(--bs-white));

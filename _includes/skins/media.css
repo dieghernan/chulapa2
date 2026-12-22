@@ -20,6 +20,7 @@ color-scheme: light;
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,black,black,black,white' %}
 
 --chulapa-skin-nav-bg: #ffffff;
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-hero-color: #242424;
 --chulapa-skin-nav-fg: #757575;
 --chulapa-skin-nav-hover: #656565;

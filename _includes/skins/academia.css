@@ -36,6 +36,7 @@
 }
 
 --chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-hero-bg: light-dark(hsl(from #2f7f93 h s calc(l - 20)), var(--bs-bg-body));
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-hover: var(--_academia-link-hover-color);
