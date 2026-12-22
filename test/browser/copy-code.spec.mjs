@@ -61,15 +61,16 @@ test("keeps the button in the block's corner, readable in both color modes", asy
   expect(await button.boundingBox()).toEqual(before);
   const box = await pre.boundingBox();
   expect(before.x + before.width).toBeLessThanOrEqual(box.x + box.width);
-  // The block keeps its horizontal padding even and starts the code below the
-  // button, so nothing paints over the button.
+  // The block reserves a column for the button, so the code ends before it and
+  // starts at the block's usual padding, with no empty line above.
   const code = await pre.locator("code").boundingBox();
-  expect(code.y).toBeGreaterThanOrEqual(before.y + before.height);
+  expect(code.x + code.width).toBeLessThanOrEqual(before.x);
+  expect(before.y + before.height).toBeLessThanOrEqual(box.y + box.height);
   const padding = await pre.evaluate((element) => {
     const style = getComputedStyle(element);
-    return [style.paddingLeft, style.paddingRight];
+    return [style.paddingTop, style.paddingLeft];
   });
-  expect(padding[1]).toBe(padding[0]);
+  expect(padding[0]).toBe(padding[1]);
   expect(await button.evaluate((element) => {
     const { x, y, width, height } = element.getBoundingClientRect();
     return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));

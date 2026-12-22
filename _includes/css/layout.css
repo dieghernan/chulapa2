@@ -1723,15 +1723,18 @@ article .chulapa-figure > figcaption.caption {
 
 /* chulapa's copy button, at the top end of a code block in the code's own
    color. It stays transparent, so it suits any palette and other elements.
-   The code scrolls sideways inside the block, so the button stays put, and
-   the block keeps its horizontal padding and starts the code below the
-   button: its inset, its height (the icon and its padding) and the same gap
-   again. The second selector outweighs the `.highlight pre` padding, wherever
-   that rule sits; the first covers code blocks outside `.highlight`. */
+   The code scrolls sideways inside the block, so the button stays put. The
+   block reserves a column for it at the inline end, as GitHub does: the
+   button and the same inset on both sides. The minimum height holds the
+   button beside a single line. The second selector outweighs the
+   `.highlight pre` padding, wherever that rule sits; the first covers code
+   blocks outside `.highlight`. */
 pre.chulapa-copy-pre,
 .highlight pre.chulapa-copy-pre {
+  --chulapa-copy-size: 1.75rem;
   position: relative;
-  padding-block-start: calc(var(--bs-spacer-3) * 2 + var(--bs-spacer-1) * 2 + var(--bs-font-size-sm));
+  min-block-size: calc(var(--chulapa-copy-size) + var(--bs-spacer-3) * 2);
+  padding-inline-end: calc(var(--chulapa-copy-size) + var(--bs-spacer-3) * 2);
   overflow: visible;
 }
 
@@ -1752,7 +1755,11 @@ pre.chulapa-copy-pre,
   z-index: 1;
   inset-block-start: var(--bs-spacer-3);
   inset-inline-end: var(--bs-spacer-3);
-  padding: var(--bs-spacer-1) var(--bs-spacer-2);
+  display: grid;
+  place-items: center;
+  inline-size: var(--chulapa-copy-size);
+  block-size: var(--chulapa-copy-size);
+  padding: 0;
   font-size: var(--bs-font-size-sm);
   line-height: 1;
   color: inherit;
