@@ -648,6 +648,11 @@ body {
   outline-offset: 0.15em;
 }
 
+/* The small publication date needs the full text color on saturated surfaces. */
+.chulapa-landing .chulapa-page-date {
+  --bs-fg-2: var(--_landing-color);
+}
+
 /* Without a photo, the hero is the landing surface unless set apart. */
 .chulapa-landing .chulapa-hero:not(.chulapa-hero-photo) {
   --_hero-bg: var(--chulapa-hero-bg, var(--_landing-bg));
