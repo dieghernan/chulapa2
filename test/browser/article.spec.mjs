@@ -12,11 +12,13 @@ for (const width of [390, 1280]) {
     await expect(crumbs.locator("li[aria-current=\"page\"]")).toHaveText("A full article header");
     expect((await readContrast(crumbs.getByRole("link", { name: "Articles" }))).text).toBeGreaterThanOrEqual(4.5);
 
-    // Dates: the modified date first, then the struck-through publication date.
+    // Dates: the muted publication date first, then the modified date after its icon.
     const dates = page.locator("time");
-    await expect(dates).toHaveText(["20 Nov 2026", "05 Mar 2026"]);
-    await expect(dates.nth(0)).toHaveAttribute("datetime", /^2026-11-20/);
-    await expect(page.locator("s time")).toHaveAttribute("datetime", /^2026-03-05/);
+    await expect(dates).toHaveText(["05 Mar 2026", "20 Nov 2026"]);
+    await expect(dates.nth(0)).toHaveAttribute("datetime", /^2026-03-05/);
+    await expect(dates.nth(1)).toHaveAttribute("datetime", /^2026-11-20/);
+    expect((await readContrast(dates.nth(0))).text).toBeGreaterThanOrEqual(4.5);
+    await expect(page.locator(".chulapa-page-date .visually-hidden")).toHaveText(["published", "updated"]);
 
     // Share links: X and Bluesky always, the others from the sm breakpoint.
     const shares = ["Share on X", "Share on Bluesky", "Share on Facebook", "Share on WhatsApp", "Share on LinkedIn"];

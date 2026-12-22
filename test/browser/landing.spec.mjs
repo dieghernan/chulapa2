@@ -101,20 +101,15 @@ test("lists documents as chulapa's index cards", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("shows the update date of an updated post in its index card", async ({ page }) => {
+test("marks an updated post after its publication date in its index card", async ({ page }) => {
   await page.goto(cards);
   const card = page.locator(".chulapa-indexcard").filter({ has: page.locator(".dt-updated") }).first();
-  // The icon marks the date it stands beside; parsers still get the publication date.
-  const updated = card.locator("time");
-  await expect(updated).toHaveCount(1);
-  const [shown, value, published] = await card.evaluate((element) => [
-    element.querySelector(".dt-updated").textContent,
-    element.querySelector(".dt-updated").dateTime,
-    element.querySelector("data.dt-published").value,
-  ]);
-  expect(shown).toMatch(/^\d{2} [A-Z][a-z]{2} 2026$/);
-  expect(Date.parse(value)).toBeGreaterThan(Date.parse(published));
-  await expect(card.locator(".bi-arrow-clockwise + .visually-hidden")).toHaveText("updated");
+  // Cards follow the publication order, so the update date itself is only for parsers.
+  await expect(card.locator("time")).toHaveText("05 Jun 2026");
+  await expect(card.locator("time")).toHaveClass("dt-published");
+  await expect(card.locator("data.dt-updated")).toHaveAttribute("value", /^2026-11-20/);
+  await expect(card.locator("time + data .bi-arrow-clockwise")).toBeVisible();
+  await expect(card.locator("time + data .visually-hidden")).toHaveText("updated");
 });
 
 test("leaves out the date of undated documents in index cards", async ({ page }) => {

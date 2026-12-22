@@ -99,7 +99,10 @@ override, list the theme includes it calls and check that they exist in
 `_includes` at the target revision. A removed include stops the build, and
 an override built on Chulapa's layout silently drops chulapa2 features such
 as the author microformats. Record each override's features: tables of
-contents, comments, microformats, and site hooks.
+contents, the series panel, comments, microformats, and site hooks. Record
+also the condition that shows each one, such as `page.series`. The theme's
+layout does not show the series panel, so a page in a series needs
+`snippets/series-chapters.html` in its content once the override is gone.
 
 Choose representative pages from the site's actual content. Always include
 these pages when the site has them. Chulapa did not distribute the blog index
@@ -226,6 +229,10 @@ build pass. Run the site's own tests against the temporary destination.
 Compare the baseline and the migrated output by contract, not by identical
 HTML. Separate format changes, such as JSON-LD moving into an `@graph`, from
 contract changes before you classify a test failure.
+
+For each feature recorded from an override, count the pages that render it
+in both builds, such as those with `.chulapa-series`. Investigate any
+difference: a missing panel leaves no visual defect or console error to find.
 
 When a site check fails, decide whether it detects a regression or asserts
 the previous theme's implementation, such as a node's position, a selector

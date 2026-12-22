@@ -27,7 +27,7 @@ include_on_search: false
     {%- assign entry_title_html = entry.title | markdownify | remove: '<p>' | remove: '</p>' | strip %}
     <li class="border-top py-3">
       <h3 class="h5 mb-1"><a href="{{ canonical_url | escape }}">{{ entry_title_html }}</a></h3>
-      <time datetime="{{ entry_date | date_to_xmlschema }}">{{ entry_date | date: "%Y-%m-%d" }}</time>
+      <time datetime="{{ entry_date | date_to_xmlschema }}">{% include snippets/short-date.html date=entry_date %}</time>
       {%- if entry.excerpt %}
       {%- include snippets/document-excerpt.html document=entry words=32 %}
       <p class="mb-0">{{ excerpt_html }}</p>

@@ -36,9 +36,8 @@
             {%- assign modified = page.last_modified_at | default: '' | strip %}
             <p class="chulapa-page-date mb-0">
               {%- if modified != empty %}
-              <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include snippets/short-date.html date=page.last_modified_at %}</time>
-              <i class="bi bi-arrow-repeat" aria-hidden="true"></i><br>
-              <s class="fw-light"><time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/short-date.html date=page.date %}</time></s>
+              <span class="visually-hidden">{{ ui.published | default: ui_en.published | escape }} </span><time class="fg-2" datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/short-date.html date=page.date %}</time><br>
+              <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">{{ ui.updated | default: ui_en.updated | escape }} </span><time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include snippets/short-date.html date=page.last_modified_at %}</time>
               {%- else %}
               <time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/short-date.html date=page.date %}</time>
               {%- endif %}

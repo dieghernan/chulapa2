@@ -13,7 +13,6 @@
 {%- assign card_docs = include.cacheddocs -%}
 {%- assign card_limit = include.cachedlimit | default: card_docs.size -%}
 {%- include snippets/ui.html -%}
-{%- assign card_updated_label = ui.updated | default: ui_en.updated | escape -%}
 {%- if card_docs.size > 0 -%}
 <ul class="list-unstyled d-flex flex-column gap-3 chulapa-indexcards">
   {%- for post in card_docs limit: card_limit %}
@@ -46,12 +45,7 @@
       <div class="card-footer bg-transparent border-0 pt-0">
         {%- if card_dated %}
         <p class="small fst-italic text-end mb-2">
-          {%- if post.last_modified_at %}
-          <data class="dt-published" value="{{ post.date | date_to_xmlschema }}"></data>
-          <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i><span class="visually-hidden">{{ card_updated_label }} </span><time class="dt-updated" datetime="{{ post.last_modified_at | date_to_xmlschema }}">{% include snippets/short-date.html date=post.last_modified_at %}</time>
-          {%- else %}
-          <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{% include snippets/short-date.html date=post.date %}</time>
-          {%- endif %}
+          <time class="dt-published" datetime="{{ post.date | date_to_xmlschema }}">{% include snippets/short-date.html date=post.date %}</time>{% if post.last_modified_at %} {% include snippets/updated-mark.html document=post %}{% endif %}
         </p>
         {%- endif %}
         {%- if post.categories.size > 0 or post.tags.size > 0 %}
