@@ -7,3 +7,5 @@ collections:
   notes:
     output: true
     permalink: /test/notes/:name/
+# Empty, for the default format, 2026-10-24. Jekyll skips a null override.
+date_format: ""

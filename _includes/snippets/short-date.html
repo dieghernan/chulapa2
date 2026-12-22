@@ -1,0 +1,7 @@
+{%- comment -%}
+  A date in the site's date_format, default 2026-10-24, with any day and
+  month names in the page language: {% include snippets/short-date.html date=page.date %}
+{%- endcomment -%}
+{%- assign short_date_format = site.date_format | default: '%Y-%m-%d' -%}
+{%- assign short_date = include.date | date: short_date_format -%}
+{%- include snippets/datetranslate.html date=short_date -%}

@@ -4,14 +4,14 @@
   header_image. It works with include and with jekyll-include-cache:
   {% include components/simplelist.html cacheddocs=site.posts cachedlimit=5 %}
   - cacheddocs: the documents. cachedlimit: the most rows (default all).
-  The archive layout also passes date_format (default "%A, %d, %B %Y"),
+  The archive layout also passes date_format (default the site's date_format),
   showcol (default true), divider (default true) and heading_level
   (default 2).
 {%- endcomment -%}
 {%- include snippets/ui.html -%}
 {%- assign list_docs = include.cacheddocs -%}
 {%- assign list_limit = include.cachedlimit | default: list_docs.size -%}
-{%- assign list_format = include.date_format | default: '%A, %d, %B %Y' -%}
+{%- assign list_format = include.date_format | default: site.date_format | default: '%Y-%m-%d' -%}
 {%- assign list_showcol = true -%}
 {%- if include.showcol == false -%}{%- assign list_showcol = false -%}{%- endif -%}
 {%- assign list_heading = include.heading_level | default: 2 -%}

@@ -26,6 +26,7 @@ in [Theming and skins](theming), and metadata in
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
 | `x_handle` | | The site's account on X, with or without `@`, for the X Card and the "Share on X" link. |
 | `social_image` | | Default sharing image. See [sharing metadata](seo-and-feeds#sharing-metadata). |
+| `date_format` | `%Y-%m-%d` | Format of the dates in article headers, index cards, recommendations, document lists and clouds, with [strftime codes](https://docs.ruby-lang.org/en/3.4/strftime_formatting_rdoc.html). `%d %b %Y` gives `24 Oct 2026`. Day and month names follow the page language. The archive keeps the weekday and day under each month. |
 | `words_per_minute` | `200` | Reading speed for the reading times in the tag and category clouds and the feeds. |
 | `publisher` | | Publisher for structured data. See [structured data](seo-and-feeds#structured-data). |
 

@@ -5,6 +5,9 @@
 title: chulapa2
 description: A Jekyll theme built on Bootstrap 6.
 lang: en
+# Month names, so the fixtures cover their translation. The archive site keeps
+# the default format.
+date_format: "%d %b %Y"
 baseurl: "/chulapa2"
 url: "http://127.0.0.1:4173"
 include:

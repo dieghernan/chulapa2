@@ -70,8 +70,8 @@ test("lists documents with chulapa's simplelist include", async ({ page }) => {
   const rows = page.locator(".chulapa-simplelist-item");
   await expect(rows).toHaveCount(4);
   await expect(rows.first().getByRole("heading", { level: 2 })).toHaveText("What things cost at the market");
-  // The full date, and a short line between rows, as in chulapa.
-  await expect(rows.first().locator("time")).toHaveText("Saturday, 20, June 2026");
+  // The site's date format, and a short line between rows, as in chulapa.
+  await expect(rows.first().locator("time")).toHaveText("20 Jun 2026");
   const divider = (row) => row.evaluate((element) => getComputedStyle(element, "::after").borderTopStyle);
   expect(await divider(rows.first())).toBe("solid");
   expect(await divider(rows.last())).toBe("none");

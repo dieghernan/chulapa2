@@ -19,6 +19,7 @@ description         :     # Default metadata description for the home page.
 url                 :     # Public origin, e.g. https://username.github.io
 baseurl             :     # Path of the site, e.g. /repository, or "" for a root site.
 lang                :     # default[en-US] Language tag.
+date_format         :     # default[%Y-%m-%d] strftime format, e.g. "%d %b %Y" for 24 Oct 2026.
 words_per_minute    :     # default[200] Reading time in the tag and category clouds.
 timezone            :     # e.g. Europe/Madrid
 

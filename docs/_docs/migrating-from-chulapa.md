@@ -169,6 +169,10 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   holds the `<blockquote>` and its `<figcaption class="blockquote-footer">`.
   With Bootstrap 5's markup, `.blockquote` on the `<blockquote>`, the
   source falls outside the quote's border.
+- Dates. <span class="chulapa">chulapa</span> wrote them in a different format in each component. Now
+  they share one, `2026-10-24` by default. For the format of
+  <span class="chulapa">chulapa</span>'s article header, set `date_format: "%d %b %Y"` in `_config.yml`.
+  The index card of an updated post shows the update date.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
