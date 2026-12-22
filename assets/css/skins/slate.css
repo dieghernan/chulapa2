@@ -337,6 +337,11 @@ THE SOFTWARE.
     --bs-fg-2: var(--bs-fg-body);
   }
 
+  /* The secondary gray reads 4.34:1 in the small publication date. */
+  & :where(.chulapa-page-date) {
+    --bs-fg-2: var(--bs-fg-body);
+  }
+
   & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
     --bs-focus-ring-color: var(--bs-fg-body);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
@@ -947,6 +952,11 @@ THE SOFTWARE.
   & :where(.chulapa-citation, .callout-note, .callout-tip, .callout-important,
     .callout-warning, .callout-caution, .highlight, #sidetoc):where(:not(.chulapa-landing *)) {
     --bs-fg-body: var(--bs-gray-400);
+    --bs-fg-2: var(--bs-fg-body);
+  }
+
+  /* The secondary gray reads 4.34:1 in the small publication date. */
+  & :where(.chulapa-page-date) {
     --bs-fg-2: var(--bs-fg-body);
   }
 

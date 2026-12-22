@@ -468,7 +468,8 @@ language to Google Scholar even without <code class="language-plaintext highligh
 and the <code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code> include with <code class="language-plaintext highlighter-rouge">series_page</code> and
 <code class="language-plaintext highlighter-rouge">series_id</code>. With <code class="language-plaintext highlighter-rouge">--unpublished</code>, unpublished chapters now count, since
 Jekyll builds them; <span class="chulapa">chulapa</span> left them out. Previous and next share one
-width, the step that does not apply shows as a disabled button, and the
+width, the step that does not apply shows as a disabled link styled as a
+button, and the
 index uses a turning chevron instead of the browser’s triangle. Series
 membership also emits JSON-LD on chapter pages. The public demo pages
 form a series in place of the Bootstrap demo’s series example.</li>
@@ -505,7 +506,10 @@ source falls outside the quote’s border.</li>
   <li>Dates. <span class="chulapa">chulapa</span> wrote them in a different format in each component. Now
 they share one, <code class="language-plaintext highlighter-rouge">2026-10-24</code> by default. For the format of
 <span class="chulapa">chulapa</span>’s article header, set <code class="language-plaintext highlighter-rouge">date_format: "%d %b %Y"</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>.
-The index card of an updated post shows the update date.</li>
+The publication date now always comes first. In the article header of an
+updated post, the update date follows on its own line after the icon,
+instead of above a struck-through publication date. In lists and index
+cards, the icon alone follows the publication date.</li>
   <li>The article options <code class="language-plaintext highlighter-rouge">show_date</code>, <code class="language-plaintext highlighter-rouge">show_sociallinks</code>, <code class="language-plaintext highlighter-rouge">show_author</code>,
 <code class="language-plaintext highlighter-rouge">show_breadcrumb</code> and <code class="language-plaintext highlighter-rouge">breadcrumb_list</code>, the page <code class="language-plaintext highlighter-rouge">author</code> mapping and
 the <code class="language-plaintext highlighter-rouge">snippets/datetranslate.html</code> include.</li>
@@ -960,6 +964,12 @@ Delete overrides you no longer need. Rebuild the rest from the <span class="chul
 and re-add only your site’s changes. The
 <code class="language-plaintext highlighter-rouge">_includes/custom/custom_article_footer.html</code> hook covers content added at
 the end of each article without an override of <code class="language-plaintext highlighter-rouge">default.html</code>.</p>
+
+<p>Before deleting an override of <code class="language-plaintext highlighter-rouge">default.html</code>, list what it adds to each
+page. As in <span class="chulapa">chulapa</span>, the layout does not show the series panel: if your
+override included <code class="language-plaintext highlighter-rouge">snippets/series-chapters.html</code>, add
+<a href="includes#series-navigation">the include</a> to the content of each page in a
+series.</p>
 
 <p>After rebuilding an override of <code class="language-plaintext highlighter-rouge">default.html</code>, check that tables of
 contents, comments, citations and author microformats still render. A missing include drops the feature without a build error.</p>
