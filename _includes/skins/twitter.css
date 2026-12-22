@@ -23,6 +23,7 @@ color-scheme: light;
 --bs-warning-bg: #bc5a00;
 
 --chulapa-skin-nav-bg: #fff;
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-hero-bg: var(--bs-primary-base);
 --chulapa-hero-color: #000000;
 --chulapa-skin-nav-fg: #14171a;

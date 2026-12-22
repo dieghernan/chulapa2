@@ -31,6 +31,7 @@ color-scheme: light;
    background, 3.91:1 with the link text, so the links darken instead. The
    active link takes the readable purple of the outline buttons. */
 --chulapa-skin-nav-bg: #fff;
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: #555555;
 --chulapa-skin-nav-hover: #404040;
 --chulapa-skin-nav-active: #8962aa;

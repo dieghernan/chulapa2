@@ -24,6 +24,7 @@ color-scheme: {{ include.scheme }};
 /* Bootstrap underlines links in every state, so hover needs its own color. */
 --bs-link-hover-color: var(--chulapa-variant-link-hover-color, var(--bs-primary-fg-emphasis));
 --chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-brand: initial;
 --chulapa-skin-nav-brand-hover: initial;

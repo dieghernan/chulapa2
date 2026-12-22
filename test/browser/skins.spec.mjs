@@ -56,6 +56,38 @@ for (const [skin, [background, color]] of Object.entries(tableHeads)) {
   });
 }
 
+// Bootswatch draws a frame around these navbars in both modes.
+const framedNavbars = ["brite", "sketchy"];
+
+for (const [skin] of audited) {
+  test(`${skin} draws the navbar line only on a light navbar that matches the page`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    for (const mode of ["light", "dark"]) {
+      const line = await page.locator("#site-header .chulapa-navbar").evaluate((navbar, theme) => {
+        document.documentElement.dataset.bsTheme = theme;
+        navbar.style.transition = "none";
+        const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+        const rgba = (color) => {
+          pixel.clearRect(0, 0, 1, 1);
+          pixel.fillStyle = color;
+          pixel.fillRect(0, 0, 1, 1);
+          return [...pixel.getImageData(0, 0, 1, 1).data];
+        };
+        const style = getComputedStyle(navbar);
+        return {
+          visible: parseFloat(style.borderBottomWidth) > 0 && rgba(style.borderBottomColor)[3] > 0,
+          borderless: parseFloat(style.borderBottomWidth) === 0,
+          matches: String(rgba(style.backgroundColor)) === String(rgba(getComputedStyle(document.body).backgroundColor)),
+        };
+      }, mode);
+      // Vapor's own tokens remove every border.
+      const expected = framedNavbars.includes(skin) || (mode === "light" && line.matches && !line.borderless);
+      expect(line.visible, `${skin} ${mode}`).toBe(expected);
+    }
+  });
+}
+
 test("registers exactly the skins with a recorded identity", () => {
   expect(catalog.map(([name]) => name).sort()).toEqual(Object.keys(identity).sort());
   expect(Object.keys(navbarIdentity).sort()).toEqual(Object.keys(identity).sort());
