@@ -1577,6 +1577,10 @@ These settings and front matter keys behave as in chulapa:
   holds the `<blockquote>` and its `<figcaption class="blockquote-footer">`.
   With Bootstrap 5's markup, `.blockquote` on the `<blockquote>`, the
   source falls outside the quote's border.
+- Dates. chulapa wrote them in a different format in each component. Now
+  they share one, `2026-10-24` by default. For the format of
+  chulapa's article header, set `date_format: "%d %b %Y"` in `_config.yml`.
+  The index card of an updated post shows the update date.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
@@ -2275,6 +2279,7 @@ in [Theming and skins](theming), and metadata in
 | `author` | | Site author: `name`, `url`, `location`, `avatar`, `x_handle` and `links`, as for a [page author](front-matter#article-header). Used when a page sets no author. |
 | `x_handle` | | The site's account on X, with or without `@`, for the X Card and the "Share on X" link. |
 | `social_image` | | Default sharing image. See [sharing metadata](seo-and-feeds#sharing-metadata). |
+| `date_format` | `%Y-%m-%d` | Format of the dates in article headers, index cards, recommendations, document lists and clouds, with [strftime codes](https://docs.ruby-lang.org/en/3.4/strftime_formatting_rdoc.html). `%d %b %Y` gives `24 Oct 2026`. Day and month names follow the page language. The archive keeps the weekday and day under each month. |
 | `words_per_minute` | `200` | Reading speed for the reading times in the tag and category clouds and the feeds. |
 | `publisher` | | Publisher for structured data. See [structured data](seo-and-feeds#structured-data). |
 
@@ -2690,7 +2695,7 @@ See the [banner](https://dieghernan.github.io/chulapa2/demo/02-page-with-image),
 | --- | --- |
 | `show_breadcrumb` | Shows the breadcrumb above the article. |
 | `breadcrumb_list` | Steps between the home page and this page, each with `label` and `url`. Entries without a `url` are skipped. |
-| `show_date` | Shows `date` and, when set, `last_modified_at`, in the page language. |
+| `show_date` | Shows `date` and, when set, `last_modified_at`, in the site's [`date_format`](configuration#site-identity). |
 | `last_modified_at` | Date of the last update. |
 | `show_sociallinks` | Shows links to share the page. |
 | `show_author` | Shows the author card beside the article. |
