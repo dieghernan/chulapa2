@@ -8,6 +8,8 @@ published: false
 gallery_alts:
   /test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg: A nighttime view of Madrid
   /test/_fixtures/gallery/pelayo-arbues-JtvlCing_GU-unsplash.jpg: A view of Madrid
+gallery_previews:
+  /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg: /test/_fixtures/gallery/pelayo-arbues-JtvlCing_GU-unsplash.jpg
 ---
 
 Photos from the [chulapa2 collection on Unsplash](https://unsplash.com/es/colecciones/Cb6qszx7yKU/chulapa2).
@@ -43,3 +45,9 @@ jekyll-include-cache's `include_cached` does.
 {% include snippets/carousel.html internal="madrid" label="Repeated gallery" index_items=3 controls=true indicators=true interval=0 %}
 
 {% include snippets/carousel.html internal="madrid" label="Repeated gallery" index_items=3 controls=true indicators=true interval=0 %}
+
+## Lighter previews
+
+{% include snippets/masonry.html external="/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg" image_previews=page.gallery_previews photoswipe=true %}
+
+{% include snippets/carousel.html external="/test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg, /test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg" image_previews=page.gallery_previews label="Preview gallery" interval=0 photoswipe=true %}

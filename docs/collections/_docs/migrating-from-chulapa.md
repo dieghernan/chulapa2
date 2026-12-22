@@ -159,7 +159,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   class, are small secondary text aligned to the left, as in chulapa.
   Images in the `default` layout and the layouts based on it now load once
   the page is parsed, so the text shows earlier. An image with its own
-  `loading` attribute keeps it. Scripts that measure images should wait for
+  `loading` attribute keeps it, and one with `width` and `height` loads as
+  the reader reaches it. Scripts that measure images should wait for
   each image, since some can finish after the page's `load` event.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with

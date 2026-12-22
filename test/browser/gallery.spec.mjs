@@ -366,3 +366,61 @@ test("opens a single marked image on its own with the page's labels", async ({ p
   await unmarked.click();
   await expect(page).toHaveURL(new URL(href, page.url()).toString());
 });
+
+test("shows lighter previews and zooms to the original's size", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await stubPhotoSwipe(page);
+  await page.goto("test/snippets/gallery/");
+  const masonry = page.locator(".chulapa-masonry").last();
+  const carousel = page.getByRole("region", { name: "Preview gallery" });
+  const current = page.locator('.pswp__item[aria-hidden="false"] img.pswp__img:not(.pswp__img--placeholder)');
+  for (const gallery of [masonry, carousel]) {
+    const trigger = gallery.locator("a.chulapa-photoswipe-item").first();
+    await expect(trigger).toHaveAttribute("href", /juan-gomez/);
+    await expect(trigger.locator("img")).toHaveAttribute("src", /pelayo-arbues/);
+    await trigger.click();
+    await expect(current).toHaveAttribute("src", /juan-gomez/);
+    await expect.poll(() => page.evaluate(() => document.activeElement?.classList.contains("pswp"))).toBe(true);
+    // The zoom goes three times past the fitted height, up to the image's own
+    // size: 1779 px in the preview, more in the original.
+    await expect.poll(async () => (await current.boundingBox())?.height).toBeCloseTo(720, -1);
+    await page.locator(".pswp__button--zoom").click();
+    await expect.poll(async () => (await current.boundingBox())?.height).toBeGreaterThan(1900);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".pswp")).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
+  // An image without a preview shows the original.
+  await expect(carousel.locator("img").last()).toHaveAttribute("src", /bas-van-der-linden/);
+});
+
+test("requests only the carousel images near the active one", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requested = new Set();
+  await page.route(/\/chulapa2\/slides\//, async (route) => {
+    requested.add(route.request().url());
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    await route.fulfill({ body: photo, contentType: "image/jpeg" });
+  });
+  // Turn one carousel into a long one, before the page reads it.
+  await page.route("**/test/snippets/gallery/", async (route) => {
+    const response = await route.fetch();
+    const slides = Array.from({ length: 30 }, (_, index) => `<div class="carousel-item${index ? "" : " active"}"><img class="chulapa-carousel-img" src="/chulapa2/slides/${index}.jpg" alt="" loading="lazy"></div>`).join("");
+    const body = (await response.text()).replace(/<main[^>]*>/, (main) => `${main}<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel" id="long" data-bs-autoplay="false"><div class="carousel-inner">${slides}</div><button type="button" data-bs-target="#long" data-bs-slide-to="29">Last slide</button></div>`);
+    await route.fulfill({ response, body });
+  });
+  await page.goto("test/snippets/gallery/");
+  await expect.poll(() => requested.size).toBeGreaterThan(1);
+  await page.waitForLoadState("networkidle");
+  expect(requested.size).toBeLessThan(20);
+
+  // A distant image that loads on arrival still ends up centered.
+  await page.getByRole("button", { name: "Last slide" }).click();
+  const offset = () => page.locator("#long").evaluate((carousel) => {
+    const row = carousel.querySelector(".carousel-inner").getBoundingClientRect();
+    const image = [...carousel.querySelectorAll("img")].at(-1);
+    const box = image.getBoundingClientRect();
+    return image.naturalWidth ? Math.abs(box.left + box.width / 2 - row.left - row.width / 2) : 9999;
+  });
+  await expect.poll(offset, { timeout: 15000 }).toBeLessThan(3);
+});

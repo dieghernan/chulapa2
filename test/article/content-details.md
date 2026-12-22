@@ -17,4 +17,6 @@ A [plain link](../citation/) in the text.
 
 <script type="application/json" id="widget-data">{"popup": "<img src='a.png'>"}</script>
 
+<img src="../../assets/img/kitchen-sink/dunes.webp" alt="Sized dunes" width="800" height="400">
+
 ## A heading of several words that wraps at some widths

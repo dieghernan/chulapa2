@@ -18,6 +18,7 @@
 >
   {%- for image in gallery_images %}
   {%- assign image_alt = include.image_alts[image] | default: '' -%}
+  {%- assign image_preview = include.image_previews[image] | default: image -%}
   {%- if include.photoswipe == true %}
   <a
     class="chulapa-photoswipe-item d-block"
@@ -26,7 +27,7 @@
   >
     <img
       class="chulapa-masonry-img"
-      src="{{ image | absolute_url | escape }}"
+      src="{{ image_preview | absolute_url | escape }}"
       alt="{{ image_alt | escape }}"
       loading="lazy"
     >
@@ -34,7 +35,7 @@
   {%- else %}
   <img
     class="chulapa-masonry-img"
-    src="{{ image | absolute_url | escape }}"
+    src="{{ image_preview | absolute_url | escape }}"
     alt="{{ include.image_alts[image] | escape }}"
     loading="lazy"
   >

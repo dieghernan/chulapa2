@@ -43,6 +43,7 @@
   <div class="carousel-inner">
     {%- for image in gallery_images %}
     {%- assign image_alt = include.image_alts[image] | default: '' -%}
+    {%- assign image_preview = include.image_previews[image] | default: image -%}
     <div
       class="carousel-item{% if forloop.first %} active{% endif %}"
       role="group"
@@ -57,7 +58,7 @@
       >
         <img
           class="chulapa-carousel-img"
-          src="{{ image | absolute_url | escape }}"
+          src="{{ image_preview | absolute_url | escape }}"
           alt="{{ image_alt | escape }}"
           loading="lazy"
         >
@@ -65,7 +66,7 @@
       {%- else %}
       <img
         class="chulapa-carousel-img"
-        src="{{ image | absolute_url | escape }}"
+        src="{{ image_preview | absolute_url | escape }}"
         alt="{{ include.image_alts[image] | escape }}"
         loading="lazy"
       >
