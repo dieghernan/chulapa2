@@ -22,6 +22,14 @@ cerulean:
   url: https://bootswatch.com/cerulean/
   date: '2026-10-20'
   image: "/assets/img/skins/cerulean.webp"
+laurel:
+  name: laurel
+  title: Laurel
+  subtitle: Credit where credit is due
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2026-12-22'
+  image: "/assets/img/skins/laurel.webp"
 navi:
   name: navi
   title: Navi

@@ -1,0 +1,68 @@
+--bs-bg-body: light-dark(#ffffff, #003449);
+--bs-bg-1: light-dark(#fafafa, #063c52);
+--bs-bg-2: light-dark(#f5f5f5, #0b445b);
+--bs-bg-3: light-dark(#eeeeee, #134f67);
+--bs-bg-4: light-dark(#e0e0e0, #1c5b74);
+--bs-fg-body: light-dark(#212121, #ffffff);
+--bs-fg-1: light-dark(#313131, #f0f5f7);
+--bs-fg-2: light-dark(#424242, #dae6eb);
+--bs-fg-3: light-dark(#616161, #b4cbd5);
+--bs-border-color: light-dark(#e0e0e0, #2e6379);
+--bs-body-font-family: "Open Sans", sans-serif;
+--bs-heading-font-family: var(--bs-body-font-family);
+--bs-heading-font-weight: 700;
+--bs-heading-color: light-dark(#003449, #ffffff);
+--bs-link-color: light-dark(#085c77, #a6ce39);
+--bs-link-hover-color: light-dark(#003449, #d4e7a1);
+--bs-primary-base: #a6ce39;
+--bs-accent-base: #ffc814;
+--bs-secondary-base: #2e7f9f;
+--bs-success-base: #447405;
+--bs-warning-base: #ff9c00;
+--bs-danger-base: #cc0057;
+--bs-info-base: #885787;
+
+{% include skins/roles.css names='primary,accent,secondary,success,warning,danger,info' labels='black,black,white,white,black,white,white' %}
+/* The dark green reads on light surfaces, where the lime does not. */
+--bs-primary-fg: light-dark(#447405, #a6ce39);
+--bs-primary-fg-emphasis: light-dark(#345904, #d4e7a1);
+/* A darker shade of each color for text on light surfaces, and a lighter one
+   on dark surfaces. */
+--bs-secondary-fg: light-dark(#085c77, #8ec2db);
+--bs-success-fg: light-dark(#447405, #b9dc8f);
+--bs-danger-fg: light-dark(#9a0042, #ff9ec6);
+--bs-info-fg: light-dark(#674167, #d9b3d8);
+/* White reads at 4.5:1 on the blue, although contrast-color() prefers black
+   there by a small margin. */
+--bs-secondary-contrast: white;
+
+--chulapa-skin-nav-bg: #003449;
+--chulapa-skin-nav-fg: #ffffff;
+--chulapa-skin-nav-hover: #a6ce39;
+--chulapa-skin-nav-active: #a6ce39;
+--chulapa-skin-nav-brand: #ffffff;
+--chulapa-skin-nav-disabled: #5c8090;
+{% include skins/navbar.css %}
+
+& .chulapa-navbar .btn-close:focus-visible {
+  outline-color: var(--chulapa-skin-nav-fg);
+}
+
+/* The drawer keeps the navbar's dark blue in both modes. */
+& .chulapa-navbar .drawer-title {
+  color: var(--chulapa-skin-nav-brand);
+}
+
+/* The Project link keeps a 3:1 boundary on the light page. */
+&:where([data-bs-theme="light"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg);
+  --bs-btn-hover-border-color: var(--bs-primary-fg);
+  --bs-btn-active-border-color: var(--bs-primary-fg);
+}
+
+& :where(.table thead) {
+  --bs-table-bg: light-dark(#003449, var(--bs-bg-3));
+  --bs-table-color: white;
+}
+
+{% include skins/subtle-callouts.css %}
