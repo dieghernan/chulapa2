@@ -210,6 +210,8 @@ series:
     index_label     :     All appearance previews
 
 # Documentation at /docs and layout and feature demos at /demo.
+# The collections, posts and drafts live in collections/.
+collections_dir     :     collections
 collections:
   docs:
     output          :     true
