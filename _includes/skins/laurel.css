@@ -26,11 +26,12 @@
 /* The dark green reads on light surfaces, where the lime does not. */
 --bs-primary-fg: light-dark(#447405, #a6ce39);
 --bs-primary-fg-emphasis: light-dark(#345904, #d4e7a1);
-/* The darker shade of each color, for text on light surfaces. */
---bs-secondary-fg: light-dark(#085c77, color-mix(in srgb, var(--bs-secondary-base) 30%, var(--bs-fg-body)));
---bs-success-fg: light-dark(#447405, color-mix(in srgb, var(--bs-success-base) 30%, var(--bs-fg-body)));
---bs-danger-fg: light-dark(#9a0042, color-mix(in srgb, var(--bs-danger-base) 30%, var(--bs-fg-body)));
---bs-info-fg: light-dark(#674167, color-mix(in srgb, var(--bs-info-base) 30%, var(--bs-fg-body)));
+/* A darker shade of each color for text on light surfaces, and a lighter one
+   on dark surfaces. */
+--bs-secondary-fg: light-dark(#085c77, #8ec2db);
+--bs-success-fg: light-dark(#447405, #b9dc8f);
+--bs-danger-fg: light-dark(#9a0042, #ff9ec6);
+--bs-info-fg: light-dark(#674167, #d9b3d8);
 /* White reads at 4.5:1 on the blue, although contrast-color() prefers black
    there by a small margin. */
 --bs-secondary-contrast: white;
