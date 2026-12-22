@@ -37,7 +37,10 @@
 {%- capture citation_apa_title -%}
   {%- if citation_title != empty -%}
     {%- if citation_type == 'article' or citation_apa_type == 'post-weblog' -%}{{ citation_display_title }}{%- else -%}<cite>{{ citation_display_title }}</cite>{%- endif -%}
+    {%- if citation_version != empty %} (Version {{ citation_version | escape }}){% endif -%}
+    {%- if citation_genre != empty %} [{{ citation_genre | escape }}]{% endif -%}
     {%- assign citation_title_end = citation_title | slice: -1 -%}
+    {%- if citation_version != empty or citation_genre != empty -%}{%- assign citation_title_end = '' -%}{%- endif -%}
     {%- unless citation_title_end == '.' or citation_title_end == '?' or citation_title_end == '!' -%}.{%- endunless -%}
   {%- endif -%}
 {%- endcapture -%}
@@ -86,7 +89,9 @@
 {% endif %}{% if citation_type == 'article' %}{% if citation_volume != empty %}  <span class="na">volume</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_volume -%} }</span>,
 {% endif %}{% if citation_issue != empty %}  <span class="na">number</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_issue -%} }</span>,
 {% endif %}{% if citation_bib_pages != empty %}  <span class="na">pages</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_bib_pages -%} }</span>,
-{% endif %}{% endif %}{% if citation_doi != empty %}  <span class="na">doi</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_doi -%} }</span>,
+{% endif %}{% endif %}{% if citation_version != empty %}  <span class="na">version</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_version -%} }</span>,
+{% endif %}{% if citation_genre != empty %}  <span class="na">note</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_genre -%} }</span>,
+{% endif %}{% if citation_doi != empty %}  <span class="na">doi</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_doi -%} }</span>,
 {% endif %}{% if citation_url != empty %}  <span class="na">url</span> = <span class="s">{ {{- citation_url | escape -}} }</span>,
 {% endif %}}</code></pre>
                   </div>

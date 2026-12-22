@@ -1,7 +1,10 @@
 {%- include snippets/bootstrap-cdn.html -%}
-<script type="module" data-bootstrap-bundle src="{{ bootstrap_dist }}/js/bootstrap.bundle.min.js"
-            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    {%- if include.theme %}
+    {%- comment -%}
+      Module scripts run in order, so the bundle goes last: the theme's own
+      scripts do not wait for it to download. Those that use Bootstrap import
+      it by themselves.
+    {%- endcomment -%}
+    {%- if include.theme -%}
     <script type="module" src="{{ '/assets/js/navbar.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains 'data-bs-ends="stop"' or content contains 'chulapa-carousel' %}
@@ -21,6 +24,9 @@
     {%- if content contains 'data-chulapa-youtube="' %}
     <script type="module" src="{{ '/assets/js/ch_ytdefer/ch_ytdefer.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains 'data-chulapa-deferred' %}
+    <script type="module" src="{{ '/assets/js/content-images.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="chulapa-sidetoc"' %}
     <script type="module" src="{{ '/assets/js/sidetoc.js' | absolute_url }}"></script>
     {%- endif %}
@@ -38,4 +44,6 @@
     {%- endif %}
     {%- if page.mermaid == true and content contains 'mermaid' %}
     <script type="module" src="{{ '/assets/js/chulapa_mermaid.js' | absolute_url }}"></script>
-    {%- endif -%}
+    {%- endif %}
+    <script type="module" data-bootstrap-bundle src="{{ bootstrap_dist }}/js/bootstrap.bundle.min.js"
+            integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>{%- comment -%} The caller ends the last line. {%- endcomment -%}

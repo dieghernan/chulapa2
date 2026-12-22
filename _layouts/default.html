@@ -33,6 +33,9 @@ chulapa_citable: true
 {%- assign footer_related = footer_related | strip -%}
 {%- assign footer_random = footer_random | strip -%}
 {%- capture page_content -%}{% include snippets/heading-permalinks.html html=content %}{%- endcapture -%}
+{%- if page_content contains '<img ' -%}
+  {%- capture page_content -%}{% include snippets/defer-images.html html=page_content %}{%- endcapture -%}
+{%- endif -%}
 {%- comment -%} Public hook: a site adds content to every article without overriding this layout. {%- endcomment -%}
 {%- capture custom_article_footer -%}{% include custom/custom_article_footer.html %}{%- endcapture -%}
 {%- assign custom_article_footer = custom_article_footer | strip -%}

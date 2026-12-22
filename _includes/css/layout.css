@@ -800,8 +800,10 @@ body {
   --bs-nav-link-hover-bg: transparent;
 }
 
-/* Long section titles wrap instead of overflowing the box. */
+/* Long section titles wrap instead of overflowing the box, and inline markup
+   flows with the text: as flex items, Bootstrap's gap would split them. */
 .chulapa-toc .nav-link {
+  display: block;
   white-space: normal;
 }
 
@@ -894,7 +896,7 @@ body {
 }
 
 #sidetoc .nav-link {
-  justify-content: flex-start;
+  display: block;
   margin-inline-start: calc(var(--bs-border-width) * -1);
   white-space: normal;
   border: 0;
@@ -994,7 +996,26 @@ body {
   border-radius: var(--bs-radius-5);
 }
 
+/* Links in the content show a ring in the text color: Bootstrap's translucent
+   ring stays below 3:1 in the Bootswatch skins. It fits in the space between
+   words. */
+:where(main a:not([class])):focus-visible {
+  outline: 2px solid var(--bs-fg-body);
+  outline-offset: 2px;
+}
+
 /* Chulapa's heading permalinks appear on hover and keyboard focus, and stay visible on touch screens. */
+/* A word joiner ties the icon to the last word, so a heading that fills its
+   line does not leave an empty line for it. Its empty alternative text keeps
+   it out of the link's name. */
+.chulapa-heading-anchor::before {
+  content: "\2060" / "";
+}
+
+.chulapa-heading-anchor > .bi::before {
+  display: inline;
+}
+
 .chulapa-heading-anchor {
   margin-inline-start: 0.25em;
   font-size: 0.6em;

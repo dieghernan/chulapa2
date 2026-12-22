@@ -69,6 +69,16 @@ test("cites a journal article in APA and BibTeX, with Google Scholar tags", asyn
   ]);
 });
 
+test("cites a data set with its version and type of work", async ({ page }) => {
+  await page.goto("test/article/citation-dataset/");
+  expect(await normalized(reference(page))).toBe(
+    "García, A. (2026). Postal codes of the valley (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.1234/valley",
+  );
+  await expect(reference(page).locator("cite")).toHaveText("Postal codes of the valley");
+  const code = page.locator(".chulapa-citation pre code");
+  await expect(code).toContainText("howpublished = {Zenodo},\n  version = {1.0.0},\n  note = {Data set},\n  doi = {10.1234/valley},");
+});
+
 test("cites a post from its date, title and site author when the page author is a string", async ({ page }) => {
   await page.goto("test/posts/tapas/");
   const url = page.url();
