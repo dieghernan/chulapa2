@@ -118,12 +118,7 @@ test("fab keeps the button apart from the page in both color modes", async ({ pa
   }
 });
 
-test("fab writes no theme-color and lists the links without JavaScript", async ({ browser }) => {
-  const scripted = await browser.newPage();
-  await scripted.goto(fabPage);
-  await expect(scripted.locator('meta[name="theme-color"]')).toHaveCount(0);
-  await scripted.close();
-
+test("fab lists the links without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(fabPage);
@@ -140,7 +135,6 @@ test("dual shows the top navbar from md up and the floating button below", async
   const topNavbar = page.locator(".chulapa-navbar:not(.chulapa-navbar-fab)");
   await expect(topNavbar).toBeVisible();
   await expect(fabButton(page)).toBeHidden();
-  await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1);
 
   await page.setViewportSize({ width: widths.mobile, height: 800 });
   await expect(topNavbar).toBeHidden();

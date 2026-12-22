@@ -346,10 +346,9 @@ corner radii, with these changes:
   rows, cards, breadcrumbs and code blocks.
 - A skin without a dark counterpart gets a generated one with
   `use-dual-mode`.
-- JavaScript sets `theme-color` to the rendered navbar background in each
-  color mode. Browsers decide whether to use that color for their toolbar.
-  Supply a [custom tag](custom-css-and-html#add-html-to-every-page) to set
-  `theme-color` in the initial HTML.
+- The theme no longer writes `theme-color` from `primary`. To tint the
+  toolbar in the browsers that use it, add a
+  [custom tag](custom-css-and-html#add-html-to-every-page).
 
 The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
 records each skin's details.

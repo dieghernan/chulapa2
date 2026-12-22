@@ -173,7 +173,7 @@ Review at least these Chulapa-specific points against the migration guide:
 | Site-owned code | Bootstrap 4 classes and spacing steps, in HTML attributes and in Kramdown attribute lists such as `{: .alert .alert-info}`, jQuery, CSS that targets renamed `.chulapa-*` classes, retired helper classes such as `.chulapa-text-body-color`, links to the table of contents at `#toc`, and scripts that reimplement behavior Bootstrap 6 now provides, such as keyboard navigation in tabs. |
 | Site CSS | Global element rules, and rules that a more specific theme selector now outweighs, such as `.badges img` against `article img:not([class])`. Check the computed style in the browser. |
 | Sass settings | `quiet_deps`, `silence_deprecations` and `sass_dir` written for Chulapa's Sass. Add `sourcemap: never`. |
-| Head hooks | A fixed `<meta name="theme-color">` overrides the navbar color the theme sets in each color mode. `rel="me"` links duplicate the ones the theme writes on the home page. Favicon generator leftovers such as `mask-icon`, `msapplication-*` and `shortcut icon` are obsolete. |
+| Head hooks | The theme writes no `<meta name="theme-color">`. Keep the site's own tag, or add one with the navbar's background color if the site relied on the tag Chulapa wrote from `primary`. `rel="me"` links duplicate the ones the theme writes on the home page. Favicon generator leftovers such as `mask-icon`, `msapplication-*` and `shortcut icon` are obsolete. |
 | Skins | `chulapa-skin`, `chulapa-skin-dark`, `vars`, and highlighting palettes. |
 | Language | Copied templates with English text, such as the 404 suggestion, on a site in another language. |
 
