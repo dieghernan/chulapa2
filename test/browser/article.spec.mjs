@@ -653,6 +653,13 @@ test("keeps the case of untranslated dates and capitalizes German names", async 
     "Monday, March 02, 2026",
     "lunes, marzo 02, 2026",
     "Montag, Mär 02, 2026",
+    // Names beside other separators, which date_format may use.
+    "24-ene-2026",
+    "sáb. 24/enero/2026",
+    "24-juin-2026",
+    "24-juil-2026",
+    "ven 24/lug/2026",
+    "24-Dez-2026",
   ]);
 });
 

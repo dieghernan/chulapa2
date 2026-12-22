@@ -3,6 +3,7 @@
   Translates English day and month names, full or abbreviated, into the
   names under date: in the language's dictionary, _data/locales/<lang>.yml.
   The theme's dictionaries write them in lower case, except for German nouns.
+  Names may stand beside spaces, hyphens, slashes, periods or commas.
   English and languages without day and month names keep the date as given.
 {%- endcomment -%}
 {%- assign date_text = include.date -%}
@@ -19,32 +20,38 @@
 {%- if date_days -%}
   {%- assign date_en_days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ',' -%}
   {%- assign date_en_months = 'january,february,march,april,may,june,july,august,september,october,november,december' | split: ',' -%}
-  {%- assign date_words = date_text | downcase | split: ' ' -%}
+  {%- comment -%} Mark both sides of each separator, so names split from it and it survives the join. {%- endcomment -%}
+  {%- assign date_separators = ' |-|/|.|,' | split: '|' -%}
+  {%- for separator in date_separators -%}
+    {%- assign date_marked = '␟' | append: separator | append: '␟' -%}
+    {%- assign date_text = date_text | replace: separator, date_marked -%}
+  {%- endfor -%}
+  {%- assign date_words = date_text | downcase | split: '␟' -%}
   {%- assign date_output = '' | split: ',' -%}
   {%- for word in date_words -%}
-    {%- assign date_word = word | remove: ',' | remove: '.' -%}
-    {%- assign date_translation = date_word -%}
+    {%- assign date_translation = word -%}
     {%- for i in (0..11) -%}
       {%- assign en_month = date_en_months[i] -%}
       {%- assign en_month_short = en_month | slice: 0, 3 -%}
-      {%- if date_word == en_month -%}
+      {%- if word == en_month -%}
         {%- assign date_translation = date_months[i] -%}
-      {%- elsif date_word == en_month_short -%}
+      {%- elsif word == en_month_short -%}
         {%- assign date_translation = date_months[i] | slice: 0, 3 -%}
+        {%- comment -%} French juin and juillet share three letters, so both take four. {%- endcomment -%}
+        {%- if date_translation == 'jui' -%}{%- assign date_translation = date_months[i] | slice: 0, 4 -%}{%- endif -%}
       {%- endif -%}
       {%- if i < 7 -%}
         {%- assign en_day = date_en_days[i] -%}
         {%- assign en_day_short = en_day | slice: 0, 3 -%}
-        {%- if date_word == en_day -%}
+        {%- if word == en_day -%}
           {%- assign date_translation = date_days[i] -%}
-        {%- elsif date_word == en_day_short -%}
+        {%- elsif word == en_day_short -%}
           {%- assign date_translation = date_days[i] | slice: 0, 3 -%}
         {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- assign date_translated = word | replace: date_word, date_translation -%}
-    {%- assign date_output = date_output | push: date_translated -%}
+    {%- assign date_output = date_output | push: date_translation -%}
   {%- endfor -%}
-  {%- assign date_text = date_output | join: ' ' -%}
+  {%- assign date_text = date_output | join: '' -%}
 {%- endif -%}
 {{- date_text -}}
