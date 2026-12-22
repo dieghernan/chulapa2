@@ -11,7 +11,11 @@ test("defers content images until the page is parsed, except authored loading", 
   const forest = page.getByRole("img", { name: "A forest" });
   await expect(forest).toHaveJSProperty("loading", "eager");
   await expect(forest).not.toHaveAttribute("data-chulapa-deferred");
-  await expect(page.getByRole("img", { name: "Dunes" })).toHaveJSProperty("loading", "lazy");
+  await expect(page.getByRole("img", { name: "Dunes", exact: true })).toHaveJSProperty("loading", "lazy");
+  // An image with dimensions holds its space, so it waits for the reader.
+  const sized = page.getByRole("img", { name: "Sized dunes" });
+  await expect(sized).not.toHaveAttribute("data-chulapa-deferred");
+  await expect(sized).toHaveJSProperty("loading", "lazy");
   // Markup inside a script's JSON stays parseable.
   const popup = await page.locator("#widget-data").evaluate((script) => JSON.parse(script.textContent).popup);
   expect(popup).toContain("a.png");

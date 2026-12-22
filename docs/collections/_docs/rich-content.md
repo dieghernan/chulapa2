@@ -79,6 +79,9 @@ Then show them as a masonry grid or a carousel:
   [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
   The viewer shows each image's alternative text from `image_alts` as a
   caption below it.
+- `image_previews=page.gallery_previews` shows lighter copies in the page
+  and opens the originals in the viewer. See the
+  [gallery parameters](includes#galleries).
 
 See the [gallery demos](../demo/12-image-galleries) for working examples.
 For a single image with a caption, see

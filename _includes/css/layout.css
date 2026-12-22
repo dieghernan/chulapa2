@@ -1415,6 +1415,9 @@ details:not(.accordion-item)[open] > summary::before {
   display: block;
   block-size: min(60vh, 28rem);
   max-inline-size: 85cqi;
+  /* A width until the image loads. Otherwise every image fits in the row, and
+     the browser requests them all at once. */
+  aspect-ratio: auto 3 / 2;
   margin: 0;
   object-fit: cover;
   border-radius: var(--bs-radius-5);
