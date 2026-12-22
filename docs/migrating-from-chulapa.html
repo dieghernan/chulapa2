@@ -493,7 +493,8 @@ of the column, as in chulapa. Captions, including the <code class="language-plai
 class, are small secondary text aligned to the left, as in chulapa.
 Images in the <code class="language-plaintext highlighter-rouge">default</code> layout and the layouts based on it now load once
 the page is parsed, so the text shows earlier. An image with its own
-<code class="language-plaintext highlighter-rouge">loading</code> attribute keeps it. Scripts that measure images should wait for
+<code class="language-plaintext highlighter-rouge">loading</code> attribute keeps it, and one with <code class="language-plaintext highlighter-rouge">width</code> and <code class="language-plaintext highlighter-rouge">height</code> loads as
+the reader reaches it. Scripts that measure images should wait for
 each image, since some can finish after the page’s <code class="language-plaintext highlighter-rouge">load</code> event.</li>
   <li>An image alone in its paragraph, optionally linked, followed by a
 <code class="language-plaintext highlighter-rouge">{: .caption}</code> paragraph becomes <code class="language-plaintext highlighter-rouge">&lt;figure class="chulapa-figure"&gt;</code> with

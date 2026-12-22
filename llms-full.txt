@@ -1115,6 +1115,9 @@ Then show them as a masonry grid or a carousel:
   [PhotoSwipe](https://photoswipe.com/), which loads only on that page.
   The viewer shows each image's alternative text from `image_alts` as a
   caption below it.
+- `image_previews=page.gallery_previews` shows lighter copies in the page
+  and opens the originals in the viewer. See the
+  [gallery parameters](includes#galleries).
 
 See the [gallery demos](https://dieghernan.github.io/chulapa2/demo/12-image-galleries) for working examples.
 For a single image with a caption, see
@@ -1569,7 +1572,8 @@ These settings and front matter keys behave as in chulapa:
   class, are small secondary text aligned to the left, as in chulapa.
   Images in the `default` layout and the layouts based on it now load once
   the page is parsed, so the text shows earlier. An image with its own
-  `loading` attribute keeps it. Scripts that measure images should wait for
+  `loading` attribute keeps it, and one with `width` and `height` loads as
+  the reader reaches it. Scripts that measure images should wait for
   each image, since some can finish after the page's `load` event.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
@@ -3162,6 +3166,7 @@ shows one at a time, with a pause button. Both take:
 | `internal` | | The site's images whose `image_col` front matter default has this value. See [Add rich content](rich-content#image-galleries-and-carousels). |
 | `external` | | Comma-separated image URLs, used instead of `internal`. |
 | `image_alts` | | Map of alternative texts keyed by image path or URL, such as `page.gallery_alts`. An empty value marks the image as decorative. PhotoSwipe shows the text as a caption. |
+| `image_previews` | | Map of lighter images to show in the page, keyed like `image_alts`. PhotoSwipe still opens the original. Images left out show the original. |
 | `index_sort` | `modified_time` | Field to sort `internal` images by, such as `basename`. |
 | `index_sort_asc` | `false` | `true` sorts in ascending order. |
 | `random` | `false` | `true` shuffles the images when the site is built. |
