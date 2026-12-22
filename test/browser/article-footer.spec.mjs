@@ -181,6 +181,9 @@ test("shows related documents in a carousel of text cards (#33, #136, #205)", as
   await expect(related.locator(".carousel-inner").locator(".bi-calendar")).toHaveCount(5);
   await expect(related.locator(".carousel-inner").locator(".fs-xs")).toHaveCount(5);
   await expect(related.locator(".carousel-inner").locator(".fg-2")).toHaveCount(5);
+  // An updated document gets the mark, but parsers must not give its date to this article.
+  await expect(lunch.locator("time + data .bi-arrow-clockwise")).toHaveCount(1);
+  await expect(page.locator("main.h-entry .dt-updated")).toHaveCount(0);
   // The whole card follows its title link.
   await expect(guide.getByRole("link")).toHaveCount(1);
   await expect(guide.locator("a.stretched-link")).toHaveCount(1);
