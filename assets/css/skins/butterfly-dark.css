@@ -143,6 +143,13 @@
   font-family: var(--bs-body-font-family);
 }
 
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
+}
+
 & :where(.chulapa-navbar .drawer) {
   --bs-drawer-bg: var(--chulapa-skin-nav-bg);
   --bs-drawer-color: var(--chulapa-skin-nav-fg);
@@ -301,6 +308,7 @@
 --bs-danger-bg: #d34044;
 
 --chulapa-skin-nav-bg: #ffffff;
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: #757575;
 --chulapa-skin-nav-hover: #404040;
 --chulapa-skin-nav-active: #000000;
@@ -315,6 +323,13 @@
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {

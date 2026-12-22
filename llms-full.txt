@@ -2943,6 +2943,7 @@ components. Set them in `vars` or in custom CSS. Skins set some of them.
 | Property | Effect |
 | --- | --- |
 | `--chulapa-skin-nav-bg`, `--chulapa-skin-nav-fg` | Navbar background and text. |
+| `--chulapa-skin-nav-border` | Line under the navbar. Skins whose light navbar matches the page set it; in the others it is transparent unless you set it. |
 | `--chulapa-skin-nav-hover`, `--chulapa-skin-nav-hover-bg` | Navbar link text and background on hover. |
 | `--chulapa-skin-nav-active`, `--chulapa-skin-nav-disabled` | Current and disabled navbar links. |
 | `--chulapa-skin-nav-brand` | Navbar brand. It keeps its color on hover. |

@@ -228,6 +228,7 @@ THE SOFTWARE.
 /* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
    turn 75% white on hover and white when active. */
 --chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 55%, transparent));
 --chulapa-skin-nav-hover: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
 --chulapa-skin-nav-active: light-dark(var(--bs-fg-1), var(--bs-white));
@@ -242,6 +243,13 @@ THE SOFTWARE.
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {
@@ -753,6 +761,7 @@ THE SOFTWARE.
 /* Bootswatch's dark navbar on the primary: Bootstrap's 55% white links
    turn 75% white on hover and white when active. */
 --chulapa-skin-nav-bg: light-dark(var(--bs-bg-body), var(--bs-primary-bg));
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-skin-nav-fg: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 55%, transparent));
 --chulapa-skin-nav-hover: light-dark(var(--bs-fg-1), color-mix(in oklch, var(--bs-white) 75%, transparent));
 --chulapa-skin-nav-active: light-dark(var(--bs-fg-1), var(--bs-white));
@@ -767,6 +776,13 @@ THE SOFTWARE.
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {

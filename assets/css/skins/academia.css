@@ -143,6 +143,7 @@
 }
 
 --chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-hero-bg: light-dark(hsl(from #2f7f93 h s calc(l - 20)), var(--bs-bg-body));
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-hover: var(--_academia-link-hover-color);
@@ -163,6 +164,13 @@
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {
@@ -351,6 +359,7 @@
 }
 
 --chulapa-skin-nav-bg: var(--bs-bg-body);
+--chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
 --chulapa-hero-bg: light-dark(hsl(from #2f7f93 h s calc(l - 20)), var(--bs-bg-body));
 --chulapa-skin-nav-fg: var(--bs-fg-body);
 --chulapa-skin-nav-hover: var(--_academia-link-hover-color);
@@ -371,6 +380,13 @@
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {

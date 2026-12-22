@@ -285,6 +285,7 @@ THE SOFTWARE.
 
 /* Use dark text on the primary navbar. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-border: var(--bs-border-color);
 --chulapa-skin-nav-fg: var(--bs-black);
 --chulapa-skin-nav-hover: var(--bs-black);
 --chulapa-skin-nav-active: var(--bs-black);
@@ -299,6 +300,13 @@ THE SOFTWARE.
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {
@@ -997,6 +1005,7 @@ THE SOFTWARE.
 
 /* Use dark text on the primary navbar. */
 --chulapa-skin-nav-bg: var(--bs-primary-bg);
+--chulapa-skin-nav-border: var(--bs-border-color);
 --chulapa-skin-nav-fg: var(--bs-black);
 --chulapa-skin-nav-hover: var(--bs-black);
 --chulapa-skin-nav-active: var(--bs-black);
@@ -1011,6 +1020,13 @@ THE SOFTWARE.
   --bs-navbar-active-color: var(--chulapa-skin-nav-active, var(--bs-navbar-hover-color));
   --bs-navbar-disabled-color: var(--chulapa-skin-nav-disabled, var(--bs-fg-3));
   font-family: var(--bs-body-font-family);
+}
+
+/* The line under the site navbar shows only in skins that set its color:
+   those whose light navbar matches the page, and those whose source draws
+   one. */
+& :where(.chulapa-navbar.border-bottom) {
+  border-block-end-color: var(--chulapa-skin-nav-border, transparent);
 }
 
 & :where(.chulapa-navbar .drawer) {
