@@ -74,7 +74,7 @@ test("lists documents as chulapa's index cards", async ({ page }) => {
   const first = list.first();
   await expect(first.locator("h2 a")).toHaveText("What things cost at the market");
   await expect(first.locator("h2 a")).toHaveCSS("text-decoration-line", "none");
-  await expect(first.locator("time")).toHaveText("20/06/2026");
+  await expect(first.locator("time")).toHaveText("20 Jun 2026");
   await expect(first.locator("time")).toHaveAttribute("datetime", /^2026-06-20/);
   // Categories first, then at most three tags, linked to the clouds.
   const newest = list.nth(3);
@@ -101,12 +101,28 @@ test("lists documents as chulapa's index cards", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test("shows the update date of an updated post in its index card", async ({ page }) => {
+  await page.goto(cards);
+  const card = page.locator(".chulapa-indexcard").filter({ has: page.locator(".dt-updated") }).first();
+  // The icon marks the date it stands beside; parsers still get the publication date.
+  const updated = card.locator("time");
+  await expect(updated).toHaveCount(1);
+  const [shown, value, published] = await card.evaluate((element) => [
+    element.querySelector(".dt-updated").textContent,
+    element.querySelector(".dt-updated").dateTime,
+    element.querySelector("data.dt-published").value,
+  ]);
+  expect(shown).toMatch(/^\d{2} [A-Z][a-z]{2} 2026$/);
+  expect(Date.parse(value)).toBeGreaterThan(Date.parse(published));
+  await expect(card.locator(".bi-arrow-clockwise + .visually-hidden")).toHaveText("updated");
+});
+
 test("leaves out the date of undated documents in index cards", async ({ page }) => {
   // Jekyll dates an undated document with the build time; the card shows none.
   await page.goto("test/archive-notes/test/snippets/indexcards-notes/");
   const cards = page.locator(".chulapa-indexcard");
   await expect(cards).toHaveCount(3);
-  await expect(cards.filter({ hasText: "A map of the market stalls" }).locator("time")).toHaveText("20/05/2026");
+  await expect(cards.filter({ hasText: "A map of the market stalls" }).locator("time")).toHaveText("2026-05-20");
   const undated = cards.filter({ hasText: "The full list of stalls" });
   await expect(undated.locator("time")).toHaveCount(0);
   // Its tags still fill the card footer.

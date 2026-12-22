@@ -126,7 +126,7 @@ See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-head
 | --- | --- |
 | `show_breadcrumb` | Shows the breadcrumb above the article. |
 | `breadcrumb_list` | Steps between the home page and this page, each with `label` and `url`. Entries without a `url` are skipped. |
-| `show_date` | Shows `date` and, when set, `last_modified_at`, in the page language. |
+| `show_date` | Shows `date` and, when set, `last_modified_at`, in the site's [`date_format`](configuration#site-identity). |
 | `last_modified_at` | Date of the last update. |
 | `show_sociallinks` | Shows links to share the page. |
 | `show_author` | Shows the author card beside the article. |

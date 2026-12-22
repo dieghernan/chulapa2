@@ -22,8 +22,7 @@
       <p class="small d-flex flex-wrap align-items-center gap-2 mb-0">
         {%- comment -%} The build time on an undated document counts as no date. {%- endcomment -%}
         {%- if entry.date and entry.date != site.time and entry.show_date != false %}
-        {%- assign entry_date = entry.date | date: '%B %d, %Y' %}
-        <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time class="dt-published" datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=entry_date lang=page_language %}</time></span>
+        <span><i class="bi bi-calendar me-1" aria-hidden="true"></i><time class="dt-published" datetime="{{ entry.date | date_to_xmlschema }}">{% include snippets/short-date.html date=entry.date %}</time></span>
         {%- endif %}
         <span><i class="bi bi-clock me-1" aria-hidden="true"></i>{% if entry_minutes < 1 %}&lt; 1’{% else %}{{ entry_minutes }}’{% endif %}<span class="visually-hidden"> {{ ui.terms.reading_time | default: ui_en.terms.reading_time | escape }}</span></span>
         {%- if include.showcol %}

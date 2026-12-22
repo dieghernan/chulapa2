@@ -33,16 +33,14 @@
             </nav>
             {%- endif %}
             {%- if show_dates %}
-            {%- assign published = page.date | date_to_string %}
             {%- assign modified = page.last_modified_at | default: '' | strip %}
             <p class="chulapa-page-date mb-0">
               {%- if modified != empty %}
-              {%- assign modified = page.last_modified_at | date_to_string %}
-              <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include snippets/datetranslate.html date=modified lang=page_language %}</time>
+              <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include snippets/short-date.html date=page.last_modified_at %}</time>
               <i class="bi bi-arrow-repeat" aria-hidden="true"></i><br>
-              <s class="fw-light"><time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=published lang=page_language %}</time></s>
+              <s class="fw-light"><time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/short-date.html date=page.date %}</time></s>
               {%- else %}
-              <time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/datetranslate.html date=published lang=page_language %}</time>
+              <time datetime="{{ page.date | date_to_xmlschema }}">{% include snippets/short-date.html date=page.date %}</time>
               {%- endif %}
             </p>
             {%- endif %}
