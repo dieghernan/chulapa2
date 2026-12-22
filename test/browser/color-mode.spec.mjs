@@ -215,53 +215,10 @@ test.describe("without JavaScript", () => {
   test("keeps the primary appearance across system preferences", async ({ page }) => {
     await page.goto("test/themed/");
     await expect(colorMode(page).trigger).toBeHidden();
-    await expect(page.locator('head meta[name="theme-color"]')).toHaveCount(0);
     const body = page.locator("body");
     await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "light");
     const primaryBackground = await body.evaluate((element) => getComputedStyle(element).backgroundColor);
     await page.emulateMedia({ colorScheme: "light" });
     await expect(body).toHaveCSS("background-color", primaryBackground);
   });
-});
-
-test("adds one theme-color tag and updates it with the rendered navbar color", async ({ page, request }) => {
-  const source = await (await request.get("test/themed/")).text();
-  expect(source).not.toMatch(/<meta\b[^>]*\bname="theme-color"/i);
-
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("test/themed/");
-  const themeColor = page.locator('meta[name="theme-color"]');
-  const navbarColor = () => page.locator("#site-header .chulapa-navbar").evaluate((navbar) => {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 1;
-    const pixel = canvas.getContext("2d");
-    pixel.fillStyle = getComputedStyle(navbar).backgroundColor;
-    pixel.fillRect(0, 0, 1, 1);
-    return `#${Array.from(pixel.getImageData(0, 0, 1, 1).data.slice(0, 3), (value) => value.toString(16).padStart(2, "0")).join("")}`;
-  });
-  await expect(themeColor).toHaveCount(1);
-  const light = await navbarColor();
-  await expect(themeColor).toHaveAttribute("content", light);
-
-  await colorMode(page).choose("dark");
-  const dark = await navbarColor();
-  expect(dark).not.toBe(light);
-  await expect(themeColor).toHaveAttribute("content", dark);
-
-  await colorMode(page).choose("system");
-  await expect(themeColor).toHaveAttribute("content", light);
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(themeColor).toHaveAttribute("content", dark);
-  await expect(themeColor).toHaveCount(1);
-});
-
-test("updates the theme-color tag when a script announces new styles", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("test/themed/");
-  const themeColor = page.locator('meta[name="theme-color"]');
-  await expect(themeColor).toHaveCount(1);
-  // A skin switcher replaces the stylesheet, then dispatches the event.
-  await page.addStyleTag({ content: "#site-header .chulapa-navbar { background-color: rgb(18, 52, 86) !important; }" });
-  await page.evaluate(() => document.dispatchEvent(new Event("chulapa:themechange")));
-  await expect(themeColor).toHaveAttribute("content", "#123456");
 });

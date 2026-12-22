@@ -68,17 +68,19 @@ older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.
 
 Some mobile browsers, such as Chrome on Android, use the page's
-`theme-color` to tint their toolbar. With JavaScript enabled, the theme
-adds this tag after reading the navbar's rendered background. It updates
-the tag when the active color mode changes. View Source and tools that
-only read the initial HTML won't see the automatic tag.
-
-To supply a color in the initial HTML, add your own tag to
-`custom_head.html`. The theme leaves your tag in place as the color mode
-changes:
+`theme-color` to tint their toolbar. The theme doesn't write this tag. To
+match your navbar, add its background color to `custom_head.html`:
 
 ```html
 <meta name="theme-color" content="#285d70">
+```
+
+If the navbar changes color in dark mode, use one tag per mode. They follow
+the visitor's system setting, not the color mode button:
+
+```html
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#285d70">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b2a30">
 ```
 
 The files accept Liquid, so `relative_url` adds your site's path. Analytics
@@ -89,7 +91,7 @@ has its own settings: see [Add comments and analytics](comments-and-analytics).
 The theme's stylesheet is `<link id="maincss">`. A script that replaces it,
 such as a skin switcher, should dispatch `chulapa:themechange` on
 `document` once the new styles apply. The theme then redraws the Mermaid
-diagrams and the toolbar color with the new colors:
+diagrams with the new colors:
 
 ```js
 document.dispatchEvent(new Event("chulapa:themechange"));

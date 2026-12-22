@@ -33,21 +33,6 @@ test("places chulapa's custom hooks around the theme stylesheets and scripts", a
   await expect(footer).toHaveText(`Article footer for ${await page.locator("h1").first().textContent()}`);
 });
 
-test("keeps the site's theme-color in the head as the color mode changes", async ({ page, request }) => {
-  const path = "test/hooks/test/markdown/";
-  const source = await (await request.get(path)).text();
-  const head = source.slice(0, source.indexOf("</head>"));
-  const themeColorTag = '<meta name="Theme-Color" content="#285d70">';
-  expect(head.match(/<meta\b[^>]*\bname="theme-color"[^>]*>/gi)).toEqual([themeColorTag]);
-
-  await page.goto(path);
-  const themeColor = page.locator('head meta[name="theme-color" i]');
-  await expect(themeColor).toHaveAttribute("content", "#285d70");
-  await page.locator("html").evaluate((root) => { root.dataset.bsTheme = "dark"; });
-  await expect(themeColor).toHaveCount(1);
-  await expect(themeColor).toHaveAttribute("content", "#285d70");
-});
-
 test("adds nothing without hooks or a custom stylesheet", async ({ request }) => {
   const html = await (await request.get("test/markdown/")).text();
   expect(html).not.toContain("custom.css");
