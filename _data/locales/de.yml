@@ -119,7 +119,13 @@ feeds:
   recent: Neueste Einträge
   empty: Noch keine Einträge.
 
+citation:
+  title: Diesen Beitrag zitieren
+  intro: "Zitiervorschlag:"
+
 carousel:
+  role: Karussell
+  slide_role: Folie
   label: Bilder
   slide: Bild %number% von %total%
   show: Bild %number% anzeigen

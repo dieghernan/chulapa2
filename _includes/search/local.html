@@ -70,14 +70,14 @@
   {%- unless site.search.show_attrib == false %}
   {%- if search_provider == 'algolia' %}
   {%- unless site.search.algolia_logo == false %}
-  <p class="chulapa-search-attribution text-end mb-0">
+  <p class="text-end mb-0">
     <a href="https://www.algolia.com/?utm_source=instantsearch.js&amp;utm_medium=website&amp;utm_campaign=poweredby" aria-label="{{ ui.search.algolia | default: ui_en.search.algolia | escape }}">{% include search/algolia-logo.svg %}</a>
   </p>
   {%- endunless %}
   {%- else %}
   {%- capture search_engine_link %}<a href="{{ search_engine_url }}">{{ search_engine_name }}</a>{% endcapture %}
   {%- assign search_powered_by = ui.search.powered_by | default: ui_en.search.powered_by | escape | replace: '%engine%', search_engine_link %}
-  <p class="chulapa-search-attribution small fg-2 text-end mb-0">{{ search_powered_by }}</p>
+  <p class="small fg-2 text-end mb-0">{{ search_powered_by }}</p>
   {%- endif %}
   {%- endunless %}
 </div>

@@ -120,7 +120,13 @@ feeds:
   recent: Entrées récentes
   empty: Aucune entrée pour le moment.
 
+citation:
+  title: Comment citer cette publication
+  intro: "Pour citer ce travail, utilisez cette référence :"
+
 carousel:
+  role: carrousel
+  slide_role: diapositive
   label: Images
   slide: Image %number% sur %total%
   show: Afficher l’image %number%

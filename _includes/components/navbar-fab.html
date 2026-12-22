@@ -30,7 +30,7 @@
       <span class="chulapa-fab-icon" aria-hidden="true"></span>
     </button>
     <div class="dialog-body">
-      <div class="chulapa-fab-content">
+      <div class="chulapa-fab-content m-auto text-center">
         <h2 class="chulapa-fab-brand" id="chulapa-fab-menu-title">
           <a class="navbar-brand fs-lg fw-bold d-inline-flex align-items-center gap-2" href="{{ brand_url | absolute_url | escape }}">
             {%- if site.navbar.brand.img %}
@@ -39,7 +39,7 @@
             <span>{{ brand_title }}</span>
           </a>
         </h2>
-        <ul class="navbar-nav chulapa-fab-nav">
+        <ul class="navbar-nav chulapa-fab-nav align-items-center">
           {%- capture fab_items -%}{% include snippets/navbar-items.html id='fab-submenu' placement='bottom' %}{%- endcapture %}
 {% include snippets/indent-markup.html html=fab_items prefix='          ' %}
           {%- if search_provider != '' %}

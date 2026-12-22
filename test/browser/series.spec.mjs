@@ -55,7 +55,7 @@ test("links a post to its series from the article (#147)", async ({ page }) => {
 test("shows a page's position in each of its series", async ({ page }) => {
   await page.goto("test/series/walk-start/");
   // Two series side by side; the blank-labelled one stays hidden.
-  await expect(page.locator(".chulapa-series-indices")).toHaveClass(/chulapa-series-columns-2/);
+  await expect(page.locator(".chulapa-series-indices")).toHaveClass(/(^| )lg:grid-cols-2( |$)/);
   await expect(page.locator(".chulapa-series")).toHaveCount(2);
 
   const walk = series(page, "A walk through the markets");

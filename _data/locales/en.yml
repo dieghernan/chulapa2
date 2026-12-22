@@ -127,7 +127,13 @@ feeds:
   recent: Recent entries
   empty: No entries yet.
 
+citation:
+  title: How to cite this post
+  intro: "For attribution, please cite this work as:"
+
 carousel:
+  role: carousel
+  slide_role: slide
   label: Images
   slide: Image %number% of %total%
   show: Show image %number%

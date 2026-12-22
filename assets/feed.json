@@ -4,9 +4,10 @@ permalink: /feed.json
 sitemap: false
 ---
 {%- include snippets/feed-entries.html -%}
+{%- include snippets/ui.html -%}
 {%- include snippets/author-identity.html -%}
 {%- assign feed_image = site.social_image | default: site.og_image | default: site.author.avatar | default: site.github.owner_gravatar_url -%}
-{%- assign feed_title_html = site.title | default: site.github.repository_name | default: "Recent entries" | markdownify -%}
+{%- assign feed_title_html = site.title | default: site.github.repository_name | default: ui.feeds.recent | default: ui_en.feeds.recent | markdownify -%}
 {%- include snippets/feed-plain-text.html html=feed_title_html -%}
 {
   "version": "https://jsonfeed.org/version/1.1",

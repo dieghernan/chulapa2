@@ -120,7 +120,13 @@ feeds:
   recent: Voci recenti
   empty: Ancora nessuna voce.
 
+citation:
+  title: Come citare questo articolo
+  intro: "Per citare questo lavoro, usa questo riferimento:"
+
 carousel:
+  role: carosello
+  slide_role: diapositiva
   label: Immagini
   slide: Immagine %number% di %total%
   show: Mostra l’immagine %number%

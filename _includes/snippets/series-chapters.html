@@ -68,7 +68,7 @@
     {%- assign series_nav_label = series_text.nav | default: series_text_en.nav | escape | replace: '%series%', series_name -%}
     {%- assign series_previous_text = series_text.previous | default: series_text_en.previous | escape -%}
     {%- assign series_next_text = series_text.next | default: series_text_en.next | escape %}
-  <div class="chulapa-series">
+  <div class="chulapa-series min-w-0">
     {%- assign series_warnings = series_warnings | strip %}
     {%- if series_warnings != empty %}
     {{ series_warnings }}
@@ -107,7 +107,7 @@
   {%- unless series_blocks == empty %}
 {%- comment %} The markers keep the panel out of the search index (#81). {% endcomment %}
 <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices chulapa-series-columns-{{ series_shown | at_most: 3 }} bg-1 rounded-5 p-4 small mb-5">
+<div class="chulapa-series-indices {% if series_shown > 1 %}lg:grid-cols-{{ series_shown | at_most: 3 }} {% endif %}bg-1 rounded-5 p-4 small mb-5">
   {{ series_blocks }}
 </div>
 <!-- /chulapa-search-skip -->
