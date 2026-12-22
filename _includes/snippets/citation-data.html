@@ -47,6 +47,10 @@
 {%- assign citation_pages = page.citation.page | normalize_whitespace -%}
 {%- assign citation_bib_pages = citation_pages | replace: '–', '--' | replace: '—', '--' -%}
 
+{%- comment -%} CSL's version, and genre for a label such as "Data set". {%- endcomment -%}
+{%- assign citation_version = page.citation.version | normalize_whitespace -%}
+{%- assign citation_genre = page.citation.genre | normalize_whitespace -%}
+
 {%- comment -%} The cited work's address and DOI; the visible reference prefers the DOI. {%- endcomment -%}
 {%- assign citation_url = page.citation.url | strip -%}
 {%- assign citation_url_start = citation_url | slice: 0, 8 | downcase -%}

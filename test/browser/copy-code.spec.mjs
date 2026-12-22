@@ -36,6 +36,16 @@ test("copies each code block with a keyboard-operable button", async ({ page }) 
   expect(await clipboard(page)).toBe("third = 3\nfourth = 4\n");
 });
 
+test("copies before Bootstrap loads, without the tooltip", async ({ page }) => {
+  // The bundle never answers, as on a stalled connection.
+  await page.route("**/bootstrap.bundle.min.js", () => {});
+  await page.goto("test/snippets/code/", { waitUntil: "commit" });
+  const button = page.locator("main pre .chulapa-copy-code").first();
+  await button.click();
+  await expect(button.locator(".bi")).toHaveClass(/bi-check-lg/);
+  await expect(page.locator(".tooltip")).toHaveCount(0);
+});
+
 test("copies the text of a data-chulapa-copy button and confirms it", async ({ page }) => {
   await page.goto("test/snippets/code/");
   const button = page.getByRole("button", { name: "Copy the command" });
