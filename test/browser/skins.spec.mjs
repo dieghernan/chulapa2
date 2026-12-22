@@ -134,6 +134,28 @@ test("academia switches to the native Academic Pages dark palette", async ({ pag
   await expect(article).toHaveCSS("color", "rgb(82, 173, 200)");
 });
 
+test("laurel keeps its palette and Open Sans in both modes", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/laurel/test/article/sink/", { waitUntil: "domcontentloaded" });
+  const body = page.locator("body");
+  const heading = page.locator("article h2").first();
+  const project = page.locator(".chulapa-header").getByRole("link", { name: "Read the guide" });
+  for (const target of [body, heading]) await expect(target).toHaveCSS("font-family", /^"Open Sans"/);
+  for (const [mode, surface, title, link, tableHead] of [
+    ["light", "rgb(255, 255, 255)", "rgb(0, 52, 73)", "rgb(8, 92, 119)", "rgb(0, 52, 73)"],
+    ["dark", "rgb(0, 52, 73)", "rgb(255, 255, 255)", "rgb(166, 206, 57)", "rgb(19, 79, 103)"],
+  ]) {
+    await colorMode(page).choose(mode);
+    await expect(body).toHaveCSS("background-color", surface);
+    await expect(heading).toHaveCSS("color", title);
+    await expect(page.getByRole("link", { name: "the shared tables" })).toHaveCSS("color", link);
+    await expect(project).toHaveCSS("background-color", "rgb(166, 206, 57)");
+    const head = page.locator("article .table thead th").first();
+    await expect(head).toHaveCSS("background-color", tableHead);
+    expect((await readContrast(head)).text, `${mode} table head`).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
 for (const [skin, primary, native] of [
   ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
   ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
@@ -219,7 +241,7 @@ for (const [skin, surface, link] of [
   });
 }
 
-for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "solar", "united", "vapor"]) {
+for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "solar", "united", "vapor", "laurel"]) {
   test(`${skin} keeps its navbar menu and drawer heading readable`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -249,7 +271,7 @@ for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "sol
   });
 }
 
-for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel"]) {
   test(`${skin} keeps its navigation submenu readable in both modes`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -284,7 +306,7 @@ for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
   });
 }
 
-for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel"]) {
   test(`${skin} keeps its article Project link readable and visible`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -357,7 +379,7 @@ for (const skin of ["cerulean", "flatly", "darkly", "cyborg", "cosmo", "lumen", 
   });
 }
 
-for (const skin of ["cerulean", "flatly", "darkly", "cyborg"]) {
+for (const skin of ["cerulean", "flatly", "darkly", "cyborg", "laurel"]) {
   test(`${skin} keeps regular Project links and callouts readable in both modes`, async ({ page }) => {
     await offline(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -565,7 +587,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr"]) {
+for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr", "laurel"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -602,7 +624,7 @@ for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "jour
   });
 }
 
-for (const skin of ["versa", "zephyr"]) {
+for (const skin of ["versa", "zephyr", "laurel"]) {
   test(`${skin} gives callouts the alert surface in both modes`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
