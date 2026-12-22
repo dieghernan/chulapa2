@@ -359,16 +359,17 @@ older ones the 32 × 32 pixel ICO, and iPhones and iPads the 180 × 180 pixel
 PNG.</p>
 
 <p>Some mobile browsers, such as Chrome on Android, use the page’s
-<code class="language-plaintext highlighter-rouge">theme-color</code> to tint their toolbar. With JavaScript enabled, the theme
-adds this tag after reading the navbar’s rendered background. It updates
-the tag when the active color mode changes. View Source and tools that
-only read the initial HTML won’t see the automatic tag.</p>
-
-<p>To supply a color in the initial HTML, add your own tag to
-<code class="language-plaintext highlighter-rouge">custom_head.html</code>. The theme leaves your tag in place as the color mode
-changes:</p>
+<code class="language-plaintext highlighter-rouge">theme-color</code> to tint their toolbar. The theme doesn’t write this tag. To
+match your navbar, add its background color to <code class="language-plaintext highlighter-rouge">custom_head.html</code>:</p>
 
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"theme-color"</span> <span class="na">content=</span><span class="s">"#285d70"</span><span class="nt">&gt;</span>
+</code></pre></div></div>
+
+<p>If the navbar changes color in dark mode, use one tag per mode. They follow
+the visitor’s system setting, not the color mode button:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"theme-color"</span> <span class="na">media=</span><span class="s">"(prefers-color-scheme: light)"</span> <span class="na">content=</span><span class="s">"#285d70"</span><span class="nt">&gt;</span>
+<span class="nt">&lt;meta</span> <span class="na">name=</span><span class="s">"theme-color"</span> <span class="na">media=</span><span class="s">"(prefers-color-scheme: dark)"</span> <span class="na">content=</span><span class="s">"#1b2a30"</span><span class="nt">&gt;</span>
 </code></pre></div></div>
 
 <p>The files accept Liquid, so <code class="language-plaintext highlighter-rouge">relative_url</code> adds your site’s path. Analytics
@@ -379,7 +380,7 @@ has its own settings: see <a href="comments-and-analytics">Add comments and anal
 <p>The theme’s stylesheet is <code class="language-plaintext highlighter-rouge">&lt;link id="maincss"&gt;</code>. A script that replaces it,
 such as a skin switcher, should dispatch <code class="language-plaintext highlighter-rouge">chulapa:themechange</code> on
 <code class="language-plaintext highlighter-rouge">document</code> once the new styles apply. The theme then redraws the Mermaid
-diagrams and the toolbar color with the new colors:</p>
+diagrams with the new colors:</p>
 
 <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">document</span><span class="p">.</span><span class="nf">dispatchEvent</span><span class="p">(</span><span class="k">new</span> <span class="nc">Event</span><span class="p">(</span><span class="dl">"</span><span class="s2">chulapa:themechange</span><span class="dl">"</span><span class="p">));</span>
 </code></pre></div></div>
