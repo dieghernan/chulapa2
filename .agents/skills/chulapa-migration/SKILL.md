@@ -35,19 +35,20 @@ Read these references at the target chulapa2 revision. Use `main` unless the
 user names a tag or commit:
 
 - Migration guide:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/migrating-from-chulapa.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/migrating-from-chulapa.md>
 - Configuration reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/configuration.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/configuration.md>
 - Theming reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/theming.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/theming.md>
 - Front matter and layouts reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/front-matter.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/front-matter.md>
 - Public includes reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/includes.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/includes.md>
 - SEO, feeds and structured data reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/_docs/seo-and-feeds.md>
+  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/seo-and-feeds.md>
 
 For another revision, replace `main` in each URL with that tag or commit.
+Revisions from before the documentation moved keep these files in `docs/_docs/`.
 Without web access, clone `https://github.com/dieghernan/chulapa2` at the
 target revision and read the same paths. Record the revision you used.
 

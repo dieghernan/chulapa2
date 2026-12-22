@@ -26,7 +26,7 @@ experienced readers in the reference.
 Tutorials, how-to guides, reference and explanation describe
 <span class="chulapa">chulapa2</span> as it is. Comparisons with chulapa,
 legacy aliases, renamed keys and retired options belong only in
-`_docs/migrating-from-chulapa.md`. Other pages link to it at most once.
+`collections/_docs/migrating-from-chulapa.md`. Other pages link to it at most once.
 
 The site's own sources follow the same rule. `_config.yml`, front matter,
 examples and demos use the <span class="chulapa">chulapa2</span> names, such
@@ -35,7 +35,7 @@ as `google_fonts`, `header_image`, `social_image` and the CSS tokens in
 
 ## Place each page in Diátaxis
 
-Every page in `_docs/` joins one series, which is its Diátaxis section:
+Every page in `collections/_docs/` joins one series, which is its Diátaxis section:
 `tutorials`, `how-to`, `reference` or `explanation`, with a unique `order`.
 The `/docs` index and the series panels list the pages from that
 membership. Keep one source of truth for each fact and link to it instead
@@ -68,7 +68,7 @@ emphasis.
 
 `llms.txt` and `llms-full.txt` list the pages from their series, so a new
 page in a section appears without editing them. When you add a page
-outside `_docs/` that helps readers use the theme, consider an entry in the
+outside `collections/_docs/` that helps readers use the theme, consider an entry in the
 "Optional" section of `llms.txt`. State in the task summary whether either
 file needed a change.
 
