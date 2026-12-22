@@ -30,7 +30,7 @@
   class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5"
   id="{{ carousel_id }}"
   role="region"
-  aria-roledescription="carousel"
+  aria-roledescription="{{ carousel_text.role | default: carousel_text_en.role | escape }}"
   aria-label="{{ include.label | default: carousel_text.label | default: carousel_text_en.label | escape }}"
   data-bs-autoplay="{{ carousel_autoplay }}"
 {%- if carousel_autoplay %}
@@ -46,7 +46,7 @@
     <div
       class="carousel-item{% if forloop.first %} active{% endif %}"
       role="group"
-      aria-roledescription="slide"
+      aria-roledescription="{{ carousel_text.slide_role | default: carousel_text_en.slide_role | escape }}"
       aria-label="{{ carousel_slide | replace: '%number%', forloop.index | replace: '%total%', forloop.length | escape }}"
     >
       {%- if include.photoswipe == true %}

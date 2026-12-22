@@ -5,11 +5,12 @@
 {%- endcomment -%}
 {%- include snippets/citation-data.html -%}
 {%- if citation_enabled -%}
+{%- include snippets/ui.html -%}
 {%- comment -%} The reference shows plain text, the same as the BibTeX entry readers copy. {%- endcomment -%}
 {%- assign citation_display_title = citation_title | escape -%}
 {%- assign citation_display_container = citation_container | escape -%}
 {%- comment -%}
-  The block is in English. The title takes the work's language, and the
+  The reference and the BibTeX entry are in English. The title takes the work's language, and the
   container the page's or, when it is the site title, the site's.
 {%- endcomment -%}
 {%- assign citation_title_primary = citation_language | downcase | split: '-' | first -%}
@@ -58,10 +59,10 @@
     {%- if citation_apa_type == 'post-weblog' -%}<cite>{{ citation_display_container }}</cite>{%- else -%}{{ citation_display_container }}{%- endif -%}.
   {%- endif -%}
 {%- endcapture -%}
-<section class="chulapa-citation mt-7 border-start border-3 ps-5 small" lang="en" aria-labelledby="chulapa-citation-label">
-              <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">How to cite this post</h2>
-              <p class="fg-2 mb-2">For attribution, please cite this work as:</p>
-              <p class="chulapa-citation-text ps-5 mb-3">
+<section class="chulapa-citation mt-7 border-start border-3 ps-5 small" aria-labelledby="chulapa-citation-label">
+              <h2 class="fs-md fw-bold mb-2" id="chulapa-citation-label">{{ ui.citation.title | default: ui_en.citation.title | escape }}</h2>
+              <p class="fg-2 mb-2">{{ ui.citation.intro | default: ui_en.citation.intro | escape }}</p>
+              <p class="chulapa-citation-text ps-5 mb-3" lang="en">
                 {%- if citation_apa_authors != empty %}
                 {{ citation_apa_authors }}{% assign citation_last = citation_apa_authors | slice: -1 %}{% unless citation_last == '.' %}.{% endunless %} {{ citation_apa_date }} {{ citation_apa_title }}
                 {%- else %}
@@ -76,7 +77,7 @@
                 {%- if citation_type == 'article' -%}{%- assign citation_bib_container = 'journal' -%}{%- endif %}
                 <div class="language-bibtex highlighter-rouge mt-3">
                   <div class="highlight">
-                    <pre class="highlight"><code><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,
+                    <pre class="highlight"><code lang="en"><span class="nc">@{{ citation_type }}</span>{<span class="nl">{{ citation_key | escape }}</span>,
 {% if citation_bib_names != empty %}  <span class="na">author</span> = <span class="s">{ {{- citation_bib_names | join: ' and ' -}} }</span>,
 {% endif %}{% if citation_title != empty %}  <span class="na">title</span> = <span class="s">{ {%- include snippets/citation-bibtex-value.html value=citation_title -%} }</span>,
 {% endif %}{% if citation_year != empty %}  <span class="na">year</span> = <span class="s">{ {{- citation_year -}} }</span>,
