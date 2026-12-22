@@ -1,0 +1,9 @@
+{%- comment -%}
+  The mark after the publication date of an updated document in a list:
+  {% include snippets/updated-mark.html document=post %}
+  Lists are in publication order, so they show that date and leave the
+  update date to the article header and to Microformats parsers.
+{%- endcomment -%}
+{%- if include.document.last_modified_at -%}
+<data class="dt-updated" value="{{ include.document.last_modified_at | date_to_xmlschema }}"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><span class="visually-hidden">{{ ui.updated | default: ui_en.updated | escape }}</span></data>
+{%- endif -%}

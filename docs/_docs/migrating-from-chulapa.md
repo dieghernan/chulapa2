@@ -135,7 +135,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   and the `snippets/series-chapters.html` include with `series_page` and
   `series_id`. With `--unpublished`, unpublished chapters now count, since
   Jekyll builds them; <span class="chulapa">chulapa</span> left them out. Previous and next share one
-  width, the step that does not apply shows as a disabled button, and the
+  width, the step that does not apply shows as a disabled link styled as a
+  button, and the
   index uses a turning chevron instead of the browser's triangle. Series
   membership also emits JSON-LD on chapter pages. The public demo pages
   form a series in place of the Bootstrap demo's series example.
@@ -172,7 +173,10 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Dates. <span class="chulapa">chulapa</span> wrote them in a different format in each component. Now
   they share one, `2026-10-24` by default. For the format of
   <span class="chulapa">chulapa</span>'s article header, set `date_format: "%d %b %Y"` in `_config.yml`.
-  The index card of an updated post shows the update date.
+  The publication date now always comes first. In the article header of an
+  updated post, the update date follows on its own line after the icon,
+  instead of above a struck-through publication date. In lists and index
+  cards, the icon alone follows the publication date.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
   the `snippets/datetranslate.html` include.
@@ -569,6 +573,12 @@ Delete overrides you no longer need. Rebuild the rest from the <span class="chul
 and re-add only your site's changes. The
 `_includes/custom/custom_article_footer.html` hook covers content added at
 the end of each article without an override of `default.html`.
+
+Before deleting an override of `default.html`, list what it adds to each
+page. As in <span class="chulapa">chulapa</span>, the layout does not show the series panel: if your
+override included `snippets/series-chapters.html`, add
+[the include](includes#series-navigation) to the content of each page in a
+series.
 
 After rebuilding an override of `default.html`, check that tables of
 contents, comments, citations and author microformats still render. A missing include drops the feature without a build error.

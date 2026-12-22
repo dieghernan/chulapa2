@@ -67,7 +67,7 @@
                   </div>
                   {%- if document.date and document.date != site.time and document.show_date != false %}
                   <div class="card-footer border-top-0 bg-transparent small fs-xs fg-2">
-                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/short-date.html date=document.date %}</time>
+                    <i class="bi bi-calendar me-1" aria-hidden="true"></i><time datetime="{{ document.date | date_to_xmlschema }}">{% include snippets/short-date.html date=document.date %}</time>{% if document.last_modified_at %} {% include snippets/updated-mark.html document=document %}{% endif %}
                   </div>
                   {%- endif %}
                 </div>

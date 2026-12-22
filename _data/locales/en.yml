@@ -64,6 +64,7 @@ share:
   linkedin: Share on LinkedIn
 
 updated: updated
+published: published
 
 copy_code:
   button: Copy code to clipboard
