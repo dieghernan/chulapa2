@@ -1,0 +1,58 @@
+# Sites built with chulapa2, for /examples and the home page, in this order.
+# image: a 960x540 WebP capture of the home page, in assets/img/examples.
+# lang: only when the site is not in English. featured: also on the home page.
+- name: One World
+  url: https://dieghernan.github.io/
+  repo: https://github.com/dieghernan/dieghernan.github.io
+  image: one-world.webp
+  skin: gitdev
+  text: A blog and portfolio about R and maps, with series, a gallery and comments.
+  featured: true
+- name: Códigos postales de España
+  url: https://dieghernan.github.io/codigospostales/
+  repo: https://github.com/dieghernan/codigospostales
+  image: codigospostales.webp
+  skin: laurel
+  lang: es
+  text: A dataset of Spanish postal code areas, with downloads and a map viewer.
+  featured: true
+- name: spain-munic-bot
+  url: https://dieghernan.github.io/spain-munic-bot/
+  repo: https://github.com/dieghernan/spain-munic-bot
+  image: spain-munic-bot.webp
+  skin: twitter-lights-out
+  text: The archive of a bot that mapped the buildings of Spanish municipalities.
+  featured: true
+- name: Celestial Data
+  url: https://dieghernan.github.io/celestial_data/
+  repo: https://github.com/dieghernan/celestial_data
+  image: celestial-data.webp
+  skin: gitdev-dark
+  text: Datasets of stars, constellations and the Milky Way, with previews.
+- name: Leaflet-providersESP
+  url: https://dieghernan.github.io/leaflet-providersESP/
+  repo: https://github.com/dieghernan/leaflet-providersESP
+  image: leaflet-providersesp.webp
+  skin: gitdev
+  lang: es
+  text: The documentation of a Leaflet plugin, with live maps.
+- name: Grandes incendios forestales
+  url: https://dieghernan.github.io/gifs/
+  repo: https://github.com/dieghernan/gifs
+  image: gifs.webp
+  skin: deeply
+  lang: es
+  text: An infographic about large forest fires in Spain, on a single page.
+- name: COVID-19 en España
+  url: https://dieghernan.github.io/COVID19/
+  repo: https://github.com/dieghernan/COVID19
+  image: covid19.webp
+  skin: media
+  lang: es
+  text: An archive of maps and charts from April 2020, with a gallery.
+- name: My journal
+  url: https://dieghernan.github.io/chulapa2-101/
+  repo: https://github.com/dieghernan/chulapa2-101
+  image: chulapa2-101.webp
+  skin: media
+  text: The sample site of the 101 template, ready to copy and make your own.

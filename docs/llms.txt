@@ -33,6 +33,7 @@ The full text of the documentation is available at [{{ '/llms-full.txt' | absolu
 - [Skin catalog]({{ '/skins' | absolute_url }}): Previews and settings of every bundled skin.
 - [Skin variables]({{ '/variables' | absolute_url }}): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
 - [Bootstrap 6 showcase]({{ '/skins/demo' | absolute_url }}): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
+- [Sites built with chulapa2]({{ '/examples' | absolute_url }}): Real sites, each with its skin and source code.
 - [Demos]({{ '/demo' | absolute_url }}): One page for each layout, header type and feature, with its front matter.
 - [Components]({{ '/sink' | absolute_url }}): Every Markdown element and editorial component, rendered.
 - [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.

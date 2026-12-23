@@ -57,6 +57,8 @@ navbar:
       child:
         - title: "Explore our examples"
           url: /demo
+        - title: "Sites built with <span class='chulapa'>chulapa2</span>"
+          url: /examples
         - title:  "<span class='chulapa'>chulapa2</span> components"
           url: /sink
         - title: Bootstrap 6 showcase
