@@ -869,6 +869,13 @@ body {
   box-shadow: var(--bs-box-shadow);
 }
 
+/* The page ends below the pill, so it does not cover the footer's last lines. */
+@media (width < 1024px) {
+  body:has(.chulapa-sidetoc-toggle) .chulapa-footer {
+    padding-block-end: calc(var(--bs-spacer-5) * 2 + 2.75rem);
+  }
+}
+
 #chulapa-sidetoc {
   --bs-drawer-height: auto;
 }
