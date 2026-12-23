@@ -29,8 +29,9 @@
       class="chulapa-masonry-img"
       src="{{ image_preview | absolute_url | escape }}"
       alt="{{ image_alt | escape }}"
+      {%- if forloop.index > 6 %}
       loading="lazy"
-      data-chulapa-deferred
+      {%- endif %}
     >
   </a>
   {%- else %}
@@ -38,8 +39,9 @@
     class="chulapa-masonry-img"
     src="{{ image_preview | absolute_url | escape }}"
     alt="{{ include.image_alts[image] | escape }}"
+    {%- if forloop.index > 6 %}
     loading="lazy"
-    data-chulapa-deferred
+    {%- endif %}
   >
   {%- endif %}
   {%- endfor %}

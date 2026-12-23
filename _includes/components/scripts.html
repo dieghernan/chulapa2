@@ -10,6 +10,9 @@
     {%- if content contains 'data-bs-ends="stop"' or content contains 'chulapa-carousel' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains 'chulapa-carousel-img' or content contains 'chulapa-masonry-img' %}
+    <script type="module" src="{{ '/assets/js/gallery-images.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'data-photoswipe-gallery="' or content contains 'data-photoswipe="image"' %}
     <script type="module" src="{{ '/assets/js/chulapa_photoswipe.js' | absolute_url }}" data-chulapa-photoswipe
             data-viewer-label="{{ ui.gallery.viewer | default: ui_en.gallery.viewer | escape }}"
@@ -23,9 +26,6 @@
     {%- endif %}
     {%- if content contains 'data-chulapa-youtube="' %}
     <script type="module" src="{{ '/assets/js/ch_ytdefer/ch_ytdefer.js' | absolute_url }}"></script>
-    {%- endif %}
-    {%- if content contains 'data-chulapa-deferred' %}
-    <script type="module" src="{{ '/assets/js/content-images.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains '<iframe' %}
     <script type="module" src="{{ '/assets/js/embeds.js' | absolute_url }}"></script>

@@ -1,0 +1,8 @@
+{%- comment -%}
+  The loading attribute of a listing's cover, with its leading space. The
+  first six covers of the page load with it; the rest wait for the reader to
+  get close, because an archive can list hundreds. The count continues from
+  one list to the next.
+{%- endcomment -%}
+{%- assign listing_covers = listing_covers | default: 0 | plus: 1 -%}
+{%- if listing_covers > 6 %} loading="lazy"{% endif -%}

@@ -39,10 +39,8 @@ test("builds masonry galleries from external URLs and internal images", async ({
   const [external, internal] = await page.locator(".chulapa-masonry").all();
   await expect(external.locator("img")).toHaveCount(6);
   await expect(external.locator("img").first()).toHaveAttribute("src", /^https:\/\/images\.unsplash\.com\/photo-1458909760068/);
-  // The images start lazy and download once the page has loaded.
-  const source = await (await page.request.get("test/snippets/gallery/")).text();
-  expect(source).toMatch(/class="chulapa-masonry-img"[^>]*loading="lazy"\s+data-chulapa-deferred/);
-  await expect(external.locator("img").first()).toHaveAttribute("loading", "eager");
+  // The first six images load with the page.
+  for (const gallery of [external, internal]) await expect(gallery.locator("img[loading]")).toHaveCount(0);
   await expect(external.locator("img").first()).toHaveAttribute("alt", "");
   await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveCSS("column-count", "3");
@@ -397,6 +395,30 @@ test("shows lighter previews and zooms to the original's size", async ({ page })
   await expect(carousel.locator("img").last()).toHaveAttribute("src", /bas-van-der-linden/);
 });
 
+test("keeps only the carousel images after the first lazy, or all of them to save data", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+  await page.goto("test/snippets/gallery/");
+  for (const carousel of await page.locator(".chulapa-carousel").all()) {
+    const loading = await carousel.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("loading")));
+    expect(loading.length).toBeGreaterThan(1);
+    expect(loading).toEqual(loading.map((_, index) => index === 0 ? null : "lazy"));
+  }
+});
+
+test("requests the lazy masonry images once the page loads, without waiting for scroll", async ({ page }) => {
+  await page.route("**/test/snippets/gallery/", async (route) => {
+    const response = await route.fetch();
+    // The script reads the images that the include marks; add one more, far away.
+    const body = (await response.text()).replace("</main>", '<img class="chulapa-masonry-img" id="far" src="/chulapa2/far.jpg" alt="" loading="lazy" style="margin-top: 9000px"></main>');
+    await route.fulfill({ response, body });
+  });
+  await page.route("**/far.jpg", (route) => route.fulfill({ body: photo, contentType: "image/jpeg" }));
+  const requested = page.waitForRequest("**/far.jpg");
+  await page.goto("test/snippets/gallery/");
+  await requested;
+  await expect(page.locator("#far")).toHaveJSProperty("loading", "eager");
+});
+
 test("requests the distant carousel images only after the page loads", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const requested = new Set();
@@ -408,7 +430,7 @@ test("requests the distant carousel images only after the page loads", async ({ 
   // Turn one carousel into a long one, before the page reads it.
   await page.route("**/test/snippets/gallery/", async (route) => {
     const response = await route.fetch();
-    const slides = Array.from({ length: 30 }, (_, index) => `<div class="carousel-item${index ? "" : " active"}"><img class="chulapa-carousel-img" src="/chulapa2/slides/${index}.jpg" alt="" loading="lazy" data-chulapa-deferred></div>`).join("");
+    const slides = Array.from({ length: 30 }, (_, index) => `<div class="carousel-item${index ? "" : " active"}"><img class="chulapa-carousel-img" src="/chulapa2/slides/${index}.jpg" alt=""${index ? ' loading="lazy"' : ""}></div>`).join("");
     const body = (await response.text()).replace(/<main[^>]*>/, (main) => `${main}<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel" id="long" data-bs-autoplay="false"><div class="carousel-inner">${slides}</div><button type="button" data-bs-target="#long" data-bs-slide-to="29">Last slide</button></div>`);
     await route.fulfill({ response, body });
   });

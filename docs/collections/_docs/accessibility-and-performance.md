@@ -44,13 +44,16 @@ your content. This page explains the choices built into
   MathJax and Mermaid load only on the pages that use them, and search
   waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
   describes the approach.
-- **Text first, then media.** Images in the content and the galleries wait
-  for the page to load, and then download without waiting for the reader
-  to scroll. Add `loading="lazy"` to an image to keep it waiting. Browsers
-  that ask to save data keep them all waiting. Card images, iframe players
-  and Spotify embeds load as the reader gets close, and embeds show a
-  placeholder meanwhile. YouTube shows a preview by default and waits for
-  the reader to select Play before requesting the player.
+- **Images arrive with the text.** Images in the content load with the
+  page, and so do the first six covers of a listing, the first six images
+  of a masonry gallery and the first of a carousel. The other gallery
+  images follow once it has loaded, or as they come into view in browsers
+  that ask to save data. The remaining covers, iframe players and Spotify
+  embeds load as the reader gets close, and embeds show a placeholder
+  meanwhile. On a page with many images, add `loading="lazy"` to those far
+  down so the text shows sooner on slow connections. YouTube shows a
+  preview by default and waits for the reader to select Play before
+  requesting the player.
 - **Static output.** Every page is a prebuilt file, with no server code or
   database between the visitor and the content.
 

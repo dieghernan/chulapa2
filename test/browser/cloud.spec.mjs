@@ -72,3 +72,11 @@ test("builds the category cloud over every collection", async ({ page }) => {
   await expect(page.locator('section[id="test"] .badge.border').first()).toHaveText("posts");
   await expect(page.locator('section[id="Plaza%20Mayor"]')).toHaveCount(1);
 });
+
+test("loads the page's first six covers at once and the rest lazily", async ({ page }) => {
+  await page.goto("test/tags/");
+  const loading = await page.locator(".chulapa-cloud-img").evaluateAll((covers) => covers.map((cover) => cover.getAttribute("loading")));
+  expect(loading.length).toBeGreaterThan(6);
+  // The count continues from one tag to the next.
+  expect(loading).toEqual(loading.map((_, index) => index < 6 ? null : "lazy"));
+});

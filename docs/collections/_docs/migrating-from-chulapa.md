@@ -157,11 +157,6 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Content images without a class are centered, rounded blocks at up to 95%
   of the column, as in chulapa. Captions, including the `{: .caption}`
   class, are small secondary text aligned to the left, as in chulapa.
-  Images in the `default` layout and the layouts based on it now load once
-  the page is parsed, so the text shows earlier. Those with `width` and
-  `height`, and the galleries, wait until the page has loaded. An image
-  with its own `loading` attribute keeps it. Scripts that measure images should wait for
-  each image, since some can finish after the page's `load` event.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
   the image and `<figcaption class="caption">`. The caption then takes the
