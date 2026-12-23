@@ -2,7 +2,7 @@
 // _includes/custom/custom_bottomscripts.html handles focus and closing.
 const panel = document.getElementById("chulapa-chat");
 const part = name => panel.querySelector(`[data-chat="${name}"]`);
-const [examples, log, status, form, clear, copied] = ["examples", "log", "status", "form", "clear", "copied"].map(part);
+const [examples, log, status, spinner, failure, reason, retry, form, clear, copied] = ["examples", "log", "status", "spinner", "failure", "reason", "retry", "form", "clear", "copied"].map(part);
 const field = form.querySelector("textarea");
 const submit = form.querySelector("[type=submit]");
 // Beside the article, the page stays readable and scrolls while the panel is
@@ -11,8 +11,8 @@ if (matchMedia("(width >= 1024px)").matches) Object.assign(panel.dataset, { bsBa
 const STORE = "chulapa2-docs-chat";
 const FAILURES = {
   "rate-limit": "Too many questions in a minute. Wait a little and ask again.",
-  invalid: "The question could not be sent. Clear the conversation and try again.",
-  "too-long": "The conversation is too long. Clear it and ask again.",
+  invalid: "The question could not be sent. Start a new chat and try again.",
+  "too-long": "The conversation is too long. Start a new chat and ask again.",
 };
 
 let turns = [];
@@ -66,7 +66,7 @@ function addCopyButton(pre) {
 
 function render(element, turn, { marked, purify }) {
   const content = purify.sanitize(marked.parse(turn.content), {
-    ALLOWED_TAGS: ["p", "br", "strong", "em", "ul", "ol", "li", "pre", "code", "blockquote", "a", "table", "thead", "tbody", "tr", "th", "td"],
+    ALLOWED_TAGS: ["h1", "h2", "h3", "h4", "h5", "h6", "p", "br", "strong", "em", "ul", "ol", "li", "pre", "code", "blockquote", "a", "table", "thead", "tbody", "tr", "th", "td"],
     ALLOWED_ATTR: ["href", "start"],
     RETURN_DOM_FRAGMENT: true,
   });
@@ -74,6 +74,21 @@ function render(element, turn, { marked, purify }) {
   // stays as plain text.
   for (const link of content.querySelectorAll("a")) {
     if (!turn.sources.includes(link.href.split("#")[0])) link.replaceWith(...link.childNodes);
+  }
+  // The panel's title is an h2, so the answer's headings go one level below.
+  for (const heading of content.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
+    const title = document.createElement("h3");
+    title.className = "fs-md fw-semibold mt-3 mb-2";
+    title.append(...heading.childNodes);
+    heading.replaceWith(title);
+  }
+  for (const table of content.querySelectorAll("table")) {
+    const scroller = document.createElement("div");
+    scroller.className = "table-responsive";
+    scroller.tabIndex = 0;
+    table.className = "table table-sm";
+    table.replaceWith(scroller);
+    scroller.append(table);
   }
   styleNames(content);
   for (const code of content.querySelectorAll("pre > code")) {
@@ -109,10 +124,26 @@ function addMessage({ role, content }) {
     element.textContent = content;
   }
   log.append(element);
-  examples.hidden = true;
-  examples.classList.replace("d-flex", "d-none");
-  clear.hidden = false;
+  refresh();
   return element;
+}
+
+// The examples show while the conversation is empty.
+function refresh() {
+  examples.hidden = log.childElementCount > 0;
+  clear.hidden = !examples.hidden || Boolean(request);
+}
+
+function showProgress(text = "", working = false) {
+  status.textContent = text;
+  spinner.hidden = !working;
+}
+
+function setWorking(working) {
+  submit.setAttribute("aria-label", working ? "Stop" : "Send");
+  submit.firstElementChild.className = `bi ${working ? "bi-stop-fill" : "bi-arrow-up"}`;
+  if (working) failure.hidden = true;
+  refresh();
 }
 
 async function* readEvents(body) {
@@ -130,20 +161,62 @@ async function* readEvents(body) {
   }
 }
 
+// Shows the answer as it arrives and returns it complete.
+async function receive(body, answer, tools, shown) {
+  let element;
+  let finished = false;
+  for await (const { name, data } of readEvents(body)) {
+    if (name === "error") throw new Error(data);
+    if (name === "sources") answer.sources = data;
+    if (name === "text") {
+      const first = !element;
+      if (first) shown.push(element = addMessage(answer));
+      answer.content += data;
+      render(element, answer, tools);
+      showProgress();
+      // Start reading at the question. The rest arrives below, without moving the page.
+      if (first) shown[0].scrollIntoView({ block: "start" });
+    }
+    if (name === "done") {
+      finished = true;
+      if (data.truncated) showProgress("The answer was cut short. Ask about one part of it.");
+    }
+  }
+  if (!finished) throw new Error("incomplete");
+}
+
+function fail(error, question, shown) {
+  // The question returns to the field, so nothing has to be typed again.
+  for (const element of shown) element.remove();
+  if (!field.value) field.value = question;
+  showProgress();
+  if (error === STOPPED) return;
+  reason.textContent = FAILURES[error.message] ?? "The assistant is not available now. Try again later or search the site.";
+  retry.hidden = ["invalid", "too-long"].includes(error.message);
+  failure.hidden = false;
+  failure.scrollIntoView({ block: "nearest" });
+}
+
+const STOPPED = new Error("stopped");
 let request;
 async function ask(question) {
   if (request) return;
-  request = new AbortController();
-  const current = request;
+  const current = request = new AbortController();
   const timeout = setTimeout(() => current.abort(), 60_000);
-  const previous = turns;
   const shown = [addMessage({ role: "user", content: question })];
-  submit.disabled = true;
+  const answer = { role: "assistant", content: "", sources: [] };
+  const keep = () => {
+    addSources(shown[1], answer);
+    turns = [...turns, { role: "user", content: question }, answer].slice(-20);
+    save();
+  };
+  setWorking(true);
   field.value = "";
-  status.textContent = "Searching the documentation…";
-  status.scrollIntoView({ block: "nearest" });
+  showProgress("Searching the documentation…", true);
+  spinner.scrollIntoView({ block: "nearest" });
+  log.setAttribute("aria-busy", "true"); // Announce the answer once, complete.
   try {
-    const messages = [...previous.slice(-6), { role: "user", content: question }];
+    const messages = [...turns.slice(-6), { role: "user", content: question }];
     const [tools, response] = await Promise.all([loadLibraries(), fetch(panel.dataset.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -151,54 +224,46 @@ async function ask(question) {
       signal: current.signal,
     })]);
     if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error);
-
-    const answer = { role: "assistant", content: "", sources: [] };
-    let element;
-    let finished = false;
-    log.setAttribute("aria-busy", "true"); // Announce the answer once, complete.
-    for await (const { name, data } of readEvents(response.body)) {
-      if (name === "sources") answer.sources = data;
-      if (name === "error") throw new Error(data);
-      if (name === "text") {
-        const first = !element;
-        if (first) shown.push(element = addMessage(answer));
-        answer.content += data;
-        render(element, answer, tools);
-        status.textContent = "";
-        // Start reading at the question. The rest arrives below, without moving the page.
-        if (first) shown[0].scrollIntoView({ block: "start" });
-      }
-      if (name === "done") {
-        finished = true;
-        if (data.truncated) status.textContent = "The answer was cut short. Ask about one part of it.";
-      }
-    }
-    if (!finished) throw new Error("incomplete");
-    addSources(element, answer);
-    turns = [...previous, { role: "user", content: question }, answer].slice(-20);
-    save();
+    await receive(response.body, answer, tools, shown);
+    keep();
   } catch (error) {
-    // The question returns to the field, so nothing has to be typed again.
-    for (const element of shown) element.remove();
-    if (panel.contains(field) && !field.value) field.value = question;
-    status.textContent = FAILURES[error.message] ?? "The assistant is not available now. Try again later or search the site.";
+    // Stopping keeps the part of the answer that has arrived.
+    if (current.signal.reason === STOPPED && shown[1]) {
+      keep();
+      showProgress("Stopped.");
+    } else fail(current.signal.reason ?? error, question, shown);
   } finally {
     clearTimeout(timeout);
     log.removeAttribute("aria-busy");
-    submit.disabled = false;
     request = undefined;
+    setWorking(false);
   }
 }
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  if (request) {
+    request.abort(STOPPED);
+    return;
+  }
   const question = field.value.trim();
   if (question) ask(question);
+  else field.focus();
 });
 field.addEventListener("keydown", event => {
   if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
   event.preventDefault();
+  // While an answer arrives, only the button stops it.
+  if (!request) form.requestSubmit();
+});
+retry.addEventListener("click", () => {
+  field.focus();
   form.requestSubmit();
+});
+// With a mouse, start typing at once. On touch screens the keyboard would
+// cover the examples.
+panel.addEventListener("shown.bs.drawer", () => {
+  if (matchMedia("(hover: hover)").matches) field.focus();
 });
 examples.addEventListener("click", ({ target }) => {
   if (target.matches("button")) ask(target.textContent.trim());
@@ -221,10 +286,9 @@ clear.addEventListener("click", () => {
   turns = [];
   save();
   log.replaceChildren();
-  status.textContent = "";
-  examples.hidden = false;
-  examples.classList.replace("d-none", "d-flex");
-  clear.hidden = true;
+  failure.hidden = true;
+  showProgress();
+  refresh();
   field.focus();
 });
 
