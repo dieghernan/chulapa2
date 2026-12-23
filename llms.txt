@@ -45,6 +45,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 - [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
 - [Skin variables](https://dieghernan.github.io/chulapa2/variables): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
 - [Bootstrap 6 showcase](https://dieghernan.github.io/chulapa2/skins/demo): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
+- [Sites built with chulapa2](https://dieghernan.github.io/chulapa2/examples): Real sites, each with its skin and source code.
 - [Demos](https://dieghernan.github.io/chulapa2/demo): One page for each layout, header type and feature, with its front matter.
 - [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and editorial component, rendered.
 - [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.

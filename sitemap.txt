@@ -51,6 +51,7 @@ https://dieghernan.github.io/chulapa2/demo/categories
 https://dieghernan.github.io/chulapa2/demo/tags
 https://dieghernan.github.io/chulapa2/demo
 https://dieghernan.github.io/chulapa2/docs
+https://dieghernan.github.io/chulapa2/examples
 https://dieghernan.github.io/chulapa2/blog/
 https://dieghernan.github.io/chulapa2/
 https://dieghernan.github.io/chulapa2/search
