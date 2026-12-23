@@ -265,3 +265,22 @@ test("loads the styles and sets the stored mode before the body starts", async (
   await page.goto("test/themed/");
   expect(await page.evaluate(() => window.atBodyStart)).toEqual({ mode: "dark", pending: 0 });
 });
+
+test("shows the selector with the navbar, before the page finishes loading", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("chulapa2-color-mode", "system"));
+  // The page is not ready until its scripts run, so holding one keeps it loading.
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await page.route("**/assets/js/navbar.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("test/themed/", { waitUntil: "commit" });
+  await expect(page.locator("#site-color-mode-control")).toBeVisible();
+  await expect(page.locator("#site-color-mode-icon")).toHaveClass(/bi-circle-half/);
+  expect(await page.evaluate(() => document.readyState)).not.toBe("complete");
+  release();
+  await page.waitForLoadState();
+  await colorMode(page).choose("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-bs-theme", "dark");
+});
