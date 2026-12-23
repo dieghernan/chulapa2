@@ -6,14 +6,15 @@
 {%- endcomment -%}
 {%- if site.docs_chat.endpoint and page.collection == 'docs' or site.docs_chat.endpoint and page.url == '/docs' %}
     <style>
-      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; }
+      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; box-shadow: var(--bs-box-shadow); }
       body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
       .chulapa-chat-log { overflow-wrap: anywhere; }
       .chulapa-chat-log pre { padding: var(--bs-spacer-3); overflow-x: auto; white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
       .chulapa-chat-log > * { max-width: 100%; }
-      /* The side table of contents ends above the button. The rest repeats the theme's height. */
+      /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
       @media (width >= 1024px) {
-        .chulapa-sidetoc { max-block-size: calc(100dvh - var(--chulapa-navbar-height, 4rem) - var(--chulapa-fab-clearance, 0px) - var(--bs-spacer-5) * 2 - 4rem); }
+        .chulapa-chat-open { inset-inline: 0; inline-size: fit-content; margin-inline: auto; }
+        .chulapa-footer { padding-block-end: 5rem; }
       }
     </style>
     <button class="btn-solid theme-primary rounded-pill chulapa-chat-open print:d-none" type="button" hidden
