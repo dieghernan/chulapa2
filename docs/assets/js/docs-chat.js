@@ -295,6 +295,7 @@ clear.addEventListener("click", () => {
 if (turns.length) {
   loadLibraries().then(tools => {
     for (const turn of turns) {
+      turn.sources ??= [];
       const element = addMessage(turn);
       if (turn.role === "assistant") {
         render(element, turn, tools);

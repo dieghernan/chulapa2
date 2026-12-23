@@ -42,9 +42,19 @@ jobs:
     - uses: actions/setup-node@v7
       with:
         node-version-file: .node-version
+    - run: npm run test:chatbot
+    # The published site itself may still come from a cache.
+    - name: Get the site as built
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+        ref: gh-pages
+        path: site
+        sparse-checkout: llms-full.txt
+        sparse-checkout-cone-mode: false
     - name: Upload the pages that changed
       if: env.CLOUDFLARE_API_TOKEN != ''
-      run: node docs/_chatbot/sync.mjs
+      run: node docs/_chatbot/sync.mjs site/llms-full.txt
     - name: Explain the missing secrets
       if: env.CLOUDFLARE_API_TOKEN == ''
       run: echo "::notice::Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to update the assistant's index."

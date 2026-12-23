@@ -41,6 +41,6 @@ Run `evaluate.mjs` by hand after changing the instructions, the model or the sea
 
 - AI Search includes 1,000 semantic queries a month for the whole account. Workers AI includes 10,000 neurons a day. When either ends, the panel points to the site search.
 - Gemma 4 answers. If it fails or takes more than ten seconds to start, Llama 3.3 does, which costs more neurons.
-- The Worker accepts about five questions a minute per address. CORS keeps other sites out, not direct requests.
+- The Worker accepts about five questions a minute per address. That limit is what protects the quota: the origin check keeps other sites out, but a script can send any origin.
 - The panel links only to pages that the search returned. That does not make the answer correct.
 - Questions go to Cloudflare. The Worker logs only the time of each step, and the browser keeps the conversation until the tab closes.

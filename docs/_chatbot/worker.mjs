@@ -66,9 +66,13 @@ function within(promise, ms) {
 export async function startAnswer(ai, messages, timeout = START_TIMEOUT) {
   for (const [index, [model, options]] of MODELS.entries()) {
     const start = Date.now();
+    let late = false;
+    let opened;
     try {
       const first = (async () => {
         const reader = (await ai.run(model, { messages, stream: true, temperature: 0.2, ...options })).getReader();
+        if (late) await reader.cancel();
+        opened = reader;
         const { value, done } = await reader.read();
         if (done) throw new Error("empty");
         return { reader, value };
@@ -84,6 +88,8 @@ export async function startAnswer(ai, messages, timeout = START_TIMEOUT) {
         cancel: reason => reader.cancel(reason),
       });
     } catch (error) {
+      late = true;
+      opened?.cancel().catch(() => {}); // Do not leave a stalled model running.
       console.warn(JSON.stringify({ event: "model-failed", model, ms: Date.now() - start }));
       if (index === MODELS.length - 1) throw error;
     }

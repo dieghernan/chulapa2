@@ -13,8 +13,10 @@ const MINIMUM_PAGES = 15;
 export function planSync(docs, items) {
   if (docs.length < MINIMUM_PAGES) throw new Error(`Found only ${docs.length} pages; refusing to sync.`);
   const wanted = new Set(docs.map(doc => doc.key));
-  const present = new Set(items.map(item => item.key));
+  // A page that Cloudflare could not index counts as missing.
+  const present = new Set(items.filter(item => item.status !== "error").map(item => item.key));
   return {
+    retry: items.filter(item => item.status === "error" && wanted.has(item.key)),
     upload: docs.filter(doc => !present.has(doc.key)),
     // Only files that this script names. Anything else stays.
     remove: items.filter(item => MANAGED.test(item.key) && !wanted.has(item.key)),
@@ -54,14 +56,18 @@ export function createClient({ account, token, request = fetch }) {
 }
 
 export async function sync(docs, client, { pause = 2000, attempts = 60, log = console.log } = {}) {
-  const { upload, remove } = planSync(docs, await client.list());
+  const items = await client.list();
+  const { retry, upload, remove } = planSync(docs, items);
   log(`${upload.length} to upload, ${remove.length} to remove, ${docs.length - upload.length} unchanged.`);
+  for (const item of retry) await client.remove(item);
   for (const doc of upload) {
     await client.upload(doc);
     log(`Uploaded ${doc.key}`);
   }
-  // The old copies stay until the new ones answer, so no page goes missing.
-  const pending = new Set(upload.map(doc => doc.key));
+  // The old copies stay until every new one answers, also those that an
+  // interrupted run left unfinished, so no page goes missing.
+  const ready = new Set(items.filter(item => item.status === "completed").map(item => item.key));
+  const pending = new Set(docs.map(doc => doc.key).filter(key => !ready.has(key)));
   for (let attempt = 0; pending.size && attempt < attempts; attempt++) {
     await sleep(pause);
     for (const item of await client.list()) {

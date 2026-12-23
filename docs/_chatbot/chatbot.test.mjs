@@ -47,6 +47,25 @@ test("removes old copies after the new ones are indexed", async () => {
   assert.ok(!steps.includes("old"));
 });
 
+test("uploads again a page that failed and waits for unfinished ones", async () => {
+  const docs = library(15);
+  const old = { id: "old", key, status: "completed" };
+  const steps = [];
+  let items = [old, ...docs.map((doc, index) => ({ id: doc.key, key: doc.key, status: index ? "completed" : "error" }))];
+  const client = {
+    list: async () => structuredClone(items),
+    upload: async doc => { steps.push(`upload ${doc.key}`); items.push({ id: "new", key: doc.key, status: "completed" }); },
+    remove: async item => { steps.push(`remove ${item.id}`); items = items.filter(({ id }) => id !== item.id); },
+  };
+  await sync(docs, client, { pause: 0, log() {} });
+  assert.deepEqual(steps, [`remove ${docs[0].key}`, `upload ${docs[0].key}`, "remove old"]);
+
+  steps.length = 0;
+  items = [old, ...docs.map((doc, index) => ({ id: doc.key, key: doc.key, status: index ? "completed" : "running" }))];
+  await assert.rejects(sync(docs, client, { pause: 0, attempts: 2, log() {} }), /old copies kept/);
+  assert.deepEqual(steps, []);
+});
+
 test("reads every page of the item list and hides server payloads", async () => {
   const request = async url => Response.json({
     result: [{ key: new URL(url).searchParams.get("page") }], result_info: { total_count: 2 },
