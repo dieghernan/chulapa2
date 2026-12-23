@@ -317,8 +317,9 @@ of a masonry gallery and the first of a carousel. The other gallery
 images follow once it has loaded, or as they come into view in browsers
 that ask to save data. The remaining covers, iframe players and Spotify
 embeds load as the reader gets close, and embeds show a placeholder
-meanwhile. On a page with many images, add <code class="language-plaintext highlighter-rouge">loading="lazy"</code> to those far
-down so the text shows sooner on slow connections. YouTube shows a
+meanwhile. The cost is that many images can delay the text on slow
+connections; <a href="optimize-images#speed-up-a-page-with-many-images">Optimize your images</a>
+shows how to avoid it. YouTube shows a
 preview by default and waits for the reader to select Play before
 requesting the player.</li>
   <li><strong>Static output.</strong> Every page is a prebuilt file, with no server code or

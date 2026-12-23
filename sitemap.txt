@@ -29,6 +29,7 @@ https://dieghernan.github.io/chulapa2/docs/includes
 https://dieghernan.github.io/chulapa2/docs/install
 https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa
 https://dieghernan.github.io/chulapa2/docs/navbar-and-footer
+https://dieghernan.github.io/chulapa2/docs/optimize-images
 https://dieghernan.github.io/chulapa2/docs/rich-content
 https://dieghernan.github.io/chulapa2/docs/search
 https://dieghernan.github.io/chulapa2/docs/seo-and-feeds

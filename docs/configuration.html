@@ -517,7 +517,9 @@ with a strict Content Security Policy adds <code class="language-plaintext highl
 <p>Algolia queries an index that you build and publish yourself. For an index
 with one record per section, set <code class="language-plaintext highlighter-rouge">attributeForDistinct: url</code> and
 <code class="language-plaintext highlighter-rouge">distinct: true</code> under <code class="language-plaintext highlighter-rouge">algolia.settings</code> to show only the best section of
-each page. Algolia searches are left out of Algolia Analytics.</p>
+each page. Result thumbnails need the page’s image keys in the records,
+including <a href="front-matter#header"><code class="language-plaintext highlighter-rouge">image_small</code></a> if you use it. Algolia
+searches are left out of Algolia Analytics.</p>
 
 <p>A page without a title, or with <code class="language-plaintext highlighter-rouge">include_on_search: false</code> or <code class="language-plaintext highlighter-rouge">robots:
 noindex</code>, stays out of the local index. To add a search box to a page, see
