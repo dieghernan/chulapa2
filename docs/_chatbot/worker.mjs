@@ -1,7 +1,12 @@
 // Answers questions about chulapa2 from passages of its documentation.
 const SITE = "https://dieghernan.github.io/chulapa2/";
-const ORIGINS = ["https://dieghernan.github.io", "http://localhost:4000", "http://127.0.0.1:4000"];
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const ORIGIN = /^(?:https:\/\/dieghernan\.github\.io|http:\/\/(?:localhost|127\.0\.0\.1):\d+)$/;
+// The second model answers when the first fails or does not start in time.
+const MODELS = [
+  ["@cf/google/gemma-4-26b-a4b-it", { max_completion_tokens: 700, chat_template_kwargs: { enable_thinking: false } }],
+  ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", { max_tokens: 700 }],
+];
+const START_TIMEOUT = 10_000;
 const MAX_BODY = 32_768;
 const MAX_QUESTION = 1000;
 const MAX_TURNS = 7; // The question and the three exchanges before it.
@@ -51,6 +56,40 @@ async function readBody(request) {
   return text + decoder.decode();
 }
 
+function within(promise, ms) {
+  let timer;
+  const late = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), ms); });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+// Waits for the first bytes, so a model that stalls gives way to the next one.
+export async function startAnswer(ai, messages, timeout = START_TIMEOUT) {
+  for (const [index, [model, options]] of MODELS.entries()) {
+    const start = Date.now();
+    try {
+      const first = (async () => {
+        const reader = (await ai.run(model, { messages, stream: true, temperature: 0.2, ...options })).getReader();
+        const { value, done } = await reader.read();
+        if (done) throw new Error("empty");
+        return { reader, value };
+      })();
+      const { reader, value } = await within(first, timeout);
+      console.log(JSON.stringify({ event: "answer-started", model, ms: Date.now() - start }));
+      return new ReadableStream({
+        start(controller) { controller.enqueue(value); },
+        async pull(controller) {
+          const next = await reader.read();
+          if (next.done) controller.close(); else controller.enqueue(next.value);
+        },
+        cancel: reason => reader.cancel(reason),
+      });
+    } catch (error) {
+      console.warn(JSON.stringify({ event: "model-failed", model, ms: Date.now() - start }));
+      if (index === MODELS.length - 1) throw error;
+    }
+  }
+}
+
 // Turns the model's stream into three events: text, done and error.
 export function answerStream(model, sources) {
   const encoder = new TextEncoder();
@@ -90,7 +129,7 @@ export default {
     const origin = request.headers.get("Origin");
     const headers = { "Cache-Control": "no-store", Vary: "Origin" };
     const fail = (error, status) => Response.json({ error }, { status, headers });
-    if (!ORIGINS.includes(origin)) return fail("origin", 403);
+    if (!ORIGIN.test(origin ?? "")) return fail("origin", 403);
     headers["Access-Control-Allow-Origin"] = origin;
     if (new URL(request.url).pathname !== "/chat") return fail("not-found", 404);
     if (request.method === "OPTIONS") {
@@ -113,24 +152,20 @@ export default {
       if (!success) return fail("rate-limit", 429);
 
       step = "search";
+      const searched = Date.now();
       const { chunks = [] } = await env.DOCS.search({
         query: searchQuery(messages),
         ai_search_options: { retrieval: { max_num_results: 6, keyword_match_mode: "or" } },
       });
+      console.log(JSON.stringify({ event: "searched", ms: Date.now() - searched }));
       const passages = chunks.map(chunk => ({ url: pageUrl(chunk.item?.key), text: chunk.text })).filter(passage => passage.url);
       const context = passages.map(({ url, text }) => `PAGE: ${url}\n${text}`).join("\n\n=====\n\n");
 
       step = "answer";
-      const model = await env.AI.run(MODEL, {
-        messages: [
-          { role: "system", content: `${PROMPT}\n\nPASSAGES:\n${context || "None found."}` },
-          ...messages.map(({ role, content }) => ({ role, content })),
-        ],
-        stream: true,
-        temperature: 0.2,
-        max_completion_tokens: 700,
-        chat_template_kwargs: { enable_thinking: false },
-      });
+      const model = await startAnswer(env.AI, [
+        { role: "system", content: `${PROMPT}\n\nPASSAGES:\n${context || "None found."}` },
+        ...messages.map(({ role, content }) => ({ role, content })),
+      ]);
       return new Response(answerStream(model, [...new Set(passages.map(passage => passage.url))]), {
         headers: { ...headers, "Content-Type": "text/event-stream; charset=utf-8" },
       });

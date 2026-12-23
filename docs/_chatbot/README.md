@@ -28,6 +28,7 @@ node docs/_chatbot/sync.mjs --dry-run
 ## Limits
 
 - AI Search includes 1,000 semantic queries a month for the whole account. Workers AI includes 10,000 neurons a day. When either ends, the panel points to the site search.
+- Gemma 4 answers. If it fails or takes more than ten seconds to start, Llama 3.3 does, which costs more neurons.
 - The Worker accepts about five questions a minute per address. CORS keeps other sites out, not direct requests.
 - The panel links only to pages that the search returned. That does not make the answer correct.
-- Questions go to Cloudflare. The Worker does not log them, and the browser keeps the conversation until the tab closes.
+- Questions go to Cloudflare. The Worker logs only the time of each step, and the browser keeps the conversation until the tab closes.

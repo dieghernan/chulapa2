@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SITE, cleanPage, splitDocs } from "./corpus.mjs";
 import { createClient, planSync, sync } from "./sync.mjs";
-import worker, { answerStream, pageUrl, searchQuery, validMessages } from "./worker.mjs";
+import worker, { answerStream, pageUrl, searchQuery, validMessages, startAnswer } from "./worker.mjs";
 
 const page = (slug, body = "Text") => `\n---\n\n# ${slug}\n\nSubtitle\n\nSection: Reference\nURL: ${SITE}docs/${slug}\n\n${body}\n`;
 const library = count => splitDocs(`# Docs\n${Array.from({ length: count }, (_, index) => page(`page-${index}`)).join("")}`);
@@ -132,4 +132,17 @@ test("completes links and drops page widgets, but keeps code as written", () => 
   const code = "```html\n<div>\n\n[a](b)\n</div>\n```";
   const text = `See [\`icon\`](configuration#icons), [below](#here) and \`[a](b)\`.\n\n<div class="picker">\n  <p>x</p>\n</div>\n\n{% include x.html %}\n\n${code}\n\nEnd`;
   assert.equal(cleanPage(text, url), `See [\`icon\`](${SITE}docs/configuration#icons), [below](${url}#here) and \`[a](b)\`.\n\n${code}\n\nEnd`);
+});
+
+test("asks the second model when the first fails or stalls", async context => {
+  for (const method of ["log", "warn"]) context.mock.method(console, method, () => {});
+  const stalled = () => new ReadableStream({ pull: () => new Promise(() => {}) });
+  for (const broken of [async () => { throw new Error("capacity"); }, async () => stalled()]) {
+    const asked = [];
+    const run = (model, options) => { asked.push(model); return asked.length === 1 ? broken() : streamOf(chunk("Hi")); };
+    const text = await new Response(answerStream(await startAnswer({ run }, [user("a")], 20), [])).text();
+    assert.match(text, /event: text\ndata: "Hi"/);
+    assert.equal(new Set(asked).size, 2);
+  }
+  await assert.rejects(startAnswer({ run: async () => { throw new Error("capacity"); } }, [], 20));
 });
