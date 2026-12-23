@@ -1,13 +1,8 @@
 # chulapa2 v0.1.0-alpha.1
 
-First public alpha of chulapa2, the successor to
-[chulapa](https://github.com/dieghernan/chulapa), rebuilt for Bootstrap 6
-and Jekyll 4.
+First public alpha of chulapa2, the successor to [chulapa](https://github.com/dieghernan/chulapa), rebuilt for Bootstrap 6 and Jekyll 4.
 
-**This is a preview.** It loads Bootstrap 6.0.0-alpha.2, so settings, layouts
-and styles can change between releases.
-[Pin this version](https://dieghernan.github.io/chulapa2/docs/install#pin-a-version)
-if you depend on your site. chulapa stays available and still gets fixes.
+**This is a preview.** It loads Bootstrap 6.0.0-alpha.2, so settings, layouts and styles can change between releases. [Pin this version](https://dieghernan.github.io/chulapa2/docs/install#pin-a-version) if you depend on your site. chulapa stays available and still gets fixes.
 
 ## Try it
 
@@ -28,8 +23,7 @@ if you depend on your site. chulapa stays available and still gets fixes.
 
 ## Coming from chulapa
 
-Most settings, front matter, layouts and includes keep their names. Check
-these changes first:
+Most settings, front matter, layouts and includes keep their names. Check these changes first:
 
 - chulapa2 needs Jekyll 4.3 or later. Publish with GitHub Actions, because the legacy GitHub Pages build does not support it.
 - Bootstrap 4 classes, Sass and jQuery code in your own pages need updating.
@@ -39,8 +33,7 @@ these changes first:
 - The Cusdis, Cactus Comments and Welcomments providers need your own include.
 - Dates show as 2026-10-24. Set `date_format` to change them.
 
-The [full list of changes](https://github.com/dieghernan/chulapa2/issues/38)
-is in issue 38.
+The [full list of changes](https://github.com/dieghernan/chulapa2/issues/38) is in issue 38.
 
 ## Known limitations
 

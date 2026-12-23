@@ -473,7 +473,8 @@ same pull request or commit. Add it under `## Unreleased`, in `### Added`,
 `### Changed`, `### Removed` or `### Fixed`, and link its issue or pull
 request. Leave out tests, tooling and documentation-only work. A release
 renames the section to its tag and date, and the GitHub release notes come
-from it. Differences with chulapa stay in
+from it. Keep each paragraph and list item on one line there and in
+releases, issues and pull requests, where GitHub shows every line break. Differences with chulapa stay in
 [issue #38](https://github.com/dieghernan/chulapa2/issues/38).
 
 ### GitHub issue and pull request triage
