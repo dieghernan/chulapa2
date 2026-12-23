@@ -15,7 +15,7 @@
                 <i class="bi bi-list" aria-hidden="true"></i>{{ sidetoc_title }}
               </button>
             </div>
-            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" aria-labelledby="chulapa-sidetoc-title">
+            <dialog class="lg:drawer drawer-bottom" id="chulapa-sidetoc" tabindex="-1" aria-labelledby="chulapa-sidetoc-title">
               <div class="drawer-header">
                 <h2 class="drawer-title" id="chulapa-sidetoc-title">{{ sidetoc_title }}</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="{{ ui.sidetoc.close | default: ui_en.sidetoc.close | escape }}"></button>

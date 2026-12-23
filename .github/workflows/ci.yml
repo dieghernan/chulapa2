@@ -2,13 +2,53 @@ name: Build and test
 
 on:
   pull_request:
+    # Text that neither the sites nor the tests read.
+    paths-ignore:
+    - '*.md'
+    - '.agents/**'
+    - '.github/ISSUE_TEMPLATE/**'
+    - '.github/**.md'
+    - 'docs/collections/_drafts/**'
   push:
     branches: [main]
+    paths-ignore:
+    - '*.md'
+    - '.agents/**'
+    - '.github/ISSUE_TEMPLATE/**'
+    - '.github/**.md'
+    - 'docs/collections/_drafts/**'
 
 permissions:
   contents: read
 
 jobs:
+  # Installs the packaged gem as RubyGems serves it, to catch files that the
+  # gemspec leaves out. The public site and the fixtures read the checkout.
+  gem:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: ruby/setup-ruby@v1
+      with:
+        bundler: none
+    - run: gem build chulapa2.gemspec --output "$RUNNER_TEMP/chulapa2.gem"
+    - run: gem install "$RUNNER_TEMP/chulapa2.gem" --no-document
+    - name: Build a minimal site with the gem
+      working-directory: ${{ runner.temp }}
+      shell: bash # Adds pipefail, so tee does not hide a failed build
+      run: |
+        mkdir site && cd site
+        printf 'title: Gem test\ntheme: chulapa2\nchulapa-skin:\n  skin: gitdev\n' > _config.yml
+        printf -- '---\ntitle: Home\nlayout: default\n---\nHello\n' > index.md
+        jekyll build --strict_front_matter 2>&1 | tee build.log
+        if grep -iE 'warning|error' build.log; then exit 1; fi
+        grep -q 'chulapa-navbar' _site/index.html
+        # The HTML names the gemspec's version: 1.0.0.alpha2 is v1.0.0-alpha.2.
+        version=$(ruby -e 'puts Gem::Specification.find_by_name("chulapa2").version.to_s.sub(/\.(alpha|beta|rc)(\d+)/, "-\\1.\\2")')
+        grep -qF "Jekyll Theme - v$version -->" _site/index.html
+        test -s _site/assets/css/main.css
+        test -s _site/assets/fonts/chulapa/Chulapa-Bold.woff2
+
   site:
     runs-on: ubuntu-latest
     steps:

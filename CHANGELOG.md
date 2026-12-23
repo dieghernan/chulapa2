@@ -4,6 +4,11 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
+### Fixed
+
+- In Firefox and Safari, <kbd>Tab</kbd> no longer stops on an empty spot before the links of the expanded navbar and the side table of contents ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
+- In Firefox and Safari, an embed that cannot load no longer shows its loading placeholder forever ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
+
 ## v0.1.0-alpha.1 (2026-12-23)
 
 First public release, an alpha on Bootstrap 6.0.0-alpha.2 and Jekyll 4. Settings, layouts and styles can still change between releases.

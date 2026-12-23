@@ -175,7 +175,7 @@ test("uses Algolia's official logo colors in light and dark modes", async ({ pag
 });
 
 for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
-  test(`searches the site from the navbar dialog with ${engine}`, async ({ page }) => {
+  test(`searches the site from the navbar dialog with ${engine}`, async ({ browserName, page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(post(site));
     const toggle = page.getByRole("link", { name: "Search the market" });
@@ -203,8 +203,11 @@ for (const [engine, site] of [["Fuse.js", fuse], ["MiniSearch", minisearch]]) {
     await expect(results.getByRole("listitem")).toHaveCount(0);
 
     // In a search field, Escape first clears the text, then closes the dialog.
-    await page.keyboard.press("Escape");
-    await expect(box).toHaveValue("");
+    // WebKit closes the dialog at once.
+    if (browserName !== "webkit") {
+      await page.keyboard.press("Escape");
+      await expect(box).toHaveValue("");
+    }
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(toggle).toBeFocused();

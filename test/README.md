@@ -22,6 +22,12 @@ browsers at a time, because more stalled page loads on Windows; pass
 changing skins or shared component colors. It takes the same Playwright
 arguments as `npm test`.
 
+The suite runs in Chromium. The
+[Firefox and WebKit workflow](../.github/workflows/browsers.yml) runs the
+interactive components and the Auto Themer in the other two engines. Start it
+from the Actions tab before a release. To use one locally, install it with
+`npx playwright install firefox` and set `CHULAPA2_TEST_BROWSER=firefox`.
+
 ## Preview the fixtures
 
 Run `npm run preview:test` to build drafts and unpublished fixtures in

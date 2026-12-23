@@ -158,8 +158,8 @@ test("shares configured tokens except body and link colors with the automatic da
     await expect(heading).toHaveCSS("font-family", "Verdana, sans-serif");
     await expect(heading).toHaveCSS("font-weight", "650");
     await expect(heading).toHaveCSS("line-height", "34px");
-    await expect(inlineCode).toHaveCSS("font-family", /^"Fira Code"/);
-    await expect(blockCode).toHaveCSS("font-family", /^"Fira Code"/);
+    await expect(inlineCode).toHaveCSS("font-family", /^"?Fira Code"?,/);
+    await expect(blockCode).toHaveCSS("font-family", /^"?Fira Code"?,/);
     await expect(field).toHaveCSS("padding-inline-start", "20px");
     await expect(field).toHaveCSS("border-top-width", "2px");
     await expect(field).toHaveCSS("border-top-left-radius", "11px");

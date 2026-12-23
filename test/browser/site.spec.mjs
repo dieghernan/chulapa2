@@ -501,6 +501,8 @@ test("opens and dismisses the mobile drawer with the keyboard", async ({ page })
   await expect(themeToggle).toHaveAttribute("aria-expanded", "false");
   await expect(navbar.locator("#site-color-mode-icon")).toHaveClass("bi bi-moon-stars-fill");
 
+  // WebKit still tabs into the menu while it fades out.
+  await expect(page.locator("#site-color-mode-options")).toBeHidden();
   await page.keyboard.press("Tab");
   await expect(toggle).toBeFocused();
   await page.keyboard.press("Enter");
