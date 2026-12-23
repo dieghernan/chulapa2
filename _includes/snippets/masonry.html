@@ -30,6 +30,7 @@
       src="{{ image_preview | absolute_url | escape }}"
       alt="{{ image_alt | escape }}"
       loading="lazy"
+      data-chulapa-deferred
     >
   </a>
   {%- else %}
@@ -38,6 +39,7 @@
     src="{{ image_preview | absolute_url | escape }}"
     alt="{{ include.image_alts[image] | escape }}"
     loading="lazy"
+    data-chulapa-deferred
   >
   {%- endif %}
   {%- endfor %}

@@ -18,6 +18,13 @@ gallery_alts:
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
   /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
   /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
+gallery_previews:
+  https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=800&q=70
 ---
 
 {% include snippets/series-chapters.html %}
@@ -33,7 +40,8 @@ its alternative text as a caption.
 See the [gallery guide]({{ '/docs/rich-content' | relative_url }}#image-galleries-and-carousels)
 and the [include parameters]({{ '/docs/includes' | relative_url }}#galleries).
 
-Add `gallery_alts` to the page's front matter. For the external examples,
+Add `gallery_alts` and `gallery_previews` to the page's front matter. The
+previews are lighter copies to show in the page. For the external examples,
 assign `madrid` in the page body before the first include.
 
 <details markdown="1" class="mt-3 mb-6">
@@ -42,6 +50,9 @@ assign `madrid` in the page body before the first include.
 ```yaml
 gallery_alts:
 {% for image in page.gallery_alts %}  {{ image[0] | jsonify }}: {{ image[1] | jsonify }}
+{% endfor -%}
+gallery_previews:
+{% for image in page.gallery_previews %}  {{ image[0] | jsonify }}: {{ image[1] | jsonify }}
 {% endfor -%}
 ```
 
@@ -54,18 +65,18 @@ gallery_alts:
 ## Masonry
 
 ```liquid
-{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts photoswipe=true %}{% endraw %}
+{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews photoswipe=true %}{% endraw %}
 ```
 
-{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts photoswipe=true %}
+{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews photoswipe=true %}
 
 ## Carousel
 
 ```liquid
-{% raw %}{% include snippets/carousel.html external=madrid image_alts=page.gallery_alts label="Madrid at night" interval=4000 controls=true indicators=true photoswipe=true %}{% endraw %}
+{% raw %}{% include snippets/carousel.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews label="Madrid at night" interval=4000 controls=true indicators=true photoswipe=true %}{% endraw %}
 ```
 
-{% include snippets/carousel.html external=madrid image_alts=page.gallery_alts label="Madrid at night" interval=4000 controls=true indicators=true photoswipe=true %}
+{% include snippets/carousel.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews label="Madrid at night" interval=4000 controls=true indicators=true photoswipe=true %}
 
 ## A gallery from a folder
 
@@ -94,10 +105,10 @@ Then pass that value as `internal`. `index_sort` orders the images:
 Leave out `photoswipe` and the images stay on the page:
 
 ```liquid
-{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts %}{% endraw %}
+{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews %}{% endraw %}
 ```
 
-{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts %}
+{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews %}
 
 ## A carousel moved by hand
 
@@ -115,9 +126,9 @@ Leave out `photoswipe` and the images stay on the page:
 `index_items` keeps the first ones:
 
 ```liquid
-{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts random=true index_items=3 photoswipe=true %}{% endraw %}
+{% raw %}{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews random=true index_items=3 photoswipe=true %}{% endraw %}
 ```
 
-{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts random=true index_items=3 photoswipe=true %}
+{% include snippets/masonry.html external=madrid image_alts=page.gallery_alts image_previews=page.gallery_previews random=true index_items=3 photoswipe=true %}
 
 {% include photo-credit.html id="madrid-gallery" %}

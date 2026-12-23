@@ -27,6 +27,9 @@
     {%- if content contains 'data-chulapa-deferred' %}
     <script type="module" src="{{ '/assets/js/content-images.js' | absolute_url }}"></script>
     {%- endif %}
+    {%- if content contains '<iframe' %}
+    <script type="module" src="{{ '/assets/js/embeds.js' | absolute_url }}"></script>
+    {%- endif %}
     {%- if content contains 'id="chulapa-sidetoc"' %}
     <script type="module" src="{{ '/assets/js/sidetoc.js' | absolute_url }}"></script>
     {%- endif %}

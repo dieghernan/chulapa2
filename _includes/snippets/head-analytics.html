@@ -1,12 +1,19 @@
 {%- assign ga4_id = site.gtag_id | strip -%}
 {%- assign ga4_prefix = ga4_id | slice: 0, 2 -%}
 {%- if ga4_prefix == 'G-' and ga4_id.size > 2 %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga4_id | url_encode }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag("js", new Date());
       gtag("config", {{ ga4_id | jsonify | replace: '<', '\u003c' }});
+      // The queue above keeps the visit. Google's script waits for the page,
+      // so it does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id={{ ga4_id | url_encode }}";
+        document.head.append(script);
+      }, 1000));
     </script>
 {%- endif %}
 {%- assign goatcounter_endpoint = site.goatcounter | strip -%}
