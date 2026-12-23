@@ -6,14 +6,14 @@
 {%- endcomment -%}
 {%- if site.docs_chat.endpoint and page.collection == 'docs' or site.docs_chat.endpoint and page.url == '/docs' %}
     <style>
-      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; }
+      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; }
       .chulapa-chat-log { overflow-wrap: anywhere; }
       .chulapa-chat-log pre { white-space: pre; overflow-x: auto; }
       .chulapa-chat-log > * { max-width: 100%; }
     </style>
     <button class="btn-solid theme-primary rounded-pill chulapa-chat-open print:d-none" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
-      <i class="bi bi-chat-dots" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
+      <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
     </button>
     <dialog class="drawer drawer-end" id="chulapa-chat" tabindex="-1" aria-labelledby="chulapa-chat-title"
             data-endpoint="{{ site.docs_chat.endpoint | escape }}" data-docs="{{ '/docs/' | absolute_url }}">
