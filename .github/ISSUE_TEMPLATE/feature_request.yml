@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement that would help many sites.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: Describe the problem or task. If chulapa did it, link to its documentation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+      description: Include any alternative you tried, such as custom CSS or your own include.

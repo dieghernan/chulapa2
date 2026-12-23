@@ -2,7 +2,16 @@
 
 An independent successor to chulapa, built with Jekyll 4 and Bootstrap 6.
 
+> [!WARNING]
+> chulapa2 is an alpha release built on the Bootstrap 6 alpha. Settings,
+> layouts and styles can change between releases. For a site you depend on,
+> [pin a version](https://dieghernan.github.io/chulapa2/docs/install#pin-a-version)
+> or stay on [chulapa](https://github.com/dieghernan/chulapa), which still
+> gets fixes.
+
 To start a site, use the [chulapa2 101 template](https://github.com/dieghernan/chulapa2-101).
+To add the theme to an existing site, see
+[Install the theme](https://dieghernan.github.io/chulapa2/docs/install).
 
 ## Develop locally
 

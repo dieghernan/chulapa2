@@ -5,7 +5,7 @@
 # development fixtures and the test kitchen sink in _includes/demos.
 Gem::Specification.new do |spec|
   spec.name = "chulapa2"
-  spec.version = "0.0.0"
+  spec.version = "0.1.0.alpha1"
   spec.authors = ["dieghernan"]
   spec.summary = "A Jekyll theme built on Bootstrap 6."
   spec.homepage = "https://github.com/dieghernan/chulapa2"
