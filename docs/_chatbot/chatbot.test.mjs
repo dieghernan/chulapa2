@@ -1,0 +1,128 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { SITE, splitDocs } from "./corpus.mjs";
+import { createClient, planSync, sync } from "./sync.mjs";
+import worker, { answerStream, pageUrl, searchQuery, validMessages } from "./worker.mjs";
+
+const page = (slug, body = "Text") => `\n---\n\n# ${slug}\n\nSubtitle\n\nSection: Reference\nURL: ${SITE}docs/${slug}\n\n${body}\n`;
+const library = count => splitDocs(`# Docs\n${Array.from({ length: count }, (_, index) => page(`page-${index}`)).join("")}`);
+const key = "docs/install.0123456789ab.md";
+
+test("splits pages without breaking on front matter examples", () => {
+  const docs = splitDocs(`# Docs\n${page("one", "```yaml\n---\ntitle: A\n---\n\n# Heading\n```")}${page("two")}`);
+  assert.deepEqual(docs.map(doc => doc.slug), ["one", "two"]);
+  assert.match(docs[0].content, /# Heading/);
+  assert.equal(pageUrl(docs[0].key), `${SITE}docs/one`);
+});
+
+test("changes a page's key only when its content changes", () => {
+  const [before] = splitDocs(page("one"));
+  assert.equal(splitDocs(page("one").replaceAll("\n", "\r\n"))[0].key, before.key);
+  assert.notEqual(splitDocs(page("one", "New"))[0].key, before.key);
+});
+
+test("plans uploads and removes only its own old copies", () => {
+  const docs = library(15);
+  const plan = planSync(docs, [{ key: docs[0].key }, { key }, { key: "manual.md" }]);
+  assert.equal(plan.upload.length, 14);
+  assert.deepEqual(plan.remove, [{ key }]);
+  assert.throws(() => planSync(library(3), []), /refusing/);
+});
+
+test("removes old copies after the new ones are indexed", async () => {
+  const docs = library(15);
+  const steps = [];
+  const items = [{ id: "old", key, status: "completed" }];
+  const client = {
+    list: async () => structuredClone(items),
+    upload: async doc => { steps.push("upload"); items.push({ key: doc.key, status: "completed" }); },
+    remove: async item => { steps.push(item.id); },
+  };
+  await sync(docs, client, { pause: 0, log() {} });
+  assert.deepEqual(steps, [...Array(15).fill("upload"), "old"]);
+
+  client.list = async () => [{ id: "old", key, status: "completed" }];
+  steps.length = 0;
+  await assert.rejects(sync(docs, client, { pause: 0, attempts: 2, log() {} }), /old copies kept/);
+  assert.ok(!steps.includes("old"));
+});
+
+test("reads every page of the item list and hides server payloads", async () => {
+  const request = async url => Response.json({
+    result: [{ key: new URL(url).searchParams.get("page") }], result_info: { total_count: 2 },
+  });
+  assert.equal((await createClient({ account: "a", token: "t", request }).list()).length, 2);
+  const broken = createClient({ account: "a", token: "t", request: async () => new Response("secret", { status: 500 }) });
+  await assert.rejects(broken.list(), error => /500/.test(error.message) && !/secret/.test(error.message));
+});
+
+const user = content => ({ role: "user", content });
+const assistant = content => ({ role: "assistant", content });
+
+test("accepts alternating turns that end with a question", () => {
+  assert.ok(validMessages([user("a")]));
+  assert.ok(validMessages([user("a"), assistant("b"), user("c")]));
+  for (const invalid of [[], "a", [assistant("a")], [user("a"), user("b")], [user(" ")], [user("a".repeat(1001))],
+    [{ role: "system", content: "a" }], Array.from({ length: 9 }, (_, index) => (index % 2 ? assistant("a") : user("a")))]) {
+    assert.ok(!validMessages(invalid));
+  }
+});
+
+test("searches a follow-up together with the question before it", () => {
+  assert.equal(searchQuery([user("giscus"), assistant("x"), user("on one page?")]), "giscus\non one page?");
+});
+
+const streamOf = (...parts) => new Blob(parts).stream();
+const chunk = (content, finish) => `data: ${JSON.stringify({ choices: [{ delta: { content }, finish_reason: finish }] })}\n\n`;
+
+test("streams sources, text and the end, across split chunks", async () => {
+  const bytes = new TextEncoder().encode(`${chunk("Sí, ")}${chunk("claro", "length")}data: [DONE]\n\n`);
+  const split = new ReadableStream({
+    start(controller) { for (const byte of bytes) controller.enqueue(Uint8Array.of(byte)); controller.close(); },
+  });
+  const text = await new Response(answerStream(split, ["u"])).text();
+  assert.equal(text, 'event: sources\ndata: ["u"]\n\nevent: text\ndata: "Sí, "\n\nevent: text\ndata: "claro"\n\nevent: done\ndata: {"truncated":true}\n\n');
+  assert.match(await new Response(answerStream(streamOf("data: [DONE]\n\n"), [])).text(), /event: error/);
+});
+
+function setup(overrides = {}) {
+  const calls = {};
+  return { calls, env: {
+    RATE_LIMIT: { limit: async () => ({ success: true }) },
+    DOCS: { search: async options => { calls.search = options; return { chunks: [
+      { item: { key }, text: "Install it" }, { item: { key: "other.md" }, text: "Hidden" }] }; } },
+    AI: { run: async (model, options) => { calls.ai = options; return streamOf(chunk("Hi")); } },
+    ...overrides,
+  } };
+}
+const post = (body, { origin = "https://dieghernan.github.io", ...options } = {}) => new Request("https://chat.test/chat", {
+  method: "POST", headers: { Origin: origin }, body: typeof body === "string" ? body : JSON.stringify(body), ...options,
+});
+
+test("answers from the indexed pages only", async () => {
+  const { env, calls } = setup();
+  const response = await worker.fetch(post({ messages: [user("How do I install it?")] }), env);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), new RegExp(`sources\\ndata: \\["${SITE}docs/install"\\]`));
+  assert.match(calls.ai.messages[0].content, /Install it/);
+  assert.doesNotMatch(calls.ai.messages[0].content, /Hidden/);
+});
+
+test("rejects other origins, invalid bodies and too many questions", async () => {
+  const valid = { messages: [user("a")] };
+  const { env } = setup();
+  assert.equal((await worker.fetch(post(valid, { origin: "https://example.com" }), env)).status, 403);
+  assert.equal((await worker.fetch(post("{"), env)).status, 400);
+  assert.equal((await worker.fetch(post("null"), env)).status, 400);
+  assert.equal((await worker.fetch(post("a".repeat(40_000)), env)).status, 413);
+  const limited = setup({ RATE_LIMIT: { limit: async () => ({ success: false }) } });
+  assert.equal((await worker.fetch(post(valid), limited.env)).status, 429);
+  assert.equal(limited.calls.search, undefined);
+});
+
+test("reports a failed search without logging the question", async context => {
+  const log = context.mock.method(console, "error", () => {});
+  const { env } = setup({ DOCS: { search: async () => { throw new Error("quota for my question"); } } });
+  assert.equal((await worker.fetch(post({ messages: [user("my question")] }), env)).status, 503);
+  assert.deepEqual(log.mock.calls[0].arguments, ['{"event":"chat-failed","step":"search"}']);
+});

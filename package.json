@@ -6,6 +6,7 @@
     "preview": "cd docs && bundle exec jekyll serve",
     "preview:test": "node scripts/preview-test.mjs",
     "test": "playwright test",
+    "test:chatbot": "node --test docs/_chatbot/chatbot.test.mjs",
     "test:skins": "node scripts/test-skins.mjs",
     "skins:previews": "node scripts/generate-skin-previews.mjs",
     "validate:structured-data": "node scripts/validate-structured-data.mjs"
