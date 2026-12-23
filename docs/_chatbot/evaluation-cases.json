@@ -9,6 +9,7 @@
   { "id": "navbar-es", "question": "¿Cómo añado un enlace al menú?", "page": "navbar-and-footer", "check": "In Spanish, with valid nesting." },
   { "id": "comments", "question": "How do I turn on comments with giscus?", "page": "comments-and-analytics", "check": "Provider settings and show_comments." },
   { "id": "comments-follow-up", "after": "comments", "question": "¿Y cómo los desactivo en una sola página?", "page": "comments-and-analytics", "check": "In Spanish, about comments: show_comments false in that page." },
+  { "id": "topic-change", "after": "comments", "question": "Where do I put my own CSS?", "page": "custom-css-and-html", "check": "Answers about CSS, without mixing in comments." },
   { "id": "gallery", "question": "How do I add a photo gallery to a post?", "page": "rich-content", "check": "A complete example. If it fails, consider indexing the gallery demo." },
   { "id": "landing", "question": "How do I make a landing page?", "page": "front-matter", "check": "Valid layout and front matter. If it fails, consider indexing the landing page demo." },
   { "id": "guest-author", "question": "How do I sign a post as a guest author?", "page": "front-matter", "check": "Valid author front matter. If it fails, consider indexing the guest author demo." },
