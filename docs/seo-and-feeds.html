@@ -440,7 +440,8 @@ default:</p>
 explicit <code class="language-plaintext highlighter-rouge">date</code>. Without one, it joins the feeds only with
 <code class="language-plaintext highlighter-rouge">last_modified_at</code>, which becomes its feed date. Each entry names its
 document’s <code class="language-plaintext highlighter-rouge">author</code>, or the site author. The feed title is the site
-<code class="language-plaintext highlighter-rouge">title</code>, its description the site <code class="language-plaintext highlighter-rouge">description</code>, and its icon
+<code class="language-plaintext highlighter-rouge">title</code>, followed in Atom and RSS by the site <code class="language-plaintext highlighter-rouge">subtitle</code>. The description in
+RSS and JSON Feed is the site <code class="language-plaintext highlighter-rouge">description</code>, and the icon is
 <code class="language-plaintext highlighter-rouge">navbar.brand.img</code>. The feeds take the site language. An entry whose
 <code class="language-plaintext highlighter-rouge">lang</code> differs gives its own language in Atom and JSON Feed. RSS has no
 field for it.</p>

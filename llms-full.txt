@@ -99,7 +99,7 @@ setting `url` or `baseurl`.
 
 If the run fails, open it and read the failed step:
 
-- **Setup Pages** fails when Pages does not use GitHub Actions. Repeat
+- **Run `actions/configure-pages`** fails when Pages does not use GitHub Actions. Repeat
   [step 2](#2-turn-on-github-pages), then select **Re-run all jobs**.
 - **Run `bundle exec jekyll build`** reports a YAML error when the
   indentation in `_config.yml` is off. Compare the file with the example,
@@ -2019,7 +2019,7 @@ See the [video metadata reference](seo-and-feeds#videos).
 
 ## Comments
 
-Chulapa2 can optionally generate a Giscus stylesheet that matches the
+chulapa2 can optionally generate a Giscus stylesheet that matches the
 site’s skin, fonts and active color mode. Keep the site-owned Giscus embed
 and its existing discussion mapping. To opt in, set its `data-theme` to
 the generated stylesheet URL, including the site’s base path. See
@@ -2066,7 +2066,7 @@ chulapa2 needs Jekyll 4 and does not build in the legacy GitHub Pages
 environment. Set the Pages publishing source to GitHub Actions. Other hosts
 that run `bundle exec jekyll build`, such as Netlify, keep working. Set `url`
 to the public origin and `baseurl` to the site's path in `_config.yml`.
-See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/README.md#deploy-to-github-pages).
+[Publish](install#publish) has a workflow to copy.
 
 ## Retired features
 
@@ -2362,7 +2362,7 @@ and icons. Move a Kit identifier from the old `fa5_kit_code` key to
 `fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
 
 Icon classes from your own icon set keep rendering as `<i>` elements, as in
-Chulapa. Keep the CSS that styles them in your site.
+chulapa. Keep the CSS that styles them in your site.
 
 Remove `fa_v4_support`. chulapa2 omits the Font Awesome 4 compatibility
 stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7
@@ -3487,7 +3487,8 @@ A collection document needs `output: true` in its collection and an
 explicit `date`. Without one, it joins the feeds only with
 `last_modified_at`, which becomes its feed date. Each entry names its
 document's `author`, or the site author. The feed title is the site
-`title`, its description the site `description`, and its icon
+`title`, followed in Atom and RSS by the site `subtitle`. The description in
+RSS and JSON Feed is the site `description`, and the icon is
 `navbar.brand.img`. The feeds take the site language. An entry whose
 `lang` differs gives its own language in Atom and JSON Feed. RSS has no
 field for it.
@@ -3731,8 +3732,7 @@ The output is a static site. Any host that serves files can publish it.
 
 Every page loads Bootstrap's compiled CSS and JavaScript from jsDelivr, at a
 fixed release with an integrity check, and Bootstrap Icons the same way.
-Visitors' browsers can cache those files across sites, and updating
-Bootstrap means changing one version number.
+Updating Bootstrap means changing one version number.
 
 Not compiling Bootstrap means Sass variables cannot change it. Bootstrap 6
 does not need them: its colors, fonts, spacing and component settings are

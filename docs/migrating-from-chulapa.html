@@ -491,8 +491,8 @@ Bootstrap’s <code class="language-plaintext highlighter-rouge">.table .table-s
 underlined in the primary color instead of a primary header. A table
 with its own Kramdown class keeps only that class.</li>
   <li>Content images without a class are centered, rounded blocks at up to 95%
-of the column, as in chulapa. Captions, including the <code class="language-plaintext highlighter-rouge">{: .caption}</code>
-class, are small secondary text aligned to the left, as in chulapa.</li>
+of the column, as in <span class="chulapa">chulapa</span>. Captions, including the <code class="language-plaintext highlighter-rouge">{: .caption}</code>
+class, are small secondary text aligned to the left, as in <span class="chulapa">chulapa</span>.</li>
   <li>An image alone in its paragraph, optionally linked, followed by a
 <code class="language-plaintext highlighter-rouge">{: .caption}</code> paragraph becomes <code class="language-plaintext highlighter-rouge">&lt;figure class="chulapa-figure"&gt;</code> with
 the image and <code class="language-plaintext highlighter-rouge">&lt;figcaption class="caption"&gt;</code>. The caption then takes the
@@ -892,7 +892,7 @@ See the <a href="seo-and-feeds#videos">video metadata reference</a>.</p>
 
 <h2 id="comments" aria-label="Comments">Comments<a href="#comments" class="chulapa-heading-anchor" title="Permalink to Comments"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Comments</span></a></h2>
 
-<p>Chulapa2 can optionally generate a Giscus stylesheet that matches the
+<p><span class="chulapa">chulapa2</span> can optionally generate a Giscus stylesheet that matches the
 site’s skin, fonts and active color mode. Keep the site-owned Giscus embed
 and its existing discussion mapping. To opt in, set its <code class="language-plaintext highlighter-rouge">data-theme</code> to
 the generated stylesheet URL, including the site’s base path. See
@@ -939,7 +939,7 @@ create a repository from it, then copy your posts, pages and images.</p>
 environment. Set the Pages publishing source to GitHub Actions. Other hosts
 that run <code class="language-plaintext highlighter-rouge">bundle exec jekyll build</code>, such as Netlify, keep working. Set <code class="language-plaintext highlighter-rouge">url</code>
 to the public origin and <code class="language-plaintext highlighter-rouge">baseurl</code> to the site’s path in <code class="language-plaintext highlighter-rouge">_config.yml</code>.
-See <a href="https://github.com/dieghernan/chulapa2/blob/main/README.md#deploy-to-github-pages">Deploy to GitHub Pages</a>.</p>
+<a href="install#publish">Publish</a> has a workflow to copy.</p>
 
 <h2 id="retired-features" aria-label="Retired features">Retired features<a href="#retired-features" class="chulapa-heading-anchor" title="Permalink to Retired features"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Retired features</span></a></h2>
 
@@ -1350,7 +1350,7 @@ Set them through <code class="language-plaintext highlighter-rouge">vars</code> 
 <p>Bootstrap 6 keeps its utilities in a cascade layer and drops <code class="language-plaintext highlighter-rouge">!important</code>.
 CSS outside a layer always wins over layered CSS, whatever its
 specificity. Global element rules in <code class="language-plaintext highlighter-rouge">custom.css</code>, such as
-<code class="language-plaintext highlighter-rouge">img { max-width: 95%; }</code>, were harmless in chulapa. In <span class="chulapa">chulapa2</span> they
+<code class="language-plaintext highlighter-rouge">img { max-width: 95%; }</code>, were harmless in <span class="chulapa">chulapa</span>. In <span class="chulapa">chulapa2</span> they
 override utilities such as <code class="language-plaintext highlighter-rouge">.w-100</code> and break the theme’s thumbnails and
 banners. Delete rules that <span class="chulapa">chulapa2</span> already covers. Scope the rest to your
 content, or put them in Bootstrap’s <code class="language-plaintext highlighter-rouge">custom</code> layer, which comes before the
@@ -1420,7 +1420,7 @@ and icons. Move a Kit identifier from the old <code class="language-plaintext hi
 <code class="language-plaintext highlighter-rouge">fa_kit_code</code> and select Font Awesome 6 or later in the Kit settings.</p>
 
 <p>Icon classes from your own icon set keep rendering as <code class="language-plaintext highlighter-rouge">&lt;i&gt;</code> elements, as in
-Chulapa. Keep the CSS that styles them in your site.</p>
+<span class="chulapa">chulapa</span>. Keep the CSS that styles them in your site.</p>
 
 <p>Remove <code class="language-plaintext highlighter-rouge">fa_v4_support</code>. <span class="chulapa">chulapa2</span> omits the Font Awesome 4 compatibility
 stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7
