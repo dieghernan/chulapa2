@@ -196,8 +196,10 @@ stylesheet, usually because its address is wrong:
 
    For a site at the root, such as `https://ana.github.io/`, leave `baseurl`
    empty. The workflow above passes the right `baseurl` by itself, but not
-   `url`: write it with `https` and without the repository name.
-3. Commit the change and wait for the workflow to finish.
+   `url`: write it with `https` and without the repository name. With your
+   own domain, `url` is that domain, such as `https://www.example.com`.
+3. Commit the change, wait for the workflow to finish and reload the page
+   without the browser's cache, with Ctrl+Shift+R or Cmd+Shift+R.
 
 **Check:** `/assets/css/main.css`, added to your site's address, opens the
 stylesheet instead of an error page.
