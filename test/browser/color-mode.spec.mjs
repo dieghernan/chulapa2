@@ -189,10 +189,32 @@ test("shows the selector with an explicit dark configuration", async ({ page }) 
   const themeMenu = colorMode(page);
   const root = page.locator("html");
   await expect(themeMenu.trigger).toBeVisible();
-  await expect(themeMenu.selected).toHaveAttribute("data-color-mode", "light");
+  await themeMenu.choose("light");
   await expect(root).toHaveCSS("--auto-themer-primary", "#285d70");
   await themeMenu.choose("dark");
   await expect(root).toHaveAttribute("data-bs-theme", "dark");
+});
+
+test("starts in the device's mode with initial-mode: system, until the visitor chooses", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("test/explicit-dark/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-bs-theme", "dark");
+  await expect(colorMode(page).selected).toHaveAttribute("data-color-mode", "system");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(root).toHaveAttribute("data-bs-theme", "light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await colorMode(page).choose("light");
+  await page.reload();
+  await expect(root).toHaveAttribute("data-bs-theme", "light");
+});
+
+test("applies a mode chosen in another tab", async ({ context, page }) => {
+  const other = await context.newPage();
+  for (const tab of [page, other]) await tab.goto("test/themed/");
+  await colorMode(page).choose("dark");
+  await expect(other.locator("html")).toHaveAttribute("data-bs-theme", "dark");
+  await expect(colorMode(other).selected).toHaveAttribute("data-color-mode", "dark");
 });
 
 test("uses Bootstrap's primary when the explicit dark configuration has no primary", async ({ page }) => {

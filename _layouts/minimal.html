@@ -28,7 +28,7 @@
 {%- assign fill_viewport = false -%}
 {%- if page.fill_viewport == true -%}{%- assign fill_viewport = true -%}{%- endif -%}
 <!doctype html>
-<html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
+<html lang="{{ page_language | escape }}" data-bs-theme="{{ main_mode }}"{% if show_color_mode_selector and site['chulapa-skin']['initial-mode'] == 'system' %} data-chulapa-initial-mode="system"{% endif %} prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   {% include head.html %}
   <body class="d-flex flex-column {% if fill_viewport %}dvh-100{% else %}min-vh-100{% endif %}">
     <a class="visually-hidden-focusable" href="#{{ skip_target | escape_once }}">{{ ui.skip_to_content | default: ui_en.skip_to_content }}</a>
