@@ -9,7 +9,7 @@
       .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; box-shadow: var(--bs-box-shadow); }
       body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
       .chulapa-chat-log { overflow-wrap: anywhere; }
-      .chulapa-chat-log pre { padding: var(--bs-spacer-3); overflow-x: auto; white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
+      .chulapa-chat-log :where(pre) { padding: var(--bs-spacer-3); white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
       .chulapa-chat-log > * { max-width: 100%; }
       /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
       @media (width >= 1024px) {
@@ -22,13 +22,12 @@
       <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
     </button>
     <dialog class="drawer drawer-end" id="chulapa-chat" tabindex="-1" aria-labelledby="chulapa-chat-title"
-            data-endpoint="{{ site.docs_chat.endpoint | escape }}" data-docs="{{ '/docs/' | absolute_url }}">
+            data-endpoint="{{ site.docs_chat.endpoint | escape }}">
       <div class="drawer-header">
         <h2 class="drawer-title fs-lg" id="chulapa-chat-title">Ask the docs</h2>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div class="drawer-body d-flex flex-column gap-3">
-        <p class="small fg-3 mb-0">An AI answers from this documentation and can be wrong: check the linked pages. Cloudflare processes your questions, so leave out private data.</p>
         <div class="d-flex flex-column align-items-start gap-2" data-chat="examples">
           <button type="button" class="btn-outline theme-primary btn-sm">How do I create a site?</button>
           <button type="button" class="btn-outline theme-primary btn-sm">How do I add a dark mode?</button>
@@ -36,6 +35,7 @@
         </div>
         <div class="chulapa-chat-log d-flex flex-column gap-3" data-chat="log" role="log" aria-label="Conversation"></div>
         <p class="mb-0" data-chat="status" role="status"></p>
+        <p class="visually-hidden" data-chat="copied" role="status"></p>
       </div>
       <div class="drawer-footer">
         <form class="w-100" data-chat="form">
@@ -46,6 +46,7 @@
             <button type="button" class="btn-text theme-primary" data-chat="clear" hidden>Clear</button>
             <a class="ms-auto" href="{{ '/search' | absolute_url }}">Search the site</a>
           </div>
+          <p class="fs-xs fg-3 mt-3 mb-0">AI can make mistakes. Cloudflare processes your questions: do not share private data.</p>
         </form>
       </div>
     </dialog>

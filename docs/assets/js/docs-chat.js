@@ -2,7 +2,7 @@
 // _includes/custom/custom_bottomscripts.html handles focus and closing.
 const panel = document.getElementById("chulapa-chat");
 const part = name => panel.querySelector(`[data-chat="${name}"]`);
-const [examples, log, status, form, clear] = ["examples", "log", "status", "form", "clear"].map(part);
+const [examples, log, status, form, clear, copied] = ["examples", "log", "status", "form", "clear", "copied"].map(part);
 const field = form.querySelector("textarea");
 const submit = form.querySelector("[type=submit]");
 // Beside the article, the page stays readable and scrolls while the panel is
@@ -31,6 +31,39 @@ const loadLibraries = () => libraries ??= Promise.all([
   throw error;
 });
 
+// The theme names take the project's typeface, except in code and in names such
+// as chulapa-skin or dieghernan/chulapa2.
+const NAME = /(?<![\w./@-])chulapa2?(?![\w/-]|\.\w)/gi;
+function styleNames(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) if (!walker.currentNode.parentElement?.closest("code, pre")) texts.push(walker.currentNode);
+  for (const text of texts) {
+    for (const match of [...text.data.matchAll(NAME)].reverse()) {
+      const name = text.splitText(match.index);
+      name.splitText(match[0].length);
+      const span = document.createElement("span");
+      span.className = "chulapa";
+      span.textContent = match[0].toLowerCase();
+      name.replaceWith(span);
+    }
+  }
+}
+
+// The theme's own copy script only reads the page's blocks when it loads.
+function addCopyButton(pre) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chulapa-copy-code";
+  button.setAttribute("aria-label", "Copy code to clipboard");
+  const icon = document.createElement("i");
+  icon.className = "bi bi-copy";
+  icon.setAttribute("aria-hidden", "true");
+  button.append(icon);
+  pre.classList.add("chulapa-copy-pre");
+  pre.prepend(button);
+}
+
 function render(element, turn, { marked, purify }) {
   const content = purify.sanitize(marked.parse(turn.content), {
     ALLOWED_TAGS: ["p", "br", "strong", "em", "ul", "ol", "li", "pre", "code", "blockquote", "a", "table", "thead", "tbody", "tr", "th", "td"],
@@ -42,7 +75,11 @@ function render(element, turn, { marked, purify }) {
   for (const link of content.querySelectorAll("a")) {
     if (!turn.sources.includes(link.href.split("#")[0])) link.replaceWith(...link.childNodes);
   }
-  for (const block of content.querySelectorAll("pre")) block.tabIndex = 0;
+  styleNames(content);
+  for (const code of content.querySelectorAll("pre > code")) {
+    code.tabIndex = 0;
+    addCopyButton(code.parentElement);
+  }
   element.replaceChildren(content);
 }
 
@@ -55,10 +92,11 @@ function addSources(element, { sources }) {
   for (const url of sources) {
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = url.slice(panel.dataset.docs.length).replaceAll("-", " ");
+    link.textContent = url.split("/").pop().replaceAll("-", " ");
     list.append(document.createElement("li"));
     list.lastChild.append(link);
   }
+  styleNames(list);
   details.className = "small mt-2";
   details.append(summary, list);
   element.append(details);
@@ -164,6 +202,19 @@ field.addEventListener("keydown", event => {
 });
 examples.addEventListener("click", ({ target }) => {
   if (target.matches("button")) ask(target.textContent.trim());
+});
+log.addEventListener("click", async ({ target }) => {
+  const button = target.closest(".chulapa-copy-code");
+  if (!button) return;
+  let done = true;
+  try { await navigator.clipboard.writeText(button.parentElement.querySelector("code").textContent); } catch { done = false; }
+  const icon = button.firstElementChild;
+  icon.className = `bi ${done ? "bi-check-lg" : "bi-x-lg"}`;
+  copied.textContent = done ? "Code copied to clipboard" : "Unable to copy code";
+  setTimeout(() => {
+    icon.className = "bi bi-copy";
+    copied.textContent = "";
+  }, 2000);
 });
 clear.addEventListener("click", () => {
   if (request) return;
