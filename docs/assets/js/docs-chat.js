@@ -5,6 +5,9 @@ const part = name => panel.querySelector(`[data-chat="${name}"]`);
 const [examples, log, status, form, clear] = ["examples", "log", "status", "form", "clear"].map(part);
 const field = form.querySelector("textarea");
 const submit = form.querySelector("[type=submit]");
+// Beside the article, the page stays readable and scrolls while the panel is
+// open. On smaller screens the panel covers the page, so it stays modal.
+if (matchMedia("(width >= 1024px)").matches) Object.assign(panel.dataset, { bsBackdrop: "false", bsScroll: "true" });
 const STORE = "chulapa2-docs-chat";
 const FAILURES = {
   "rate-limit": "Too many questions in a minute. Wait a little and ask again.",
@@ -119,10 +122,13 @@ async function ask(question) {
       if (name === "sources") answer.sources = data;
       if (name === "error") throw new Error(data);
       if (name === "text") {
-        if (!element) shown.push(element = addMessage(answer));
+        const first = !element;
+        if (first) shown.push(element = addMessage(answer));
         answer.content += data;
         render(element, answer, tools);
         status.textContent = "";
+        // Start reading at the question. The rest arrives below, without moving the page.
+        if (first) shown[0].scrollIntoView({ block: "start" });
       }
       if (name === "done") {
         finished = true;

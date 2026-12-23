@@ -7,9 +7,14 @@
 {%- if site.docs_chat.endpoint and page.collection == 'docs' or site.docs_chat.endpoint and page.url == '/docs' %}
     <style>
       .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; }
+      body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
       .chulapa-chat-log { overflow-wrap: anywhere; }
-      .chulapa-chat-log pre { white-space: pre; overflow-x: auto; }
+      .chulapa-chat-log pre { padding: var(--bs-spacer-3); overflow-x: auto; white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
       .chulapa-chat-log > * { max-width: 100%; }
+      /* The side table of contents ends above the button. The rest repeats the theme's height. */
+      @media (width >= 1024px) {
+        .chulapa-sidetoc { max-block-size: calc(100dvh - var(--chulapa-navbar-height, 4rem) - var(--chulapa-fab-clearance, 0px) - var(--bs-spacer-5) * 2 - 4rem); }
+      }
     </style>
     <button class="btn-solid theme-primary rounded-pill chulapa-chat-open print:d-none" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
@@ -18,7 +23,7 @@
     <dialog class="drawer drawer-end" id="chulapa-chat" tabindex="-1" aria-labelledby="chulapa-chat-title"
             data-endpoint="{{ site.docs_chat.endpoint | escape }}" data-docs="{{ '/docs/' | absolute_url }}">
       <div class="drawer-header">
-        <h2 class="drawer-title" id="chulapa-chat-title">Ask the docs</h2>
+        <h2 class="drawer-title fs-lg" id="chulapa-chat-title">Ask the docs</h2>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div class="drawer-body d-flex flex-column gap-3">
@@ -30,7 +35,9 @@
         </div>
         <div class="chulapa-chat-log d-flex flex-column gap-3" data-chat="log" role="log" aria-label="Conversation"></div>
         <p class="mb-0" data-chat="status" role="status"></p>
-        <form class="mt-auto" data-chat="form">
+      </div>
+      <div class="drawer-footer">
+        <form class="w-100" data-chat="form">
           <label class="form-label" for="chulapa-chat-question">Your question</label>
           <textarea class="form-control" id="chulapa-chat-question" rows="2" maxlength="1000" required></textarea>
           <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
