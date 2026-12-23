@@ -103,7 +103,7 @@ test("answers from the indexed pages only", async () => {
   const { env, calls } = setup();
   const response = await worker.fetch(post({ messages: [user("How do I install it?")] }), env);
   assert.equal(response.status, 200);
-  assert.match(await response.text(), new RegExp(`sources\\ndata: \\["${SITE}docs/install"\\]`));
+  assert.ok((await response.text()).includes(`sources\ndata: ["${SITE}docs/install"]`));
   assert.match(calls.ai.messages[0].content, /Install it/);
   assert.doesNotMatch(calls.ai.messages[0].content, /Hidden/);
 });
