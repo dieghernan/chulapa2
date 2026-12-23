@@ -180,6 +180,28 @@ The [<span class="chulapa">chulapa2</span> 101 template](https://github.com/dieg
 uses this workflow. On other hosts, keep your deployment and set `url` and
 `baseurl` in `_config.yml`.
 
+## Fix a site without styles
+
+If the published pages show plain, unstyled text, the browser cannot load the
+stylesheet, usually because its address is wrong:
+
+1. In **Settings > Pages**, check that **Source** is **GitHub Actions**.
+2. Check the address in `_config.yml`. For a site at
+   `https://ana.github.io/my-site/`, use:
+
+   ```yaml
+   url: "https://ana.github.io"
+   baseurl: "/my-site"
+   ```
+
+   For a site at the root, such as `https://ana.github.io/`, leave `baseurl`
+   empty. The workflow above passes the right `baseurl` by itself, but not
+   `url`: write it with `https` and without the repository name.
+3. Commit the change and wait for the workflow to finish.
+
+**Check:** `/assets/css/main.css`, added to your site's address, opens the
+stylesheet instead of an error page.
+
 ## Pin a version
 
 <span class="chulapa">chulapa2</span> is in alpha, so an update can change

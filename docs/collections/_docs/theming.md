@@ -238,8 +238,8 @@ pair up with `use-dual-mode`:
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
 | Laurel | `laurel` | Its own dark palette |
-| Bootswatch with native light palettes | `cyborg`, `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
-| Bootswatch with native dark palettes | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
+| Bootswatch, dark | `cyborg`, `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
+| Bootswatch, light | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |
 | TopHat | `deeply`, `electro`, `graymor`, `hollar`, `lymcha`, `mickie`, `minco`, `monotone`, `preptor`, `skeeblu`, `sunset`, `wandoo` | Generated |
 | Universal | `universal` | Generated |
