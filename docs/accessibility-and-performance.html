@@ -308,13 +308,16 @@ loads only for the features in its content. Search engines, PhotoSwipe,
 MathJax and Mermaid load only on the pages that use them, and search
 waits until a visitor opens it. <a href="architecture#javascript-on-demand">Architecture</a>
 describes the approach.</li>
-  <li><strong>Text first, then media.</strong> Images in the content and the galleries wait
-for the page to load, and then download without waiting for the reader
-to scroll. Add <code class="language-plaintext highlighter-rouge">loading="lazy"</code> to an image to keep it waiting. Browsers
-that ask to save data keep them all waiting. Card images, iframe players
-and Spotify embeds load as the reader gets close, and embeds show a
-placeholder meanwhile. YouTube shows a preview by default and waits for
-the reader to select Play before requesting the player.</li>
+  <li><strong>Images arrive with the text.</strong> Images in the content load with the
+page, and so do the first six covers of a listing, the first six images
+of a masonry gallery and the first of a carousel. The other gallery
+images follow once it has loaded, or as they come into view in browsers
+that ask to save data. The remaining covers, iframe players and Spotify
+embeds load as the reader gets close, and embeds show a placeholder
+meanwhile. On a page with many images, add <code class="language-plaintext highlighter-rouge">loading="lazy"</code> to those far
+down so the text shows sooner on slow connections. YouTube shows a
+preview by default and waits for the reader to select Play before
+requesting the player.</li>
   <li><strong>Static output.</strong> Every page is a prebuilt file, with no server code or
 database between the visitor and the content.</li>
 </ul>

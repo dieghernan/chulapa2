@@ -490,12 +490,7 @@ underlined in the primary color instead of a primary header. A table
 with its own Kramdown class keeps only that class.</li>
   <li>Content images without a class are centered, rounded blocks at up to 95%
 of the column, as in chulapa. Captions, including the <code class="language-plaintext highlighter-rouge">{: .caption}</code>
-class, are small secondary text aligned to the left, as in chulapa.
-Images in the <code class="language-plaintext highlighter-rouge">default</code> layout and the layouts based on it now load once
-the page is parsed, so the text shows earlier. Those with <code class="language-plaintext highlighter-rouge">width</code> and
-<code class="language-plaintext highlighter-rouge">height</code>, and the galleries, wait until the page has loaded. An image
-with its own <code class="language-plaintext highlighter-rouge">loading</code> attribute keeps it. Scripts that measure images should wait for
-each image, since some can finish after the page’s <code class="language-plaintext highlighter-rouge">load</code> event.</li>
+class, are small secondary text aligned to the left, as in chulapa.</li>
   <li>An image alone in its paragraph, optionally linked, followed by a
 <code class="language-plaintext highlighter-rouge">{: .caption}</code> paragraph becomes <code class="language-plaintext highlighter-rouge">&lt;figure class="chulapa-figure"&gt;</code> with
 the image and <code class="language-plaintext highlighter-rouge">&lt;figcaption class="caption"&gt;</code>. The caption then takes the
