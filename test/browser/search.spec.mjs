@@ -324,6 +324,27 @@ test("lists a page's lighter image as its thumbnail", async ({ request }) => {
   expect(image("/test/posts/san-miguel/")).toMatch(/juan-gomez-XO3v5IAeAR4-unsplash\.jpg$/);
 });
 
+test("shows a page's lighter image in Algolia results", async ({ page }) => {
+  const header_image = "/assets/img/kitchen-sink/harbor.webp";
+  const image_small = "/test/_fixtures/juan-gomez-small.webp";
+  await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", (route) => route.fulfill({
+    json: {
+      nbHits: 3,
+      hits: [
+        { url: "/test/posts/tapas/", title: "Both images", header_image, image_small },
+        { url: "/test/posts/lavapies/", title: "Original only", header_image },
+        { url: "/test/posts/night-taxi/", title: "Copy without an original", image_small },
+      ],
+    },
+  }));
+  await page.goto(`${algolia}test/search/?q=tapas`);
+  const image = (name) => page.getByRole("listitem").filter({ hasText: name }).locator("img");
+  await expect(image("Both images")).toHaveAttribute("src", /juan-gomez-small\.webp$/);
+  await expect(image("Original only")).toHaveAttribute("src", /harbor\.webp$/);
+  await expect(page.getByText("Copy without an original")).toBeVisible();
+  await expect(image("Copy without an original")).toHaveCount(0);
+});
+
 test("searches from the 404 page", async ({ page }) => {
   await page.goto(`${minisearch}404.html`);
   // As in chulapa, the search sits under the closest-page suggestion.

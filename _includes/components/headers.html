@@ -14,7 +14,7 @@
   {%- if header_type == 'hero' or header_type == 'splash' %}{% assign is_hero = true %}{% endif %}
   {%- include snippets/document-images.html document=page %}
   {%- assign header_image = include.imghero | default: resolved_header_image | strip %}
-  {%- comment -%} Phones load image_small when it is a copy of this same photo. {%- endcomment %}
+  {%- comment -%} Below Bootstrap's sm breakpoint, load image_small when it is a copy of this same photo. {%- endcomment %}
   {%- assign header_source = '' %}
   {%- assign header_source_end = '' %}
   {%- if resolved_image_small != empty and header_image == resolved_document_image %}
