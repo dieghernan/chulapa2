@@ -140,7 +140,8 @@ Pages carry [Microformats2](https://microformats.org/wiki/microformats2)
 classes for IndieWeb readers. A `default` or `landingpage` page is an
 `h-entry`, with its title, address, content, dates, photo and author. The
 listing layouts are an `h-feed` of `h-entry` items, each with its own
-author. Author cards are `h-card`s.
+author. Author cards are `h-card`s. The page's photo carries its
+`social_image_alt`, so services that read Microformats can describe it.
 
 The home page links `author.url` and `author.links` with `rel="me"`. To
 receive Webmentions, add your endpoint's `<link>` to

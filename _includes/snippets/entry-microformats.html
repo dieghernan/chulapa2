@@ -1,14 +1,24 @@
 {%- comment -%}
-  Hidden h-entry photo and dates for the page. The photo is a data element,
-  which Microformats parsers read like an image but browsers do not
-  download. It outputs nothing when the
-  page has none. indent: the whitespace before the include, so the lines
-  after the first line up with it.
+  Hidden h-entry photo and dates for the page. A photo with alternative text
+  is an image, because Microformats parsers read no alt from a data element.
+  It is lazy, so browsers do not download it while hidden. A photo without
+  alternative text is a data element. The text resolves like og:image:alt in
+  head-metadata.html. It outputs nothing when the page has none. indent: the
+  whitespace before the include, so the lines after the first line up with it.
 {%- endcomment -%}
 {%- include snippets/document-images.html document=page -%}
 {%- assign entry_photo = resolved_document_image | default: site.social_image | default: site.og_image | strip -%}
+{%- assign entry_photo_alt = page.social_image_alt | default: page.og_image_alt | strip -%}
+{%- if entry_photo_alt == empty and resolved_document_image == empty -%}
+  {%- assign entry_photo_alt = site.social_image_alt | default: site.og_image_alt | strip -%}
+{%- endif -%}
+{%- if entry_photo_alt == empty and resolved_sharing_image == empty and resolved_header_image != empty -%}
+  {%- assign entry_photo_alt = resolved_header_image_alt | strip -%}
+{%- endif -%}
 {%- capture entry_microformats -%}
-{%- if entry_photo != empty %}
+{%- if entry_photo != empty and entry_photo_alt != empty %}
+<img class="u-photo u-featured" src="{{ entry_photo | absolute_url | escape }}" alt="{{ entry_photo_alt | normalize_whitespace | escape_once }}" loading="lazy" hidden>
+{%- elsif entry_photo != empty %}
 <data class="u-photo u-featured" value="{{ entry_photo | absolute_url | escape }}" hidden></data>
 {%- endif %}
 {%- if page.date and page.date != site.time %}

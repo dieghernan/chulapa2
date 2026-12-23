@@ -57,15 +57,22 @@ test("indents the hidden page microformats without blank lines", async ({ reques
   }
 });
 
-test("marks hidden photos as data so browsers do not download them", async ({ baseURL, page }) => {
+test("gives hidden photos their alternative text without downloading them", async ({ baseURL, page }) => {
   const images = [];
   page.on("request", (request) => { if (request.resourceType() === "image") images.push(request.url()); });
   await page.goto("test/metadata/preferred/");
   const featured = page.locator("main.h-entry > .u-photo.u-featured");
-  await expect(featured).toHaveJSProperty("tagName", "DATA");
-  await expect(featured).toHaveAttribute("value", baseURL + "test/assets/img/kitchen-sink/harbor.webp");
+  await expect(featured).toHaveJSProperty("tagName", "IMG");
+  await expect(featured).toHaveAttribute("src", baseURL + "test/assets/img/kitchen-sink/harbor.webp");
+  await expect(featured).toHaveAttribute("alt", 'An evening at the "market"');
+  await expect(featured).toBeHidden();
   await page.waitForLoadState("load");
   expect(images.filter((url) => url.endsWith("/harbor.webp"))).toEqual([]);
+
+  // Without alternative text, the photo stays a data element.
+  await page.goto("test/posts/market-guide/");
+  await expect(featured).toHaveJSProperty("tagName", "DATA");
+  await expect(featured).toHaveAttribute("value", baseURL + "test/_fixtures/bas-van-der-linden-m9GyQa8Ylmo-unsplash.jpg");
 
   await page.goto("test/snippets/indexcards/");
   const avatars = page.locator(".p-author.h-card .u-photo");
