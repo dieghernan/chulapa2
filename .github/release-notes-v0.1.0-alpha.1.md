@@ -44,7 +44,7 @@ is in issue 38.
 
 ## Known limitations
 
-- The theme is not on RubyGems yet. It loads from GitHub.
+- [RubyGems](https://rubygems.org/gems/chulapa2) has this alpha, but later fixes may not reach it before the stable release. Install the theme from GitHub.
 - Some text, links and controls in Bootstrap 6 alpha and in third-party skins do not reach the recommended contrast. See [issue 24](https://github.com/dieghernan/chulapa2/issues/24) for the Bootstrap problems.
 - Testing so far is mostly in Chromium. Reports from other browsers are welcome.
 

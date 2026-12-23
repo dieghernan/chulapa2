@@ -851,6 +851,7 @@ classes, or use Bootstrap Icons.
 
 ## Not available yet
 
-- A RubyGems package of <span class="chulapa">chulapa2</span>.
+- A stable <span class="chulapa">chulapa2</span> release on RubyGems. It has only a prerelease, so
+  [install the theme](install) from GitHub.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).

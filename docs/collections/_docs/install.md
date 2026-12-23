@@ -22,7 +22,8 @@ another host that runs `bundle exec jekyll build`.
 | Remote theme | You publish with GitHub Actions and want the simplest setup. | GitHub, downloaded at each build. |
 | Theme gem | You want Bundler to lock the theme version with your other gems. | GitHub, through Bundler's `git` source. |
 
-<span class="chulapa">chulapa2</span> is not on RubyGems yet. Both methods read
+RubyGems has only the first alpha of <span class="chulapa">chulapa2</span>, and later fixes
+may not reach it before the stable release. Until then, both methods read
 the repository on GitHub and follow its `main` branch unless you
 [pin a version](#pin-a-version).
 {: .callout-note}
