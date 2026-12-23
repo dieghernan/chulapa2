@@ -44,7 +44,7 @@
       </div>
       {%- unless row_image == empty %}
       <a class="col-auto chulapa-simplelist-thumb" href="{{ post.url | absolute_url | escape }}" tabindex="-1" aria-hidden="true">
-        <img class="chulapa-simplelist-img u-photo" src="{{ row_image | absolute_url | escape }}" alt=""{% include snippets/cover-loading.html %}>
+        {% include snippets/cover-image.html class="chulapa-simplelist-img" %}
       </a>
       {%- endunless %}
     </article>

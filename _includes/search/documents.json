@@ -64,6 +64,7 @@
   {%- if search_title_html contains '<code' or search_title_html contains '<em' or search_title_html contains '<strong' or search_title_html contains '<span' %},"title_html":{{ search_title_html | normalize_whitespace | jsonify }}{% endif -%}
   {%- include snippets/document-images.html document=doc -%}
   {%- assign search_image = resolved_document_image -%}
+  {%- unless resolved_image_small == empty -%}{%- assign search_image = resolved_image_small -%}{%- endunless -%}
   {%- if search_image != empty %},"img":{{ search_image | absolute_url | jsonify }}{% endif -%}
   }
 {%- endfor %}

@@ -3,7 +3,7 @@ title: 'Migrate from <span class="chulapa">chulapa</span>'
 subtitle: 'Move an existing <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>'
 series:
   - id: how-to
-    order: 11
+    order: 12
 render_with_liquid: false
 ---
 

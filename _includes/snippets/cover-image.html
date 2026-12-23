@@ -1,0 +1,13 @@
+{%- comment -%}
+  The cover of one document in a listing. Include document-images.html for
+  the document first. With image_small the browser loads that copy, and the
+  img keeps the original for search engines and microformats parsers.
+  {% include snippets/cover-image.html class="chulapa-cloud-img" %}
+{%- endcomment -%}
+{%- unless resolved_image_small == empty -%}
+<picture class="d-contents"><source srcset="{{ resolved_image_small | absolute_url | escape }}">
+{%- endunless -%}
+<img class="{{ include.class }} u-photo" src="{{ resolved_document_image | absolute_url | escape }}" alt=""{% include snippets/cover-loading.html %}>
+{%- unless resolved_image_small == empty -%}
+</picture>
+{%- endunless -%}

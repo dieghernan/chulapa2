@@ -53,8 +53,9 @@ your content. This page explains the choices built into
   images follow once it has loaded, or as they come into view in browsers
   that ask to save data. The remaining covers, iframe players and Spotify
   embeds load as the reader gets close, and embeds show a placeholder
-  meanwhile. On a page with many images, add `loading="lazy"` to those far
-  down so the text shows sooner on slow connections. YouTube shows a
+  meanwhile. The cost is that many images can delay the text on slow
+  connections; [Optimize your images](optimize-images#speed-up-a-page-with-many-images)
+  shows how to avoid it. YouTube shows a
   preview by default and waits for the reader to select Play before
   requesting the player.
 - **Static output.** Every page is a prebuilt file, with no server code or

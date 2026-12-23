@@ -317,6 +317,13 @@ test("keeps the series navigation out of the index", async ({ request }) => {
   expect(start.content).not.toContain("Series index");
 });
 
+test("lists a page's lighter image as its thumbnail", async ({ request }) => {
+  const documents = await (await request.get(`${fuse}assets/search.json`)).json();
+  const image = (page) => documents.find(({ url }) => url.endsWith(page)).img;
+  expect(image("/test/posts/night-taxi/")).toMatch(/juan-gomez-small\.webp$/);
+  expect(image("/test/posts/san-miguel/")).toMatch(/juan-gomez-XO3v5IAeAR4-unsplash\.jpg$/);
+});
+
 test("searches from the 404 page", async ({ page }) => {
   await page.goto(`${minisearch}404.html`);
   // As in chulapa, the search sits under the closest-page suggestion.

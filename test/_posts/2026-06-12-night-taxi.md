@@ -10,6 +10,7 @@ series:
   - id: night-out
     order: 2
 header_img: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
+image_small: /test/_fixtures/juan-gomez-small.webp
 ---
 
 Related card fixture with a header image only.
