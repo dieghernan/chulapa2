@@ -297,7 +297,8 @@ another host that runs `bundle exec jekyll build`.
 | Theme gem | You want Bundler to lock the theme version with your other gems. | GitHub, through Bundler's `git` source. |
 
 chulapa2 is not on RubyGems yet. Both methods read
-the repository on GitHub.
+the repository on GitHub and follow its `main` branch unless you
+[pin a version](#pin-a-version).
 {: .callout-note}
 
 ## Install as a remote theme
@@ -452,13 +453,34 @@ The [chulapa2 101 template](https://github.com/dieghernan/chulapa2-101)
 uses this workflow. On other hosts, keep your deployment and set `url` and
 `baseurl` in `_config.yml`.
 
+## Pin a version
+
+chulapa2 is in alpha, so an update can change
+settings or styles. Pin a release to choose when your site changes. The
+[releases page](https://github.com/dieghernan/chulapa2/releases) lists the
+tags and what each one changes.
+
+- **Remote theme:** append `@` and the tag in `_config.yml`:
+
+  ```yaml
+  remote_theme: dieghernan/chulapa2@v0.1.0-alpha.1
+  ```
+
+- **Gem:** set the tag in your `Gemfile`, then run `bundle install`:
+
+  ```ruby
+  gem "chulapa2", git: "https://github.com/dieghernan/chulapa2", tag: "v0.1.0-alpha.1"
+  ```
+
+A commit works in place of a tag, with `ref:` instead of `tag:` in the
+`Gemfile`.
+
 ## Update the theme
 
-- **Remote theme:** `dieghernan/chulapa2` follows the `main` branch, so each
-  build takes the latest version. To stay on one version, append `@` and a
-  commit, such as `dieghernan/chulapa2@8c4213b`, and change it when you
-  want to update.
-- **Gem:** run `bundle update chulapa2` and commit the new `Gemfile.lock`.
+- **Remote theme:** without a pinned version, each build takes the latest
+  `main`. With one, change the tag.
+- **Gem:** without a tag, run `bundle update chulapa2`. With one, change it
+  and run `bundle install`. Commit the new `Gemfile.lock`.
 
 To see which release built a page, open its HTML source and find the
 comment that starts with `chulapa2 Jekyll Theme` near the top of `<head>`.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-bs-theme="light" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#">
   <head>
-    <!-- chulapa2 Jekyll Theme - v0.1.0-beta.1 -->
+    <!-- chulapa2 Jekyll Theme - v0.1.0-alpha.1 -->
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
@@ -317,7 +317,8 @@ another host that runs <code class="language-plaintext highlighter-rouge">bundle
 </table></div>
 
 <p class="callout-note"><span class="chulapa">chulapa2</span> is not on RubyGems yet. Both methods read
-the repository on GitHub.</p>
+the repository on GitHub and follow its <code class="language-plaintext highlighter-rouge">main</code> branch unless you
+<a href="#pin-a-version">pin a version</a>.</p>
 
 <h2 id="install-as-a-remote-theme" aria-label="Install as a remote theme">Install as a remote theme<a href="#install-as-a-remote-theme" class="chulapa-heading-anchor" title="Permalink to Install as a remote theme"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Install as a remote theme</span></a></h2>
 
@@ -474,14 +475,38 @@ repository to the build step, so the plugin can read it:</p>
 uses this workflow. On other hosts, keep your deployment and set <code class="language-plaintext highlighter-rouge">url</code> and
 <code class="language-plaintext highlighter-rouge">baseurl</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
 
+<h2 id="pin-a-version" aria-label="Pin a version">Pin a version<a href="#pin-a-version" class="chulapa-heading-anchor" title="Permalink to Pin a version"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Pin a version</span></a></h2>
+
+<p><span class="chulapa">chulapa2</span> is in alpha, so an update can change
+settings or styles. Pin a release to choose when your site changes. The
+<a href="https://github.com/dieghernan/chulapa2/releases">releases page</a> lists the
+tags and what each one changes.</p>
+
+<ul>
+  <li>
+    <p><strong>Remote theme:</strong> append <code class="language-plaintext highlighter-rouge">@</code> and the tag in <code class="language-plaintext highlighter-rouge">_config.yml</code>:</p>
+
+    <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">remote_theme</span><span class="pi">:</span> <span class="s">dieghernan/chulapa2@v0.1.0-alpha.1</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>Gem:</strong> set the tag in your <code class="language-plaintext highlighter-rouge">Gemfile</code>, then run <code class="language-plaintext highlighter-rouge">bundle install</code>:</p>
+
+    <div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">gem</span> <span class="s2">"chulapa2"</span><span class="p">,</span> <span class="ss">git: </span><span class="s2">"https://github.com/dieghernan/chulapa2"</span><span class="p">,</span> <span class="ss">tag: </span><span class="s2">"v0.1.0-alpha.1"</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>A commit works in place of a tag, with <code class="language-plaintext highlighter-rouge">ref:</code> instead of <code class="language-plaintext highlighter-rouge">tag:</code> in the
+<code class="language-plaintext highlighter-rouge">Gemfile</code>.</p>
+
 <h2 id="update-the-theme" aria-label="Update the theme">Update the theme<a href="#update-the-theme" class="chulapa-heading-anchor" title="Permalink to Update the theme"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Update the theme</span></a></h2>
 
 <ul>
-  <li><strong>Remote theme:</strong> <code class="language-plaintext highlighter-rouge">dieghernan/chulapa2</code> follows the <code class="language-plaintext highlighter-rouge">main</code> branch, so each
-build takes the latest version. To stay on one version, append <code class="language-plaintext highlighter-rouge">@</code> and a
-commit, such as <code class="language-plaintext highlighter-rouge">dieghernan/chulapa2@8c4213b</code>, and change it when you
-want to update.</li>
-  <li><strong>Gem:</strong> run <code class="language-plaintext highlighter-rouge">bundle update chulapa2</code> and commit the new <code class="language-plaintext highlighter-rouge">Gemfile.lock</code>.</li>
+  <li><strong>Remote theme:</strong> without a pinned version, each build takes the latest
+<code class="language-plaintext highlighter-rouge">main</code>. With one, change the tag.</li>
+  <li><strong>Gem:</strong> without a tag, run <code class="language-plaintext highlighter-rouge">bundle update chulapa2</code>. With one, change it
+and run <code class="language-plaintext highlighter-rouge">bundle install</code>. Commit the new <code class="language-plaintext highlighter-rouge">Gemfile.lock</code>.</li>
 </ul>
 
 <p>To see which release built a page, open its HTML source and find the
@@ -504,7 +529,7 @@ It names the release, not the commit.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#choose-a-method" class="nav-link">Choose a method</a></li><li class="nav-item d-block"><a href="#install-as-a-remote-theme" class="nav-link">Install as a remote theme</a></li><li class="nav-item d-block"><a href="#install-as-a-gem" class="nav-link">Install as a gem</a></li><li class="nav-item d-block"><a href="#preview-the-site" class="nav-link">Preview the site</a></li><li class="nav-item d-block"><a href="#publish" class="nav-link">Publish</a></li><li class="nav-item d-block"><a href="#update-the-theme" class="nav-link">Update the theme</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#choose-a-method" class="nav-link">Choose a method</a></li><li class="nav-item d-block"><a href="#install-as-a-remote-theme" class="nav-link">Install as a remote theme</a></li><li class="nav-item d-block"><a href="#install-as-a-gem" class="nav-link">Install as a gem</a></li><li class="nav-item d-block"><a href="#preview-the-site" class="nav-link">Preview the site</a></li><li class="nav-item d-block"><a href="#publish" class="nav-link">Publish</a></li><li class="nav-item d-block"><a href="#pin-a-version" class="nav-link">Pin a version</a></li><li class="nav-item d-block"><a href="#update-the-theme" class="nav-link">Update the theme</a></li></ul>
                 </nav>
               </div>
             </dialog>
