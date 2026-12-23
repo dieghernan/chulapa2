@@ -67,9 +67,6 @@
     {%- endcomment %}
     <link rel="preload" href="{{ '/assets/fonts/chulapa/Chulapa-Bold.woff2' | absolute_url }}" as="font" type="font/woff2"
           crossorigin>
-    {%- if show_color_mode_selector %}
-    <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>
-    {%- endif %}
     {%- if custom_head_before_css != '' %}
     {{ custom_head_before_css }}
     {%- endif %}
@@ -90,6 +87,15 @@
     <link rel="stylesheet" id="maincss" href="{{ '/assets/css/main.css' | absolute_url }}">
     {%- if custom_stylesheet %}
     <link rel="stylesheet" href="{{ '/assets/css/custom.css' | absolute_url }}">
+    {%- endif %}
+    {%- if show_color_mode_selector %}
+    {%- comment -%}
+      Keep this script after the stylesheets and without defer. The browser
+      then waits for them before it reads the body, so images and scripts do
+      not compete with the CSS that the first paint needs. It still sets the
+      color mode before that paint.
+    {%- endcomment %}
+    <script src="{{ '/assets/js/color-mode.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if page.mathjax == true %}
     <script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"

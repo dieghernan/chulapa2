@@ -44,6 +44,9 @@ your content. This page explains the choices built into
   MathJax and Mermaid load only on the pages that use them, and search
   waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
   describes the approach.
+- **Styles before everything else.** On sites with the color mode selector,
+  the browser finishes the stylesheets before it reads the page, so images
+  and scripts do not delay the text.
 - **Images arrive with the text.** Images in the content load with the
   page, and so do the first six covers of a listing, the first six images
   of a masonry gallery and the first of a carousel. The other gallery

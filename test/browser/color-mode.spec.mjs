@@ -222,3 +222,24 @@ test.describe("without JavaScript", () => {
     await expect(body).toHaveCSS("background-color", primaryBackground);
   });
 });
+
+test("loads the styles and sets the stored mode before the body starts", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("chulapa2-color-mode", "dark");
+    new MutationObserver((_, observer) => {
+      if (!document.body) return;
+      observer.disconnect();
+      window.atBodyStart = {
+        mode: document.documentElement.dataset.bsTheme,
+        pending: [...document.querySelectorAll('head link[rel="stylesheet"]')].filter((link) => !link.sheet).length
+      };
+    }).observe(document, { childList: true, subtree: true });
+  });
+  // A slow stylesheet must hold the body back.
+  await page.route("**/assets/css/main.css", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await route.continue();
+  });
+  await page.goto("test/themed/");
+  expect(await page.evaluate(() => window.atBodyStart)).toEqual({ mode: "dark", pending: 0 });
+});
