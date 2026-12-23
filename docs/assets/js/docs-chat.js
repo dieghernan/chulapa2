@@ -105,7 +105,7 @@ function addSources(element, { sources }) {
 function addMessage({ role, content }) {
   const element = document.createElement("div");
   if (role === "user") {
-    element.className = "align-self-end bg-2 rounded-3 px-3 py-2";
+    element.className = "align-self-end theme-accent theme-subtle rounded-3 px-3 py-2";
     element.textContent = content;
   }
   log.append(element);

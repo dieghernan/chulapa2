@@ -17,21 +17,21 @@
         .chulapa-footer { padding-block-end: 5rem; }
       }
     </style>
-    <button class="btn-solid theme-primary rounded-pill chulapa-chat-open print:d-none" type="button" hidden
+    <button class="btn-solid theme-accent rounded-pill chulapa-chat-open print:d-none" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
       <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
     </button>
     <dialog class="drawer drawer-end" id="chulapa-chat" tabindex="-1" aria-labelledby="chulapa-chat-title"
             data-endpoint="{{ site.docs_chat.endpoint | escape }}">
-      <div class="drawer-header">
+      <div class="drawer-header theme-accent theme-subtle">
         <h2 class="drawer-title fs-lg" id="chulapa-chat-title">Ask the docs</h2>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div class="drawer-body d-flex flex-column gap-3">
         <div class="d-flex flex-column align-items-start gap-2" data-chat="examples">
-          <button type="button" class="btn-outline theme-primary btn-sm">How do I create a site?</button>
-          <button type="button" class="btn-outline theme-primary btn-sm">How do I add a dark mode?</button>
-          <button type="button" class="btn-outline theme-primary btn-sm">How do I turn on comments?</button>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I create a site?</button>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I add a dark mode?</button>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I turn on comments?</button>
         </div>
         <div class="chulapa-chat-log d-flex flex-column gap-3" data-chat="log" role="log" aria-label="Conversation"></div>
         <p class="mb-0" data-chat="status" role="status"></p>
@@ -42,8 +42,8 @@
           <label class="form-label" for="chulapa-chat-question">Your question</label>
           <textarea class="form-control" id="chulapa-chat-question" rows="2" maxlength="1000" required></textarea>
           <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-            <button type="submit" class="btn-solid theme-primary">Ask</button>
-            <button type="button" class="btn-text theme-primary" data-chat="clear" hidden>Clear</button>
+            <button type="submit" class="btn-solid theme-accent">Ask</button>
+            <button type="button" class="btn-text theme-accent" data-chat="clear" hidden>Clear</button>
             <a class="ms-auto" href="{{ '/search' | absolute_url }}">Search the site</a>
           </div>
           <p class="fs-xs fg-3 mt-3 mb-0">AI can make mistakes. Cloudflare processes your questions: do not share private data.</p>
