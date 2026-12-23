@@ -19,7 +19,7 @@ node docs/_chatbot/sync.mjs --dry-run
 
 ## Set it up
 
-1. Create an AI Search instance named `chulapa2-docs` in the `default` namespace, with built-in storage and hybrid search.
+1. Create an AI Search instance named `chulapa2-docs` in the `default` namespace, with built-in storage and hybrid search. Use the `@cf/qwen/qwen3-embedding-0.6b` embedding model, chunks of 1,024 tokens with 15% overlap, and no cache or query rewriting.
 2. Create an API token with the AI Search Edit and Run permissions. Set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, and run `node docs/_chatbot/sync.mjs`.
 3. Deploy the Worker with `npx wrangler deploy` from this folder.
 4. Run `node docs/_chatbot/evaluate.mjs` with the Worker's address and review every answer.

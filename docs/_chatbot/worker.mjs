@@ -18,9 +18,9 @@ Answer in the language of the question, using only the passages below.
 
 const event = (name, data) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
 
-// docs/choose-a-skin.0123456789ab.md → the page's address
+// choose-a-skin.0123456789ab.md → the page's address
 export function pageUrl(key) {
-  const slug = /^docs\/([a-z0-9-]+)\.[0-9a-f]{12}\.md$/.exec(key ?? "")?.[1];
+  const slug = /^([a-z0-9-]+)\.[0-9a-f]{12}\.md$/.exec(key ?? "")?.[1];
   return slug && `${SITE}docs/${slug}`;
 }
 

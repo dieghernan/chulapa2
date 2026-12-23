@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { SITE, splitDocs } from "./corpus.mjs";
 
 const INSTANCE = "chulapa2-docs";
-const MANAGED = /^docs\/[a-z0-9-]+\.[0-9a-f]{12}\.md$/;
+const MANAGED = /^[a-z0-9-]+\.[0-9a-f]{12}\.md$/;
 // Fewer pages than this means a broken build, not a smaller documentation.
 const MINIMUM_PAGES = 15;
 
