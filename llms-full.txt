@@ -524,9 +524,12 @@ you want in both modes: each section is independent.
 
 ## How visitors switch
 
-- A first visit shows the main skin. A dark main skin starts dark.
+- A first visit shows the main skin. A dark main skin starts dark. Set
+  `initial-mode: system` within `chulapa-skin` to start in the visitor's
+  device mode instead.
 - **System** follows the device setting and changes with it.
-- The browser remembers the choice across pages.
+- The browser remembers the choice across pages and applies it to the
+  site's other open tabs.
 - Without JavaScript, the site shows the main skin and hides the selector.
 
 Without `use-dual-mode` or `chulapa-skin-dark`, the site has one appearance
@@ -2403,8 +2406,8 @@ into a "More" menu. The current page's item stays in the bar.
 
 | Key | Effect |
 | --- | --- |
-| `chulapa-skin` | Main appearance: `skin`, `autothemer`, `highlight`, `vars` and `use-dual-mode`. |
-| `chulapa-skin-dark` | Alternate appearance, with the same keys except `use-dual-mode`. |
+| `chulapa-skin` | Main appearance: `skin`, `autothemer`, `highlight`, `vars`, `use-dual-mode` and `initial-mode`. |
+| `chulapa-skin-dark` | Alternate appearance, with the same keys except `use-dual-mode` and `initial-mode`. |
 | `google_fonts` | List of Google Fonts stylesheets, each with a `url` starting with `https://fonts.googleapis.com/`. |
 
 [Theming and skins](theming#skin-settings) describes each key and the
@@ -2881,6 +2884,7 @@ Set these under `chulapa-skin`, for the main appearance, and
 | `vars` | [Tokens](#configure-tokens) that override the skin and the generated palette. |
 | `highlight` | A [code highlighting palette](#syntax-highlighting-palettes). |
 | `use-dual-mode` | Only under `chulapa-skin`. `true` adds an alternate appearance and the color mode selector. |
+| `initial-mode` | Only under `chulapa-skin`. `system` starts first visits in the device's mode. By default they start with the main appearance. |
 
 The selector appears with `use-dual-mode: true` or a `chulapa-skin-dark`
 section, which takes precedence. Without either, the site has one

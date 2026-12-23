@@ -334,9 +334,12 @@ you want in both modes: each section is independent.</p>
 <h2 id="how-visitors-switch" aria-label="How visitors switch">How visitors switch<a href="#how-visitors-switch" class="chulapa-heading-anchor" title="Permalink to How visitors switch"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to How visitors switch</span></a></h2>
 
 <ul>
-  <li>A first visit shows the main skin. A dark main skin starts dark.</li>
+  <li>A first visit shows the main skin. A dark main skin starts dark. Set
+<code class="language-plaintext highlighter-rouge">initial-mode: system</code> within <code class="language-plaintext highlighter-rouge">chulapa-skin</code> to start in the visitor’s
+device mode instead.</li>
   <li><strong>System</strong> follows the device setting and changes with it.</li>
-  <li>The browser remembers the choice across pages.</li>
+  <li>The browser remembers the choice across pages and applies it to the
+site’s other open tabs.</li>
   <li>Without JavaScript, the site shows the main skin and hides the selector.</li>
 </ul>
 
