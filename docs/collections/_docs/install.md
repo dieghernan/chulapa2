@@ -190,13 +190,13 @@ tags and what each one changes.
 - **Remote theme:** append `@` and the tag in `_config.yml`:
 
   ```yaml
-  remote_theme: dieghernan/chulapa2@v0.1.0-alpha.1
+  remote_theme: dieghernan/chulapa2@v1.0.0-alpha.2
   ```
 
 - **Gem:** set the tag in your `Gemfile`, then run `bundle install`:
 
   ```ruby
-  gem "chulapa2", git: "https://github.com/dieghernan/chulapa2", tag: "v0.1.0-alpha.1"
+  gem "chulapa2", git: "https://github.com/dieghernan/chulapa2", tag: "v1.0.0-alpha.2"
   ```
 
 A commit works in place of a tag, with `ref:` instead of `tag:` in the

@@ -31,7 +31,7 @@ include_on_feed: true
 and personal sites. If you know <span class="chulapa">chulapa</span>, it will
 look familiar: the same typeface, the skins you know, nearly the same
 `_config.yml`. Under the surface, almost nothing is the same. The
-[first alpha](https://github.com/dieghernan/chulapa2/releases/tag/v0.1.0-alpha.1)
+[second alpha](https://github.com/dieghernan/chulapa2/releases/tag/v1.0.0-alpha.2)
 is out, and this post explains why I rebuilt the theme instead of upgrading
 it, what you get, and how I built it with AI coding agents.
 
