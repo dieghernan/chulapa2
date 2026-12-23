@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-22 -->
+    <!-- Page build 2026-12-23 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -213,7 +213,7 @@
     </header>
     <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/seo-and-feeds" hidden>https://dieghernan.github.io/chulapa2/docs/seo-and-feeds</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" alt="chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk." loading="lazy" hidden>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
@@ -522,7 +522,8 @@ apply to domains and subdomains, not to a path such as <code class="language-pla
 classes for IndieWeb readers. A <code class="language-plaintext highlighter-rouge">default</code> or <code class="language-plaintext highlighter-rouge">landingpage</code> page is an
 <code class="language-plaintext highlighter-rouge">h-entry</code>, with its title, address, content, dates, photo and author. The
 listing layouts are an <code class="language-plaintext highlighter-rouge">h-feed</code> of <code class="language-plaintext highlighter-rouge">h-entry</code> items, each with its own
-author. Author cards are <code class="language-plaintext highlighter-rouge">h-card</code>s.</p>
+author. Author cards are <code class="language-plaintext highlighter-rouge">h-card</code>s. The page’s photo carries its
+<code class="language-plaintext highlighter-rouge">social_image_alt</code>, so services that read Microformats can describe it.</p>
 
 <p>The home page links <code class="language-plaintext highlighter-rouge">author.url</code> and <code class="language-plaintext highlighter-rouge">author.links</code> with <code class="language-plaintext highlighter-rouge">rel="me"</code>. To
 receive Webmentions, add your endpoint’s <code class="language-plaintext highlighter-rouge">&lt;link&gt;</code> to

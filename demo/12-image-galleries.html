@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-22 -->
+    <!-- Page build 2026-12-23 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -210,7 +210,7 @@
     </header>
     <main class="h-entry" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries" hidden>https://dieghernan.github.io/chulapa2/demo/12-image-galleries</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" alt="chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk." loading="lazy" hidden>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
@@ -278,7 +278,8 @@ its alternative text as a caption.</p>
 <p>See the <a href="/chulapa2/docs/rich-content#image-galleries-and-carousels">gallery guide</a>
 and the <a href="/chulapa2/docs/includes#galleries">include parameters</a>.</p>
 
-<p>Add <code class="language-plaintext highlighter-rouge">gallery_alts</code> to the page’s front matter. For the external examples,
+<p>Add <code class="language-plaintext highlighter-rouge">gallery_alts</code> and <code class="language-plaintext highlighter-rouge">gallery_previews</code> to the page’s front matter. The
+previews are lighter copies to show in the page. For the external examples,
 assign <code class="language-plaintext highlighter-rouge">madrid</code> in the page body before the first include.</p>
 
 <details class="mt-3 mb-6">
@@ -294,6 +295,13 @@ assign <code class="language-plaintext highlighter-rouge">madrid</code> in the p
   <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/dunes.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">dunes"</span>
   <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/forest.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">green</span><span class="nv"> </span><span class="s">woodland"</span>
   <span class="s2">"</span><span class="s">/assets/img/kitchen-sink/harbor.webp"</span><span class="err">:</span> <span class="s2">"</span><span class="s">Illustrated</span><span class="nv"> </span><span class="s">harbor"</span>
+<span class="na">gallery_previews</span><span class="pi">:</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
+  <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="err">:</span> <span class="s2">"</span><span class="s">https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=800&amp;q=70"</span>
 </code></pre></div>  </div>
 
   <div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">assign</span><span class="w"> </span><span class="nv">madrid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80,https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"</span><span class="w"> </span><span class="cp">%}</span>
@@ -303,59 +311,59 @@ assign <code class="language-plaintext highlighter-rouge">madrid</code> in the p
 
 <h2 id="masonry" aria-label="Masonry">Masonry<a href="#masonry" class="chulapa-heading-anchor" title="Permalink to Masonry"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Masonry</span></a></h2>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">image_previews</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_previews</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Cars driving through a lit tunnel" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A modern skyscraper against a blue-green sky" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A building covered in graffiti" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Blurred city lights at night with green buildings" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A dark street at night with glowing streetlights" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="The corner of a skyscraper against the night sky" loading="lazy" data-chulapa-deferred="" />
   </a>
 </div>
 
 <h2 id="carousel" aria-label="Carousel">Carousel<a href="#carousel" class="chulapa-heading-anchor" title="Permalink to Carousel"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Carousel</span></a></h2>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Madrid at night"</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/carousel.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">image_previews</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_previews</span><span class="w"> </span><span class="na">label</span><span class="o">=</span><span class="s2">"Madrid at night"</span><span class="w"> </span><span class="na">interval</span><span class="o">=</span><span class="mi">4000</span><span class="w"> </span><span class="na">controls</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">indicators</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
 <div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-558" role="region" aria-roledescription="carousel" aria-label="Madrid at night" data-bs-autoplay="true" data-bs-interval="4000" data-photoswipe-gallery="carousel">
   <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Cars driving through a lit tunnel" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 2 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A modern skyscraper against a blue-green sky">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A modern skyscraper against a blue-green sky" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 3 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A building covered in graffiti" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 4 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Blurred city lights at night with green buildings" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 5 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A dark street at night with glowing streetlights" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 6 of 6">
       <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
-        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+        <img class="chulapa-carousel-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="The corner of a skyscraper against the night sky" loading="lazy" data-chulapa-deferred="" />
       </a>
     </div>
   </div>
@@ -394,13 +402,13 @@ this entry to its list.</p>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image: Illustrated dunes">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" aria-label="Open image: Illustrated green woodland">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" aria-label="Open image: Illustrated harbor">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" data-chulapa-deferred="" />
   </a>
 </div>
 
@@ -408,16 +416,16 @@ this entry to its list.</p>
 
 <p>Leave out <code class="language-plaintext highlighter-rouge">photoswipe</code> and the images stay on the page:</p>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">image_previews</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_previews</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5">
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A modern skyscraper against a blue-green sky" loading="lazy" />
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Blurred city lights at night with green buildings" loading="lazy" />
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A dark street at night with glowing streetlights" loading="lazy" />
-  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Cars driving through a lit tunnel" loading="lazy" data-chulapa-deferred="" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A modern skyscraper against a blue-green sky" loading="lazy" data-chulapa-deferred="" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A building covered in graffiti" loading="lazy" data-chulapa-deferred="" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Blurred city lights at night with green buildings" loading="lazy" data-chulapa-deferred="" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A dark street at night with glowing streetlights" loading="lazy" data-chulapa-deferred="" />
+  <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="The corner of a skyscraper against the night sky" loading="lazy" data-chulapa-deferred="" />
 </div>
 
 <h2 id="a-carousel-moved-by-hand" aria-label="A carousel moved by hand">A carousel moved by hand<a href="#a-carousel-moved-by-hand" class="chulapa-heading-anchor" title="Permalink to A carousel moved by hand"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to A carousel moved by hand</span></a></h2>
@@ -429,11 +437,11 @@ this entry to its list.</p>
 
 <div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel my-5" id="chulapa-carousel-107" role="region" aria-roledescription="carousel" aria-label="Landscape illustrations" data-bs-autoplay="false">
   <div class="carousel-inner"><div class="carousel-item active" role="group" aria-roledescription="slide" aria-label="Image 1 of 3">
-      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" />
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" loading="lazy" data-chulapa-deferred="" />
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 2 of 3">
-      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" />
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" loading="lazy" data-chulapa-deferred="" />
     </div><div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Image 3 of 3">
-      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" />
+      <img class="chulapa-carousel-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" loading="lazy" data-chulapa-deferred="" />
     </div>
   </div>
   <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
@@ -447,18 +455,18 @@ this entry to its list.</p>
 <p><code class="language-plaintext highlighter-rouge">random=true</code> shuffles the images each time the site is built, and
 <code class="language-plaintext highlighter-rouge">index_items</code> keeps the first ones:</p>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">random</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">index_items</span><span class="o">=</span><span class="mi">3</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">external</span><span class="o">=</span><span class="nv">madrid</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">image_previews</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_previews</span><span class="w"> </span><span class="na">random</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">index_items</span><span class="o">=</span><span class="mi">3</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Cars driving through a lit tunnel" loading="lazy" />
-  </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: The corner of a skyscraper against the night sky">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="The corner of a skyscraper against the night sky" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="The corner of a skyscraper against the night sky" loading="lazy" data-chulapa-deferred="" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Cars driving through a lit tunnel" loading="lazy" data-chulapa-deferred="" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A building covered in graffiti" loading="lazy" />
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="A building covered in graffiti" loading="lazy" data-chulapa-deferred="" />
   </a>
 </div>
 
@@ -545,6 +553,7 @@ this entry to its list.</p>
             data-viewer-previous="Previous"
             data-viewer-next="Next"
             data-viewer-error="The image cannot be loaded."></script>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/content-images.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/chulapa_search.js"></script>
     <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/clipboard/chulapa_clipboard.js" data-chulapa-clipboard
             data-label="Copy code to clipboard"

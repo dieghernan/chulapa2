@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-22 -->
+    <!-- Page build 2026-12-23 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -217,7 +217,7 @@
     </header>
     <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/comments-and-analytics" hidden>https://dieghernan.github.io/chulapa2/docs/comments-and-analytics</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" alt="chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk." loading="lazy" hidden>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
@@ -420,7 +420,9 @@ access and both color modes on your published site.</p>
 address. It counts only in production builds, so local previews do not
 add visits.</li>
   <li>Google Analytics needs a GA4 measurement ID, starting with <code class="language-plaintext highlighter-rouge">G-</code>. It also
-loads in local previews.</li>
+loads in local previews. Its script waits until one second after the page
+loads, to leave the connection to your images. Visits that end before
+then are not counted.</li>
 </ul>
 
 <h2 id="check-the-result" aria-label="Check the result">Check the result<a href="#check-the-result" class="chulapa-heading-anchor" title="Permalink to Check the result"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Check the result</span></a></h2>

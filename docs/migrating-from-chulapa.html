@@ -5,7 +5,7 @@
     <!-- MIT License -->
     <!-- Docs: https://dieghernan.github.io/chulapa2 -->
     <!-- Repo: https://github.com/dieghernan/chulapa2 -->
-    <!-- Page build 2026-12-22 -->
+    <!-- Page build 2026-12-23 -->
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -217,7 +217,7 @@
     </header>
     <main class="h-entry" data-bs-spy="scroll" data-bs-target="#sidetoc" id="chulapa-content" tabindex="-1">
       <a class="u-url" href="https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa" hidden>https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa</a>
-      <data class="u-photo u-featured" value="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" hidden></data>
+      <img class="u-photo u-featured" src="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" alt="chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk." loading="lazy" hidden>
       <span class="p-author h-card" hidden>
         <span class="p-name">dieghernan</span>
         <a class="u-url" href="https://dieghernan.github.io/">dieghernan</a>
@@ -492,9 +492,9 @@ with its own Kramdown class keeps only that class.</li>
 of the column, as in chulapa. Captions, including the <code class="language-plaintext highlighter-rouge">{: .caption}</code>
 class, are small secondary text aligned to the left, as in chulapa.
 Images in the <code class="language-plaintext highlighter-rouge">default</code> layout and the layouts based on it now load once
-the page is parsed, so the text shows earlier. An image with its own
-<code class="language-plaintext highlighter-rouge">loading</code> attribute keeps it, and one with <code class="language-plaintext highlighter-rouge">width</code> and <code class="language-plaintext highlighter-rouge">height</code> loads as
-the reader reaches it. Scripts that measure images should wait for
+the page is parsed, so the text shows earlier. Those with <code class="language-plaintext highlighter-rouge">width</code> and
+<code class="language-plaintext highlighter-rouge">height</code>, and the galleries, wait until the page has loaded. An image
+with its own <code class="language-plaintext highlighter-rouge">loading</code> attribute keeps it. Scripts that measure images should wait for
 each image, since some can finish after the page’s <code class="language-plaintext highlighter-rouge">load</code> event.</li>
   <li>An image alone in its paragraph, optionally linked, followed by a
 <code class="language-plaintext highlighter-rouge">{: .caption}</code> paragraph becomes <code class="language-plaintext highlighter-rouge">&lt;figure class="chulapa-figure"&gt;</code> with
@@ -916,6 +916,7 @@ put the embed in <code class="language-plaintext highlighter-rouge">_includes/cu
 <h2 id="analytics" aria-label="Analytics">Analytics<a href="#analytics" class="chulapa-heading-anchor" title="Permalink to Analytics"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Analytics</span></a></h2>
 
 <p>Keep <code class="language-plaintext highlighter-rouge">gtag_id</code> for Google Analytics 4 and <code class="language-plaintext highlighter-rouge">goatcounter</code> for GoatCounter.
+Google’s script now loads after the page, so shorter visits are not counted.
 <span class="chulapa">chulapa2</span> expects a GA4 web stream measurement ID beginning with <code class="language-plaintext highlighter-rouge">G-</code> in
 <code class="language-plaintext highlighter-rouge">gtag_id</code>. If <span class="chulapa">chulapa</span> used a Google tag ID beginning with <code class="language-plaintext highlighter-rouge">GT-</code>, copy the
 measurement ID from your GA4 web stream and use it in <code class="language-plaintext highlighter-rouge">gtag_id</code>. If you used
