@@ -25,6 +25,18 @@ node docs/_chatbot/sync.mjs --dry-run
 4. Run `node docs/_chatbot/evaluate.mjs` with the Worker's address and review every answer.
 5. Set `docs_chat.endpoint`.
 
+## Keep it current
+
+The [Documentation assistant workflow](../../.github/workflows/docs-chatbot.yml) runs on `main`:
+
+- After each publication of the site, it uploads the pages that changed. New pages in the documentation series enter on their own.
+- When `worker.mjs` or `wrangler.jsonc` changes, it deploys the Worker.
+- Run it by hand from the Actions tab to do both.
+
+It needs two repository secrets, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`, and skips its work without them. Create the token for this account only, with the AI Search Edit and Run permissions and those of Cloudflare's "Edit Cloudflare Workers" template.
+
+Run `evaluate.mjs` by hand after changing the instructions, the model or the search settings.
+
 ## Limits
 
 - AI Search includes 1,000 semantic queries a month for the whole account. Workers AI includes 10,000 neurons a day. When either ends, the panel points to the site search.
