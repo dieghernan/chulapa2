@@ -18,6 +18,7 @@ Use a photo of your own, or download
 [this photo of Madrid at dusk](https://www.pexels.com/es-es/foto/carretera-trafico-puesta-de-sol-panorama-urbano-27868340/)
 by Alejandro De Roa from Pexels. Pick a size about 1200 pixels wide: large
 originals make the page slow to load.
+[Optimize your images](optimize-images) has more advice for later.
 
 Rename the file to `madrid.jpg`. Use lowercase letters and no spaces:
 filenames on the published site are case-sensitive.

@@ -14,21 +14,28 @@
   {%- if header_type == 'hero' or header_type == 'splash' %}{% assign is_hero = true %}{% endif %}
   {%- include snippets/document-images.html document=page %}
   {%- assign header_image = include.imghero | default: resolved_header_image | strip %}
+  {%- comment -%} Below Bootstrap's sm breakpoint, load image_small when it is a copy of this same photo. {%- endcomment %}
+  {%- assign header_source = '' %}
+  {%- assign header_source_end = '' %}
+  {%- if resolved_image_small != empty and header_image == resolved_document_image %}
+    {%- capture header_source -%}<picture class="d-contents"><source media="(width < 576px)" srcset="{{ resolved_image_small | absolute_url | escape }}">{%- endcapture -%}
+    {%- assign header_source_end = '</picture>' %}
+  {%- endif %}
   {%- assign header_projects = include.projects | default: page.project_links %}
   {%- capture page_header_markup -%}
 <header class="chulapa-header {% if header_type == 'post' %}text-start{% else %}text-center{% endif %}{% if is_hero %} chulapa-hero{% if header_type == 'splash' %} chulapa-splash{% endif %} d-flex align-items-center position-relative z-0{% unless header_image == empty %} chulapa-hero-photo{% endunless %}{% endif %}">
   {%- unless header_image == empty %}
   {%- if header_type == 'image' %}
   <div class="lg:container">
-    <img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
-         alt="{{ resolved_header_image_alt | escape }}">
+    {{ header_source }}<img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
+         alt="{{ resolved_header_image_alt | escape }}">{{ header_source_end }}
   </div>
   {%- elsif is_hero %}
-  <img class="chulapa-hero-img" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
-       alt="{{ resolved_header_image_alt | escape }}">
+  {{ header_source }}<img class="chulapa-hero-img" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
+       alt="{{ resolved_header_image_alt | escape }}">{{ header_source_end }}
   {%- else %}
-  <img class="chulapa-header-banner" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
-       alt="{{ resolved_header_image_alt | escape }}">
+  {{ header_source }}<img class="chulapa-header-banner" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
+       alt="{{ resolved_header_image_alt | escape }}">{{ header_source_end }}
   {%- endif %}
   {%- endunless %}
   <div class="lg:container {% if is_hero %}py-7{% else %}pt-7{% endif %}">

@@ -3,7 +3,7 @@ title: Add your own CSS and HTML
 subtitle: Extend the theme with a stylesheet and HTML hooks instead of copying its files
 series:
   - id: how-to
-    order: 9
+    order: 10
 render_with_liquid: false
 ---
 
