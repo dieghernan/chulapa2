@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SITE, cleanPage, splitDocs } from "./corpus.mjs";
 import { createClient, planSync, sync } from "./sync.mjs";
-import worker, { answerStream, pageUrl, searchQuery, validMessages, startAnswer } from "./worker.mjs";
+import worker, { answerStream, mergePassages, pageUrl, searchQueries, validMessages, startAnswer } from "./worker.mjs";
 
 const page = (slug, body = "Text") => `\n---\n\n# ${slug}\n\nSubtitle\n\nSection: Reference\nURL: ${SITE}docs/${slug}\n\n${body}\n`;
 const library = count => splitDocs(`# Docs\n${Array.from({ length: count }, (_, index) => page(`page-${index}`)).join("")}`);
@@ -87,8 +87,13 @@ test("accepts alternating turns that end with a question", () => {
   }
 });
 
-test("searches a follow-up together with the question before it", () => {
-  assert.equal(searchQuery([user("giscus"), assistant("x"), user("on one page?")]), "giscus\non one page?");
+test("searches a follow-up alone and with the question before it", () => {
+  assert.deepEqual(searchQueries([user("giscus")]), ["giscus"]);
+  assert.deepEqual(searchQueries([user("giscus"), assistant("x"), user("on one page?")]), ["on one page?", "giscus\non one page?"]);
+  const [a, b, c] = ["a", "b", "c"].map(url => ({ url, text: "" }));
+  assert.deepEqual(mergePassages([[a, b], [a, c]]), [a, b, c]);
+  assert.deepEqual(mergePassages([[a, b], [c]], 2), [a, c]);
+  assert.deepEqual(mergePassages([[]]), []);
 });
 
 const streamOf = (...parts) => new Blob(parts).stream();

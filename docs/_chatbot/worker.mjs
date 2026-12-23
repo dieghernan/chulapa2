@@ -9,6 +9,7 @@ const MODELS = [
 const START_TIMEOUT = 10_000;
 const MAX_BODY = 32_768;
 const MAX_QUESTION = 1000;
+const MAX_PASSAGES = 8;
 const MAX_TURNS = 7; // The question and the three exchanges before it.
 
 const PROMPT = `You are the documentation assistant of chulapa2, a Jekyll theme built on Bootstrap 6.
@@ -38,10 +39,23 @@ export function validMessages(value) {
       && message.content.length <= (message.role === "user" ? MAX_QUESTION : 6000));
 }
 
-// A follow-up such as "And on one page?" finds nothing alone, so the search
-// also gets the question before it.
-export function searchQuery(messages) {
-  return messages.filter(message => message.role === "user").slice(-2).map(message => message.content.trim()).join("\n");
+// A follow-up such as "And on one page?" finds nothing alone, and a new topic
+// finds the wrong pages with the question before it. So both are searched.
+export function searchQueries(messages) {
+  const questions = messages.filter(message => message.role === "user").slice(-2).map(message => message.content.trim());
+  return [...new Set([questions.at(-1), questions.join("\n")])];
+}
+
+// Takes the best of each search in turn, without repeating a passage.
+export function mergePassages(lists, limit = MAX_PASSAGES) {
+  const merged = new Map();
+  for (let index = 0; index < Math.max(...lists.map(list => list.length)); index++) {
+    for (const list of lists) {
+      const passage = list[index];
+      if (passage) merged.set(`${passage.url}\n${passage.text}`, passage);
+    }
+  }
+  return [...merged.values()].slice(0, limit);
 }
 
 async function readBody(request) {
@@ -159,12 +173,13 @@ export default {
 
       step = "search";
       const searched = Date.now();
-      const { chunks = [] } = await env.DOCS.search({
-        query: searchQuery(messages),
+      const results = await Promise.all(searchQueries(messages).map(query => env.DOCS.search({
+        query,
         ai_search_options: { retrieval: { max_num_results: 6, keyword_match_mode: "or" } },
-      });
+      })));
       console.log(JSON.stringify({ event: "searched", ms: Date.now() - searched }));
-      const passages = chunks.map(chunk => ({ url: pageUrl(chunk.item?.key), text: chunk.text })).filter(passage => passage.url);
+      const passages = mergePassages(results.map(({ chunks = [] }) =>
+        chunks.map(chunk => ({ url: pageUrl(chunk.item?.key), text: chunk.text })).filter(passage => passage.url)));
       const context = passages.map(({ url, text }) => `PAGE: ${url}\n${text}`).join("\n\n=====\n\n");
 
       step = "answer";

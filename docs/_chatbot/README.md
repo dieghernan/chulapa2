@@ -39,7 +39,7 @@ Run `evaluate.mjs` by hand after changing the instructions, the model or the sea
 
 ## Limits
 
-- AI Search includes 1,000 semantic queries a month for the whole account. Workers AI includes 10,000 neurons a day. When either ends, the panel points to the site search.
+- AI Search includes 1,000 semantic queries a month for the whole account. A first question uses one and a follow-up two. Workers AI includes 10,000 neurons a day. When either ends, the panel points to the site search.
 - Gemma 4 answers. If it fails or takes more than ten seconds to start, Llama 3.3 does, which costs more neurons.
 - The Worker accepts about five questions a minute per address. That limit is what protects the quota: the origin check keeps other sites out, but a script can send any origin.
 - The panel loads Marked and DOMPurify from jsDelivr, at fixed versions, as the theme does with Bootstrap. DOMPurify cleans the answers, so review its releases when updating it.
