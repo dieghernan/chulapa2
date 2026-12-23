@@ -43,6 +43,9 @@ jobs:
         jekyll build --strict_front_matter 2>&1 | tee build.log
         if grep -iE 'warning|error' build.log; then exit 1; fi
         grep -q 'chulapa-navbar' _site/index.html
+        # The HTML names the gemspec's version: 0.1.0.alpha2 is v0.1.0-alpha.2.
+        version=$(ruby -e 'puts Gem::Specification.find_by_name("chulapa2").version.to_s.sub(/\.(alpha|beta|rc)(\d+)/, "-\\1.\\2")')
+        grep -qF "Jekyll Theme - v$version -->" _site/index.html
         test -s _site/assets/css/main.css
         test -s _site/assets/fonts/chulapa/Chulapa-Bold.woff2
 
