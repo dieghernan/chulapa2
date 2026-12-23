@@ -21,7 +21,8 @@ export default defineConfig({
   // about 10 seconds on Windows, even with a static server and no external
   // requests; two showed no stalls. Override with --workers.
   workers: 2,
-  use: { baseURL },
+  // The suite runs in Chromium. .github/workflows/browsers.yml sets the others.
+  use: { baseURL, browserName: process.env.CHULAPA2_TEST_BROWSER || "chromium" },
   webServer: {
     command: "npm run preview:test",
     // A folder of its own, so a running preview in _site_test keeps working.
