@@ -180,23 +180,28 @@ changes for them.
 
 ## 8. Versions, tags and releases
 
-The gem and the tag name the same version in two formats:
+Versions follow [Semantic Versioning](https://semver.org/). The first stable
+release is `v1.0.0`, after its alphas and betas. From then on, fixes raise
+the patch number, additions the minor one, and changes that oblige a site to
+adapt the major one.
+
+The gem and the tag name the same version in two formats, because RubyGems
+does not accept the hyphen:
 
 | Stage | Gem version | Tag and HTML comment |
 | --- | --- | --- |
-| Development | `0.1.0.alpha2.dev` | No tag; `v0.1.0-alpha.2.dev` in the HTML |
-| Prerelease | `0.1.0.alpha2` | `v0.1.0-alpha.2` |
-| Stable | `0.1.0` | `v0.1.0` |
+| Development | `1.0.0.alpha2.dev` | No tag; `v1.0.0-alpha.2.dev` in the HTML |
+| Prerelease | `1.0.0.alpha2` | `v1.0.0-alpha.2` |
+| Stable | `1.0.0` | `v1.0.0` |
 
 Set the version in `chulapa2.gemspec` and `_includes/head.html`; CI checks
 that they match. Between releases, `main` carries the next version with the
-`.dev` suffix. From the first stable release on, follow
-[Semantic Versioning](https://semver.org/).
+`.dev` suffix, which is never tagged or published.
 
 To publish a release, once the maintainer confirms it:
 
 1. In a pull request, remove the `.dev` suffix, rename `## Unreleased` to the
-   tag and date, such as `## v0.1.0-alpha.2 (2027-01-15)`, and leave an empty
+   tag and date, such as `## v1.0.0-alpha.2 (2027-01-15)`, and leave an empty
    `## Unreleased` above it. Update the tag in the installation guide and in
    the bug report form.
 2. Merge it when CI and the Firefox and WebKit workflow pass.
