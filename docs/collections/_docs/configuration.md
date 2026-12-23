@@ -131,8 +131,8 @@ into a "More" menu. The current page's item stays in the bar.
 
 | Key | Effect |
 | --- | --- |
-| `chulapa-skin` | Main appearance: `skin`, `autothemer`, `highlight`, `vars` and `use-dual-mode`. |
-| `chulapa-skin-dark` | Alternate appearance, with the same keys except `use-dual-mode`. |
+| `chulapa-skin` | Main appearance: `skin`, `autothemer`, `highlight`, `vars`, `use-dual-mode` and `initial-mode`. |
+| `chulapa-skin-dark` | Alternate appearance, with the same keys except `use-dual-mode` and `initial-mode`. |
 | `google_fonts` | List of Google Fonts stylesheets, each with a `url` starting with `https://fonts.googleapis.com/`. |
 
 [Theming and skins](theming#skin-settings) describes each key and the

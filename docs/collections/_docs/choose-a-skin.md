@@ -59,9 +59,12 @@ you want in both modes: each section is independent.
 
 ## How visitors switch
 
-- A first visit shows the main skin. A dark main skin starts dark.
+- A first visit shows the main skin. A dark main skin starts dark. Set
+  `initial-mode: system` within `chulapa-skin` to start in the visitor's
+  device mode instead.
 - **System** follows the device setting and changes with it.
-- The browser remembers the choice across pages.
+- The browser remembers the choice across pages and applies it to the
+  site's other open tabs.
 - Without JavaScript, the site shows the main skin and hides the selector.
 
 Without `use-dual-mode` or `chulapa-skin-dark`, the site has one appearance

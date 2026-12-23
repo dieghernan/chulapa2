@@ -25,6 +25,7 @@ Set these under `chulapa-skin`, for the main appearance, and
 | `vars` | [Tokens](#configure-tokens) that override the skin and the generated palette. |
 | `highlight` | A [code highlighting palette](#syntax-highlighting-palettes). |
 | `use-dual-mode` | Only under `chulapa-skin`. `true` adds an alternate appearance and the color mode selector. |
+| `initial-mode` | Only under `chulapa-skin`. `system` starts first visits in the device's mode. By default they start with the main appearance. |
 
 The selector appears with `use-dual-mode: true` or a `chulapa-skin-dark`
 section, which takes precedence. Without either, the site has one

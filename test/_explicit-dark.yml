@@ -3,6 +3,7 @@ chulapa-skin:
   highlight: plain
   autothemer: true
   use-dual-mode: true
+  initial-mode: system
   vars:
     primary: "#285d70"
 chulapa-skin-dark:
