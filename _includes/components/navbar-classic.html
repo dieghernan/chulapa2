@@ -35,7 +35,11 @@
       <span>{{ brand_title }}</span>
     </a>
     {%- if nav_items.size > 0 %}
-    <dialog class="drawer drawer-end" id="primary-menu" aria-labelledby="primary-menu-title"
+    {%- comment %}
+      The expanded navbar shows this dialog without opening it. Firefox and
+      Safari would then stop on the dialog itself with Tab, before its links.
+    {%- endcomment %}
+    <dialog class="drawer drawer-end" id="primary-menu" tabindex="-1" aria-labelledby="primary-menu-title"
             data-more-label="{{ ui.navbar.more | default: ui_en.navbar.more | escape }}">
       <div class="drawer-header">
         <h2 class="drawer-title" id="primary-menu-title"><span>{{ brand_title }}</span></h2>

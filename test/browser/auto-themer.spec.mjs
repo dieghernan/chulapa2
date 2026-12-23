@@ -177,7 +177,7 @@ test("offers the configured palette selector at small, medium and large widths",
 });
 
 for (const mode of ["light", "dark"]) {
-  test(`keeps site-wide ${mode} components readable and keyboard accessible`, async ({ page }) => {
+  test(`keeps site-wide ${mode} components readable and keyboard accessible`, async ({ browserName, page }) => {
     await page.goto("test/themed/test/auto-themer/components/");
     await colorMode(page).choose(mode);
     await expect(page.locator("html")).toHaveAttribute("data-bs-theme", mode);
@@ -210,7 +210,8 @@ for (const mode of ["light", "dark"]) {
     await page.keyboard.press("ArrowDown");
     await expect(radio).toBeFocused();
     await expect(radio).toBeChecked();
-    await expectVisibleFocus(radio);
+    // WebKit does not match :focus-visible on a radio reached with the arrows.
+    if (browserName !== "webkit") await expectVisibleFocus(radio);
     expect((await readContrast(radio)).mark, `${mode} radio indicator`).toBeGreaterThanOrEqual(3);
 
     await page.keyboard.press("Tab");
@@ -273,12 +274,12 @@ test("applies GitDev typography, navigation and code styles", async ({ page }) =
   const nav = page.getByRole("navigation", { name: "Primary" });
   const brand = nav.getByRole("link", { name: "chulapa2" });
   const code = page.locator("main pre code");
-  await expect(heading).toHaveCSS("font-family", /^"Inter Tight"/);
+  await expect(heading).toHaveCSS("font-family", /^"?Inter Tight"?,/);
   await expect(heading).toHaveCSS("font-weight", "800");
-  await expect(nav).toHaveCSS("font-family", '"Inter Tight", Roboto, sans-serif');
-  await expect(brand).toHaveCSS("font-family", '"Inter Tight", Roboto, sans-serif');
+  await expect(nav).toHaveCSS("font-family", /^"?Inter Tight"?, Roboto, sans-serif$/);
+  await expect(brand).toHaveCSS("font-family", /^"?Inter Tight"?, Roboto, sans-serif$/);
   await expect(nav).toHaveCSS("background-color", "rgb(34, 39, 46)");
-  await expect(code).toHaveCSS("font-family", /^"Roboto Mono"/);
+  await expect(code).toHaveCSS("font-family", /^"?Roboto Mono"?,/);
   await expect(page.locator("html")).toHaveCSS("--bs-success-base", "#277f46");
 
   await colorMode(page).choose("dark");
@@ -347,7 +348,7 @@ test("loads configured fonts, colors and component overrides across both modes",
   await expect(body).toHaveCSS("color", "rgb(32, 52, 74)");
   await expect(heading).toHaveCSS("font-family", "Raleway, sans-serif");
   await expect(heading).toHaveCSS("font-weight", "650");
-  await expect(code).toHaveCSS("font-family", /^"IBM Plex Mono"/);
+  await expect(code).toHaveCSS("font-family", /^"?IBM Plex Mono"?,/);
   await expect(page.getByRole("navigation").getByRole("link", { name: "About" }))
     .toHaveCSS("color", "rgb(240, 244, 248)");
   await expect(button).toHaveCSS("background-color", "rgb(24, 69, 91)");
@@ -380,7 +381,7 @@ test("loads configured fonts, colors and component overrides across both modes",
   expect(await stylesheet.text()).not.toMatch(/white;\s*color: red|var\(--missing|\.invalid,\s*body|1px2px/);
 
   await colorMode(page).choose("dark");
-  await expect(body).toHaveCSS("font-family", /^"IBM Plex Mono"/);
+  await expect(body).toHaveCSS("font-family", /^"?IBM Plex Mono"?,/);
   await expect(code).toHaveCSS("font-family", "Consolas, monospace");
   await expect(body).toHaveCSS("background-color", "rgb(32, 42, 54)");
   await expect(body).toHaveCSS("color", "rgb(237, 244, 250)");

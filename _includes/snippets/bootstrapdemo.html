@@ -33,7 +33,7 @@
                 aria-label="Toggle {{ variant }} navigation">
           <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
-        <dialog class="drawer drawer-end" id="bsd-navbar-{{ variant }}" aria-labelledby="bsd-navbar-{{ variant }}-title">
+        <dialog class="drawer drawer-end" id="bsd-navbar-{{ variant }}" tabindex="-1" aria-labelledby="bsd-navbar-{{ variant }}-title">
           <div class="drawer-header">
             <p class="drawer-title h5" id="bsd-navbar-{{ variant }}-title">{{ variant | capitalize }} menu</p>
             <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>

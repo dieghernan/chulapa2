@@ -213,7 +213,8 @@ test("shows a placeholder on lazy iframes until they load or fail", async ({ pag
   respond();
   for (const frame of await players.all()) {
     await frame.scrollIntoViewIfNeeded();
-    await expect(frame).not.toHaveClass(/placeholder|chulapa-embed-loading/);
+    // Firefox and WebKit report no failed load, so a timeout clears those.
+    await expect(frame).not.toHaveClass(/placeholder|chulapa-embed-loading/, { timeout: 15_000 });
   }
   expect((await player.boundingBox()).height).toBe(height);
 });
