@@ -47,7 +47,7 @@
   url: https://dieghernan.github.io/COVID19/
   repo: https://github.com/dieghernan/COVID19
   image: covid19.webp
-  skin: media
+  skin: simplex
   lang: es
   text: An archive of maps and charts from April 2020, with a gallery.
 - name: My journal
