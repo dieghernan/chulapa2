@@ -361,7 +361,7 @@ test("keeps structured collection lists in the order of the visible entries", as
 });
 
 test("emits a readable head and footer", async ({ request }) => {
-  // The html-style rule: one element per line, indented by nesting, no blank lines.
+  // The rule in AGENTS.md: one element per line, indented by nesting, no blank lines.
   for (const path of ["", "test/markdown/", "test/article/full/", "test/minimal-header/", "test/tokens/", "test/dual/test/headers/hero-photo/", "test/tokens/test/metadata/preferred/", "test/tokens/test/posts/san-miguel/", "test/series/tapas-first/", "test/indexcategory/"]) {
     const html = await (await request.get(path)).text();
     for (const [open, close, indent] of [["<head>", "</head>", 2], ["<footer", "</footer>", 4]]) {

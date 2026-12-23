@@ -1,0 +1,278 @@
+---
+published: false
+---
+
+# Skins
+
+How the bundled skins are built, how to review one, and the design decisions
+that a review must not undo. [AGENTS.md](../AGENTS.md#4-auto-themer-and-skins)
+says who can change each skin, and the [test guide](../test/README.md#skin-checks)
+explains the tests.
+
+The measured contrast exceptions are in the registers that the tests read:
+[`third-party-contrast.json`](../test/browser/third-party-contrast.json) for
+Bootswatch, Academia and Universal, and
+[`tophat-contrast.json`](../test/browser/tophat-contrast.json) for TopHat.
+This page only records the ones that the tests cannot see. The history of the
+migration from chulapa is in this file's Git log, under its former name,
+`skin-migration.md`.
+
+## Files
+
+| File in `_includes/skins/` | Contents |
+| --- | --- |
+| `catalog.html` | One line per skin: name, main mode, counterpart and web fonts. A skin that names itself has both palettes; one without a counterpart gets a generated one. |
+| `<skin>.css` | The skin's tokens and component rules. Its own fixes go here. |
+| `navbar.css`, `controls.css`, `roles.css` | Shared rules. A change here affects every skin that includes them. |
+| `adapt-scheme.css` | Generates the other mode of a skin that has only one. |
+| `subtle-callouts.css`, `filled-callouts.css` | Callouts that match tinted or filled alerts. |
+| `bootswatch-hues.css` | Rebuilds the color scales from each 500 step that Bootswatch changes. |
+| `tophat.css` | Shared base of the TopHat skins. |
+
+The skin catalog of the site is `docs/_data/skin_catalog.yml`. After changing
+a skin's look, [regenerate its images](../test/README.md#skin-catalog-images).
+
+## Review a skin
+
+1. Compare the computed styles with the skin's source, using the same markup,
+   color mode and state. Let CSS transitions settle before measuring.
+2. Go through the [component checks](#component-checks) at 390 and 1280 px, in
+   both color modes.
+3. Decide where each difference comes from. A stock reading of a third-party
+   skin is recorded, not fixed. A problem in chulapa2's compositions is fixed
+   in the skin's file.
+4. Run the skin's tests and update the registers, with the component, state
+   and measured ratio.
+
+### Component checks
+
+- **Navbar menus.** Open a submenu and the color mode menu. Check labels and
+  focus rings on the menu surface, including the selected item, hover and
+  keyboard focus.
+- **Drawer.** Its title repeats the site brand and takes the brand color. It
+  needs 4.5:1, as do its links, except the stock colors in the registers. The close button draws its focus ring in
+  the navbar's text color.
+- **Project links.** Check them on a regular page and on heroes with and
+  without a photo: label, boundary and focus ring at rest, on hover, on
+  keyboard focus and pressed.
+- **Callouts.** All five take the surface, border and corners of the skin's
+  alerts, and the font, weight, letter spacing and capitalization of its
+  article headings. Check the text, title, links and focus.
+- **Wordmark.** The `.chulapa` ligatures work in the navbar brand and in the
+  drawer title.
+
+A heading's custom letter spacing and capitalization go in
+`--chulapa-heading-letter-spacing` and `--chulapa-heading-text-transform`, so
+callout titles can follow them.
+
+## Shared behavior
+
+- **Navbar.** It uses the skin's own surface, and the footer and hero default
+  to it. Menus take the navbar's colors. The settings in `vars` override the
+  skin in both modes, and a configured background derives the colors that the
+  site leaves out.
+- **Footer.** Text and links are blended from its surface. Butterfly Dark,
+  Butterfly Dim, GitDev, Listen, Media and the Twitter skins set their own
+  colors, and Electro, Hollar, Lymcha, Preptor and Wandoo use stronger blends
+  to reach 4.5:1.
+- **Hero without a photo.** It computes its foreground from its surface.
+  Twitter, Mickie and Wandoo pin black text, because white reads 3.0:1 to
+  4.4:1 there.
+- **Generated modes.** Role foregrounds, links and navbar states keep their
+  OKLCH hue, with the chroma capped at 0.14. Only the lightness changes: at
+  most 0.42 on light surfaces and at least 0.78 on dark ones, or 0.34 and 0.86
+  on hover. Skins with a gray primary keep gray links.
+- **Series progress bar.** It uses the primary foreground on `--bs-bg-3`.
+  Skins with their stock palette blend in 30% of the primary base.
+- **Callout bands on landing pages.** They mix 55% of the role color with the
+  text, and 40% in Towards. Preptor, Lymcha and Electro stay at 1.72 to
+  2.54:1, which is accepted because the title names the type.
+- **Blockquotes.** They follow Bootstrap's quote style by design. Do not add
+  the surfaces or borders that chulapa's skins gave them.
+- **Filled cards.** In Bootstrap 6 alpha, `.card.theme-primary` colors the
+  border, header and footer but not the card's background. Skins that adjust
+  filled cards do it on explicit `.bg-*` cards.
+- **Unknown skin names.** They add no declarations, and `main.css` has a
+  comment that names them.
+
+## Bootswatch
+
+The 27 skins follow Bootswatch 6.0.0-alpha.2 at revision
+[`5f700abb`](https://github.com/thomaspark/bootswatch/commit/5f700abb4757c9d7e1d5f12bfcef0f58012b8fee),
+in both of its palettes. Each one restates the tokens and component rules
+that its compiled `bootstrap.css` changes from Bootstrap 6, including the
+stock contrast. [Issue #236](https://github.com/dieghernan/chulapa2/issues/236)
+records the source of each skin.
+
+### Keep the cascade
+
+- Put each rule in the layer where Bootswatch compiles it, such as
+  `@layer forms`, `components` or `custom`, with its own selector after
+  `:where(&)`, so it keeps its specificity.
+- A later Bootstrap rule of equal specificity wins in the compiled theme.
+  Leave the property out where that rule has the same selector, and otherwise
+  exclude its selector with `:where(:not(...))`. Lux's transparent button
+  background, for example, skips `.btn-solid`.
+- Leave out differences that come from Bootswatch compiling against another
+  Bootstrap revision and that no theme source sets.
+
+### Callouts
+
+| Alerts | Include | Skins |
+| --- | --- | --- |
+| Tinted | `subtle-callouts.css` | Cerulean, Journal, Minty, Pulse, Simplex, Spacelab, United, Yeti, Zephyr and, in light mode, Quartz |
+| Filled | `filled-callouts.css` | Brite, Cyborg, Darkly, Flatly, Litera, Lumen, Materia, Morph, Sandstone, Slate, Solar and Vapor |
+
+### Decisions by skin
+
+These apply to chulapa2's compositions. The Bootstrap components inside them
+keep Bootswatch's reading.
+
+| Skin | Decision |
+| --- | --- |
+| Brite | The breadcrumb uses dark text in light mode and white in dark mode. The transition of the hero's Project links stops with reduced motion. |
+| Cerulean | Links and titles of the compositions use the cyan one step darker, because the stock one is below 4.5:1 on white. Headings stay cyan and the navbar keeps its gradient in dark mode. |
+| Cosmo, Lux | Square corners, as in Bootswatch's compiled CSS, also in callouts. Lux and Pulse keep taller navbars. |
+| Cyborg, Slate, Solar | The focus ring of the tables of contents uses a color that reads on their surface, as in Materia, Minty and Yeti. |
+| Cyborg, Materia, Minty | Menus, drawer and Project links use black text on the primary. The expanded navbar keeps Bootswatch's light links. |
+| Materia | Transitions run only without a reduced motion preference. |
+| Morph | Navbar, footer and plain hero use the primary blue with dark text. The side table of contents, series and tag cloud use darker text on light surfaces. |
+| Quartz | See [below](#quartz). |
+| Sandstone | Content links keep its green in dark mode, and navigation keeps the blue primary. |
+| Sketchy | Compositions repeat its hand-drawn corners: code blocks the framed `pre`, panels and images the cards, callouts the alerts, table of contents links the pills, the avatar the radios. The full-screen search dialog has square corners. Card groups keep square joins. |
+| Slate, Solar | Text on raised and tinted surfaces uses the skin's lighter gray. |
+| Vapor | Focus rings of the compositions use the body text, as in Sketchy, and the footer has no blend. |
+| Yeti | Menus, drawer title, tags and Project links use black on the primary. The footer has no blend. |
+
+### Quartz
+
+- Its menus, alerts, cards, list groups, toasts and popovers keep the frosted
+  glass. chulapa2's raised boxes, callouts and table headers sit on
+  `purple-600`, with white text and focus rings. In dark mode the callouts do
+  not copy the alerts, which are transparent, so their text does not depend on
+  the gradient.
+- **Known limitation:** white text straight on the page reads 2.33:1 at the
+  cyan start of the gradient, 5.45:1 in its purple middle and 4.41:1 at its
+  pink end. Article text and compositions without a surface fall below 4.5:1
+  near the edges. It is Bootswatch's design, and the audit cannot see it,
+  because it composites background colors only
+  ([issue #247](https://github.com/dieghernan/chulapa2/issues/247)).
+
+## TopHat
+
+Compare the 12 skins with the [TopHat distribution][tophat] at commit
+`2274176` and its [demos][tophat-demos]: the Sass for the declared values and
+the Bootstrap 4.3.1 CSS for the result. Carry over what the Sass declares and
+use Bootstrap 6's defaults for the rest. Text may stay down to 4:1 to keep the
+original look; readings below 4.5:1 go in the register.
+
+- **Palette.** The eight colors of each skin match TopHat. Its Light and Dark
+  swatches map to Bootstrap 6's inverse role, which changes with the mode.
+- **Type.** Mickie keeps Bootstrap's root size instead of TopHat's responsive
+  scale. Minco uses Nunito with Crete Round headings, and Electro keeps its
+  display weight of 600.
+- **Buttons.** Bootstrap 6 derives the solid labels, all at 4.5:1 or more.
+  Hollar is the exception: it keeps TopHat's white on `#528165`, at 4.48:1.
+  Outline buttons use Bootstrap's role foregrounds, because TopHat's own fall
+  below 4:1 in 43 of 72 cases. Graymor keeps square buttons, fields and cards.
+- **Callouts.** All 12 include `subtle-callouts.css`.
+
+### Filled cards
+
+These keep white text, because the dark body text falls below 4:1. Mickie
+keeps the dark text, at 5.92:1.
+
+| Skin | Card | Dark text | White text |
+| --- | --- | ---: | ---: |
+| Electro | Primary | 2.17:1 | 7.11:1 |
+| Graymor | Primary | 1.37:1 | 11.29:1 |
+| Graymor | Secondary | 3.74:1 | 4.13:1 |
+| Lymcha | Primary | 2.56:1 | 6.02:1 |
+| Minco | Primary | 1.19:1 | 12.92:1 |
+| Monotone | Primary | 1.03:1 | 15.91:1 |
+| Monotone | Secondary | 2.69:1 | 5.74:1 |
+| Sunset | Primary | 1.45:1 | 10.63:1 |
+
+### Navbars
+
+Each demo uses Bootstrap 4's dark navbar. chulapa2 keeps its background and
+applies equivalent text colors, with 4:1 as the lower bound:
+
+| Skin | Background | Demo rest / hover | chulapa2 rest / hover |
+| --- | --- | ---: | ---: |
+| Deeply | `#111111` | 5.33 / 18.88 | 5.33 / 18.88 |
+| Electro | `#1633FF` | 2.74 / 4.52 | 7.11 / 4.56 |
+| Graymor | `#2F3C48` | 4.16 / 7.13 | 4.12 / 7.14 |
+| Hollar | `#528165` | 2.32 / 3.27 | 4.34 / 4.48 |
+| Lymcha | `#07689F` | 2.69 / 4.10 | 6.02 / 4.11 |
+| Mickie | `#F6648C` | 1.73 / 2.26 | 7.12 / 7.12 |
+| Minco | `#083358` | 4.39 / 7.86 | 4.38 / 7.92 |
+| Monotone | `#222222` | 5.05 / 9.41 | 5.05 / 9.51 |
+| Preptor | `#D80E70` | 2.07 / 3.23 | 4.98 / 4.98 |
+| Skeeblu | `#27A2FC` | 1.67 / 2.14 | 7.66 / 5.52 |
+| Sunset | `#2F414A` | 3.99 / 6.76 | 4.09 / 6.78 |
+| Wandoo | `#FF304F` | 1.78 / 2.55 | 5.79 / 5.79 |
+
+Graymor and Minco use the opaque equivalent of half-strength white, and
+Sunset uses 51%. Mickie, Skeeblu and Wandoo use dark text, since even white
+falls below 4:1. Electro and Lymcha follow the demo on hover and use stronger
+text at rest. Hollar's resting links and hero use TopHat's `#FDFBF7`.
+
+### Deeply
+
+Deeply follows the original TopHat theme by maintainer decision:
+
+- The `#111111` navbar with Bootstrap 4's dark navbar links, transparent
+  pagination, and the danger `#FF304F` and info `#0F81C7` colors.
+- Table stripes at 5% white, row hover at 7.5% and borders at 30%. Role rows
+  follow Bootstrap 6, because TopHat's read about 1.1:1.
+- Card headers and footers on `#6e6e6e` with white text, since its `#cccccc`
+  reads 3.18:1 there.
+- The `#0d0d0d` dialog, and tabs with a transparent active one. The active
+  tab's text is Bootstrap 6's.
+- Fields with a black background and a `#cccccc` disabled surface.
+- Raised solid buttons have no shadow: Bootstrap 6 reads it only on
+  `.btn-styled`, which also adds a gradient.
+
+## Skins adapted by the maintainer
+
+### Academia
+
+It adapts [Academic Pages](https://academicpages.github.io/), with both modes
+in one skin through `light-dark()`.
+
+- **Light:** `#494e52` text and navbar, and a `#f2f3f3` footer.
+- **Dark:** `#474747` background, white text, `#0ea1c5` primary and `#bdc1c4`
+  borders. Bootstrap's own dark border reads 1.05:1 there.
+- Content links keep the source's colors, with their exceptions in the
+  register. chulapa2's compositions use teal shades that pass.
+
+### Universal
+
+Its source is the [violet style][universal-violet] of
+[hugo-universal-theme][universal-hugo], under the MIT license.
+
+| Origin | Values |
+| --- | --- |
+| Hugo theme | Primary `#986dbd`, link hover `#724599`, Roboto, the white navbar with uppercase `#555555` links, the `#333` footer with `#ccc` text, and the white label on filled primary buttons. |
+| Maintainer | The other roles, `#212529` body text, uppercase headings, buttons, breadcrumbs and tables of contents, the centered header without a divider, the purple hero with black text, Roboto Mono, and the outline colors. |
+| chulapa2 | Link and active navbar link `#8962aa`, navbar hover `#404040` and light inline code `#627c0c`, because the originals read below 4:1. |
+
+## Maintainer skins
+
+- **Typefaces.** GitDev and Focal have heavier navigation, and Media uses its
+  heading font there. GitDev's footer uses the navbar's Inter Tight. The
+  Chulapa skin uses the Chulapa typeface in headings, buttons, link buttons
+  and the footer, but not in the navbar.
+- **Icons.** Academia and Media color the icons of text-colored links with the
+  primary foreground, and GitDev with the link color.
+- **Tertiary text.** Butterfly Dim and Twitter Dim define their own
+  `--bs-fg-3`, because Bootstrap's gray falls below 4.5:1 on their surfaces.
+- **GitDev Dark.** The series bar uses its lavender info color.
+- **Media.** The drawer's hover background reads 1.12:1, but its text stays
+  readable.
+
+[tophat]: https://github.com/ThemesGuide/top-hat/tree/2274176073d2e4783c78df080c6c3396e2abc2b4
+[tophat-demos]: https://themesguide.github.io/top-hat/dist/
+[universal-hugo]: https://github.com/devcows/hugo-universal-theme
+[universal-violet]: https://github.com/devcows/hugo-universal-theme/blob/d3000904ec2dfe7cae2a2d09320444cfccd3f5fc/static/css/style.violet.css

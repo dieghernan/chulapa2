@@ -50,6 +50,7 @@ itself do not apply here.
 | `docs/` | The public site and its documentation |
 | `test/` | Fixtures and browser tests, never published or shipped |
 | `development/` | Notes for maintainers |
+| `.agents/skills/` | Skills for agents. `.claude/skills/` only points to them |
 
 ### Code conventions
 
@@ -57,13 +58,19 @@ itself do not apply here.
   The exception is `_includes/vendor/anchor_headings.html`, which carries a
   marked fix from [issue #30](https://github.com/dieghernan/chulapa2/issues/30).
   Reapply it when updating the include.
+- Name a project class `.chulapa-<name>`, and add one only when Bootstrap's
+  classes and tokens cannot do the job.
+- Do not use Bootstrap's `.prose` in the article column. It is a flex column
+  and splits inline content into rows.
 - Use the `absolute_url` filter for the stylesheets and scripts that layouts
   emit.
 - Format the generated HTML in the templates that emit it: two spaces per
   level and deliberate line breaks. Preserve the whitespace inside
   `{{ content }}`, user hooks and preformatted blocks.
 - In the generated `<head>`, put each element on its own line, indented and
-  without blank lines. Inspect the raw HTML after any change to it.
+  without blank lines. After any change to it, inspect the raw HTML and
+  compare the titles, canonical URLs, metadata and JSON-LD with the previous
+  build.
 
 ### The name
 
@@ -127,8 +134,9 @@ To check a skin:
   third-party skin, record the reading of its Bootstrap components instead
   of adjusting them.
 
-The [component checks](development/skin-migration.md#component-checks) list
-what to review in each skin.
+The `chulapa-skins` skill has the steps, and
+[development/skins.md](development/skins.md) the component checks and the
+decisions of each skin.
 
 ## 5. Testing
 

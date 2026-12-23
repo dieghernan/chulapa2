@@ -352,8 +352,8 @@ corner radii, with these changes:
   toolbar in the browsers that use it, add a
   [custom tag](custom-css-and-html#add-html-to-every-page).
 
-The [skin migration guide](https://github.com/dieghernan/chulapa2/blob/main/development/skin-migration.md)
-records each skin's details.
+The [skin notes for maintainers](https://github.com/dieghernan/chulapa2/blob/main/development/skins.md)
+record the decisions behind each skin.
 
 ## Web fonts
 
