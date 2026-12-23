@@ -158,9 +158,9 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   of the column, as in chulapa. Captions, including the `{: .caption}`
   class, are small secondary text aligned to the left, as in chulapa.
   Images in the `default` layout and the layouts based on it now load once
-  the page is parsed, so the text shows earlier. An image with its own
-  `loading` attribute keeps it, and one with `width` and `height` loads as
-  the reader reaches it. Scripts that measure images should wait for
+  the page is parsed, so the text shows earlier. Those with `width` and
+  `height`, and the galleries, wait until the page has loaded. An image
+  with its own `loading` attribute keeps it. Scripts that measure images should wait for
   each image, since some can finish after the page's `load` event.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
@@ -526,6 +526,7 @@ put the embed in `_includes/custom/comments.html` and set
 ## Analytics
 
 Keep `gtag_id` for Google Analytics 4 and `goatcounter` for GoatCounter.
+Google's script now loads after the page, so shorter visits are not counted.
 <span class="chulapa">chulapa2</span> expects a GA4 web stream measurement ID beginning with `G-` in
 `gtag_id`. If <span class="chulapa">chulapa</span> used a Google tag ID beginning with `GT-`, copy the
 measurement ID from your GA4 web stream and use it in `gtag_id`. If you used

@@ -39,7 +39,10 @@ test("builds masonry galleries from external URLs and internal images", async ({
   const [external, internal] = await page.locator(".chulapa-masonry").all();
   await expect(external.locator("img")).toHaveCount(6);
   await expect(external.locator("img").first()).toHaveAttribute("src", /^https:\/\/images\.unsplash\.com\/photo-1458909760068/);
-  await expect(external.locator("img").first()).toHaveAttribute("loading", "lazy");
+  // The images start lazy and download once the page has loaded.
+  const source = await (await page.request.get("test/snippets/gallery/")).text();
+  expect(source).toMatch(/class="chulapa-masonry-img"[^>]*loading="lazy"\s+data-chulapa-deferred/);
+  await expect(external.locator("img").first()).toHaveAttribute("loading", "eager");
   await expect(external.locator("img").first()).toHaveAttribute("alt", "");
   await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveCSS("column-count", "3");
@@ -394,7 +397,7 @@ test("shows lighter previews and zooms to the original's size", async ({ page })
   await expect(carousel.locator("img").last()).toHaveAttribute("src", /bas-van-der-linden/);
 });
 
-test("requests only the carousel images near the active one", async ({ page }) => {
+test("requests the distant carousel images only after the page loads", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const requested = new Set();
   await page.route(/\/chulapa2\/slides\//, async (route) => {
@@ -405,16 +408,27 @@ test("requests only the carousel images near the active one", async ({ page }) =
   // Turn one carousel into a long one, before the page reads it.
   await page.route("**/test/snippets/gallery/", async (route) => {
     const response = await route.fetch();
-    const slides = Array.from({ length: 30 }, (_, index) => `<div class="carousel-item${index ? "" : " active"}"><img class="chulapa-carousel-img" src="/chulapa2/slides/${index}.jpg" alt="" loading="lazy"></div>`).join("");
+    const slides = Array.from({ length: 30 }, (_, index) => `<div class="carousel-item${index ? "" : " active"}"><img class="chulapa-carousel-img" src="/chulapa2/slides/${index}.jpg" alt="" loading="lazy" data-chulapa-deferred></div>`).join("");
     const body = (await response.text()).replace(/<main[^>]*>/, (main) => `${main}<div class="carousel carousel-auto carousel-center contains-inline chulapa-carousel" id="long" data-bs-autoplay="false"><div class="carousel-inner">${slides}</div><button type="button" data-bs-target="#long" data-bs-slide-to="29">Last slide</button></div>`);
     await route.fulfill({ response, body });
   });
-  await page.goto("test/snippets/gallery/");
+  // Hold the load event with an image of the page's own.
+  let finish;
+  const pending = new Promise((resolve) => { finish = resolve; });
+  await page.route("**/slow.png", async (route) => { await pending; await route.abort(); });
+  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => {
+    const image = new Image();
+    image.src = "slow.png";
+    document.body.append(image);
+  }));
+  await page.goto("test/snippets/gallery/", { waitUntil: "domcontentloaded" });
   await expect.poll(() => requested.size).toBeGreaterThan(1);
-  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1000);
   expect(requested.size).toBeLessThan(20);
+  finish();
+  await expect.poll(() => requested.size).toBe(30);
 
-  // A distant image that loads on arrival still ends up centered.
+  // The images that arrive later do not move the one shown.
   await page.getByRole("button", { name: "Last slide" }).click();
   const offset = () => page.locator("#long").evaluate((carousel) => {
     const row = carousel.querySelector(".carousel-inner").getBoundingClientRect();

@@ -1,9 +1,10 @@
 {%- comment -%}
   Images in the content wait for the page to be laid out, so they do not
   compete with the stylesheets for the connection. The mark lets
-  content-images.js load them once the page is parsed: a lazy image without
-  dimensions would move the target of in-page links. Images with
-  their own loading attribute stay as written. The attributes go unquoted,
+  content-images.js request them without waiting for the reader to scroll:
+  after the page loads or, without dimensions, once it is parsed, because
+  they would move the target of in-page links. Images with their own
+  loading attribute stay as written. The attributes go unquoted,
   so markup inside a script's string or JSON stays valid.
 {%- endcomment -%}
 {%- assign di_parts = include.html | split: '<img ' -%}

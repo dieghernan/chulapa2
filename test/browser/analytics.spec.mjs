@@ -16,7 +16,22 @@ test("loads no trackers on an unconfigured site", async ({ page }) => {
 });
 
 test("initializes GA4 and leaves GoatCounter off in development", async ({ page }) => {
-  await page.goto("test/analytics-ga4/");
+  const source = await (await page.request.get("test/analytics-ga4/")).text();
+  expect(source).not.toMatch(/<script[^>]*googletagmanager/);
+
+  // The script waits for the page, and the queue keeps the visit until then.
+  let finish;
+  const pending = new Promise((resolve) => { finish = resolve; });
+  await page.route("**/slow.png", async (route) => { await pending; await route.abort(); });
+  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => {
+    const image = new Image();
+    image.src = "slow.png";
+    document.body.append(image);
+  }));
+  await page.goto("test/analytics-ga4/", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
+  await expect(page.locator(googleTag)).toHaveCount(0);
+  finish();
   await expect(page.locator(googleTag)).toHaveAttribute("src", "https://www.googletagmanager.com/gtag/js?id=G-FIXTURE123");
   expect(await page.evaluate(() => Array.from(window.dataLayer.at(-1)))).toEqual(["config", "G-FIXTURE123"]);
   await expect(page.locator(goatCounter)).toHaveCount(0);

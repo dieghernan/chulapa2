@@ -190,3 +190,30 @@ test("embeds Spotify with a direct link and light frame corners", async ({ page 
   await link.focus();
   expect((await wrapper.boundingBox()).width).toBeGreaterThan(10);
 });
+
+test("shows a placeholder on lazy iframes until they load or fail", async ({ page }) => {
+  let respond;
+  const pending = new Promise((resolve) => { respond = resolve; });
+  await page.route("https://open.spotify.com/**", async (route) => {
+    await pending;
+    await (route.request().url().includes("/track/")
+      ? route.fulfill({ contentType: "text/html", body: "<p>Player</p>" })
+      : route.abort());
+  });
+  await page.goto("test/snippets/media/", { waitUntil: "domcontentloaded" });
+  const players = page.locator("iframe.chulapa-spotify");
+  const placeholders = page.locator("iframe.chulapa-spotify.placeholder");
+  const count = await players.count();
+  expect(count).toBeGreaterThan(1);
+  await expect(placeholders).toHaveCount(count);
+  const player = players.first();
+  await expect(player).toHaveCSS("opacity", "1");
+  const height = (await player.boundingBox()).height;
+
+  respond();
+  for (const frame of await players.all()) {
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame).not.toHaveClass(/placeholder|chulapa-embed-loading/);
+  }
+  expect((await player.boundingBox()).height).toBe(height);
+});

@@ -144,7 +144,9 @@ gtag_id: G-XXXXXXXXXX
   address. It counts only in production builds, so local previews do not
   add visits.
 - Google Analytics needs a GA4 measurement ID, starting with `G-`. It also
-  loads in local previews.
+  loads in local previews. Its script waits until one second after the page
+  loads, to leave the connection to your images. Visits that end before
+  then are not counted.
 
 ## Check the result
 
