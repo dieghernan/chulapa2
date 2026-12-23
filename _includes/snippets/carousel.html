@@ -60,8 +60,9 @@
           class="chulapa-carousel-img"
           src="{{ image_preview | absolute_url | escape }}"
           alt="{{ image_alt | escape }}"
+          {%- unless forloop.first %}
           loading="lazy"
-          data-chulapa-deferred
+          {%- endunless %}
         >
       </a>
       {%- else %}
@@ -69,8 +70,9 @@
         class="chulapa-carousel-img"
         src="{{ image_preview | absolute_url | escape }}"
         alt="{{ include.image_alts[image] | escape }}"
+        {%- unless forloop.first %}
         loading="lazy"
-        data-chulapa-deferred
+        {%- endunless %}
       >
       {%- endif %}
     </div>

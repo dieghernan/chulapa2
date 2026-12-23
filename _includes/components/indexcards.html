@@ -25,7 +25,7 @@
     {%- include snippets/author-microformats.html author=post.author indent='    ' %}
     {%- if card_image != empty %}
     <div class="chulapa-indexcard-image" aria-hidden="true">
-      <img class="chulapa-indexcard-img u-photo" src="{{ card_image | absolute_url | escape }}" alt="" loading="lazy">
+      <img class="chulapa-indexcard-img u-photo" src="{{ card_image | absolute_url | escape }}" alt=""{% include snippets/cover-loading.html %}>
     </div>
     {%- endif %}
     <div class="chulapa-indexcard-content">

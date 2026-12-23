@@ -2,46 +2,15 @@ import { expect, test } from "@playwright/test";
 
 const path = "test/article/content-details/";
 
-test("requests content images without waiting for scroll, except authored loading", async ({ page, request }) => {
-  const source = await (await request.get(path)).text();
-  expect(source).toMatch(/<img loading=lazy data-chulapa-deferred src="[^"]*forest\.webp"/);
-  expect(source).toMatch(/<img src="[^"]*dunes\.webp" alt="Dunes" loading="lazy" ?\/?>/);
-
+test("loads content images with the page, except authored loading", async ({ page }) => {
   await page.goto(path);
-  const forest = page.getByRole("img", { name: "A forest" });
-  await expect(forest).toHaveJSProperty("loading", "eager");
-  await expect(forest).not.toHaveAttribute("data-chulapa-deferred");
-  await expect(page.getByRole("img", { name: "Dunes", exact: true })).toHaveJSProperty("loading", "lazy");
-  // An image with dimensions holds its space, so it waits for the page.
-  const sized = page.getByRole("img", { name: "Sized dunes" });
-  await expect(sized).not.toHaveAttribute("data-chulapa-deferred");
-  await expect(sized).toHaveJSProperty("loading", "eager");
+  for (const name of ["A forest", "Sized dunes"]) {
+    await expect(page.getByRole("img", { name })).not.toHaveAttribute("loading");
+  }
+  await expect(page.getByRole("img", { name: "Dunes", exact: true })).toHaveAttribute("loading", "lazy");
   // Markup inside a script's JSON stays parseable.
   const popup = await page.locator("#widget-data").evaluate((script) => JSON.parse(script.textContent).popup);
   expect(popup).toContain("a.png");
-});
-
-test("keeps images with dimensions lazy until the page loads, or to save data", async ({ page }) => {
-  let finish;
-  const pending = new Promise((resolve) => { finish = resolve; });
-  await page.route("**/slow.png", async (route) => { await pending; await route.abort(); });
-  // Hold the load event: images that started lazy do not delay it.
-  await page.addInitScript(() => addEventListener("DOMContentLoaded", () => {
-    const image = new Image();
-    image.src = "slow.png";
-    document.body.append(image);
-  }));
-  await page.goto(path, { waitUntil: "domcontentloaded" });
-  const sized = page.getByRole("img", { name: "Sized dunes" });
-  await expect(sized).not.toHaveAttribute("data-chulapa-deferred");
-  await expect(sized).toHaveJSProperty("loading", "lazy");
-  finish();
-  await expect(sized).toHaveJSProperty("loading", "eager");
-
-  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
-  await page.goto(path);
-  await expect(sized).not.toHaveAttribute("data-chulapa-deferred");
-  await expect(sized).toHaveJSProperty("loading", "lazy");
 });
 
 test("loads the Bootstrap bundle after the theme's own scripts", async ({ page }) => {

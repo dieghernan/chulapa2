@@ -100,7 +100,7 @@
   <div class="ratio-16x9 position-relative overflow-hidden rounded-5 bg-2"
        data-chulapa-youtube="{{ video_url | escape }}" data-video-title="{{ video_name | escape }}"
        data-play-label="{{ video_play_label | escape }}">
-    <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_preview_image | escape_once }}" alt="" loading="lazy" decoding="async">
+    <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_preview_image | escape_once }}" alt="" decoding="async">
     <a class="chulapa-youtube-activation d-flex position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center border-0 bg-transparent"
        href="https://www.youtube.com/watch?v={{ video_youtube_id | escape }}" aria-label="{{ video_watch_label | escape }}">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="72" height="72">
