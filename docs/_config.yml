@@ -71,7 +71,7 @@ footer:
       url: https://dieghernan.github.io/
       icon: bi bi-journal-text
     - label: Contact
-      url: https://dieghernan.github.io/about#get-in-touch
+      url: /docs#get-help
       icon: bi bi-envelope
     - label: GitHub
       icon: bi bi-github
