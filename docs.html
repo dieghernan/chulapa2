@@ -398,12 +398,32 @@
 <a href="https://github.com/dieghernan/chulapa2/discussions/categories/q-a">Discussions</a>.</li>
   <li><strong>Bugs and ideas:</strong> <a href="https://github.com/dieghernan/chulapa2/issues/new/choose">open an
 issue</a>.</li>
-  <li><strong>Anything private:</strong> <a href="https://dieghernan.github.io/about#get-in-touch">send me a
-message</a>.</li>
+  <li><strong>Anything private:</strong> use the form below.</li>
 </ul>
 
 <p>The first two are public, need a GitHub account and help other readers with
 the same question.</p>
+
+<div class="my-7" style="--dfs-form-padding: 0; max-width: 40rem">
+  <div data-disfora-form-id="f744ace7-ede3-46a7-9598-cabeeba760ee"></div>
+  <noscript><p>JavaScript is needed to show the contact form. You can write to <a href="mailto:dev.dieghernan@gmail.com">dev.dieghernan@gmail.com</a> instead.</p></noscript>
+  <p class="small fg-secondary mt-3 mb-0">See the <a href="https://dieghernan.github.io/privacy#contact-form">privacy policy</a>.</p>
+</div>
+<script>
+  (() => {
+    const form = document.querySelector("[data-disfora-form-id]");
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const script = document.createElement("script");
+      script.src = "https://disfora.com/public/disfora.js";
+      script.async = true;
+      script.dataset.floatingButton = "false";
+      document.head.append(script);
+    }, { rootMargin: "400px" });
+    observer.observe(form.parentElement);
+  })();
+</script>
 
 <p class="photo-credit mt-5 fst-italic fs-xs fg-secondary">
   Header photo by
@@ -422,7 +442,7 @@ the same question.</p>
         <nav aria-label="Footer links">
           <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
             <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://dieghernan.github.io/about#get-in-touch" title="Contact" aria-label="Contact"><i class="bi bi-envelope fs-xl" aria-hidden="true"></i></a></li>
+            <li><a class="d-flex" href="https://dieghernan.github.io/chulapa2/docs#get-help" title="Contact" aria-label="Contact"><i class="bi bi-envelope fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://github.com/dieghernan/" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x fs-xl" aria-hidden="true"></i></a></li>
             <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="bi bi-mastodon fs-xl" aria-hidden="true"></i></a></li>
