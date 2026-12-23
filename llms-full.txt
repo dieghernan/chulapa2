@@ -296,7 +296,8 @@ another host that runs `bundle exec jekyll build`.
 | Remote theme | You publish with GitHub Actions and want the simplest setup. | GitHub, downloaded at each build. |
 | Theme gem | You want Bundler to lock the theme version with your other gems. | GitHub, through Bundler's `git` source. |
 
-chulapa2 is not on RubyGems yet. Both methods read
+RubyGems has only the first alpha of chulapa2, and later fixes
+may not reach it before the stable release. Until then, both methods read
 the repository on GitHub and follow its `main` branch unless you
 [pin a version](#pin-a-version).
 {: .callout-note}
@@ -2370,7 +2371,8 @@ classes, or use Bootstrap Icons.
 
 ## Not available yet
 
-- A RubyGems package of chulapa2.
+- A stable chulapa2 release on RubyGems. It has only a prerelease, so
+  [install the theme](install) from GitHub.
 
 Track progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 
