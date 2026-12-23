@@ -98,7 +98,9 @@ with a strict Content Security Policy adds `blob:` to `script-src`.
 Algolia queries an index that you build and publish yourself. For an index
 with one record per section, set `attributeForDistinct: url` and
 `distinct: true` under `algolia.settings` to show only the best section of
-each page. Algolia searches are left out of Algolia Analytics.
+each page. Result thumbnails need the page's image keys in the records,
+including [`image_small`](front-matter#header) if you use it. Algolia
+searches are left out of Algolia Analytics.
 
 A page without a title, or with `include_on_search: false` or `robots:
 noindex`, stays out of the local index. To add a search box to a page, see

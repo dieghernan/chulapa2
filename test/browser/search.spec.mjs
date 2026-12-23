@@ -326,7 +326,7 @@ test("lists a page's lighter image as its thumbnail", async ({ request }) => {
 
 test("shows a page's lighter image in Algolia results", async ({ page }) => {
   const header_image = "/assets/img/kitchen-sink/harbor.webp";
-  const image_small = "/test/_fixtures/juan-gomez-small.webp";
+  const image_small = "/test/assets/img/juan-gomez-small.webp";
   await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", (route) => route.fulfill({
     json: {
       nbHits: 3,
