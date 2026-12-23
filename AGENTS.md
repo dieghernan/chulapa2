@@ -466,6 +466,16 @@ When requirements are ambiguous, prefer the solution that minimizes long-term ma
 
 Do not treat historical chulapa behavior as an unconditional requirement.
 
+### Changelog
+
+Record each change that users of the theme notice in `CHANGELOG.md`, in the
+same pull request or commit. Add it under `## Unreleased`, in `### Added`,
+`### Changed`, `### Removed` or `### Fixed`, and link its issue or pull
+request. Leave out tests, tooling and documentation-only work. A release
+renames the section to its tag and date, and the GitHub release notes come
+from it. Differences with chulapa stay in
+[issue #38](https://github.com/dieghernan/chulapa2/issues/38).
+
 ### GitHub issue and pull request triage
 
 Group related changes into a single pull request around a feature, milestone,

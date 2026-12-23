@@ -155,8 +155,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   underlined in the primary color instead of a primary header. A table
   with its own Kramdown class keeps only that class.
 - Content images without a class are centered, rounded blocks at up to 95%
-  of the column, as in chulapa. Captions, including the `{: .caption}`
-  class, are small secondary text aligned to the left, as in chulapa.
+  of the column, as in <span class="chulapa">chulapa</span>. Captions, including the `{: .caption}`
+  class, are small secondary text aligned to the left, as in <span class="chulapa">chulapa</span>.
 - An image alone in its paragraph, optionally linked, followed by a
   `{: .caption}` paragraph becomes `<figure class="chulapa-figure">` with
   the image and `<figcaption class="caption">`. The caption then takes the
@@ -500,7 +500,7 @@ See the [video metadata reference](seo-and-feeds#videos).
 
 ## Comments
 
-Chulapa2 can optionally generate a Giscus stylesheet that matches the
+<span class="chulapa">chulapa2</span> can optionally generate a Giscus stylesheet that matches the
 site’s skin, fonts and active color mode. Keep the site-owned Giscus embed
 and its existing discussion mapping. To opt in, set its `data-theme` to
 the generated stylesheet URL, including the site’s base path. See
@@ -547,7 +547,7 @@ create a repository from it, then copy your posts, pages and images.
 environment. Set the Pages publishing source to GitHub Actions. Other hosts
 that run `bundle exec jekyll build`, such as Netlify, keep working. Set `url`
 to the public origin and `baseurl` to the site's path in `_config.yml`.
-See [Deploy to GitHub Pages](https://github.com/dieghernan/chulapa2/blob/main/README.md#deploy-to-github-pages).
+[Publish](install#publish) has a workflow to copy.
 
 ## Retired features
 
@@ -770,7 +770,7 @@ Set them through `vars` or the custom properties in the
 Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
 CSS outside a layer always wins over layered CSS, whatever its
 specificity. Global element rules in `custom.css`, such as
-`img { max-width: 95%; }`, were harmless in chulapa. In <span class="chulapa">chulapa2</span> they
+`img { max-width: 95%; }`, were harmless in <span class="chulapa">chulapa</span>. In <span class="chulapa">chulapa2</span> they
 override utilities such as `.w-100` and break the theme's thumbnails and
 banners. Delete rules that <span class="chulapa">chulapa2</span> already covers. Scope the rest to your
 content, or put them in Bootstrap's `custom` layer, which comes before the
@@ -843,7 +843,7 @@ and icons. Move a Kit identifier from the old `fa5_kit_code` key to
 `fa_kit_code` and select Font Awesome 6 or later in the Kit settings.
 
 Icon classes from your own icon set keep rendering as `<i>` elements, as in
-Chulapa. Keep the CSS that styles them in your site.
+<span class="chulapa">chulapa</span>. Keep the CSS that styles them in your site.
 
 Remove `fa_v4_support`. <span class="chulapa">chulapa2</span> omits the Font Awesome 4 compatibility
 stylesheet. Replace icon classes that relied on it with Font Awesome 6 or 7

@@ -34,8 +34,7 @@ The output is a static site. Any host that serves files can publish it.
 
 Every page loads Bootstrap's compiled CSS and JavaScript from jsDelivr, at a
 fixed release with an integrity check, and Bootstrap Icons the same way.
-Visitors' browsers can cache those files across sites, and updating
-Bootstrap means changing one version number.
+Updating Bootstrap means changing one version number.
 
 Not compiling Bootstrap means Sass variables cannot change it. Bootstrap 6
 does not need them: its colors, fonts, spacing and component settings are

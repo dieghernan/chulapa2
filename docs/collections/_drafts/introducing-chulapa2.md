@@ -155,7 +155,7 @@ write fast, but the direction is still a human job.
 <span class="chulapa">chulapa2</span> is a preview: it is built on Bootstrap 6
 alpha and not yet on RubyGems. To try it:
 
-- [Create a site]({{ '/docs/create-a-site' | relative_url }}) from your browser in about 15 minutes.
+- [Create a site]({{ '/docs/create-a-site' | relative_url }}) from your browser in about 10 minutes.
 - [Install it]({{ '/docs/install' | relative_url }}) on an existing Jekyll site.
 - [Migrate a <span class="chulapa">chulapa</span> site]({{ '/docs/migrating-from-chulapa' | relative_url }}), or let a coding agent
   do it with the [migration skill]({{ '/docs/ai-tools' | relative_url }}).

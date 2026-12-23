@@ -93,7 +93,7 @@ setting `url` or `baseurl`.
 
 If the run fails, open it and read the failed step:
 
-- **Setup Pages** fails when Pages does not use GitHub Actions. Repeat
+- **Run `actions/configure-pages`** fails when Pages does not use GitHub Actions. Repeat
   [step 2](#2-turn-on-github-pages), then select **Re-run all jobs**.
 - **Run `bundle exec jekyll build`** reports a YAML error when the
   indentation in `_config.yml` is off. Compare the file with the example,

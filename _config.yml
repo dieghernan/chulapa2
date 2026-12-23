@@ -15,6 +15,8 @@ remote_theme: dieghernan/chulapa2
 # A. Site settings
 # A.1. Identity
 title               :     # Plain text: browser tab, metadata and the navbar brand fallback.
+subtitle            :     # Short tagline for the browser tab of the home page and the feeds.
+title_separator     :     # default[·] Joins the page and site names in the browser tab.
 description         :     # Default metadata description for the home page.
 url                 :     # Public origin, e.g. https://username.github.io
 baseurl             :     # Path of the site, e.g. /repository, or "" for a root site.
@@ -83,6 +85,7 @@ search:
 comments:
   provider          :     # giscus, disqus, disfora or custom.
   disqus_shortname  :
+  # giscus_include: custom/giscus.html
   # disfora:
   #   verification_token:  # Public token for the domain's homepage meta tag.
   #   ratings: false

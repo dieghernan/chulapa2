@@ -85,7 +85,8 @@ A collection document needs `output: true` in its collection and an
 explicit `date`. Without one, it joins the feeds only with
 `last_modified_at`, which becomes its feed date. Each entry names its
 document's `author`, or the site author. The feed title is the site
-`title`, its description the site `description`, and its icon
+`title`, followed in Atom and RSS by the site `subtitle`. The description in
+RSS and JSON Feed is the site `description`, and the icon is
 `navbar.brand.img`. The feeds take the site language. An entry whose
 `lang` differs gives its own language in Atom and JSON Feed. RSS has no
 field for it.

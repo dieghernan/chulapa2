@@ -21,6 +21,7 @@ plugins:
 exclude:
   - "*.Rproj"
   - AGENTS.md
+  - CHANGELOG.md
   - CLAUDE.md
   - chulapa2.gemspec
   - development
