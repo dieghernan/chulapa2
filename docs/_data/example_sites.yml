@@ -33,7 +33,7 @@
   url: https://dieghernan.github.io/leaflet-providersESP/
   repo: https://github.com/dieghernan/leaflet-providersESP
   image: leaflet-providersesp.webp
-  skin: sandstone
+  skin: spacelab
   lang: es
   text: The documentation of a Leaflet plugin, with live maps.
 - name: Grandes incendios forestales
