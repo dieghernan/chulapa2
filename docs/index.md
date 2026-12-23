@@ -21,7 +21,7 @@ project_links:
     icon: bi bi-palette
 ---
 
-<span class="chulapa">chulapa2</span> is a prototype on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
+<span class="chulapa">chulapa2</span> is an alpha release built on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 {: .callout-warning}
 
 Pick one of 40+ skins or generate a palette from your own color, write in Markdown, and publish for free on GitHub Pages. <span class="chulapa">chulapa2</span> is a Jekyll theme built on Bootstrap 6, modern CSS and vanilla JavaScript.

@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in chulapa2 does not work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens
+      description: Describe the problem and what you expected instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: Link to the page or repository if they are public. Otherwise, paste the front matter, Markdown or configuration that causes it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: chulapa2 version
+      description: The release tag or commit in your configuration or `Gemfile.lock`, or `main` if you do not pin one.
+      placeholder: v0.1.0-alpha.1
+    validations:
+      required: true
+  - type: dropdown
+    id: migrated
+    attributes:
+      label: Did this site use chulapa before?
+      options:
+        - "No"
+        - "Yes, and it worked there"
+        - "Yes, and it failed there too"
+        - "Yes, but I have not compared them"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and skin
+      description: For visual problems. Add the color mode if it matters.
+      placeholder: Firefox on Android, Flatly, dark mode
+  - type: textarea
+    id: log
+    attributes:
+      label: Build output
+      description: For build failures. Paste the error from Jekyll or GitHub Actions, without tokens or other secrets.
+      render: text

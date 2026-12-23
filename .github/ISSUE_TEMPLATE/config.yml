@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://dieghernan.github.io/chulapa2/docs
+    about: Set up, customize and troubleshoot a chulapa2 site.
+  - name: Migration guide
+    url: https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa
+    about: Settings and markup that change when a chulapa site moves to chulapa2.
