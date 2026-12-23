@@ -118,7 +118,7 @@ image) and WebP (catalog card) in `docs/assets/img/skins/` after changing a
 skin or the sample:
 
 ```sh
-npm run skins:previews                    # every skin in docs/_skins
+npm run skins:previews                    # every skin in the catalog
 npm run skins:previews -- academia cyborg # only these skins
 ```
 

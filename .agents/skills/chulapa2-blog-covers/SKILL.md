@@ -1,5 +1,5 @@
 ---
-name: chulapa-blog-covers
+name: chulapa2-blog-covers
 description: Generate or revise editorial header and Open Graph images for chulapa2 release announcements and documentation blog posts.
 ---
 

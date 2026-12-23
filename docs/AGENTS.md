@@ -38,9 +38,7 @@ as `google_fonts`, `header_image`, `social_image` and the CSS tokens in
 Every page in `collections/_docs/` joins one series, which is its Diátaxis section:
 `tutorials`, `how-to`, `reference` or `explanation`, with a unique `order`.
 The `/docs` index and the series panels list the pages from that
-membership. Keep one source of truth for each fact and link to it instead
-of repeating it. Link to the Bootstrap 6 documentation instead of
-reproducing it.
+membership.
 
 Pages that show Liquid examples set `render_with_liquid: false`.
 
@@ -76,8 +74,8 @@ file needed a change.
 
 - Build the site with `npm run build` and check that every internal link
   and anchor resolves.
-- Before renaming or removing a heading, search the docs, README, skills
-  and agents for links to its anchor and update them. The
+- Before renaming or removing a heading, search the docs, README and skills
+  for links to its anchor and update them. The
   `chulapa-migration` skill reads the migration guide and the references.
 - Verify each documented behavior against the theme's source or a built
   site. Do not document hypothetical or unsupported options.
