@@ -70,6 +70,9 @@ footer:
     - label: Blog
       url: https://dieghernan.github.io/
       icon: bi bi-journal-text
+    - label: Contact
+      url: https://dieghernan.github.io/about#get-in-touch
+      icon: bi bi-envelope
     - label: GitHub
       icon: bi bi-github
       url: https://github.com/dieghernan/

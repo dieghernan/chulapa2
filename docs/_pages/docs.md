@@ -72,4 +72,16 @@ Our documentation follows [Diátaxis](https://diataxis.fr/). Explore the
 {%- endfor %}
 </div>
 
+## Get help
+
+- **Questions about your site:** ask in
+  [Discussions](https://github.com/dieghernan/chulapa2/discussions/categories/q-a).
+- **Bugs and ideas:** [open an
+  issue](https://github.com/dieghernan/chulapa2/issues/new/choose).
+- **Anything private:** [send me a
+  message](https://dieghernan.github.io/about#get-in-touch).
+
+The first two are public, need a GitHub account and help other readers with
+the same question.
+
 {% include photo-credit.html id="madrid-motorway" %}
