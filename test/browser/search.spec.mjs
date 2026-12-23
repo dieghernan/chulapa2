@@ -49,6 +49,8 @@ test("queries an existing Algolia index through the shared dialog and results pa
   await page.getByRole("link", { name: "Search the market" }).click();
   const dialog = page.getByRole("dialog", { name: "Search the market" });
   const input = dialog.getByRole("searchbox");
+  // One label with text: WAVE reports a second or an empty one.
+  expect(await input.evaluate((el) => [...el.labels].map((label) => label.textContent.trim()))).toEqual(["Search the market"]);
   await expect(dialog.getByRole("status")).toHaveText("Suggested results");
   await input.fill("t");
   await expect(dialog.getByRole("list", { name: "Search results" })).toBeHidden();

@@ -53,11 +53,11 @@
      data-engine="{{ search_minisearch_url }}" data-integrity="{{ search_minisearch_integrity }}"{% else %}
      data-engine="{{ search_fuse_url }}" data-integrity="{{ search_fuse_integrity }}"{% endif %}{% endif %}>
   <form role="search" action="{{ search_url | relative_url | escape }}" method="get">
-    <label class="visually-hidden" for="{{ search_id }}-input">{{ search_label | escape }}</label>
-    <label class="form-control form-adorn">
-      <div class="form-adorn-icon" aria-hidden="true">
+    <label class="form-control form-adorn" for="{{ search_id }}-input">
+      <span class="visually-hidden">{{ search_label | escape }}</span>
+      <span class="form-adorn-icon" aria-hidden="true">
         <i class="bi bi-search" aria-hidden="true"></i>
-      </div>
+      </span>
       <input class="form-ghost" type="search" name="q" id="{{ search_id }}-input" placeholder="{{ search_label | escape }}…"
            autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
     </label>
