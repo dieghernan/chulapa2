@@ -21,12 +21,14 @@ const save = () => {
   try { sessionStorage.setItem(STORE, JSON.stringify(turns)); } catch { /* The chat works without it. */ }
 };
 
-// The Markdown libraries load with the first answer.
+// The Markdown libraries and the titles of the pages load with the first answer.
+// Without the titles, the sources show the names in their addresses.
 let libraries;
 const loadLibraries = () => libraries ??= Promise.all([
   import("https://cdn.jsdelivr.net/npm/marked@18.1.0/+esm"),
   import("https://cdn.jsdelivr.net/npm/dompurify@3.5.0/+esm"),
-]).then(([{ marked }, { default: purify }]) => ({ marked, purify }), error => {
+  fetch(new URL("docs-titles.json", import.meta.url)).then(response => response.json()).catch(() => ({})),
+]).then(([{ marked }, { default: purify }, titles]) => ({ marked, purify, titles }), error => {
   libraries = undefined;
   throw error;
 });
@@ -98,7 +100,7 @@ function render(element, turn, { marked, purify }) {
   element.replaceChildren(content);
 }
 
-function addSources(element, { sources }) {
+function addSources(element, { sources }, { titles }) {
   if (!sources.length) return;
   const details = document.createElement("details");
   const summary = document.createElement("summary");
@@ -107,7 +109,7 @@ function addSources(element, { sources }) {
   for (const url of sources) {
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = url.split("/").pop().replaceAll("-", " ");
+    link.textContent = titles[url] ?? url.split("/").pop().replaceAll("-", " ");
     list.append(document.createElement("li"));
     list.lastChild.append(link);
   }
@@ -221,8 +223,10 @@ async function ask(question) {
   const timeout = setTimeout(() => current.abort(), 60_000);
   const shown = [addMessage({ role: "user", content: question })];
   const answer = { role: "assistant", content: "", sources: [] };
+  let tools;
+  let response;
   const keep = () => {
-    addSources(shown[1], answer);
+    addSources(shown[1], answer, tools);
     turns = [...turns, { role: "user", content: question }, answer].slice(-20);
     save();
   };
@@ -233,7 +237,7 @@ async function ask(question) {
   log.setAttribute("aria-busy", "true"); // Announce the answer once, complete.
   try {
     const messages = [...turns.slice(-6), { role: "user", content: question }];
-    const [tools, response] = await Promise.all([loadLibraries(), fetch(panel.dataset.endpoint, {
+    [tools, response] = await Promise.all([loadLibraries(), fetch(panel.dataset.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: messages.map(({ role, content }) => ({ role, content: content.slice(0, 6000) })) }),
@@ -315,7 +319,7 @@ if (turns.length) {
       const element = addMessage(turn);
       if (turn.role === "assistant") {
         render(element, turn, tools);
-        addSources(element, turn);
+        addSources(element, turn, tools);
       }
     }
   }, () => { turns = []; });

@@ -90,6 +90,7 @@ test("answers with formatted text, checked links and no injected HTML", async ({
   const { panel, ask, log } = await openPanel(page);
   await ask("How do I choose a skin?");
   await expect(log.getByText("Pages consulted (1)")).toBeVisible();
+  await expect(log.locator("details a")).toHaveText("Theming and skins");
   await expect(log.getByRole("heading", { name: "Steps" })).toBeVisible();
   await expect(log.getByRole("table")).toBeVisible();
   await expect(log.locator("span.chulapa")).toHaveText("chulapa2");
