@@ -108,7 +108,7 @@ test("answers with formatted text, checked links and no injected HTML", async ({
 
 test("keeps the conversation between pages until a new chat", async ({ page }) => {
   const first = await openPanel(page);
-  await expect(first.panel.getByRole("button", { name: "Start new chat" })).toBeHidden();
+  await expect(first.panel.getByRole("button", { name: "Start new chat" })).toBeDisabled();
   await first.ask("First question");
   await expect(first.log.getByText("Pages consulted (1)")).toBeVisible();
 
@@ -122,12 +122,14 @@ test("keeps the conversation between pages until a new chat", async ({ page }) =
   await panel.getByRole("button", { name: "Start new chat" }).click();
   await expect(log).toBeEmpty();
   await expect(panel.getByRole("button", { name: "How do I create a site?" })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Start new chat" })).toBeDisabled();
 });
 
 test("stops an answer without losing the question or the text received", async ({ page }) => {
   const { panel, field, ask, log } = await openPanel(page);
   await ask("My question", "wait");
   await expect(panel.getByText("Searching the documentation…")).toBeVisible();
+  await expect(panel.getByRole("button", { name: "Start new chat" })).toBeDisabled();
   await panel.getByRole("button", { name: "Stop" }).click();
   await expect(field).toHaveValue("My question");
   await expect(log).toBeEmpty();
