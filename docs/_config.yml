@@ -123,6 +123,8 @@ publisher:
 # fa_kit_code: "YOURKITCODE"
 # fa_version: 7
 
+gtag_id             :     G-X1QDBWLJ0K # Google Analytics 4
+
 # The documentation assistant, on /docs and its guides. This is the address of
 # the Worker in _chatbot/. Leave it empty to turn the assistant off.
 docs_chat:
