@@ -251,6 +251,9 @@ BibTeX entry.
 Both load only on pages that set them. A diagram whose script fails shows
 its source. [Add rich content](rich-content#diagrams) has examples.
 
+Formulas written in [MathML](rich-content#mathml-without-a-script) need no
+setting.
+
 ## Language and indexing
 
 | Key | Effect |

@@ -578,6 +578,9 @@ gallery_alts:
   </a> · <a href="{{ '/demo/04-hero-project' | relative_url }}#mathematics">
     <i class="bi bi-window" aria-hidden="true"></i>
     MathJax demo
+  </a> · <a href="{{ '/demo/16-mathml' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    MathML demo
   </a>
 </p>
 
@@ -605,6 +608,11 @@ $$
 
 ```
 </details>
+
+[MathML]({{ '/docs/rich-content#mathml-without-a-script' | relative_url }}) is
+a lighter alternative that needs no script. The
+[MathML demo]({{ '/demo/16-mathml' | relative_url }}) shows it on a page without
+MathJax.
 
 ### Diagrams
 
