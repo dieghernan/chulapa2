@@ -116,7 +116,7 @@ test("keeps the conversation between pages until a new chat", async ({ page }) =
   const [messages] = await page.evaluate(() => window.asked);
   expect(messages.map(({ role }) => role)).toEqual(["user", "assistant", "user"]);
 
-  await panel.getByRole("button", { name: "New chat" }).click();
+  await panel.getByRole("button", { name: "Start new chat" }).click();
   await expect(log).toBeEmpty();
   await expect(panel.getByRole("button", { name: "How do I create a site?" })).toBeVisible();
 });
