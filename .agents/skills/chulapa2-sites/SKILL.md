@@ -27,7 +27,7 @@ Replace `main` with the site's tag or commit.
 
 | Task | File |
 | --- | --- |
-| Settings in `_config.yml` | `configuration.md` |
+| Settings in `_config.yml`, and the theme's own texts, changed in `_data/locales/` | `configuration.md` |
 | Layouts, headers, tables of contents, citations, full-page apps | `front-matter.md` |
 | Callouts, galleries, diagrams, math, copy buttons | `rich-content.md` |
 | Includes and their parameters | `includes.md` |
@@ -121,8 +121,8 @@ tests, run them too: its workflows show how. Then:
    ```
 
    Its results are leads, not errors: some classes only identify an element,
-   such as `card-text` and a few `chulapa-*` names. It does not see classes that JavaScript
-   adds, nor classes that exist but are misused.
+   such as `card-text` and a few `chulapa-*` names. It does not see classes
+   that JavaScript adds, nor classes that exist but are misused.
 3. Open the changed pages at mobile and desktop widths. Check both color modes
    if `_config.yml` sets `use-dual-mode` or `chulapa-skin-dark`. Check the
    keyboard focus, the alternative text of images, repeated IDs and the
