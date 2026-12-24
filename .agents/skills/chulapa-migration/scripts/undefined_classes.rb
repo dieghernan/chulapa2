@@ -54,13 +54,21 @@ def defined_classes(css)
   end
 end
 
+# The CSS of a stylesheet, from the build when the address is the site's own.
+# Without a canonical link, the site's host is unknown, so the build goes first.
+def stylesheet_text(uri, folder, site_host)
+  own = [nil, site_host].include?(uri.host)
+  local = local_file(uri.path, folder) if own || site_host.nil?
+  return read(local) if local
+
+  own ? raise("not in the build") : download(uri.to_s)
+end
+
 # Imports are absolute URLs of font services, which define no classes.
 def stylesheet(href, folder, site_host)
   uri = URI(href.start_with?("//") ? "https:#{href}" : href)
-  # Without a canonical link, the site's host is unknown, so try the build first.
-  local = local_file(uri.path, folder) if uri.host.nil? || site_host.nil? || uri.host == site_host
-  source = local || (uri.host && uri.host != site_host ? uri.to_s : raise("not in the build"))
-  STYLESHEETS[source] ||= defined_classes(local ? read(local) : download(source))
+  key = uri.host || href.start_with?("/") ? href : [folder, href]
+  STYLESHEETS[key] ||= defined_classes(stylesheet_text(uri, folder, site_host))
 rescue StandardError => e
   UNREAD[href] = e.message
   Set.new
