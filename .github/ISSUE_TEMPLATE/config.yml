@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Questions
+    url: https://github.com/dieghernan/chulapa2/discussions/categories/q-a
+    about: Ask how to do something with your site.
   - name: Documentation
     url: https://dieghernan.github.io/chulapa2/docs
     about: Set up, customize and troubleshoot a chulapa2 site.

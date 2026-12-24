@@ -1,0 +1,25 @@
+{%- comment -%}
+  Cards of the sites in _data/example_sites.yml. featured=true shows only the
+  featured ones. heading sets the level of the names, h2 by default.
+{%- endcomment -%}
+{%- assign example_sites = site.data.example_sites %}
+{%- if include.featured %}{%- assign example_sites = example_sites | where: 'featured', true %}{%- endif %}
+{%- assign example_heading = include.heading | default: 'h2' %}
+<div class="row g-6 mb-8">
+  {%- for example in example_sites %}
+  {%- assign example_skin = site.data.skin_catalog[example.skin] %}
+  <div class="col-12 sm:col-6{% if include.featured %} lg:col-4{% endif %}">
+    <article class="card h-100 text-start">
+      <img class="card-img-top img-fluid border-bottom" src="{{ '/assets/img/examples/' | append: example.image | relative_url }}" width="960" height="540" loading="lazy" alt="Home page of {{ example.name | escape }}">
+      <div class="card-body">
+        <{{ example_heading }} class="card-title h5"><a href="{{ example.url | escape }}"{% if example.lang %} hreflang="{{ example.lang }}" lang="{{ example.lang }}"{% endif %}>{{ example.name | escape }}</a></{{ example_heading }}>
+        <p class="card-text">{{ example.text | escape }}{% if example.lang == 'es' %} In Spanish.{% endif %}</p>
+      </div>
+      <div class="card-footer bg-transparent border-0 fs-sm d-flex flex-wrap justify-content-between gap-2">
+        <span>Skin: <a href="{{ '/skins/demo?skin=' | append: example.skin | relative_url }}">{{ example_skin.title | default: example.skin }}</a></span>
+        <a href="{{ example.repo | escape }}" aria-label="Source code of {{ example.name | escape }}">Source code</a>
+      </div>
+    </article>
+  </div>
+  {%- endfor %}
+</div>

@@ -70,6 +70,7 @@ jobs:
         node-version-file: .node-version
         cache: npm
     - run: npm ci
+    - run: npm run test:chatbot
     - run: npm run validate:structured-data
     - run: npx playwright install --with-deps chromium
     - run: npm test

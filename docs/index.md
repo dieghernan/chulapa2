@@ -48,6 +48,12 @@ Pick one of 40+ skins or generate a palette from your own color, write in Markdo
   </div>
 </section>
 
+<section class="my-8" aria-labelledby="examples">
+  <h2 class="text-center mb-6" id="examples">Sites built with <span class="chulapa">chulapa2</span></h2>
+{% include example-sites.html featured=true heading="h3" %}
+  <p class="text-center mb-0"><a href="{{ '/examples' | relative_url }}">See all the examples</a></p>
+</section>
+
 <section class="my-8 text-center" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p>Publish your first site from the browser in about 10 minutes, with no software to install. Start from the <a href="https://github.com/dieghernan/chulapa2-101"><span class="chulapa">chulapa2</span> 101 template</a>.</p>

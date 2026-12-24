@@ -286,6 +286,13 @@ test("opens the side table of contents from a floating pill below lg", async ({ 
   await page.mouse.wheel(0, 1500);
   await expect(pill).toBeInViewport();
 
+  // At the end of the page, the footer's last line stays above the pill.
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect.poll(async () => {
+    const line = await page.locator(".chulapa-footer p").last().boundingBox();
+    return line.y + line.height - (await pill.boundingBox()).y;
+  }).toBeLessThanOrEqual(0);
+
   await pill.click();
   const drawer = page.getByRole("dialog", { name: "On this page" });
   await expect(drawer).toBeVisible();

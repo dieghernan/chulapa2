@@ -12,6 +12,7 @@ The version number now points to the first stable release, `v1.0.0`. A site on `
 
 - In Firefox and Safari, <kbd>Tab</kbd> no longer stops on an empty spot before the links of the expanded navbar and the side table of contents ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
 - In Firefox and Safari, an embed that cannot load no longer shows its loading placeholder forever ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
+- On small screens, the "On this page" button no longer covers the end of the footer ([#303](https://github.com/dieghernan/chulapa2/pull/303)).
 
 ## v0.1.0-alpha.1 (2026-12-23)
 

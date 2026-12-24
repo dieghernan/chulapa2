@@ -57,6 +57,8 @@ navbar:
       child:
         - title: "Explore our examples"
           url: /demo
+        - title: "Sites built with <span class='chulapa'>chulapa2</span>"
+          url: /examples
         - title:  "<span class='chulapa'>chulapa2</span> components"
           url: /sink
         - title: Bootstrap 6 showcase
@@ -70,6 +72,9 @@ footer:
     - label: Blog
       url: https://dieghernan.github.io/
       icon: bi bi-journal-text
+    - label: Contact
+      url: /docs#get-help
+      icon: bi bi-envelope
     - label: GitHub
       icon: bi bi-github
       url: https://github.com/dieghernan/
@@ -117,6 +122,11 @@ publisher:
 # Optional Font Awesome for configured icons. A hosted Kit takes precedence.
 # fa_kit_code: "YOURKITCODE"
 # fa_version: 7
+
+# The documentation assistant. It stays off until the Worker in _chatbot/ is
+# deployed and its address set here, such as https://NAME.workers.dev/chat.
+docs_chat:
+  endpoint          :
 
 # The site search, with a dialog from the navbar and the page in _pages/search.md.
 search:
