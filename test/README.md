@@ -28,6 +28,10 @@ interactive components and the Auto Themer in the other two engines. Start it
 from the Actions tab before a release. To use one locally, install it with
 `npx playwright install firefox` and set `CHULAPA2_TEST_BROWSER=firefox`.
 
+The tests of the documentation assistant's panel, in `docs-chat.spec.mjs`, open
+the public site with simulated answers. Run `npm run build` before them;
+without that build they are skipped, except in CI.
+
 ## Preview the fixtures
 
 Run `npm run preview:test` to build drafts and unpublished fixtures in
