@@ -263,6 +263,7 @@ ruby scripts/undefined_classes.rb <build folder>
 The script needs only Ruby and network access for the CDN stylesheets. If
 you read this skill from its URL, read the script from
 <https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>.
+If it warns that it could not read a stylesheet, the list may be wrong.
 Its results are leads, not errors: some classes only identify an element
 for a script, a test or another service, and the theme writes a few such
 `chulapa-*` names. Find what each class was meant to do. Replace it with the

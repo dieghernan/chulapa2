@@ -57,9 +57,10 @@ end
 # Imports are absolute URLs of font services, which define no classes.
 def stylesheet(href, folder, site_host)
   uri = URI(href.start_with?("//") ? "https:#{href}" : href)
-  external = uri.host && uri.host != site_host
-  source = external ? uri.to_s : local_file(uri.path, folder) || raise("not in the build")
-  STYLESHEETS[source] ||= defined_classes(external ? download(source) : read(source))
+  # Without a canonical link, the site's host is unknown, so try the build first.
+  local = local_file(uri.path, folder) if uri.host.nil? || site_host.nil? || uri.host == site_host
+  source = local || (uri.host && uri.host != site_host ? uri.to_s : raise("not in the build"))
+  STYLESHEETS[source] ||= defined_classes(local ? read(local) : download(source))
 rescue StandardError => e
   UNREAD[href] = e.message
   Set.new
