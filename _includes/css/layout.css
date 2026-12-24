@@ -1837,7 +1837,8 @@ pre.chulapa-copy-pre,
 }
 
 @media print {
-  .chulapa-copy-code {
+  .chulapa-copy-code,
+  .chulapa-sidetoc {
     display: none;
   }
 }

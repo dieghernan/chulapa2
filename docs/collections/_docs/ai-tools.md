@@ -37,7 +37,7 @@ folder:
 npx skills add dieghernan/chulapa2 --skill chulapa-migration
 ```
 
-The command copies the skill's `SKILL.md` into your agent's configuration.
+The command copies the skill into your agent's configuration.
 Then describe the task, such as "Plan the migration of this site to
 chulapa2". The skill's description tells the agent when it applies.
 

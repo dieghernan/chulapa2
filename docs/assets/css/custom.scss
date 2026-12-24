@@ -90,3 +90,9 @@ body:has(#chulapa-chat[open]) .chulapa-chat-open {
     padding-block-end: 5rem;
   }
 }
+
+@media print {
+  .chulapa-chat-open {
+    display: none;
+  }
+}
