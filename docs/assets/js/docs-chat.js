@@ -128,10 +128,11 @@ function addMessage({ role, content }) {
   return element;
 }
 
-// The examples show while the conversation is empty.
+// The examples show while the conversation is empty. A new chat can start once
+// there is a conversation and its last answer has finished.
 function refresh() {
   examples.hidden = log.childElementCount > 0;
-  clear.hidden = !examples.hidden || Boolean(request);
+  clear.disabled = !examples.hidden || Boolean(request);
 }
 
 function showProgress(text = "", working = false) {

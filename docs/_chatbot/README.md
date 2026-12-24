@@ -1,6 +1,6 @@
 # Documentation assistant
 
-A draft for [issue #62](https://github.com/dieghernan/chulapa2/issues/62). It belongs to the documentation site, not to the theme, and stays off while `docs_chat.endpoint` is empty in `docs/_config.yml`. Jekyll does not publish this folder.
+Answers questions on `/docs` and its guides, as [issue #62](https://github.com/dieghernan/chulapa2/issues/62) describes. It belongs to the documentation site, not to the theme. To turn it off, empty `docs_chat.endpoint` in `docs/_config.yml`. Jekyll does not publish this folder.
 
 | File | Purpose |
 | --- | --- |

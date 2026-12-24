@@ -262,7 +262,7 @@ Add these files to extend every page. They need no configuration.
 | `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. |
 | `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. |
 | `_includes/custom/custom_article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, after the article content and citation, before the footer components. |
-| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. |
+| `assets/css/custom.scss` | Sass or plain CSS, after empty front matter | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. |
 
 ## Stylesheet output
 

@@ -208,7 +208,7 @@ The cascade applies these stages in order, the later winning:
 3. The skin.
 4. Configured bases, such as `primary-base`.
 5. Other `vars` tokens, on the root or a component.
-6. Custom CSS loaded afterwards, such as `custom.css`.
+6. Custom CSS loaded afterwards, such as `custom.scss`.
 
 The theme writes its stages as unlayered rules at `:root` specificity, so
 any later `:root` or component rule overrides them.

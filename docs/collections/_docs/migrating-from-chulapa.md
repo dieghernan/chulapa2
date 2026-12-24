@@ -237,7 +237,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
   with Dart Sass. Dart Sass deprecates `@import` and the global color
   functions, so prefer `@use` and module functions such as
-  `color.adjust()`. A plain `assets/css/custom.css` also works.
+  `color.adjust()`. If your site has a plain `assets/css/custom.css`, rename
+  it to `custom.scss` and add empty front matter.
   If your site overrides `_layouts/default.html` only to add content to
   every article, such as support links, Webmentions or a comment embed,
   move that content to the new
@@ -361,7 +362,7 @@ Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
 The legacy key `googlefonts` still works. If it listed a stylesheet from
 another provider, move that link to `_includes/custom/custom_head.html`.
 For self-hosted fonts, declare the font files with `@font-face` in
-`assets/css/custom.css`.
+`assets/css/custom.scss`.
 
 ## MathJax
 
@@ -769,7 +770,7 @@ Set them through `vars` or the custom properties in the
 
 Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
 CSS outside a layer always wins over layered CSS, whatever its
-specificity. Global element rules in `custom.css`, such as
+specificity. Global element rules in `custom.scss`, such as
 `img { max-width: 95%; }`, were harmless in <span class="chulapa">chulapa</span>. In <span class="chulapa">chulapa2</span> they
 override utilities such as `.w-100` and break the theme's thumbnails and
 banners. Delete rules that <span class="chulapa">chulapa2</span> already covers. Scope the rest to your
