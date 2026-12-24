@@ -47,7 +47,9 @@ your content. This page explains the choices built into
 - **Code only where it is used.** Scripts are small modules that a page
   loads only for the features in its content. Search engines, PhotoSwipe,
   MathJax and Mermaid load only on the pages that use them, and search
-  waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
+  waits until a visitor opens it. Formulas in
+  [MathML](rich-content#mathml-without-a-script) need no script at all.
+  [Architecture](architecture#javascript-on-demand)
   describes the approach.
 - **Styles before everything else.** On sites with the color mode selector,
   the browser finishes the stylesheets before it reads the page, so images
