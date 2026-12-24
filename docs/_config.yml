@@ -123,10 +123,10 @@ publisher:
 # fa_kit_code: "YOURKITCODE"
 # fa_version: 7
 
-# The documentation assistant. It stays off until the Worker in _chatbot/ is
-# deployed and its address set here, such as https://NAME.workers.dev/chat.
+# The documentation assistant, on /docs and its guides. This is the address of
+# the Worker in _chatbot/. Leave it empty to turn the assistant off.
 docs_chat:
-  endpoint          :
+  endpoint          : https://chulapa2-docs-chat.dieghernan.workers.dev/chat
 
 # The site search, with a dialog from the navbar and the page in _pages/search.md.
 search:
