@@ -24,6 +24,14 @@ jobs:
     - uses: ruby/setup-ruby@v1
       with:
         bundler-cache: true
+    # The panel of the documentation assistant is tested on the public site.
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '3.4' # As in the root .ruby-version
+        bundler-cache: true
+        working-directory: docs
+    - run: bundle exec jekyll build
+      working-directory: docs
     - uses: actions/setup-node@v7
       with:
         node-version-file: .node-version
@@ -31,7 +39,7 @@ jobs:
     - run: npm ci
     - run: npx playwright install --with-deps ${{ matrix.browser }}
     - run: >-
-        npx playwright test auto-themer color-mode disclosure gallery navbar
+        npx playwright test auto-themer color-mode disclosure docs-chat gallery navbar
         search series site snippets
       env:
         CHULAPA2_TEST_BROWSER: ${{ matrix.browser }}
