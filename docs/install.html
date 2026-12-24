@@ -601,5 +601,68 @@ It names the release, not the commit.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <style>
+      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; box-shadow: var(--bs-box-shadow); }
+      body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
+      .chulapa-chat-log { overflow-wrap: anywhere; }
+      .chulapa-chat-log :where(pre) { padding: var(--bs-spacer-3); white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
+      .chulapa-chat-log > * { max-width: 100%; }
+      .chulapa-chat-log table { overflow-wrap: normal; }
+      #chulapa-chat .btn-close { --bs-btn-close-size: 1.5rem; }
+      /* One line that grows with the question, where the browser supports it. */
+      #chulapa-chat-question { field-sizing: content; min-block-size: 2.75rem; max-block-size: 8rem; resize: none; }
+      .chulapa-chat-send { flex: none; inline-size: 2.75rem; block-size: 2.75rem; }
+      /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
+      @media (width >= 1024px) {
+        .chulapa-chat-open { inset-inline: 0; inline-size: fit-content; margin-inline: auto; }
+        .chulapa-footer { padding-block-end: 5rem; }
+      }
+    </style>
+    <button class="btn-solid theme-accent rounded-pill chulapa-chat-open print:d-none" type="button" hidden
+            data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
+      <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
+    </button>
+    <dialog class="drawer drawer-end" id="chulapa-chat" tabindex="-1" aria-labelledby="chulapa-chat-title"
+            data-endpoint="https://chulapa2-docs-chat.dieghernan.workers.dev/chat">
+      <div class="drawer-header theme-accent theme-subtle">
+        <h2 class="drawer-title fs-lg flex-grow-1" id="chulapa-chat-title">Ask the docs</h2>
+        <button type="button" class="btn-text theme-accent btn-sm me-2" data-chat="clear" hidden>New chat</button>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body d-flex flex-column gap-3">
+        <div class="d-flex flex-column align-items-start gap-2" data-chat="examples">
+          <p class="mb-1">Ask about installing, configuring or theming your <span class="chulapa">chulapa2</span> site.</p>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I create a site?</button>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I add a dark mode?</button>
+          <button type="button" class="btn-outline theme-accent btn-sm">How do I turn on comments?</button>
+        </div>
+        <div class="chulapa-chat-log d-flex flex-column gap-3" data-chat="log" role="log" aria-label="Conversation"></div>
+        <p class="d-flex align-items-center gap-2 mb-0" role="status">
+          <span class="spinner-border" data-chat="spinner" aria-hidden="true" hidden></span>
+          <span data-chat="status"></span>
+        </p>
+        <div role="alert">
+          <div class="alert flex-column mb-0" data-chat="failure" hidden>
+            <span data-chat="reason"></span>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <button type="button" class="btn-outline theme-accent btn-sm" data-chat="retry">Try again</button>
+              <a class="alert-link" href="https://dieghernan.github.io/chulapa2/search">Search the site</a>
+            </div>
+          </div>
+        </div>
+        <p class="visually-hidden" data-chat="copied" role="status"></p>
+      </div>
+      <div class="drawer-footer">
+        <form class="w-100" data-chat="form">
+          <label class="visually-hidden" for="chulapa-chat-question">Your question</label>
+          <div class="d-flex align-items-end gap-2">
+            <textarea class="form-control" id="chulapa-chat-question" rows="1" maxlength="1000" placeholder="Ask a question"></textarea>
+            <button type="submit" class="btn-solid theme-accent btn-icon chulapa-chat-send" aria-label="Send"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+          </div>
+          <p class="fs-xs fg-3 mt-2 mb-0">AI can make mistakes. Cloudflare processes your questions: do not share private data.</p>
+        </form>
+      </div>
+    </dialog>
+    <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/docs-chat.js"></script>
   </body>
 </html>
