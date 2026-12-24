@@ -33,8 +33,8 @@ pages they need.
 ## Install the agent skills
 
 A skill is a step-by-step playbook that a coding agent, such as Claude
-Code, Codex or GitHub Copilot, follows for one task. Install every
-<span class="chulapa">chulapa2</span> skill with the
+Code, Codex or GitHub Copilot, follows for one task. Install the
+<span class="chulapa">chulapa2</span> skills with the
 [Skills CLI](https://github.com/vercel-labs/skills), from your site's
 folder:
 
@@ -53,19 +53,10 @@ the task, such as "Add a page with a photo gallery" or "Plan the migration of
 this site to chulapa2". Each skill's description tells the agent when it
 applies.
 
-Two skills work on your site:
-
 | Skill | Use it to | Guide |
 | --- | --- | --- |
 | [`chulapa2-sites`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa2-sites/SKILL.md) | Add pages, components, settings or styles to a <span class="chulapa">chulapa2</span> site, or review it. It looks first for what the theme and Bootstrap 6 already do. | [Front matter and layouts](front-matter), [Public includes](includes) |
 | [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. | [Migrate from <span class="chulapa">chulapa</span>](migrating-from-chulapa) |
-
-The other two work on the theme itself, in a copy of its repository:
-
-| Skill | Use it to |
-| --- | --- |
-| [`chulapa-skins`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-skins/SKILL.md) | Create, review or update a bundled skin, or check its contrast. See the [skin notes for maintainers](https://github.com/dieghernan/chulapa2/blob/main/development/skins.md). |
-| [`chulapa2-blog-covers`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa2-blog-covers/SKILL.md) | Make the header and sharing images of the posts in this site's blog. |
 
 Without the CLI, point your agent at the skill's `SKILL.md` address and
 describe what you want to do.
