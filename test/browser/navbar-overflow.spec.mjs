@@ -85,3 +85,21 @@ test("leaves the menu wrapper out of the layout while the overflow is off", asyn
   await page.setViewportSize({ width: 576, height: 700 });
   await expect.poll(display).toBe("contents");
 });
+
+test("marks the closest menu item above a page that is not in the menu", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 700 });
+  const active = page.locator("#primary-menu .nav-link.active, #primary-menu .menu-item.active");
+
+  // A page of the menu marks only itself, not the section above it.
+  await page.goto(page_url);
+  await expect(active).toHaveText(["Opening hours"]);
+  await expect(active).toHaveAttribute("aria-current", "page");
+
+  await page.goto("test/navbar-overflow/test/article/citation/");
+  await expect(active).toHaveText(["Markets"]);
+  await expect(active).toHaveAttribute("aria-current", "true");
+
+  // The home page is above every page, so it is marked only on itself.
+  await page.goto("test/navbar-overflow/test/search/");
+  await expect(active).toHaveCount(0);
+});
