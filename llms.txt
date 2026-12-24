@@ -1,10 +1,8 @@
 # chulapa2
 
-> chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6. It offers ready-made skins, a palette generated from one color, light and dark modes, site search, and editorial components such as galleries, video, diagrams and citations.
+> A Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6.
 
-Configure a site in `_config.yml` and in each page's front matter. The documentation is the source of truth for supported settings. chulapa2 is the successor of chulapa: for sites moving from chulapa, follow the migration guide below, or install the `chulapa-migration` agent skill with `npx skills add dieghernan/chulapa2 --skill chulapa-migration`.
-
-The full text of the documentation is available at [https://dieghernan.github.io/chulapa2/llms-full.txt](https://dieghernan.github.io/chulapa2/llms-full.txt).
+The documentation below is also available [in one file](https://dieghernan.github.io/chulapa2/llms-full.txt). Sites made with chulapa, the previous theme, follow the migration guide.
 
 ## Tutorials
 
@@ -42,10 +40,7 @@ The full text of the documentation is available at [https://dieghernan.github.io
 
 ## Optional
 
-- [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Previews and settings of every bundled skin.
-- [Skin variables](https://dieghernan.github.io/chulapa2/variables): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
-- [Bootstrap 6 showcase](https://dieghernan.github.io/chulapa2/skins/demo): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
-- [Sites built with chulapa2](https://dieghernan.github.io/chulapa2/examples): Real sites, each with its skin and source code.
-- [Demos](https://dieghernan.github.io/chulapa2/demo): One page for each layout, header type and feature, with its front matter.
-- [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and editorial component, rendered.
-- [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.
+- [Skin catalog](https://dieghernan.github.io/chulapa2/skins): Every bundled skin
+- [Demos](https://dieghernan.github.io/chulapa2/demo): Layouts, headers and features, with their front matter
+- [Components](https://dieghernan.github.io/chulapa2/sink): Every Markdown element and component, rendered
+- [Source code](https://github.com/dieghernan/chulapa2): Repository, issues and releases

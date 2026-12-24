@@ -110,6 +110,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&amp;display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&amp;display=swap">
     <link rel="stylesheet" id="maincss" href="https://dieghernan.github.io/chulapa2/assets/css/main.css">
+    <link rel="stylesheet" href="https://dieghernan.github.io/chulapa2/assets/css/custom.css">
     <script src="https://dieghernan.github.io/chulapa2/assets/js/color-mode.js"></script>
     <link rel="icon" href="https://dieghernan.github.io/chulapa2/favicon.ico" sizes="32x32">
     <link rel="icon" href="https://dieghernan.github.io/chulapa2/icon.svg" type="image/svg+xml">
@@ -475,22 +476,6 @@ footer key.</p>
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <style>
-      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; box-shadow: var(--bs-box-shadow); }
-      body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
-      .chulapa-chat-log { overflow-wrap: anywhere; }
-      .chulapa-chat-log :where(pre) { padding: var(--bs-spacer-3); white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
-      .chulapa-chat-log > * { max-width: 100%; }
-      .chulapa-chat-log table { overflow-wrap: normal; }
-      #chulapa-chat .btn-close { --bs-btn-close-size: 1.5rem; }
-      /* One line that grows with the question, where the browser supports it. */
-      #chulapa-chat-question { field-sizing: content; max-block-size: 8rem; resize: none; }
-      /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
-      @media (width >= 1024px) {
-        .chulapa-chat-open { inset-inline: 0; inline-size: fit-content; margin-inline: auto; }
-        .chulapa-footer { padding-block-end: 5rem; }
-      }
-    </style>
     <button class="btn-solid theme-accent rounded-pill chulapa-chat-open print:d-none" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
       <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
