@@ -4,7 +4,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
-## v1.0.0-alpha.2 (2026-12-23)
+## v1.0.0-alpha.2 (2026-12-24)
 
 The version number now points to the first stable release, `v1.0.0`. A site on `v0.1.0-alpha.1` needs no changes to update.
 
