@@ -320,7 +320,7 @@ folder:</p>
 <div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add dieghernan/chulapa2 <span class="nt">--skill</span> chulapa-migration
 </code></pre></div></div>
 
-<p>The command copies the skill’s <code class="language-plaintext highlighter-rouge">SKILL.md</code> into your agent’s configuration.
+<p>The command copies the skill into your agent’s configuration.
 Then describe the task, such as “Plan the migration of this site to
 chulapa2”. The skill’s description tells the agent when it applies.</p>
 
@@ -334,7 +334,7 @@ chulapa2”. The skill’s description tells the agent when it applies.</p>
   <tbody>
     <tr>
       <td><a href="https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md"><code class="language-plaintext highlighter-rouge">chulapa-migration</code></a></td>
-      <td>Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It follows the <a href="migrating-from-chulapa">migration guide</a>.</td>
+      <td>Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. It follows the <a href="migrating-from-chulapa">migration guide</a>.</td>
     </tr>
   </tbody>
 </table></div>
@@ -385,7 +385,7 @@ such as <code class="language-plaintext highlighter-rouge">bootstrap-v5-v6-migra
 
             </div>
           </article>
-          <div class="chulapa-sidetoc lg:col-2 print:d-none">
+          <div class="chulapa-sidetoc lg:col-2">
             <div class="chulapa-sidetoc-toggle d-flex justify-content-center lg:d-none">
               <button class="btn-solid theme-inverse rounded-pill" type="button"
                       data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
@@ -442,7 +442,7 @@ such as <code class="language-plaintext highlighter-rouge">bootstrap-v5-v6-migra
             data-failed-spoken="Unable to copy code"></script>
     <script type="module" data-bootstrap-bundle src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-    <button class="btn-solid theme-inverse rounded-pill chulapa-chat-open print:d-none" type="button" hidden
+    <button class="btn-solid theme-inverse rounded-pill chulapa-chat-open" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
       <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>
     </button>
