@@ -12,8 +12,8 @@
     <title>Use chulapa2 with AI tools · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/ai-tools">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/ai-tools">
-    <meta name="description" content="chulapa2 publishes its documentation in a form that language models read well, and an agent skill for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.">
-    <meta property="og:description" content="chulapa2 publishes its documentation in a form that language models read well, and an agent skill for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.">
+    <meta name="description" content="chulapa2 publishes its documentation in a form that language models read well, and agent skills for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.">
+    <meta property="og:description" content="chulapa2 publishes its documentation in a form that language models read well, and agent skills for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.">
     <meta property="og:title" content="Use chulapa2 with AI tools · chulapa2">
     <meta property="og:site_name" content="chulapa2">
     <meta property="og:type" content="website">
@@ -42,7 +42,7 @@
             ],
             "inLanguage": "en",
             "name": "Use chulapa2 with AI tools",
-            "description": "chulapa2 publishes its documentation in a form that language models read well, and an agent skill for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.",
+            "description": "chulapa2 publishes its documentation in a form that language models read well, and agent skills for coding agents. Give them to your assistant so its answers follow the current documentation. Always review an agent’s changes against the documentation.",
             "breadcrumb": { "@id": "https://dieghernan.github.io/chulapa2/docs/ai-tools#breadcrumb" }
           },
           {
@@ -278,7 +278,7 @@
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
               <p><span class="chulapa">chulapa2</span> publishes its documentation in a form
-that language models read well, and an agent skill for coding agents. Give
+that language models read well, and agent skills for coding agents. Give
 them to your assistant so its answers follow the current documentation.
 Always review an agent’s changes against the documentation.</p>
 
@@ -312,29 +312,42 @@ pages they need.</p>
 <h2 id="install-the-agent-skills" aria-label="Install the agent skills">Install the agent skills<a href="#install-the-agent-skills" class="chulapa-heading-anchor" title="Permalink to Install the agent skills"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Install the agent skills</span></a></h2>
 
 <p>A skill is a step-by-step playbook that a coding agent, such as Claude
-Code, Codex or GitHub Copilot, follows for one task. Install a
-<span class="chulapa">chulapa2</span> skill with the
+Code, Codex or GitHub Copilot, follows for one task. Install the
+<span class="chulapa">chulapa2</span> skills with the
 <a href="https://github.com/vercel-labs/skills">Skills CLI</a>, from your site’s
 folder:</p>
 
-<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add dieghernan/chulapa2 <span class="nt">--skill</span> chulapa-migration
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add dieghernan/chulapa2
 </code></pre></div></div>
 
-<p>The command copies the skill into your agent’s configuration.
-Then describe the task, such as “Plan the migration of this site to
-chulapa2”. The skill’s description tells the agent when it applies.</p>
+<p>To install only one, add its name:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add dieghernan/chulapa2 <span class="nt">--skill</span> chulapa2-sites
+</code></pre></div></div>
+
+<p>The command copies the skills into your agent’s configuration. Then describe
+the task, such as “Add a page with a photo gallery” or “Plan the migration of
+this site to chulapa2”. Each skill’s description tells the agent when it
+applies.</p>
 
 <div class="table-responsive"><table class="table table-sm table-striped">
   <thead>
     <tr>
       <th>Skill</th>
       <th>Use it to</th>
+      <th>Guide</th>
     </tr>
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa2-sites/SKILL.md"><code class="language-plaintext highlighter-rouge">chulapa2-sites</code></a></td>
+      <td>Add pages, components, settings or styles to a <span class="chulapa">chulapa2</span> site, or review it. It looks first for what the theme and Bootstrap 6 already do.</td>
+      <td><a href="front-matter">Front matter and layouts</a>, <a href="includes">Public includes</a></td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md"><code class="language-plaintext highlighter-rouge">chulapa-migration</code></a></td>
-      <td>Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. It follows the <a href="migrating-from-chulapa">migration guide</a>.</td>
+      <td>Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site.</td>
+      <td><a href="migrating-from-chulapa">Migrate from <span class="chulapa">chulapa</span></a></td>
     </tr>
   </tbody>
 </table></div>
