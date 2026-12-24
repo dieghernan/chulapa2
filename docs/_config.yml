@@ -123,6 +123,11 @@ publisher:
 # fa_kit_code: "YOURKITCODE"
 # fa_version: 7
 
+# The documentation assistant. It stays off until the Worker in _chatbot/ is
+# deployed and its address set here, such as https://NAME.workers.dev/chat.
+docs_chat:
+  endpoint          :
+
 # The site search, with a dialog from the navbar and the page in _pages/search.md.
 search:
   provider          :     algolia
