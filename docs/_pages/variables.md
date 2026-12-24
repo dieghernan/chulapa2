@@ -76,7 +76,7 @@ The links below the selector carry your skin choice to the other previews.
           <button type="button" class="btn btn-outline btn-sm d-inline-flex align-items-center gap-1"
                   data-copy-skin="{{ color[0] }}" data-chulapa-copy="">
             <span class="border rounded p-2" data-color-swatch aria-hidden="true"></span>
-            <code class="text-reset" data-skin-value="--bs-{{ color[1] }}" data-css-property="background-color"></code>
+            <code class="fg-reset" data-skin-value="--bs-{{ color[1] }}" data-css-property="background-color"></code>
             <i class="bi bi-copy" aria-hidden="true"></i>
           </button>
         </div>
@@ -142,7 +142,7 @@ The links below the selector carry your skin choice to the other previews.
             {% if forloop.first %}{% assign label = pair[0] | append: ' background' %}{% endif %}
             <td>
               <button type="button" class="btn btn-outline btn-sm text-nowrap" data-copy-skin="{{ label }}" data-chulapa-copy="">
-                <code class="text-reset" data-skin-value="--bs-{{ field }}" data-css-property="background-color"></code>
+                <code class="fg-reset" data-skin-value="--bs-{{ field }}" data-css-property="background-color"></code>
                 <i class="bi bi-copy" aria-hidden="true"></i>
               </button>
             </td>
@@ -161,13 +161,13 @@ The links below the selector carry your skin choice to the other previews.
     <li class="mb-2">
       <button type="button" class="btn btn-outline btn-sm text-start" data-copy-skin="Font family" data-chulapa-copy=""
               style="max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;">
-        Font family <code class="text-reset" data-skin-value="--bs-body-font-family" data-css-property="font-family"></code>
+        Font family <code class="fg-reset" data-skin-value="--bs-body-font-family" data-css-property="font-family"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>
     </li>
     <li>
       <button type="button" class="btn btn-outline btn-sm" data-copy-skin="Font size" data-chulapa-copy="">
-        Font size <code class="text-reset" data-skin-value="--bs-body-font-size" data-css-property="font-size"></code>
+        Font size <code class="fg-reset" data-skin-value="--bs-body-font-size" data-css-property="font-size"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>
     </li>
@@ -180,7 +180,7 @@ The links below the selector carry your skin choice to the other previews.
       {% assign corner = entry | split: '|' %}
     <li>
       <button type="button" class="btn btn-outline btn-sm" data-copy-skin="{{ corner[0] }} radius" data-chulapa-copy="">
-        {{ corner[0] }} <code class="text-reset" data-skin-value="{{ corner[1] }}"
+        {{ corner[0] }} <code class="fg-reset" data-skin-value="{{ corner[1] }}"
                               data-css-property="border-top-left-radius"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>
@@ -193,14 +193,14 @@ The links below the selector carry your skin choice to the other previews.
   <ul class="list-unstyled d-flex flex-wrap gap-2">
     <li>
       <button type="button" class="btn btn-outline btn-sm" data-copy-skin="Container corner radius" data-chulapa-copy="">
-        Corner radius <code class="text-reset" data-skin-value="card"
+        Corner radius <code class="fg-reset" data-skin-value="card"
                              data-css-property="border-top-left-radius"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>
     </li>
     <li>
       <button type="button" class="btn btn-outline btn-sm" data-copy-skin="Container padding" data-chulapa-copy="">
-        Padding <code class="text-reset" data-skin-value="card-body"
+        Padding <code class="fg-reset" data-skin-value="card-body"
                        data-css-property="padding-left"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>

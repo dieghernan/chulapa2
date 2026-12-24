@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 4
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 The Auto Themer turns one primary color into a full palette: buttons,

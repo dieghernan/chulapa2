@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 12
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 This page lists the changes that an existing <span class="chulapa">chulapa</span> site needs in

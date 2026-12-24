@@ -5,6 +5,11 @@ series:
   - id: explanation
     order: 1
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Explanation
+    url: /docs#explanation
 ---
 
 <span class="chulapa">chulapa2</span> is a Jekyll theme with as little of

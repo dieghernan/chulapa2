@@ -5,6 +5,11 @@ series:
   - id: reference
     order: 1
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Reference
+    url: /docs#reference
 ---
 
 This page lists the site settings that <span class="chulapa">chulapa2</span>
@@ -121,6 +126,9 @@ noindex`, stays out of the local index. To add a search box to a page, see
 The search and color mode buttons stay out of the drawer, so they show at
 every width. When the expanded navbar runs out of room, its last items move
 into a "More" menu. The current page's item stays in the bar.
+
+A page that is not in the menu marks the closest item above it by address:
+`/docs/install` marks an item with `url: /docs`.
 
 ## Footer
 

@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 8
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 Write posts and pages in Markdown, and add these components where the text

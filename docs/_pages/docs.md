@@ -3,72 +3,49 @@ title: Documentation
 subtitle: Learn, use and customize <span class="chulapa">chulapa2</span>
 social_image: /assets/img/site/docs-card.jpg
 social_image_alt: "chulapa2 documentation: Learn, use and customize. Tutorials, how-to guides, reference and explanation."
-header_image: /assets/img/site/home.webp
-header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
 social_image_width: 1200
 social_image_height: 630
 social_image_type: image/jpeg
-header_type: hero
+header_type: post
 permalink: /docs
 include_on_search: true
-# Each section lists its series from _config.yml, in series order.
-sections:
-  - id: tutorials
-    text: Build and publish your first site.
-  - id: how-to
-    text: Install the theme, change its look or add custom CSS.
-  - id: explanation
-    text: Learn how skins, color modes and the Auto Themer work.
-  - id: reference
-    text: Look up settings, front matter and Liquid includes.
+# Two columns of sections. Each lists its series from _config.yml, in order.
+columns:
+  - - id: tutorials
+      icon: bi-mortarboard
+      text: Build and publish your first site.
+    - id: how-to
+      icon: bi-tools
+      text: Install the theme, change its look or add custom CSS.
+  - - id: reference
+      icon: bi-book
+      text: Look up settings, front matter and Liquid includes.
+    - id: explanation
+      icon: bi-lightbulb
+      text: Learn how skins, color modes and the Auto Themer work.
 ---
 
-Our documentation follows [Diátaxis](https://diataxis.fr/). Explore the
-[demos]({{ '/demo' | relative_url }}) for working examples.
+New here? [Create a site]({{ '/docs/create-a-site' | relative_url }}) in about ten minutes, with no
+software to install. For working examples, see the
+[demos]({{ '/demo' | relative_url }}).
 
 {%- include snippets/series-documents.html %}
 <div class="row row-cols-1 md:row-cols-2 g-6">
-{%- for section in page.sections %}
-{%- include snippets/series-ordered-chapters.html id=section.id %}
-{%- assign section_docs = series_chapters %}
-{%- case section.id %}
-  {%- when 'tutorials' %}
-    {%- assign icon = "bi-mortarboard" %}
-  {%- when 'how-to' %}
-    {%- assign icon = "bi-tools" %}
-  {%- when 'reference' %}
-    {%- assign icon = "bi-book" %}
-  {%- else %}
-    {%- assign icon = "bi-lightbulb" %}
-{%- endcase %}
-{%- if section_docs.size > 0 %}
-  <section class="col" aria-labelledby="{{ section.id }}">
-    <div class="accordion accordion-flush theme-accent hover-lift">
-      <details class="accordion-item"{% if section.id == "tutorials" %} open{% endif %}>
-        <summary class="accordion-header flex-wrap">
-          <h2 id="{{ section.id }}" class="h4 fs-xl fg-body mb-0">
-            <i class="bi {{ icon }}" aria-hidden="true"></i> {{ site.series[section.id].label }}
-          </h2>
-          <svg class="accordion-icon fg-body" aria-hidden="true"
-               xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
-               stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/>
-          </svg>
-          <span class="w-100 mt-2 fg-secondary">{{ section.text }}</span>
-        </summary>
-        <div class="accordion-body p-0">
-          <div class="list-group list-group-flush">
-          {%- for doc in section_docs %}
-            <a class="list-group-item list-group-item-action" href="{{ doc.url | relative_url }}">
-            <span class="d-block fw-bold fg-body">{{ doc.title }}</span>
-            <span class="d-block fs-sm fg-secondary">{{ doc.subtitle }}</span>
-            </a>
-          {%- endfor %}
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
-{%- endif %}
+{%- for column in page.columns %}
+  <div class="col">
+  {%- for section in column %}
+  {%- include snippets/series-ordered-chapters.html id=section.id %}
+    <section class="mb-6" aria-labelledby="{{ section.id }}">
+      <h2 class="fs-xl mb-1" id="{{ section.id }}"><i class="bi {{ section.icon }} me-1" aria-hidden="true"></i> {{ site.series[section.id].label }}</h2>
+      <p class="fg-secondary mb-2">{{ section.text }}</p>
+      <ul class="list-unstyled mb-0">
+      {%- for doc in series_chapters %}
+        <li class="py-1"><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></li>
+      {%- endfor %}
+      </ul>
+    </section>
+  {%- endfor %}
+  </div>
 {%- endfor %}
 </div>
 
@@ -84,5 +61,3 @@ The first two are public, need a GitHub account and help other readers with
 the same question.
 
 {% include custom/contact.html %}
-
-{% include photo-credit.html id="madrid-motorway" %}

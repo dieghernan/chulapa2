@@ -90,6 +90,7 @@ test("answers with formatted text, checked links and no injected HTML", async ({
   const { panel, ask, log } = await openPanel(page);
   await ask("How do I choose a skin?");
   await expect(log.getByText("Pages consulted (1)")).toBeVisible();
+  await expect(log.locator("details a")).toHaveText("Theming and skins");
   await expect(log.getByRole("heading", { name: "Steps" })).toBeVisible();
   await expect(log.getByRole("table")).toBeVisible();
   await expect(log.locator("span.chulapa")).toHaveText("chulapa2");
@@ -171,6 +172,8 @@ for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["deskto
     const panel = page.getByRole("dialog", { name: "Ask the docs" });
     await expect(panel).toBeVisible();
     if (name === "desktop") await expect(panel.getByLabel("Your question")).toBeFocused();
+    // The panel slides in, so wait for its final place.
+    if (name === "phone") await expect.poll(() => panel.boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
     expect(await panel.locator(".drawer-body").evaluate((body) => body.scrollWidth - body.clientWidth)).toBe(0);
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();

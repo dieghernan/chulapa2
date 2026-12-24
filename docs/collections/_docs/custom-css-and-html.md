@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 10
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 <span class="chulapa">chulapa2</span> loads a few files from your site when

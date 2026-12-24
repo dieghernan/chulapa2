@@ -21,12 +21,14 @@ const save = () => {
   try { sessionStorage.setItem(STORE, JSON.stringify(turns)); } catch { /* The chat works without it. */ }
 };
 
-// The Markdown libraries load with the first answer.
+// The Markdown libraries and the titles of the pages load with the first answer.
+// Without the titles, the sources show the names in their addresses.
 let libraries;
 const loadLibraries = () => libraries ??= Promise.all([
   import("https://cdn.jsdelivr.net/npm/marked@18.1.0/+esm"),
   import("https://cdn.jsdelivr.net/npm/dompurify@3.5.0/+esm"),
-]).then(([{ marked }, { default: purify }]) => ({ marked, purify }), error => {
+  fetch(new URL("docs-titles.json", import.meta.url)).then(response => response.json()).catch(() => ({})),
+]).then(([{ marked }, { default: purify }, titles]) => ({ marked, purify, titles }), error => {
   libraries = undefined;
   throw error;
 });
@@ -98,7 +100,7 @@ function render(element, turn, { marked, purify }) {
   element.replaceChildren(content);
 }
 
-function addSources(element, { sources }) {
+function addSources(element, { sources }, { titles }) {
   if (!sources.length) return;
   const details = document.createElement("details");
   const summary = document.createElement("summary");
@@ -107,7 +109,7 @@ function addSources(element, { sources }) {
   for (const url of sources) {
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = url.split("/").pop().replaceAll("-", " ");
+    link.textContent = titles[url] ?? url.split("/").pop().replaceAll("-", " ");
     list.append(document.createElement("li"));
     list.lastChild.append(link);
   }
@@ -117,15 +119,30 @@ function addSources(element, { sources }) {
   element.append(details);
 }
 
+// Adds a row with the author's avatar and returns its bubble, which keeps a
+// square corner beside the avatar.
 function addMessage({ role, content }) {
-  const element = document.createElement("div");
-  if (role === "user") {
-    element.className = "align-self-end theme-accent theme-subtle rounded-3 px-3 py-2";
-    element.textContent = content;
+  const user = role === "user";
+  const row = document.createElement("div");
+  row.className = `d-flex align-items-end gap-2 ${user ? "align-self-end" : "align-self-start"}`;
+  const avatar = document.createElement("span");
+  avatar.className = `avatar avatar-xs flex-shrink-0 ${user ? "theme-secondary" : "theme-inverse"}`;
+  avatar.setAttribute("aria-hidden", "true");
+  const icon = document.createElement("i");
+  icon.className = `bi ${user ? "bi-person-fill" : "bi-stars"}`;
+  avatar.append(icon);
+  const bubble = document.createElement("div");
+  if (user) {
+    bubble.className = "min-w-0 bg-inverse fg-contrast-inverse rounded-top-8 rounded-start-8 px-3 py-2";
+    bubble.textContent = content;
+    row.append(bubble, avatar);
+  } else {
+    bubble.className = "min-w-0 bg-1 rounded-top-8 rounded-end-8 p-3";
+    row.append(avatar, bubble);
   }
-  log.append(element);
+  log.append(row);
   refresh();
-  return element;
+  return bubble;
 }
 
 // The examples show while the conversation is empty. A new chat can start once
@@ -188,7 +205,7 @@ async function receive(body, answer, tools, shown) {
 
 function fail(error, question, shown) {
   // The question returns to the field, so nothing has to be typed again.
-  for (const element of shown) element.remove();
+  for (const bubble of shown) bubble.parentElement.remove();
   if (!field.value) field.value = question;
   showProgress();
   if (error === STOPPED) return;
@@ -206,8 +223,10 @@ async function ask(question) {
   const timeout = setTimeout(() => current.abort(), 60_000);
   const shown = [addMessage({ role: "user", content: question })];
   const answer = { role: "assistant", content: "", sources: [] };
+  let tools;
+  let response;
   const keep = () => {
-    addSources(shown[1], answer);
+    addSources(shown[1], answer, tools);
     turns = [...turns, { role: "user", content: question }, answer].slice(-20);
     save();
   };
@@ -218,7 +237,7 @@ async function ask(question) {
   log.setAttribute("aria-busy", "true"); // Announce the answer once, complete.
   try {
     const messages = [...turns.slice(-6), { role: "user", content: question }];
-    const [tools, response] = await Promise.all([loadLibraries(), fetch(panel.dataset.endpoint, {
+    [tools, response] = await Promise.all([loadLibraries(), fetch(panel.dataset.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: messages.map(({ role, content }) => ({ role, content: content.slice(0, 6000) })) }),
@@ -300,7 +319,7 @@ if (turns.length) {
       const element = addMessage(turn);
       if (turn.role === "assistant") {
         render(element, turn, tools);
-        addSources(element, turn);
+        addSources(element, turn, tools);
       }
     }
   }, () => { turns = []; });

@@ -251,6 +251,26 @@ For custom structured data, parse each JSON-LD script on representative
 pages and compare entity values and `@id`s. Include standalone entities
 and entities inside `@graph` across multiple script blocks on the same page.
 
+Look for classes that no stylesheet defines. They come from an earlier
+Bootstrap or do not exist, and they fail without a warning. Run
+[`scripts/undefined_classes.rb`](scripts/undefined_classes.rb), from this
+skill's folder, on the baseline and on the migrated build:
+
+```sh
+ruby scripts/undefined_classes.rb <build folder>
+```
+
+The script needs only Ruby and network access for the CDN stylesheets. If
+you read this skill from its URL, read the script from
+<https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>.
+If it warns that it could not read a stylesheet, the list may be wrong.
+Its results are leads, not errors: some classes only identify an element
+for a script, a test or another service, and the theme writes a few such
+`chulapa-*` names. Find what each class was meant to do. Replace it with the
+class that does it in the Bootstrap version that the theme loads, or remove
+it. The script does not see the classes that JavaScript adds in the browser,
+so check those in the site's scripts, nor classes that exist but are misused.
+
 When browser tools are available, serve the site with its `baseurl` and
 check the representative pages at mobile and desktop widths, in light and
 dark mode. Stylesheets and scripts use absolute URLs, so build this copy with

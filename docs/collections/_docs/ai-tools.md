@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 11
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 <span class="chulapa">chulapa2</span> publishes its documentation in a form
@@ -37,13 +42,13 @@ folder:
 npx skills add dieghernan/chulapa2 --skill chulapa-migration
 ```
 
-The command copies the skill's `SKILL.md` into your agent's configuration.
+The command copies the skill into your agent's configuration.
 Then describe the task, such as "Plan the migration of this site to
 chulapa2". The skill's description tells the agent when it applies.
 
 | Skill | Use it to |
 | --- | --- |
-| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It follows the [migration guide](migrating-from-chulapa). |
+| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. It follows the [migration guide](migrating-from-chulapa). |
 
 Without the CLI, point your agent at the skill's `SKILL.md` address and
 describe what you want to do.

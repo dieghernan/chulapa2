@@ -2,8 +2,10 @@
 layout: default
 ---
 {%- comment -%}
-  A documentation page opens with its section's series: position, previous
+  A documentation page ends with its section's series: position, previous
   and next pages, and the section index.
 {%- endcomment %}
-{% include snippets/series-chapters.html %}
 {{ content }}
+<div class="mt-8">
+{% include snippets/series-chapters.html %}
+</div>
