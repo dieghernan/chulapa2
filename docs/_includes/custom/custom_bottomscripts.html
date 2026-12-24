@@ -2,25 +2,10 @@
   The site's custom_bottomscripts hook. The documentation pages get the
   assistant once _config.yml sets docs_chat.endpoint. The button stays hidden
   without JavaScript, and shows only its icon below lg, beside the side table
-  of contents' pill. See _chatbot/README.md.
+  of contents' pill. The styles are in assets/css/custom.scss. See
+  _chatbot/README.md.
 {%- endcomment -%}
 {%- if site.docs_chat.endpoint and page.collection == 'docs' or site.docs_chat.endpoint and page.url == '/docs' %}
-    <style>
-      .chulapa-chat-open { position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 1020; min-inline-size: 3rem; min-block-size: 3rem; box-shadow: var(--bs-box-shadow); }
-      body:has(#chulapa-chat[open]) .chulapa-chat-open { visibility: hidden; }
-      .chulapa-chat-log { overflow-wrap: anywhere; }
-      .chulapa-chat-log :where(pre) { padding: var(--bs-spacer-3); white-space: pre; background: var(--bs-bg-1); border-radius: var(--bs-border-radius); }
-      .chulapa-chat-log > * { max-width: 100%; }
-      .chulapa-chat-log table { overflow-wrap: normal; }
-      #chulapa-chat .btn-close { --bs-btn-close-size: 1.5rem; }
-      /* One line that grows with the question, where the browser supports it. */
-      #chulapa-chat-question { field-sizing: content; max-block-size: 8rem; resize: none; }
-      /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
-      @media (width >= 1024px) {
-        .chulapa-chat-open { inset-inline: 0; inline-size: fit-content; margin-inline: auto; }
-        .chulapa-footer { padding-block-end: 5rem; }
-      }
-    </style>
     <button class="btn-solid theme-accent rounded-pill chulapa-chat-open print:d-none" type="button" hidden
             data-bs-toggle="drawer" data-bs-target="#chulapa-chat" aria-controls="chulapa-chat" aria-label="Ask the docs">
       <i class="bi bi-stars" aria-hidden="true"></i><span class="d-none lg:d-inline">Ask the docs</span>

@@ -1,0 +1,63 @@
+---
+---
+/* The documentation site's own styles, loaded after the theme's. */
+
+/* The documentation assistant. Its markup is in
+   _includes/custom/custom_bottomscripts.html. */
+.chulapa-chat-open {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1020;
+  min-inline-size: 3rem;
+  min-block-size: 3rem;
+  box-shadow: var(--bs-box-shadow);
+}
+
+body:has(#chulapa-chat[open]) .chulapa-chat-open {
+  visibility: hidden;
+}
+
+.chulapa-chat-log {
+  overflow-wrap: anywhere;
+}
+
+.chulapa-chat-log :where(pre) {
+  padding: var(--bs-spacer-3);
+  white-space: pre;
+  background: var(--bs-bg-1);
+  border-radius: var(--bs-border-radius);
+}
+
+.chulapa-chat-log > * {
+  max-width: 100%;
+}
+
+.chulapa-chat-log table {
+  overflow-wrap: normal;
+}
+
+#chulapa-chat .btn-close {
+  --bs-btn-close-size: 1.5rem;
+}
+
+/* One line that grows with the question, where the browser supports it. */
+#chulapa-chat-question {
+  field-sizing: content;
+  max-block-size: 8rem;
+  resize: none;
+}
+
+/* From lg, the table of contents takes the right side, so the button moves to
+   the center, and the footer leaves room for it at the end of the page. */
+@media (width >= 1024px) {
+  .chulapa-chat-open {
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+
+  body:has(.chulapa-chat-open) .chulapa-footer {
+    padding-block-end: 5rem;
+  }
+}
