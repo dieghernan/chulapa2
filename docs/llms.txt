@@ -7,14 +7,11 @@ include_on_search: false
 # https://llmstxt.org/. Each section lists its series in order.
 sections: tutorials,how-to,reference,explanation
 ---
-{%- assign brand_open = '<span class="chulapa">' -%}
 # chulapa2
 
-> chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6. It offers ready-made skins, a palette generated from one color, light and dark modes, site search, and editorial components such as galleries, video, diagrams and citations.
+> A Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6.
 
-Configure a site in `_config.yml` and in each page's front matter. The documentation is the source of truth for supported settings. chulapa2 is the successor of chulapa: for sites moving from chulapa, follow the migration guide below, or install the `chulapa-migration` agent skill with `npx skills add dieghernan/chulapa2 --skill chulapa-migration`.
-
-The full text of the documentation is available at [{{ '/llms-full.txt' | absolute_url }}]({{ '/llms-full.txt' | absolute_url }}).
+The documentation below is also available [in one file]({{ '/llms-full.txt' | absolute_url }}). Sites made with chulapa, the previous theme, follow the migration guide.
 {%- include snippets/series-documents.html %}
 {%- assign section_ids = page.sections | split: ',' %}
 {%- for section_id in section_ids %}
@@ -23,17 +20,14 @@ The full text of the documentation is available at [{{ '/llms-full.txt' | absolu
 
 ## {{ site.series[section_id].label | strip_html }}
 {% for doc in series_chapters %}
-- [{{ doc.title | remove: brand_open | strip_html }}]({{ doc.url | absolute_url }}): {{ doc.subtitle | remove: brand_open | strip_html }}
+- [{{ doc.title | strip_html }}]({{ doc.url | absolute_url }}): {{ doc.subtitle | strip_html }}
 {%- endfor %}
 {%- endif %}
 {%- endfor %}
 
 ## Optional
 
-- [Skin catalog]({{ '/skins' | absolute_url }}): Previews and settings of every bundled skin.
-- [Skin variables]({{ '/variables' | absolute_url }}): Inspect resolved colors, typography and spacing, and copy colors and fonts for Disfora.
-- [Bootstrap 6 showcase]({{ '/skins/demo' | absolute_url }}): Compare Bootstrap components in the current site skin, with Bootstrap defaults or with a bundled skin.
-- [Sites built with chulapa2]({{ '/examples' | absolute_url }}): Real sites, each with its skin and source code.
-- [Demos]({{ '/demo' | absolute_url }}): One page for each layout, header type and feature, with its front matter.
-- [Components]({{ '/sink' | absolute_url }}): Every Markdown element and editorial component, rendered.
-- [Source code](https://github.com/dieghernan/chulapa2): The theme's repository, issues and releases.
+- [Skin catalog]({{ '/skins' | absolute_url }}): Every bundled skin
+- [Demos]({{ '/demo' | absolute_url }}): Layouts, headers and features, with their front matter
+- [Components]({{ '/sink' | absolute_url }}): Every Markdown element and component, rendered
+- [Source code](https://github.com/dieghernan/chulapa2): Repository, issues and releases

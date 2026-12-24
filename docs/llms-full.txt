@@ -7,7 +7,6 @@ include_on_search: false
 # llms.txt. _plugins/docs-markdown.rb keeps each page's Markdown source.
 sections: tutorials,how-to,reference,explanation
 ---
-{%- assign brand_open = '<span class="chulapa">' -%}
 # chulapa2 documentation
 
 > chulapa2 is a Jekyll theme for blogs, portfolios and personal sites, built on Bootstrap 6.
@@ -21,9 +20,9 @@ Source: {{ '/docs' | absolute_url }}
 
 ---
 
-# {{ doc.title | remove: brand_open | strip_html }}
+# {{ doc.title | strip_html }}
 
-{{ doc.subtitle | remove: brand_open | strip_html }}
+{{ doc.subtitle | strip_html }}
 
 Section: {{ site.series[section_id].label | strip_html }}
 URL: {{ doc.url | absolute_url }}
