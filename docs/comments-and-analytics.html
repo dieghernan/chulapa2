@@ -116,7 +116,6 @@
     <link rel="apple-touch-icon" href="https://dieghernan.github.io/chulapa2/apple-touch-icon.png">
     <link rel="manifest" href="https://dieghernan.github.io/chulapa2/manifest.webmanifest">
     <meta name="theme-color" content="#f6f7f8">
-    <meta name="msvalidate.01" content="F07FF910FAFB06BED8AADE1F9A53324A">
   </head>
   <body class="d-flex flex-column min-vh-100">
     <a class="visually-hidden-focusable" href="#chulapa-content">Skip to content</a>
@@ -522,10 +521,7 @@ for the settings for each provider.</p>
       .chulapa-chat-log table { overflow-wrap: normal; }
       #chulapa-chat .btn-close { --bs-btn-close-size: 1.5rem; }
       /* One line that grows with the question, where the browser supports it. */
-      #chulapa-chat-question { field-sizing: content; min-block-size: 2.75rem; max-block-size: 8rem; resize: none; }
-      /* Taller than a small button, to tap it easily. */
-      .chulapa-chat-clear { min-block-size: 2.25rem; }
-      .chulapa-chat-send { flex: none; inline-size: 2.75rem; block-size: 2.75rem; }
+      #chulapa-chat-question { field-sizing: content; max-block-size: 8rem; resize: none; }
       /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
       @media (width >= 1024px) {
         .chulapa-chat-open { inset-inline: 0; inline-size: fit-content; margin-inline: auto; }
@@ -569,10 +565,10 @@ for the settings for each provider.</p>
         <form class="w-100" data-chat="form">
           <label class="visually-hidden" for="chulapa-chat-question">Your question</label>
           <div class="d-flex align-items-end gap-2">
-            <textarea class="form-control" id="chulapa-chat-question" rows="1" maxlength="1000" placeholder="Ask a question"></textarea>
-            <button type="submit" class="btn-solid theme-accent btn-icon chulapa-chat-send" aria-label="Send"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+            <textarea class="form-control form-control-lg" id="chulapa-chat-question" rows="1" maxlength="1000" placeholder="Ask a question"></textarea>
+            <button type="submit" class="btn-solid theme-accent btn-lg btn-icon" aria-label="Send"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+            <button type="button" class="btn-outline theme-accent btn-lg btn-icon" data-chat="clear" aria-label="Start new chat" title="Start new chat" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
           </div>
-          <button type="button" class="btn-outline theme-accent btn-sm chulapa-chat-clear mt-2" data-chat="clear" hidden><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Start new chat</button>
           <p class="fs-xs fg-3 mt-2 mb-0">AI can make mistakes. Cloudflare processes your questions: do not share private data.</p>
         </form>
       </div>
