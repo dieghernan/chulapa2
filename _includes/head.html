@@ -20,7 +20,7 @@
 {%- assign custom_head = custom_head | strip -%}
 {%- assign custom_stylesheet = site.pages | where: 'url', '/assets/css/custom.css' | first -%}
 {%- unless custom_stylesheet -%}
-  {%- assign custom_stylesheet = site.static_files | where: 'relative_path', '/assets/css/custom.css' | first -%}
+  {%- assign custom_stylesheet = site.static_files | where: 'path', '/assets/css/custom.css' | first -%}
 {%- endunless -%}
 <head>
     <!-- chulapa2 Jekyll Theme - v1.0.0-alpha.2.dev -->

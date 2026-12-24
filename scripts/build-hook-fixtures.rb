@@ -42,3 +42,15 @@ site.posts.docs.clear
 site.render
 site.cleanup
 site.write
+
+# One page of a site with a plain custom.css, without front matter.
+plain = Jekyll::Site.new(config.merge(
+  "destination" => File.join(config["destination"], "..", "hooks-plain"),
+  "baseurl" => "/chulapa2/test/hooks-plain"
+))
+plain.read
+plain.pages.select! { |page| page.path == "test/markdown.md" || page.path == "assets/css/main.scss" }
+plain.static_files.replace([Jekyll::StaticFile.new(plain, File.join(hooks, "plain"), "/assets/css", "custom.css")])
+plain.posts.docs.clear
+plain.render
+plain.write

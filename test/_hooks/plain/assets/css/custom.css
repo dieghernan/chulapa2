@@ -1,0 +1,4 @@
+/* A stylesheet without front matter, which Jekyll copies as it is. */
+main {
+  outline-color: rgb(1, 2, 3);
+}

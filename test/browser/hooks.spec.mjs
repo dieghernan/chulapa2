@@ -33,6 +33,12 @@ test("places chulapa's custom hooks around the theme stylesheets and scripts", a
   await expect(footer).toHaveText(`Article footer for ${await page.locator("h1").first().textContent()}`);
 });
 
+test("links a plain custom.css after the theme's stylesheet", async ({ page }) => {
+  await page.goto("test/hooks-plain/test/markdown/");
+  await expect(page.locator('#maincss ~ link[href$="/assets/css/custom.css"]')).toHaveCount(1);
+  await expect(page.locator("main")).toHaveCSS("outline-color", "rgb(1, 2, 3)");
+});
+
 test("adds nothing without hooks or a custom stylesheet", async ({ request }) => {
   const html = await (await request.get("test/markdown/")).text();
   expect(html).not.toContain("custom.css");
