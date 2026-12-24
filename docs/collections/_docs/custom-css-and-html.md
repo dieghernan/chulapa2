@@ -23,8 +23,9 @@ article img:not([class]) {
 }
 ```
 
-The theme loads it after its own stylesheet. A plain `assets/css/custom.css`
-without front matter works too.
+The theme loads it after its own stylesheet. Keep the two `---` lines: without
+them, Jekyll does not compile the file. Plain CSS is valid in it, so you need
+no Sass.
 
 Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
 layer wins over every layer, so a broad rule such as `img { max-width: 95%; }`

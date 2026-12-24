@@ -50,7 +50,7 @@ The theme keeps its token rules outside the layers, so they override
 Bootstrap's defaults, and leaves utilities such as `.w-100` in charge of
 the elements they are applied to.
 
-Your `custom.css` loads last. Rules outside a layer override the theme and
+Your `custom.scss` loads last. Rules outside a layer override the theme and
 Bootstrap's utilities; rules in the `custom` layer give way to utilities.
 [Add your own CSS and HTML](custom-css-and-html) shows both.
 
@@ -78,5 +78,5 @@ in the wrong mode.
 A site can replace any theme file with its own copy, but the copy stops
 receiving fixes. The theme offers smaller entry points instead:
 [custom files](configuration#custom-files) for HTML in the head, at the end
-of the body or after each article, and `custom.css` or `custom.scss` for
+of the body or after each article, and `custom.scss` for
 styles. Keep copies for the rare cases these do not cover.
