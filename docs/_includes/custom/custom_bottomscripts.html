@@ -29,8 +29,11 @@
         </div>
         <div class="chulapa-chat-log d-flex flex-column gap-3" data-chat="log" role="log" aria-label="Conversation"></div>
         <p class="d-flex align-items-center gap-2 mb-0" role="status">
-          <span class="chulapa-chat-typing d-inline-flex gap-1 bg-1 rounded-top-8 rounded-end-8 p-3" data-chat="spinner" aria-hidden="true" hidden>
-            <span class="spinner-grow spinner-sm"></span><span class="spinner-grow spinner-sm"></span><span class="spinner-grow spinner-sm"></span>
+          <span class="d-inline-flex align-items-end gap-2" data-chat="spinner" aria-hidden="true" hidden>
+            <span class="avatar avatar-xs theme-inverse"><i class="bi bi-stars"></i></span>
+            <span class="chulapa-chat-typing d-inline-flex gap-1 bg-1 rounded-top-8 rounded-end-8 p-3">
+              <span class="spinner-grow spinner-sm"></span><span class="spinner-grow spinner-sm"></span><span class="spinner-grow spinner-sm"></span>
+            </span>
           </span>
           <span class="fs-sm fg-3" data-chat="status"></span>
         </p>

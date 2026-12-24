@@ -117,16 +117,30 @@ function addSources(element, { sources }) {
   element.append(details);
 }
 
+// Adds a row with the author's avatar and returns its bubble, which keeps a
+// square corner beside the avatar.
 function addMessage({ role, content }) {
-  const element = document.createElement("div");
-  // Each bubble keeps a square corner on its author's side.
-  if (role === "user") {
-    element.className = "align-self-end bg-inverse fg-contrast-inverse rounded-top-8 rounded-start-8 px-3 py-2 ms-5";
-    element.textContent = content;
-  } else element.className = "align-self-start bg-1 rounded-top-8 rounded-end-8 p-3";
-  log.append(element);
+  const user = role === "user";
+  const row = document.createElement("div");
+  row.className = `d-flex align-items-end gap-2 ${user ? "align-self-end" : "align-self-start"}`;
+  const avatar = document.createElement("span");
+  avatar.className = `avatar avatar-xs flex-shrink-0 ${user ? "theme-secondary" : "theme-inverse"}`;
+  avatar.setAttribute("aria-hidden", "true");
+  const icon = document.createElement("i");
+  icon.className = `bi ${user ? "bi-person-fill" : "bi-stars"}`;
+  avatar.append(icon);
+  const bubble = document.createElement("div");
+  if (user) {
+    bubble.className = "min-w-0 bg-inverse fg-contrast-inverse rounded-top-8 rounded-start-8 px-3 py-2";
+    bubble.textContent = content;
+    row.append(bubble, avatar);
+  } else {
+    bubble.className = "min-w-0 bg-1 rounded-top-8 rounded-end-8 p-3";
+    row.append(avatar, bubble);
+  }
+  log.append(row);
   refresh();
-  return element;
+  return bubble;
 }
 
 // The examples show while the conversation is empty. A new chat can start once
@@ -189,7 +203,7 @@ async function receive(body, answer, tools, shown) {
 
 function fail(error, question, shown) {
   // The question returns to the field, so nothing has to be typed again.
-  for (const element of shown) element.remove();
+  for (const bubble of shown) bubble.parentElement.remove();
   if (!field.value) field.value = question;
   showProgress();
   if (error === STOPPED) return;
