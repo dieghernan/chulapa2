@@ -6,7 +6,9 @@ import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SITE = "https://dieghernan.github.io/chulapa2";
+// The url and baseurl of docs/_config.yml, which the built pages link to.
+const BASEURL = "/chulapa2";
+const SITE = `https://dieghernan.github.io${BASEURL}`;
 const ROOT = fileURLToPath(new URL("../../docs/_site", import.meta.url));
 const TYPES = { ".css": "text/css", ".html": "text/html", ".js": "text/javascript", ".svg": "image/svg+xml" };
 const ANSWER = `### Steps
@@ -32,7 +34,7 @@ test.beforeEach(async ({ context }) => {
     const url = new URL(route.request().url());
     if (url.hostname === "cdn.jsdelivr.net") return route.continue();
     if (!url.href.startsWith(SITE)) return route.abort();
-    const path = url.pathname.slice("/chulapa2".length);
+    const path = url.pathname.slice(BASEURL.length);
     const file = `${ROOT}${extname(path) ? path : `${path === "/" ? "/index" : path}.html`}`;
     if (!existsSync(file)) return route.fulfill({ status: 404 });
     return route.fulfill({ body: await readFile(file), contentType: TYPES[extname(file)] ?? "application/octet-stream" });
@@ -106,6 +108,7 @@ test("answers with formatted text, checked links and no injected HTML", async ({
 
 test("keeps the conversation between pages until a new chat", async ({ page }) => {
   const first = await openPanel(page);
+  await expect(first.panel.getByRole("button", { name: "Start new chat" })).toBeHidden();
   await first.ask("First question");
   await expect(first.log.getByText("Pages consulted (1)")).toBeVisible();
 
@@ -158,7 +161,9 @@ for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["deskto
     await expect(button).toBeVisible();
     const contents = page.locator(name === "phone" ? ".chulapa-sidetoc-toggle > button" : "#chulapa-sidetoc");
     const [a, b] = [await button.boundingBox(), await contents.boundingBox()];
-    expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+    // The widest gap between both boxes, negative when they overlap.
+    const gap = Math.max(b.x - a.x - a.width, a.x - b.x - b.width, b.y - a.y - a.height, a.y - b.y - b.height);
+    expect(gap, "gap between the button and the table of contents").toBeGreaterThanOrEqual(0);
 
     await button.click();
     const panel = page.getByRole("dialog", { name: "Ask the docs" });
