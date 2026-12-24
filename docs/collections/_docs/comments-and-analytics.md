@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 7
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 Comments and analytics are off until you configure them. Each service runs

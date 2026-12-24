@@ -5,6 +5,11 @@ series:
   - id: explanation
     order: 3
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Explanation
+    url: /docs#explanation
 ---
 
 A theme can make accessible, fast pages the default, but it cannot write

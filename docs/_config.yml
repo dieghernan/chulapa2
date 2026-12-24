@@ -254,10 +254,8 @@ defaults:
       show_sidetoc: true
       include_on_search: true
       search_priority: 2
+      # Each guide's breadcrumb_list names its section.
       show_breadcrumb: true
-      breadcrumb_list:
-        - label: Docs
-          url: /docs
   - scope:
       path: ""
       type: demo

@@ -5,6 +5,11 @@ series:
   - id: tutorials
     order: 1
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Tutorials
+    url: /docs#tutorials
 ---
 
 In this tutorial you create a website with <span class="chulapa">chulapa2</span> and publish

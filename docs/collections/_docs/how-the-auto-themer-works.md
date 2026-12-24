@@ -5,6 +5,11 @@ series:
   - id: explanation
     order: 2
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Explanation
+    url: /docs#explanation
 ---
 
 A site's look depends on dozens of colors: buttons, links, borders,

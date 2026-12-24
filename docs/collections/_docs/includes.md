@@ -5,6 +5,11 @@ series:
   - id: reference
     order: 4
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Reference
+    url: /docs#reference
 ---
 
 Add these includes to Markdown or HTML pages with

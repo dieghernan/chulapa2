@@ -6,6 +6,11 @@ series:
     order: 6
   - id: appearance-previews
     order: 4
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Reference
+    url: /docs#reference
 ---
 
 {%- capture highlight_catalog -%}{%- include highlight/catalog.html -%}{%- endcapture -%}

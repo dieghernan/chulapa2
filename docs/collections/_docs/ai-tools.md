@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 11
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 <span class="chulapa">chulapa2</span> publishes its documentation in a form

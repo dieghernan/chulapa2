@@ -5,6 +5,11 @@ series:
   - id: tutorials
     order: 2
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Tutorials
+    url: /docs#tutorials
 ---
 
 In this tutorial you add a blog post with a photo, write your About page,

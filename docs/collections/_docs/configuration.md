@@ -5,6 +5,11 @@ series:
   - id: reference
     order: 1
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Reference
+    url: /docs#reference
 ---
 
 This page lists the site settings that <span class="chulapa">chulapa2</span>

@@ -5,6 +5,11 @@ series:
   - id: reference
     order: 3
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: Reference
+    url: /docs#reference
 ---
 
 <span class="chulapa">chulapa2</span> styles pages with Bootstrap

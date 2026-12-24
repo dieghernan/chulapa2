@@ -5,6 +5,11 @@ series:
   - id: how-to
     order: 1
 render_with_liquid: false
+breadcrumb_list:
+  - label: Docs
+    url: /docs
+  - label: How-to guides
+    url: /docs#how-to
 ---
 
 Use this guide when you already have a Jekyll site and build it with Bundler.
