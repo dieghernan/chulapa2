@@ -249,13 +249,13 @@
         <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
-      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
-        <div class="lg:container py-7">
+      <header class="chulapa-header text-start">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
-            <div class="col-12">
-              <h1 class="p-name">Syntax highlighting palettes</h1>
-              <hr class="chulapa-hero-divider mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Preview every code highlighting palette</p>
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Syntax highlighting palettes</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Preview every code highlighting palette</p>
+              <hr class="mb-0">
             </div>
           </div>
         </div>
@@ -275,57 +275,7 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices lg:grid-cols-2 bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">Reference</p>
-    <p class="mb-0">Page 6 of 6</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="6" max="6" aria-label="Reference progress, Page 6 of 6">6 of 6</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/seo-and-feeds" title="SEO, feeds and structured data"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: SEO, feeds and structured data</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
-      <nav aria-label="Reference">
-        <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/configuration">Configuration</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/theming">Theming and skins</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/includes">Public includes</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">Appearance previews</p>
-    <p class="mb-0">Preview 4 of 4</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="4" max="4" aria-label="Appearance previews progress, Preview 4 of 4">4 of 4</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/variables" title="Skin variables"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Skin variables</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All appearance previews<span class="visually-hidden">: Appearance previews</span></summary>
-      <nav aria-label="Appearance previews">
-        <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/sink">Components</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/variables">Skin variables</a></li>
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-</div>
-<!-- /chulapa-search-skip -->
-<p>Pick a palette to preview it on the code below. The selector changes only
+              <p>Pick a palette to preview it on the code below. The selector changes only
 this page. To use a palette on your site, copy the setting it shows into
 <code class="language-plaintext highlighter-rouge">_config.yml</code>, as <a href="theming#syntax-highlighting-palettes">Theming and skins</a>
 explains.</p>
@@ -542,6 +492,60 @@ to see both. The other palettes keep their own colors in both modes.</p>
 <span class="gd">-  highlight: default
 </span><span class="gi">+  highlight: github
 </span></code></pre></div></div>
+
+<div class="mt-8">
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices lg:grid-cols-2 bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">Reference</p>
+    <p class="mb-0">Page 6 of 6</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="6" max="6" aria-label="Reference progress, Page 6 of 6">6 of 6</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/seo-and-feeds" title="SEO, feeds and structured data"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: SEO, feeds and structured data</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
+      <nav aria-label="Reference">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/configuration">Configuration</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/theming">Theming and skins</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/includes">Public includes</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/seo-and-feeds">SEO, feeds and structured data</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">Appearance previews</p>
+    <p class="mb-0">Preview 4 of 4</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="4" max="4" aria-label="Appearance previews progress, Preview 4 of 4">4 of 4</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Appearance previews previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/variables" title="Skin variables"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Skin variables</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All appearance previews<span class="visually-hidden">: Appearance previews</span></summary>
+      <nav aria-label="Appearance previews">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/sink">Components</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/variables">Skin variables</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Syntax highlighting palettes <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+</div>
 
             </div>
           </article>

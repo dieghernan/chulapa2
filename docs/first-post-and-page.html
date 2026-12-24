@@ -233,13 +233,13 @@
         <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
-      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
-        <div class="lg:container py-7">
+      <header class="chulapa-header text-start">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
-            <div class="col-12">
-              <h1 class="p-name">Add a post, a page and an image</h1>
-              <hr class="chulapa-hero-divider mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Grow the site from the first tutorial</p>
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Add a post, a page and an image</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Grow the site from the first tutorial</p>
+              <hr class="mb-0">
             </div>
           </div>
         </div>
@@ -259,31 +259,7 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">Tutorials</p>
-    <p class="mb-0">Tutorial 2 of 2</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="2" max="2" aria-label="Tutorials progress, Tutorial 2 of 2">2 of 2</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Tutorials previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/create-a-site" title="Create a site"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Create a site</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All tutorials<span class="visually-hidden">: Tutorials</span></summary>
-      <nav aria-label="Tutorials">
-        <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/create-a-site">Create a site</a></li>
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Add a post, a page and an image <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-</div>
-<!-- /chulapa-search-skip -->
-<p>In this tutorial you add a blog post with a photo, write your About page,
+              <p>In this tutorial you add a blog post with a photo, write your About page,
 and create a new page linked from the menu. You continue with the <code class="language-plaintext highlighter-rouge">my-site</code>
 repository from <a href="create-a-site">Create a site</a> and keep working in the
 browser.</p>
@@ -416,6 +392,34 @@ its filename starts with a date that is not in the future.</p>
   <li>Copy editorial components, such as galleries, video and callouts, from
 your site’s <strong>Components</strong> page and its source, <code class="language-plaintext highlighter-rouge">_pages/sink.md</code>.</li>
 </ul>
+
+<div class="mt-8">
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">Tutorials</p>
+    <p class="mb-0">Tutorial 2 of 2</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="2" max="2" aria-label="Tutorials progress, Tutorial 2 of 2">2 of 2</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Tutorials previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/create-a-site" title="Create a site"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Create a site</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All tutorials<span class="visually-hidden">: Tutorials</span></summary>
+      <nav aria-label="Tutorials">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/create-a-site">Create a site</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Add a post, a page and an image <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+</div>
 
             </div>
           </article>

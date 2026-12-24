@@ -242,13 +242,13 @@
         <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
-      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
-        <div class="lg:container py-7">
+      <header class="chulapa-header text-start">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
-            <div class="col-12">
-              <h1 class="p-name">Set up the navbar and footer</h1>
-              <hr class="chulapa-hero-divider mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Add menu links, a logo and footer links</p>
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Set up the navbar and footer</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Add menu links, a logo and footer links</p>
+              <hr class="mb-0">
             </div>
           </div>
         </div>
@@ -268,40 +268,7 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">How-to guides</p>
-    <p class="mb-0">Guide 4 of 11</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="4" max="11" aria-label="How-to guides progress, Guide 4 of 11">4 of 11</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/auto-themer" title="Generate a theme from your color"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Generate a theme from your color</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/search" title="Add site search">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Add site search</span></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
-      <nav aria-label="How-to guides">
-        <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/install">Install the theme</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Set up the navbar and footer <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/search">Add site search</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/rich-content">Add rich content</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/optimize-images">Optimize your images</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/migrating-from-chulapa">Migrate from <span class="chulapa">chulapa</span></a></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-</div>
-<!-- /chulapa-search-skip -->
-<p>The navbar and footer appear on every page. Both read their settings from
+              <p>The navbar and footer appear on every page. Both read their settings from
 <code class="language-plaintext highlighter-rouge">_config.yml</code>, under <code class="language-plaintext highlighter-rouge">navbar</code> and <code class="language-plaintext highlighter-rouge">footer</code>. Restart <code class="language-plaintext highlighter-rouge">jekyll serve</code> after
 changing them.</p>
 
@@ -417,6 +384,43 @@ include <code class="language-plaintext highlighter-rouge">baseurl</code> in the
 submenu with the keyboard and follow each link, including the footer’s.
 The <a href="configuration#navbar">configuration reference</a> lists every navbar and
 footer key.</p>
+
+<div class="mt-8">
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">How-to guides</p>
+    <p class="mb-0">Guide 4 of 11</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="4" max="11" aria-label="How-to guides progress, Guide 4 of 11">4 of 11</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="How-to guides previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/auto-themer" title="Generate a theme from your color"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Generate a theme from your color</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/search" title="Add site search">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Add site search</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All how-to guides<span class="visually-hidden">: How-to guides</span></summary>
+      <nav aria-label="How-to guides">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/install">Install the theme</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/choose-a-skin">Choose a skin and color modes</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/auto-themer">Generate a theme from your color</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Set up the navbar and footer <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/search">Add site search</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/comments-and-analytics">Add comments and analytics</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/rich-content">Add rich content</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/optimize-images">Optimize your images</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/custom-css-and-html">Add your own CSS and HTML</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/ai-tools">Use <span class="chulapa">chulapa2</span> with AI tools</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/migrating-from-chulapa">Migrate from <span class="chulapa">chulapa</span></a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+</div>
 
             </div>
           </article>

@@ -237,13 +237,13 @@
         <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
-      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
-        <div class="lg:container py-7">
+      <header class="chulapa-header text-start">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
-            <div class="col-12">
-              <h1 class="p-name">SEO, feeds and structured data</h1>
-              <hr class="chulapa-hero-divider mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">Metadata for search engines, social networks and feed readers</p>
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">SEO, feeds and structured data</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">Metadata for search engines, social networks and feed readers</p>
+              <hr class="mb-0">
             </div>
           </div>
         </div>
@@ -263,35 +263,7 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">Reference</p>
-    <p class="mb-0">Page 5 of 6</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="5" max="6" aria-label="Reference progress, Page 5 of 6">5 of 6</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/includes" title="Public includes"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Public includes</span></a>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/syntax-highlighting" title="Syntax highlighting palettes">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Syntax highlighting palettes</span></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
-      <nav aria-label="Reference">
-        <ol class="mb-0 ps-6">
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/configuration">Configuration</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/theming">Theming and skins</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/includes">Public includes</a></li>
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">SEO, feeds and structured data <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/syntax-highlighting">Syntax highlighting palettes</a></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-</div>
-<!-- /chulapa-search-skip -->
-<p><span class="chulapa">chulapa2</span> writes the metadata in each page’s
+              <p><span class="chulapa">chulapa2</span> writes the metadata in each page’s
 <code class="language-plaintext highlighter-rouge">&lt;head&gt;</code>: title, description, canonical link, sharing tags, feed links and a
 JSON-LD graph. It works without settings and improves with the keys below.</p>
 
@@ -547,6 +519,38 @@ author. Author cards are <code class="language-plaintext highlighter-rouge">h-ca
 receive Webmentions, add your endpoint’s <code class="language-plaintext highlighter-rouge">&lt;link&gt;</code> to
 <code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code>. A custom list layout can set
 <code class="language-plaintext highlighter-rouge">chulapa_microformats_feed: true</code> to become an <code class="language-plaintext highlighter-rouge">h-feed</code>.</p>
+
+<div class="mt-8">
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">Reference</p>
+    <p class="mb-0">Page 5 of 6</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="5" max="6" aria-label="Reference progress, Page 5 of 6">5 of 6</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Reference previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/includes" title="Public includes"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous<span class="visually-hidden">: Public includes</span></a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/syntax-highlighting" title="Syntax highlighting palettes">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: Syntax highlighting palettes</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All reference pages<span class="visually-hidden">: Reference</span></summary>
+      <nav aria-label="Reference">
+        <ol class="mb-0 ps-6">
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/configuration">Configuration</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/front-matter">Front matter and layouts</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/theming">Theming and skins</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/includes">Public includes</a></li>
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">SEO, feeds and structured data <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/syntax-highlighting">Syntax highlighting palettes</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+</div>
 
             </div>
           </article>

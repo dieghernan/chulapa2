@@ -234,13 +234,13 @@
         <data class="u-photo" value="https://dieghernan.github.io/assets/img/site/avatar.png"></data>
         <span class="p-region">Madrid, Spain</span>
       </span>
-      <header class="chulapa-header text-center chulapa-hero d-flex align-items-center position-relative z-0">
-        <div class="lg:container py-7">
+      <header class="chulapa-header text-start">
+        <div class="lg:container pt-7">
           <div class="row justify-content-center">
-            <div class="col-12">
-              <h1 class="p-name">Architecture on Bootstrap 6</h1>
-              <hr class="chulapa-hero-divider mx-auto my-5">
-              <p class="chulapa-subtitle p-summary fs-2xl">How the theme turns settings into pages, and why it is built this way</p>
+            <div class="col-12 lg:col-8">
+              <h1 class="p-name fs-4xl">Architecture on Bootstrap 6</h1>
+              <p class="chulapa-subtitle p-summary fs-lg">How the theme turns settings into pages, and why it is built this way</p>
+              <hr class="mb-0">
             </div>
           </div>
         </div>
@@ -260,32 +260,7 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <!-- chulapa-search-skip -->
-<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
-  <div class="chulapa-series min-w-0">
-    <p class="fw-bold mb-0">Explanation</p>
-    <p class="mb-0">Page 1 of 3</p>
-    <div class="chulapa-series-controls">
-      <progress class="chulapa-series-progress" value="1" max="3" aria-label="Explanation progress, Page 1 of 3">1 of 3</progress>
-      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Explanation previous and next">
-        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</a>
-        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/how-the-auto-themer-works" title="How the Auto Themer works">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: How the Auto Themer works</span></a>
-      </nav>
-    </div>
-    <details class="chulapa-series-index mt-2">
-      <summary>All explanation pages<span class="visually-hidden">: Explanation</span></summary>
-      <nav aria-label="Explanation">
-        <ol class="mb-0 ps-6">
-        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Architecture on Bootstrap 6 <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/how-the-auto-themer-works">How the Auto Themer works</a></li>
-        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/accessibility-and-performance">Accessibility and performance</a></li>
-        </ol>
-      </nav>
-    </details>
-  </div>
-</div>
-<!-- /chulapa-search-skip -->
-<p><span class="chulapa">chulapa2</span> is a Jekyll theme with as little of
+              <p><span class="chulapa">chulapa2</span> is a Jekyll theme with as little of
 its own machinery as possible. Bootstrap 6 supplies the components, the
 utilities and the color modes. The theme adds layouts, a few components of
 its own and the settings that tie them to <code class="language-plaintext highlighter-rouge">_config.yml</code>.</p>
@@ -360,6 +335,35 @@ receiving fixes. The theme offers smaller entry points instead:
 <a href="configuration#custom-files">custom files</a> for HTML in the head, at the end
 of the body or after each article, and <code class="language-plaintext highlighter-rouge">custom.scss</code> for styles. Keep
 copies for the rare cases these do not cover.</p>
+
+<div class="mt-8">
+
+<!-- chulapa-search-skip -->
+<div class="chulapa-series-indices bg-1 rounded-5 p-4 small mb-5">
+  <div class="chulapa-series min-w-0">
+    <p class="fw-bold mb-0">Explanation</p>
+    <p class="mb-0">Page 1 of 3</p>
+    <div class="chulapa-series-controls">
+      <progress class="chulapa-series-progress" value="1" max="3" aria-label="Explanation progress, Page 1 of 3">1 of 3</progress>
+      <nav class="chulapa-series-nav mt-1 d-grid grid-cols-2 gap-1" aria-label="Explanation previous and next">
+        <a class="btn-outline btn-sm chulapa-series-link disabled" role="link" aria-disabled="true"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</a>
+        <a class="btn-outline btn-sm chulapa-series-link" href="/chulapa2/docs/how-the-auto-themer-works" title="How the Auto Themer works">Next<i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">: How the Auto Themer works</span></a>
+      </nav>
+    </div>
+    <details class="chulapa-series-index mt-2">
+      <summary>All explanation pages<span class="visually-hidden">: Explanation</span></summary>
+      <nav aria-label="Explanation">
+        <ol class="mb-0 ps-6">
+        <li><span class="chulapa-series-item fw-bold fg-3" aria-current="page">Architecture on Bootstrap 6 <i class="bi bi-arrow-left" aria-hidden="true"></i></span></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/how-the-auto-themer-works">How the Auto Themer works</a></li>
+        <li><a class="chulapa-series-item text-decoration-none" href="/chulapa2/docs/accessibility-and-performance">Accessibility and performance</a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+<!-- /chulapa-search-skip -->
+</div>
 
             </div>
           </article>
