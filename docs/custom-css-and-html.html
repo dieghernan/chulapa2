@@ -315,8 +315,9 @@ so theme updates keep reaching your site.</p>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p>The theme loads it after its own stylesheet. A plain <code class="language-plaintext highlighter-rouge">assets/css/custom.css</code>
-without front matter works too.</p>
+<p>The theme loads it after its own stylesheet. Keep the two <code class="language-plaintext highlighter-rouge">---</code> lines: without
+them, Jekyll does not compile the file and the theme does not load it. Plain
+CSS is valid in it, so you need no Sass.</p>
 
 <p>Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
 layer wins over every layer, so a broad rule such as <code class="language-plaintext highlighter-rouge">img { max-width: 95%; }</code>
@@ -417,7 +418,8 @@ theme version and keep your changes small.</p>
 <h2 id="check-the-result" aria-label="Check the result">Check the result<a href="#check-the-result" class="chulapa-heading-anchor" title="Permalink to Check the result"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Check the result</span></a></h2>
 
 <p>Restart <code class="language-plaintext highlighter-rouge">jekyll serve</code>, open a page and inspect its source: your HTML
-appears at the hook’s position and <code class="language-plaintext highlighter-rouge">custom.css</code> loads after <code class="language-plaintext highlighter-rouge">main.css</code>.
+appears at the hook’s position, and <code class="language-plaintext highlighter-rouge">custom.css</code>, compiled from your
+<code class="language-plaintext highlighter-rouge">custom.scss</code>, loads after <code class="language-plaintext highlighter-rouge">main.css</code>.
 The <a href="configuration#custom-files">configuration reference</a> lists the hooks
 and the Sass output options.</p>
 

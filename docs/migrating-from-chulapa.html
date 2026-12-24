@@ -589,7 +589,8 @@ and <code class="language-plaintext highlighter-rouge">ItemList</code> JSON-LD a
 hooks in <code class="language-plaintext highlighter-rouge">_includes/custom/</code>, and <code class="language-plaintext highlighter-rouge">assets/css/custom.scss</code>, now compiled
 with Dart Sass. Dart Sass deprecates <code class="language-plaintext highlighter-rouge">@import</code> and the global color
 functions, so prefer <code class="language-plaintext highlighter-rouge">@use</code> and module functions such as
-<code class="language-plaintext highlighter-rouge">color.adjust()</code>. A plain <code class="language-plaintext highlighter-rouge">assets/css/custom.css</code> also works.
+<code class="language-plaintext highlighter-rouge">color.adjust()</code>. If your site has a plain <code class="language-plaintext highlighter-rouge">assets/css/custom.css</code>, rename
+it to <code class="language-plaintext highlighter-rouge">custom.scss</code> and add empty front matter.
 If your site overrides <code class="language-plaintext highlighter-rouge">_layouts/default.html</code> only to add content to
 every article, such as support links, Webmentions or a comment embed,
 move that content to the new
@@ -768,7 +769,7 @@ record the decisions behind each skin.</p>
 The legacy key <code class="language-plaintext highlighter-rouge">googlefonts</code> still works. If it listed a stylesheet from
 another provider, move that link to <code class="language-plaintext highlighter-rouge">_includes/custom/custom_head.html</code>.
 For self-hosted fonts, declare the font files with <code class="language-plaintext highlighter-rouge">@font-face</code> in
-<code class="language-plaintext highlighter-rouge">assets/css/custom.css</code>.</p>
+<code class="language-plaintext highlighter-rouge">assets/css/custom.scss</code>.</p>
 
 <h2 id="mathjax" aria-label="MathJax">MathJax<a href="#mathjax" class="chulapa-heading-anchor" title="Permalink to MathJax"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to MathJax</span></a></h2>
 
@@ -1365,7 +1366,7 @@ Set them through <code class="language-plaintext highlighter-rouge">vars</code> 
 
 <p>Bootstrap 6 keeps its utilities in a cascade layer and drops <code class="language-plaintext highlighter-rouge">!important</code>.
 CSS outside a layer always wins over layered CSS, whatever its
-specificity. Global element rules in <code class="language-plaintext highlighter-rouge">custom.css</code>, such as
+specificity. Global element rules in <code class="language-plaintext highlighter-rouge">custom.scss</code>, such as
 <code class="language-plaintext highlighter-rouge">img { max-width: 95%; }</code>, were harmless in <span class="chulapa">chulapa</span>. In <span class="chulapa">chulapa2</span> they
 override utilities such as <code class="language-plaintext highlighter-rouge">.w-100</code> and break the theme’s thumbnails and
 banners. Delete rules that <span class="chulapa">chulapa2</span> already covers. Scope the rest to your

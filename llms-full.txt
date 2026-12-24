@@ -1397,8 +1397,9 @@ article img:not([class]) {
 }
 ```
 
-The theme loads it after its own stylesheet. A plain `assets/css/custom.css`
-without front matter works too.
+The theme loads it after its own stylesheet. Keep the two `---` lines: without
+them, Jekyll does not compile the file and the theme does not load it. Plain
+CSS is valid in it, so you need no Sass.
 
 Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
 layer wins over every layer, so a broad rule such as `img { max-width: 95%; }`
@@ -1484,7 +1485,8 @@ theme version and keep your changes small.
 ## Check the result
 
 Restart `jekyll serve`, open a page and inspect its source: your HTML
-appears at the hook's position and `custom.css` loads after `main.css`.
+appears at the hook's position, and `custom.css`, compiled from your
+`custom.scss`, loads after `main.css`.
 The [configuration reference](configuration#custom-files) lists the hooks
 and the Sass output options.
 
@@ -1781,7 +1783,8 @@ These settings and front matter keys behave as in chulapa:
   hooks in `_includes/custom/`, and `assets/css/custom.scss`, now compiled
   with Dart Sass. Dart Sass deprecates `@import` and the global color
   functions, so prefer `@use` and module functions such as
-  `color.adjust()`. A plain `assets/css/custom.css` also works.
+  `color.adjust()`. If your site has a plain `assets/css/custom.css`, rename
+  it to `custom.scss` and add empty front matter.
   If your site overrides `_layouts/default.html` only to add content to
   every article, such as support links, Webmentions or a comment embed,
   move that content to the new
@@ -1905,7 +1908,7 @@ Use `google_fonts` for stylesheets from `https://fonts.googleapis.com/`.
 The legacy key `googlefonts` still works. If it listed a stylesheet from
 another provider, move that link to `_includes/custom/custom_head.html`.
 For self-hosted fonts, declare the font files with `@font-face` in
-`assets/css/custom.css`.
+`assets/css/custom.scss`.
 
 ## MathJax
 
@@ -2313,7 +2316,7 @@ Set them through `vars` or the custom properties in the
 
 Bootstrap 6 keeps its utilities in a cascade layer and drops `!important`.
 CSS outside a layer always wins over layered CSS, whatever its
-specificity. Global element rules in `custom.css`, such as
+specificity. Global element rules in `custom.scss`, such as
 `img { max-width: 95%; }`, were harmless in chulapa. In chulapa2 they
 override utilities such as `.w-100` and break the theme's thumbnails and
 banners. Delete rules that chulapa2 already covers. Scope the rest to your
@@ -2664,7 +2667,7 @@ Add these files to extend every page. They need no configuration.
 | `_includes/custom/custom_head.html` | HTML | At the end of `<head>`, after the stylesheets. |
 | `_includes/custom/custom_bottomscripts.html` | HTML | At the end of `<body>`, after the theme scripts. |
 | `_includes/custom/custom_article_footer.html` | HTML with Liquid | On `default` and the layouts built on it, after the article content and citation, before the footer components. |
-| `assets/css/custom.scss` or `assets/css/custom.css` | Sass with empty front matter, or plain CSS | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. |
+| `assets/css/custom.scss` | Sass or plain CSS, after empty front matter | Loaded after the theme stylesheet, `main.css`. Sass compiles with Dart Sass. |
 
 ## Stylesheet output
 
@@ -3197,7 +3200,7 @@ The cascade applies these stages in order, the later winning:
 3. The skin.
 4. Configured bases, such as `primary-base`.
 5. Other `vars` tokens, on the root or a component.
-6. Custom CSS loaded afterwards, such as `custom.css`.
+6. Custom CSS loaded afterwards, such as `custom.scss`.
 
 The theme writes its stages as unlayered rules at `:root` specificity, so
 any later `:root` or component rule overrides them.
@@ -3774,7 +3777,7 @@ The theme keeps its token rules outside the layers, so they override
 Bootstrap's defaults, and leaves utilities such as `.w-100` in charge of
 the elements they are applied to.
 
-Your `custom.css` loads last. Rules outside a layer override the theme and
+Your `custom.scss` loads last. Rules outside a layer override the theme and
 Bootstrap's utilities; rules in the `custom` layer give way to utilities.
 [Add your own CSS and HTML](custom-css-and-html) shows both.
 
@@ -3802,8 +3805,8 @@ in the wrong mode.
 A site can replace any theme file with its own copy, but the copy stops
 receiving fixes. The theme offers smaller entry points instead:
 [custom files](configuration#custom-files) for HTML in the head, at the end
-of the body or after each article, and `custom.css` or `custom.scss` for
-styles. Keep copies for the rare cases these do not cover.
+of the body or after each article, and `custom.scss` for styles. Keep
+copies for the rare cases these do not cover.
 
 ---
 
