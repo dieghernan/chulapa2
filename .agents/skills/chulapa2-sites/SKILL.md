@@ -37,10 +37,16 @@ Replace `main` with the site's tag or commit.
 | Image sizes and lighter copies | `optimize-images.md` |
 | Metadata, feeds and structured data | `seo-and-feeds.md` |
 
-The [components page](https://dieghernan.github.io/chulapa2/sink) shows each
-component rendered, and the [demos](https://dieghernan.github.io/chulapa2/demo)
-show each layout with its front matter. For Bootstrap, use its
-[documentation index](https://getbootstrap.com/llms.txt).
+For working markup, read the source of the
+[components page](https://dieghernan.github.io/chulapa2/sink), in
+`docs/_pages/sink.md` of the same repository, and of the
+[demos](https://dieghernan.github.io/chulapa2/demo), in
+`docs/collections/_demo/`. The published pages follow `main`, so a site with a
+pinned version may differ.
+
+For Bootstrap, use its [documentation index](https://getbootstrap.com/llms.txt).
+The markup is in [one large file](https://getbootstrap.com/llms-full.txt):
+download it and search for the component instead of reading it whole.
 
 ## Choose the solution
 
@@ -63,13 +69,15 @@ common ones:
 
 | Do not write | Bootstrap 6 |
 | --- | --- |
-| `btn btn-primary` | `btn-solid theme-primary` |
+| `btn-primary`, `btn-outline-primary` | `btn-solid theme-primary`, `btn-outline theme-primary` |
 | `mr-2`, `ml-auto` | `me-2`, `ms-auto` |
 | `d-md-flex`, `col-md-6` | `md:d-flex`, `md:col-6` |
-| `text-muted` | `fg-secondary` |
+| `text-muted` | `fg-3`, or `fg-2` for more contrast |
 | `modal`, `offcanvas`, `dropdown-menu` | `dialog`, `drawer`, `menu` |
 
-Check any class you are not sure of in the stylesheet that the page loads.
+Check any class you are not sure of in the Bootstrap stylesheet that a built
+page links in its `<head>`. Colons are escaped there, so look for
+`md\:col-4`.
 
 **Older breakpoints.** Bootstrap 6 uses 576, 768, 1024, 1280 and 1536px, not
 992 and 1200px.
@@ -77,6 +85,11 @@ Check any class you are not sure of in the stylesheet that the page loads.
 **Handmade versions of theme components.** The theme has callouts,
 citations, series panels, copy buttons, galleries with a full-screen viewer,
 and document lists.
+
+**Repeated IDs.** Every Markdown heading gets an ID from its text, so a dialog
+with `id="data-credits"` clashes with a "Data credits" heading, and its button
+stops working. In the content, name a dialog with `aria-label`: a title with an
+ID gets a heading permalink.
 
 **Broad CSS rules.** Rules outside a cascade layer win over Bootstrap's
 utilities. Scope them to the site's content, and do not override the theme's
@@ -88,12 +101,14 @@ Awesome icon, because Bootstrap Icons covers the rest. Load only the fonts in
 use.
 
 **Options out of habit.** A side table of contents helps on a long page with
-several sections, not on a short one. Decide each option for its page.
+several sections, not on a short one. Decide each option for its page, and do
+not add a second color mode unless the user asks.
 
 ## Verify
 
 Build the site with `bundle exec jekyll build` into a temporary folder, and
-restart a running server after changing `_config.yml`. Then:
+restart a running server after changing `_config.yml`. If the site has its own
+tests, run them too: its workflows show how. Then:
 
 1. Look for build warnings, such as a missing layout.
 2. List the classes that no stylesheet defines. Use
@@ -106,11 +121,13 @@ restart a running server after changing `_config.yml`. Then:
    ```
 
    Its results are leads, not errors: some classes only identify an element,
-   as a few `chulapa-*` names do. It does not see classes that JavaScript
+   such as `card-text` and a few `chulapa-*` names. It does not see classes that JavaScript
    adds, nor classes that exist but are misused.
-3. Open the changed pages at mobile and desktop widths, in light and dark
-   mode if the site has both. Check the keyboard focus, the contrast, the
-   alternative text of images and the browser console. Stylesheets use
+3. Open the changed pages at mobile and desktop widths. Check both color modes
+   if `_config.yml` sets `use-dual-mode` or `chulapa-skin-dark`. Check the
+   keyboard focus, the alternative text of images, repeated IDs and the
+   browser console. Text needs a contrast of 4.5:1, also over a header photo,
+   and large text and control boundaries 3:1. Stylesheets use
    absolute URLs, so preview with `bundle exec jekyll serve`, which sets the
    local address.
 
