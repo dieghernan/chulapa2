@@ -119,10 +119,11 @@ function addSources(element, { sources }) {
 
 function addMessage({ role, content }) {
   const element = document.createElement("div");
+  // Each bubble keeps a square corner on its author's side.
   if (role === "user") {
-    element.className = "align-self-end theme-accent theme-subtle rounded-3 px-3 py-2";
+    element.className = "align-self-end bg-inverse fg-contrast-inverse rounded-top-8 rounded-start-8 px-3 py-2 ms-5";
     element.textContent = content;
-  }
+  } else element.className = "align-self-start bg-1 rounded-top-8 rounded-end-8 p-3";
   log.append(element);
   refresh();
   return element;
