@@ -485,6 +485,8 @@ footer key.</p>
       #chulapa-chat .btn-close { --bs-btn-close-size: 1.5rem; }
       /* One line that grows with the question, where the browser supports it. */
       #chulapa-chat-question { field-sizing: content; min-block-size: 2.75rem; max-block-size: 8rem; resize: none; }
+      /* Taller than a small button, to tap it easily. */
+      .chulapa-chat-clear { min-block-size: 2.25rem; }
       .chulapa-chat-send { flex: none; inline-size: 2.75rem; block-size: 2.75rem; }
       /* From lg, the table of contents takes the right side, so the button moves to the center, and the footer leaves room for it at the end of the page. */
       @media (width >= 1024px) {
@@ -500,7 +502,6 @@ footer key.</p>
             data-endpoint="https://chulapa2-docs-chat.dieghernan.workers.dev/chat">
       <div class="drawer-header theme-accent theme-subtle">
         <h2 class="drawer-title fs-lg flex-grow-1" id="chulapa-chat-title">Ask the docs</h2>
-        <button type="button" class="btn-text theme-accent btn-sm me-2" data-chat="clear" hidden>New chat</button>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div class="drawer-body d-flex flex-column gap-3">
@@ -533,6 +534,7 @@ footer key.</p>
             <textarea class="form-control" id="chulapa-chat-question" rows="1" maxlength="1000" placeholder="Ask a question"></textarea>
             <button type="submit" class="btn-solid theme-accent btn-icon chulapa-chat-send" aria-label="Send"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
           </div>
+          <button type="button" class="btn-outline theme-accent btn-sm chulapa-chat-clear mt-2" data-chat="clear" hidden><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Start new chat</button>
           <p class="fs-xs fg-3 mt-2 mb-0">AI can make mistakes. Cloudflare processes your questions: do not share private data.</p>
         </form>
       </div>
