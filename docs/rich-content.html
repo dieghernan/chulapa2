@@ -432,6 +432,17 @@ confirms each copy in the same way. Keep the button inside the page content.</p>
 
 <h2 id="math" aria-label="Math">Math<a href="#math" class="chulapa-heading-anchor" title="Permalink to Math"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Math</span></a></h2>
 
+<p>Write formulas in one of two ways:</p>
+
+<ul>
+  <li><strong>MathJax</strong> reads LaTeX, the usual notation for formulas. It suits pages
+with many formulas, and loads a script on the pages that use it.</li>
+  <li><strong>MathML</strong> is HTML that browsers draw themselves. It needs no setting and
+no script, so it suits pages with a few formulas.</li>
+</ul>
+
+<h3 id="latex-with-mathjax" aria-label="LaTeX with MathJax">LaTeX with MathJax<a href="#latex-with-mathjax" class="chulapa-heading-anchor" title="Permalink to LaTeX with MathJax"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to LaTeX with MathJax</span></a></h3>
+
 <p>Set <code class="language-plaintext highlighter-rouge">mathjax: true</code> in the front matter and write the formula between <code class="language-plaintext highlighter-rouge">$$</code>:</p>
 
 <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>The area of a circle is $$A = <span class="se">\p</span>i r^2$$.
@@ -443,6 +454,39 @@ $$
 
 <p>A formula on its own lines shows as a centered block. See both forms in
 the <a href="../demo/04-hero-project#mathematics">math demo</a>.</p>
+
+<h3 id="mathml-without-a-script" aria-label="MathML without a script">MathML without a script<a href="#mathml-without-a-script" class="chulapa-heading-anchor" title="Permalink to MathML without a script"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to MathML without a script</span></a></h3>
+
+<p>Write a <code class="language-plaintext highlighter-rouge">&lt;math&gt;</code> element in the Markdown file. Add <code class="language-plaintext highlighter-rouge">display="block"</code> to show
+the formula as a centered block:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>The area of a circle is <span class="nt">&lt;math&gt;&lt;mi&gt;</span>A<span class="nt">&lt;/mi&gt;&lt;mo&gt;</span>=<span class="nt">&lt;/mo&gt;&lt;mi&gt;</span>π<span class="nt">&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;</span>r<span class="nt">&lt;/mi&gt;&lt;mn&gt;</span>2<span class="nt">&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;</span>.
+
+<span class="nt">&lt;math</span> <span class="na">display=</span><span class="s">"block"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;mfrac&gt;&lt;mn&gt;</span>1<span class="nt">&lt;/mn&gt;&lt;mn&gt;</span>2<span class="nt">&lt;/mn&gt;&lt;/mfrac&gt;</span>
+  <span class="nt">&lt;mo&gt;</span>+<span class="nt">&lt;/mo&gt;</span>
+  <span class="nt">&lt;mfrac&gt;&lt;mn&gt;</span>1<span class="nt">&lt;/mn&gt;&lt;mn&gt;</span>3<span class="nt">&lt;/mn&gt;&lt;/mfrac&gt;</span>
+  <span class="nt">&lt;mo&gt;</span>=<span class="nt">&lt;/mo&gt;</span>
+  <span class="nt">&lt;mfrac&gt;&lt;mn&gt;</span>5<span class="nt">&lt;/mn&gt;&lt;mn&gt;</span>6<span class="nt">&lt;/mn&gt;&lt;/mfrac&gt;</span>
+<span class="nt">&lt;/math&gt;</span>
+</code></pre></div></div>
+
+<p>In these elements, <code class="language-plaintext highlighter-rouge">mi</code> is a variable, <code class="language-plaintext highlighter-rouge">mn</code> a number and <code class="language-plaintext highlighter-rouge">mo</code> an operator.
+MDN lists <a href="https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Element">every MathML element</a>.
+To avoid writing long formulas by hand, paste the LaTeX into
+<a href="https://temml.org/">Temml</a> and copy the MathML that it returns.</p>
+
+<ul>
+  <li>Leave <code class="language-plaintext highlighter-rouge">mathjax</code> out of the page’s front matter. With <code class="language-plaintext highlighter-rouge">mathjax: true</code>,
+MathJax also redraws the MathML on that page.</li>
+  <li>Wrap a wide formula in <code class="language-plaintext highlighter-rouge">&lt;div class="overflow-x-auto py-1"&gt;</code>, so that it
+scrolls on small screens.</li>
+  <li>Browsers use the math fonts on the reader’s device, so formulas can look
+different on each one. Without a math font, large symbols and parentheses
+may stay small.</li>
+</ul>
+
+<p>See the <a href="../demo/16-mathml">MathML demo</a>.</p>
 
 <h2 id="footnotes" aria-label="Footnotes">Footnotes<a href="#footnotes" class="chulapa-heading-anchor" title="Permalink to Footnotes"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Footnotes</span></a></h2>
 
@@ -517,7 +561,7 @@ see the <a href="configuration#icons">icons reference</a>.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#line-numbers" class="nav-link">Line numbers</a></li><li class="nav-item d-block"><a href="#copy-buttons" class="nav-link">Copy buttons</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#callouts" class="nav-link">Callouts</a></li><li class="nav-item d-block"><a href="#quotes-with-a-source" class="nav-link">Quotes with a source</a></li><li class="nav-item d-block"><a href="#image-galleries-and-carousels" class="nav-link">Image galleries and carousels</a></li><li class="nav-item d-block"><a href="#video-and-audio" class="nav-link">Video and audio</a></li><li class="nav-item d-block"><a href="#diagrams" class="nav-link">Diagrams</a></li><li class="nav-item d-block"><a href="#line-numbers" class="nav-link">Line numbers</a></li><li class="nav-item d-block"><a href="#copy-buttons" class="nav-link">Copy buttons</a></li><li class="nav-item d-block"><a href="#math" class="nav-link">Math</a><ul class="nav flex-column"><li class="nav-item d-block"><a href="#latex-with-mathjax" class="nav-link">LaTeX with MathJax</a></li><li class="nav-item d-block"><a href="#mathml-without-a-script" class="nav-link">MathML without a script</a></li></ul></li><li class="nav-item d-block"><a href="#footnotes" class="nav-link">Footnotes</a></li><li class="nav-item d-block"><a href="#icons" class="nav-link">Icons</a></li></ul>
                 </nav>
               </div>
             </dialog>

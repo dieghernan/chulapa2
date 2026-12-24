@@ -1259,6 +1259,15 @@ confirms each copy in the same way. Keep the button inside the page content.
 
 ## Math
 
+Write formulas in one of two ways:
+
+- **MathJax** reads LaTeX, the usual notation for formulas. It suits pages
+  with many formulas, and loads a script on the pages that use it.
+- **MathML** is HTML that browsers draw themselves. It needs no setting and
+  no script, so it suits pages with a few formulas.
+
+### LaTeX with MathJax
+
 Set `mathjax: true` in the front matter and write the formula between `$$`:
 
 ```markdown
@@ -1271,6 +1280,38 @@ $$
 
 A formula on its own lines shows as a centered block. See both forms in
 the [math demo](https://dieghernan.github.io/chulapa2/demo/04-hero-project#mathematics).
+
+### MathML without a script
+
+Write a `<math>` element in the Markdown file. Add `display="block"` to show
+the formula as a centered block:
+
+```html
+The area of a circle is <math><mi>A</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></math>.
+
+<math display="block">
+  <mfrac><mn>1</mn><mn>2</mn></mfrac>
+  <mo>+</mo>
+  <mfrac><mn>1</mn><mn>3</mn></mfrac>
+  <mo>=</mo>
+  <mfrac><mn>5</mn><mn>6</mn></mfrac>
+</math>
+```
+
+In these elements, `mi` is a variable, `mn` a number and `mo` an operator.
+MDN lists [every MathML element](https://developer.mozilla.org/en-US/docs/Web/MathML/Reference/Element).
+To avoid writing long formulas by hand, paste the LaTeX into
+[Temml](https://temml.org/) and copy the MathML that it returns.
+
+- Leave `mathjax` out of the page's front matter. With `mathjax: true`,
+  MathJax also redraws the MathML on that page.
+- Wrap a wide formula in `<div class="overflow-x-auto py-1">`, so that it
+  scrolls on small screens.
+- Browsers use the math fonts on the reader's device, so formulas can look
+  different on each one. Without a math font, large symbols and parentheses
+  may stay small.
+
+See the [MathML demo](https://dieghernan.github.io/chulapa2/demo/16-mathml).
 
 ## Footnotes
 
@@ -2980,6 +3021,9 @@ BibTeX entry.
 Both load only on pages that set them. A diagram whose script fails shows
 its source. [Add rich content](rich-content#diagrams) has examples.
 
+Formulas written in [MathML](rich-content#mathml-without-a-script) need no
+setting.
+
 ## Language and indexing
 
 | Key | Effect |
@@ -3933,7 +3977,9 @@ chulapa2 and the parts that depend on each site.
 - **Code only where it is used.** Scripts are small modules that a page
   loads only for the features in its content. Search engines, PhotoSwipe,
   MathJax and Mermaid load only on the pages that use them, and search
-  waits until a visitor opens it. [Architecture](architecture#javascript-on-demand)
+  waits until a visitor opens it. Formulas in
+  [MathML](rich-content#mathml-without-a-script) need no script at all.
+  [Architecture](architecture#javascript-on-demand)
   describes the approach.
 - **Styles before everything else.** On sites with the color mode selector,
   the browser finishes the stylesheets before it reads the page, so images

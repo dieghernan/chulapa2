@@ -307,7 +307,9 @@ loads only its own fonts.</li>
   <li><strong>Code only where it is used.</strong> Scripts are small modules that a page
 loads only for the features in its content. Search engines, PhotoSwipe,
 MathJax and Mermaid load only on the pages that use them, and search
-waits until a visitor opens it. <a href="architecture#javascript-on-demand">Architecture</a>
+waits until a visitor opens it. Formulas in
+<a href="rich-content#mathml-without-a-script">MathML</a> need no script at all.
+<a href="architecture#javascript-on-demand">Architecture</a>
 describes the approach.</li>
   <li><strong>Styles before everything else.</strong> On sites with the color mode selector,
 the browser finishes the stylesheets before it reads the page, so images
