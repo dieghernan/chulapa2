@@ -46,6 +46,12 @@ for (const [size, width] of Object.entries(widths)) {
   });
 }
 
+test("fab marks the section of a page that is not in the menu", async ({ page }) => {
+  await page.goto("test/navbar-fab/test/article/citation/");
+  await fabButton(page).click();
+  await expect(fabMenu(page).getByRole("link", { name: "Markets", exact: true })).toHaveAttribute("aria-current", "true");
+});
+
 test("fab hands over to the search dialog", async ({ page }) => {
   await page.setViewportSize({ width: widths.mobile, height: 800 });
   await page.goto(fabPage);

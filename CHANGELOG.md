@@ -4,6 +4,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
+### Changed
+
+- The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
+
 ### Fixed
 
 - In Firefox and Safari, <kbd>Tab</kbd> no longer stops on an empty spot before the links of the expanded navbar and the side table of contents ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
