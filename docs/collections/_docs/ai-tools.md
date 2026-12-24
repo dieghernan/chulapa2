@@ -13,7 +13,7 @@ breadcrumb_list:
 ---
 
 <span class="chulapa">chulapa2</span> publishes its documentation in a form
-that language models read well, and an agent skill for coding agents. Give
+that language models read well, and agent skills for coding agents. Give
 them to your assistant so its answers follow the current documentation.
 Always review an agent's changes against the documentation.
 
@@ -42,12 +42,14 @@ folder:
 npx skills add dieghernan/chulapa2 --skill chulapa-migration
 ```
 
-The command copies the skill into your agent's configuration.
+The command copies the skill into your agent's configuration. For another
+skill, change the name at the end.
 Then describe the task, such as "Plan the migration of this site to
 chulapa2". The skill's description tells the agent when it applies.
 
 | Skill | Use it to |
 | --- | --- |
+| [`chulapa2-sites`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa2-sites/SKILL.md) | Add pages, components, settings or styles to a <span class="chulapa">chulapa2</span> site, or review it. It looks first for what the theme and Bootstrap 6 already do. |
 | [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. It follows the [migration guide](migrating-from-chulapa). |
 
 Without the CLI, point your agent at the skill's `SKILL.md` address and
