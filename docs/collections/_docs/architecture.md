@@ -78,5 +78,5 @@ in the wrong mode.
 A site can replace any theme file with its own copy, but the copy stops
 receiving fixes. The theme offers smaller entry points instead:
 [custom files](configuration#custom-files) for HTML in the head, at the end
-of the body or after each article, and `custom.scss` for
-styles. Keep copies for the rare cases these do not cover.
+of the body or after each article, and `custom.scss` for styles. Keep
+copies for the rare cases these do not cover.

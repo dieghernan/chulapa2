@@ -24,8 +24,8 @@ article img:not([class]) {
 ```
 
 The theme loads it after its own stylesheet. Keep the two `---` lines: without
-them, Jekyll does not compile the file. Plain CSS is valid in it, so you need
-no Sass.
+them, Jekyll does not compile the file and the theme does not load it. Plain
+CSS is valid in it, so you need no Sass.
 
 Bootstrap 6 keeps its utility classes in a cascade layer. CSS outside a
 layer wins over every layer, so a broad rule such as `img { max-width: 95%; }`
@@ -111,6 +111,7 @@ theme version and keep your changes small.
 ## Check the result
 
 Restart `jekyll serve`, open a page and inspect its source: your HTML
-appears at the hook's position and `custom.css` loads after `main.css`.
+appears at the hook's position, and `custom.css`, compiled from your
+`custom.scss`, loads after `main.css`.
 The [configuration reference](configuration#custom-files) lists the hooks
 and the Sass output options.
