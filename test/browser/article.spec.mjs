@@ -314,6 +314,18 @@ test("opens the side table of contents from a floating pill below lg", async ({ 
   await expect(pill).toBeFocused();
 });
 
+for (const width of [390, 1280]) {
+  test(`leaves the side table of contents out of print at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("test/article/toc/");
+    const column = page.locator(".chulapa-sidetoc");
+    await expect(column).not.toHaveCSS("display", "none");
+    await page.emulateMedia({ media: "print" });
+    await expect(column).toHaveCSS("display", "none");
+    await expect(page.locator("main article")).toBeVisible();
+  });
+}
+
 test("shows the side table of contents next to the article from lg", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("test/article/toc/");
