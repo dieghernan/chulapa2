@@ -121,8 +121,8 @@ tests, run them too: its workflows show how. Then:
    ```
 
    Its results are leads, not errors: some classes only identify an element,
-   such as `card-text` and a few `chulapa-*` names. It does not see classes
-   that JavaScript adds, nor classes that exist but are misused.
+   such as `card-text`. It does not see classes that JavaScript adds, nor
+   classes that exist but are misused.
 3. Open the changed pages at mobile and desktop widths. Check both color modes
    if `_config.yml` sets `use-dual-mode` or `chulapa-skin-dark`. Check the
    keyboard focus, the alternative text of images, repeated IDs and the
@@ -133,3 +133,28 @@ tests, run them too: its workflows show how. Then:
 
 Report what you checked and what you could not. A successful build alone does
 not show that a page looks right.
+
+## Review a site
+
+When the user asks for a review, change nothing until they approve it. Run the
+checks above on one page of each type, and look for what they miss:
+
+- **Heavy downloads.** Compare the size of each image file with the size at
+  which the page shows it. A lighter copy can link to the original, as
+  `optimize-images.md` explains. For one or two simple formulas, use MathML
+  instead of MathJax, as in `rich-content.md`.
+- **Files published by accident.** List the files of the build, not only the
+  configured excludes. `skills-lock.json`, which `npx skills add` creates, and
+  images for GitHub's settings are common. Add them to `exclude` in
+  `_config.yml` instead of deleting them, and keep what other sites link to.
+- **Unused code.** For an include, style or option that seems unused, search
+  the whole repository, then build the site with and without it. Only dates
+  and random lists should change.
+- **Traces of an earlier skin.** Look for its colors in the site's CSS and
+  scripts, `theme-color` and the web app manifest, and for an `autothemer`
+  that changes nothing visible in the current skin.
+- **Third-party widgets.** Check the contrast of what they draw, such as the
+  credits of a map. The theme does not style them.
+
+Report each finding with its measurement and the change you propose. Say also
+what you would leave as it is, and why.

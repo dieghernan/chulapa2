@@ -265,11 +265,12 @@ you read this skill from its URL, read the script from
 <https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>.
 If it warns that it could not read a stylesheet, the list may be wrong.
 Its results are leads, not errors: some classes only identify an element
-for a script, a test or another service, and the theme writes a few such
-`chulapa-*` names. Find what each class was meant to do. Replace it with the
-class that does it in the Bootstrap version that the theme loads, or remove
-it. The script does not see the classes that JavaScript adds in the browser,
-so check those in the site's scripts, nor classes that exist but are misused.
+for a script, a test or another service. The script leaves out the ones that
+chulapa2 writes, so any `chulapa-*` name in the list needs a look. Find what
+each class was meant to do. Replace it with the class that does it in the
+Bootstrap version that the theme loads, or remove it. The script does not see
+the classes that JavaScript adds in the browser, so check those in the site's
+scripts, nor classes that exist but are misused.
 
 When browser tools are available, serve the site with its `baseurl` and
 check the representative pages at mobile and desktop widths, in light and

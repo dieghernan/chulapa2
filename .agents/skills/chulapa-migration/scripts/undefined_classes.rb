@@ -13,6 +13,12 @@ abort "Not a folder: #{BUILD}" unless File.directory?(BUILD)
 # Names that never need a style: code languages and microformats. Bootstrap 4
 # spacing and sizing classes, such as p-md-3 and h-auto, are not microformats.
 IGNORED = /\A(?:language-.+|highlighter-rouge|(?:h|p|u|dt|e)-(?!auto\z|(?:sm|md|lg|xl|xxl)-)[a-z].*)\z/
+# Names without a style that chulapa2 writes for its scripts, skins and tests.
+# List them one by one: other chulapa-* names can be classes that it retired.
+THEME_HOOKS = %w[
+  archive citation citation-text cloudcategory cloudtag indexcards pagination-inner
+  search-all search-dialog search-toggle series series-nav simplelist-item
+].to_set { |name| "chulapa-#{name}" }
 CLASS_NAME = /\.((?:\\\h{1,6}\s?|\\.|[\w-]|[^\x00-\x7F])+)/
 
 # Comments and the contents of scripts and code blocks match first, so the tags
@@ -94,7 +100,7 @@ def undefined_classes(file)
   tags = tokens.filter_map { |token| token[:tag] }
   styles = page_styles(file, tokens.filter_map { |token| token[:css] }, tags)
   tags.flat_map { |tag| attribute(tag, "class").to_s.split }.uniq.reject do |name|
-    name.match?(IGNORED) || styles.any? { |names| names.include?(name) }
+    name.match?(IGNORED) || THEME_HOOKS.include?(name) || styles.any? { |names| names.include?(name) }
   end
 end
 
