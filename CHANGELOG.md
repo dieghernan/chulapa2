@@ -6,7 +6,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Changed
 
-- The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`.
+- The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install` ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
 
 ### Fixed
 
