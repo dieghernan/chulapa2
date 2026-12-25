@@ -4,6 +4,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
+## v1.0.0-alpha.2 (2026-12-24)
+
+The version number now points to the first stable release, `v1.0.0`. A site on `v0.1.0-alpha.1` needs no changes to update.
+
 ### Changed
 
 - The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
