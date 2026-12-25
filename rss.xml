@@ -14,13 +14,13 @@
     <copyright>(c) 2026, dieghernan</copyright>
     
     <pubDate>Wed, 27 Nov 2019 00:00:00 +0000</pubDate>
-    <lastBuildDate>Fri, 25 Dec 2026 20:57:35 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 21:33:51 +0000</lastBuildDate>
     <category>blog</category>
     <ttl>60</ttl>
     <atom:link href="https://dieghernan.github.io/chulapa2/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <title>chulapa2</title>
-      <url>https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg</url>
+      <url>https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp</url>
       <link>https://dieghernan.github.io/chulapa2/</link>
       <description>A Jekyll theme built on Bootstrap 6.</description>
     </image>
@@ -145,8 +145,8 @@ to learn about the &lt;code class=&quot;language-plaintext highlighter-rouge&quo
       <category>manuscript</category>
       <category>random</category>
       <media:title type="plain">Flake it till you make it</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/26/flake-it-till-you-make-it.html</guid>
       <pubDate>Thu, 26 Feb 2015 00:00:00 +0000</pubDate>
       <dcterms:modified>2018-09-21T00:00:00+00:00</dcterms:modified>
@@ -221,8 +221,8 @@ foo(3)
       <category>exciting-stuff</category>
       <category>markdown</category>
       <media:title type="plain">Test markdown</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/20/test-markdown.html</guid>
       <pubDate>Fri, 20 Feb 2015 00:00:00 +0000</pubDate>
       
@@ -307,8 +307,8 @@ Be all my sins remembered.&lt;/p&gt;
       <category>manuscript</category>
       <category>wikipedia</category>
       <media:title type="plain">To be</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/02/13/hamlet-monologue.html</guid>
       <pubDate>Fri, 13 Feb 2015 00:00:00 +0000</pubDate>
       
@@ -327,8 +327,8 @@ Be all my sins remembered.&lt;/p&gt;
       <category>random</category>
       <category>school</category>
       <media:title type="plain">Dear diary</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/27/dear-diary.html</guid>
       <pubDate>Tue, 27 Jan 2015 00:00:00 +0000</pubDate>
       
@@ -358,8 +358,8 @@ Be all my sins remembered.&lt;/p&gt;
       <category>random</category>
       <category>wikipedia</category>
       <media:title type="plain">Soccer</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/19/soccer.html</guid>
       <pubDate>Mon, 19 Jan 2015 00:00:00 +0000</pubDate>
       
@@ -387,8 +387,8 @@ refer to raids across land borders by non-state agents.&lt;/p&gt;
       <category>random</category>
       <category>wikipedia</category>
       <media:title type="plain">Pirates arrrr</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/15/pirates.html</guid>
       <pubDate>Thu, 15 Jan 2015 00:00:00 +0000</pubDate>
       
@@ -405,8 +405,8 @@ refer to raids across land borders by non-state agents.&lt;/p&gt;
       <category>exciting-stuff</category>
       <category>random</category>
       <media:title type="plain">First post!</media:title>
-      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" medium="image" />
-      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.jpg" />
+      <media:content url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" medium="image" />
+      <media:thumbnail url="https://dieghernan.github.io/chulapa2/assets/img/site/home-card.webp" />
       <guid isPermaLink="true">https://dieghernan.github.io/chulapa2/blog/2015/01/04/first-post.html</guid>
       <pubDate>Sun, 04 Jan 2015 00:00:00 +0000</pubDate>
       
