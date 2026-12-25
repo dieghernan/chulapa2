@@ -9,7 +9,7 @@ project's own images and is not part of the theme.
 Run it from the repository root after `npm ci`:
 
 ```sh
-node scripts/social/capture.mjs docs/assets/img/site/home-card.jpg
+node scripts/social/capture.mjs docs/assets/img/site/home-card.webp
 ```
 
 That writes the documentation home page's 1200 × 630 sharing image. Pass
@@ -17,7 +17,7 @@ another size, such as `1280x640` for a GitHub social preview, and
 `field=value` pairs to change the card:
 
 ```sh
-node scripts/social/capture.mjs docs/assets/img/site/docs-card.jpg \
+node scripts/social/capture.mjs docs/assets/img/site/docs-card.webp \
   "tag=Documentation" "heading=Build your site." "text=Tutorials, guides|and reference."
 ```
 
@@ -39,7 +39,7 @@ so that caches and social networks fetch it again.
 
 ## The project's cards
 
-The documentation site shares `home-card.jpg` from the home page and every
+The documentation site shares `home-card.webp` from the home page and every
 page without its own image, and a card for each section page. The
 repositories' GitHub social previews use the same layout at 1280 × 640;
 upload them in each repository's **Settings → Social preview**.
@@ -47,11 +47,11 @@ upload them in each repository's **Settings → Social preview**.
 ```sh
 D=docs/assets/img/site
 F="footer=dieghernan.github.io/chulapa2"
-node scripts/social/capture.mjs $D/home-card.jpg
-node scripts/social/capture.mjs $D/docs-card.jpg "tag=Documentation" "heading=Learn, use and customize." "text=Tutorials, how-to guides,|reference and explanation." "$F"
-node scripts/social/capture.mjs $D/skins-card.jpg "tag=Skins" "heading=Pick your look." "text=40+ skins in light and dark,|or a palette from your color." "$F" "position=75% 50%"
-node scripts/social/capture.mjs $D/demo-card.jpg "tag=Demos" "heading=See it in action." "text=Layouts, headers and features,|one page each." "$F" "photo=https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&fm=webp&fit=crop&cs=tinysrgb&w=1200&h=800&crop=middle" "credit=Gran Vía · Madrid"
-node scripts/social/capture.mjs $D/blog-card.jpg "tag=Blog" "heading=News and updates." "text=Releases and stories|from the project." "$F" "position=40% 50%"
+node scripts/social/capture.mjs $D/home-card.webp
+node scripts/social/capture.mjs $D/docs-card.webp "tag=Documentation" "heading=Learn, use and customize." "text=Tutorials, how-to guides,|reference and explanation." "$F"
+node scripts/social/capture.mjs $D/skins-card.webp "tag=Skins" "heading=Pick your look." "text=40+ skins in light and dark,|or a palette from your color." "$F" "position=75% 50%"
+node scripts/social/capture.mjs $D/demo-card.webp "tag=Demos" "heading=See it in action." "text=Layouts, headers and features,|one page each." "$F" "photo=https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&fm=webp&fit=crop&cs=tinysrgb&w=1200&h=800&crop=middle" "credit=Gran Vía · Madrid"
+node scripts/social/capture.mjs $D/blog-card.webp "tag=Blog" "heading=News and updates." "text=Releases and stories|from the project." "$F" "position=40% 50%"
 node scripts/social/capture.mjs chulapa2-preview.jpg 1280x640 "footer=github.com/dieghernan/chulapa2"
 node scripts/social/capture.mjs chulapa2-101-preview.jpg 1280x640 "tag=Starter template · GitHub Pages" "heading=Start your site." "text=Use the 101 template|and publish for free." "footer=github.com/dieghernan/chulapa2-101"
 ```

@@ -12,7 +12,7 @@ include_on_search: true
 show_sidetoc: true
 h_max: 2
 social_title: Skin variables · chulapa2
-social_image: /assets/img/site/skins-card.jpg
+social_image: /assets/img/site/skins-card.webp
 social_image_alt: "chulapa2 skins: Pick your look. 40+ skins in light and dark, or a palette from your color."
 social_image_width: 1200
 social_image_height: 630

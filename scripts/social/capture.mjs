@@ -2,15 +2,15 @@
 //
 //   node scripts/social/capture.mjs <output> [width]x[height] [field=value ...]
 //
-// The output's extension picks JPEG or PNG. The size defaults to 1200x630.
+// The output's extension picks JPEG, PNG or WebP. The size defaults to 1200x630.
 import { chromium } from "@playwright/test";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
 const [output, ...rest] = process.argv.slice(2);
 if (!output) {
-  console.error("Usage: node scripts/social/capture.mjs <output.jpg|output.png> [1200x630] [field=value ...]");
+  console.error("Usage: node scripts/social/capture.mjs <output.jpg|output.png|output.webp> [1200x630] [field=value ...]");
   process.exit(1);
 }
 const size = /^\d+x\d+$/.test(rest[0] ?? "") ? rest.shift() : "1200x630";
@@ -48,8 +48,26 @@ try {
   const missing = await page.evaluate(() => [...document.fonts]
     .filter((font) => font.status !== "loaded").map((font) => font.family));
   if (missing.length) throw new Error(`Fonts not loaded: ${missing.join(", ")}`);
-  const type = /\.png$/i.test(output) ? "png" : "jpeg";
-  await page.screenshot({ path: output, type, ...(type === "jpeg" ? { quality: 85 } : {}) });
+
+  const ext = extname(output).toLowerCase();
+
+  if (ext === ".webp") {
+    const png = await page.screenshot({ type: "png" });
+    const webp = await page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      canvas.getContext("2d").drawImage(image, 0, 0);
+      return canvas.toDataURL("image/webp", 0.85).split(",")[1];
+    }, png.toString("base64"));
+    await writeFile(output, Buffer.from(webp, "base64"));
+  } else {
+    const type = ext === ".png" ? "png" : "jpeg";
+    await page.screenshot({ path: output, type, ...(type === "jpeg" ? { quality: 85 } : {}) });
+  }
   console.log(`Wrote ${output} (${width}x${height})`);
 } finally {
   await browser.close();

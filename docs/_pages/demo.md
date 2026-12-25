@@ -2,7 +2,7 @@
 layout: indexcategory
 title: Demos
 subtitle: Layouts, headers and features of <span class="chulapa">chulapa2</span>, one page each
-social_image: /assets/img/site/demo-card.jpg
+social_image: /assets/img/site/demo-card.webp
 social_image_alt: "chulapa2 demos: See it in action. Layouts, headers and features, one page each."
 social_image_width: 1200
 social_image_height: 630

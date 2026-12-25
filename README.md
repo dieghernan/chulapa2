@@ -1,4 +1,4 @@
-[![chulapa2: Your site, your style. Blogs, portfolios and personal sites.](docs/assets/img/site/home-card.jpg)](https://dieghernan.github.io/chulapa2/)
+[![chulapa2: Your site, your style. Blogs, portfolios and personal sites.](docs/assets/img/site/home-card.webp)](https://dieghernan.github.io/chulapa2/)
 
 [![Release](https://img.shields.io/github/v/release/dieghernan/chulapa2?include_prereleases)](https://github.com/dieghernan/chulapa2/releases)
 [![Gem version](https://img.shields.io/gem/v/chulapa2?include_prereleases)](https://rubygems.org/gems/chulapa2)

@@ -5,7 +5,7 @@ subtitle: Real sites, with their skin and source code
 description: Real sites built with chulapa2, from a blog and portfolio to datasets, maps and project pages, with the skin and source code of each one.
 social_title: Sites built with chulapa2
 header_type: base
-social_image: /assets/img/site/home-card.jpg
+social_image: /assets/img/site/home-card.webp
 social_image_alt: "chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk."
 social_image_width: 1200
 social_image_height: 630

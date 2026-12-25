@@ -108,7 +108,7 @@ baseurl             :     "/chulapa2"
 x_handle            :     dhernangomez
 social_locale       :     en_US
 # Sharing image for pages without their own, drawn with scripts/social/.
-social_image        :     /assets/img/site/home-card.jpg
+social_image        :     /assets/img/site/home-card.webp
 social_image_alt: >-
   chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside
   the Cuatro Torres skyscrapers in Madrid at dusk.

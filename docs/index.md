@@ -6,7 +6,7 @@ excerpt: A Jekyll theme for blogs and personal sites, with 40+ skins, a palette 
 header_type: splash
 header_image: /assets/img/site/home.webp
 header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
-social_image: /assets/img/site/home-card.jpg
+social_image: /assets/img/site/home-card.webp
 social_image_alt: "chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside the Cuatro Torres skyscrapers in Madrid at dusk."
 social_image_width: 1200
 social_image_height: 630
