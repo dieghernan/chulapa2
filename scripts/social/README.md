@@ -50,7 +50,7 @@ F="footer=dieghernan.github.io/chulapa2"
 node scripts/social/capture.mjs $D/home-card.jpg
 node scripts/social/capture.mjs $D/docs-card.jpg "tag=Documentation" "heading=Learn, use and customize." "text=Tutorials, how-to guides,|reference and explanation." "$F"
 node scripts/social/capture.mjs $D/skins-card.jpg "tag=Skins" "heading=Pick your look." "text=40+ skins in light and dark,|or a palette from your color." "$F" "position=75% 50%"
-node scripts/social/capture.mjs $D/demo-card.jpg "tag=Demos" "heading=See it in action." "text=Layouts, headers and features,|one page each." "$F" "photo=https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&cs=tinysrgb&w=1600" "credit=Gran Vía · Madrid"
+node scripts/social/capture.mjs $D/demo-card.jpg "tag=Demos" "heading=See it in action." "text=Layouts, headers and features,|one page each." "$F" "photo=https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&fm=webp&fit=crop&cs=tinysrgb&w=1200&h=800&crop=middle" "credit=Gran Vía · Madrid"
 node scripts/social/capture.mjs $D/blog-card.jpg "tag=Blog" "heading=News and updates." "text=Releases and stories|from the project." "$F" "position=40% 50%"
 node scripts/social/capture.mjs chulapa2-preview.jpg 1280x640 "footer=github.com/dieghernan/chulapa2"
 node scripts/social/capture.mjs chulapa2-101-preview.jpg 1280x640 "tag=Starter template · GitHub Pages" "heading=Start your site." "text=Use the 101 template|and publish for free." "footer=github.com/dieghernan/chulapa2-101"

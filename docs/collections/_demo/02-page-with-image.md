@@ -5,7 +5,7 @@ excerpt: A base header with a banner image, share links and badges.
 categories: [layouts]
 tags: [layout-default, header-base, image, share-links]
 header_type: base
-header_image: https://images.unsplash.com/photo-1790036152953-bf239bcddb7f?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1790036152953-bf239bcddb7f?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: Ornate brick tower with a spire and balconies in Madrid
 show_sociallinks: true
 ---
