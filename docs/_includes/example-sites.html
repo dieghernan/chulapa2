@@ -10,7 +10,7 @@
   {%- assign example_skin = site.data.skin_catalog[example.skin] %}
   <div class="col-12 sm:col-6{% if include.featured %} lg:col-4{% endif %}">
     <article class="card h-100 text-start">
-      <img class="card-img-top img-fluid border-bottom" src="{{ '/assets/img/examples/' | append: example.image | relative_url }}" width="960" height="540" loading="lazy" alt="Home page of {{ example.name | escape }}">
+      <img class="card-img-top img-fluid border-bottom" src="{{ '/assets/img/examples/' | append: example.image | relative_url }}" width="960" height="540" {% if forloop.index > 2 %}loading="lazy"{% endif %} alt="Home page of {{ example.name | escape }}">
       <div class="card-body">
         <{{ example_heading }} class="card-title h5"><a href="{{ example.url | escape }}"{% if example.lang %} hreflang="{{ example.lang }}" lang="{{ example.lang }}"{% endif %}>{{ example.name | escape }}</a></{{ example_heading }}>
         <p class="card-text">{{ example.text | escape }}{% if example.lang == 'es' %} In Spanish.{% endif %}</p>
