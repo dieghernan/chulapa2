@@ -21,6 +21,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - In Firefox and Safari, an embed that cannot load no longer shows its loading placeholder forever ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
 - On small screens, the "On this page" button no longer covers the end of the footer ([#303](https://github.com/dieghernan/chulapa2/pull/303)).
 - Printed pages no longer include the side table of contents or its "On this page" button ([#310](https://github.com/dieghernan/chulapa2/pull/310)).
+- Highlighted code on landing pages is readable in light mode. It takes the page's own code surface instead of the landing page's color, which hid it in skins with a dark hero ([#PRNUM](https://github.com/dieghernan/chulapa2/pull/PRNUM)).
+- Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#PRNUM](https://github.com/dieghernan/chulapa2/pull/PRNUM)).
+- The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#PRNUM](https://github.com/dieghernan/chulapa2/pull/PRNUM)).
+- The dates of related articles in seven skins and the share icons of Academia's landing pages have enough contrast ([#PRNUM](https://github.com/dieghernan/chulapa2/pull/PRNUM)).
 
 ## v0.1.0-alpha.1 (2026-12-23)
 

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
 import { readContrast, readContrasts } from "./contrast.mjs";
 import {
-  audit, componentExceptions, componentPages, markTargets, recordedExceptions,
+  audit, componentExceptions, componentPages, markTargets, recordedExceptions, searchTargets,
 } from "./skin-audit.mjs";
 
 const authored = JSON.parse(readFileSync(new URL("./skin-identity.json", import.meta.url)));
@@ -1010,6 +1010,41 @@ for (const [skin, scheme, alternate] of audited) {
     const unavailable = walk.locator('.chulapa-series-link[aria-disabled="true"]');
     const available = walk.locator(".chulapa-series-link[href]");
     expect(await font(unavailable), skin).toBe(await font(available));
+  });
+
+  test(`${skin} keeps the search dialog and page readable in both modes`, async ({ page }) => {
+    await offline(page);
+    const readable = async (scope, label) => {
+      await expect(scope.locator(".chulapa-search-results mark").first()).toBeVisible();
+      await markTargets(scope, searchTargets);
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        for (const { name, text } of await readContrasts(scope.locator("[data-contrast^=search-]"))) {
+          expect(text, `${skin} ${label} ${name} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    };
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`test/skins/${skin}/test/search/?q=market`, { waitUntil: "domcontentloaded" });
+    await readable(page.locator("main"), "page");
+
+    await page.goto(`test/skins/${skin}/test/archive/`, { waitUntil: "domcontentloaded" });
+    await page.locator('[data-bs-target="#chulapa-search"]:visible').click();
+    const dialog = page.locator("#chulapa-search");
+    await dialog.getByRole("searchbox").fill("market");
+    await readable(dialog, "dialog");
+    // The keyboard reaches the close button and the results with a visible ring.
+    for (const [key, target] of [["Shift+Tab", dialog.locator(".btn-close")], ["Tab", dialog.locator(".chulapa-search-title").first()]]) {
+      await dialog.getByRole("searchbox").focus();
+      await page.keyboard.press(key);
+      await expect(target).toBeFocused();
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        const { focus, showsFocus } = await readContrast(target);
+        expect(showsFocus, `${skin} ${key} shows a ring in ${mode} mode`).toBe(true);
+        expect(focus, `${skin} ${key} ring in ${mode} mode`).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 
   test(`${skin} keeps the side table of contents readable on the page colors`, async ({ page }) => {
