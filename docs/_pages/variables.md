@@ -159,9 +159,9 @@ The links below the selector carry your skin choice to the other previews.
     the stack to render.</p>
   <ul class="list-unstyled">
     <li class="mb-2">
-      <button type="button" class="btn btn-outline btn-sm text-start" data-copy-skin="Font family" data-chulapa-copy=""
+      <button type="button" class="btn btn-outline btn-sm flex-wrap justify-content-start text-start" data-copy-skin="Font family" data-chulapa-copy=""
               style="max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere;">
-        Font family <code class="fg-reset" data-skin-value="--bs-body-font-family" data-css-property="font-family"></code>
+        <span class="text-nowrap">Font family</span> <code class="fg-reset" data-skin-value="--bs-body-font-family" data-css-property="font-family"></code>
         <i class="bi bi-copy" aria-hidden="true"></i>
       </button>
     </li>

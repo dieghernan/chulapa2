@@ -80,5 +80,14 @@
       {%- endif %}
     </div>
     {%- endif %}
+    {%- if nav_items.size > 0 %}
+    {%- comment %} Without JavaScript neither the drawer nor the submenus open, so a flat list replaces the menu. {% endcomment %}
+    <noscript>
+      <ul class="navbar-nav flex-row flex-wrap column-gap-3">
+        {%- capture plain_items -%}{% include snippets/navbar-plain-items.html %}{%- endcapture %}
+{% include snippets/indent-markup.html html=plain_items prefix='        ' %}
+      </ul>
+    </noscript>
+    {%- endif %}
   </div>
 </nav>

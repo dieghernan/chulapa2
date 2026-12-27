@@ -43,6 +43,7 @@ search:
   one: 1 risultato
   other: "%count% risultati"
   unavailable: La ricerca non è disponibile al momento.
+  noscript: Attiva JavaScript per cercare in questo sito.
 
 breadcrumb:
   label: Percorso di navigazione

@@ -359,3 +359,11 @@ test("a home page without a title shows the site's title and description (#192)"
   // The browser title adds the site subtitle when the page has none.
   await expect(page).toHaveTitle("chulapa2 · A theme for hooks");
 });
+
+test("wraps a long project label in the hero on a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("test/headers/landing-photo/");
+  const label = page.getByRole("link", { name: "View the landing page without a photo" });
+  await expect(label).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

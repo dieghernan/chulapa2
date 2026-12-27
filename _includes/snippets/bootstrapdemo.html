@@ -1393,16 +1393,18 @@
       </div>
       <div>
         <button type="button" class="btn-solid theme-secondary" data-bs-toggle="menu" aria-expanded="false" data-bs-auto-close="outside">Form menu</button>
-        <form class="menu p-4 vstack gap-3">
-          <div class="form-field">
-            <label for="bsd-menu-email" class="form-label">Email address</label>
-            <input type="email" class="form-control" id="bsd-menu-email" placeholder="email@example.com">
+        <form class="menu p-4">
+          <div class="vstack gap-3">
+            <div class="form-field">
+              <label for="bsd-menu-email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="bsd-menu-email" placeholder="email@example.com">
+            </div>
+            <div class="form-field">
+              <input type="checkbox" class="check" id="bsd-menu-remember">
+              <label for="bsd-menu-remember">Remember me</label>
+            </div>
+            <button type="submit" class="btn-solid theme-primary">Sign in</button>
           </div>
-          <div class="form-field">
-            <input type="checkbox" class="check" id="bsd-menu-remember">
-            <label for="bsd-menu-remember">Remember me</label>
-          </div>
-          <button type="submit" class="btn-solid theme-primary">Sign in</button>
         </form>
       </div>
     </div>

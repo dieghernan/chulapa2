@@ -51,6 +51,7 @@ search:
   one: 1 result
   other: "%count% results"
   unavailable: Search is not available right now.
+  noscript: Enable JavaScript to search this site.
 
 breadcrumb:
   label: Breadcrumb

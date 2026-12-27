@@ -425,6 +425,10 @@ test("opens the search page without JavaScript", async ({ browser }) => {
   await page.getByRole("link", { name: "Search the market" }).click();
   await expect(page).toHaveURL(/\/test\/search\/$/);
   await expect(page.getByRole("searchbox", { name: "Search the market" })).toBeVisible();
+  // Playwright's text selectors skip the contents of noscript.
+  const notice = page.locator("main noscript p");
+  await expect(notice).toHaveText("Enable JavaScript to search this site.");
+  await expect(notice).toBeVisible();
   await context.close();
 });
 
