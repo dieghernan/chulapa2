@@ -433,7 +433,8 @@ Their JSON-LD lists use the same entries and order as the page.</li>
 <code class="language-plaintext highlighter-rouge">cachedlimit</code>, through <code class="language-plaintext highlighter-rouge">include</code> or jekyll-include-cache’s
 <code class="language-plaintext highlighter-rouge">include_cached</code>. The card image is an image element instead of a CSS
 background, and the badges link to the clouds only when the document
-sets <code class="language-plaintext highlighter-rouge">cloudtag_url</code> or <code class="language-plaintext highlighter-rouge">cloudcategory_url</code>.</li>
+sets <code class="language-plaintext highlighter-rouge">cloudtag_url</code> or <code class="language-plaintext highlighter-rouge">cloudcategory_url</code>. Each card shows its first
+three tags at most, where <span class="chulapa">chulapa</span> showed them all.</li>
   <li>Collection documents without a <code class="language-plaintext highlighter-rouge">date</code>. Jekyll dates them with the build
 time, which <span class="chulapa">chulapa</span> showed as their date and sorted as the newest.
 <span class="chulapa">chulapa2</span> treats that date as none: article headers, index cards, simple
@@ -482,7 +483,8 @@ Bootstrap’s <code class="language-plaintext highlighter-rouge">.table-responsi
 becoming blocks, and task list boxes use Bootstrap’s check. Tables take
 Bootstrap’s <code class="language-plaintext highlighter-rouge">.table .table-sm .table-striped</code>, with a soft header
 underlined in the primary color instead of a primary header. A table
-with its own Kramdown class keeps only that class.</li>
+with its own Kramdown class or attribute, such as <code class="language-plaintext highlighter-rouge">{: #prices}</code>, keeps
+only what you set. Add <code class="language-plaintext highlighter-rouge">.table</code> to style it, as in <code class="language-plaintext highlighter-rouge">{: #prices .table}</code>.</li>
   <li>Content images without a class are centered, rounded blocks at up to 95%
 of the column, as in <span class="chulapa">chulapa</span>. Captions, including the <code class="language-plaintext highlighter-rouge">{: .caption}</code>
 class, are small secondary text aligned to the left, as in <span class="chulapa">chulapa</span>.</li>
@@ -510,7 +512,11 @@ instead of above a struck-through publication date. In lists and index
 cards, the icon alone follows the publication date.</li>
   <li>The article options <code class="language-plaintext highlighter-rouge">show_date</code>, <code class="language-plaintext highlighter-rouge">show_sociallinks</code>, <code class="language-plaintext highlighter-rouge">show_author</code>,
 <code class="language-plaintext highlighter-rouge">show_breadcrumb</code> and <code class="language-plaintext highlighter-rouge">breadcrumb_list</code>, the page <code class="language-plaintext highlighter-rouge">author</code> mapping and
-the <code class="language-plaintext highlighter-rouge">snippets/datetranslate.html</code> include.</li>
+the <code class="language-plaintext highlighter-rouge">snippets/datetranslate.html</code> include. A page <code class="language-plaintext highlighter-rouge">author</code> without a
+<code class="language-plaintext highlighter-rouge">name</code> now takes the site author’s instead of leaving it blank. An email
+address in <code class="language-plaintext highlighter-rouge">author.links</code> opens a message without a subject, where
+<span class="chulapa">chulapa</span> filled in the site and page titles. To set one, write
+the link in full, such as <code class="language-plaintext highlighter-rouge">mailto:me@example.com?subject=Hello</code>.</li>
   <li>The table of contents options <code class="language-plaintext highlighter-rouge">show_toc</code>, <code class="language-plaintext highlighter-rouge">show_sidetoc</code>, <code class="language-plaintext highlighter-rouge">h_min</code> and
 <code class="language-plaintext highlighter-rouge">h_max</code>, the <code class="language-plaintext highlighter-rouge">components/toc.html</code> include and Kramdown’s <code class="language-plaintext highlighter-rouge">{:toc}</code> index.
 <code class="language-plaintext highlighter-rouge">show_sidetoc</code> keeps its option and changes its look. From <code class="language-plaintext highlighter-rouge">lg</code>, the list
@@ -1258,7 +1264,9 @@ named, styled callout:</p>
 <p>Bootstrap alerts remain available for UI feedback when you need the native
 component. Bootstrap 6 uses a flex layout for <code class="language-plaintext highlighter-rouge">.alert</code>; when Kramdown attaches
 that class to a paragraph, inline text and elements such as <code class="language-plaintext highlighter-rouge">&lt;code&gt;</code> become
-separate flex items. Add <code class="language-plaintext highlighter-rouge">.d-block</code> to keep the paragraph’s normal text flow.
+separate flex items. On a phone, those items can be wider than the screen and
+make the whole page scroll sideways. Add <code class="language-plaintext highlighter-rouge">.d-block</code> to keep the paragraph’s
+normal text flow.
 Bootstrap 6 also has no <code class="language-plaintext highlighter-rouge">.alert-info</code> or <code class="language-plaintext highlighter-rouge">.alert-warning</code>, so replace legacy
 color classes with theme classes:</p>
 
