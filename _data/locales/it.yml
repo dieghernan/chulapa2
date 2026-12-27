@@ -43,6 +43,7 @@ search:
   one: 1 risultato
   other: "%count% risultati"
   unavailable: La ricerca non è disponibile al momento.
+  noscript: Attiva JavaScript per cercare in questo sito.
 
 breadcrumb:
   label: Percorso di navigazione
@@ -112,7 +113,6 @@ feeds:
   atom: Feed Atom
   rss: Feed RSS
   json: Feed JSON
-  guest_author: Autore ospite
   unknown_author: Autore sconosciuto
   subscribe: Iscriviti
   subscribe_intro: Aggiungi l’URL di un feed al tuo lettore di feed per seguire i

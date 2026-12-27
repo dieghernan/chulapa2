@@ -692,3 +692,20 @@ test("underlines links in callouts, a cue besides their color", async ({ page })
     await expect(link).toHaveCSS("text-decoration-line", "underline");
   }
 });
+
+test("keeps keyboard focus clear of the pill", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("test/article/toc/");
+  const pill = await page.getByRole("button", { name: "On this page" }).boundingBox();
+  const stops = await page.locator("main article a:visible").count();
+  expect(stops).toBeGreaterThan(5);
+  for (let stop = 0; stop < stops; stop += 1) {
+    await page.keyboard.press("Tab");
+    const covered = await page.evaluate((top) => {
+      const { activeElement } = document;
+      if (!activeElement.closest("main article")) return "";
+      return activeElement.getBoundingClientRect().bottom > top ? activeElement.textContent.trim() : "";
+    }, pill.y);
+    expect(covered).toBe("");
+  }
+});

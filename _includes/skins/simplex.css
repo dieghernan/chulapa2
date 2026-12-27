@@ -104,13 +104,18 @@
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-citation,
   .chulapa-spotify + p, .chulapa-post-nav, .chulapa-archive,
   .chulapa-archive-years, .chulapa-cloud-entry, .chulapa-indexcard,
-  .chulapa-related, #chulapa-toc, #markdown-toc,
+  .chulapa-related, #chulapa-toc, #markdown-toc, .chulapa-search,
   a.footnote):not(:where(.chulapa-landing *)) {
   --bs-link-hover-color: light-dark(var(--bs-red-700), var(--bs-red-200));
 }
 
 & :where(.chulapa-figure > figcaption, .footnotes) {
   --bs-fg-3: var(--bs-fg-2);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
 }
 
 & .chulapa-series-progress {

@@ -65,15 +65,8 @@
     <div class="lg:container flex-wrap">
       <a class="navbar-brand fs-lg fw-bold" href="{{ brand_url | absolute_url | escape }}"><span>{{ brand_title }}</span></a>
       <ul class="navbar-nav flex-row flex-wrap column-gap-3">
-        {%- for item in site.navbar.nav %}
-        {%- if item.child.size > 0 %}
-        {%- for child in item.child %}
-        <li class="nav-item"><a class="nav-link" href="{{ child.url | absolute_url | escape }}"><span>{{ child.title }}</span></a></li>
-        {%- endfor %}
-        {%- elsif item.url %}
-        <li class="nav-item"><a class="nav-link" href="{{ item.url | absolute_url | escape }}"><span>{{ item.title }}</span></a></li>
-        {%- endif %}
-        {%- endfor %}
+        {%- capture plain_items -%}{% include snippets/navbar-plain-items.html %}{%- endcapture %}
+{% include snippets/indent-markup.html html=plain_items prefix='        ' %}
         {%- if search_provider != '' %}
         <li class="nav-item"><a class="nav-link" href="{{ search_url | absolute_url | escape }}"><span>{{ search_label | escape }}</span></a></li>
         {%- endif %}

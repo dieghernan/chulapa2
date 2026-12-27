@@ -10,7 +10,8 @@
     provider and index to add a box with its own index on a site without
     search.provider.
   - index: the JSON index, by default /assets/search.json.
-  Without JavaScript the form opens the search page.
+  Without JavaScript the form opens the search page, which says that the
+  search needs it.
   assets/js/chulapa_search.js loads the index and the engine on first use.
   The index, the form and the results use site-relative URLs, so previews on
   another host search their own build.
@@ -62,6 +63,9 @@
            autocomplete="off" spellcheck="false"{% if search_mode == 'dialog' %} autofocus{% endif %}>
     </label>
   </form>
+  {%- if search_mode == 'page' %}
+  <noscript><p class="mb-0">{{ ui.search.noscript | default: ui_en.search.noscript | escape }}</p></noscript>
+  {%- endif %}
   <p class="chulapa-search-status small fg-2 mb-0" role="status" id="{{ search_id }}-status"></p>
   <ol class="chulapa-search-results d-flex flex-column gap-4 list-unstyled mb-0" aria-label="{{ ui.search.results | default: ui_en.search.results | escape }}"></ol>
   {%- if search_mode != 'page' %}

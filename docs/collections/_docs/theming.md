@@ -243,6 +243,9 @@ pair up with `use-dual-mode`:
 | Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
 | Laurel | `laurel` | Its own dark palette |
+| Expressive | `expressive` | Its own dark palette |
+| Glass | `glass` | Its own dark palette |
+| Charcoal | `charcoal` | Its own dark palette |
 | Bootswatch, dark | `cyborg`, `darkly`, `quartz`, `slate`, `solar`, `superhero`, `vapor` | Bootswatch's native light palette |
 | Bootswatch, light | `cerulean`, `cosmo`, `flatly`, `journal`, `litera`, `lumen`, `lux`, `pulse`, `sandstone`, `simplex`, `spacelab`, `united`, `yeti`, `zephyr`, `materia`, `minty`, `brite`, `morph`, `sketchy`, `versa` | Bootswatch's native dark palette |
 | Original dark | `listen` | Generated |

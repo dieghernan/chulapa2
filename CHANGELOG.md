@@ -8,6 +8,12 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 The version number now points to the first stable release, `v1.0.0`. A site on `v0.1.0-alpha.1` needs no changes to update.
 
+### Added
+
+- The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+- The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus and dialogs over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+- The `charcoal` skin, inspired by IBM's Carbon Design System, has square corners, layered grays, light IBM Plex headings and fields with only a bottom line, with its own light and dark palettes. Set `skin: charcoal` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+
 ### Changed
 
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
@@ -15,10 +21,21 @@ The version number now points to the first stable release, `v1.0.0`. A site on `
 
 ### Fixed
 
+- Without JavaScript, the top navbar lists all its links, with those of the submenus, instead of a menu button and submenus that do not open ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
+- Without JavaScript, the search page says that the search needs it. Sites with their own interface texts can translate the notice with `search.noscript` ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
+- On small screens, the "On this page" button no longer covers the link that has the keyboard focus ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
+- Long labels of the project buttons in a hero wrap on narrow screens instead of running off the page ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
+- A post `author` with a `location` but no `name` now shows the site author's name with the post's location, in the author card, the structured data, the microformats and the feeds. Before, the page showed the site's location and its structured data had no author ([#318](https://github.com/dieghernan/chulapa2/issues/318)).
+- In cards, a `card-img` image no longer has rounded corners between the header and the body. It rounds only the corners that it shares with the card ([#321](https://github.com/dieghernan/chulapa2/pull/321)).
 - In Firefox and Safari, <kbd>Tab</kbd> no longer stops on an empty spot before the links of the expanded navbar and the side table of contents ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
 - In Firefox and Safari, an embed that cannot load no longer shows its loading placeholder forever ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
 - On small screens, the "On this page" button no longer covers the end of the footer ([#303](https://github.com/dieghernan/chulapa2/pull/303)).
 - Printed pages no longer include the side table of contents or its "On this page" button ([#310](https://github.com/dieghernan/chulapa2/pull/310)).
+- Highlighted code on landing pages is readable in light mode. It takes the page's own code surface instead of the landing page's color, which hid it in skins with a dark hero ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- Marked words are readable on landing pages, also in the results of a search box placed there ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- The dates of related articles in seven skins and the share icons of Academia's landing pages have enough contrast ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 
 ## v0.1.0-alpha.1 (2026-12-23)
 

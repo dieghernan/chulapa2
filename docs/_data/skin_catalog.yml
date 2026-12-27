@@ -22,6 +22,30 @@ cerulean:
   url: https://bootswatch.com/cerulean/
   date: '2026-10-20'
   image: "/assets/img/skins/cerulean.webp"
+charcoal:
+  name: charcoal
+  title: Charcoal
+  subtitle: Right angles, layered grays
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2026-12-27'
+  image: "/assets/img/skins/charcoal.webp"
+expressive:
+  name: expressive
+  title: Expressive
+  subtitle: Soft corners, strong opinions
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2026-12-27'
+  image: "/assets/img/skins/expressive.webp"
+glass:
+  name: glass
+  title: Glass
+  subtitle: Clear on top, content below
+  author: dieghernan
+  url: https://dieghernan.github.io/
+  date: '2026-12-27'
+  image: "/assets/img/skins/glass.webp"
 laurel:
   name: laurel
   title: Laurel

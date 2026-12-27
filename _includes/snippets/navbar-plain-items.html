@@ -1,0 +1,14 @@
+{%- comment -%}
+  The navbar's links as a flat list, with each submenu's links in place of
+  the submenu. The navbars show it inside noscript, because their menus and
+  submenus need JavaScript to open.
+{%- endcomment -%}
+{%- for item in site.navbar.nav %}
+{%- if item.child.size > 0 %}
+{%- for child in item.child %}
+<li class="nav-item"><a class="nav-link" href="{{ child.url | absolute_url | escape }}"><span>{{ child.title }}</span></a></li>
+{%- endfor %}
+{%- elsif item.url %}
+<li class="nav-item"><a class="nav-link" href="{{ item.url | absolute_url | escape }}"><span>{{ item.title }}</span></a></li>
+{%- endif %}
+{%- endfor %}

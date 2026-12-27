@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { colorMode } from "./color-mode-control.mjs";
 import { readContrast, readContrasts } from "./contrast.mjs";
 import {
-  audit, componentExceptions, componentPages, markTargets, recordedExceptions,
+  audit, componentExceptions, componentPages, markTargets, recordedExceptions, searchTargets,
 } from "./skin-audit.mjs";
 
 const authored = JSON.parse(readFileSync(new URL("./skin-identity.json", import.meta.url)));
@@ -25,6 +25,7 @@ const audited = process.env.CI || process.env.CHULAPA2_ALL_SKINS
 const footerBackgrounds = {
   academia: "rgb(242, 243, 243)",
   gitdev: "rgb(13, 17, 23)",
+  glass: "rgb(242, 242, 247)",
   media: "rgb(36, 36, 36)",
   universal: "rgb(51, 51, 51)",
 };
@@ -156,6 +157,105 @@ test("laurel keeps its palette and Open Sans in both modes", async ({ page }) =>
   }
 });
 
+test("charcoal keeps Carbon's layers, square corners and underlined fields in both modes", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/charcoal/", { waitUntil: "domcontentloaded" });
+  for (const [mode, surface, layer] of [
+    ["light", "rgb(255, 255, 255)", "rgb(244, 244, 244)"],
+    ["dark", "rgb(22, 22, 22)", "rgb(38, 38, 38)"],
+  ]) {
+    await colorMode(page).choose(mode);
+    const body = page.locator("body");
+    await expect(body).toHaveCSS("background-color", surface);
+    await expect(body).toHaveCSS("font-family", /^"IBM Plex Sans"/);
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(button).toHaveCSS("background-color", "rgb(15, 98, 254)");
+    await expect(button).toHaveCSS("border-top-left-radius", "0px");
+    const field = page.locator("main input.form-control:not(:disabled, .is-valid, .is-invalid)").first();
+    await expect(field).toHaveCSS("background-color", layer);
+    await expect(field).toHaveCSS("border-top-width", "0px");
+    await expect(field).toHaveCSS("border-bottom-width", "1px");
+  }
+});
+
+test("glass blurs its navbar and menus, and turns opaque with reduced transparency", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium emulates prefers-reduced-transparency");
+  await offline(page);
+  const devtools = await page.context().newCDPSession(page);
+  const transparency = (value) => devtools.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-transparency", value }],
+  });
+  const alpha = (locator, pseudo) => locator.evaluate((element, pseudo) => {
+    const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    pixel.fillStyle = getComputedStyle(element, pseudo).backgroundColor;
+    pixel.fillRect(0, 0, 1, 1);
+    return pixel.getImageData(0, 0, 1, 1).data[3] / 255;
+  }, pseudo);
+  await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
+  const navbar = page.locator("#site-header .chulapa-navbar");
+  const menu = navbar.locator(".menu").first();
+  await transparency("no-preference");
+  expect(await alpha(navbar, "::before")).toBeCloseTo(0.7, 1);
+  expect(await alpha(menu)).toBeCloseTo(0.7, 1);
+  await expect(menu).toHaveCSS("backdrop-filter", /blur/);
+  // The content stays opaque.
+  expect(await alpha(page.locator(".card").first())).toBe(1);
+  await transparency("reduce");
+  expect(await alpha(navbar, "::before")).toBe(1);
+  expect(await alpha(menu)).toBe(1);
+  await expect(menu).toHaveCSS("backdrop-filter", "none");
+});
+
+test("expressive keeps Material's palette, pills and tonal hero in both modes", async ({ page }) => {
+  await offline(page);
+  for (const [mode, surface, primary, label, hero] of [
+    ["light", "rgb(254, 247, 255)", "rgb(103, 80, 164)", "rgb(255, 255, 255)", "rgb(234, 221, 255)"],
+    ["dark", "rgb(20, 18, 24)", "rgb(208, 188, 255)", "rgb(56, 30, 114)", "rgb(79, 55, 139)"],
+  ]) {
+    await page.goto("test/skins/expressive/", { waitUntil: "domcontentloaded" });
+    await colorMode(page).choose(mode);
+    await expect(page.locator("body")).toHaveCSS("background-color", surface);
+    await expect(page.locator("body")).toHaveCSS("font-family", /^"Google Sans Flex"/);
+    const button = page.locator('[data-contrast="solid-primary"]');
+    await expect(button).toHaveCSS("background-color", primary);
+    await expect(button).toHaveCSS("color", label);
+    await expect(button).toHaveCSS("border-top-left-radius", "24px");
+    // Pressed, the pill squares off and keeps its label color.
+    await button.hover();
+    await page.mouse.down();
+    await expect(button).toHaveCSS("border-top-left-radius", "8px");
+    await expect(button).toHaveCSS("color", label);
+    await page.mouse.up();
+    await page.goto("test/skins/expressive/test/headers/hero/", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".chulapa-hero")).toHaveCSS("background-color", hero);
+  }
+});
+
+test("card images round only the corners that they share with the card", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
+  await page.locator("main").evaluate((main) => main.insertAdjacentHTML("beforeend", `
+    <div class="card"><div class="card-header">Header</div><img class="card-img" id="between" alt=""><div class="card-body">Body</div></div>
+    <div class="card"><img class="card-img" id="first" alt=""><div class="card-body">Body</div></div>
+    <div class="card"><img class="card-img" id="overlaid" alt=""><div class="card-img-overlay">Overlay</div></div>`));
+  await expect(page.locator("#between")).toHaveCSS("border-radius", "0px");
+  // The card's 20px radius, less its border.
+  await expect(page.locator("#first")).toHaveCSS("border-radius", "19px 19px 0px 0px");
+  await expect(page.locator("#overlaid")).toHaveCSS("border-radius", "19px");
+});
+
+for (const [skin, radius] of [["expressive", "28px"], ["glass", "32px"]]) {
+  test(`${skin} rounds the search dialog only where it does not fill the screen`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    const dialog = page.locator(".chulapa-search-dialog");
+    await page.setViewportSize({ width: 390, height: 900 });
+    await expect(dialog).toHaveCSS("border-top-left-radius", "0px");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(dialog).toHaveCSS("border-top-left-radius", radius);
+  });
+}
+
 for (const [skin, primary, native] of [
   ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
   ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],
@@ -241,7 +341,7 @@ for (const [skin, surface, link] of [
   });
 }
 
-for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "solar", "united", "vapor", "laurel"]) {
+for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "solar", "united", "vapor", "laurel", "expressive", "glass", "charcoal"]) {
   test(`${skin} keeps its navbar menu and drawer heading readable`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -271,7 +371,7 @@ for (const skin of ["journal", "litera", "lux", "pulse", "quartz", "slate", "sol
   });
 }
 
-for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel", "expressive", "glass", "charcoal"]) {
   test(`${skin} keeps its navigation submenu readable in both modes`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -306,7 +406,7 @@ for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel"]) {
   });
 }
 
-for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel"]) {
+for (const skin of ["cyborg", "quartz", "slate", "solar", "vapor", "laurel", "expressive", "glass", "charcoal"]) {
   test(`${skin} keeps its article Project link readable and visible`, async ({ page }) => {
     await offline(page);
     for (const width of [390, 1280]) {
@@ -587,7 +687,7 @@ test("sandstone keeps the Bootswatch body color and control typography", async (
   await expect(primary).toHaveCSS("text-transform", "uppercase");
 });
 
-for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr", "laurel"]) {
+for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "journal", "litera", "lumen", "lux", "materia", "sandstone", "superhero", "universal", "zephyr", "laurel", "expressive", "glass", "charcoal"]) {
   test(`${skin} matches callout title typography to article headings`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -624,7 +724,7 @@ for (const skin of ["cosmo", "simplex", "spacelab", "academia", "chulapa", "jour
   });
 }
 
-for (const skin of ["versa", "zephyr", "laurel"]) {
+for (const skin of ["versa", "zephyr", "laurel", "expressive", "glass", "charcoal"]) {
   test(`${skin} gives callouts the alert surface in both modes`, async ({ page }) => {
     await offline(page);
     await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
@@ -923,6 +1023,44 @@ for (const [skin, scheme, alternate] of audited) {
     const unavailable = walk.locator('.chulapa-series-link[aria-disabled="true"]');
     const available = walk.locator(".chulapa-series-link[href]");
     expect(await font(unavailable), skin).toBe(await font(available));
+  });
+
+  test(`${skin} keeps the search dialog and page readable in both modes`, async ({ page }) => {
+    await offline(page);
+    const readable = async (scope, label) => {
+      await expect(scope.locator(".chulapa-search-results mark").first()).toBeVisible();
+      await markTargets(scope, searchTargets);
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        for (const { name, text } of await readContrasts(scope.locator("[data-contrast^=search-]"))) {
+          expect(text, `${skin} ${label} ${name} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    };
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`test/skins/${skin}/test/search/?q=market`, { waitUntil: "domcontentloaded" });
+    await readable(page.locator("main"), "page");
+    // A search box inside a landing page follows the landing colors.
+    await page.locator("main").evaluate((main) => main.classList.add("chulapa-landing"));
+    await readable(page.locator("main"), "landing page");
+
+    await page.goto(`test/skins/${skin}/test/archive/`, { waitUntil: "domcontentloaded" });
+    await page.locator('[data-bs-target="#chulapa-search"]:visible').click();
+    const dialog = page.locator("#chulapa-search");
+    await dialog.getByRole("searchbox").fill("market");
+    await readable(dialog, "dialog");
+    // The keyboard reaches the close button and the results with a visible ring.
+    for (const [key, target] of [["Shift+Tab", dialog.locator(".btn-close")], ["Tab", dialog.locator(".chulapa-search-title").first()]]) {
+      await dialog.getByRole("searchbox").focus();
+      await page.keyboard.press(key);
+      await expect(target).toBeFocused();
+      for (const mode of ["light", "dark"]) {
+        await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+        const { focus, showsFocus } = await readContrast(target);
+        expect(showsFocus, `${skin} ${key} shows a ring in ${mode} mode`).toBe(true);
+        expect(focus, `${skin} ${key} ring in ${mode} mode`).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 
   test(`${skin} keeps the side table of contents readable on the page colors`, async ({ page }) => {

@@ -51,6 +51,7 @@ search:
   one: 1 result
   other: "%count% results"
   unavailable: Search is not available right now.
+  noscript: Enable JavaScript to search this site.
 
 breadcrumb:
   label: Breadcrumb
@@ -120,7 +121,6 @@ feeds:
   atom: Atom feed
   rss: RSS feed
   json: JSON Feed
-  guest_author: Guest author
   unknown_author: Unknown author
   subscribe: Subscribe
   subscribe_intro: Add a feed URL to your feed reader to follow new posts.
