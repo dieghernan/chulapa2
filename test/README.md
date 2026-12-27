@@ -118,9 +118,8 @@ skin suite then runs one test per skin and page. Keep `sampleSkins` in
 
 The skin catalog in `docs/` shows one image per skin: a capture of
 [`skins/preview.html`](skins/preview.html) built with the skin in its main
-mode and titled from its catalog page. Regenerate the 960 × 540 PNG (social
-image) and WebP (catalog card) in `docs/assets/img/skins/` after changing a
-skin or the sample:
+mode and titled from its catalog page. Regenerate the 960 × 540 WebP images in
+`docs/assets/img/skins/` after changing a skin or the sample:
 
 ```sh
 npm run skins:previews                    # every skin in the catalog

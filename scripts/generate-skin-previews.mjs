@@ -1,6 +1,6 @@
 // Regenerates the skin catalog images in docs/assets/img/skins: a 960 x 540
-// PNG for social sharing and a WebP for the catalog cards. Each image
-// captures test/skins/preview.html built with the skin in its main mode.
+// WebP for each catalog card. Each image captures test/skins/preview.html
+// built with the skin in its main mode.
 // Extra arguments limit the run to those skins, for example:
 // npm run skins:previews -- academia cyborg
 import { execFileSync } from "node:child_process";
@@ -70,7 +70,6 @@ try {
       document.documentElement.scrollWidth <= innerWidth && document.querySelector("main .card").getBoundingClientRect().bottom <= innerHeight);
     if (!fits) throw new Error(`${skin}: the sample does not fit 960 x 540`);
     const png = await page.screenshot();
-    writeFileSync(join(output, `${skin}.png`), png);
     // Chromium encodes the WebP, so no image library is needed.
     const webp = await page.evaluate(async (data) => {
       const image = new Image();
