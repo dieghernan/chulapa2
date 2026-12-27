@@ -965,7 +965,7 @@
       {%- endfor %}
       <button type="button" class="chip theme-primary active" aria-pressed="true">Active</button>
       <span class="chip"><i class="chip-icon bi bi-geo-alt" aria-hidden="true"></i> With icon</span>
-      <span class="chip"><img class="chip-img" src="https://picsum.photos/seed/57/96/96" alt=""> With image</span>
+      <span class="chip"><img class="chip-img" src="https://picsum.photos/seed/57/96/96.webp" alt=""> With image</span>
       <span class="chip">Dismissible <button type="button" class="chip-dismiss" aria-label="Remove chip"><i class="bi bi-x-lg" aria-hidden="true"></i></button></span>
     </div>
     <h3 class="h5" id="avatars">Avatars</h3>
@@ -978,13 +978,13 @@
       {%- assign statuses = 'online,offline,busy,away' | split: ',' %}
       {%- for status in statuses %}
       <span class="avatar">
-        <img class="avatar-img" src="https://picsum.photos/seed/{{ photos[forloop.index0] | default: '17' }}/96/96" alt="Reader {{ forloop.index }}">
+        <img class="avatar-img" src="https://picsum.photos/seed/{{ photos[forloop.index0] | default: '17' }}/96/96.webp" alt="Reader {{ forloop.index }}">
         <span class="avatar-status status-{{ status }}" role="img" aria-label="{{ status | capitalize }}"></span>
       </span>
       {%- endfor %}
       <div class="avatar-stack">
         {%- for photo in photos %}
-        <span class="avatar"><img class="avatar-img" src="https://picsum.photos/seed/{{ photo }}/96/96" alt="Member {{ forloop.index }}"></span>
+        <span class="avatar"><img class="avatar-img" src="https://picsum.photos/seed/{{ photo }}/96/96.webp" alt="Member {{ forloop.index }}"></span>
         {%- endfor %}
         <span class="avatar theme-secondary" role="img" aria-label="5 more members">+5</span>
       </div>
@@ -1163,7 +1163,7 @@
             <p class="card-title h5">Special title treatment</p>
             <p class="card-subtitle fg-2">Support card subtitle</p>
           </div>
-          <img class="card-img" src="https://picsum.photos/seed/17/800/400" loading="lazy" alt="Sample photo">
+          <img class="card-img" src="https://picsum.photos/seed/17/800/400.webp" loading="lazy" alt="Sample photo">
           <div class="card-body">
             <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
           </div>
@@ -1193,7 +1193,7 @@
           </div>
         </div>
         <div class="card theme-inverse">
-          <img class="card-img" src="https://picsum.photos/seed/53/800/400" loading="lazy" alt="Sample photo">
+          <img class="card-img" src="https://picsum.photos/seed/53/800/400.webp" loading="lazy" alt="Sample photo">
           <div class="card-img-overlay">
             <p class="card-title h4">Image overlay</p>
             <p class="card-text">Text over the card image.</p>
@@ -1202,7 +1202,7 @@
       </div>
       <div class="col-12">
         <div class="card card-row">
-          <img class="card-img-start w-50 object-fit-cover" src="https://picsum.photos/seed/57/800/400" loading="lazy" alt="Sample photo">
+          <img class="card-img-start w-50 object-fit-cover" src="https://picsum.photos/seed/57/800/400.webp" loading="lazy" alt="Sample photo">
           <div class="card-body">
             <p class="card-title h4">Horizontal card</p>
             <p class="card-text">A wider card with supporting text below as a natural lead-in to additional content.</p>
@@ -1231,7 +1231,7 @@
       <div class="card-group">
         {%- for photo in photos %}
         <div class="card">
-          <img class="card-img-top" src="https://picsum.photos/seed/{{ photo }}/800/450" loading="lazy" alt="Sample photo {{ forloop.index }}">
+          <img class="card-img-top" src="https://picsum.photos/seed/{{ photo }}/800/450.webp" loading="lazy" alt="Sample photo {{ forloop.index }}">
           <div class="card-body">
             <p class="card-title h5">Card group</p>
             <p class="card-text">Cards in a group share borders and height.</p>
@@ -1280,7 +1280,7 @@
       <div class="carousel-inner">
         {%- for photo in photos %}
         <div class="carousel-item{% if forloop.first %} active{% endif %}">
-          <img class="d-block w-100" src="https://picsum.photos/seed/{{ photo }}/1200/500" loading="lazy" alt="Sample photo {{ forloop.index }}">
+          <img class="d-block w-100" src="https://picsum.photos/seed/{{ photo }}/1200/500.webp" loading="lazy" alt="Sample photo {{ forloop.index }}">
         </div>
         {%- endfor %}
       </div>

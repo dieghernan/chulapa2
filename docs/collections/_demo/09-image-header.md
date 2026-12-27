@@ -5,7 +5,7 @@ excerpt: The image header centers a logo or illustration above the title.
 categories: [layouts]
 tags: [layout-default, header-image, image]
 header_type: image
-header_image: /assets/img/site/brand-color.png
+header_image: /assets/img/site/brand-color.webp
 header_image_alt: chulapa2 logo with an LA ligature and a superscript 2
 ---
 
@@ -19,7 +19,7 @@ See the [header settings]({{ '/docs/front-matter' | relative_url }}#header).
 ---
 title: Image header
 header_type: image
-header_image: /assets/img/site/brand-color.png
+header_image: /assets/img/site/brand-color.webp
 header_image_alt: chulapa2 logo with an LA ligature and a superscript 2
 ---
 ```
