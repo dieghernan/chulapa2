@@ -380,6 +380,24 @@ THE SOFTWARE.
 }
 
 
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
+}
+
+/* The search results take a stronger link color than the page's text links. */
+& .chulapa-search:not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.
@@ -940,6 +958,24 @@ THE SOFTWARE.
   --bs-breadcrumb-bg: transparent;
 }
 
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
+}
+
+/* The search results take a stronger link color than the page's text links. */
+& .chulapa-search:not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more

@@ -341,6 +341,12 @@ THE SOFTWARE.
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
 }
 
+/* The skin's own green and cyan read under 4.5:1 on the code surface. */
+& .highlight pre {
+  --_hl-success: var(--bs-success-fg-emphasis);
+  --_hl-info: var(--bs-info-fg-emphasis);
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.
@@ -917,6 +923,12 @@ THE SOFTWARE.
 & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
   --bs-focus-ring-color: var(--bs-fg-body);
   --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+}
+
+/* The skin's own green and cyan read under 4.5:1 on the code surface. */
+& .highlight pre {
+  --_hl-success: var(--bs-success-fg-emphasis);
+  --_hl-info: var(--bs-info-fg-emphasis);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

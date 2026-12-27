@@ -340,7 +340,12 @@ THE SOFTWARE.
    on their surface. Bootswatch's tokens stay as they are everywhere else. */
 &:where([data-bs-theme="dark"]) {
   & :where(.chulapa-citation, .callout-note, .callout-tip, .callout-important,
-    .callout-warning, .callout-caution, .highlight, #sidetoc):where(:not(.chulapa-landing *)) {
+    .callout-warning, .callout-caution, .highlight, #sidetoc, .chulapa-search):where(:not(.chulapa-landing *)) {
+    --bs-fg-body: var(--bs-gray-400);
+    --bs-fg-2: var(--bs-fg-body);
+  }
+
+  & .chulapa-landing .highlight {
     --bs-fg-body: var(--bs-gray-400);
     --bs-fg-2: var(--bs-fg-body);
   }
@@ -354,6 +359,18 @@ THE SOFTWARE.
     --bs-focus-ring-color: var(--bs-fg-body);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
@@ -966,7 +983,12 @@ THE SOFTWARE.
    on their surface. Bootswatch's tokens stay as they are everywhere else. */
 &:where([data-bs-theme="dark"]) {
   & :where(.chulapa-citation, .callout-note, .callout-tip, .callout-important,
-    .callout-warning, .callout-caution, .highlight, #sidetoc):where(:not(.chulapa-landing *)) {
+    .callout-warning, .callout-caution, .highlight, #sidetoc, .chulapa-search):where(:not(.chulapa-landing *)) {
+    --bs-fg-body: var(--bs-gray-400);
+    --bs-fg-2: var(--bs-fg-body);
+  }
+
+  & .chulapa-landing .highlight {
     --bs-fg-body: var(--bs-gray-400);
     --bs-fg-2: var(--bs-fg-body);
   }
@@ -980,6 +1002,18 @@ THE SOFTWARE.
     --bs-focus-ring-color: var(--bs-fg-body);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

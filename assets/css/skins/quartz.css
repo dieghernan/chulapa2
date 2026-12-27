@@ -395,6 +395,7 @@ THE SOFTWARE.
     [class^="chulapa-cloud"], .footnotes, .chulapa-recommendations,
     .chulapa-post-nav, .chulapa-series, .chulapa-series-index,
     .chulapa-series-indices, #chulapa-toc, #markdown-toc, .chulapa-sidetoc,
+    .chulapa-search,
     .highlight, [data-disfora-shadow-host]):where(:not(.chulapa-landing *)) {
     --bs-bg-1: var(--bs-purple-600);
     --bs-fg-2: var(--bs-fg-body);
@@ -435,6 +436,24 @@ THE SOFTWARE.
   & .chulapa-series-progress::-webkit-progress-bar {
     background-color: rgb(0 0 0 / 20%);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* On white, the search results take a darker pink. */
+&:where([data-bs-theme="light"]) .chulapa-search:not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
+
+/* The code of a landing page keeps the darker purple, too. */
+&:where([data-bs-theme="dark"]) .chulapa-landing .highlight {
+  --bs-bg-1: var(--bs-purple-600);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
@@ -1069,6 +1088,7 @@ THE SOFTWARE.
     [class^="chulapa-cloud"], .footnotes, .chulapa-recommendations,
     .chulapa-post-nav, .chulapa-series, .chulapa-series-index,
     .chulapa-series-indices, #chulapa-toc, #markdown-toc, .chulapa-sidetoc,
+    .chulapa-search,
     .highlight, [data-disfora-shadow-host]):where(:not(.chulapa-landing *)) {
     --bs-bg-1: var(--bs-purple-600);
     --bs-fg-2: var(--bs-fg-body);
@@ -1109,6 +1129,24 @@ THE SOFTWARE.
   & .chulapa-series-progress::-webkit-progress-bar {
     background-color: rgb(0 0 0 / 20%);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* On white, the search results take a darker pink. */
+&:where([data-bs-theme="light"]) .chulapa-search:not(:where(.chulapa-landing *)) {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
+
+/* The code of a landing page keeps the darker purple, too. */
+&:where([data-bs-theme="dark"]) .chulapa-landing .highlight {
+  --bs-bg-1: var(--bs-purple-600);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

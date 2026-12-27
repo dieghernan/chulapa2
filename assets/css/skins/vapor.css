@@ -421,10 +421,23 @@ THE SOFTWARE.
     .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, [class^="chulapa-cloud"],
     .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
     .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
-    .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+    .chulapa-sidetoc, .chulapa-search):where(:not(.chulapa-landing *)) {
     --bs-focus-ring-color: var(--bs-fg-body);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The skin's own green and cyan read under 4.5:1 on the code surface. */
+& .highlight pre {
+  --_hl-success: var(--bs-success-fg-emphasis);
+  --_hl-info: var(--bs-info-fg-emphasis);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
@@ -1263,10 +1276,23 @@ THE SOFTWARE.
     .chulapa-archive, .chulapa-simplelist, .chulapa-indexcard, [class^="chulapa-cloud"],
     .chulapa-cloud-entry, .chulapa-recommendations, .chulapa-post-nav,
     .chulapa-series, .chulapa-series-index, #chulapa-toc, #markdown-toc,
-    .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+    .chulapa-sidetoc, .chulapa-search):where(:not(.chulapa-landing *)) {
     --bs-focus-ring-color: var(--bs-fg-body);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The skin's own green and cyan read under 4.5:1 on the code surface. */
+& .highlight pre {
+  --_hl-success: var(--bs-success-fg-emphasis);
+  --_hl-info: var(--bs-info-fg-emphasis);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
