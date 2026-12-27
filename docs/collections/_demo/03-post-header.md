@@ -5,7 +5,7 @@ excerpt: A post header with dates, the site author's card and random documents.
 categories: [articles]
 tags: [layout-default, header-post, image, author, date, random]
 header_type: post
-header_image: https://images.unsplash.com/photo-1768988799508-50401910c300?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1768988799508-50401910c300?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: The Tío Pepe neon sign lit up at night
 date: 2026-11-26
 last_modified_at: 2026-12-07

@@ -19,5 +19,6 @@
 /package.json export-ignore
 /playwright.config.mjs export-ignore
 /scripts export-ignore
+/skills export-ignore
 /skills-lock.json export-ignore
 /test export-ignore

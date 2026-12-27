@@ -1,10 +1,11 @@
-[![chulapa2: Your site, your style. Blogs, portfolios and personal sites.](docs/assets/img/site/home-card.jpg)](https://dieghernan.github.io/chulapa2/)
+[![chulapa2: Your site, your style. Blogs, portfolios and personal sites.](docs/assets/img/site/home-card.webp)](https://dieghernan.github.io/chulapa2/)
 
 [![Release](https://img.shields.io/github/v/release/dieghernan/chulapa2?include_prereleases)](https://github.com/dieghernan/chulapa2/releases)
 [![Gem version](https://img.shields.io/gem/v/chulapa2?include_prereleases)](https://rubygems.org/gems/chulapa2)
 [![Build and test](https://github.com/dieghernan/chulapa2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dieghernan/chulapa2/actions/workflows/ci.yml)
 [![Bootstrap 6.0.0-alpha.2](https://img.shields.io/badge/bootstrap-6.0.0--alpha.2-blue?logo=bootstrap&logoColor=white)](https://getbootstrap.com/docs/6.0/)
 [![Jekyll 4.3 or later](https://img.shields.io/badge/jekyll-%3E%3D4.3-blue?logo=jekyll)](https://jekyllrb.com/)
+[![skills.sh](https://skills.sh/b/dieghernan/chulapa2)](https://skills.sh/dieghernan/chulapa2)
 [![License: MIT](https://img.shields.io/github/license/dieghernan/chulapa2)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/ko--fi-donate-yellow?logo=kofi&logoColor=white)](https://ko-fi.com/dieghernan)
 

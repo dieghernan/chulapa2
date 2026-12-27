@@ -7,7 +7,7 @@ categories: [layouts]
 tags: [layout-minimal, header-splash, image, bootstrap]
 header_type: splash
 show_header: true
-header_image: https://images.unsplash.com/photo-1773731914131-9a1b29fda396?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1773731914131-9a1b29fda396?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: ""
 ---
 <div class="container py-5">

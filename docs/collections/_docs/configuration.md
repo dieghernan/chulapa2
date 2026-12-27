@@ -47,7 +47,7 @@ List those you use under `plugins`, and in the `Gemfile`:
 | Plugin | Enables |
 | --- | --- |
 | [jekyll-paginate](https://jekyllrb.com/docs/pagination/) | Blog index pagination with `paginate`. |
-| [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) | `sitemap.xml`, which the 404 page reads to suggest the closest page. |
+| [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) | `sitemap.xml`, which the 404 page reads to suggest the closest page, and a `robots.txt` that points to it. See [search engines](seo-and-feeds#search-engines). |
 | [jekyll-github-metadata](https://github.com/jekyll/github-metadata) | Fallbacks from the GitHub repository when a setting is missing: the owner's name, profile and avatar for the author, footer, sharing image and publisher; the repository name for the feed title; and the repository description for the RSS description. |
 
 ## Blog pagination

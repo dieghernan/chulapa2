@@ -4,11 +4,11 @@ title: <span class="chulapa">chulapa2</span> skins
 subtitle: Preview the bundled skins with the same sample content
 header_image: /assets/img/site/home.webp
 header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
-social_image: /assets/img/site/skins-card.jpg
+social_image: /assets/img/site/skins-card.webp
 social_image_alt: "chulapa2 skins: Pick your look. 40+ skins in light and dark, or a palette from your color."
 social_image_width: 1200
 social_image_height: 630
-social_image_type: image/jpeg
+social_image_type: image/webp
 header_type: hero
 permalink: /skins
 show_sidetoc: true

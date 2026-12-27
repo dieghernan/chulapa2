@@ -6,6 +6,7 @@ on:
     paths-ignore:
     - '*.md'
     - '.agents/**'
+    - 'skills/**'
     - '.github/ISSUE_TEMPLATE/**'
     - '.github/**.md'
     - 'docs/collections/_drafts/**'
@@ -14,6 +15,7 @@ on:
     paths-ignore:
     - '*.md'
     - '.agents/**'
+    - 'skills/**'
     - '.github/ISSUE_TEMPLATE/**'
     - '.github/**.md'
     - 'docs/collections/_drafts/**'

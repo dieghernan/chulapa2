@@ -27,7 +27,7 @@ PhotoSwipe; the external galleries remain ordinary images.
 
 ## Carousel, external
 
-{% include snippets/carousel.html external="https://images.unsplash.com/photo-1768988799508-50401910c300?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1711052251313-5eafe9c9b192?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1773731914131-9a1b29fda396?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1592304367067-f2cac632764a?w=1600&q=80&fm=jpg, https://images.unsplash.com/photo-1683369327811-e8d44aa54058?w=1600&q=80&fm=jpg" controls=true indicators=true %}
+{% include snippets/carousel.html external="https://images.unsplash.com/photo-1768988799508-50401910c300?w=1200&q=80&fm=jpg, https://images.unsplash.com/photo-1711052251313-5eafe9c9b192?w=1200&q=80&fm=jpg, https://images.unsplash.com/photo-1773731914131-9a1b29fda396?w=1200&q=80&fm=jpg, https://images.unsplash.com/photo-1592304367067-f2cac632764a?w=1200&q=80&fm=jpg, https://images.unsplash.com/photo-1683369327811-e8d44aa54058?w=1200&q=80&fm=jpg" controls=true indicators=true %}
 
 ## Carousel, internal
 

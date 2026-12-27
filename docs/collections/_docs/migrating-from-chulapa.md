@@ -603,6 +603,10 @@ build:
 | `theme-styles.html` | Remove it. `head.html` links `main.css`. |
 | `components/cactus.html`, `components/cusdis.html`, `components/welcomments.html` | A site-owned include. See [Comments](#comments). |
 
+A copy of `assets/sitemap.txt` in your site also replaces the theme's file.
+Delete it unless you changed it on purpose. See
+[search engines](seo-and-feeds#search-engines).
+
 ## Update custom HTML
 
 <span class="chulapa">chulapa2</span> uses Bootstrap 6. Markup written for Bootstrap 4 in your pages or

@@ -381,7 +381,7 @@ Do not leave [bags](#lists) unattended.
   <div class="card card-subtle theme-accent my-5">
     <div class="card-header">Featured</div>
     <img class="card-img"
-    src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=800&h=200&q=80" alt="">
+    src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=800&h=200&q=80" alt="">
     <div class="card-body">
       <h4 class="card-title">Special title treatment</h4>
       <p class="card-text">With some random text.</p>
@@ -401,7 +401,7 @@ to open it full screen.
 
 {% capture example %}
 
-[![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80)](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80){: data-photoswipe="image"}
+[![A narrow cobbled street in Madrid lined with tall historic buildings](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80)](https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80){: data-photoswipe="image"}
 
 A cobbled street in Madrid.
 {: .caption}
@@ -421,7 +421,7 @@ A cobbled street in Madrid.
 </details>
 
 <figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
+  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
   <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
 </figure>
 
@@ -432,7 +432,7 @@ A cobbled street in Madrid.
 
 ```html
 <figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=format&fit=crop&w=1200&q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
+  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
   <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
 </figure>
 ```

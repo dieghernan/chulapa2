@@ -5,7 +5,7 @@ excerpt: A page by a guest author, with avatar, location and profile links, unde
 categories: [authors]
 tags: [layout-default, header-splash, image, project-links, author, author-guest, date]
 header_type: splash
-header_image: https://images.unsplash.com/photo-1787644138943-b28c976eb6c1?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1787644138943-b28c976eb6c1?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: ""
 date: 2026-11-30
 show_date: true

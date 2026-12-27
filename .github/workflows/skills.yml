@@ -1,0 +1,20 @@
+name: Skills
+
+on:
+  pull_request:
+    paths: ['skills/**', '.github/workflows/skills.yml']
+  push:
+    branches: [main]
+    paths: ['skills/**', '.github/workflows/skills.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  # Each skill installs on its own, so both carry the script. A symbolic link
+  # would break in Windows clones.
+  shared-script:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - run: cmp skills/chulapa-migration/scripts/undefined_classes.rb skills/chulapa2-sites/scripts/undefined_classes.rb

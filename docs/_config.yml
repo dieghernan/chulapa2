@@ -108,13 +108,13 @@ baseurl             :     "/chulapa2"
 x_handle            :     dhernangomez
 social_locale       :     en_US
 # Sharing image for pages without their own, drawn with scripts/social/.
-social_image        :     /assets/img/site/home-card.jpg
+social_image        :     /assets/img/site/home-card.webp
 social_image_alt: >-
   chulapa2: Your site, your style. Blogs, portfolios and personal sites, beside
   the Cuatro Torres skyscrapers in Madrid at dusk.
 social_image_width  :     1200
 social_image_height :     630
-social_image_type   :     image/jpeg
+social_image_type   :     image/webp
 # The site icon, so structured data does not take the sharing image as a logo.
 publisher:
   logo              :     /icon-512.png
@@ -299,6 +299,7 @@ defaults:
       show_sociallinks: true
       show_comments: true
       show_tags: true
+      cloudtag_url: /blog/tags
       show_categories: true
       show_author: true
       # "How to cite this post" after every post, and Google Scholar's meta tags.

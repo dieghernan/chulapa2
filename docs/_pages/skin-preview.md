@@ -12,7 +12,7 @@ show_breadcrumb: true
 breadcrumb_list:
   - label: Skins
     url: /skins
-social_image: /assets/img/site/skins-card.jpg
+social_image: /assets/img/site/skins-card.webp
 social_title: Skin preview
 social_description: Compare the bundled chulapa2 skins on the same Bootstrap components.
 series:

@@ -31,23 +31,24 @@ Never migrate when the user only asked for an assessment or a verification.
 
 ## Sources of truth
 
-Read these references at the target chulapa2 revision. Use `main` unless the
-user names a tag or commit:
+Read the documentation at the target chulapa2 revision. Use `main` unless the
+user names a tag or commit.
 
-- Migration guide:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/migrating-from-chulapa.md>
-- Configuration reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/configuration.md>
-- Theming reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/theming.md>
-- Front matter and layouts reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/front-matter.md>
-- Public includes reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/includes.md>
-- SEO, feeds and structured data reference:
-  <https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/seo-and-feeds.md>
+The published documentation follows `main`.
+<https://dieghernan.github.io/chulapa2/llms.txt> is the index, and
+<https://dieghernan.github.io/chulapa2/llms-full.txt> has the full text in one
+file: download it and search for the page. Read these pages:
 
-For another revision, replace `main` in each URL with that tag or commit.
+- [Migration guide](https://dieghernan.github.io/chulapa2/docs/migrating-from-chulapa)
+- [Configuration](https://dieghernan.github.io/chulapa2/docs/configuration)
+- [Theming](https://dieghernan.github.io/chulapa2/docs/theming)
+- [Front matter and layouts](https://dieghernan.github.io/chulapa2/docs/front-matter)
+- [Public includes](https://dieghernan.github.io/chulapa2/docs/includes)
+- [SEO, feeds and structured data](https://dieghernan.github.io/chulapa2/docs/seo-and-feeds)
+
+For another revision, the published pages can describe a newer theme. Read the
+sources instead, such as `migrating-from-chulapa.md`, in
+`https://raw.githubusercontent.com/dieghernan/chulapa2/<tag or commit>/docs/collections/_docs/`.
 Revisions from before the documentation moved keep these files in `docs/_docs/`.
 Without web access, clone `https://github.com/dieghernan/chulapa2` at the
 target revision and read the same paths. Record the revision you used.
@@ -261,15 +262,16 @@ ruby scripts/undefined_classes.rb <build folder>
 ```
 
 The script needs only Ruby and network access for the CDN stylesheets. If
-you read this skill from its URL, read the script from
-<https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>.
-If it warns that it could not read a stylesheet, the list may be wrong.
+you read this skill from its URL, the script is not on the computer: ask the
+user to install the skill, or report this check as not run. If it warns that it
+could not read a stylesheet, the list may be wrong.
 Its results are leads, not errors: some classes only identify an element
-for a script, a test or another service, and the theme writes a few such
-`chulapa-*` names. Find what each class was meant to do. Replace it with the
-class that does it in the Bootstrap version that the theme loads, or remove
-it. The script does not see the classes that JavaScript adds in the browser,
-so check those in the site's scripts, nor classes that exist but are misused.
+for a script, a test or another service. The script leaves out the ones that
+chulapa2 writes, so any `chulapa-*` name in the list needs a look. Find what
+each class was meant to do. Replace it with the class that does it in the
+Bootstrap version that the theme loads, or remove it. The script does not see
+the classes that JavaScript adds in the browser, so check those in the site's
+scripts, nor classes that exist but are misused.
 
 When browser tools are available, serve the site with its `baseurl` and
 check the representative pages at mobile and desktop widths, in light and

@@ -6,7 +6,7 @@ excerpt: The landingpage layout paints the page in the hero's colors, from the h
 categories: [layouts]
 tags: [layout-landingpage, header-hero, image, project-links, related]
 header_type: hero
-header_image: https://images.unsplash.com/photo-1776874515447-770f8c5ec63a?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1776874515447-770f8c5ec63a?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: ""
 show_related: true
 related_label: <h2 class="fs-xl">Related demos</h2>

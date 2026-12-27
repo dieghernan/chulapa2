@@ -9,27 +9,27 @@ series:
   - id: rich-content
     order: 2
 gallery_alts:
-  https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=1200&q=80: Cars driving through a lit tunnel
-  https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=1200&q=80: A modern skyscraper against a blue-green sky
-  https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=1200&q=80: A building covered in graffiti
-  https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=1200&q=80: Blurred city lights at night with green buildings
-  https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=1200&q=80: A dark street at night with glowing streetlights
-  https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=1200&q=80: The corner of a skyscraper against the night sky
+  https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&fm=webp&fit=crop&w=1200&q=80: Cars driving through a lit tunnel
+  https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=compress&fm=webp&fit=crop&w=1200&q=80: A modern skyscraper against a blue-green sky
+  https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&fm=webp&fit=crop&w=1200&q=80: A building covered in graffiti
+  https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&fm=webp&fit=crop&w=1200&q=80: Blurred city lights at night with green buildings
+  https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&fm=webp&fit=crop&w=1200&q=80: A dark street at night with glowing streetlights
+  https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=compress&fm=webp&fit=crop&w=1200&q=80: The corner of a skyscraper against the night sky
   /assets/img/kitchen-sink/dunes.webp: Illustrated dunes
   /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
   /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 gallery_previews:
-  https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=800&q=70
-  https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=800&q=70
-  https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=800&q=70
-  https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=800&q=70
-  https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=800&q=70
-  https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&fm=webp&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=compress&fm=webp&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&fm=webp&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&fm=webp&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&fm=webp&fit=crop&w=800&q=70
+  https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=compress&fm=webp&fit=crop&w=1200&q=80: https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=compress&fm=webp&fit=crop&w=800&q=70
 ---
 
 {% include snippets/series-chapters.html %}
 
-{% assign madrid = "https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=format&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=format&fit=crop&w=1200&q=80" %}
+{% assign madrid = "https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&fm=webp&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1775259690369-f0d85a262b1e?auto=compress&fm=webp&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&fm=webp&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&fm=webp&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&fm=webp&fit=crop&w=1200&q=80,https://images.unsplash.com/photo-1790925925365-568b67407d8e?auto=compress&fm=webp&fit=crop&w=1200&q=80" %}
 
 Two includes turn a list of images into a gallery. Pass `external` with a
 comma-separated list of URLs, or `internal` with a value of `image_col`

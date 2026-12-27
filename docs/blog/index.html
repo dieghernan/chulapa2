@@ -4,11 +4,11 @@ title: Blog
 subtitle: News and updates
 header_image: /assets/img/site/home.webp
 header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
-social_image: /assets/img/site/blog-card.jpg
+social_image: /assets/img/site/blog-card.webp
 social_image_alt: "chulapa2 blog: News and updates. Releases and stories from the project."
 social_image_width: 1200
 social_image_height: 630
-social_image_type: image/jpeg
+social_image_type: image/webp
 header_type: hero
 excerpt: Latest news
 include_on_search: false
@@ -20,7 +20,12 @@ include_on_search: false
 <main class="lg:container pb-5 flex-fill">
   <div class="row pt-3 mt-5">
     <section class="md:col-8 md:offset-2" aria-label="Posts">
-      {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+      {% if paginator.posts.size > 0 %}
+        {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+      {% else %}
+        <p>There are no posts yet.</p>
+      {% endif %}
+      {% include photo-credit.html id="madrid-motorway" %}
     </section>
   </div>
 </main>

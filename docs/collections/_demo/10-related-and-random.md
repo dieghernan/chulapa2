@@ -5,7 +5,7 @@ excerpt: Related documents ranked by shared tags, and the same documents shuffle
 categories: [articles]
 tags: [layout-default, header-post, image, related, random, date]
 header_type: post
-header_image: https://images.unsplash.com/photo-1654712780549-23e9cd6d96f8?auto=format&fit=crop&w=1600&q=80
+header_image: https://images.unsplash.com/photo-1654712780549-23e9cd6d96f8?auto=compress&fm=webp&fit=crop&w=1200&q=80
 header_image_alt: ""
 date: 2026-12-02
 show_date: true

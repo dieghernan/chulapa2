@@ -21,9 +21,18 @@ developing the theme, which has its own `AGENTS.md`.
    memory for settings, includes or class names: Bootstrap 6 is an alpha,
    and it renamed many classes of Bootstrap 4 and 5.
 
-The files are in
-`https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/`.
-Replace `main` with the site's tag or commit.
+The published documentation follows `main`:
+
+- <https://dieghernan.github.io/chulapa2/llms.txt> is the index. Open only the
+  pages that the task needs.
+- <https://dieghernan.github.io/chulapa2/llms-full.txt> has the full text.
+  Download it and search for the page instead of reading it whole.
+
+If the site pins a tag or commit, those files can describe a newer theme. Read
+the sources at that revision instead, in
+`https://raw.githubusercontent.com/dieghernan/chulapa2/<tag or commit>/docs/collections/_docs/`.
+The names below are the source files. Without `.md`, they are the published
+pages, such as `https://dieghernan.github.io/chulapa2/docs/configuration`.
 
 | Task | File |
 | --- | --- |
@@ -111,18 +120,21 @@ restart a running server after changing `_config.yml`. If the site has its own
 tests, run them too: its workflows show how. Then:
 
 1. Look for build warnings, such as a missing layout.
-2. List the classes that no stylesheet defines. Use
-   `scripts/undefined_classes.rb` from the `chulapa-migration` skill, or
-   download it from
-   <https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>:
+2. List the classes that no stylesheet defines. Run
+   [`scripts/undefined_classes.rb`](scripts/undefined_classes.rb), from this
+   skill's folder:
 
    ```sh
-   ruby undefined_classes.rb <build folder>
+   ruby scripts/undefined_classes.rb <build folder>
    ```
 
+   The script needs only Ruby and network access for the CDN stylesheets. If
+   you read this skill from its URL, ask the user to install it, or report
+   this check as not run.
+
    Its results are leads, not errors: some classes only identify an element,
-   such as `card-text` and a few `chulapa-*` names. It does not see classes
-   that JavaScript adds, nor classes that exist but are misused.
+   such as `card-text`. It does not see classes that JavaScript adds, nor
+   classes that exist but are misused.
 3. Open the changed pages at mobile and desktop widths. Check both color modes
    if `_config.yml` sets `use-dual-mode` or `chulapa-skin-dark`. Check the
    keyboard focus, the alternative text of images, repeated IDs and the
@@ -133,3 +145,28 @@ tests, run them too: its workflows show how. Then:
 
 Report what you checked and what you could not. A successful build alone does
 not show that a page looks right.
+
+## Review a site
+
+When the user asks for a review, change nothing until they approve it. Run the
+checks above on one page of each type, and look for what they miss:
+
+- **Heavy downloads.** Compare the size of each image file with the size at
+  which the page shows it. A lighter copy can link to the original, as
+  `optimize-images.md` explains. For one or two simple formulas, use MathML
+  instead of MathJax, as in `rich-content.md`.
+- **Files published by accident.** List the files of the build, not only the
+  configured excludes. `skills-lock.json`, which `npx skills add` creates, and
+  images for GitHub's settings are common. Add them to `exclude` in
+  `_config.yml` instead of deleting them, and keep what other sites link to.
+- **Unused code.** For an include, style or option that seems unused, search
+  the whole repository, then build the site with and without it. Only dates
+  and random lists should change.
+- **Traces of an earlier skin.** Look for its colors in the site's CSS and
+  scripts, `theme-color` and the web app manifest, and for an `autothemer`
+  that changes nothing visible in the current skin.
+- **Third-party widgets.** Check the contrast of what they draw, such as the
+  credits of a map. The theme does not style them.
+
+Report each finding with its measurement and the change you propose. Say also
+what you would leave as it is, and why.
