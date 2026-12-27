@@ -61,7 +61,10 @@ navbar:
 - `dual` keeps the top navbar from `navbar.expand` up and shows the button
   below that width.
 - The menu holds the brand, the links, the search and the color mode
-  control. Without JavaScript, the links show in a plain bar instead.
+  control.
+
+Without JavaScript, every style lists the links in a plain bar instead,
+with those of the submenus in place of the submenus.
 
 If you also turn on the Disfora comments button, move it to the other
 corner with `comments.disfora.floating_button_position: bottom-left`.

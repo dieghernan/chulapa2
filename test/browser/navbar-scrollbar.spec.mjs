@@ -27,8 +27,23 @@ test.describe("without JavaScript", () => {
     await page.goto("test/themed/");
     const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
     const brandEnd = await navbar.locator(".navbar-brand").evaluate((node) => node.getBoundingClientRect().right);
-    const menuStart = await navbar.locator(".navbar-nav").evaluate((node) => node.getBoundingClientRect().left);
+    const menuStart = await navbar.locator(".navbar-nav:visible").evaluate((node) => node.getBoundingClientRect().left);
     // The menu would otherwise sit next to the brand.
     expect(menuStart - brandEnd).toBeGreaterThan(200);
   });
+
+  for (const width of [390, 1280]) {
+    test(`lists every link, with those of the submenus, at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("test/navbar-overflow/test/article/full/");
+      const navbar = page.getByRole("navigation", { name: "Primary", exact: true });
+      for (const name of ["Home", "Centro", "About"]) {
+        await expect(navbar.getByRole("link", { name, exact: true })).toBeVisible();
+      }
+      await expect(navbar.getByRole("button")).toHaveCount(0);
+      // Several lines of links would cover too much of a phone while scrolling.
+      await expect(page.locator("#site-header")).toHaveCSS("position", "static");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    });
+  }
 });

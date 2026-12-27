@@ -43,6 +43,7 @@ search:
   one: 1 résultat
   other: "%count% résultats"
   unavailable: La recherche n’est pas disponible pour le moment.
+  noscript: Activez JavaScript pour rechercher sur ce site.
 
 breadcrumb:
   label: Fil d’Ariane

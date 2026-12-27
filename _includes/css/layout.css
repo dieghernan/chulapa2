@@ -6,6 +6,13 @@
   scroll-padding-block-start: var(--chulapa-navbar-height, 4rem);
 }
 
+/* Below lg, a focused element scrolls clear of the "On this page" pill. */
+@media (width < 1024px) {
+  :root:has(.chulapa-sidetoc-toggle) {
+    scroll-padding-block-end: calc(var(--bs-spacer-5) * 2 + 2.75rem);
+  }
+}
+
 /* Pages that set show_navbar: false have no sticky header to clear. */
 :root:not(:has(#site-header)) {
   --chulapa-navbar-height: 0px;
@@ -135,6 +142,23 @@
 @media (scripting: none), print {
   .chulapa-navbar-fab {
     display: none;
+  }
+}
+
+/* The top navbar does the same with its menu, and wraps to fit the list.
+   Bootstrap shows the expanded drawer with !important, so hide its list too. */
+@media (scripting: none) {
+  .chulapa-navbar :is(#primary-menu, #primary-menu .navbar-nav, .navbar-toggler) {
+    display: none;
+  }
+
+  .chulapa-navbar:has(#primary-menu) > .lg\:container {
+    flex-wrap: wrap;
+  }
+
+  /* The list can take several lines, too many to keep in view. */
+  #site-header {
+    position: static;
   }
 }
 
@@ -566,7 +590,13 @@
   box-shadow: 0.1rem 0.1rem 0.2rem black;
 }
 
+/* Long labels wrap on narrow screens. */
+.chulapa-hero .btn-group-vertical {
+  max-inline-size: 100%;
+}
+
 .chulapa-hero .chulapa-btn-project {
+  white-space: normal;
   --bs-btn-bg: transparent;
   --bs-btn-color: var(--_hero-color);
   --bs-btn-border-color: var(--_hero-color);
