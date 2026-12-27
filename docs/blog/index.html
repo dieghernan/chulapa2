@@ -20,7 +20,12 @@ include_on_search: false
 <main class="lg:container pb-5 flex-fill">
   <div class="row pt-3 mt-5">
     <section class="md:col-8 md:offset-2" aria-label="Posts">
-      {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+      {% if paginator.posts.size > 0 %}
+        {% include components/indexcards.html cacheddocs=paginator.posts cachedlimit=site.paginate %}
+      {% else %}
+        <p>There are no posts yet.</p>
+      {% endif %}
+      {% include photo-credit.html id="madrid-motorway" %}
     </section>
   </div>
 </main>
