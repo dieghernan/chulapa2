@@ -53,10 +53,53 @@ The X Card is `summary_large_image` with an image and `summary` without one.
 | `robots` | Adds `<meta name="robots">`, such as `noindex`. `noindex` also keeps the page out of the site search, and `noindex` or `none` leaves out its JSON-LD. |
 | `sitemap` | `false` keeps the page out of `sitemap.xml` and `sitemap.txt`. |
 
-With [jekyll-sitemap](configuration#plugins), the site has a
-`sitemap.xml`. The theme also writes `sitemap.txt`, one absolute URL per
-line, using each page's `canonical_url`. For a republished copy with a
-canonical address elsewhere, set `sitemap: false`.
+`robots: noindex` asks search engines not to list a page, but does not remove
+it from the sitemaps. Set both keys, so the sitemaps do not offer a page that
+you want to hide:
+
+```yaml
+robots: noindex
+sitemap: false
+```
+
+The site publishes these files for search engines:
+
+| Address | Written by | Contents |
+| --- | --- | --- |
+| `/sitemap.xml` | [jekyll-sitemap](configuration#plugins) | The address of each page. |
+| `/sitemap.txt` | The theme, without a plugin | One absolute URL per line, using each page's `canonical_url`. |
+| `/robots.txt` | [jekyll-sitemap](configuration#plugins) | One `Sitemap:` line with the address of `sitemap.xml`. |
+
+For a republished copy with a canonical address elsewhere, set
+`sitemap: false`.
+
+To write your own `robots.txt`, create it in the root of your site. It
+replaces the generated one, so include the `Sitemap:` line:
+
+```text
+User-agent: *
+Disallow: /drafts/
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+To replace the theme's `sitemap.txt`, create `assets/sitemap.txt` with this
+front matter, followed by your addresses. `layout: null` keeps a default
+layout from wrapping the list in HTML:
+
+```yaml
+---
+layout: null
+permalink: /sitemap.txt
+sitemap: false
+---
+```
+
+Search engines read `robots.txt` only at the root of a domain. A project
+site, such as `https://user.github.io/project/`, publishes it in a
+subfolder, where they ignore it. Submit the sitemap's address in each search
+engine's webmaster tools instead, such as
+[Google Search Console](https://support.google.com/webmasters/answer/7451001).
 
 ## Feeds
 
