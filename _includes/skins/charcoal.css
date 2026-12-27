@@ -136,8 +136,8 @@
   --bs-control-bg: var(--bs-bg-body);
 }
 
-/* These two take their corners from utilities, not from the radius tokens. */
-& :where(.chulapa-toc, .chulapa-sidetoc-toggle > .btn-solid) {
+/* This button takes its pill from a utility, not from the radius tokens. */
+& :where(.chulapa-sidetoc-toggle > .btn-solid) {
   border-radius: 0;
 }
 
