@@ -1148,6 +1148,22 @@ body {
   }
 }
 
+/* Bootstrap rounds the four corners of .card-img with a radius of its own.
+   Round only the ones at the card's corners, with the card's inner radius. */
+:where(.card:not(.card-row) > .card-img) {
+  border-radius: 0;
+}
+
+:where(.card:not(.card-row) > .card-img:first-child) {
+  border-start-start-radius: var(--bs-card-inner-border-radius);
+  border-start-end-radius: var(--bs-card-inner-border-radius);
+}
+
+:where(.card:not(.card-row) > .card-img:is(:last-child, :has(+ .card-img-overlay:last-child))) {
+  border-end-start-radius: var(--bs-card-inner-border-radius);
+  border-end-end-radius: var(--bs-card-inner-border-radius);
+}
+
 /* Chulapa's related and random cards set their titles in the heading face, in the text color until hovered. */
 .chulapa-related .card-title {
   font-family: var(--bs-heading-font-family);

@@ -231,6 +231,19 @@ test("expressive keeps Material's palette, pills and tonal hero in both modes", 
   }
 });
 
+test("card images round only the corners that they share with the card", async ({ page }) => {
+  await offline(page);
+  await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
+  await page.locator("main").evaluate((main) => main.insertAdjacentHTML("beforeend", `
+    <div class="card"><div class="card-header">Header</div><img class="card-img" id="between" alt=""><div class="card-body">Body</div></div>
+    <div class="card"><img class="card-img" id="first" alt=""><div class="card-body">Body</div></div>
+    <div class="card"><img class="card-img" id="overlaid" alt=""><div class="card-img-overlay">Overlay</div></div>`));
+  await expect(page.locator("#between")).toHaveCSS("border-radius", "0px");
+  // The card's 20px radius, less its border.
+  await expect(page.locator("#first")).toHaveCSS("border-radius", "19px 19px 0px 0px");
+  await expect(page.locator("#overlaid")).toHaveCSS("border-radius", "19px");
+});
+
 for (const [skin, radius] of [["expressive", "28px"], ["glass", "32px"]]) {
   test(`${skin} rounds the search dialog only where it does not fill the screen`, async ({ page }) => {
     await offline(page);
