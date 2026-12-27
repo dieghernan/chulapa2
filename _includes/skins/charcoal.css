@@ -1,0 +1,148 @@
+/* Inspired by IBM's Carbon Design System, with the colors of its White and
+   Gray 100 themes:
+   https://carbondesignsystem.com/
+   https://github.com/carbon-design-system/carbon/tree/main/packages/themes */
+--bs-bg-body: light-dark(#ffffff, #161616);
+--bs-bg-1: light-dark(#f4f4f4, #262626);
+--bs-bg-2: light-dark(#e8e8e8, #333333);
+--bs-bg-3: light-dark(#e0e0e0, #393939);
+--bs-bg-4: light-dark(#c6c6c6, #525252);
+--bs-fg-body: light-dark(#161616, #f4f4f4);
+--bs-fg-1: light-dark(#262626, #e0e0e0);
+--bs-fg-2: light-dark(#525252, #c6c6c6);
+--bs-fg-3: light-dark(#5e5e5e, #a8a8a8);
+--bs-fg-4: light-dark(#8d8d8d, #8d8d8d);
+--bs-border-color: light-dark(#e0e0e0, #393939);
+
+{%- comment -%}
+  Each role: its color and label, the same in both modes, then its text,
+  strong text, tinted surface, stronger surface and border, each in light and
+  dark mode. They are Carbon's 60, 70, 10, 20 and 40 tones in light mode, and
+  its 40, 30, 90, 80 and 60 ones in dark mode.
+{%- endcomment -%}
+{%- assign charcoal_roles = 'primary:#0f62fe,#ffffff,#0f62fe,#78a9ff,#0043ce,#a6c8ff,#edf5ff,#001d6c,#d0e2ff,#002d9c,#78a9ff,#0f62fe|secondary:#6f6f6f,#ffffff,#525252,#c6c6c6,#393939,#e0e0e0,#e8e8e8,#393939,#e0e0e0,#525252,#a8a8a8,#6f6f6f|accent:#8a3ffc,#ffffff,#8a3ffc,#be95ff,#6929c4,#d4bbff,#f6f2ff,#31135e,#e8daff,#491d8b,#be95ff,#8a3ffc|success:#198038,#ffffff,#198038,#42be65,#0e6027,#6fdc8c,#defbe6,#022d0d,#a7f0ba,#044317,#42be65,#198038|warning:#f1c21b,#161616,#8e6a00,#d2a106,#684e00,#f1c21b,#fcf4d6,#302400,#fddc69,#483700,#d2a106,#8e6a00|danger:#da1e28,#ffffff,#da1e28,#ff8389,#a2191f,#ffb3b8,#fff1f1,#520408,#ffd7d9,#750e13,#ff8389,#da1e28|info:#0072c3,#ffffff,#0072c3,#33b1ff,#00539a,#82cfff,#e5f6ff,#012749,#bae6ff,#003a6d,#33b1ff,#0072c3' | split: '|' -%}
+{%- for item in charcoal_roles -%}
+  {%- assign parts = item | split: ':' -%}
+  {%- assign role = parts[0] -%}
+  {%- assign tones = parts[1] | split: ',' %}
+--bs-{{ role }}-base: {{ tones[0] }};
+--bs-{{ role }}-bg: {{ tones[0] }};
+--bs-{{ role }}-contrast: {{ tones[1] }};
+--bs-{{ role }}-fg: light-dark({{ tones[2] }}, {{ tones[3] }});
+--bs-{{ role }}-fg-emphasis: light-dark({{ tones[4] }}, {{ tones[5] }});
+--bs-{{ role }}-bg-subtle: light-dark({{ tones[6] }}, {{ tones[7] }});
+--bs-{{ role }}-bg-muted: light-dark({{ tones[8] }}, {{ tones[9] }});
+--bs-{{ role }}-border: light-dark({{ tones[10] }}, {{ tones[11] }});
+--bs-{{ role }}-focus-ring: var(--bs-{{ role }}-fg);
+{%- endfor %}
+
+--bs-link-color: var(--bs-primary-fg);
+--bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--bs-code-color: var(--bs-accent-fg);
+
+/* Square corners. Badges and switches keep their pill. */
+{%- for step in (1..9) %}
+--bs-radius-{{ step }}: 0;
+{%- endfor %}
+
+--bs-body-font-family: "IBM Plex Sans", system-ui, sans-serif;
+--bs-heading-font-family: var(--bs-body-font-family);
+--bs-heading-font-weight: 400;
+--bs-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+--bs-btn-input-padding-x: 1rem;
+--bs-btn-input-sm-padding-x: 1rem;
+--bs-btn-input-lg-padding-x: 1.25rem;
+
+/* The header, hero and footer are Gray 100, one layer up in dark mode. */
+--chulapa-skin-nav-bg: light-dark(#161616, #262626);
+--chulapa-skin-nav-fg: #c6c6c6;
+--chulapa-skin-nav-hover: #ffffff;
+--chulapa-skin-nav-hover-bg: light-dark(#393939, #474747);
+--chulapa-skin-nav-active: #ffffff;
+--chulapa-skin-nav-brand: #ffffff;
+--chulapa-skin-nav-disabled: #8d8d8d;
+--chulapa-hero-color: #ffffff;
+--chulapa-footer-color: #c6c6c6;
+--chulapa-footer-link-color: #78a9ff;
+--chulapa-footer-link-hover-color: #a6c8ff;
+{% include skins/navbar.css hover_background=true %}
+
+/* Carbon marks the current page with a blue line. */
+& :where(.chulapa-navbar .navbar-nav .nav-link.active) {
+  box-shadow: inset 0 -3px 0 #4589ff;
+}
+
+/* The larger the heading, the lighter. */
+& :where(h1, .h1) {
+  font-weight: 300;
+}
+
+& :where(h5, h6, .h5, .h6) {
+  font-weight: 600;
+}
+
+/* Labels keep the role's own ink in every state. */
+& :where(:is(.btn-solid, .btn-outline):hover) {
+  --bs-btn-hover-color: var(--bs-theme-contrast);
+}
+
+& :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+  --bs-btn-active-color: var(--bs-theme-contrast);
+}
+
+& :where(.btn-subtle) {
+  --bs-btn-color: var(--bs-theme-fg-emphasis);
+}
+
+/* Tiles are layers without an outline. The transparent borders still show in
+   forced colors. */
+& :where(.card) {
+  --bs-card-bg: var(--bs-bg-1);
+  --bs-card-cap-bg: var(--bs-bg-3);
+  --bs-card-border-color: transparent;
+}
+
+& :where(.chulapa-indexcard) {
+  border-color: transparent;
+}
+
+& :where(.badge) {
+  --bs-badge-border-radius: var(--bs-radius-pill);
+}
+
+/* The navbar's menus keep its dark surface. */
+& :where(.menu:not(.chulapa-navbar *)) {
+  --bs-menu-bg: var(--bs-bg-1);
+  --bs-menu-item-hover-bg: var(--bs-bg-3);
+}
+
+& :where(.dialog) {
+  --bs-dialog-bg: var(--bs-bg-1);
+}
+
+/* Fields are a layer with a line below. */
+& :where(.form-control:not(.is-valid, .is-invalid)) {
+  --bs-control-bg: var(--bs-bg-1);
+  --bs-control-border-color: var(--bs-fg-4);
+  border-width: 0 0 1px;
+}
+
+& :where(.dialog .form-control:not(.is-valid, .is-invalid)) {
+  --bs-control-bg: var(--bs-bg-body);
+}
+
+/* These two take their corners from utilities, not from the radius tokens. */
+& :where(.chulapa-toc, .chulapa-sidetoc-toggle > .btn-solid) {
+  border-radius: 0;
+}
+
+& :where(.table thead) {
+  --bs-table-bg: var(--bs-bg-3);
+}
+
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: var(--bs-primary-fg);
+}
+
+{% include skins/subtle-callouts.css %}

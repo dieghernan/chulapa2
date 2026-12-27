@@ -1,0 +1,188 @@
+/* Inspired by Material 3 Expressive, with Material's baseline palette:
+   https://m3.material.io/blog/building-with-m3-expressive
+   https://github.com/material-components/material-web/tree/main/tokens */
+--bs-bg-body: light-dark(#fef7ff, #141218);
+--bs-bg-1: light-dark(#f7f2fa, #1d1b20);
+--bs-bg-2: light-dark(#f3edf7, #211f26);
+--bs-bg-3: light-dark(#ece6f0, #2b2930);
+--bs-bg-4: light-dark(#e6e0e9, #36343b);
+--bs-fg-body: light-dark(#1d1b20, #e6e0e9);
+--bs-fg-1: light-dark(#322f35, #e6e0e9);
+--bs-fg-2: light-dark(#49454f, #cac4d0);
+--bs-fg-3: light-dark(#605d66, #aea9b4);
+--bs-fg-4: light-dark(#79747e, #938f99);
+--bs-border-color: light-dark(#cac4d0, #49454f);
+
+{%- comment -%}
+  Each role: its color and label in light and dark mode, then its container
+  and the text on it. Material's baseline has no success, warning or info;
+  theirs follow the same tones.
+{%- endcomment -%}
+{%- assign expressive_roles = 'primary:#6750a4,#ffffff,#d0bcff,#381e72,#eaddff,#21005d,#4f378b,#eaddff|secondary:#625b71,#ffffff,#ccc2dc,#332d41,#e8def8,#1d192b,#4a4458,#e8def8|accent:#7d5260,#ffffff,#efb8c8,#492532,#ffd8e4,#31111d,#633b48,#ffd8e4|success:#386a20,#ffffff,#9cd67d,#0c3900,#cdebbb,#0b2004,#2b4c1e,#cdebbb|warning:#7c5800,#ffffff,#f8bd48,#412d00,#ffdea7,#271900,#5e4200,#ffdea7|danger:#b3261e,#ffffff,#f2b8b5,#601410,#f9dedc,#410e0b,#8c1d18,#f9dedc|info:#00658f,#ffffff,#85cfff,#00344c,#c7e7ff,#001e2e,#004c6d,#c7e7ff' | split: '|' -%}
+{%- for item in expressive_roles -%}
+  {%- assign parts = item | split: ':' -%}
+  {%- assign role = parts[0] -%}
+  {%- assign tones = parts[1] | split: ',' %}
+--bs-{{ role }}-base: light-dark({{ tones[0] }}, {{ tones[2] }});
+--bs-{{ role }}-bg: var(--bs-{{ role }}-base);
+--bs-{{ role }}-contrast: light-dark({{ tones[1] }}, {{ tones[3] }});
+--bs-{{ role }}-bg-subtle: light-dark({{ tones[4] }}, {{ tones[6] }});
+--bs-{{ role }}-bg-muted: color-mix(in oklab, var(--bs-{{ role }}-base) 12%, var(--bs-{{ role }}-bg-subtle));
+--bs-{{ role }}-fg: var(--bs-{{ role }}-base);
+--bs-{{ role }}-fg-emphasis: light-dark({{ tones[5] }}, {{ tones[7] }});
+--bs-{{ role }}-border: var(--bs-{{ role }}-base);
+--bs-{{ role }}-focus-ring: var(--bs-{{ role }}-fg-emphasis);
+{%- endfor %}
+--bs-inverse-bg: light-dark(#322f35, #e6e0e9);
+--bs-inverse-contrast: light-dark(#f5eff7, #322f35);
+--bs-link-color: var(--bs-primary-fg);
+--bs-link-hover-color: var(--bs-primary-fg-emphasis);
+--bs-code-color: var(--bs-accent-fg);
+
+/* Material's corner scale. */
+--bs-radius-1: 0.25rem;
+--bs-radius-2: 0.25rem;
+--bs-radius-3: 0.5rem;
+--bs-radius-4: 0.5rem;
+--bs-radius-5: 0.75rem;
+--bs-radius-6: 1rem;
+--bs-radius-7: 1.25rem;
+--bs-radius-8: 1.75rem;
+--bs-radius-9: 2rem;
+
+--bs-body-font-family: "Google Sans Flex", system-ui, sans-serif;
+--bs-heading-font-family: var(--bs-body-font-family);
+--bs-heading-font-weight: 700;
+--bs-font-mono: "Google Sans Code", ui-monospace, monospace;
+
+--bs-btn-input-padding-x: 1rem;
+--bs-btn-input-sm-padding-x: 0.875rem;
+--bs-btn-input-lg-padding-x: 1.5rem;
+--bs-btn-input-font-weight: var(--bs-font-weight-medium);
+
+--chulapa-skin-nav-bg: var(--bs-bg-2);
+--chulapa-skin-nav-fg: var(--bs-fg-2);
+--chulapa-skin-nav-hover: var(--bs-fg-body);
+--chulapa-skin-nav-hover-bg: var(--bs-bg-4);
+--chulapa-skin-nav-active: var(--bs-secondary-fg-emphasis);
+--chulapa-skin-nav-brand: var(--bs-primary-fg);
+--chulapa-skin-nav-brand-hover: var(--bs-primary-fg-emphasis);
+--chulapa-hero-bg: var(--bs-primary-bg-subtle);
+--chulapa-hero-color: var(--bs-primary-fg-emphasis);
+--chulapa-footer-color: var(--bs-fg-2);
+--chulapa-footer-link-color: var(--bs-primary-fg);
+--chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
+{% include skins/navbar.css hover_background=true %}
+
+/* The current page takes a tonal pill, as in Material's navigation bar. */
+& :where(.chulapa-navbar .nav-link) {
+  border-radius: var(--bs-radius-pill);
+}
+
+& :where(.chulapa-navbar .navbar-nav .nav-link.active) {
+  background-color: var(--bs-secondary-bg-subtle);
+}
+
+/* Emphasized type: heavier, with the font's rounded terminals. */
+& :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .btn-solid) {
+  font-variation-settings: "ROND" 100;
+}
+
+& :where(.chulapa-hero h1) {
+  font-weight: 800;
+}
+
+/* The hero is the page's one large shape. */
+& :where(.chulapa-hero:not(.chulapa-splash)) {
+  overflow: hidden;
+  border-end-start-radius: clamp(1.75rem, 5vw, 3rem);
+  border-end-end-radius: clamp(1.75rem, 5vw, 3rem);
+}
+
+/* Buttons are pills that square off while pressed. The radius follows
+   Material's fast spatial spring and the colors its effects one; Bootstrap
+   drops both with reduced motion. */
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: 1.5rem;
+  --bs-btn-transition-property: color, background-color, border-color, box-shadow, border-radius;
+  --bs-btn-transition-duration: 0.15s, 0.15s, 0.15s, 0.15s, 0.35s;
+  --bs-btn-transition-timing: ease, ease, ease, ease, cubic-bezier(0.42, 1.67, 0.21, 0.9);
+}
+
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon):where(:active, .active, .btn-check:has(input:checked)) {
+  --bs-btn-border-radius: 0.5rem;
+}
+
+/* Labels keep the role's own ink in every state. */
+& :where(:is(.btn-solid, .btn-outline):hover) {
+  --bs-btn-hover-color: var(--bs-theme-contrast);
+}
+
+& :where(:is(.btn-solid, .btn-outline):is(:active, .active, .btn-check:has(input:checked))) {
+  --bs-btn-active-color: var(--bs-theme-contrast);
+}
+
+& :where(.btn-subtle) {
+  --bs-btn-color: var(--bs-theme-fg-emphasis);
+}
+
+/* Tonal containers instead of outlines. The transparent borders still show
+   in forced colors. */
+& :where(.card) {
+  --bs-card-bg: var(--bs-bg-2);
+  --bs-card-cap-bg: var(--bs-bg-3);
+  --bs-card-border-color: transparent;
+}
+
+& :where(.chulapa-indexcard) {
+  border-color: transparent;
+}
+
+& :where(.alert) {
+  color: var(--bs-theme-fg-emphasis, var(--bs-alert-color));
+  border-color: transparent;
+}
+
+& :where(.badge) {
+  --bs-badge-border-radius: var(--bs-radius-pill);
+}
+
+& :where(.menu) {
+  --bs-menu-bg: var(--bs-bg-2);
+  --bs-menu-item-hover-bg: var(--bs-bg-4);
+  --bs-menu-border-radius: var(--bs-radius-6);
+}
+
+& :where(.dialog) {
+  --bs-dialog-bg: var(--bs-bg-3);
+  --bs-dialog-border-radius: var(--bs-radius-8);
+}
+
+/* Fields keep Material's outline, which reads at 3:1 on every surface. */
+& :where(.form-control:not(.is-valid, .is-invalid)) {
+  --bs-control-border-color: var(--bs-fg-4);
+}
+
+& :where(.table thead) {
+  --bs-table-bg: var(--bs-bg-3);
+}
+
+& :where(.chulapa-series-progress) {
+  --bs-progress-bar-bg: var(--bs-primary-fg);
+}
+
+{% include skins/subtle-callouts.css %}
+& :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
+  .callout-caution):not(:where(.chulapa-landing *)) {
+  border-color: transparent;
+}
+
+/* The author's avatar takes a scalloped shape, the skin's one decorative
+   detail. */
+& :where(.chulapa-author .avatar) {
+  background-color: transparent;
+}
+
+& :where(.chulapa-author .avatar-img) {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M99.6 50.0L99.0 52.6L97.5 55.0L95.6 57.2L93.9 59.3L92.9 61.5L92.7 63.9L93.1 66.6L93.7 69.4L93.7 72.3L92.9 74.8L91.2 76.7L88.7 78.1L85.9 79.1L83.4 80.0L81.4 81.4L80.0 83.4L79.1 85.9L78.1 88.7L76.7 91.2L74.8 92.9L72.3 93.7L69.4 93.7L66.6 93.1L63.9 92.7L61.5 92.9L59.3 93.9L57.2 95.6L55.0 97.5L52.6 99.0L50.0 99.6L47.4 99.0L45.0 97.5L42.8 95.6L40.7 93.9L38.5 92.9L36.1 92.7L33.4 93.1L30.6 93.7L27.7 93.7L25.2 92.9L23.3 91.2L21.9 88.7L20.9 85.9L20.0 83.4L18.6 81.4L16.6 80.0L14.1 79.1L11.3 78.1L8.8 76.7L7.1 74.8L6.3 72.3L6.3 69.4L6.9 66.6L7.3 63.9L7.1 61.5L6.1 59.3L4.4 57.2L2.5 55.0L1.0 52.6L0.4 50.0L1.0 47.4L2.5 45.0L4.4 42.8L6.1 40.7L7.1 38.5L7.3 36.1L6.9 33.4L6.3 30.6L6.3 27.7L7.1 25.2L8.8 23.3L11.3 21.9L14.1 20.9L16.6 20.0L18.6 18.6L20.0 16.6L20.9 14.1L21.9 11.3L23.3 8.8L25.2 7.1L27.7 6.3L30.6 6.3L33.4 6.9L36.1 7.3L38.5 7.1L40.7 6.1L42.8 4.4L45.0 2.5L47.4 1.0L50.0 0.4L52.6 1.0L55.0 2.5L57.2 4.4L59.3 6.1L61.5 7.1L63.9 7.3L66.6 6.9L69.4 6.3L72.3 6.3L74.8 7.1L76.7 8.8L78.1 11.3L79.1 14.1L80.0 16.6L81.4 18.6L83.4 20.0L85.9 20.9L88.7 21.9L91.2 23.3L92.9 25.2L93.7 27.7L93.7 30.6L93.1 33.4L92.7 36.1L92.9 38.5L93.9 40.7L95.6 42.8L97.5 45.0L99.0 47.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

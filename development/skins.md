@@ -260,6 +260,57 @@ Its source is the [violet style][universal-violet] of
 
 ## Maintainer skins
 
+### Expressive
+
+It adapts the tactics of [Material 3 Expressive][m3-expressive] in CSS only.
+Material's new components, such as split buttons and toolbars, stay out.
+
+- **Palette.** Material's baseline tokens, in both modes. The baseline has no
+  success, warning or info, so chulapa2 adds them in the same tones. Role
+  labels are fixed, because `contrast-color()` would turn them black in dark
+  mode.
+- **Surfaces.** Cards, alerts and callouts are tonal, with transparent borders
+  that forced colors still draw. Fields keep an outline, since Material's
+  soft border reads 1.62:1 on the light page.
+- **Shape and motion.** The radius tokens follow Material's corner scale. The
+  pressed buttons use its spring curves for the web, only without a reduced
+  motion preference.
+- **Avatar.** The scalloped author avatar is the only shape taken from
+  Material's library.
+
+### Glass
+
+It adapts Apple's [Human Interface Guidelines][apple-hig] in CSS only, without
+the refraction of Liquid Glass.
+
+- **Glass.** Only the navbar, its drawer, menus and dialogs are translucent, as
+  the guidelines ask. The table of contents drawer stays opaque, and so does
+  everything with `prefers-reduced-transparency`. Check the glass with that
+  preference off: Windows sets it when its transparency effects are off.
+- **Navbar.** Its glass is a `::before` layer, as in Bootstrap's
+  `.navbar-translucent`, so its own background reads as transparent.
+- **Palette.** Apple's grays and its increased-contrast system colors, because
+  white on the default blue reads 3.52:1. Links are darker still, since that
+  blue reads 4.10:1 on the light cards.
+- **Typeface.** The device's own. San Francisco is not served, because Apple
+  offers it for its own platforms.
+
+### Charcoal
+
+It adapts IBM's [Carbon Design System][carbon] in CSS only, with the colors of
+its White and Gray 100 themes.
+
+- **Header.** The navbar, hero and footer are Gray 100 in light mode. In dark
+  mode they go one layer up, to Gray 90, because the page is already Gray 100.
+- **Roles.** Carbon uses blue for both links and information, so info takes its
+  cyan. Warning keeps Carbon's yellow with a dark label.
+- **Text.** Tertiary text is `#5e5e5e` and not Carbon's `#6f6f6f`, which reads
+  3.81:1 on the third layer.
+- **Shape.** Square corners. Badges and switches keep their pill, as in Carbon,
+  and checkboxes and close buttons the small corners of Bootstrap.
+
+### Other skins
+
 - **Typefaces.** GitDev and Focal have heavier navigation, and Media uses its
   heading font there. GitDev's footer uses the navbar's Inter Tight. The
   Chulapa skin uses the Chulapa typeface in headings, buttons, link buttons
@@ -272,6 +323,9 @@ Its source is the [violet style][universal-violet] of
 - **Media.** The drawer's hover background reads 1.12:1, but its text stays
   readable.
 
+[apple-hig]: https://developer.apple.com/design/human-interface-guidelines
+[carbon]: https://carbondesignsystem.com/
+[m3-expressive]: https://m3.material.io/blog/building-with-m3-expressive
 [tophat]: https://github.com/ThemesGuide/top-hat/tree/2274176073d2e4783c78df080c6c3396e2abc2b4
 [tophat-demos]: https://themesguide.github.io/top-hat/dist/
 [universal-hugo]: https://github.com/devcows/hugo-universal-theme
