@@ -35,21 +35,16 @@ series:
     order: 2
 ---
 
-Pick a skin to preview it on the page below. The selector changes only
+Pick a skin in the bar at the bottom of the screen. The selector changes only
 this page. To use a skin on your site, copy the setting it shows into
 `_config.yml`, as [Theming and skins]({{ '/docs/theming#skin-settings' | relative_url }})
 explains.
 
 {% include catalog/skin-setup.md %}
 
-Choose **Current site skin** to restore the Docs appearance or **Bootstrap defaults**
+Choose **Site skin** to restore the Docs appearance or **Bootstrap**
 to preview the components without a skin.
 
-<style>
-  .components-section-anchor {
-    scroll-margin-block-start: 6rem;
-  }
-</style>
 {% include snippets/series-chapters.html series_id="appearance-previews" %}
 
 This page renders each element that Markdown and the theme's includes
@@ -144,7 +139,7 @@ Preview
 ```
 </details>
 
-<span class="components-section-anchor d-block" id="horizontal-rule"></span>
+<span class="d-block" id="horizontal-rule"></span>
 
 ### Horizontal rules
 
@@ -374,7 +369,7 @@ Do not leave [bags](#lists) unattended.
   <p>This disclosure opens and closes without JavaScript.</p>
 </details>
 
-<span class="components-section-anchor d-block" id="card"></span>
+<span class="d-block" id="card"></span>
 
 ### Cards
 
@@ -391,7 +386,7 @@ Do not leave [bags](#lists) unattended.
 
 ## Images and media
 
-<span class="components-section-anchor d-block" id="images"></span>
+<span class="d-block" id="images"></span>
 
 ### Images and figures
 
@@ -516,7 +511,7 @@ gallery_alts:
 
 </details>
 
-<span class="components-section-anchor d-block" id="media"></span>
+<span class="d-block" id="media"></span>
 
 ### Video and audio
 
@@ -654,7 +649,7 @@ flowchart LR
 ````
 </details>
 
-<span class="components-section-anchor d-block" id="map"></span>
+<span class="d-block" id="map"></span>
 
 ### Interactive maps
 

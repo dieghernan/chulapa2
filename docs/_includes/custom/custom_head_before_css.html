@@ -13,10 +13,9 @@
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
-        const signal = AbortSignal.timeout(3000);
-        window.skinPreviewStartup = { skin, signal };
+        window.skinPreviewStartup = { skin };
         root.setAttribute("data-skin-preview-pending", "");
-        signal.addEventListener("abort", () => root.removeAttribute("data-skin-preview-pending"), { once: true });
+        setTimeout(() => root.removeAttribute("data-skin-preview-pending"), 3000);
 
         const stylesheets = [{{ '/assets/css/preview-base.css' | absolute_url | jsonify }}];
         if (skin !== "none") stylesheets.push({{ '/assets/css/skins/' | absolute_url | jsonify }} + skin + ".css");

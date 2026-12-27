@@ -1,19 +1,183 @@
 {%- comment -%}
-  Sticks the catalog picker, on the skin previews and the highlighting
-  palettes, below the navbar, whose height changes with the previewed skin.
-  The headings after it clear the picker when a link jumps to them; the
-  root scroll padding already clears the navbar.
+  The catalog picker of the skin previews and the highlighting palettes: a
+  capsule fixed at the bottom of the screen that, below lg, also takes the
+  place of the "On this page" pill. The skins open a strip of thumbnails
+  above it. It stays one level below the navbar, whose menus open over it.
 {%- endcomment %}
 <style>
-  #skin-palette {
-    inline-size: auto;
-    min-inline-size: 0;
-  }
   .catalog-picker {
-    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
+    position: fixed;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline: .75rem;
+    z-index: calc(var(--bs-z-sticky) - 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    pointer-events: none;
   }
-  .catalog-picker ~ :is(h2, h3),
-  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker > * {
+    pointer-events: auto;
+  }
+  .catalog-picker-bar {
+    inline-size: min(100%, 22rem);
+    margin-inline: auto;
+    border-radius: 99rem;
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-bar > * {
+    flex: 0 0 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0;
+  }
+  .catalog-picker-bar > :first-child {
+    border-start-start-radius: 99rem;
+    border-end-start-radius: 99rem;
+  }
+  .catalog-picker-bar > :last-child {
+    border-start-end-radius: 99rem;
+    border-end-end-radius: 99rem;
+  }
+  .catalog-picker-bar > .catalog-picker-name {
+    position: relative;
+    flex: 1 1 0;
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-inline: .5rem;
+  }
+  .catalog-picker-name img {
+    inline-size: 2.25rem;
+    aspect-ratio: 16 / 9;
+    border-radius: .25rem;
+  }
+  .catalog-picker-name[aria-expanded="true"] .bi-chevron-up {
+    rotate: 180deg;
+  }
+  /* The native list of the palettes opens from the whole name. */
+  .catalog-picker-name select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-name:has(select:focus-visible) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 2px;
+  }
+  .catalog-picker-status:empty {
+    display: none;
+  }
+  .catalog-picker-status,
+  .catalog-picker-strip {
+    inline-size: min(100%, 48rem);
+    margin-inline: auto;
+    /* The capsule's colors, as the text of some skins is too light here. */
+    color: var(--bs-inverse-bg);
+    background: color-mix(in oklch, var(--bs-bg-body) 90%, var(--bs-inverse-contrast));
+    /* Skins without borders still draw this one. */
+    border: 1px solid color-mix(in oklch, var(--bs-fg-body) 25%, var(--bs-bg-body));
+    border-radius: var(--bs-radius-5);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-row {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    padding: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .catalog-picker-item {
+    position: relative;
+    display: grid;
+    flex: 0 0 6.25rem;
+    gap: .25rem;
+    padding: .25rem;
+    font-size: var(--bs-font-size-xs);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--bs-radius-5);
+  }
+  .catalog-picker-item:has(:checked) {
+    border-color: currentColor;
+  }
+  .catalog-picker-item:is(:focus-visible, :has(:focus-visible)) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 1px;
+  }
+  .catalog-picker-item input {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-item :is(img, .bi) {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    font-size: 1.25rem;
+    background: var(--bs-bg-1);
+    border-radius: .25rem;
+  }
+
+  body:has(.catalog-picker) .chulapa-sidetoc-toggle {
+    display: none;
+  }
+  :root:has(.catalog-picker) {
+    scroll-padding-block-end: 4.75rem;
+  }
+  :root:has(.catalog-picker-strip.show) {
+    scroll-padding-block-end: 12.5rem;
+  }
+
+  @media (width < 360px) {
+    .catalog-picker-name > :is(.bi, img):not(.bi-chevron-up) {
+      display: none;
+    }
+  }
+
+  /* Room for the round button of the comments or of the assistant. */
+  @media (width < 1024px) {
+    body:has(#disfora-widget, [data-disfora-comments], .chulapa-chat-open:not([hidden])) .catalog-picker-bar {
+      inline-size: min(100% - 4rem, 22rem);
+      margin-inline-end: max(4rem, (100% - 22rem) / 2);
+    }
+  }
+  @media (width >= 1024px) {
+    .catalog-picker-bar {
+      inline-size: 17rem;
+    }
+    .catalog-picker-bar > :nth-last-child(2) {
+      border-start-end-radius: 99rem;
+      border-end-end-radius: 99rem;
+    }
+    body:has(.catalog-picker) .chulapa-footer {
+      padding-block-end: 5rem;
+    }
+    /* The assistant's button also sits at the center: they go side by side. */
+    body:has(.chulapa-chat-open:not([hidden])) .catalog-picker {
+      inset-inline: auto calc(50% - 3.75rem);
+      inline-size: 17rem;
+    }
+    body:has(.catalog-picker) .chulapa-chat-open {
+      inset-inline: calc(50% + 4.25rem) auto;
+      margin-inline: 0;
+    }
+  }
+  @media print {
+    .catalog-picker {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .catalog-picker {
+      display: none;
+    }
   }
 </style>

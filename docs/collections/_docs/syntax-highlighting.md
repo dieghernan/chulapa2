@@ -16,27 +16,29 @@ breadcrumb_list:
 {%- capture highlight_catalog -%}{%- include highlight/catalog.html -%}{%- endcapture -%}
 {%- assign palettes = highlight_catalog | split: ' ' | sort -%}
 
-Pick a palette to preview it on the code below. The selector changes only
+Pick a palette to preview it on the code below, with the bar at the
+bottom of the screen. The selector changes only
 this page. To use a palette on your site, copy the setting it shows into
 `_config.yml`, as [Theming and skins](theming#syntax-highlighting-palettes)
 explains.
 
-<div class="catalog-picker sticky-top my-7">
-  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="highlight-preview" aria-label="Highlighting palette preview">
-    <div class="row align-items-center">
-      <div class="col-auto">
-        <label for="highlight-palette" class="col-form-label-sm">Palette</label>
-      </div>
-      <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="highlight-palette">
+<form class="catalog-picker" id="highlight-preview" aria-label="Highlighting palette preview">
+  <div class="btn-group catalog-picker-bar">
+      <button type="button" class="btn-solid theme-inverse" data-palette-step="-1" aria-label="Previous palette"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <div class="btn-solid theme-inverse catalog-picker-name">
+        <i class="bi bi-code-slash" aria-hidden="true"></i>
+        <span class="text-truncate" id="highlight-picker-name" aria-hidden="true">theme</span>
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+        <select id="highlight-palette" aria-label="Palette" autocomplete="off">
           {%- for name in palettes %}
           <option value="{{ name }}"{% if name == 'theme' %} selected{% endif %}>{{ name }}</option>
           {%- endfor %}
         </select>
       </div>
-    </div>
-  </form>
-</div>
+      <button type="button" class="btn-solid theme-inverse" data-palette-step="1" aria-label="Next palette"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      {% include catalog/picker-toc.html %}
+  </div>
+</form>
 <output form="highlight-preview" for="highlight-palette" class="d-block">
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">highlight</span><span class="pi">:</span> <span class="s" id="highlight-palette-name">theme</span></code></pre></div></div>
@@ -52,10 +54,11 @@ to see both. The other palettes keep their own colors in both modes.
     const select = document.getElementById("highlight-palette");
     const stylesheet = document.getElementById("highlight-palette-css");
     const name = document.getElementById("highlight-palette-name");
+    const pickerName = document.getElementById("highlight-picker-name");
     const base = "{{ '/assets/css/highlight/' | relative_url }}";
     select.addEventListener("change", () => {
       const palette = select.value;
-      name.textContent = palette;
+      name.textContent = pickerName.textContent = palette;
       if (palette === "theme") {
         stylesheet.disabled = true;
         return;
@@ -63,6 +66,13 @@ to see both. The other palettes keep their own colors in both modes.
       stylesheet.href = `${base}${palette}.css`;
       stylesheet.disabled = false;
     });
+    for (const button of document.querySelectorAll("[data-palette-step]")) {
+      button.addEventListener("click", () => {
+        const count = select.options.length;
+        select.selectedIndex = (select.selectedIndex + Number(button.dataset.paletteStep) + count) % count;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
   })();
 </script>
 
