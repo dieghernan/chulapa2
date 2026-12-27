@@ -263,7 +263,8 @@ ruby scripts/undefined_classes.rb <build folder>
 
 The script needs only Ruby and network access for the CDN stylesheets. If
 you read this skill from its URL, the script is not on the computer: ask the
-user to install the skill, or report this check as not run. If it warns that it could not read a stylesheet, the list may be wrong.
+user to install the skill, or report this check as not run. If it warns that it
+could not read a stylesheet, the list may be wrong.
 Its results are leads, not errors: some classes only identify an element
 for a script, a test or another service. The script leaves out the ones that
 chulapa2 writes, so any `chulapa-*` name in the list needs a look. Find what
