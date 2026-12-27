@@ -4,6 +4,12 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
+### Added
+
+- The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+- The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus and dialogs over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+- The `charcoal` skin, inspired by IBM's Carbon Design System, has square corners, layered grays, light IBM Plex headings and fields with only a bottom line, with its own light and dark palettes. Set `skin: charcoal` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+
 ### Changed
 
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
