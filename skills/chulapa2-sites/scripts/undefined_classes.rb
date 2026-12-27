@@ -95,13 +95,19 @@ def page_styles(file, inline, tags)
   inline.map { |css| defined_classes(css) } + hrefs.map { |href| stylesheet(href, File.dirname(file), site_host) }
 end
 
+def class_names(tags)
+  tags.flat_map { |tag| attribute(tag, "class").to_s.split }.uniq
+end
+
+def needs_style?(name)
+  !name.match?(IGNORED) && !THEME_HOOKS.include?(name)
+end
+
 def undefined_classes(file)
   tokens = read(file).to_enum(:scan, TOKEN).map { Regexp.last_match }
   tags = tokens.filter_map { |token| token[:tag] }
   styles = page_styles(file, tokens.filter_map { |token| token[:css] }, tags)
-  tags.flat_map { |tag| attribute(tag, "class").to_s.split }.uniq.reject do |name|
-    name.match?(IGNORED) || THEME_HOOKS.include?(name) || styles.any? { |names| names.include?(name) }
-  end
+  class_names(tags).select { |name| needs_style?(name) && styles.none? { |names| names.include?(name) } }
 end
 
 pages = Dir.glob("#{BUILD}/**/*.html").sort
