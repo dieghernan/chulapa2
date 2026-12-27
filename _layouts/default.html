@@ -73,7 +73,7 @@ chulapa_citable: true
             <h1 class="p-name">{{ page.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}</h1>
             {%- endif %}
             {%- if page_toc contains '<li' %}
-            <nav class="chulapa-toc bg-1 rounded-5 py-3 px-5 mb-5" id="chulapa-toc" aria-label="{{ ui.table_of_contents | default: ui_en.table_of_contents | escape }}">
+            <nav class="chulapa-toc bg-1 py-3 px-5 mb-5" id="chulapa-toc" aria-label="{{ ui.table_of_contents | default: ui_en.table_of_contents | escape }}">
               {{ page_toc }}
             </nav>
             {%- endif %}

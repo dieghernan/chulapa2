@@ -22,6 +22,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - On small screens, the "On this page" button no longer covers the link that has the keyboard focus ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
 - Long labels of the project buttons in a hero wrap on narrow screens instead of running off the page ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
 - A post `author` with a `location` but no `name` now shows the site author's name with the post's location, in the author card, the structured data, the microformats and the feeds. Before, the page showed the site's location and its structured data had no author ([#318](https://github.com/dieghernan/chulapa2/issues/318)).
+- The table of contents, the series panel, the videos and the Spotify player take the corners of the skin. They were always rounded, also in skins with square corners such as Lux, Cosmo, Graymor and Charcoal ([#324](https://github.com/dieghernan/chulapa2/pull/324)).
 - In cards, a `card-img` image no longer has rounded corners between the header and the body. It rounds only the corners that it shares with the card ([#321](https://github.com/dieghernan/chulapa2/pull/321)).
 - In Firefox and Safari, <kbd>Tab</kbd> no longer stops on an empty spot before the links of the expanded navbar and the side table of contents ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
 - In Firefox and Safari, an embed that cannot load no longer shows its loading placeholder forever ([#299](https://github.com/dieghernan/chulapa2/pull/299)).
@@ -31,6 +32,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - Marked words are readable on landing pages, also in the results of a search box placed there ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- The table of contents of the `morph` skin is readable in light mode ([#324](https://github.com/dieghernan/chulapa2/pull/324)).
 - The dates of related articles in seven skins and the share icons of Academia's landing pages have enough contrast ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 
 ## v0.1.0-alpha.1 (2026-12-23)
