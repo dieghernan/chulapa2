@@ -147,7 +147,7 @@
               {%- endfor %}
             ]{%- endunless %}{%- if jsonld_publisher %},
             "publisher": { "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %} }{%- endif %}
-          }{%- unless jsonld_author_name == empty %},{% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name id=jsonld_author_id %}{%- endunless %}{%- endif %}{%- if jsonld_publisher %},
+          }{%- unless jsonld_author_name == empty %},{% include snippets/person-jsonld.html author=jsonld_author name=jsonld_author_name id=jsonld_author_id location=resolved_author_location %}{%- endunless %}{%- endif %}{%- if jsonld_publisher %},
           {
             "@type": {{ jsonld_publisher_type | jsonify }},
             "@id": {% include snippets/jsonld-string.html value=jsonld_publisher_id decode_html=false %},

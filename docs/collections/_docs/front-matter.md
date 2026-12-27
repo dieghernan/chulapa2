@@ -149,6 +149,9 @@ See the [banner](../demo/02-page-with-image), [post header](../demo/03-post-head
 | `x_handle` | Account on X for the X Card, with or without `@`. |
 | `links` | List of profile links, each with `url`, `label` and an optional `icon`. A `url` without `:` or `/` becomes a `mailto:` link. |
 
+An `author` without a `name` keeps the site author. Only its `location` and
+`x_handle` replace the site author's, for a post written somewhere else.
+
 Compare the [guest author card](../demo/06-guest-author) and the
 [card with only a name and links](../demo/07-guest-author-without-avatar).
 

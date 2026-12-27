@@ -17,8 +17,8 @@
   {%- if identity_avatar != empty %}
   <data class="u-photo" value="{{ identity_avatar | absolute_url | escape }}"></data>
   {%- endif %}
-  {%- if identity_author.location %}
-  <span class="p-region">{{ identity_author.location | escape }}</span>
+  {%- if resolved_author_location %}
+  <span class="p-region">{{ resolved_author_location | escape }}</span>
   {%- endif %}
 </span>
 {%- endcapture -%}

@@ -112,7 +112,6 @@ feeds:
   atom: Flux Atom
   rss: Flux RSS
   json: Flux JSON
-  guest_author: Auteur invité
   unknown_author: Auteur inconnu
   subscribe: S’abonner
   subscribe_intro: Ajoutez l’URL d’un flux à votre lecteur de flux pour suivre les

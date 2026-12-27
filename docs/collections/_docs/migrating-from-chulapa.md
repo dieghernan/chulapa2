@@ -109,7 +109,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   `cachedlimit`, through `include` or jekyll-include-cache's
   `include_cached`. The card image is an image element instead of a CSS
   background, and the badges link to the clouds only when the document
-  sets `cloudtag_url` or `cloudcategory_url`.
+  sets `cloudtag_url` or `cloudcategory_url`. Each card shows its first
+  three tags at most, where <span class="chulapa">chulapa</span> showed them all.
 - Collection documents without a `date`. Jekyll dates them with the build
   time, which <span class="chulapa">chulapa</span> showed as their date and sorted as the newest.
   <span class="chulapa">chulapa2</span> treats that date as none: article headers, index cards, simple
@@ -158,7 +159,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   becoming blocks, and task list boxes use Bootstrap's check. Tables take
   Bootstrap's `.table .table-sm .table-striped`, with a soft header
   underlined in the primary color instead of a primary header. A table
-  with its own Kramdown class keeps only that class.
+  with its own Kramdown class or attribute, such as `{: #prices}`, keeps
+  only what you set. Add `.table` to style it, as in `{: #prices .table}`.
 - Content images without a class are centered, rounded blocks at up to 95%
   of the column, as in <span class="chulapa">chulapa</span>. Captions, including the `{: .caption}`
   class, are small secondary text aligned to the left, as in <span class="chulapa">chulapa</span>.
@@ -186,7 +188,11 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
   cards, the icon alone follows the publication date.
 - The article options `show_date`, `show_sociallinks`, `show_author`,
   `show_breadcrumb` and `breadcrumb_list`, the page `author` mapping and
-  the `snippets/datetranslate.html` include.
+  the `snippets/datetranslate.html` include. A page `author` without a
+  `name` now takes the site author's instead of leaving it blank. An email
+  address in `author.links` opens a message without a subject, where
+  <span class="chulapa">chulapa</span> filled in the site and page titles. To set one, write
+  the link in full, such as `mailto:me@example.com?subject=Hello`.
 - The table of contents options `show_toc`, `show_sidetoc`, `h_min` and
   `h_max`, the `components/toc.html` include and Kramdown's `{:toc}` index.
   `show_sidetoc` keeps its option and changes its look. From `lg`, the list
@@ -724,7 +730,9 @@ This is an important note.
 Bootstrap alerts remain available for UI feedback when you need the native
 component. Bootstrap 6 uses a flex layout for `.alert`; when Kramdown attaches
 that class to a paragraph, inline text and elements such as `<code>` become
-separate flex items. Add `.d-block` to keep the paragraph's normal text flow.
+separate flex items. On a phone, those items can be wider than the screen and
+make the whole page scroll sideways. Add `.d-block` to keep the paragraph's
+normal text flow.
 Bootstrap 6 also has no `.alert-info` or `.alert-warning`, so replace legacy
 color classes with theme classes:
 
