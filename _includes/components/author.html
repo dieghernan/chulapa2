@@ -1,6 +1,7 @@
 {%- comment -%}
   Author card beside the article, as in Chulapa. Uses the page author or the
-  site author. Link icons follow snippets/icon.html.
+  site author, which keeps the page's location when the page author has no
+  name. Link icons follow snippets/icon.html.
 {%- endcomment -%}
 {%- assign author = site.author -%}
 {%- assign author_avatar = author.avatar | strip | default: site.github.owner_gravatar_url | strip -%}
@@ -10,6 +11,7 @@
   {%- assign author_avatar = author.avatar | strip -%}
   {%- assign author_url = author.url | strip -%}
 {%- endif -%}
+{%- assign author_location = page.author.location | default: author.location -%}
 {%- assign author_name = author.name | default: site.github.owner_name | strip -%}
 <div class="chulapa-author p-author h-card d-flex flex-column gap-2 lg:text-center small">
               <div class="d-flex lg:flex-column align-items-center gap-2">
@@ -22,10 +24,10 @@
                 <span class="fw-bold p-name">{{ author_name | escape }}</span>
                 {%- endif %}
               </div>
-              {%- if author.location or author.links.size > 0 %}
+              {%- if author_location or author.links.size > 0 %}
               <div class="d-flex lg:flex-column flex-wrap align-items-center gap-2">
-                {%- if author.location %}
-                <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query={{ author.location | url_encode }}"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>{{ author.location | escape }}</a>
+                {%- if author_location %}
+                <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query={{ author_location | url_encode }}"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>{{ author_location | escape }}</a>
                 {%- endif %}
                 {%- if author.links.size > 0 %}
                 <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">

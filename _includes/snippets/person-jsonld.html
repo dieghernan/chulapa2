@@ -2,7 +2,7 @@
 {%- assign person = include.author -%}
 {%- capture person_url -%}{%- include snippets/jsonld-url.html value=person.url -%}{%- endcapture -%}
 {%- capture person_image -%}{%- include snippets/jsonld-url.html value=person.avatar -%}{%- endcapture -%}
-{%- assign person_location = person.location | strip_html | normalize_whitespace -%}
+{%- assign person_location = include.location | strip_html | normalize_whitespace -%}
 {%- assign person_links = '' | split: ',' -%}
 {%- for link in person.links -%}
   {%- assign link_parts = link.url | strip | split: '://' -%}

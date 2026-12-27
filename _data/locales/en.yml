@@ -120,7 +120,6 @@ feeds:
   atom: Atom feed
   rss: RSS feed
   json: JSON Feed
-  guest_author: Guest author
   unknown_author: Unknown author
   subscribe: Subscribe
   subscribe_intro: Add a feed URL to your feed reader to follow new posts.

@@ -1,6 +1,12 @@
+{%- comment -%}
+  The author of a page: its own author map, or the site author when the map
+  has no name. resolved_author_location keeps the page's location either way.
+{%- endcomment -%}
 {%- assign resolved_page_author = nil -%}
 {%- assign resolved_author_kind = include.author | jsonify | slice: 0, 1 -%}
-{%- if resolved_author_kind == '{' and include.author != empty -%}
+{%- assign resolved_author_name = include.author.name | strip -%}
+{%- if resolved_author_kind == '{' and resolved_author_name != empty -%}
   {%- assign resolved_page_author = include.author -%}
 {%- endif -%}
 {%- assign resolved_author = resolved_page_author | default: site.author -%}
+{%- assign resolved_author_location = include.author.location | default: resolved_author.location -%}

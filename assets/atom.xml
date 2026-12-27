@@ -49,11 +49,7 @@ sitemap: false
   {%- include snippets/author-identity.html author=document.author -%}
   {%- assign entry_author_name = identity_name -%}
   {%- if entry_author_name == empty -%}
-    {%- if resolved_page_author -%}
-      {%- assign entry_author_name = ui.feeds.guest_author | default: ui_en.feeds.guest_author -%}
-    {%- else -%}
-      {%- assign entry_author_name = ui.feeds.unknown_author | default: ui_en.feeds.unknown_author -%}
-    {%- endif -%}
+    {%- assign entry_author_name = ui.feeds.unknown_author | default: ui_en.feeds.unknown_author -%}
   {%- endif -%}
   {%- include snippets/feed-reading-time.html html=document.content -%}
   {%- assign title_html = document.title | markdownify -%}

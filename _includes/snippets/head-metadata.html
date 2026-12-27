@@ -57,7 +57,7 @@
 {%- assign metadata_x_handle = site.x_handle | default: site.twitter_site | strip | remove_first: '@' -%}
 {%- include snippets/resolve-author.html author=page.author -%}
 {%- assign article_author_source = resolved_author -%}
-{%- assign metadata_x_creator = article_author_source.x_handle | strip | remove_first: '@' -%}
+{%- assign metadata_x_creator = page.author.x_handle | default: article_author_source.x_handle | strip | remove_first: '@' -%}
 {%- if metadata_title != empty %}
     <title>{{ metadata_title | escape_once }}</title>
 {%- endif %}
