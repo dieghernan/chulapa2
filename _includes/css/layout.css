@@ -594,6 +594,10 @@
 body {
   --_landing-bg: var(--chulapa-landing-bg, var(--chulapa-hero-bg, var(--chulapa-skin-nav-bg, var(--bs-bg-1))));
   --_landing-color: var(--chulapa-landing-color, var(--chulapa-hero-color, var(--chulapa-skin-nav-fg, var(--bs-fg-body))));
+  /* The page's own tokens, for the code blocks of a landing page. */
+  --_page-bg-1: var(--bs-bg-1);
+  --_page-fg-body: var(--bs-fg-body);
+  --_page-fg-2: var(--bs-fg-2);
 }
 
 /* As in chulapa, the text takes the color that contrasts with the landing
@@ -642,8 +646,21 @@ body {
   outline-offset: 0.15em;
 }
 
-/* The small publication date needs the full text color on saturated surfaces. */
-.chulapa-landing .chulapa-page-date {
+/* The palettes of highlighted code suit the page's surface, not the landing one. */
+.chulapa-landing .highlight {
+  --bs-bg-1: var(--_page-bg-1);
+  --bs-fg-body: var(--_page-fg-body);
+  --bs-fg-2: var(--_page-fg-2);
+}
+
+/* Marked text keeps the page's text color on Bootstrap's own mark. */
+.chulapa-landing mark {
+  color: var(--_page-fg-body);
+}
+
+/* The small publication date and search text need the full text color on
+   saturated surfaces. */
+.chulapa-landing :is(.chulapa-page-date, .chulapa-search) {
   --bs-fg-2: var(--_landing-color);
 }
 
@@ -974,6 +991,13 @@ body {
 .chulapa-search-status:empty,
 .chulapa-search-results:empty {
   display: none;
+}
+
+/* Many skins' primary focus ring is faint on these surfaces. The close
+   buttons of the search and of the side table of contents draw it in the
+   text color. */
+:is(.chulapa-search-dialog, .chulapa-sidetoc) .btn-close:focus-visible {
+  outline-color: var(--bs-fg-body);
 }
 
 /* A marked match keeps Bootstrap's highlight without moving or overlapping words around it. */

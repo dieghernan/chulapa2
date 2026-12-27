@@ -121,7 +121,7 @@
   .chulapa-citation, .chulapa-spotify + p, .chulapa-post-nav,
   .chulapa-archive, .chulapa-archive-years, .chulapa-cloud-entry,
   .chulapa-indexcard, .chulapa-related, .chulapa-series-index,
-  #chulapa-toc, #markdown-toc, .chulapa-sidetoc, .footnotes,
+  #chulapa-toc, #markdown-toc, .chulapa-sidetoc, .chulapa-search, .footnotes,
   a.footnote):not(:where(.chulapa-landing *)) {
   --bs-link-color: var(--_superhero-editorial-ink);
   --bs-link-hover-color: var(--_superhero-editorial-ink);
@@ -173,6 +173,18 @@
   & a:focus-visible {
     outline-color: var(--bs-black);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
+}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
 }
 
 & .callout-note { --_superhero-callout-bg: var(--bs-info-bg); }

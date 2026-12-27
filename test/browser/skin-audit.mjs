@@ -168,6 +168,7 @@ const footerTargets = {
   "category-badge": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
   "tag-badge": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
   "related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
+  "related-date": (page) => page.getByRole("navigation", { name: "Related articles" }).locator("time").first(),
   "related-control": (page) => page.getByRole("button", { name: "Next related articles" }),
   "random-title": (page) => page.getByRole("navigation", { name: "Random articles" }).getByRole("link").first(),
 };
@@ -190,6 +191,13 @@ const landingTargets = {
   "landing-callout": (page) => page.locator("main .callout-note"),
   "landing-category": (page) => page.getByRole("list", { name: "Categories" }).getByRole("link").first(),
   "landing-tag": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
+  "landing-share-icon": (page) => page.locator("main .chulapa-share-links .bi").first(),
+  // Highlighted code keeps the page's surface, which its palette suits.
+  "landing-code-comment": (page) => page.locator("main .highlight .c1").first(),
+  "landing-code-attribute": (page) => page.locator("main .highlight .na").first(),
+  "landing-code-string": (page) => page.locator("main .highlight .s").first(),
+  "landing-code-punctuation": (page) => page.locator("main .highlight .pi").first(),
+  "landing-copy-code": (page) => page.locator("main .chulapa-copy-code").first(),
   "landing-related-title": (page) => page.getByRole("navigation", { name: "Related articles" }).getByRole("link").first(),
 };
 // Index cards stay on the body surface.
@@ -224,6 +232,14 @@ const seriesTargets = {
   "series-previous": (page) => page.locator(".chulapa-series-nav").getByRole("link", { name: /^Previous/, disabled: false }),
   "series-summary": (page) => page.locator(".chulapa-series-index summary").first(),
   "series-index-link": (page) => page.locator(".chulapa-series-index a").first(),
+};
+
+// The search results, which the search page and the navbar's dialog share.
+export const searchTargets = {
+  "search-status": (page) => page.locator(".chulapa-search-status"),
+  "search-title": (page) => page.locator(".chulapa-search-title").first(),
+  "search-mark": (page) => page.locator(".chulapa-search-results mark").first(),
+  "search-excerpt": (page) => page.locator(".chulapa-search-results p").first(),
 };
 
 // The fixture pages audited in every skin, by their path under the skin preview.

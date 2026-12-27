@@ -124,7 +124,7 @@
 }
 
 /* Keep the series and tag cloud readable on Morph's pale surfaces. */
-& :is(.chulapa-series, #tags, .chulapa-cloudtag) {
+& :is(.chulapa-series, #tags, .chulapa-cloudtag, .chulapa-search:not(:where(.chulapa-landing *))) {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
   --bs-fg-1: var(--bs-fg-body);
   --bs-fg-2: var(--bs-fg-body);
@@ -249,6 +249,31 @@
 --bs-btn-input-min-height: calc(var(--bs-btn-input-line-height) * var(--bs-btn-input-font-size) + 2 * (var(--bs-btn-input-padding-y) + var(--bs-border-width)));
 --bs-btn-input-lg-padding-y: 1.5rem;
 --bs-btn-input-lg-padding-x: 2.25rem;
+
+/* Morph's text gray and cyan read under 4.5:1 on the code surface. */
+/* The first selector outweighs the landing rule of the shared CSS. */
+& .chulapa-landing .highlight,
+& .highlight {
+  --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+  --bs-fg-2: var(--bs-fg-body);
+}
+
+& .chulapa-landing mark {
+  color: light-dark(var(--bs-gray-800), var(--bs-white));
+}
+
+& .highlight pre {
+  --_hl-info: var(--bs-info-fg-emphasis);
+  --_hl-accent: var(--bs-accent-fg-emphasis);
+}
+
+/* The related dates, share icons and close buttons take the darker gray. */
+& :is(.chulapa-related, .chulapa-share-links, .chulapa-search-dialog .dialog-header,
+  .chulapa-sidetoc .drawer-header):not(:where(.chulapa-landing *)) {
+  --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+  --bs-fg-2: var(--bs-fg-body);
+  --bs-link-color: var(--bs-fg-body);
+}
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more

@@ -87,6 +87,12 @@ callout titles can follow them.
 - **Callout bands on landing pages.** They mix 55% of the role color with the
   text, and 40% in Towards. Preptor, Lymcha and Electro stay at 1.72 to
   2.54:1, which is accepted because the title names the type.
+- **Search.** The dialog and the search page share one composition. In Vapor,
+  Quartz, Solar, Superhero, Cyborg and Slate the dialog takes the page's
+  surface, because their dialog fill hides links and muted text. The search
+  box keeps the skin's own field colors.
+- **Code on landing pages.** It keeps the page's code surface, because the
+  highlighter's palette is not mixed for the landing color.
 - **Blockquotes.** They follow Bootstrap's quote style by design. Do not add
   the surfaces or borders that chulapa's skins gave them.
 - **Filled cards.** In Bootstrap 6 alpha, `.card.theme-primary` colors the
