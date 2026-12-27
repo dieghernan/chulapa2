@@ -86,7 +86,7 @@
     {%- include snippets/ui.html %}
     {%- assign video_default_name = ui.video.default | default: ui_en.video.default %}
     {%- assign video_name = include.name | strip | default: video_default_name %}
-  <video class="d-block w-100 ratio-16x9 rounded-5" itemprop="contentUrl" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
+  <video class="d-block w-100 ratio-16x9" itemprop="contentUrl" src="{{ video_url | escape }}" controls preload="metadata" aria-label="{{ video_name | escape }}">
     <a href="{{ video_url | escape }}">{{ video_name | escape }}</a>
   </video>
   {%- else %}
@@ -97,7 +97,7 @@
     {%- assign video_play_label = ui.video.play | default: ui_en.video.play | replace: '%name%', video_name %}
     {%- assign video_watch_label = ui.video.watch_on_youtube | default: ui_en.video.watch_on_youtube | replace: '%name%', video_name %}
   <link itemprop="embedUrl" href="{{ video_url | escape }}">
-  <div class="ratio-16x9 position-relative overflow-hidden rounded-5 bg-2"
+  <div class="ratio-16x9 position-relative overflow-hidden bg-2"
        data-chulapa-youtube="{{ video_url | escape }}" data-video-title="{{ video_name | escape }}"
        data-play-label="{{ video_play_label | escape }}">
     <img class="d-block w-100 h-100 object-fit-cover" src="{{ video_preview_image | escape_once }}" alt="" decoding="async">
@@ -110,7 +110,7 @@
     </a>
   </div>
     {%- else %}
-  <iframe class="d-block w-100 ratio-16x9 rounded-5 border-0" itemprop="embedUrl" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+  <iframe class="d-block w-100 ratio-16x9 border-0" itemprop="embedUrl" src="{{ video_url | escape }}" title="{{ video_name | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen></iframe>
     {%- endif %}
   {%- endif %}

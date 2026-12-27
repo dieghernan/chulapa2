@@ -178,6 +178,18 @@ test("charcoal keeps Carbon's layers, square corners and underlined fields in bo
   }
 });
 
+for (const [skin, corner] of [["lux", "0px"], ["charcoal", "0px"], ["expressive", "12px"]]) {
+  test(`the panels and players of ${skin} take the skin's corners`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/test/article/sink/`, { waitUntil: "domcontentloaded" });
+    for (const box of [".chulapa-toc", "iframe.chulapa-spotify", "[data-chulapa-youtube]"]) {
+      await expect(page.locator(box).first()).toHaveCSS("border-radius", corner);
+    }
+    await page.goto(`test/skins/${skin}/test/series/walk-middle/`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".chulapa-series-indices").first()).toHaveCSS("border-radius", corner);
+  });
+}
+
 test("glass blurs its navbar and menus, and turns opaque with reduced transparency", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Only Chromium emulates prefers-reduced-transparency");
   await offline(page);
