@@ -17,5 +17,5 @@ color-scheme: light;
 
 /* The muted dates of the related cards read under 4.5:1 on the card. */
 & .chulapa-related {
-  --bs-fg-2: var(--bs-fg-1);
+  --bs-fg-2: var(--bs-fg-body);
 }

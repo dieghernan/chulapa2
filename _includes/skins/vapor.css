@@ -194,7 +194,7 @@
 }
 
 /* The skin's own green and cyan read under 4.5:1 on the code surface. */
-& .highlight {
+& .highlight pre {
   --_hl-success: var(--bs-success-fg-emphasis);
   --_hl-info: var(--bs-info-fg-emphasis);
 }

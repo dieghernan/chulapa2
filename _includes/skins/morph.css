@@ -254,7 +254,19 @@
 & .chulapa-landing .highlight,
 & .highlight {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+}
+
+& .highlight pre {
   --_hl-info: var(--bs-info-fg-emphasis);
+  --_hl-accent: var(--bs-accent-fg-emphasis);
+}
+
+/* The related dates, share icons and close buttons take the darker gray. */
+& :is(.chulapa-related, .chulapa-share-links, .chulapa-search-dialog .dialog-header,
+  .chulapa-sidetoc .drawer-header):not(:where(.chulapa-landing *)) {
+  --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+  --bs-fg-2: var(--bs-fg-body);
+  --bs-link-color: var(--bs-fg-body);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

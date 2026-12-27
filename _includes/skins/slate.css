@@ -111,6 +111,10 @@
     --bs-fg-2: var(--bs-fg-body);
   }
 
+  & .chulapa-landing .highlight {
+    --bs-fg-body: var(--bs-gray-400);
+  }
+
   /* The secondary gray reads 4.34:1 in the small publication date. */
   & :where(.chulapa-page-date) {
     --bs-fg-2: var(--bs-fg-body);
