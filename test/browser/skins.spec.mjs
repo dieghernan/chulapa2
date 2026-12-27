@@ -1027,6 +1027,9 @@ for (const [skin, scheme, alternate] of audited) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(`test/skins/${skin}/test/search/?q=market`, { waitUntil: "domcontentloaded" });
     await readable(page.locator("main"), "page");
+    // A search box inside a landing page follows the landing colors.
+    await page.locator("main").evaluate((main) => main.classList.add("chulapa-landing"));
+    await readable(page.locator("main"), "landing page");
 
     await page.goto(`test/skins/${skin}/test/archive/`, { waitUntil: "domcontentloaded" });
     await page.locator('[data-bs-target="#chulapa-search"]:visible').click();

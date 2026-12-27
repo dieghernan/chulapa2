@@ -653,8 +653,14 @@ body {
   --bs-fg-2: var(--_page-fg-2);
 }
 
-/* The small publication date needs the full text color on saturated surfaces. */
-.chulapa-landing .chulapa-page-date {
+/* Marked text keeps the page's text color on Bootstrap's own mark. */
+.chulapa-landing mark {
+  color: var(--_page-fg-body);
+}
+
+/* The small publication date and search text need the full text color on
+   saturated surfaces. */
+.chulapa-landing :is(.chulapa-page-date, .chulapa-search) {
   --bs-fg-2: var(--_landing-color);
 }
 

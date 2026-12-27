@@ -140,7 +140,7 @@
 }
 
 /* The search results take a stronger link color than the page's text links. */
-& .chulapa-search {
+& .chulapa-search:not(:where(.chulapa-landing *)) {
   --bs-link-color: var(--bs-primary-fg-emphasis);
   --bs-link-hover-color: var(--bs-primary-fg-emphasis);
 }

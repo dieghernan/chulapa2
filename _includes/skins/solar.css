@@ -141,11 +141,15 @@
 
 /* In light mode, the search results take Solar's emphasized gray and a darker
    green, and the code of a landing page the emphasized gray in both modes. */
-&:where([data-bs-theme="light"]) .chulapa-search {
+&:where([data-bs-theme="light"]) .chulapa-search:not(:where(.chulapa-landing *)) {
   --bs-fg-body: var(--bs-fg-1);
   --bs-link-color: var(--bs-success-fg-emphasis);
   --bs-link-hover-color: var(--bs-success-fg-emphasis);
   color: var(--bs-fg-body);
+}
+
+& .chulapa-landing mark {
+  color: light-dark(var(--bs-gray-800), var(--bs-gray-500));
 }
 
 & .chulapa-landing .highlight {

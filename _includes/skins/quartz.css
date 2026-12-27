@@ -219,7 +219,7 @@
 }
 
 /* On white, the search results take a darker pink. */
-&:where([data-bs-theme="light"]) .chulapa-search {
+&:where([data-bs-theme="light"]) .chulapa-search:not(:where(.chulapa-landing *)) {
   --bs-link-color: var(--bs-primary-fg-emphasis);
   --bs-link-hover-color: var(--bs-primary-fg-emphasis);
 }

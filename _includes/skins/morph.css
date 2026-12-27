@@ -124,7 +124,7 @@
 }
 
 /* Keep the series and tag cloud readable on Morph's pale surfaces. */
-& :is(.chulapa-series, #tags, .chulapa-cloudtag, .chulapa-search) {
+& :is(.chulapa-series, #tags, .chulapa-cloudtag, .chulapa-search:not(:where(.chulapa-landing *))) {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
   --bs-fg-1: var(--bs-fg-body);
   --bs-fg-2: var(--bs-fg-body);
@@ -254,6 +254,10 @@
 & .chulapa-landing .highlight,
 & .highlight {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+}
+
+& .chulapa-landing mark {
+  color: light-dark(var(--bs-gray-800), var(--bs-white));
 }
 
 & .highlight pre {
