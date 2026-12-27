@@ -118,9 +118,16 @@
 & :where(.dialog:not(.chulapa-fab-menu)) {
   --bs-dialog-bg: color-mix(in srgb, light-dark(#ffffff, #1c1c1e) var(--glass-dialog-opacity), transparent);
   --bs-dialog-backdrop-bg: light-dark(rgb(0 0 0 / 25%), rgb(0 0 0 / 55%));
-  --bs-dialog-border-radius: var(--bs-radius-9);
   --bs-dialog-box-shadow: var(--glass-edge), var(--bs-box-shadow-xl);
   backdrop-filter: var(--glass-filter);
+}
+
+/* Only where the dialog does not fill the screen, as the search one does on
+   phones. */
+@media (width >= 576px) {
+  & :where(.dialog:not([class*="dialog-fullscreen"]), .sm-down\:dialog-fullscreen) {
+    --bs-dialog-border-radius: var(--bs-radius-9);
+  }
 }
 
 & :where(.chulapa-navbar .drawer) {

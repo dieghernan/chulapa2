@@ -155,7 +155,14 @@
 
 & :where(.dialog) {
   --bs-dialog-bg: var(--bs-bg-3);
-  --bs-dialog-border-radius: var(--bs-radius-8);
+}
+
+/* Only where the dialog does not fill the screen, as the search one does on
+   phones. */
+@media (width >= 576px) {
+  & :where(.dialog:not([class*="dialog-fullscreen"]), .sm-down\:dialog-fullscreen) {
+    --bs-dialog-border-radius: var(--bs-radius-8);
+  }
 }
 
 /* Fields keep Material's outline, which reads at 3:1 on every surface. */

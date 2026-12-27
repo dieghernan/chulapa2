@@ -231,6 +231,18 @@ test("expressive keeps Material's palette, pills and tonal hero in both modes", 
   }
 });
 
+for (const [skin, radius] of [["expressive", "28px"], ["glass", "32px"]]) {
+  test(`${skin} rounds the search dialog only where it does not fill the screen`, async ({ page }) => {
+    await offline(page);
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    const dialog = page.locator(".chulapa-search-dialog");
+    await page.setViewportSize({ width: 390, height: 900 });
+    await expect(dialog).toHaveCSS("border-top-left-radius", "0px");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(dialog).toHaveCSS("border-top-left-radius", radius);
+  });
+}
+
 for (const [skin, primary, native] of [
   ["cosmo", "light", "dark"], ["simplex", "light", "dark"], ["spacelab", "light", "dark"],
   ["cerulean", "light", "dark"], ["flatly", "light", "dark"], ["darkly", "dark", "light"],

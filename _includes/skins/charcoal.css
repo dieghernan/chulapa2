@@ -117,6 +117,10 @@
   --bs-menu-item-hover-bg: var(--bs-bg-3);
 }
 
+& :where(.chulapa-navbar .menu) {
+  --bs-menu-border-color: #525252;
+}
+
 & :where(.dialog) {
   --bs-dialog-bg: var(--bs-bg-1);
 }
