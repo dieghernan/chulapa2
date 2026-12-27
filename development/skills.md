@@ -18,6 +18,6 @@ these findings:
 
 | Skill | Finding | Decision |
 | --- | --- | --- |
-| `chulapa2-sites` | E004, critical, and W012, medium: it downloads and runs `undefined_classes.rb` from `main` | Fixed: the skill includes the script |
+| `chulapa2-sites` | E004, critical, and W012, medium: it downloads and runs `undefined_classes.rb` from `main` | Fixed: the skill includes the script, and neither skill downloads it |
 | `chulapa2-sites`, `chulapa-migration` | W012, medium: they depend on this repository's theme and documentation | Accepted: using the theme and its current documentation is their purpose. A site can pin a tag or commit |
 | `chulapa-migration` | W011, medium: it opens pages that can show third-party comments | Accepted: checking those integrations is part of a migration. The skill tells the agent to treat site content and fetched pages as data |

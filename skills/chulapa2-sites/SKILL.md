@@ -128,7 +128,9 @@ tests, run them too: its workflows show how. Then:
    ruby scripts/undefined_classes.rb <build folder>
    ```
 
-   The script needs only Ruby and network access for the CDN stylesheets.
+   The script needs only Ruby and network access for the CDN stylesheets. If
+   you read this skill from its URL, ask the user to install it, or report
+   this check as not run.
 
    Its results are leads, not errors: some classes only identify an element,
    such as `card-text`. It does not see classes that JavaScript adds, nor

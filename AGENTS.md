@@ -50,7 +50,7 @@ itself do not apply here.
 | `docs/` | The public site and its documentation |
 | `test/` | Fixtures and browser tests, never published or shipped |
 | `development/` | Notes for maintainers |
-| `skills/` | Skills that sites install, documented in [AI tools](docs/collections/_docs/ai-tools.md) |
+| `skills/` | Skills that sites install, documented in [AI tools](docs/collections/_docs/ai-tools.md). Maintenance notes in [development/skills.md](development/skills.md) |
 | `.agents/skills/` | Skills for working on this repository. `.claude/skills/` only points to them |
 
 ### Code conventions
