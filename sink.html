@@ -99,10 +99,9 @@
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
-        const signal = AbortSignal.timeout(3000);
-        window.skinPreviewStartup = { skin, signal };
+        window.skinPreviewStartup = { skin };
         root.setAttribute("data-skin-preview-pending", "");
-        signal.addEventListener("abort", () => root.removeAttribute("data-skin-preview-pending"), { once: true });
+        setTimeout(() => root.removeAttribute("data-skin-preview-pending"), 3000);
 
         const stylesheets = ["https://dieghernan.github.io/chulapa2/assets/css/preview-base.css"];
         if (skin !== "none") stylesheets.push("https://dieghernan.github.io/chulapa2/assets/css/skins/" + skin + ".css");
@@ -310,117 +309,536 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <p>Pick a skin to preview it on the page below. The selector changes only
+              <p>Pick a skin in the bar at the bottom of the screen. The selector changes only
 this page. To use a skin on your site, copy the setting it shows into
 <code class="language-plaintext highlighter-rouge">_config.yml</code>, as <a href="/chulapa2/docs/theming#skin-settings">Theming and skins</a>
 explains.</p>
 
-<div class="catalog-picker sticky-top my-7">
-  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="skin-preview" aria-label="Skin preview">
-    <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
-      <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
-      <select class="form-control form-control-sm flex-grow-1" id="skin-palette" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css">
-        <option value="current">Current site skin</option>
-        <option value="none">Bootstrap defaults</option>
-        <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css">academia</option>
-        <option value="brite" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/brite.css">brite</option>
-        <option value="butterfly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css">butterfly</option>
-        <option value="butterfly-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css">butterfly-dark</option>
-        <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css">butterfly-dim</option>
-        <option value="cerulean" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css">cerulean</option>
-        <option value="charcoal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/charcoal.css">charcoal</option>
-        <option value="chulapa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css">chulapa</option>
-        <option value="cosmo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css">cosmo</option>
-        <option value="cyborg" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css">cyborg</option>
-        <option value="darkly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css">darkly</option>
-        <option value="deeply" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css">deeply</option>
-        <option value="electro" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css">electro</option>
-        <option value="expressive" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/expressive.css">expressive</option>
-        <option value="flatly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css">flatly</option>
-        <option value="focal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css">focal</option>
-        <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css">gitdev</option>
-        <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css">gitdev-dark</option>
-        <option value="glass" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/glass.css">glass</option>
-        <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css">graymor</option>
-        <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css">hollar</option>
-        <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css">journal</option>
-        <option value="laurel" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/laurel.css">laurel</option>
-        <option value="listen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css">listen</option>
-        <option value="litera" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css">litera</option>
-        <option value="lumen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lumen.css">lumen</option>
-        <option value="lux" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css">lux</option>
-        <option value="lymcha" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css">lymcha</option>
-        <option value="materia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css">materia</option>
-        <option value="media" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/media.css">media</option>
-        <option value="mickie" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css">mickie</option>
-        <option value="minco" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css">minco</option>
-        <option value="minty" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css">minty</option>
-        <option value="monotone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css">monotone</option>
-        <option value="morph" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/morph.css">morph</option>
-        <option value="navi" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css">navi</option>
-        <option value="pear" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css">pear</option>
-        <option value="preptor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css">preptor</option>
-        <option value="pulse" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css">pulse</option>
-        <option value="quartz" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css">quartz</option>
-        <option value="sandstone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sandstone.css">sandstone</option>
-        <option value="simplex" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/simplex.css">simplex</option>
-        <option value="skeeblu" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css">skeeblu</option>
-        <option value="sketchy" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css">sketchy</option>
-        <option value="slate" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css">slate</option>
-        <option value="solar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css">solar</option>
-        <option value="spacelab" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/spacelab.css">spacelab</option>
-        <option value="sunset" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css">sunset</option>
-        <option value="superhero" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/superhero.css">superhero</option>
-        <option value="towards" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css">towards</option>
-        <option value="twitter" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css">twitter</option>
-        <option value="twitter-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css">twitter-dim</option>
-        <option value="twitter-lights-out" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css">twitter-lights-out</option>
-        <option value="united" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css">united</option>
-        <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css">universal</option>
-        <option value="vapor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css">vapor</option>
-        <option value="versa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/versa.css">versa</option>
-        <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css">wandoo</option>
-        <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css">yeti</option>
-        <option value="zephyr" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/zephyr.css">zephyr</option>
-      </select>
-      <a id="alternative-skin-preview" data-skin-preview-link="" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs text-nowrap" href="/chulapa2/skins/demo?skin=current">
-        Bootstrap <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
+<div class="catalog-picker">
+  <div class="catalog-picker-status fs-sm p-3" id="skin-preview-status" role="status"></div>
+  <div class="collapse catalog-picker-strip" id="skin-strip">
+    <div class="catalog-picker-row">
+      <a class="catalog-picker-item" href="/chulapa2/skins">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        <span class="text-truncate">All skins</span>
       </a>
+      <form class="d-contents" id="skin-preview" role="radiogroup" aria-label="Skin" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css">
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="current" data-label="Site skin" autocomplete="off" checked="" />
+          <i class="bi bi-house" aria-hidden="true"></i>
+          <span class="text-truncate">Site skin</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="none" data-label="Bootstrap" autocomplete="off" />
+          <i class="bi bi-bootstrap" aria-hidden="true"></i>
+          <span class="text-truncate">Bootstrap</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="academia" data-label="academia" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css" />
+          <img src="/chulapa2/assets/img/skins/academia.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">academia</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="brite" data-label="brite" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/brite.css" />
+          <img src="/chulapa2/assets/img/skins/brite.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">brite</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly" data-label="butterfly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css" />
+          <img src="/chulapa2/assets/img/skins/butterfly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly-dark" data-label="butterfly-dark" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css" />
+          <img src="/chulapa2/assets/img/skins/butterfly-dark.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly-dark</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly-dim" data-label="butterfly-dim" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css" />
+          <img src="/chulapa2/assets/img/skins/butterfly-dim.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly-dim</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cerulean" data-label="cerulean" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css" />
+          <img src="/chulapa2/assets/img/skins/cerulean.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cerulean</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="charcoal" data-label="charcoal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/charcoal.css" />
+          <img src="/chulapa2/assets/img/skins/charcoal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">charcoal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="chulapa" data-label="chulapa" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css" />
+          <img src="/chulapa2/assets/img/skins/chulapa.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">chulapa</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cosmo" data-label="cosmo" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css" />
+          <img src="/chulapa2/assets/img/skins/cosmo.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cosmo</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cyborg" data-label="cyborg" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css" />
+          <img src="/chulapa2/assets/img/skins/cyborg.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cyborg</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="darkly" data-label="darkly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css" />
+          <img src="/chulapa2/assets/img/skins/darkly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">darkly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="deeply" data-label="deeply" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css" />
+          <img src="/chulapa2/assets/img/skins/deeply.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">deeply</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="electro" data-label="electro" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css" />
+          <img src="/chulapa2/assets/img/skins/electro.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">electro</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="expressive" data-label="expressive" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/expressive.css" />
+          <img src="/chulapa2/assets/img/skins/expressive.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">expressive</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="flatly" data-label="flatly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css" />
+          <img src="/chulapa2/assets/img/skins/flatly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">flatly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="focal" data-label="focal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css" />
+          <img src="/chulapa2/assets/img/skins/focal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">focal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="gitdev" data-label="gitdev" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css" />
+          <img src="/chulapa2/assets/img/skins/gitdev.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">gitdev</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="gitdev-dark" data-label="gitdev-dark" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css" />
+          <img src="/chulapa2/assets/img/skins/gitdev-dark.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">gitdev-dark</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="glass" data-label="glass" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/glass.css" />
+          <img src="/chulapa2/assets/img/skins/glass.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">glass</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="graymor" data-label="graymor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css" />
+          <img src="/chulapa2/assets/img/skins/graymor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">graymor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="hollar" data-label="hollar" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css" />
+          <img src="/chulapa2/assets/img/skins/hollar.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">hollar</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="journal" data-label="journal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css" />
+          <img src="/chulapa2/assets/img/skins/journal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">journal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="laurel" data-label="laurel" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/laurel.css" />
+          <img src="/chulapa2/assets/img/skins/laurel.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">laurel</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="listen" data-label="listen" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css" />
+          <img src="/chulapa2/assets/img/skins/listen.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">listen</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="litera" data-label="litera" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css" />
+          <img src="/chulapa2/assets/img/skins/litera.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">litera</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lumen" data-label="lumen" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lumen.css" />
+          <img src="/chulapa2/assets/img/skins/lumen.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lumen</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lux" data-label="lux" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css" />
+          <img src="/chulapa2/assets/img/skins/lux.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lux</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lymcha" data-label="lymcha" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css" />
+          <img src="/chulapa2/assets/img/skins/lymcha.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lymcha</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="materia" data-label="materia" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css" />
+          <img src="/chulapa2/assets/img/skins/materia.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">materia</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="media" data-label="media" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/media.css" />
+          <img src="/chulapa2/assets/img/skins/media.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">media</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="mickie" data-label="mickie" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css" />
+          <img src="/chulapa2/assets/img/skins/mickie.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">mickie</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="minco" data-label="minco" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css" />
+          <img src="/chulapa2/assets/img/skins/minco.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">minco</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="minty" data-label="minty" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css" />
+          <img src="/chulapa2/assets/img/skins/minty.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">minty</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="monotone" data-label="monotone" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css" />
+          <img src="/chulapa2/assets/img/skins/monotone.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">monotone</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="morph" data-label="morph" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/morph.css" />
+          <img src="/chulapa2/assets/img/skins/morph.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">morph</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="navi" data-label="navi" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css" />
+          <img src="/chulapa2/assets/img/skins/navi.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">navi</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="pear" data-label="pear" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css" />
+          <img src="/chulapa2/assets/img/skins/pear.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">pear</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="preptor" data-label="preptor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css" />
+          <img src="/chulapa2/assets/img/skins/preptor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">preptor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="pulse" data-label="pulse" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css" />
+          <img src="/chulapa2/assets/img/skins/pulse.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">pulse</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="quartz" data-label="quartz" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css" />
+          <img src="/chulapa2/assets/img/skins/quartz.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">quartz</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sandstone" data-label="sandstone" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sandstone.css" />
+          <img src="/chulapa2/assets/img/skins/sandstone.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sandstone</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="simplex" data-label="simplex" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/simplex.css" />
+          <img src="/chulapa2/assets/img/skins/simplex.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">simplex</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="skeeblu" data-label="skeeblu" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css" />
+          <img src="/chulapa2/assets/img/skins/skeeblu.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">skeeblu</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sketchy" data-label="sketchy" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css" />
+          <img src="/chulapa2/assets/img/skins/sketchy.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sketchy</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="slate" data-label="slate" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css" />
+          <img src="/chulapa2/assets/img/skins/slate.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">slate</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="solar" data-label="solar" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css" />
+          <img src="/chulapa2/assets/img/skins/solar.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">solar</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="spacelab" data-label="spacelab" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/spacelab.css" />
+          <img src="/chulapa2/assets/img/skins/spacelab.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">spacelab</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sunset" data-label="sunset" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css" />
+          <img src="/chulapa2/assets/img/skins/sunset.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sunset</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="superhero" data-label="superhero" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/superhero.css" />
+          <img src="/chulapa2/assets/img/skins/superhero.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">superhero</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="towards" data-label="towards" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css" />
+          <img src="/chulapa2/assets/img/skins/towards.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">towards</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter" data-label="twitter" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css" />
+          <img src="/chulapa2/assets/img/skins/twitter.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter-dim" data-label="twitter-dim" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css" />
+          <img src="/chulapa2/assets/img/skins/twitter-dim.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter-dim</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter-lights-out" data-label="twitter-lights-out" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css" />
+          <img src="/chulapa2/assets/img/skins/twitter-lights-out.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter-lights-out</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="united" data-label="united" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css" />
+          <img src="/chulapa2/assets/img/skins/united.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">united</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="universal" data-label="universal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css" />
+          <img src="/chulapa2/assets/img/skins/universal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">universal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="vapor" data-label="vapor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css" />
+          <img src="/chulapa2/assets/img/skins/vapor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">vapor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="versa" data-label="versa" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/versa.css" />
+          <img src="/chulapa2/assets/img/skins/versa.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">versa</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="wandoo" data-label="wandoo" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css" />
+          <img src="/chulapa2/assets/img/skins/wandoo.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">wandoo</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="yeti" data-label="yeti" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css" />
+          <img src="/chulapa2/assets/img/skins/yeti.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">yeti</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="zephyr" data-label="zephyr" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/zephyr.css" />
+          <img src="/chulapa2/assets/img/skins/zephyr.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">zephyr</span>
+        </label>
+      </form>
     </div>
-    <div id="skin-preview-status" role="status"></div>
-  </form>
+  </div>
+  <div class="btn-group catalog-picker-bar" role="group" aria-label="Skin preview">
+      <button type="button" class="btn-solid theme-inverse" data-skin-step="-1" aria-label="Previous skin"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="btn-solid theme-inverse catalog-picker-name" id="skin-strip-toggle" data-bs-toggle="collapse" data-bs-target="#skin-strip" aria-expanded="false" aria-controls="skin-strip">
+        <i class="bi bi-palette" aria-hidden="true"></i><img width="960" height="540" alt="" hidden="" />
+        <span class="text-truncate"><span class="visually-hidden">Choose a skin: </span><span id="skin-picker-name">Site skin</span></span>
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn-solid theme-inverse" data-skin-step="1" aria-label="Next skin"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="btn-solid theme-inverse lg:d-none" aria-label="On this page" data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+  </div>
 </div>
 
 <div id="skin-preview-config" hidden="">
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span></code></pre></div></div>
 </div>
-<p><a data-skin-preview-link="" href="/chulapa2/variables">Inspect this skin's variables</a></p>
+<p>See this skin in the <a data-skin-preview-link="" href="/chulapa2/skins/demo">Bootstrap 6 showcase</a> or in the <a data-skin-preview-link="" href="/chulapa2/variables">skin variables explorer</a>.</p>
 
 <style>
-  #skin-palette {
-    inline-size: auto;
-    min-inline-size: 0;
-  }
   .catalog-picker {
-    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
+    position: fixed;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline: .75rem;
+    z-index: calc(var(--bs-z-sticky) - 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    pointer-events: none;
   }
-  .catalog-picker ~ :is(h2, h3),
-  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker > * {
+    pointer-events: auto;
+  }
+  .catalog-picker-bar {
+    inline-size: min(100%, 22rem);
+    margin-inline: auto;
+    border-radius: 99rem;
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-bar > * {
+    flex: 0 0 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0;
+  }
+  .catalog-picker-bar > :first-child {
+    border-start-start-radius: 99rem;
+    border-end-start-radius: 99rem;
+  }
+  .catalog-picker-bar > :last-child {
+    border-start-end-radius: 99rem;
+    border-end-end-radius: 99rem;
+  }
+  .catalog-picker-bar > .catalog-picker-name {
+    position: relative;
+    flex: 1 1 0;
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-inline: .5rem;
+  }
+  .catalog-picker-name img {
+    inline-size: 2.25rem;
+    aspect-ratio: 16 / 9;
+    border-radius: .25rem;
+  }
+  .catalog-picker-name[aria-expanded="true"] .bi-chevron-up {
+    rotate: 180deg;
+  }
+  /* The native list of the palettes opens from the whole name. */
+  .catalog-picker-name select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-name:has(select:focus-visible) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 2px;
+  }
+  .catalog-picker-status:empty {
+    display: none;
+  }
+  .catalog-picker-status,
+  .catalog-picker-strip {
+    inline-size: min(100%, 48rem);
+    margin-inline: auto;
+    /* The capsule's colors, as the text of some skins is too light here. */
+    color: var(--bs-inverse-bg);
+    background: color-mix(in oklch, var(--bs-bg-body) 90%, var(--bs-inverse-contrast));
+    /* Skins without borders still draw this one. */
+    border: 1px solid color-mix(in oklch, var(--bs-fg-body) 25%, var(--bs-bg-body));
+    border-radius: var(--bs-radius-5);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-row {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    padding: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .catalog-picker-item {
+    position: relative;
+    display: grid;
+    flex: 0 0 6.25rem;
+    gap: .25rem;
+    padding: .25rem;
+    font-size: var(--bs-font-size-xs);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--bs-radius-5);
+  }
+  .catalog-picker-item:has(:checked) {
+    border-color: currentColor;
+  }
+  .catalog-picker-item:is(:focus-visible, :has(:focus-visible)) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 1px;
+  }
+  .catalog-picker-item input {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-item :is(img, .bi) {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    font-size: 1.25rem;
+    background: var(--bs-bg-1);
+    border-radius: .25rem;
+  }
+
+  body:has(.catalog-picker) .chulapa-sidetoc-toggle {
+    display: none;
+  }
+  :root:has(.catalog-picker) {
+    scroll-padding-block-end: 4.75rem;
+  }
+  :root:has(.catalog-picker-strip.show) {
+    scroll-padding-block-end: 12.5rem;
+  }
+
+  @media (width < 360px) {
+    .catalog-picker-name > :is(.bi, img):not(.bi-chevron-up) {
+      display: none;
+    }
+  }
+
+  /* Room for the round button of the comments or of the assistant. */
+  @media (width < 1024px) {
+    body:has(#disfora-widget, [data-disfora-comments], .chulapa-chat-open:not([hidden])) .catalog-picker-bar {
+      inline-size: min(100% - 4rem, 22rem);
+      margin-inline-end: max(4rem, (100% - 22rem) / 2);
+    }
+  }
+  @media (width >= 1024px) {
+    .catalog-picker-bar {
+      inline-size: 17rem;
+    }
+    .catalog-picker-bar > :nth-last-child(2) {
+      border-start-end-radius: 99rem;
+      border-end-end-radius: 99rem;
+    }
+    body:has(.catalog-picker) .chulapa-footer {
+      padding-block-end: 5rem;
+    }
+    /* The assistant's button also sits at the center: they go side by side. */
+    body:has(.chulapa-chat-open:not([hidden])) .catalog-picker {
+      inset-inline: auto calc(50% - 3.75rem);
+      inline-size: 17rem;
+    }
+    body:has(.catalog-picker) .chulapa-chat-open {
+      inset-inline: calc(50% + 4.25rem) auto;
+      margin-inline: 0;
+    }
+  }
+  @media print {
+    .catalog-picker {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .catalog-picker {
+      display: none;
+    }
   }
 </style>
 
 <script type="module" src="https://dieghernan.github.io/chulapa2/assets/js/skin-preview.js"></script>
 
-<p>Choose <strong>Current site skin</strong> to restore the Docs appearance or <strong>Bootstrap defaults</strong>
+<p>Choose <strong>Site skin</strong> to restore the Docs appearance or <strong>Bootstrap</strong>
 to preview the components without a skin.</p>
-
-<style>
-  .components-section-anchor {
-    scroll-margin-block-start: 6rem;
-  }
-</style>
 
 <!-- chulapa-search-skip -->
 <div class="chulapa-series-indices bg-1 p-4 small mb-5">
@@ -552,7 +970,7 @@ both. The <a href="/chulapa2/docs/rich-content">rich content guide</a> explains 
 </code></pre></div>  </div>
 </details>
 
-<p><span class="components-section-anchor d-block" id="horizontal-rule"></span></p>
+<p><span class="d-block" id="horizontal-rule"></span></p>
 
 <h3 id="horizontal-rules" aria-label="Horizontal rules">Horizontal rules<a href="#horizontal-rules" class="chulapa-heading-anchor" title="Permalink to Horizontal rules"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Horizontal rules</span></a></h3>
 
@@ -888,7 +1306,7 @@ Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p"
   <p>This disclosure opens and closes without JavaScript.</p>
 </details>
 
-<p><span class="components-section-anchor d-block" id="card"></span></p>
+<p><span class="d-block" id="card"></span></p>
 
 <h3 id="cards" aria-label="Cards">Cards<a href="#cards" class="chulapa-heading-anchor" title="Permalink to Cards"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Cards</span></a></h3>
 
@@ -904,7 +1322,7 @@ Do not leave <span class="p">[</span><span class="nv">bags</span><span class="p"
 
 <h2 id="images-and-media" aria-label="Images and media">Images and media<a href="#images-and-media" class="chulapa-heading-anchor" title="Permalink to Images and media"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and media</span></a></h2>
 
-<p><span class="components-section-anchor d-block" id="images"></span></p>
+<p><span class="d-block" id="images"></span></p>
 
 <h3 id="images-and-figures" aria-label="Images and figures">Images and figures<a href="#images-and-figures" class="chulapa-heading-anchor" title="Permalink to Images and figures"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Images and figures</span></a></h3>
 
@@ -1078,7 +1496,7 @@ A cobbled street in Madrid.
 
 </details>
 
-<p><span class="components-section-anchor d-block" id="media"></span></p>
+<p><span class="d-block" id="media"></span></p>
 
 <h3 id="video-and-audio" aria-label="Video and audio">Video and audio<a href="#video-and-audio" class="chulapa-heading-anchor" title="Permalink to Video and audio"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Video and audio</span></a></h3>
 
@@ -1232,7 +1650,7 @@ MathJax.</p>
 </code></pre></div>  </div>
 </details>
 
-<p><span class="components-section-anchor d-block" id="map"></span></p>
+<p><span class="d-block" id="map"></span></p>
 
 <h3 id="interactive-maps" aria-label="Interactive maps">Interactive maps<a href="#interactive-maps" class="chulapa-heading-anchor" title="Permalink to Interactive maps"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Interactive maps</span></a></h3>
 

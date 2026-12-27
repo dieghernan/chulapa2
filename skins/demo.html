@@ -100,10 +100,9 @@
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
-        const signal = AbortSignal.timeout(3000);
-        window.skinPreviewStartup = { skin, signal };
+        window.skinPreviewStartup = { skin };
         root.setAttribute("data-skin-preview-pending", "");
-        signal.addEventListener("abort", () => root.removeAttribute("data-skin-preview-pending"), { once: true });
+        setTimeout(() => root.removeAttribute("data-skin-preview-pending"), 3000);
 
         const stylesheets = ["https://dieghernan.github.io/chulapa2/assets/css/preview-base.css"];
         if (skin !== "none") stylesheets.push("https://dieghernan.github.io/chulapa2/assets/css/skins/" + skin + ".css");
@@ -358,84 +357,345 @@ alternate color mode, which you can try from the navbar.</p>
 See <a href="/chulapa2/docs/theming#skin-settings">Theming and skins</a> for details.</p>
 
 <h2 id="skin-selector" aria-label="Select a skin">Select a skin<a href="#skin-selector" class="chulapa-heading-anchor" title="Permalink to Select a skin"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Select a skin</span></a></h2>
-<p>Compare the <a href="#bsd-navbars">Bootstrap examples</a> in the current site skin,
+<p>Pick a skin in the bar at the bottom of the screen. Compare the <a href="#bsd-navbars">Bootstrap examples</a> in the current site skin,
 with Bootstrap defaults or with a bundled skin. Browse <a href="/chulapa2/skins">all skins</a>
 to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0/">Bootstrap 6 documentation</a> for component details.</p>
 
-<div class="catalog-picker sticky-top my-7">
-  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="skin-preview" aria-label="Skin preview">
-    <div class="d-flex flex-nowrap align-items-center gap-1 sm:gap-2">
-      <label for="skin-palette" class="col-form-label-sm flex-shrink-0">Skin</label>
-      <select class="form-control form-control-sm flex-grow-1" id="skin-palette" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css" data-skin-details="">
-        <option value="current" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components in the current site skin">Current site skin</option>
-        <option value="none" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components with Bootstrap's default colors and styles">Bootstrap defaults</option>
-        <option value="academia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css" data-title="Academia" data-subtitle="It purifies, it fixes, and it dignifies" data-author="Academic Pages" data-author-url="https://academicpages.github.io/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/">academia</option>
-        <option value="brite" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/brite.css" data-title="Brite" data-subtitle="Neobrutalist form" data-author="Bootswatch" data-author-url="https://bootswatch.com/brite/" data-adapter="" data-adapter-url="">brite</option>
-        <option value="butterfly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css" data-title="Butterfly" data-subtitle="As it should be" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly</option>
-        <option value="butterfly-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css" data-title="Butterfly Dark" data-subtitle="Night, night" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly-dark</option>
-        <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css" data-title="Butterfly Dim" data-subtitle="A midnight butterfly" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">butterfly-dim</option>
-        <option value="cerulean" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css" data-title="Cerulean" data-subtitle="A calm blue sky" data-author="Bootswatch" data-author-url="https://bootswatch.com/cerulean/" data-adapter="" data-adapter-url="">cerulean</option>
-        <option value="charcoal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/charcoal.css" data-title="Charcoal" data-subtitle="Right angles, layered grays" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">charcoal</option>
-        <option value="chulapa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css" data-title="Chulapa" data-subtitle="Get lost in Madrid" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">chulapa</option>
-        <option value="cosmo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css" data-title="Cosmo" data-subtitle="An ode to Metro" data-author="Bootswatch" data-author-url="https://bootswatch.com/cosmo/" data-adapter="" data-adapter-url="">cosmo</option>
-        <option value="cyborg" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css" data-title="Cyborg" data-subtitle="Jet black and electric blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/cyborg/" data-adapter="" data-adapter-url="">cyborg</option>
-        <option value="darkly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css" data-title="Darkly" data-subtitle="Flatly in night mode" data-author="Bootswatch" data-author-url="https://bootswatch.com/darkly/" data-adapter="" data-adapter-url="">darkly</option>
-        <option value="deeply" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css" data-title="Deeply" data-subtitle="A dark background theme with bold contrasting colors" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/deeply/" data-adapter="" data-adapter-url="">deeply</option>
-        <option value="electro" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css" data-title="Electro" data-subtitle="The intense, saturated blue theme with rounded buttons" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/electro/" data-adapter="" data-adapter-url="">electro</option>
-        <option value="expressive" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/expressive.css" data-title="Expressive" data-subtitle="Soft corners, strong opinions" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">expressive</option>
-        <option value="flatly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css" data-title="Flatly" data-subtitle="Flat and modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/flatly/" data-adapter="" data-adapter-url="">flatly</option>
-        <option value="focal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css" data-title="Focal" data-subtitle="Stay focus" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">focal</option>
-        <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css" data-title="GitDev" data-subtitle="Happy coding" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">gitdev</option>
-        <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css" data-title="GitDev Dark" data-subtitle="I develop better in the shadows" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">gitdev-dark</option>
-        <option value="glass" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/glass.css" data-title="Glass" data-subtitle="Clear on top, content below" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">glass</option>
-        <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css" data-title="Graymor" data-subtitle="Square corners with shades of gray and sea green" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/graymor/" data-adapter="" data-adapter-url="">graymor</option>
-        <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css" data-title="Hollar" data-subtitle="A nature toned theme with big font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/hollar/" data-adapter="" data-adapter-url="">hollar</option>
-        <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css" data-title="Journal" data-subtitle="Crisp like a new sheet of paper" data-author="Bootswatch" data-author-url="https://bootswatch.com/journal/" data-adapter="" data-adapter-url="">journal</option>
-        <option value="laurel" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/laurel.css" data-title="Laurel" data-subtitle="Credit where credit is due" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">laurel</option>
-        <option value="listen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css" data-title="Listen" data-subtitle="A dark theme on spot" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">listen</option>
-        <option value="litera" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css" data-title="Litera" data-subtitle="The medium is the message" data-author="Bootswatch" data-author-url="https://bootswatch.com/litera/" data-adapter="" data-adapter-url="">litera</option>
-        <option value="lumen" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lumen.css" data-title="Lumen" data-subtitle="Light and shadow" data-author="Bootswatch" data-author-url="https://bootswatch.com/lumen/" data-adapter="" data-adapter-url="">lumen</option>
-        <option value="lux" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css" data-title="LUX" data-subtitle="A touch of class" data-author="Bootswatch" data-author-url="https://bootswatch.com/lux/" data-adapter="" data-adapter-url="">lux</option>
-        <option value="lymcha" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css" data-title="Lymcha" data-subtitle="Like a sunny summer day in Northern Italy" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/lymcha/" data-adapter="" data-adapter-url="">lymcha</option>
-        <option value="materia" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css" data-title="Materia" data-subtitle="Material is the metaphor" data-author="Bootswatch" data-author-url="https://bootswatch.com/materia/" data-adapter="" data-adapter-url="">materia</option>
-        <option value="media" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/media.css" data-title="Media" data-subtitle="Read, write, learn, share" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">media</option>
-        <option value="mickie" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css" data-title="Mickie" data-subtitle="Like a precocious child that doesn&#39;t go away" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/mickie/" data-adapter="" data-adapter-url="">mickie</option>
-        <option value="minco" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css" data-title="Minco" data-subtitle="Unique and stylish with a readable font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/minco/" data-adapter="" data-adapter-url="">minco</option>
-        <option value="minty" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css" data-title="Minty" data-subtitle="A fresh feel" data-author="Bootswatch" data-author-url="https://bootswatch.com/minty/" data-adapter="" data-adapter-url="">minty</option>
-        <option value="monotone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css" data-title="Monotone" data-subtitle="You become resigned to the monotony of one color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/monotone/" data-adapter="" data-adapter-url="">monotone</option>
-        <option value="morph" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/morph.css" data-title="Morph" data-subtitle="A neumorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/morph/" data-adapter="" data-adapter-url="">morph</option>
-        <option value="navi" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css" data-title="Navi" data-subtitle="Finally we found each other" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">navi</option>
-        <option value="pear" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css" data-title="Pear" data-subtitle="A juicy and fresh skin on nice greens" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">pear</option>
-        <option value="preptor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css" data-title="Preptor" data-subtitle="A bright, hot pink theme in good taste." data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/preptor/" data-adapter="" data-adapter-url="">preptor</option>
-        <option value="pulse" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css" data-title="Pulse" data-subtitle="A trace of purple" data-author="Bootswatch" data-author-url="https://bootswatch.com/pulse/" data-adapter="" data-adapter-url="">pulse</option>
-        <option value="quartz" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css" data-title="Quartz" data-subtitle="A glassmorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/quartz/" data-adapter="" data-adapter-url="">quartz</option>
-        <option value="sandstone" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sandstone.css" data-title="Sandstone" data-subtitle="A touch of warmth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sandstone/" data-adapter="" data-adapter-url="">sandstone</option>
-        <option value="simplex" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/simplex.css" data-title="Simplex" data-subtitle="Mini and minimalist" data-author="Bootswatch" data-author-url="https://bootswatch.com/simplex/" data-adapter="" data-adapter-url="">simplex</option>
-        <option value="skeeblu" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css" data-title="Skeeblu" data-subtitle="A big, blue sky and no clouds in sight" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/skeeblu/" data-adapter="" data-adapter-url="">skeeblu</option>
-        <option value="sketchy" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css" data-title="Sketchy" data-subtitle="A hand-drawn look for mockups and mirth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sketchy/" data-adapter="" data-adapter-url="">sketchy</option>
-        <option value="slate" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css" data-title="Slate" data-subtitle="Shades of gunmetal gray" data-author="Bootswatch" data-author-url="https://bootswatch.com/slate/" data-adapter="" data-adapter-url="">slate</option>
-        <option value="solar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css" data-title="Solar" data-subtitle="A spin on Solarized" data-author="Bootswatch" data-author-url="https://bootswatch.com/solar/" data-adapter="" data-adapter-url="">solar</option>
-        <option value="spacelab" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/spacelab.css" data-title="Spacelab" data-subtitle="Silvery and sleek" data-author="Bootswatch" data-author-url="https://bootswatch.com/spacelab/" data-adapter="" data-adapter-url="">spacelab</option>
-        <option value="sunset" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css" data-title="Sunset" data-subtitle="Hungover on the beach at sunrise" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/sunset/" data-adapter="" data-adapter-url="">sunset</option>
-        <option value="superhero" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/superhero.css" data-title="Superhero" data-subtitle="The brave and the blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/superhero/" data-adapter="" data-adapter-url="">superhero</option>
-        <option value="towards" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css" data-title="Towards" data-subtitle="Data Science is great" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">towards</option>
-        <option value="twitter" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css" data-title="Twitter" data-subtitle="Fly high with a light skin" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter</option>
-        <option value="twitter-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css" data-title="Twitter Dim" data-subtitle="A skin for night owls" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter-dim</option>
-        <option value="twitter-lights-out" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css" data-title="Twitter Lights Out" data-subtitle="Lights off, dream on" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="">twitter-lights-out</option>
-        <option value="united" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css" data-title="United" data-subtitle="Ubuntu orange and unique font" data-author="Bootswatch" data-author-url="https://bootswatch.com/united/" data-adapter="" data-adapter-url="">united</option>
-        <option value="universal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css" data-title="Universal" data-subtitle="Clean &amp; stylish" data-author="Bootstrapious" data-author-url="https://ondrejsvestka.cz/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/">universal</option>
-        <option value="vapor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css" data-title="Vapor" data-subtitle="A cyberpunk aesthetic" data-author="Bootswatch" data-author-url="https://bootswatch.com/vapor/" data-adapter="" data-adapter-url="">vapor</option>
-        <option value="versa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/versa.css" data-title="Versa" data-subtitle="Versatile modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/versa/" data-adapter="" data-adapter-url="">versa</option>
-        <option value="wandoo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css" data-title="Wandoo" data-subtitle="A pleasant theme with red primary color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/wandoo/" data-adapter="" data-adapter-url="">wandoo</option>
-        <option value="yeti" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css" data-title="Yeti" data-subtitle="A friendly foundation" data-author="Bootswatch" data-author-url="https://bootswatch.com/yeti/" data-adapter="" data-adapter-url="">yeti</option>
-        <option value="zephyr" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/zephyr.css" data-title="Zephyr" data-subtitle="Breezy and beautiful" data-author="Bootswatch" data-author-url="https://bootswatch.com/zephyr/" data-adapter="" data-adapter-url="">zephyr</option>
-      </select>
-      <a id="alternative-skin-preview" data-skin-preview-link="" class="d-inline-flex flex-shrink-0 align-items-center gap-1 fs-xs text-nowrap" href="/chulapa2/sink?skin=current">
-        Components <i class="bi bi-arrow-right d-none sm:d-inline-block" aria-hidden="true"></i>
+<div class="catalog-picker">
+  <div class="catalog-picker-status fs-sm p-3" id="skin-preview-status" role="status"></div>
+  <div class="collapse catalog-picker-strip" id="skin-strip">
+    <div class="catalog-picker-row">
+      <a class="catalog-picker-item" href="/chulapa2/skins">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        <span class="text-truncate">All skins</span>
       </a>
+      <form class="d-contents" id="skin-preview" role="radiogroup" aria-label="Skin" data-preview-base="https://dieghernan.github.io/chulapa2/assets/css/preview-base.css" data-skin-details="">
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="current" data-label="Site skin" autocomplete="off" checked="" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components in the current site skin" />
+          <i class="bi bi-house" aria-hidden="true"></i>
+          <span class="text-truncate">Site skin</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="none" data-label="Bootstrap" autocomplete="off" data-title="Bootstrap 6 showcase" data-subtitle="Preview Bootstrap components with Bootstrap's default colors and styles" />
+          <i class="bi bi-bootstrap" aria-hidden="true"></i>
+          <span class="text-truncate">Bootstrap</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="academia" data-label="academia" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/academia.css" data-title="Academia" data-subtitle="It purifies, it fixes, and it dignifies" data-author="Academic Pages" data-author-url="https://academicpages.github.io/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/" />
+          <img src="/chulapa2/assets/img/skins/academia.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">academia</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="brite" data-label="brite" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/brite.css" data-title="Brite" data-subtitle="Neobrutalist form" data-author="Bootswatch" data-author-url="https://bootswatch.com/brite/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/brite.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">brite</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly" data-label="butterfly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly.css" data-title="Butterfly" data-subtitle="As it should be" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/butterfly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly-dark" data-label="butterfly-dark" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css" data-title="Butterfly Dark" data-subtitle="Night, night" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/butterfly-dark.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly-dark</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="butterfly-dim" data-label="butterfly-dim" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css" data-title="Butterfly Dim" data-subtitle="A midnight butterfly" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/butterfly-dim.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">butterfly-dim</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cerulean" data-label="cerulean" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css" data-title="Cerulean" data-subtitle="A calm blue sky" data-author="Bootswatch" data-author-url="https://bootswatch.com/cerulean/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/cerulean.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cerulean</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="charcoal" data-label="charcoal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/charcoal.css" data-title="Charcoal" data-subtitle="Right angles, layered grays" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/charcoal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">charcoal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="chulapa" data-label="chulapa" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css" data-title="Chulapa" data-subtitle="Get lost in Madrid" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/chulapa.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">chulapa</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cosmo" data-label="cosmo" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css" data-title="Cosmo" data-subtitle="An ode to Metro" data-author="Bootswatch" data-author-url="https://bootswatch.com/cosmo/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/cosmo.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cosmo</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="cyborg" data-label="cyborg" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css" data-title="Cyborg" data-subtitle="Jet black and electric blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/cyborg/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/cyborg.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">cyborg</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="darkly" data-label="darkly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css" data-title="Darkly" data-subtitle="Flatly in night mode" data-author="Bootswatch" data-author-url="https://bootswatch.com/darkly/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/darkly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">darkly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="deeply" data-label="deeply" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css" data-title="Deeply" data-subtitle="A dark background theme with bold contrasting colors" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/deeply/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/deeply.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">deeply</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="electro" data-label="electro" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css" data-title="Electro" data-subtitle="The intense, saturated blue theme with rounded buttons" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/electro/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/electro.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">electro</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="expressive" data-label="expressive" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/expressive.css" data-title="Expressive" data-subtitle="Soft corners, strong opinions" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/expressive.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">expressive</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="flatly" data-label="flatly" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css" data-title="Flatly" data-subtitle="Flat and modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/flatly/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/flatly.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">flatly</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="focal" data-label="focal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css" data-title="Focal" data-subtitle="Stay focus" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/focal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">focal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="gitdev" data-label="gitdev" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css" data-title="GitDev" data-subtitle="Happy coding" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/gitdev.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">gitdev</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="gitdev-dark" data-label="gitdev-dark" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css" data-title="GitDev Dark" data-subtitle="I develop better in the shadows" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/gitdev-dark.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">gitdev-dark</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="glass" data-label="glass" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/glass.css" data-title="Glass" data-subtitle="Clear on top, content below" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/glass.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">glass</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="graymor" data-label="graymor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css" data-title="Graymor" data-subtitle="Square corners with shades of gray and sea green" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/graymor/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/graymor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">graymor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="hollar" data-label="hollar" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css" data-title="Hollar" data-subtitle="A nature toned theme with big font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/hollar/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/hollar.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">hollar</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="journal" data-label="journal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css" data-title="Journal" data-subtitle="Crisp like a new sheet of paper" data-author="Bootswatch" data-author-url="https://bootswatch.com/journal/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/journal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">journal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="laurel" data-label="laurel" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/laurel.css" data-title="Laurel" data-subtitle="Credit where credit is due" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/laurel.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">laurel</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="listen" data-label="listen" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/listen.css" data-title="Listen" data-subtitle="A dark theme on spot" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/listen.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">listen</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="litera" data-label="litera" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/litera.css" data-title="Litera" data-subtitle="The medium is the message" data-author="Bootswatch" data-author-url="https://bootswatch.com/litera/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/litera.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">litera</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lumen" data-label="lumen" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lumen.css" data-title="Lumen" data-subtitle="Light and shadow" data-author="Bootswatch" data-author-url="https://bootswatch.com/lumen/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/lumen.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lumen</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lux" data-label="lux" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lux.css" data-title="LUX" data-subtitle="A touch of class" data-author="Bootswatch" data-author-url="https://bootswatch.com/lux/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/lux.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lux</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="lymcha" data-label="lymcha" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/lymcha.css" data-title="Lymcha" data-subtitle="Like a sunny summer day in Northern Italy" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/lymcha/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/lymcha.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">lymcha</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="materia" data-label="materia" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/materia.css" data-title="Materia" data-subtitle="Material is the metaphor" data-author="Bootswatch" data-author-url="https://bootswatch.com/materia/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/materia.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">materia</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="media" data-label="media" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/media.css" data-title="Media" data-subtitle="Read, write, learn, share" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/media.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">media</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="mickie" data-label="mickie" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/mickie.css" data-title="Mickie" data-subtitle="Like a precocious child that doesn&#39;t go away" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/mickie/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/mickie.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">mickie</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="minco" data-label="minco" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minco.css" data-title="Minco" data-subtitle="Unique and stylish with a readable font" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/minco/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/minco.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">minco</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="minty" data-label="minty" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/minty.css" data-title="Minty" data-subtitle="A fresh feel" data-author="Bootswatch" data-author-url="https://bootswatch.com/minty/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/minty.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">minty</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="monotone" data-label="monotone" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/monotone.css" data-title="Monotone" data-subtitle="You become resigned to the monotony of one color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/monotone/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/monotone.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">monotone</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="morph" data-label="morph" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/morph.css" data-title="Morph" data-subtitle="A neumorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/morph/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/morph.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">morph</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="navi" data-label="navi" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/navi.css" data-title="Navi" data-subtitle="Finally we found each other" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/navi.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">navi</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="pear" data-label="pear" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pear.css" data-title="Pear" data-subtitle="A juicy and fresh skin on nice greens" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/pear.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">pear</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="preptor" data-label="preptor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/preptor.css" data-title="Preptor" data-subtitle="A bright, hot pink theme in good taste." data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/preptor/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/preptor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">preptor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="pulse" data-label="pulse" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/pulse.css" data-title="Pulse" data-subtitle="A trace of purple" data-author="Bootswatch" data-author-url="https://bootswatch.com/pulse/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/pulse.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">pulse</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="quartz" data-label="quartz" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/quartz.css" data-title="Quartz" data-subtitle="A glassmorphic layer" data-author="Bootswatch" data-author-url="https://bootswatch.com/quartz/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/quartz.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">quartz</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sandstone" data-label="sandstone" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sandstone.css" data-title="Sandstone" data-subtitle="A touch of warmth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sandstone/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/sandstone.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sandstone</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="simplex" data-label="simplex" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/simplex.css" data-title="Simplex" data-subtitle="Mini and minimalist" data-author="Bootswatch" data-author-url="https://bootswatch.com/simplex/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/simplex.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">simplex</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="skeeblu" data-label="skeeblu" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/skeeblu.css" data-title="Skeeblu" data-subtitle="A big, blue sky and no clouds in sight" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/skeeblu/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/skeeblu.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">skeeblu</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sketchy" data-label="sketchy" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sketchy.css" data-title="Sketchy" data-subtitle="A hand-drawn look for mockups and mirth" data-author="Bootswatch" data-author-url="https://bootswatch.com/sketchy/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/sketchy.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sketchy</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="slate" data-label="slate" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/slate.css" data-title="Slate" data-subtitle="Shades of gunmetal gray" data-author="Bootswatch" data-author-url="https://bootswatch.com/slate/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/slate.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">slate</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="solar" data-label="solar" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/solar.css" data-title="Solar" data-subtitle="A spin on Solarized" data-author="Bootswatch" data-author-url="https://bootswatch.com/solar/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/solar.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">solar</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="spacelab" data-label="spacelab" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/spacelab.css" data-title="Spacelab" data-subtitle="Silvery and sleek" data-author="Bootswatch" data-author-url="https://bootswatch.com/spacelab/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/spacelab.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">spacelab</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="sunset" data-label="sunset" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/sunset.css" data-title="Sunset" data-subtitle="Hungover on the beach at sunrise" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/sunset/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/sunset.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">sunset</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="superhero" data-label="superhero" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/superhero.css" data-title="Superhero" data-subtitle="The brave and the blue" data-author="Bootswatch" data-author-url="https://bootswatch.com/superhero/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/superhero.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">superhero</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="towards" data-label="towards" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/towards.css" data-title="Towards" data-subtitle="Data Science is great" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/towards.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">towards</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter" data-label="twitter" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter.css" data-title="Twitter" data-subtitle="Fly high with a light skin" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/twitter.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter-dim" data-label="twitter-dim" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-dim.css" data-title="Twitter Dim" data-subtitle="A skin for night owls" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/twitter-dim.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter-dim</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="twitter-lights-out" data-label="twitter-lights-out" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/twitter-lights-out.css" data-title="Twitter Lights Out" data-subtitle="Lights off, dream on" data-author="dieghernan" data-author-url="https://dieghernan.github.io/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/twitter-lights-out.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">twitter-lights-out</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="united" data-label="united" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/united.css" data-title="United" data-subtitle="Ubuntu orange and unique font" data-author="Bootswatch" data-author-url="https://bootswatch.com/united/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/united.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">united</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="universal" data-label="universal" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/universal.css" data-title="Universal" data-subtitle="Clean &amp; stylish" data-author="Bootstrapious" data-author-url="https://ondrejsvestka.cz/" data-adapter="dieghernan" data-adapter-url="https://github.com/dieghernan/" />
+          <img src="/chulapa2/assets/img/skins/universal.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">universal</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="vapor" data-label="vapor" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/vapor.css" data-title="Vapor" data-subtitle="A cyberpunk aesthetic" data-author="Bootswatch" data-author-url="https://bootswatch.com/vapor/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/vapor.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">vapor</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="versa" data-label="versa" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/versa.css" data-title="Versa" data-subtitle="Versatile modern" data-author="Bootswatch" data-author-url="https://bootswatch.com/versa/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/versa.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">versa</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="wandoo" data-label="wandoo" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/wandoo.css" data-title="Wandoo" data-subtitle="A pleasant theme with red primary color" data-author="Tophat Themes" data-author-url="https://themesguide.github.io/top-hat/dist/wandoo/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/wandoo.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">wandoo</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="yeti" data-label="yeti" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/yeti.css" data-title="Yeti" data-subtitle="A friendly foundation" data-author="Bootswatch" data-author-url="https://bootswatch.com/yeti/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/yeti.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">yeti</span>
+        </label>
+        <label class="catalog-picker-item">
+          <input type="radio" name="skin" value="zephyr" data-label="zephyr" autocomplete="off" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/zephyr.css" data-title="Zephyr" data-subtitle="Breezy and beautiful" data-author="Bootswatch" data-author-url="https://bootswatch.com/zephyr/" data-adapter="" data-adapter-url="" />
+          <img src="/chulapa2/assets/img/skins/zephyr.webp" width="960" height="540" loading="lazy" alt="" />
+          <span class="text-truncate">zephyr</span>
+        </label>
+      </form>
     </div>
-    <div id="skin-preview-status" role="status"></div>
-  </form>
+  </div>
+  <div class="btn-group catalog-picker-bar" role="group" aria-label="Skin preview">
+      <button type="button" class="btn-solid theme-inverse" data-skin-step="-1" aria-label="Previous skin"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <button type="button" class="btn-solid theme-inverse catalog-picker-name" id="skin-strip-toggle" data-bs-toggle="collapse" data-bs-target="#skin-strip" aria-expanded="false" aria-controls="skin-strip">
+        <i class="bi bi-palette" aria-hidden="true"></i><img width="960" height="540" alt="" hidden="" />
+        <span class="text-truncate"><span class="visually-hidden">Choose a skin: </span><span id="skin-picker-name">Site skin</span></span>
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="btn-solid theme-inverse" data-skin-step="1" aria-label="Next skin"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="btn-solid theme-inverse lg:d-none" aria-label="On this page" data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+  </div>
 </div>
 
 <div id="skin-preview-config" hidden="">
@@ -443,19 +703,183 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
   <span class="na">skin</span><span class="pi">:</span> <span class="s" id="skin-palette-name"></span>
   <span class="na">use-dual-mode</span><span class="pi">:</span> <span class="kc">true</span></code></pre></div></div>
 </div>
-<p><a data-skin-preview-link="" href="/chulapa2/variables">Inspect this skin's variables</a></p>
+<p>See this skin on <a data-skin-preview-link="" href="/chulapa2/sink">Components</a> or in the <a data-skin-preview-link="" href="/chulapa2/variables">skin variables explorer</a>.</p>
 
 <style>
-  #skin-palette {
-    inline-size: auto;
-    min-inline-size: 0;
-  }
   .catalog-picker {
-    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
+    position: fixed;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline: .75rem;
+    z-index: calc(var(--bs-z-sticky) - 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    pointer-events: none;
   }
-  .catalog-picker ~ :is(h2, h3),
-  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker > * {
+    pointer-events: auto;
+  }
+  .catalog-picker-bar {
+    inline-size: min(100%, 22rem);
+    margin-inline: auto;
+    border-radius: 99rem;
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-bar > * {
+    flex: 0 0 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0;
+  }
+  .catalog-picker-bar > :first-child {
+    border-start-start-radius: 99rem;
+    border-end-start-radius: 99rem;
+  }
+  .catalog-picker-bar > :last-child {
+    border-start-end-radius: 99rem;
+    border-end-end-radius: 99rem;
+  }
+  .catalog-picker-bar > .catalog-picker-name {
+    position: relative;
+    flex: 1 1 0;
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-inline: .5rem;
+  }
+  .catalog-picker-name img {
+    inline-size: 2.25rem;
+    aspect-ratio: 16 / 9;
+    border-radius: .25rem;
+  }
+  .catalog-picker-name[aria-expanded="true"] .bi-chevron-up {
+    rotate: 180deg;
+  }
+  /* The native list of the palettes opens from the whole name. */
+  .catalog-picker-name select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-name:has(select:focus-visible) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 2px;
+  }
+  .catalog-picker-status:empty {
+    display: none;
+  }
+  .catalog-picker-status,
+  .catalog-picker-strip {
+    inline-size: min(100%, 48rem);
+    margin-inline: auto;
+    /* The capsule's colors, as the text of some skins is too light here. */
+    color: var(--bs-inverse-bg);
+    background: color-mix(in oklch, var(--bs-bg-body) 90%, var(--bs-inverse-contrast));
+    /* Skins without borders still draw this one. */
+    border: 1px solid color-mix(in oklch, var(--bs-fg-body) 25%, var(--bs-bg-body));
+    border-radius: var(--bs-radius-5);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-row {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    padding: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .catalog-picker-item {
+    position: relative;
+    display: grid;
+    flex: 0 0 6.25rem;
+    gap: .25rem;
+    padding: .25rem;
+    font-size: var(--bs-font-size-xs);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--bs-radius-5);
+  }
+  .catalog-picker-item:has(:checked) {
+    border-color: currentColor;
+  }
+  .catalog-picker-item:is(:focus-visible, :has(:focus-visible)) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 1px;
+  }
+  .catalog-picker-item input {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-item :is(img, .bi) {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    font-size: 1.25rem;
+    background: var(--bs-bg-1);
+    border-radius: .25rem;
+  }
+
+  body:has(.catalog-picker) .chulapa-sidetoc-toggle {
+    display: none;
+  }
+  :root:has(.catalog-picker) {
+    scroll-padding-block-end: 4.75rem;
+  }
+  :root:has(.catalog-picker-strip.show) {
+    scroll-padding-block-end: 12.5rem;
+  }
+
+  @media (width < 360px) {
+    .catalog-picker-name > :is(.bi, img):not(.bi-chevron-up) {
+      display: none;
+    }
+  }
+
+  /* Room for the round button of the comments or of the assistant. */
+  @media (width < 1024px) {
+    body:has(#disfora-widget, [data-disfora-comments], .chulapa-chat-open:not([hidden])) .catalog-picker-bar {
+      inline-size: min(100% - 4rem, 22rem);
+      margin-inline-end: max(4rem, (100% - 22rem) / 2);
+    }
+  }
+  @media (width >= 1024px) {
+    .catalog-picker-bar {
+      inline-size: 17rem;
+    }
+    .catalog-picker-bar > :nth-last-child(2) {
+      border-start-end-radius: 99rem;
+      border-end-end-radius: 99rem;
+    }
+    body:has(.catalog-picker) .chulapa-footer {
+      padding-block-end: 5rem;
+    }
+    /* The assistant's button also sits at the center: they go side by side. */
+    body:has(.chulapa-chat-open:not([hidden])) .catalog-picker {
+      inset-inline: auto calc(50% - 3.75rem);
+      inline-size: 17rem;
+    }
+    body:has(.catalog-picker) .chulapa-chat-open {
+      inset-inline: calc(50% + 4.25rem) auto;
+      margin-inline: 0;
+    }
+  }
+  @media print {
+    .catalog-picker {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .catalog-picker {
+      display: none;
+    }
   }
 </style>
 

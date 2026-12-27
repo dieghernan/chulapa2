@@ -296,19 +296,20 @@
         <div class="row justify-content-center">
           <article class="lg:col-8 lg:offset-2 py-5">
             <div class="e-content">
-              <p>Pick a palette to preview it on the code below. The selector changes only
+              <p>Pick a palette to preview it on the code below, with the bar at the
+bottom of the screen. The selector changes only
 this page. To use a palette on your site, copy the setting it shows into
 <code class="language-plaintext highlighter-rouge">_config.yml</code>, as <a href="theming#syntax-highlighting-palettes">Theming and skins</a>
 explains.</p>
 
-<div class="catalog-picker sticky-top my-7">
-  <form class="theme-accent theme-subtle theme-border border rounded-5 p-3" id="highlight-preview" aria-label="Highlighting palette preview">
-    <div class="row align-items-center">
-      <div class="col-auto">
-        <label for="highlight-palette" class="col-form-label-sm">Palette</label>
-      </div>
-      <div class="col-auto flex-fill">
-        <select class="form-control form-control-sm" id="highlight-palette">
+<form class="catalog-picker" id="highlight-preview" aria-label="Highlighting palette preview">
+  <div class="btn-group catalog-picker-bar">
+      <button type="button" class="btn-solid theme-inverse" data-palette-step="-1" aria-label="Previous palette"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      <div class="btn-solid theme-inverse catalog-picker-name">
+        <i class="bi bi-code-slash" aria-hidden="true"></i>
+        <span class="text-truncate" id="highlight-picker-name" aria-hidden="true">theme</span>
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+        <select id="highlight-palette" aria-label="Palette" autocomplete="off">
           <option value="abap">abap</option>
           <option value="algol">algol</option>
           <option value="algol_nu">algol_nu</option>
@@ -384,9 +385,13 @@ explains.</p>
           <option value="zenburn">zenburn</option>
         </select>
       </div>
-    </div>
-  </form>
-</div>
+      <button type="button" class="btn-solid theme-inverse" data-palette-step="1" aria-label="Next palette"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="btn-solid theme-inverse lg:d-none" aria-label="On this page" data-bs-toggle="drawer" data-bs-target="#chulapa-sidetoc" aria-controls="chulapa-sidetoc">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+  </div>
+</form>
 <output form="highlight-preview" for="highlight-palette" class="d-block">
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">chulapa-skin</span><span class="pi">:</span>
   <span class="na">highlight</span><span class="pi">:</span> <span class="s" id="highlight-palette-name">theme</span></code></pre></div></div>
@@ -396,16 +401,180 @@ explains.</p>
 to see both. The other palettes keep their own colors in both modes.</p>
 
 <style>
-  #skin-palette {
-    inline-size: auto;
-    min-inline-size: 0;
-  }
   .catalog-picker {
-    inset-block-start: calc(var(--chulapa-navbar-height, 4rem) + .5rem);
+    position: fixed;
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline: .75rem;
+    z-index: calc(var(--bs-z-sticky) - 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+    pointer-events: none;
   }
-  .catalog-picker ~ :is(h2, h3),
-  .catalog-picker ~ :is(#bootstrap-demo, #skin-variables) :is(h2, h3)[id] {
-    scroll-margin-block-start: 6rem;
+  .catalog-picker > * {
+    pointer-events: auto;
+  }
+  .catalog-picker-bar {
+    inline-size: min(100%, 22rem);
+    margin-inline: auto;
+    border-radius: 99rem;
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-bar > * {
+    flex: 0 0 2.75rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0;
+  }
+  .catalog-picker-bar > :first-child {
+    border-start-start-radius: 99rem;
+    border-end-start-radius: 99rem;
+  }
+  .catalog-picker-bar > :last-child {
+    border-start-end-radius: 99rem;
+    border-end-end-radius: 99rem;
+  }
+  .catalog-picker-bar > .catalog-picker-name {
+    position: relative;
+    flex: 1 1 0;
+    justify-content: space-between;
+    min-inline-size: 0;
+    padding-inline: .5rem;
+  }
+  .catalog-picker-name img {
+    inline-size: 2.25rem;
+    aspect-ratio: 16 / 9;
+    border-radius: .25rem;
+  }
+  .catalog-picker-name[aria-expanded="true"] .bi-chevron-up {
+    rotate: 180deg;
+  }
+  /* The native list of the palettes opens from the whole name. */
+  .catalog-picker-name select {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-name:has(select:focus-visible) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 2px;
+  }
+  .catalog-picker-status:empty {
+    display: none;
+  }
+  .catalog-picker-status,
+  .catalog-picker-strip {
+    inline-size: min(100%, 48rem);
+    margin-inline: auto;
+    /* The capsule's colors, as the text of some skins is too light here. */
+    color: var(--bs-inverse-bg);
+    background: color-mix(in oklch, var(--bs-bg-body) 90%, var(--bs-inverse-contrast));
+    /* Skins without borders still draw this one. */
+    border: 1px solid color-mix(in oklch, var(--bs-fg-body) 25%, var(--bs-bg-body));
+    border-radius: var(--bs-radius-5);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .catalog-picker-row {
+    position: relative;
+    display: flex;
+    gap: .25rem;
+    padding: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .catalog-picker-item {
+    position: relative;
+    display: grid;
+    flex: 0 0 6.25rem;
+    gap: .25rem;
+    padding: .25rem;
+    font-size: var(--bs-font-size-xs);
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: var(--bs-radius-5);
+  }
+  .catalog-picker-item:has(:checked) {
+    border-color: currentColor;
+  }
+  .catalog-picker-item:is(:focus-visible, :has(:focus-visible)) {
+    outline: 2px solid var(--bs-fg-body);
+    outline-offset: 1px;
+  }
+  .catalog-picker-item input {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .catalog-picker-item :is(img, .bi) {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    font-size: 1.25rem;
+    background: var(--bs-bg-1);
+    border-radius: .25rem;
+  }
+
+  body:has(.catalog-picker) .chulapa-sidetoc-toggle {
+    display: none;
+  }
+  :root:has(.catalog-picker) {
+    scroll-padding-block-end: 4.75rem;
+  }
+  :root:has(.catalog-picker-strip.show) {
+    scroll-padding-block-end: 12.5rem;
+  }
+
+  @media (width < 360px) {
+    .catalog-picker-name > :is(.bi, img):not(.bi-chevron-up) {
+      display: none;
+    }
+  }
+
+  /* Room for the round button of the comments or of the assistant. */
+  @media (width < 1024px) {
+    body:has(#disfora-widget, [data-disfora-comments], .chulapa-chat-open:not([hidden])) .catalog-picker-bar {
+      inline-size: min(100% - 4rem, 22rem);
+      margin-inline-end: max(4rem, (100% - 22rem) / 2);
+    }
+  }
+  @media (width >= 1024px) {
+    .catalog-picker-bar {
+      inline-size: 17rem;
+    }
+    .catalog-picker-bar > :nth-last-child(2) {
+      border-start-end-radius: 99rem;
+      border-end-end-radius: 99rem;
+    }
+    body:has(.catalog-picker) .chulapa-footer {
+      padding-block-end: 5rem;
+    }
+    /* The assistant's button also sits at the center: they go side by side. */
+    body:has(.chulapa-chat-open:not([hidden])) .catalog-picker {
+      inset-inline: auto calc(50% - 3.75rem);
+      inline-size: 17rem;
+    }
+    body:has(.catalog-picker) .chulapa-chat-open {
+      inset-inline: calc(50% + 4.25rem) auto;
+      margin-inline: 0;
+    }
+  }
+  @media print {
+    .catalog-picker {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .catalog-picker {
+      display: none;
+    }
   }
 </style>
 
@@ -416,10 +585,11 @@ to see both. The other palettes keep their own colors in both modes.</p>
     const select = document.getElementById("highlight-palette");
     const stylesheet = document.getElementById("highlight-palette-css");
     const name = document.getElementById("highlight-palette-name");
+    const pickerName = document.getElementById("highlight-picker-name");
     const base = "/chulapa2/assets/css/highlight/";
     select.addEventListener("change", () => {
       const palette = select.value;
-      name.textContent = palette;
+      name.textContent = pickerName.textContent = palette;
       if (palette === "theme") {
         stylesheet.disabled = true;
         return;
@@ -427,6 +597,13 @@ to see both. The other palettes keep their own colors in both modes.</p>
       stylesheet.href = `${base}${palette}.css`;
       stylesheet.disabled = false;
     });
+    for (const button of document.querySelectorAll("[data-palette-step]")) {
+      button.addEventListener("click", () => {
+        const count = select.options.length;
+        select.selectedIndex = (select.selectedIndex + Number(button.dataset.paletteStep) + count) % count;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
   })();
 </script>
 
