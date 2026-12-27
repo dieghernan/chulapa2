@@ -385,10 +385,71 @@ replaces the whole browser title.</p>
   </tbody>
 </table></div>
 
-<p>With <a href="configuration#plugins">jekyll-sitemap</a>, the site has a
-<code class="language-plaintext highlighter-rouge">sitemap.xml</code>. The theme also writes <code class="language-plaintext highlighter-rouge">sitemap.txt</code>, one absolute URL per
-line, using each page’s <code class="language-plaintext highlighter-rouge">canonical_url</code>. For a republished copy with a
-canonical address elsewhere, set <code class="language-plaintext highlighter-rouge">sitemap: false</code>.</p>
+<p><code class="language-plaintext highlighter-rouge">robots: noindex</code> asks search engines not to list a page, but does not remove
+it from the sitemaps. Set both keys, so the sitemaps do not offer a page that
+you want to hide:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">robots</span><span class="pi">:</span> <span class="s">noindex</span>
+<span class="na">sitemap</span><span class="pi">:</span> <span class="kc">false</span>
+</code></pre></div></div>
+
+<p>The site publishes these files for search engines:</p>
+
+<div class="table-responsive"><table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Address</th>
+      <th>Written by</th>
+      <th>Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/sitemap.xml</code></td>
+      <td><a href="configuration#plugins">jekyll-sitemap</a></td>
+      <td>The address of each page.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/sitemap.txt</code></td>
+      <td>The theme, without a plugin</td>
+      <td>One absolute URL per line, using each page’s <code class="language-plaintext highlighter-rouge">canonical_url</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/robots.txt</code></td>
+      <td><a href="configuration#plugins">jekyll-sitemap</a></td>
+      <td>One <code class="language-plaintext highlighter-rouge">Sitemap:</code> line with the address of <code class="language-plaintext highlighter-rouge">sitemap.xml</code>.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>For a republished copy with a canonical address elsewhere, set
+<code class="language-plaintext highlighter-rouge">sitemap: false</code>.</p>
+
+<p>To write your own <code class="language-plaintext highlighter-rouge">robots.txt</code>, create it in the root of your site. It
+replaces the generated one, so include the <code class="language-plaintext highlighter-rouge">Sitemap:</code> line:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>User-agent: *
+Disallow: /drafts/
+
+Sitemap: https://example.com/sitemap.xml
+</code></pre></div></div>
+
+<p>To replace the theme’s <code class="language-plaintext highlighter-rouge">sitemap.txt</code>, create <code class="language-plaintext highlighter-rouge">assets/sitemap.txt</code> with this
+front matter, followed by your addresses. <code class="language-plaintext highlighter-rouge">layout: null</code> keeps a default
+layout from wrapping the list in HTML:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="kc">null</span>
+<span class="na">permalink</span><span class="pi">:</span> <span class="s">/sitemap.txt</span>
+<span class="na">sitemap</span><span class="pi">:</span> <span class="kc">false</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<p>Search engines read <code class="language-plaintext highlighter-rouge">robots.txt</code> only at the root of a domain. A project
+site, such as <code class="language-plaintext highlighter-rouge">https://user.github.io/project/</code>, publishes it in a
+subfolder, where they ignore it. Submit the sitemap’s address in each search
+engine’s webmaster tools instead, such as
+<a href="https://support.google.com/webmasters/answer/7451001">Google Search Console</a>.</p>
 
 <h2 id="feeds" aria-label="Feeds">Feeds<a href="#feeds" class="chulapa-heading-anchor" title="Permalink to Feeds"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Feeds</span></a></h2>
 
