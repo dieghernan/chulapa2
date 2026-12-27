@@ -13,8 +13,9 @@ Notes for maintainers about the skills in `skills/`, which sites install with
 ## Security audits
 
 [skills.sh](https://www.skills.sh/dieghernan/chulapa2) audits each skill. On
-2026-12-24, Gen Agent Trust Hub and Socket passed both, and Snyk reported
-these findings:
+2026-12-24, Gen Agent Trust Hub and Socket passed both, and Snyk reported the
+findings below. On 2026-12-27, after the fix, Snyk rated both skills as medium
+risk and reported only the accepted ones:
 
 | Skill | Finding | Decision |
 | --- | --- | --- |
