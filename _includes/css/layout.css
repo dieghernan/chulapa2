@@ -987,6 +987,13 @@ body {
   display: none;
 }
 
+/* Many skins' primary focus ring is faint on these surfaces. The close
+   buttons of the search and of the side table of contents draw it in the
+   text color. */
+:is(.chulapa-search-dialog, .chulapa-sidetoc) .btn-close:focus-visible {
+  outline-color: var(--bs-fg-body);
+}
+
 /* A marked match keeps Bootstrap's highlight without moving or overlapping words around it. */
 .chulapa-search mark {
   margin-inline: calc(var(--bs-mark-padding) * -1);

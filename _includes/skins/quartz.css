@@ -218,6 +218,17 @@
   --bs-dialog-color: var(--bs-fg-body);
 }
 
+/* On white, the search results take a darker pink. */
+&:where([data-bs-theme="light"]) .chulapa-search {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
+
+/* The code of a landing page keeps the darker purple, too. */
+&:where([data-bs-theme="dark"]) .chulapa-landing .highlight {
+  --bs-bg-1: var(--bs-purple-600);
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.

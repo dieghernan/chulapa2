@@ -155,6 +155,12 @@
 
 {% include skins/subtle-callouts.css %}
 
+/* The search results take a stronger link color than the page's text links. */
+& .chulapa-search {
+  --bs-link-color: var(--bs-primary-fg-emphasis);
+  --bs-link-hover-color: var(--bs-primary-fg-emphasis);
+}
+
 @layer forms {
   :where(&) .form-control {
     --bs-control-border-color: var(--bs-border-emphasized);

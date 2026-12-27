@@ -139,6 +139,19 @@
   --bs-dialog-color: var(--bs-fg-body);
 }
 
+/* In light mode, the search results take Solar's emphasized gray and a darker
+   green, and the code of a landing page the emphasized gray in both modes. */
+&:where([data-bs-theme="light"]) .chulapa-search {
+  --bs-fg-body: var(--bs-fg-1);
+  --bs-link-color: var(--bs-success-fg-emphasis);
+  --bs-link-hover-color: var(--bs-success-fg-emphasis);
+  color: var(--bs-fg-body);
+}
+
+& .chulapa-landing .highlight {
+  --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-500));
+}
+
 /* Bootswatch's component styles, in the cascade layers its compiled CSS
    puts them in and with their own selectors, so Bootstrap's later and more
    specific rules and the utilities still win over them as they do there.
