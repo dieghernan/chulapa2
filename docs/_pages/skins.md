@@ -48,7 +48,7 @@ Click or tap the image to enlarge.
   <div class="col-12 sm:col-6 md:col-4">
     <div class="card h-100">
       <div class="card-body text-center p-2">
-        <h3 id="{{ skin.name | slugify }}" class="fs-sm card-title fw-bold mb-1">{{ skin.title }}</h3>
+        <h3 id="{{ skin.name | slugify }}" class="h4 card-title fw-bold mb-1">{{ skin.title }}</h3>
         <p class="card-text fs-sm fst-italic fg-secondary mb-0">
           by {{ skin.author | escape }}{% if skin.adapter %}, adapted for <span class="chulapa">chulapa</span> by {{ skin.adapter | escape }}{% endif %}
         </p>
