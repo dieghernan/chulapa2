@@ -19,15 +19,15 @@ gallery_alts:
   /assets/img/kitchen-sink/forest.webp: Illustrated green woodland
   /assets/img/kitchen-sink/harbor.webp: Illustrated harbor
 masonry_alts:
-  https://picsum.photos/id/1015/1200/800: A blue fjord between steep, rocky mountains
-  https://picsum.photos/id/1016/800/600: Orange sunlight on a rugged sandstone ridge
-  https://picsum.photos/id/1018/600/800: A narrow road winding below green cliffs
-  https://picsum.photos/id/1019/800/800: A line of surf under dark storm clouds
-  https://picsum.photos/id/1036/600/800: A yellow tent in the snow beneath jagged mountains
-  https://picsum.photos/id/1039/800/1200: A waterfall dropping into a mossy gorge below an evergreen forest
-  https://picsum.photos/id/718/600/600: A gray coyote looking toward the camera at the edge of a forest
-  https://picsum.photos/id/160/800/1000: A close-up of the ports along the bottom edge of a phone
-  https://picsum.photos/id/839/900/1200: A cyclist riding past dry grass and hills
+  https://picsum.photos/id/1015/1200/800.webp: A blue fjord between steep, rocky mountains
+  https://picsum.photos/id/1016/800/600.webp: Orange sunlight on a rugged sandstone ridge
+  https://picsum.photos/id/1018/600/800.webp: A narrow road winding below green cliffs
+  https://picsum.photos/id/1019/800/800.webp: A line of surf under dark storm clouds
+  https://picsum.photos/id/1036/600/800.webp: A yellow tent in the snow beneath jagged mountains
+  https://picsum.photos/id/1039/800/1200.webp: A waterfall dropping into a mossy gorge below an evergreen forest
+  https://picsum.photos/id/718/600/600.webp: A gray coyote looking toward the camera at the edge of a forest
+  https://picsum.photos/id/160/800/1000.webp: A close-up of the ports along the bottom edge of a phone
+  https://picsum.photos/id/839/900/1200.webp: A cyclist riding past dry grass and hills
 series:
   - id: demos
     order: 1
