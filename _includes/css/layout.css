@@ -1434,7 +1434,6 @@ details:not(.accordion-item)[open] > summary::before {
   text-decoration: none;
 }
 
-/* The fixed corners of Bootstrap's .rounded-3, which these images used. */
 .chulapa-cloud-img {
   border-radius: var(--bs-radius-3);
 }
@@ -1496,8 +1495,8 @@ details:not(.accordion-item)[open] > summary::before {
   break-inside: avoid;
 }
 
-/* Gallery images keep the fixed corners of Bootstrap's .rounded-5. Their
-   PhotoSwipe links share them, so the keyboard focus ring follows the image. */
+/* Gallery images take the skin's corners. Their PhotoSwipe links share them,
+   so the keyboard focus ring follows the image. */
 .chulapa-masonry-img,
 .chulapa-photoswipe-item {
   border-radius: var(--bs-radius-5);
