@@ -55,8 +55,10 @@ applies.
 
 | Skill | Use it to | Guide |
 | --- | --- | --- |
-| [`chulapa2-sites`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa2-sites/SKILL.md) | Add pages, components, settings or styles to a <span class="chulapa">chulapa2</span> site, or review it. It looks first for what the theme and Bootstrap 6 already do. | [Front matter and layouts](front-matter), [Public includes](includes) |
-| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/.agents/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. | [Migrate from <span class="chulapa">chulapa</span>](migrating-from-chulapa) |
+| [`chulapa2-sites`](https://github.com/dieghernan/chulapa2/blob/main/skills/chulapa2-sites/SKILL.md) | Add pages, components, settings or styles to a <span class="chulapa">chulapa2</span> site, or review it. It looks first for what the theme and Bootstrap 6 already do. | [Front matter and layouts](front-matter), [Public includes](includes) |
+| [`chulapa-migration`](https://github.com/dieghernan/chulapa2/blob/main/skills/chulapa-migration/SKILL.md) | Plan, apply or verify the move of a <span class="chulapa">chulapa</span> site to <span class="chulapa">chulapa2</span>, keeping its addresses, feeds and customizations. It includes a script that lists the classes with no style in the built site. | [Migrate from <span class="chulapa">chulapa</span>](migrating-from-chulapa) |
+
+To get later versions of the installed skills, run `npx skills update`.
 
 Without the CLI, point your agent at the skill's `SKILL.md` address and
 describe what you want to do.
