@@ -6,7 +6,7 @@ social_image: /assets/img/site/demo-card.webp
 social_image_alt: "chulapa2 demos: See it in action. Layouts, headers and features, one page each."
 social_image_width: 1200
 social_image_height: 630
-social_image_type: image/jpeg
+social_image_type: image/webp
 header_type: hero
 header_image: https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&fm=webp&fit=crop&cs=tinysrgb&w=1200&h=800&crop=middle
 header_image_alt: ""
