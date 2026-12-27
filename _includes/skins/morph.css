@@ -123,6 +123,14 @@
   }
 }
 
+/* The other tables of contents take the same text as the side one. */
+& :is(.chulapa-toc .nav, #markdown-toc) {
+  --_toc-color: light-dark(var(--bs-gray-800), var(--bs-white));
+  --bs-nav-link-color: var(--_toc-color);
+  --bs-nav-link-active-color: var(--_toc-color);
+  --bs-fg-body: var(--_toc-color);
+}
+
 /* Keep the series and tag cloud readable on Morph's pale surfaces. */
 & :is(.chulapa-series, #tags, .chulapa-cloudtag, .chulapa-search:not(:where(.chulapa-landing *))) {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));

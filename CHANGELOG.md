@@ -32,6 +32,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - Marked words are readable on landing pages, also in the results of a search box placed there ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- The table of contents of the `morph` skin is readable in light mode ([#324](https://github.com/dieghernan/chulapa2/pull/324)).
 - The dates of related articles in seven skins and the share icons of Academia's landing pages have enough contrast ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 
 ## v0.1.0-alpha.1 (2026-12-23)
