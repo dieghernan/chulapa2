@@ -21,9 +21,18 @@ developing the theme, which has its own `AGENTS.md`.
    memory for settings, includes or class names: Bootstrap 6 is an alpha,
    and it renamed many classes of Bootstrap 4 and 5.
 
-The files are in
-`https://raw.githubusercontent.com/dieghernan/chulapa2/main/docs/collections/_docs/`.
-Replace `main` with the site's tag or commit.
+The published documentation follows `main`:
+
+- <https://dieghernan.github.io/chulapa2/llms.txt> is the index. Open only the
+  pages that the task needs.
+- <https://dieghernan.github.io/chulapa2/llms-full.txt> has the full text.
+  Download it and search for the page instead of reading it whole.
+
+If the site pins a tag or commit, those files can describe a newer theme. Read
+the sources at that revision instead, in
+`https://raw.githubusercontent.com/dieghernan/chulapa2/<tag or commit>/docs/collections/_docs/`.
+The names below are the source files. Without `.md`, they are the published
+pages, such as `https://dieghernan.github.io/chulapa2/docs/configuration`.
 
 | Task | File |
 | --- | --- |
@@ -111,14 +120,17 @@ restart a running server after changing `_config.yml`. If the site has its own
 tests, run them too: its workflows show how. Then:
 
 1. Look for build warnings, such as a missing layout.
-2. List the classes that no stylesheet defines. Use
-   `scripts/undefined_classes.rb` from the `chulapa-migration` skill, or
-   download it from
-   <https://raw.githubusercontent.com/dieghernan/chulapa2/main/.agents/skills/chulapa-migration/scripts/undefined_classes.rb>:
+2. List the classes that no stylesheet defines. Run
+   [`scripts/undefined_classes.rb`](scripts/undefined_classes.rb), from this
+   skill's folder:
 
    ```sh
-   ruby undefined_classes.rb <build folder>
+   ruby scripts/undefined_classes.rb <build folder>
    ```
+
+   The script needs only Ruby and network access for the CDN stylesheets. If
+   you read this skill from its URL, ask the user to install it, or report
+   this check as not run.
 
    Its results are leads, not errors: some classes only identify an element,
    such as `card-text`. It does not see classes that JavaScript adds, nor
