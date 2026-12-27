@@ -112,7 +112,7 @@
   & :where(#chulapa-toc, #markdown-toc, .chulapa-sidetoc, .callout-note,
     .callout-tip, .callout-important, .callout-warning, .callout-caution,
     .highlight, .chulapa-indexcard, .chulapa-recommendations,
-    .chulapa-series-indices, .chulapa-series):where(:not(.chulapa-landing *)) {
+    .chulapa-series-indices, .chulapa-series, .chulapa-search):where(:not(.chulapa-landing *)) {
     --bs-fg-body: var(--bs-fg-1);
     --bs-fg-2: var(--bs-fg-1);
     --bs-link-color: color-mix(in oklch, var(--bs-success-fg) 85%, var(--bs-fg-1));
@@ -130,6 +130,13 @@
     --bs-focus-ring-color: var(--bs-primary-fg);
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
+}
+
+/* The search dialog takes the page's surface, where its links and muted text
+   are readable, instead of the skin's dialog fill. */
+& .chulapa-search-dialog {
+  --bs-dialog-bg: var(--bs-bg-body);
+  --bs-dialog-color: var(--bs-fg-body);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

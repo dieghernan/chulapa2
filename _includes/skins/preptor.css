@@ -14,3 +14,8 @@ color-scheme: light;
 {% include skins/tophat.css labels='white,black,black,black,black,black,var(--tophat-inverse-label)' %}
 
 {% include skins/subtle-callouts.css %}
+
+/* The muted dates of the related cards read under 4.5:1 on the card. */
+& .chulapa-related {
+  --bs-fg-2: var(--bs-fg-1);
+}

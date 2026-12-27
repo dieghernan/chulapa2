@@ -96,7 +96,7 @@
   .chulapa-citation, .chulapa-archive-years, .chulapa-archive,
   .chulapa-simplelist, .chulapa-indexcard, .chulapa-cloud-entry,
   .chulapa-recommendations, .chulapa-series-index, #chulapa-toc,
-  #markdown-toc, .chulapa-sidetoc):where(:not(.chulapa-landing *)) {
+  #markdown-toc, .chulapa-sidetoc, .chulapa-search-dialog, .chulapa-search):where(:not(.chulapa-landing *)) {
   --bs-primary-fg: light-dark(var(--bs-cyan-700), var(--bs-cyan-400));
   --bs-link-color: var(--bs-primary-fg);
   --bs-link-hover-color: color-mix(in oklch, var(--bs-link-color) 90%, var(--bs-black));

@@ -55,7 +55,7 @@
   .chulapa-citation, .chulapa-spotify + p, .chulapa-cloud-entry, .chulapa-indexcard,
   .chulapa-recommendations, .chulapa-post-nav, .chulapa-archive,
   .chulapa-archive-years, .chulapa-series, #chulapa-toc, #markdown-toc,
-  .chulapa-sidetoc, .chulapa-search-dialog, .footnotes,
+  .chulapa-sidetoc, .chulapa-search, .footnotes,
   a.footnote):not(:where(.chulapa-landing *)) {
   --bs-link-color: var(--_academia-link-color);
   --bs-link-hover-color: var(--_academia-link-hover-color);
@@ -69,6 +69,6 @@
 }
 
 /* Icons use the readable primary foreground on both page surfaces. */
-& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard) .bi {
+& :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard):not(:where(.chulapa-landing *)) .bi {
   color: var(--bs-primary-fg);
 }
