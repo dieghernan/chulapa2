@@ -95,7 +95,7 @@
       (() => {
         const requestedSkin = new URLSearchParams(location.search).get("skin");
         const skin = requestedSkin === "hootstrap" ? "hollar" : requestedSkin;
-        const skins = ["pulse","litera","cerulean","laurel","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply","sketchy","quartz","vapor","morph","brite","sandstone","versa","zephyr","superhero","lumen","cosmo","simplex","spacelab"];
+        const skins = ["pulse","litera","cerulean","charcoal","expressive","glass","laurel","navi","yeti","united","butterfly-dim","butterfly-dark","butterfly","listen","slate","solar","materia","flatly","darkly","media","cyborg","skeeblu","focal","mickie","electro","minco","monotone","gitdev-dark","gitdev","universal","academia","towards","pear","twitter-lights-out","twitter-dim","wandoo","preptor","lymcha","graymor","twitter","chulapa","sunset","minty","lux","journal","hollar","deeply","sketchy","quartz","vapor","morph","brite","sandstone","versa","zephyr","superhero","lumen","cosmo","simplex","spacelab"];
         if (skin !== "none" && !skins.includes(skin)) return;
 
         const root = document.documentElement;
@@ -316,16 +316,19 @@ explains.</p>
         <option value="butterfly-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dark.css">butterfly-dark</option>
         <option value="butterfly-dim" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/butterfly-dim.css">butterfly-dim</option>
         <option value="cerulean" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cerulean.css">cerulean</option>
+        <option value="charcoal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/charcoal.css">charcoal</option>
         <option value="chulapa" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/chulapa.css">chulapa</option>
         <option value="cosmo" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cosmo.css">cosmo</option>
         <option value="cyborg" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/cyborg.css">cyborg</option>
         <option value="darkly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/darkly.css">darkly</option>
         <option value="deeply" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/deeply.css">deeply</option>
         <option value="electro" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/electro.css">electro</option>
+        <option value="expressive" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/expressive.css">expressive</option>
         <option value="flatly" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/flatly.css">flatly</option>
         <option value="focal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/focal.css">focal</option>
         <option value="gitdev" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev.css">gitdev</option>
         <option value="gitdev-dark" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/gitdev-dark.css">gitdev-dark</option>
+        <option value="glass" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/glass.css">glass</option>
         <option value="graymor" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/graymor.css">graymor</option>
         <option value="hollar" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/hollar.css">hollar</option>
         <option value="journal" data-stylesheet="https://dieghernan.github.io/chulapa2/assets/css/skins/journal.css">journal</option>
