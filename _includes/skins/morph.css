@@ -251,9 +251,11 @@
 --bs-btn-input-lg-padding-x: 2.25rem;
 
 /* Morph's text gray and cyan read under 4.5:1 on the code surface. */
+/* The first selector outweighs the landing rule of the shared CSS. */
 & .chulapa-landing .highlight,
 & .highlight {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-white));
+  --bs-fg-2: var(--bs-fg-body);
 }
 
 & .chulapa-landing mark {

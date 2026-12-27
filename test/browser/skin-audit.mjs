@@ -193,6 +193,7 @@ const landingTargets = {
   "landing-tag": (page) => page.getByRole("list", { name: "Tags" }).getByRole("link").first(),
   "landing-share-icon": (page) => page.locator("main .chulapa-share-links .bi").first(),
   // Highlighted code keeps the page's surface, which its palette suits.
+  "landing-code-comment": (page) => page.locator("main .highlight .c1").first(),
   "landing-code-attribute": (page) => page.locator("main .highlight .na").first(),
   "landing-code-string": (page) => page.locator("main .highlight .s").first(),
   "landing-code-punctuation": (page) => page.locator("main .highlight .pi").first(),

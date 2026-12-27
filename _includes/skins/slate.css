@@ -113,6 +113,7 @@
 
   & .chulapa-landing .highlight {
     --bs-fg-body: var(--bs-gray-400);
+    --bs-fg-2: var(--bs-fg-body);
   }
 
   /* The secondary gray reads 4.34:1 in the small publication date. */

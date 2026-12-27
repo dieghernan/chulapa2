@@ -154,6 +154,7 @@
 
 & .chulapa-landing .highlight {
   --bs-fg-body: light-dark(var(--bs-gray-800), var(--bs-gray-500));
+  --bs-fg-2: var(--bs-fg-body);
 }
 
 /* Bootswatch's component styles, in the cascade layers its compiled CSS

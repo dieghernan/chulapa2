@@ -51,6 +51,7 @@ Card payments may need a minimum amount.
 {: .callout-warning}
 
 ```yaml
+# The settings of the page
 layout: landingpage
 header_type: hero
 ```
