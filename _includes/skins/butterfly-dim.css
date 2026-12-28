@@ -14,8 +14,8 @@ color-scheme: dark;
 --bs-fg-3: #abb8c9;
 --bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Inter", "Roboto", sans-serif;
-/* Lighter than the primary, to read on the raised surfaces. */
 --bs-heading-font-weight: 700;
+/* Lighter than the primary, to read on the raised surfaces. */
 --bs-link-color: #4d97ff;
 --bs-link-hover-color: #82b6ff;
 --bs-primary-base: #0f73ff;

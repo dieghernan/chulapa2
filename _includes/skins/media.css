@@ -28,6 +28,15 @@
 --bs-link-hover-color: var(--bs-secondary-base);
 
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,black,white,white' %}
+/* These grays are light in dark mode, so their labels turn black. */
+--bs-primary-contrast: light-dark(white, black);
+--bs-secondary-contrast: light-dark(white, black);
+--bs-info-contrast: light-dark(white, black);
+@supports (color: contrast-color(white)) {
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+}
 /* A hair darker than the palette, so that contrast-color() picks white labels. */
 --bs-success-bg: color-mix(in srgb, var(--bs-success-base) 98%, black);
 --bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
