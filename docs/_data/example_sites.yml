@@ -27,7 +27,7 @@
   url: https://dieghernan.github.io/celestial_data/
   repo: https://github.com/dieghernan/celestial_data
   image: celestial-data.webp
-  skin: gitdev-dark
+  skin: butterfly-dim
   text: Datasets of stars, constellations and the Milky Way, with previews.
 - name: Leaflet-providersESP
   url: https://dieghernan.github.io/leaflet-providersESP/
