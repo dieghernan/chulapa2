@@ -59,7 +59,7 @@ font-variant-ligatures: none;
 --bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
 --bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
+--bs-primary-contrast: white;
 
 --bs-secondary-bg: var(--bs-secondary-base);
 --bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
@@ -77,7 +77,7 @@ font-variant-ligatures: none;
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -95,7 +95,7 @@ font-variant-ligatures: none;
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -104,7 +104,7 @@ font-variant-ligatures: none;
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
+--bs-info-contrast: white;
 
 
 @supports (color: contrast-color(white)) {
@@ -123,9 +123,11 @@ font-variant-ligatures: none;
   
 }
 
---bs-primary-bg: #12856f;
---bs-success-bg: #208738;
---bs-info-bg: #198192;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #12846e;
+--bs-success-bg: #208637;
+--bs-info-bg: #198091;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: var(--bs-primary-base);
 --chulapa-skin-nav-fg: #094337;
@@ -243,7 +245,7 @@ font-variant-ligatures: none;
 --bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
 --bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
+--bs-primary-contrast: white;
 
 --bs-secondary-bg: var(--bs-secondary-base);
 --bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
@@ -261,7 +263,7 @@ font-variant-ligatures: none;
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -279,7 +281,7 @@ font-variant-ligatures: none;
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -288,7 +290,7 @@ font-variant-ligatures: none;
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
+--bs-info-contrast: white;
 
 
 @supports (color: contrast-color(white)) {
@@ -307,9 +309,11 @@ font-variant-ligatures: none;
   
 }
 
---bs-primary-bg: #12856f;
---bs-success-bg: #208738;
---bs-info-bg: #198192;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #12846e;
+--bs-success-bg: #208637;
+--bs-info-bg: #198091;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: var(--bs-primary-base);
 --chulapa-skin-nav-fg: #094337;

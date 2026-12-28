@@ -82,7 +82,7 @@
 --bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
 --bs-warning-border: var(--bs-warning-fg);
 --bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
---bs-warning-contrast: black;
+--bs-warning-contrast: white;
 
 --bs-danger-bg: var(--bs-danger-base);
 --bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
@@ -91,7 +91,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -100,7 +100,7 @@
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
+--bs-info-contrast: white;
 
 
 @supports (color: contrast-color(white)) {
@@ -120,8 +120,10 @@
 }
 
 --bs-success-bg: #1f864a;
---bs-info-bg: #008292;
---bs-warning-bg: #c4530b;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-info-bg: #008191;
+--bs-warning-bg: #c2520b;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #262626;
 --chulapa-skin-nav-fg: #939393;
@@ -280,7 +282,7 @@
 --bs-warning-fg-emphasis: color-mix(in srgb, var(--bs-warning-base) 15%, var(--bs-fg-body));
 --bs-warning-border: var(--bs-warning-fg);
 --bs-warning-focus-ring: var(--bs-warning-fg-emphasis);
---bs-warning-contrast: black;
+--bs-warning-contrast: white;
 
 --bs-danger-bg: var(--bs-danger-base);
 --bs-danger-bg-subtle: color-mix(in srgb, var(--bs-danger-base) 12%, var(--bs-bg-body));
@@ -289,7 +291,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -298,7 +300,7 @@
 --bs-info-fg-emphasis: color-mix(in srgb, var(--bs-info-base) 15%, var(--bs-fg-body));
 --bs-info-border: var(--bs-info-fg);
 --bs-info-focus-ring: var(--bs-info-fg-emphasis);
---bs-info-contrast: black;
+--bs-info-contrast: white;
 
 
 @supports (color: contrast-color(white)) {
@@ -318,8 +320,10 @@
 }
 
 --bs-success-bg: #1f864a;
---bs-info-bg: #008292;
---bs-warning-bg: #c4530b;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-info-bg: #008191;
+--bs-warning-bg: #c2520b;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #262626;
 --chulapa-skin-nav-fg: #939393;

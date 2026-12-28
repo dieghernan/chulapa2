@@ -38,7 +38,13 @@
 --chulapa-footer-link-hover-color: rgb(34.6054901961%, 57.9764705882%, 84.6650980392%);
 --bs-bg-body: #24292f;
 --bs-fg-body: #ffffff;
---bs-fg-3: #8b949e;
+/* Slate surfaces, lighter than the page. */
+--bs-bg-1: #2a3037;
+--bs-bg-2: #323841;
+--bs-bg-3: #3a414b;
+--bs-bg-4: #4a525d;
+--bs-fg-3: #a9b2bd;
+--bs-border-color: #444c56;
 --bs-primary-base: #373e47;
 --bs-primary-fg: #a8b3c1;
 --bs-link-color: #79b8ff;
@@ -66,6 +72,9 @@
 --bs-primary-bg: var(--bs-primary-base);
 --bs-primary-contrast: white;
 --bs-primary-fg-emphasis: var(--bs-fg-body);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-fg) 15%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-fg) 25%, var(--bs-bg-body));
+--bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-link-color);
 --chulapa-skin-nav-bg: var(--gitdev-navbar-bg);
 --chulapa-skin-nav-fg: #ffffff;
@@ -197,6 +206,12 @@
 }
 
 
+/* Marked lines of code take the page's surface, because the function names
+   fall below 4.5:1 on the primary's tint. */
+& :where(.highlight) {
+  --bs-primary-bg-subtle: var(--bs-bg-body);
+}
+
 /* The series bar keeps GitDev Dark's lavender fill. */
 & :where(.chulapa-series-progress) {
   --bs-progress-bar-bg: var(--bs-info-base);
@@ -241,7 +256,7 @@
 --chulapa-footer-link-hover-color: rgb(28.6274509804%, 53.4117647059%, 81.8039215686%);
 --bs-bg-body: #ffffff;
 --bs-fg-body: #24292f;
---bs-fg-3: #6a788a;
+--bs-fg-3: #59636e;
 --bs-primary-base: #22272e;
 --bs-primary-fg: #22272e;
 --bs-link-color: #0969da;
@@ -264,6 +279,9 @@
 --bs-primary-bg: var(--bs-primary-base);
 --bs-primary-contrast: white;
 --bs-primary-fg-emphasis: var(--bs-fg-body);
+--bs-primary-bg-subtle: color-mix(in srgb, var(--bs-primary-fg) 15%, var(--bs-bg-body));
+--bs-primary-bg-muted: color-mix(in srgb, var(--bs-primary-fg) 25%, var(--bs-bg-body));
+--bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-link-color);
 --chulapa-skin-nav-bg: var(--gitdev-navbar-bg);
 --chulapa-skin-nav-fg: #ffffff;

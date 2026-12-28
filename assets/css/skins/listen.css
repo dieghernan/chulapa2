@@ -1,5 +1,5 @@
 /* listen */
-@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
@@ -40,10 +40,17 @@
 --chulapa-footer-link-hover-color: rgb(10.8235294118%, 68.862745098%, 31.5294117647%);
 --bs-bg-body: #121212;
 --bs-fg-body: #c1c2c2;
+/* Bootstrap's raised surfaces are bluish and hard to tell from this page. */
+--bs-bg-1: #1f1f1f;
+--bs-bg-2: #242424;
+--bs-bg-3: #2a2a2a;
+--bs-bg-4: #3e3e3e;
+--bs-fg-3: #a7a7a7;
 --bs-code-color: light-dark(var(--bs-fg-2), #e9468e);
---bs-body-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-weight: 800;
+--bs-body-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-weight: 700;
+--bs-heading-color: #ffffff;
 --bs-link-hover-color: rgb(67.2040816327, 228.7959183673, 124.8530612245);
 --bs-primary-base: #1ed760;
 --bs-secondary-base: #757575;
@@ -97,7 +104,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -125,9 +132,11 @@
   
 }
 
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #121212;
---chulapa-hero-color: #c1c2c2;
+--chulapa-hero-color: #ffffff;
 --chulapa-skin-nav-fg: #c1c2c2;
 --chulapa-skin-nav-hover: #1ed760;
 --chulapa-skin-nav-active: #1ed760;
@@ -189,6 +198,15 @@
 
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
+}
+
+/* Headings on the green surface take its label color. */
+& :where(.list-group-item.active) {
+  --bs-heading-color: currentcolor;
+}
+
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: var(--bs-radius-pill);
 }
 }
 :root:where([data-bs-theme="light"]) {
@@ -231,10 +249,17 @@
 --chulapa-footer-link-hover-color: rgb(10.8235294118%, 68.862745098%, 31.5294117647%);
 --bs-bg-body: #121212;
 --bs-fg-body: #c1c2c2;
+/* Bootstrap's raised surfaces are bluish and hard to tell from this page. */
+--bs-bg-1: #1f1f1f;
+--bs-bg-2: #242424;
+--bs-bg-3: #2a2a2a;
+--bs-bg-4: #3e3e3e;
+--bs-fg-3: #a7a7a7;
 --bs-code-color: light-dark(var(--bs-fg-2), #e9468e);
---bs-body-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-weight: 800;
+--bs-body-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-weight: 700;
+--bs-heading-color: #ffffff;
 --bs-link-hover-color: rgb(67.2040816327, 228.7959183673, 124.8530612245);
 --bs-primary-base: #1ed760;
 --bs-secondary-base: #757575;
@@ -288,7 +313,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -316,9 +341,11 @@
   
 }
 
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #121212;
---chulapa-hero-color: #c1c2c2;
+--chulapa-hero-color: #ffffff;
 --chulapa-skin-nav-fg: #c1c2c2;
 --chulapa-skin-nav-hover: #1ed760;
 --chulapa-skin-nav-active: #1ed760;
@@ -381,6 +408,16 @@
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+/* Headings on the green surface take its label color. */
+& :where(.list-group-item.active) {
+  --bs-heading-color: currentcolor;
+}
+
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: var(--bs-radius-pill);
+}
+
 color-scheme: light;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(

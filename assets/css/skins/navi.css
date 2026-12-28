@@ -1,5 +1,5 @@
 /* navi */
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Sora:wght@100..800&display=swap");
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
     --bs-progress-bar-bg: color-mix(in oklch, var(--bs-primary-base) 30%, var(--bs-primary-fg));
@@ -36,10 +36,11 @@
       
       color-scheme: light;
 --bs-fg-body: #23263b;
---bs-body-font-family: "Sora", "Roboto", sans-serif;
+--bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Sora", "Roboto", sans-serif;
---bs-link-color: #285bdb;
---bs-primary-base: #457aff;
+--bs-heading-font-weight: 700;
+--bs-link-color: var(--bs-primary-base);
+--bs-primary-base: #003dff;
 --bs-secondary-base: #000033;
 --bs-success-base: #00a648;
 --bs-warning-base: #f7df1e;
@@ -55,7 +56,7 @@
 --bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
 --bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
+--bs-primary-contrast: white;
 
 --bs-secondary-bg: var(--bs-secondary-base);
 --bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
@@ -73,7 +74,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -119,8 +120,8 @@
   
 }
 
---bs-primary-bg: #3e6ee7;
---bs-success-bg: #00883b;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: #00873a;
 
 --chulapa-skin-nav-bg: var(--bs-secondary-base);
 --chulapa-skin-nav-fg: #808099;
@@ -173,6 +174,18 @@
 & :where(.table thead) {
   --bs-table-bg: #000033;
   --bs-table-color: white;
+}
+
+/* The navbar and the buttons share the headings' typeface, as in Algolia. */
+& :where(.chulapa-navbar, .btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+  font-family: var(--bs-heading-font-family);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -211,10 +224,11 @@
       
       color-scheme: light;
 --bs-fg-body: #23263b;
---bs-body-font-family: "Sora", "Roboto", sans-serif;
+--bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Sora", "Roboto", sans-serif;
---bs-link-color: #285bdb;
---bs-primary-base: #457aff;
+--bs-heading-font-weight: 700;
+--bs-link-color: var(--bs-primary-base);
+--bs-primary-base: #003dff;
 --bs-secondary-base: #000033;
 --bs-success-base: #00a648;
 --bs-warning-base: #f7df1e;
@@ -230,7 +244,7 @@
 --bs-primary-fg-emphasis: color-mix(in srgb, var(--bs-primary-base) 15%, var(--bs-fg-body));
 --bs-primary-border: var(--bs-primary-fg);
 --bs-primary-focus-ring: var(--bs-primary-fg-emphasis);
---bs-primary-contrast: black;
+--bs-primary-contrast: white;
 
 --bs-secondary-bg: var(--bs-secondary-base);
 --bs-secondary-bg-subtle: color-mix(in srgb, var(--bs-secondary-base) 12%, var(--bs-bg-body));
@@ -248,7 +262,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -294,8 +308,8 @@
   
 }
 
---bs-primary-bg: #3e6ee7;
---bs-success-bg: #00883b;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: #00873a;
 
 --chulapa-skin-nav-bg: var(--bs-secondary-base);
 --chulapa-skin-nav-fg: #808099;
@@ -348,6 +362,18 @@
 & :where(.table thead) {
   --bs-table-bg: #000033;
   --bs-table-color: white;
+}
+
+/* The navbar and the buttons share the headings' typeface, as in Algolia. */
+& :where(.chulapa-navbar, .btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+  font-family: var(--bs-heading-font-family);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
 }
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */

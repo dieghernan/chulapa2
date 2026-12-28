@@ -74,7 +74,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -120,7 +120,8 @@
   
 }
 
---bs-success-bg: #008756;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: #008655;
 
 --chulapa-skin-nav-bg: var(--bs-primary-base);
 --chulapa-skin-nav-fg: #c2cdd6;
@@ -261,7 +262,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -307,7 +308,8 @@
   
 }
 
---bs-success-bg: #008756;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: #008655;
 
 --chulapa-skin-nav-bg: var(--bs-primary-base);
 --chulapa-skin-nav-fg: #c2cdd6;

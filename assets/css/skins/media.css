@@ -34,24 +34,34 @@
 }
 
       
-      color-scheme: light;
+      /* Medium's light and dark palettes. */
+--bs-bg-body: light-dark(#ffffff, #171717);
+--bs-bg-1: light-dark(var(--bs-gray-025), #1f1f1f);
+--bs-bg-2: light-dark(var(--bs-gray-050), #262626);
+--bs-bg-3: light-dark(var(--bs-gray-100), #2e2e2e);
+--bs-bg-4: light-dark(var(--bs-gray-200), #404040);
+--bs-fg-body: light-dark(#242424, #e5e5e5);
+--bs-fg-1: light-dark(var(--bs-gray-800), #e5e5e5);
+--bs-fg-2: light-dark(var(--bs-gray-700), #cccccc);
+--bs-border-color: light-dark(var(--bs-gray-200), #404040);
 --chulapa-footer-bg: #242424;
 --chulapa-footer-color: #fff;
 --chulapa-footer-link-color: #ffffff8a;
 --chulapa-footer-link-hover-color: hsl(0 0% 73.860239887% / 0.6806588235);
---bs-fg-3: #757575;
+--bs-fg-3: light-dark(#6b6b6b, #b3b3b3);
 --bs-body-font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
 --bs-heading-font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
---bs-heading-font-weight: 900;
+--bs-heading-font-weight: 700;
 --bs-font-mono: Inconsolata, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
---bs-link-color: rgba(0, 0, 0, 0.5411764706);
---bs-primary-base: #242424;
---bs-secondary-base: #555555;
+/* Links take the color of the text, and only their underline sets them apart. */
+--bs-link-color: var(--bs-fg-body);
+--bs-primary-base: light-dark(#242424, #e5e5e5);
+--bs-secondary-base: light-dark(#555555, #a8a8a8);
 --bs-success-base: #1a8917;
 --bs-warning-base: #ffc017;
 --bs-danger-base: #c35050;
---bs-info-base: rgba(0, 0, 0, 0.54);
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+--bs-info-base: light-dark(#757575, #b3b3b3);
+--bs-link-hover-color: var(--bs-secondary-base);
 
 
 --bs-primary-bg: var(--bs-primary-base);
@@ -79,7 +89,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -97,7 +107,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -125,16 +135,29 @@
   
 }
 
+/* These grays are light in dark mode, so their labels turn black. */
+--bs-primary-contrast: light-dark(white, black);
+--bs-secondary-contrast: light-dark(white, black);
+--bs-info-contrast: light-dark(white, black);
+@supports (color: contrast-color(white)) {
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: color-mix(in srgb, var(--bs-success-base) 98%, black);
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
---chulapa-skin-nav-bg: #ffffff;
+--chulapa-skin-nav-bg: var(--bs-bg-body);
 --chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
---chulapa-hero-color: #242424;
---chulapa-skin-nav-fg: #757575;
---chulapa-skin-nav-hover: #656565;
---chulapa-skin-nav-active: #000000;
---chulapa-skin-nav-brand-hover: #000000;
---chulapa-skin-nav-disabled: #d3d3d3;
---chulapa-skin-nav-hover-bg: #f2f2f2;
+--chulapa-hero-color: var(--bs-fg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-3);
+--chulapa-skin-nav-hover: var(--bs-fg-body);
+--chulapa-skin-nav-active: light-dark(#000000, #ffffff);
+--chulapa-skin-nav-brand: var(--bs-fg-body);
+--chulapa-skin-nav-brand-hover: light-dark(#000000, #ffffff);
+--chulapa-skin-nav-disabled: light-dark(#d3d3d3, #4d4d4d);
+--chulapa-skin-nav-hover-bg: light-dark(#f2f2f2, #262626);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -177,16 +200,27 @@
 
 
 
-/* The Project link keeps a 3:1 boundary on the dark page. */
-&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
-  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
-  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
-  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+/* Marked code lines stay dark enough for the syntax colors. */
+&:where([data-bs-theme="dark"]) :where(.highlight) {
+  --bs-primary-bg-subtle: #2b2b2b;
+}
+
+/* The primary is light in dark mode, so its surfaces take its own label color. */
+& :where(.navbar.bg-primary) {
+  --bs-navbar-color: var(--bs-primary-contrast);
+  --bs-navbar-brand-color: var(--bs-primary-contrast);
+  --bs-navbar-hover-color: var(--bs-primary-contrast);
+  --bs-navbar-brand-hover-color: var(--bs-primary-contrast);
+  --bs-navbar-active-color: var(--bs-primary-contrast);
+}
+
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }
 
 & :where(.table thead) {
-  --bs-table-bg: #ffffff;
-  --bs-table-color: black;
+  --bs-table-bg: light-dark(#ffffff, var(--bs-bg-2));
+  --bs-table-color: light-dark(black, var(--bs-fg-body));
 }
 
 /* Chulapa sets these interface elements in the heading face as well. */
@@ -212,6 +246,10 @@
    keeps them readable. */
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
   color: var(--bs-primary-fg);
+}
+
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: var(--bs-radius-pill);
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -248,24 +286,34 @@
 }
 
       
-      color-scheme: light;
+      /* Medium's light and dark palettes. */
+--bs-bg-body: light-dark(#ffffff, #171717);
+--bs-bg-1: light-dark(var(--bs-gray-025), #1f1f1f);
+--bs-bg-2: light-dark(var(--bs-gray-050), #262626);
+--bs-bg-3: light-dark(var(--bs-gray-100), #2e2e2e);
+--bs-bg-4: light-dark(var(--bs-gray-200), #404040);
+--bs-fg-body: light-dark(#242424, #e5e5e5);
+--bs-fg-1: light-dark(var(--bs-gray-800), #e5e5e5);
+--bs-fg-2: light-dark(var(--bs-gray-700), #cccccc);
+--bs-border-color: light-dark(var(--bs-gray-200), #404040);
 --chulapa-footer-bg: #242424;
 --chulapa-footer-color: #fff;
 --chulapa-footer-link-color: #ffffff8a;
 --chulapa-footer-link-hover-color: hsl(0 0% 73.860239887% / 0.6806588235);
---bs-fg-3: #757575;
+--bs-fg-3: light-dark(#6b6b6b, #b3b3b3);
 --bs-body-font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", Times, serif;
 --bs-heading-font-family: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
---bs-heading-font-weight: 900;
+--bs-heading-font-weight: 700;
 --bs-font-mono: Inconsolata, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
---bs-link-color: rgba(0, 0, 0, 0.5411764706);
---bs-primary-base: #242424;
---bs-secondary-base: #555555;
+/* Links take the color of the text, and only their underline sets them apart. */
+--bs-link-color: var(--bs-fg-body);
+--bs-primary-base: light-dark(#242424, #e5e5e5);
+--bs-secondary-base: light-dark(#555555, #a8a8a8);
 --bs-success-base: #1a8917;
 --bs-warning-base: #ffc017;
 --bs-danger-base: #c35050;
---bs-info-base: rgba(0, 0, 0, 0.54);
---bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
+--bs-info-base: light-dark(#757575, #b3b3b3);
+--bs-link-hover-color: var(--bs-secondary-base);
 
 
 --bs-primary-bg: var(--bs-primary-base);
@@ -293,7 +341,7 @@
 --bs-success-fg-emphasis: color-mix(in srgb, var(--bs-success-base) 15%, var(--bs-fg-body));
 --bs-success-border: var(--bs-success-fg);
 --bs-success-focus-ring: var(--bs-success-fg-emphasis);
---bs-success-contrast: black;
+--bs-success-contrast: white;
 
 --bs-warning-bg: var(--bs-warning-base);
 --bs-warning-bg-subtle: color-mix(in srgb, var(--bs-warning-base) 12%, var(--bs-bg-body));
@@ -311,7 +359,7 @@
 --bs-danger-fg-emphasis: color-mix(in srgb, var(--bs-danger-base) 15%, var(--bs-fg-body));
 --bs-danger-border: var(--bs-danger-fg);
 --bs-danger-focus-ring: var(--bs-danger-fg-emphasis);
---bs-danger-contrast: black;
+--bs-danger-contrast: white;
 
 --bs-info-bg: var(--bs-info-base);
 --bs-info-bg-subtle: color-mix(in srgb, var(--bs-info-base) 12%, var(--bs-bg-body));
@@ -339,16 +387,29 @@
   
 }
 
+/* These grays are light in dark mode, so their labels turn black. */
+--bs-primary-contrast: light-dark(white, black);
+--bs-secondary-contrast: light-dark(white, black);
+--bs-info-contrast: light-dark(white, black);
+@supports (color: contrast-color(white)) {
+  --bs-primary-contrast: contrast-color(var(--bs-primary-bg));
+  --bs-secondary-contrast: contrast-color(var(--bs-secondary-bg));
+  --bs-info-contrast: contrast-color(var(--bs-info-bg));
+}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-success-bg: color-mix(in srgb, var(--bs-success-base) 98%, black);
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
---chulapa-skin-nav-bg: #ffffff;
+--chulapa-skin-nav-bg: var(--bs-bg-body);
 --chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
---chulapa-hero-color: #242424;
---chulapa-skin-nav-fg: #757575;
---chulapa-skin-nav-hover: #656565;
---chulapa-skin-nav-active: #000000;
---chulapa-skin-nav-brand-hover: #000000;
---chulapa-skin-nav-disabled: #d3d3d3;
---chulapa-skin-nav-hover-bg: #f2f2f2;
+--chulapa-hero-color: var(--bs-fg-body);
+--chulapa-skin-nav-fg: var(--bs-fg-3);
+--chulapa-skin-nav-hover: var(--bs-fg-body);
+--chulapa-skin-nav-active: light-dark(#000000, #ffffff);
+--chulapa-skin-nav-brand: var(--bs-fg-body);
+--chulapa-skin-nav-brand-hover: light-dark(#000000, #ffffff);
+--chulapa-skin-nav-disabled: light-dark(#d3d3d3, #4d4d4d);
+--chulapa-skin-nav-hover-bg: light-dark(#f2f2f2, #262626);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -391,16 +452,27 @@
 
 
 
-/* The Project link keeps a 3:1 boundary on the dark page. */
-&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
-  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
-  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
-  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
+/* Marked code lines stay dark enough for the syntax colors. */
+&:where([data-bs-theme="dark"]) :where(.highlight) {
+  --bs-primary-bg-subtle: #2b2b2b;
+}
+
+/* The primary is light in dark mode, so its surfaces take its own label color. */
+& :where(.navbar.bg-primary) {
+  --bs-navbar-color: var(--bs-primary-contrast);
+  --bs-navbar-brand-color: var(--bs-primary-contrast);
+  --bs-navbar-hover-color: var(--bs-primary-contrast);
+  --bs-navbar-brand-hover-color: var(--bs-primary-contrast);
+  --bs-navbar-active-color: var(--bs-primary-contrast);
+}
+
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }
 
 & :where(.table thead) {
-  --bs-table-bg: #ffffff;
-  --bs-table-color: black;
+  --bs-table-bg: light-dark(#ffffff, var(--bs-bg-2));
+  --bs-table-color: light-dark(black, var(--bs-fg-body));
 }
 
 /* Chulapa sets these interface elements in the heading face as well. */
@@ -427,87 +499,9 @@
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard, .chulapa-page-date) .bi {
   color: var(--bs-primary-fg);
 }
-color-scheme: dark;
-/* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
---bs-bg-body: light-dark(
-  color-mix(in oklab, var(--bs-white) 96%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-975) 94%, var(--bs-primary-base))
-);
 
-
-
-  
---bs-bg-1: light-dark(
-  color-mix(in oklab, var(--bs-gray-025) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-950) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-2: light-dark(
-  color-mix(in oklab, var(--bs-gray-050) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-900) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-3: light-dark(
-  color-mix(in oklab, var(--bs-gray-100) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-800) 92%, var(--bs-primary-base))
-);
-
-  
---bs-bg-4: light-dark(
-  color-mix(in oklab, var(--bs-gray-200) 94%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-700) 92%, var(--bs-primary-base))
-);
-
---bs-fg-body: light-dark(
-  color-mix(in oklab, var(--bs-gray-900) 95%, var(--bs-primary-base)),
-  color-mix(in oklab, var(--bs-gray-050) 95%, var(--bs-primary-base))
-);
-
---bs-fg-3: color-mix(in srgb, var(--bs-fg-body) 72%, var(--bs-bg-body));
-/* Skin heading colors suit the original scheme only. As in Bootstrap,
-   `inherit` takes the root's unset value, so headings inherit the text
-   color around them. This relies on the variant scope being the root
-   (#164). Bootswatch v6 skins set theirs for both modes with
-   `light-dark()`, so they keep them. */
---bs-heading-color: inherit;
-/* Keep each role's hue and adjust only lightness, as the Auto Themer does. */
---bs-primary-fg: oklch(from var(--bs-primary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-primary-fg-emphasis: oklch(from var(--bs-primary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-secondary-fg: oklch(from var(--bs-secondary-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-secondary-fg-emphasis: oklch(from var(--bs-secondary-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-success-fg: oklch(from var(--bs-success-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-success-fg-emphasis: oklch(from var(--bs-success-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-warning-fg: oklch(from var(--bs-warning-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-warning-fg-emphasis: oklch(from var(--bs-warning-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-danger-fg: oklch(from var(--bs-danger-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-danger-fg-emphasis: oklch(from var(--bs-danger-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-info-fg: oklch(from var(--bs-info-base) max(l, 0.78) min(c, 0.14) h / 1);
---bs-info-fg-emphasis: oklch(from var(--bs-info-base) max(l, 0.86) min(c, 0.14) h / 1);
---bs-link-color: var(--chulapa-variant-link-color, var(--bs-primary-fg));
-/* Bootstrap underlines links in every state, so hover needs its own color. */
---bs-link-hover-color: var(--chulapa-variant-link-hover-color, var(--bs-primary-fg-emphasis));
---chulapa-skin-nav-bg: var(--bs-bg-body);
---chulapa-skin-nav-border: light-dark(var(--bs-border-color), transparent);
---chulapa-skin-nav-fg: var(--bs-fg-body);
---chulapa-skin-nav-brand: initial;
---chulapa-skin-nav-brand-hover: initial;
---chulapa-skin-nav-disabled: initial;
---chulapa-skin-nav-hover: var(--chulapa-variant-nav-hover, var(--bs-link-hover-color));
---chulapa-skin-nav-active: var(--chulapa-variant-nav-active, var(--bs-link-color));
---chulapa-skin-nav-hover-bg: var(--bs-bg-2);
---chulapa-footer-bg: initial;
---chulapa-footer-color: initial;
---chulapa-footer-link-color: initial;
---chulapa-footer-link-hover-color: initial;
---chulapa-footer-blend: initial;
---chulapa-hero-bg: initial;
---chulapa-hero-color: initial;
-
-& :where(.table thead) {
-  --bs-table-bg: var(--bs-bg-2);
-  --bs-table-color: var(--bs-fg-body);
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: var(--bs-radius-pill);
 }
 }
 

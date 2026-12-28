@@ -3309,9 +3309,10 @@ pair up with `use-dual-mode`:
 | Butterfly | `butterfly`, `butterfly-dark`, `butterfly-dim` | Butterfly Dark from Butterfly, or Butterfly from either dark skin |
 | GitDev | `gitdev`, `gitdev-dark` | The other GitDev skin |
 | Twitter | `twitter`, `twitter-dim`, `twitter-lights-out` | Lights Out from Twitter, or Twitter from either dark skin |
-| Original light | `chulapa`, `focal`, `media`, `navi`, `pear`, `towards` | Generated |
+| Original light | `chulapa`, `focal`, `navi`, `pear`, `towards` | Generated |
 | Academic Pages | `academia` | Academic Pages' native dark palette |
 | Laurel | `laurel` | Its own dark palette |
+| Media | `media` | Its own dark palette |
 | Expressive | `expressive` | Its own dark palette |
 | Glass | `glass` | Its own dark palette |
 | Charcoal | `charcoal` | Its own dark palette |
