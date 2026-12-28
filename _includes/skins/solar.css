@@ -157,38 +157,7 @@
   --bs-fg-2: var(--bs-fg-body);
 }
 
-/* Bootswatch's component styles, in the cascade layers its compiled CSS
-   puts them in and with their own selectors, so Bootstrap's later and more
-   specific rules and the utilities still win over them as they do there.
-   Each rule restates what the compiled theme changes in Bootstrap's. */
-
-@layer forms {
-  :where(&) .form-control:where(:not(.combobox-control, .form-control-plaintext)) {
-    --bs-control-border-color: var(--bs-border-emphasized);
-  }
-  :where(&) .form-control:where(:not(.form-control-plaintext)) {
-    --bs-control-box-shadow: none;
-  }
-  :where(&) .form-control-plaintext:where(:not(.combobox-control)) {
-    --bs-control-border-color: var(--bs-border-emphasized);
-  }
-  :where(&) .form-control-plaintext {
-    --bs-control-box-shadow: none;
-  }
-  :where(&) .check {
-    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-  :where(&) .radio {
-    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-  :where(&) .switch {
-    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-    --bs-switch-border-color: var(--bs-switch-bg);
-  }
-  :where(&) .form-range:where(:not(.form-range-input)) {
-    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-  }
-}
+{% include skins/bootswatch-forms.css %}
 
 @layer components {
   :where(&) .breadcrumb {
@@ -277,29 +246,7 @@
     color: inherit;
     text-decoration: underline;
   }
-  :where(&) h1,
-  :where(&) .h1,
-  :where(&) h2,
-  :where(&) .h2,
-  :where(&) h3,
-  :where(&) .h3 {
-    letter-spacing: var(--chulapa-heading-letter-spacing);
-  }
-  :where(&) .nav-pills-vertical {
-    --bs-nav-pills-border-radius: var(--bs-radius-7);
-    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
-  }
-  :where(&) h1,
-  :where(&) h2,
-  :where(&) h3,
-  :where(&) h4,
-  :where(&) h5,
-  :where(&) h6 {
-    text-wrap: balance;
-  }
-  :where(&) .table {
-    font-variant-numeric: tabular-nums;
-  }
+  {% include skins/bootswatch-typography.css %}
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);

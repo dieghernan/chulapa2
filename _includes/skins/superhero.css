@@ -193,34 +193,7 @@
 & .callout-warning { --_superhero-callout-bg: var(--bs-warning-bg); }
 & .callout-caution { --_superhero-callout-bg: var(--bs-danger-bg); }
 
-@layer forms {
-  :where(&) .form-control {
-    --bs-control-border-color: var(--bs-border-emphasized);
-    --bs-control-box-shadow: none;
-  }
-
-  :where(&) .form-control-plaintext {
-    --bs-control-border-color: var(--bs-border-emphasized);
-    --bs-control-box-shadow: none;
-  }
-
-  :where(&) .check {
-    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-
-  :where(&) .radio {
-    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-
-  :where(&) .switch {
-    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-    --bs-switch-border-color: var(--bs-switch-bg);
-  }
-
-  :where(&) .form-range:where(:not(.form-range-input)) {
-    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-  }
-}
+{% include skins/bootswatch-forms.css combobox=true %}
 
 @layer components {
   :where(&) .accordion {

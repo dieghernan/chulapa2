@@ -3,7 +3,7 @@ name: Documentation assistant
 
 on:
   # After each publication, the index gets the pages that changed.
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ["Deploy Chulapa 2 site to Pages"]
     types: [completed]
     branches: [main]

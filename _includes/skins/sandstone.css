@@ -341,38 +341,7 @@
     }
   }
 
-  /* Headings */
-
-  :where(&) h1,
-  :where(&) .h1,
-  :where(&) h2,
-  :where(&) .h2,
-  :where(&) h3,
-  :where(&) .h3 {
-    letter-spacing: var(--chulapa-heading-letter-spacing);
-  }
-
-  /* Vertical pills */
-
-  :where(&) .nav-pills-vertical {
-    --bs-nav-pills-border-radius: var(--bs-radius-7);
-    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
-  }
-
-  /* Typography */
-
-  :where(&) h1,
-  :where(&) h2,
-  :where(&) h3,
-  :where(&) h4,
-  :where(&) h5,
-  :where(&) h6 {
-    text-wrap: balance;
-  }
-
-  :where(&) .table {
-    font-variant-numeric: tabular-nums;
-  }
+  {% include skins/bootswatch-typography.css %}
 
   /* Bootstrap darkens hover and active fills with relative colors, which turn
      a tinted gray pinkish. Mix toward black instead. */

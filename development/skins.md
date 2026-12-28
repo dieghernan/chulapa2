@@ -26,6 +26,9 @@ migration from chulapa is in this file's Git log, under its former name,
 | `navbar.css`, `controls.css`, `roles.css` | Shared rules. A change here affects every skin that includes them. |
 | `adapt-scheme.css` | Generates the other mode of a skin that has only one. |
 | `subtle-callouts.css`, `filled-callouts.css` | Callouts that match tinted or filled alerts. |
+| `navbar-ink.css` | Menus and focus rings in the navbar's text color, for navbars on the primary. |
+| `bootswatch-forms.css`, `bootswatch-typography.css` | Form controls, and headings, vertical pills and tables, that several Bootswatch skins define alike. When a new Bootswatch revision changes them in one skin, give it an option or its own rules. |
+| `darkly-flatly-common.css` | Utilities and custom layers that Darkly and Flatly share. |
 | `bootswatch-hues.css` | Rebuilds the color scales from each 500 step that Bootswatch changes. |
 | `tophat.css` | Shared base of the TopHat skins. |
 

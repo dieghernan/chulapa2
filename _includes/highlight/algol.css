@@ -4,19 +4,19 @@
 .highlight pre { background: #ffffff; }
 .highlight .c { color: #888; font-style: italic } /* Comment */
 .highlight .err { border: 1px solid #F00 } /* Error */
-.highlight .k { font-weight: bold; text-decoration: underline } /* Keyword */
+.highlight .k { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword */
 .highlight .ch { color: #888; font-style: italic } /* Comment.Hashbang */
 .highlight .cm { color: #888; font-style: italic } /* Comment.Multiline */
 .highlight .cp { color: #888; font-weight: bold } /* Comment.Preproc */
 .highlight .cpf { color: #888; font-style: italic } /* Comment.PreprocFile */
 .highlight .c1 { color: #888; font-style: italic } /* Comment.Single */
 .highlight .cs { color: #888; font-weight: bold } /* Comment.Special */
-.highlight .kc { font-weight: bold; text-decoration: underline } /* Keyword.Constant */
-.highlight .kd { font-weight: bold; font-style: italic; text-decoration: underline } /* Keyword.Declaration */
-.highlight .kn { font-weight: bold; text-decoration: underline } /* Keyword.Namespace */
-.highlight .kp { font-weight: bold; text-decoration: underline } /* Keyword.Pseudo */
-.highlight .kr { font-weight: bold; text-decoration: underline } /* Keyword.Reserved */
-.highlight .kt { font-weight: bold; text-decoration: underline } /* Keyword.Type */
+.highlight .kc { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Constant */
+.highlight .kd { font-weight: bold; font-style: italic{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Declaration */
+.highlight .kn { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Namespace */
+.highlight .kp { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Pseudo */
+.highlight .kr { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Reserved */
+.highlight .kt { font-weight: bold{% unless include.plain_keywords %}; text-decoration: underline{% endunless %} } /* Keyword.Type */
 .highlight .s { color: #666; font-style: italic } /* Literal.String */
 .highlight .nb { font-weight: bold; font-style: italic } /* Name.Builtin */
 .highlight .nc { color: #666; font-weight: bold; font-style: italic } /* Name.Class */
