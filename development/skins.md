@@ -84,7 +84,7 @@ callout titles can follow them.
 - **Generated modes.** Role foregrounds, links and navbar states keep their
   OKLCH hue, with the chroma capped at 0.14. Only the lightness changes: at
   most 0.42 on light surfaces and at least 0.78 on dark ones, or 0.34 and 0.86
-  on hover. Skins with a gray primary keep gray links.
+  on hover. Skins with a gray primary keep gray links, except Media.
 - **Series progress bar.** It uses the primary foreground on `--bs-bg-3`.
   Skins with their stock palette blend in 30% of the primary base.
 - **Callout bands on landing pages.** They mix 55% of the role color with the
@@ -326,11 +326,22 @@ its White and Gray 100 themes.
   and the footer, but not in the navbar.
 - **Icons.** Academia and Media color the icons of text-colored links with the
   primary foreground, and GitDev with the link color.
-- **Tertiary text.** Butterfly Dim and Twitter Dim define their own
-  `--bs-fg-3`, because Bootstrap's gray falls below 4.5:1 on their surfaces.
+- **White labels.** Many role colors were darkened until white read at
+  4.5:1, but `contrast-color()` still chose black by a few hundredths. Their
+  `-bg` tokens are 1% or 2% darker, which tips it to white and lets a site's
+  own colors keep their automatic label.
+- **Raised surfaces.** Butterfly Dim, Twitter Dim and Listen define
+  `--bs-bg-1` to `--bs-bg-4`, lighter than their pages, and a `--bs-fg-3` that
+  reads on them. Bootstrap's are darker than those pages or blend with them.
+  GitDev Dark keeps its darker code blocks and panels on purpose.
+- **Butterfly Dim.** Links are lighter than the primary, which reads 4.4:1 on
+  the raised surfaces.
+- **GitDev.** The primary's tints and border derive from its gray. In GitDev
+  Dark, marked lines of code take the page's surface instead.
 - **GitDev Dark.** The series bar uses its lavender info color.
-- **Media.** The drawer's hover background reads 1.12:1, but its text stays
-  readable.
+- **Media.** Links take the text color in both modes, as in Medium's articles,
+  and turn gray on hover. The drawer's hover background reads 1.12:1, but its
+  text stays readable.
 
 [apple-hig]: https://developer.apple.com/design/human-interface-guidelines
 [carbon]: https://carbondesignsystem.com/

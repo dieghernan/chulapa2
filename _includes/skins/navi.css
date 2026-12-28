@@ -11,9 +11,10 @@ color-scheme: light;
 --bs-info-base: #6d3fa1;
 --bs-link-hover-color: color-mix(in srgb, var(--bs-link-color) 85%, var(--bs-fg-body));
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,white,white' %}
---bs-primary-bg: #3e6ee7;
---bs-success-bg: #00883b;
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,black,white,white' %}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #3d6de5;
+--bs-success-bg: #00873a;
 
 --chulapa-skin-nav-bg: var(--bs-secondary-base);
 --chulapa-skin-nav-fg: #808099;

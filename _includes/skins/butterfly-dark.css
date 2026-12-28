@@ -16,9 +16,10 @@ color-scheme: dark;
 --bs-info-base: #54c7ec;
 --bs-link-color: var(--bs-primary-base);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,white,black,black,black' %}
---bs-primary-bg: #0e74e2;
---bs-danger-bg: #d34044;
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,black' %}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #0e73e0;
+--bs-danger-bg: #d13f43;
 
 --chulapa-skin-nav-bg: #000000;
 --chulapa-skin-nav-fg: #ffffff;
