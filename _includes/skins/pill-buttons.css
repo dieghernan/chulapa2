@@ -1,0 +1,3 @@
+& :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
+  --bs-btn-border-radius: var(--bs-radius-pill);
+}

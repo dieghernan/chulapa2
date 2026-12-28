@@ -1,45 +1,56 @@
 color-scheme: dark;
 --chulapa-footer-color: #fff;
---chulapa-footer-link-color: #208bfe;
---chulapa-footer-link-hover-color: rgb(32.4597338936%, 64.8669467787%, 99.6971288515%);
---bs-bg-body: #161e27;
+--chulapa-footer-link-color: #4d97ff;
+--chulapa-footer-link-hover-color: #82b6ff;
+--bs-bg-body: #151d28;
 --bs-fg-body: #ffffff;
 --bs-code-color: #e9468e;
-/* Bootstrap's tertiary gray falls below 4.5:1 on this background; derive it from the skin. */
---bs-fg-3: color-mix(in oklch, var(--bs-fg-body) 55%, var(--bs-bg-body));
+/* Raised surfaces are lighter than the page and keep its blue. Bootstrap's are
+   darker than this page, and its tertiary gray falls below 4.5:1 on it. */
+--bs-bg-1: #1c2736;
+--bs-bg-2: #222e3f;
+--bs-bg-3: #29374a;
+--bs-bg-4: #394960;
+--bs-fg-3: #abb8c9;
 --bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Inter", "Roboto", sans-serif;
---bs-link-color: #208bfe;
---bs-link-hover-color: rgb(82.7723214286, 165.4107142857, 254.2276785714);
---bs-primary-base: #208bfe;
+--bs-heading-font-weight: 700;
+/* Lighter than the primary, to read on the raised surfaces. */
+--bs-link-color: #4d97ff;
+--bs-link-hover-color: #82b6ff;
+--bs-primary-base: #0f73ff;
 --bs-secondary-base: #c9d2db;
 --bs-success-base: #00a400;
 --bs-warning-base: #ffba00;
 --bs-danger-base: #fa4c51;
 --bs-info-base: #54c7ec;
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,black,black' %}
---bs-primary-bg: #1b75d7;
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,black' %}
+--bs-primary-bg: #006aff;
 --bs-success-bg: #008900;
---bs-danger-bg: #d34044;
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-danger-bg: #d13f43;
 
---chulapa-skin-nav-bg: #161e27;
+--chulapa-skin-nav-bg: #151d28;
 --chulapa-skin-nav-fg: #ffffff;
---chulapa-skin-nav-hover: #208bfe;
---chulapa-skin-nav-active: #208bfe;
+--chulapa-skin-nav-hover: #4d97ff;
+--chulapa-skin-nav-active: #4d97ff;
 --chulapa-skin-nav-disabled: #454b52;
 {% include skins/navbar.css %}
 
 & :where(.table thead) {
-  --bs-table-bg: #208bfe;
+  --bs-table-bg: #4d97ff;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {
-  --bs-pagination-hover-bg: #208bfe;
+  --bs-pagination-hover-bg: #4d97ff;
   --bs-pagination-hover-color: black;
 }
 
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+{% include skins/pill-buttons.css %}

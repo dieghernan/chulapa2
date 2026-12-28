@@ -5,8 +5,13 @@ color-scheme: dark;
 --bs-bg-body: #15202b;
 --bs-fg-body: #fff;
 --bs-code-color: #e9468e;
-/* Bootstrap's tertiary gray falls below 4.5:1 on this background; derive it from the skin. */
---bs-fg-3: color-mix(in oklch, var(--bs-fg-body) 55%, var(--bs-bg-body));
+/* Raised surfaces are lighter than the page and keep its blue. Bootstrap's are
+   darker than this page, and its tertiary gray falls below 4.5:1 on it. */
+--bs-bg-1: #1e2732;
+--bs-bg-2: #22303c;
+--bs-bg-3: #2a3946;
+--bs-bg-4: #38444d;
+--bs-fg-3: #a0a9b2;
 --bs-body-font-family: "Libre Franklin", Roboto, Helvetica, Arial, sans-serif;
 --bs-heading-font-family: "Libre Franklin", Roboto, Helvetica, Arial, sans-serif;
 --bs-heading-font-weight: 800;
@@ -19,11 +24,13 @@ color-scheme: dark;
 --bs-danger-base: #e21674;
 --bs-info-base: #7856ff;
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,white' %}
---bs-secondary-bg: #697883;
---bs-primary-bg: #177bbe;
---bs-success-bg: #00875a;
---bs-warning-bg: #bc5a00;
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,white,white,white' %}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #177abc;
+--bs-secondary-bg: #687782;
+--bs-success-bg: #008659;
+--bs-warning-bg: #ba5900;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #15202b;
 --chulapa-skin-nav-fg: #fff;
@@ -36,6 +43,7 @@ color-scheme: dark;
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {

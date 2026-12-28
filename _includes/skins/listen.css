@@ -4,10 +4,17 @@ color-scheme: dark;
 --chulapa-footer-link-hover-color: rgb(10.8235294118%, 68.862745098%, 31.5294117647%);
 --bs-bg-body: #121212;
 --bs-fg-body: #c1c2c2;
+/* Bootstrap's raised surfaces are bluish and hard to tell from this page. */
+--bs-bg-1: #1f1f1f;
+--bs-bg-2: #242424;
+--bs-bg-3: #2a2a2a;
+--bs-bg-4: #3e3e3e;
+--bs-fg-3: #a7a7a7;
 --bs-code-color: light-dark(var(--bs-fg-2), #e9468e);
---bs-body-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-family: "Raleway", Helvetica, Arial, sans-serif;
---bs-heading-font-weight: 800;
+--bs-body-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-family: "Figtree", Helvetica, Arial, sans-serif;
+--bs-heading-font-weight: 700;
+--bs-heading-color: #ffffff;
 --bs-link-hover-color: rgb(67.2040816327, 228.7959183673, 124.8530612245);
 --bs-primary-base: #1ed760;
 --bs-secondary-base: #757575;
@@ -17,10 +24,12 @@ color-scheme: dark;
 --bs-info-base: #4cb3ff;
 --bs-link-color: var(--bs-primary-base);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,black,black' %}
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,white,black,black,white,black' %}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #121212;
---chulapa-hero-color: #c1c2c2;
+--chulapa-hero-color: #ffffff;
 --chulapa-skin-nav-fg: #c1c2c2;
 --chulapa-skin-nav-hover: #1ed760;
 --chulapa-skin-nav-active: #1ed760;
@@ -47,3 +56,10 @@ color-scheme: dark;
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+/* Headings on the green surface take its label color. */
+& :where(.list-group-item.active) {
+  --bs-heading-color: currentcolor;
+}
+
+{% include skins/pill-buttons.css %}

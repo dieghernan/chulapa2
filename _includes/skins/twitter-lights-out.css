@@ -1,9 +1,15 @@
 color-scheme: dark;
---chulapa-footer-color: #c1c2c2;
+--chulapa-footer-color: #fff;
 --chulapa-footer-link-color: #1d9bf0;
 --chulapa-footer-link-hover-color: rgb(9.0980392157%, 48.6274509804%, 75.2941176471%);
 --bs-bg-body: #000;
---bs-fg-body: #c1c2c2;
+--bs-fg-body: #fff;
+/* X's neutral grays. */
+--bs-bg-1: #141414;
+--bs-bg-2: #1c1c1c;
+--bs-bg-3: #262626;
+--bs-bg-4: #383838;
+--bs-fg-3: #999999;
 --bs-code-color: #e9468e;
 --bs-body-font-family: "Libre Franklin", Roboto, Helvetica, Arial, sans-serif;
 --bs-heading-font-family: "Libre Franklin", Roboto, Helvetica, Arial, sans-serif;
@@ -17,14 +23,17 @@ color-scheme: dark;
 --bs-info-base: #7856ff;
 --bs-link-color: var(--bs-primary-base);
 
-{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='black,black,black,black,black,white' %}
---bs-primary-bg: #177bbe;
---bs-success-bg: #00875a;
---bs-warning-bg: #bc5a00;
+{% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,white,white,white' %}
+/* A hair darker than the palette, so that contrast-color() picks white labels. */
+--bs-primary-bg: #177abc;
+--bs-secondary-bg: #687782;
+--bs-success-bg: #008659;
+--bs-warning-bg: #ba5900;
+--bs-danger-bg: color-mix(in srgb, var(--bs-danger-base) 99%, black);
 
 --chulapa-skin-nav-bg: #000;
---chulapa-hero-color: #c1c2c2;
---chulapa-skin-nav-fg: #c1c2c2;
+--chulapa-hero-color: #fff;
+--chulapa-skin-nav-fg: #fff;
 --chulapa-skin-nav-hover: #1d9bf0;
 --chulapa-skin-nav-active: #1d9bf0;
 --chulapa-skin-nav-disabled: #333333;
@@ -34,6 +43,7 @@ color-scheme: dark;
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {
