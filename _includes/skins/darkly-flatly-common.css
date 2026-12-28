@@ -1,0 +1,82 @@
+{%- comment -%} The utilities and custom layers that Darkly and Flatly share. {%- endcomment -%}
+@layer utilities {
+  :where(&) .underline-primary {
+    --bs-underline-color: light-dark(var(--bs-blue-500), var(--bs-blue-200));
+  }
+  :where(&) .underline-accent {
+    --bs-underline-color: light-dark(var(--bs-purple-600), var(--bs-purple-300));
+  }
+  :where(&) .underline-secondary {
+    --bs-underline-color: light-dark(var(--bs-gray-700), var(--bs-gray-400));
+  }
+}
+
+@layer custom {
+  :where(&) h1,
+  :where(&) .h1,
+  :where(&) h2,
+  :where(&) .h2,
+  :where(&) h3,
+  :where(&) .h3 {
+    letter-spacing: var(--chulapa-heading-letter-spacing);
+  }
+  :where(&) h1,
+  :where(&) .h1 {
+    font-size: var(--bs-font-size-4xl);
+    font-weight: 900;
+  }
+  :where(&) h2,
+  :where(&) .h2 {
+    font-size: var(--bs-font-size-3xl);
+  }
+  :where(&) h3,
+  :where(&) .h3 {
+    font-size: var(--bs-font-size-2xl);
+  }
+  :where(&) :is(.btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+    letter-spacing: 0.01em;
+  }
+  :where(&) .nav-pills-vertical {
+    --bs-nav-pills-border-radius: var(--bs-radius-7);
+    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
+  }
+  :where(&) .pagination {
+    gap: 0.25rem;
+  }
+  :where(&) .pagination .page-link {
+    min-width: var(--bs-pagination-min-height);
+    font-weight: var(--bs-font-weight-bold);
+    border-radius: var(--bs-pagination-border-radius);
+  }
+  :where(&) .pagination .page-link:hover {
+    text-decoration: none;
+  }
+  :where(&) .alert {
+    color: var(--bs-theme-contrast, var(--bs-alert-color));
+    background-color: var(--bs-theme-bg, var(--bs-alert-bg));
+    border: none;
+  }
+  :where(&) .alert a,
+  :where(&) .alert .alert-link {
+    color: inherit;
+    text-decoration: underline;
+  }
+  :where(&) h1,
+  :where(&) h2,
+  :where(&) h3,
+  :where(&) h4,
+  :where(&) h5,
+  :where(&) h6 {
+    text-wrap: balance;
+  }
+  :where(&) .table {
+    font-variant-numeric: tabular-nums;
+  }
+  :where(&) .dialog-title {
+    font-size: var(--bs-font-size-md);
+    font-weight: var(--bs-heading-font-weight);
+  }
+  :where(&) .popover-header {
+    font-size: var(--bs-popover-header-font-size);
+  }
+}

@@ -1,7 +1,7 @@
 .highlight table td { padding: 5px; }
 .highlight table pre { margin: 0; }
 .highlight .hll { background-color: #3B4252 }
-.highlight pre { background: #2E3440; color: #D8DEE9 }
+.highlight pre { background: {{ include.background | default: '#2E3440' }}; color: #D8DEE9 }
 .highlight .c { color: #616E87; font-style: italic } /* Comment */
 .highlight .err { color: #BF616A } /* Error */
 .highlight .esc { color: #D8DEE9 } /* Escape */
@@ -20,7 +20,7 @@
 .highlight .cs { color: #616E87; font-style: italic } /* Comment.Special */
 .highlight .gd { color: #BF616A } /* Generic.Deleted */
 .highlight .ge { color: #D8DEE9; font-style: italic } /* Generic.Emph */
-.highlight .ges { color: #D8DEE9; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .ges { color: #D8DEE9{% unless include.plain_emphasis %}; font-weight: bold; font-style: italic{% endunless %} } /* Generic.EmphStrong */
 .highlight .gr { color: #BF616A } /* Generic.Error */
 .highlight .gh { color: #88C0D0; font-weight: bold } /* Generic.Heading */
 .highlight .gi { color: #A3BE8C } /* Generic.Inserted */

@@ -41,7 +41,7 @@
 
 .highlight .kc { color: #880000; }
 
-.highlight .no, .highlight .ni { color: #333; }
+.highlight .no { color: #333; }
 
 .highlight .ss { color: #333; }
 
@@ -63,7 +63,7 @@
 /* Entities */
 .highlight .nc { color: #06287e; }
 
-.highlight .nd { color: #06287e; }
+.highlight .nd, .highlight .ni { color: #06287e; }
 
 .highlight .nf { color: #06287e; }
 

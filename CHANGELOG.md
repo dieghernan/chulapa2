@@ -29,6 +29,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - On small screens, the "On this page" button no longer covers the end of the footer ([#303](https://github.com/dieghernan/chulapa2/pull/303)).
 - Printed pages no longer include the side table of contents or its "On this page" button ([#310](https://github.com/dieghernan/chulapa2/pull/310)).
 - Highlighted code on landing pages is readable in light mode. It takes the page's own code surface instead of the landing page's color, which hid it in skins with a dark hero ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
+- HTML entities in code, such as `&amp;`, take the color of names instead of constants in the `cobalt2`, `cran`, `oksolar`, `panda`, `selenized` and `skeletor` highlighters ([#325](https://github.com/dieghernan/chulapa2/pull/325)).
 - Marked words are readable on landing pages, also in the results of a search box placed there ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
