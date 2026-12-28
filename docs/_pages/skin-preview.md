@@ -43,7 +43,7 @@ Check colors, links and keyboard focus with your own overrides in both modes.
 See [Theming and skins]({{ '/docs/theming#skin-settings' | relative_url }}) for details.
 
 <h2 id="skin-selector">Select a skin</h2>
-<p>Compare the <a href="#bsd-navbars">Bootstrap examples</a> in the current site skin,
+<p>Pick a skin in the bar at the bottom of the screen. Compare the <a href="#bsd-navbars">Bootstrap examples</a> in the current site skin,
 with Bootstrap defaults or with a bundled skin. Browse <a href="{{ '/skins' | relative_url }}">all skins</a>
 to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0/">Bootstrap 6 documentation</a> for component details.</p>
 

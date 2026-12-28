@@ -28,10 +28,10 @@ series:
 
 {% include snippets/series-chapters.html series_id="appearance-previews" %}
 
-Choose a bundled skin to see its resolved CSS variables, or compare it
+Choose a bundled skin in the bar at the bottom of the screen to see its resolved CSS variables, or compare it
 with Bootstrap defaults and the current documentation site skin. Use the
 color mode menu in the site navigation to inspect light and dark values.
-The links below the selector carry your skin choice to the other previews.
+The links below carry your skin choice to the other previews.
 
 {% include catalog/skin-setup.md variables=true %}
 

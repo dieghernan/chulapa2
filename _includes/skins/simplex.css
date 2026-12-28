@@ -71,35 +71,7 @@
 
 {% include skins/subtle-callouts.css %}
 
-/* The drawer close button draws its focus ring in the navbar ink. */
-& .chulapa-navbar .btn-close:focus-visible {
-  outline-color: var(--chulapa-skin-nav-fg);
-}
-
-& .chulapa-navbar .navbar-nav {
-  --bs-nav-link-color: var(--bs-navbar-color);
-  --bs-nav-link-hover-color: var(--bs-navbar-hover-color);
-  --bs-nav-link-active-color: var(--bs-navbar-active-color);
-}
-
-& .chulapa-navbar .menu {
-  --bs-menu-item-color: var(--bs-navbar-color);
-}
-
-& .chulapa-navbar .nav-link:focus-visible {
-  outline-color: var(--bs-navbar-color);
-}
-
-& .chulapa-navbar .nav-link.active {
-  background-color: color-mix(in srgb, currentColor 8%, transparent);
-}
-
-& :is(.chulapa-header .btn-solid, #tags .btn-solid,
-  #chulapa-toc .nav-link, .chulapa-carousel .btn-icon,
-  .chulapa-recommendations .btn-icon, .chulapa-cloudtag .btn-icon,
-  .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
-  outline-color: var(--bs-fg-body);
-}
+{% include skins/navbar-ink.css %}
 
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-citation,
   .chulapa-spotify + p, .chulapa-post-nav, .chulapa-archive,
@@ -122,34 +94,7 @@
   --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
 }
 
-@layer forms {
-  :where(&) .form-control {
-    --bs-control-border-color: var(--bs-border-emphasized);
-    --bs-control-box-shadow: none;
-  }
-
-  :where(&) .form-control-plaintext {
-    --bs-control-border-color: var(--bs-border-emphasized);
-    --bs-control-box-shadow: none;
-  }
-
-  :where(&) .check {
-    --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-
-  :where(&) .radio {
-    --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
-  }
-
-  :where(&) .switch {
-    --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
-    --bs-switch-border-color: var(--bs-switch-bg);
-  }
-
-  :where(&) .form-range:where(:not(.form-range-input)) {
-    --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
-  }
-}
+{% include skins/bootswatch-forms.css combobox=true %}
 
 @layer components {
   :where(&) .card {
@@ -213,32 +158,7 @@
     text-decoration: none;
   }
 
-  :where(&) h1,
-  :where(&) .h1,
-  :where(&) h2,
-  :where(&) .h2,
-  :where(&) h3,
-  :where(&) .h3 {
-    letter-spacing: var(--chulapa-heading-letter-spacing);
-  }
-
-  :where(&) .nav-pills-vertical {
-    --bs-nav-pills-border-radius: var(--bs-radius-7);
-    --bs-nav-pills-link-border-radius: var(--bs-radius-5);
-  }
-
-  :where(&) h1,
-  :where(&) h2,
-  :where(&) h3,
-  :where(&) h4,
-  :where(&) h5,
-  :where(&) h6 {
-    text-wrap: balance;
-  }
-
-  :where(&) .table {
-    font-variant-numeric: tabular-nums;
-  }
+  {% include skins/bootswatch-typography.css %}
 }
 
 @layer utilities {
