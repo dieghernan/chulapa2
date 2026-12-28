@@ -818,7 +818,10 @@ body {
   --bs-avatar-size: clamp(4rem, 8vmax, 6rem);
 }
 
+/* The border keeps the shape of a transparent avatar, or of one whose
+   background matches the page's. */
 .chulapa-author .avatar-img {
+  border: 2px solid var(--bs-border-color);
   border-radius: var(--bs-avatar-border-radius);
 }
 

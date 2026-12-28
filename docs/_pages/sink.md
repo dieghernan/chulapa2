@@ -8,6 +8,28 @@ show_sidetoc: true
 h_max: 3
 mathjax: true
 mermaid: true
+date: 2026-11-28
+last_modified_at: 2026-12-28
+show_date: true
+show_sociallinks: true
+show_author: true
+citation: true
+show_bottomnavs: true
+# Only documents in a collection have neighbors, so this page names its own.
+previous:
+  title: Related and random
+  url: /demo/10-related-and-random
+next:
+  title: Mermaid diagrams
+  url: /demo/11-mermaid-diagrams
+categories: [rich-content]
+tags: [layout-default, header-base, image, galleries, video, mermaid]
+show_categories: true
+show_tags: true
+cloudcategory_url: /demo/categories
+cloudtag_url: /demo/tags
+show_related: true
+related_label: <h2 class="fs-xl">Related demos</h2>
 show_comments: true
 include_on_search: true
 show_breadcrumb: true
@@ -384,6 +406,34 @@ Do not leave [bags](#lists) unattended.
     <div class="card-footer fg-2">2 days ago</div>
   </div>
 
+### Icons
+
+<p class="fs-xs mt-3">
+  <a href="{{ '/docs/rich-content#icons' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Icons documentation
+  </a>
+</p>
+
+<p class="d-flex flex-wrap gap-5">
+  <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Madrid</span>
+  <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Saturday</span>
+  <a href="https://icons.getbootstrap.com/" aria-label="Bootstrap Icons"><i class="bi bi-bootstrap" aria-hidden="true"></i></a>
+</p>
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+```html
+<p class="d-flex flex-wrap gap-5">
+  <span><i class="bi bi-geo-alt" aria-hidden="true"></i> Madrid</span>
+  <span><i class="bi bi-calendar-event" aria-hidden="true"></i> Saturday</span>
+  <a href="https://icons.getbootstrap.com/" aria-label="Bootstrap Icons"><i class="bi bi-bootstrap" aria-hidden="true"></i></a>
+</p>
+```
+
+</details>
+
 ## Images and media
 
 <span class="d-block" id="images"></span>
@@ -556,13 +606,6 @@ gallery_alts:
 </details>
 
 ## Scientific and technical content
-
-<p class="fs-xs mt-3">
-  <a href="{{ '/docs/front-matter#citation' | relative_url }}">
-    <i class="bi bi-book" aria-hidden="true"></i>
-    Citation documentation
-  </a>
-</p>
 
 ### Mathematics
 
@@ -755,3 +798,134 @@ Leaflet's square corners.
 {% endraw %}
 
 </details>
+
+### Document lists
+
+<p class="fs-xs mt-3">
+  <a href="{{ '/docs/includes#document-lists' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Document lists documentation
+  </a>
+</p>
+
+Cards show the image, excerpt, date, categories and tags of each document.
+
+{% assign card_demos = site.demo | slice: 2, 2 %}
+{% include components/indexcards.html cacheddocs=card_demos %}
+
+A simple list takes one row for each document.
+
+{% include components/simplelist.html cacheddocs=site.demo cachedlimit=4 heading_level=4 %}
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+{% raw %}
+```liquid
+{% assign card_demos = site.demo | slice: 2, 2 %}
+{% include components/indexcards.html cacheddocs=card_demos %}
+
+{% include components/simplelist.html cacheddocs=site.demo cachedlimit=4 heading_level=4 %}
+```
+{% endraw %}
+
+</details>
+
+### Search box
+
+<p class="fs-xs mt-3">
+  <a href="{{ '/docs/includes#search-box' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Search box documentation
+  </a>
+</p>
+
+{% include search/local.html %}
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+{% raw %}
+```liquid
+{% include search/local.html %}
+```
+{% endraw %}
+
+</details>
+
+## Around the article
+
+These components have a fixed place in the page, and this page turns them on
+in its front matter.
+
+### Article header
+
+<p class="fs-xs mt-3">
+  <a href="{{ '/docs/front-matter#article-header' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Article header documentation
+  </a> · <a href="{{ '/demo/06-guest-author' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Guest author demo
+  </a>
+</p>
+
+Above the article are the breadcrumb, the publication and update dates, and
+the share links. The author card is beside the article on wide screens and
+above it on narrow ones.
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+```yaml
+date: 2026-11-28
+last_modified_at: 2026-12-28
+show_breadcrumb: true
+show_date: true
+show_sociallinks: true
+show_author: true
+```
+
+</details>
+
+### Article footer
+
+<p class="fs-xs mt-3">
+  <a href="{{ '/docs/front-matter#article-footer' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Article footer documentation
+  </a> · <a href="{{ '/docs/front-matter#citation' | relative_url }}">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    Citation documentation
+  </a> · <a href="{{ '/demo/10-related-and-random' | relative_url }}">
+    <i class="bi bi-window" aria-hidden="true"></i>
+    Related and random demo
+  </a>
+</p>
+
+After the article come [its citation](#chulapa-citation-label), the links to
+the previous and next documents, the categories and tags, the
+[related documents](#chulapa-related) and the comments.
+
+<details markdown="1" class="mt-3 mb-6">
+  <summary class="fs-xs">View source</summary>
+
+```yaml
+citation: true
+show_bottomnavs: true
+categories: [rich-content]
+tags: [layout-default, header-base, image, galleries, video, mermaid]
+show_categories: true
+show_tags: true
+cloudcategory_url: /demo/categories
+cloudtag_url: /demo/tags
+show_related: true
+related_label: <h2 class="fs-xl">Related demos</h2>
+show_comments: true
+```
+
+</details>
+
+`show_bottomnavs` works in posts and other collections, where each document
+has a previous and a next one. This page belongs to none, so its two links
+are examples.
