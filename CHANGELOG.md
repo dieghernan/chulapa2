@@ -15,9 +15,17 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
 - The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
 - The avatar of the author card has a border in the color of the skin, so its shape shows when the image is transparent or has the color of the page ([#326](https://github.com/dieghernan/chulapa2/pull/326)).
+- The Navi skin follows Algolia's current look: a deeper blue, bold headings and Inter for the text ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- The Butterfly skins follow Bluesky's current look: its new blue, bluish grays, bold headings and pill buttons ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- The Listen skin has white headings, pill buttons and the Figtree typeface instead of Raleway ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- The Media skin has its own dark palette, pill buttons, lighter headings and a darker secondary gray, and its links take the color of the text ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- Twitter Lights Out has white text and neutral grays ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- Code blocks and panels are lighter than the page in the Twitter Dim, Butterfly Dim, Listen and GitDev Dark skins, and links in Butterfly Dim are a little lighter ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 
 ### Fixed
 
+- Buttons and badges with a dark color have white labels in the Twitter, Butterfly, Navi, Media, Listen, Pear, Focal and Towards skins. Many had black ones that were hard to read ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- In the GitDev skins, subtle primary buttons are gray instead of Bootstrap's blue, and in the light one small gray text reads better on panels ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - Without JavaScript, the top navbar lists all its links, with those of the submenus, instead of a menu button and submenus that do not open ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
 - Without JavaScript, the search page says that the search needs it. Sites with their own interface texts can translate the notice with `search.noscript` ([#323](https://github.com/dieghernan/chulapa2/pull/323)).
 - On small screens, the "On this page" button no longer covers the link that has the keyboard focus ([#323](https://github.com/dieghernan/chulapa2/pull/323)).

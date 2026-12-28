@@ -43,8 +43,8 @@ const tableHeads = {
   focal: ["rgb(38, 38, 38)", "rgb(255, 255, 255)"],
   navi: ["rgb(0, 0, 51)", "rgb(255, 255, 255)"],
   listen: ["rgb(30, 215, 96)", "rgb(0, 0, 0)"],
-  "butterfly-dark": ["rgb(16, 131, 254)", "rgb(0, 0, 0)"],
-  "butterfly-dim": ["rgb(32, 139, 254)", "rgb(0, 0, 0)"],
+  "butterfly-dark": ["rgb(77, 151, 255)", "rgb(0, 0, 0)"],
+  "butterfly-dim": ["rgb(77, 151, 255)", "rgb(0, 0, 0)"],
 };
 
 for (const [skin, [background, color]] of Object.entries(tableHeads)) {
@@ -1133,7 +1133,7 @@ test("keeps Chulapa's navbar typography in the skins that customize it", async (
   for (const [skin, brandWeight, linkFont] of [
     ["gitdev", "700", /^"Inter Tight"/],
     ["focal", "700", /^"Fira Sans"/],
-    ["media", "900", /^"Mona Sans"/],
+    ["media", "700", /^"Mona Sans"/],
     ["chulapa", "700", /^"Ibarra Real Nova"/],
   ]) {
     await page.goto(`test/skins/${skin}/`);
@@ -1302,7 +1302,7 @@ for (const [skin, primaryScheme] of audited.filter(([, , alternate]) => !alterna
 test("keeps the intended article link colors of the skins", async ({ page }) => {
   for (const [skin, color] of [
     ["academia", "rgb(82, 173, 200)"],
-    ["butterfly-dark", "rgb(16, 131, 254)"],
+    ["butterfly-dark", "rgb(77, 151, 255)"],
     ["listen", "rgb(30, 215, 96)"],
     ["towards", "rgb(53, 88, 118)"],
     ["twitter-lights-out", "rgb(29, 155, 240)"],
@@ -1439,7 +1439,7 @@ test("switches between skins in the shared kitchen sink and keeps the color pref
 
 test("uses the named dark skin when a family provides one", async ({ page }) => {
   for (const [light, dark, background, linkColor] of [
-    ["butterfly", "butterfly-dark", "rgb(0, 0, 0)", "rgb(16, 131, 254)"],
+    ["butterfly", "butterfly-dark", "rgb(0, 0, 0)", "rgb(77, 151, 255)"],
     ["gitdev", "gitdev-dark", "rgb(36, 41, 47)", "rgb(88, 166, 255)"],
     ["twitter", "twitter-lights-out", "rgb(0, 0, 0)", "rgb(29, 155, 240)"],
   ]) {
