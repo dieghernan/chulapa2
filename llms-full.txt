@@ -2912,6 +2912,10 @@ The archive starts with a `#years` index linking to an anchor for each year.
 | `project_links` | | Buttons with `label`, `url` and an optional [`icon`](configuration#icons). The `label` accepts inline HTML, such as `<span class='chulapa'>`. |
 | `show_header` | | `false` hides the header in `default`. `true` adds it to `minimal`. |
 
+For `hero` and `splash`, choose a photo with a calm area behind the title. The
+text is white over a dark overlay, so a busy or very light photo, such as a map,
+makes it harder to read.
+
 See the [banner](https://dieghernan.github.io/chulapa2/demo/02-page-with-image), [post header](https://dieghernan.github.io/chulapa2/demo/03-post-header),
 [hero with project links](https://dieghernan.github.io/chulapa2/demo/04-hero-project) and
 [centered image](https://dieghernan.github.io/chulapa2/demo/09-image-header) demos.
