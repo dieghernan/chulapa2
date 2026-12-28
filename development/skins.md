@@ -330,18 +330,26 @@ its White and Gray 100 themes.
   4.5:1, but `contrast-color()` still chose black by a few hundredths. Their
   `-bg` tokens are 1% or 2% darker, which tips it to white and lets a site's
   own colors keep their automatic label.
-- **Raised surfaces.** Butterfly Dim, Twitter Dim and Listen define
-  `--bs-bg-1` to `--bs-bg-4`, lighter than their pages, and a `--bs-fg-3` that
-  reads on them. Bootstrap's are darker than those pages or blend with them.
-  GitDev Dark keeps its darker code blocks and panels on purpose.
-- **Butterfly Dim.** Links are lighter than the primary, which reads 4.4:1 on
-  the raised surfaces.
+- **Raised surfaces.** Butterfly Dim, Twitter Dim, Listen and GitDev Dark
+  define `--bs-bg-1` to `--bs-bg-4`, lighter than their pages, and a
+  `--bs-fg-3` that reads on them. Bootstrap's are darker than those pages or
+  blend with them. GitDev Dark's first one is as light as the function names in
+  code allow.
+- **Pill buttons.** The Butterfly skins, Listen and Media include
+  `pill-buttons.css`, after Bluesky, Spotify and Medium.
+- **Butterfly.** Bluesky's `#006aff` and its bluish grays. Links are darker
+  than the primary on white and lighter in the dark skins, to read on the
+  raised surfaces.
+- **Navi.** Algolia's `#003dff`. Headings, buttons and the navbar use Sora, and
+  the text uses Inter.
+- **Listen.** Figtree stands in for Spotify's own typeface.
 - **GitDev.** The primary's tints and border derive from its gray. In GitDev
   Dark, marked lines of code take the page's surface instead.
 - **GitDev Dark.** The series bar uses its lavender info color.
 - **Media.** Links take the text color in both modes, as in Medium's articles,
   and turn gray on hover. The drawer's hover background reads 1.12:1, but its
-  text stays readable.
+  text stays readable. Its dark palette is Medium's own, where the primary is
+  light, so navbars and progress bars on it take the primary's label color.
 
 [apple-hig]: https://developer.apple.com/design/human-interface-guidelines
 [carbon]: https://carbondesignsystem.com/

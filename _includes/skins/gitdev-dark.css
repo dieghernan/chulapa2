@@ -2,7 +2,13 @@ color-scheme: dark;
 --chulapa-footer-link-hover-color: rgb(34.6054901961%, 57.9764705882%, 84.6650980392%);
 --bs-bg-body: #24292f;
 --bs-fg-body: #ffffff;
---bs-fg-3: #8b949e;
+/* Slate surfaces, lighter than the page. */
+--bs-bg-1: #2a3037;
+--bs-bg-2: #323841;
+--bs-bg-3: #3a414b;
+--bs-bg-4: #4a525d;
+--bs-fg-3: #a9b2bd;
+--bs-border-color: #444c56;
 --bs-primary-base: #373e47;
 --bs-primary-fg: #a8b3c1;
 --bs-link-color: #79b8ff;

@@ -39,6 +39,7 @@ color-scheme: light;
 & :where(.table thead) {
   --bs-table-bg: #1d9bf0;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {

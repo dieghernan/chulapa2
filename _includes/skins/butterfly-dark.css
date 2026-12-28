@@ -1,43 +1,48 @@
 color-scheme: dark;
 --chulapa-footer-color: #fff;
---chulapa-footer-link-color: #1083fe;
---chulapa-footer-link-hover-color: rgb(14.5176470588%, 46.9882352941%, 81.7176470588%);
+--chulapa-footer-link-color: #4d97ff;
+--chulapa-footer-link-hover-color: #82b6ff;
 --bs-bg-body: #000000;
 --bs-fg-body: #ffffff;
 --bs-code-color: #e9468e;
 --bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Inter", "Roboto", sans-serif;
---bs-link-hover-color: rgb(66.7875, 157.35, 254.2125);
---bs-primary-base: #1083fe;
+--bs-heading-font-weight: 700;
+--bs-fg-3: #8798b0;
+--bs-link-hover-color: #82b6ff;
+--bs-primary-base: #0f73ff;
 --bs-secondary-base: #c5cfd9;
 --bs-success-base: #008900;
 --bs-warning-base: #ffba00;
 --bs-danger-base: #fa4c51;
 --bs-info-base: #54c7ec;
---bs-link-color: var(--bs-primary-base);
+--bs-link-color: #4d97ff;
 
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,black' %}
 /* A hair darker than the palette, so that contrast-color() picks white labels. */
---bs-primary-bg: #0e73e0;
+--bs-primary-bg: #006aff;
 --bs-danger-bg: #d13f43;
 
 --chulapa-skin-nav-bg: #000000;
 --chulapa-skin-nav-fg: #ffffff;
---chulapa-skin-nav-hover: #1083fe;
---chulapa-skin-nav-active: #1083fe;
+--chulapa-skin-nav-hover: #4d97ff;
+--chulapa-skin-nav-active: #4d97ff;
 --chulapa-skin-nav-disabled: #333333;
 {% include skins/navbar.css %}
 
 & :where(.table thead) {
-  --bs-table-bg: #1083fe;
+  --bs-table-bg: #4d97ff;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {
-  --bs-pagination-hover-bg: #1083fe;
+  --bs-pagination-hover-bg: #4d97ff;
   --bs-pagination-hover-color: black;
 }
 
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+{% include skins/pill-buttons.css %}

@@ -1,8 +1,8 @@
 color-scheme: dark;
 --chulapa-footer-color: #fff;
---chulapa-footer-link-color: #208bfe;
---chulapa-footer-link-hover-color: rgb(32.4597338936%, 64.8669467787%, 99.6971288515%);
---bs-bg-body: #161e27;
+--chulapa-footer-link-color: #4d97ff;
+--chulapa-footer-link-hover-color: #82b6ff;
+--bs-bg-body: #151d28;
 --bs-fg-body: #ffffff;
 --bs-code-color: #e9468e;
 /* Raised surfaces are lighter than the page and keep its blue. Bootstrap's are
@@ -15,9 +15,10 @@ color-scheme: dark;
 --bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Inter", "Roboto", sans-serif;
 /* Lighter than the primary, to read on the raised surfaces. */
+--bs-heading-font-weight: 700;
 --bs-link-color: #4d97ff;
 --bs-link-hover-color: #82b6ff;
---bs-primary-base: #208bfe;
+--bs-primary-base: #0f73ff;
 --bs-secondary-base: #c9d2db;
 --bs-success-base: #00a400;
 --bs-warning-base: #ffba00;
@@ -25,28 +26,31 @@ color-scheme: dark;
 --bs-info-base: #54c7ec;
 
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,black,white,black,white,black' %}
---bs-primary-bg: #1b75d7;
+--bs-primary-bg: #006aff;
 --bs-success-bg: #008900;
 /* A hair darker than the palette, so that contrast-color() picks white labels. */
 --bs-danger-bg: #d13f43;
 
---chulapa-skin-nav-bg: #161e27;
+--chulapa-skin-nav-bg: #151d28;
 --chulapa-skin-nav-fg: #ffffff;
---chulapa-skin-nav-hover: #208bfe;
---chulapa-skin-nav-active: #208bfe;
+--chulapa-skin-nav-hover: #4d97ff;
+--chulapa-skin-nav-active: #4d97ff;
 --chulapa-skin-nav-disabled: #454b52;
 {% include skins/navbar.css %}
 
 & :where(.table thead) {
-  --bs-table-bg: #208bfe;
+  --bs-table-bg: #4d97ff;
   --bs-table-color: black;
+  --bs-table-striped-color: black;
 }
 
 & :where(.pagination) {
-  --bs-pagination-hover-bg: #208bfe;
+  --bs-pagination-hover-bg: #4d97ff;
   --bs-pagination-hover-color: black;
 }
 
 & :where(:not(.chulapa)) {
   font-variant-ligatures: none;
 }
+
+{% include skins/pill-buttons.css %}

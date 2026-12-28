@@ -1,9 +1,10 @@
 color-scheme: light;
 --bs-fg-body: #23263b;
---bs-body-font-family: "Sora", "Roboto", sans-serif;
+--bs-body-font-family: "Inter", "Roboto", sans-serif;
 --bs-heading-font-family: "Sora", "Roboto", sans-serif;
---bs-link-color: #285bdb;
---bs-primary-base: #457aff;
+--bs-heading-font-weight: 700;
+--bs-link-color: var(--bs-primary-base);
+--bs-primary-base: #003dff;
 --bs-secondary-base: #000033;
 --bs-success-base: #00a648;
 --bs-warning-base: #f7df1e;
@@ -13,7 +14,6 @@ color-scheme: light;
 
 {% include skins/roles.css names='primary,secondary,success,warning,danger,info' labels='white,white,white,black,white,white' %}
 /* A hair darker than the palette, so that contrast-color() picks white labels. */
---bs-primary-bg: #3d6de5;
 --bs-success-bg: #00873a;
 
 --chulapa-skin-nav-bg: var(--bs-secondary-base);
@@ -31,4 +31,16 @@ color-scheme: light;
 & :where(.table thead) {
   --bs-table-bg: #000033;
   --bs-table-color: white;
+}
+
+/* The navbar and the buttons share the headings' typeface, as in Algolia. */
+& :where(.chulapa-navbar, .btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text) {
+  font-family: var(--bs-heading-font-family);
+}
+
+/* The Project link keeps a 3:1 boundary on the dark page. */
+&:where([data-bs-theme="dark"]) .chulapa-header .btn-solid.theme-primary {
+  --bs-btn-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-hover-border-color: var(--bs-primary-fg-emphasis);
+  --bs-btn-active-border-color: var(--bs-primary-fg-emphasis);
 }
