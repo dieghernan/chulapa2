@@ -384,6 +384,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-fg-body);
@@ -409,6 +410,7 @@ THE SOFTWARE.
 }
 
 @layer custom {
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -432,6 +434,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
@@ -824,6 +827,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-fg-body);
@@ -849,6 +853,7 @@ THE SOFTWARE.
 }
 
 @layer custom {
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -872,6 +877,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);

@@ -287,6 +287,7 @@ THE SOFTWARE.
 
 
 
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -315,6 +316,7 @@ THE SOFTWARE.
   .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
   outline-color: var(--bs-fg-body);
 }
+
 
 & :where(.chulapa-header .btn-solid, #tags .btn-solid,
   .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
@@ -758,6 +760,7 @@ THE SOFTWARE.
 
 
 
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -786,6 +789,7 @@ THE SOFTWARE.
   .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
   outline-color: var(--bs-fg-body);
 }
+
 
 & :where(.chulapa-header .btn-solid, #tags .btn-solid,
   .chulapa-cloudtag .badge, .chulapa-archive-years .badge,

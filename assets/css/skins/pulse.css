@@ -393,6 +393,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
@@ -663,6 +664,7 @@ THE SOFTWARE.
   :where(&) .list-group {
     overflow: hidden;
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -686,6 +688,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -1081,6 +1084,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .menu {
     --bs-menu-item-hover-color: var(--bs-primary-fg-emphasis);
@@ -1351,6 +1355,7 @@ THE SOFTWARE.
   :where(&) .list-group {
     overflow: hidden;
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -1374,6 +1379,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 

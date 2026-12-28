@@ -372,6 +372,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .btn:where(:not(.btn-link)),
   :where(&) .btn-icon:where(:not(.btn-link)),
@@ -830,6 +831,7 @@ THE SOFTWARE.
     --bs-strength-color: var(--bs-bg-2);
   }
 }
+
 
 @layer components {
   :where(&) .btn:where(:not(.btn-link)),

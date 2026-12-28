@@ -253,6 +253,7 @@ THE SOFTWARE.
 
 
 
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -281,6 +282,7 @@ THE SOFTWARE.
   .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
   outline-color: var(--bs-fg-body);
 }
+
 
 & :where(.chulapa-header .btn-solid, #tags .btn-solid,
   .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
@@ -522,6 +524,7 @@ THE SOFTWARE.
     text-decoration: underline;
   }
 
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -530,12 +533,10 @@ THE SOFTWARE.
   :where(&) .h3 {
     letter-spacing: var(--chulapa-heading-letter-spacing);
   }
-
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
-
   :where(&) h1,
   :where(&) h2,
   :where(&) h3,
@@ -544,10 +545,10 @@ THE SOFTWARE.
   :where(&) h6 {
     text-wrap: balance;
   }
-
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -803,6 +804,7 @@ THE SOFTWARE.
 
 
 
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -831,6 +833,7 @@ THE SOFTWARE.
   .chulapa-post-nav .btn-link, .chulapa-pagination .page-link):focus-visible {
   outline-color: var(--bs-fg-body);
 }
+
 
 & :where(.chulapa-header .btn-solid, #tags .btn-solid,
   .chulapa-cloudtag .badge, .chulapa-archive-years .badge,
@@ -1072,6 +1075,7 @@ THE SOFTWARE.
     text-decoration: underline;
   }
 
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -1080,12 +1084,10 @@ THE SOFTWARE.
   :where(&) .h3 {
     letter-spacing: var(--chulapa-heading-letter-spacing);
   }
-
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
-
   :where(&) h1,
   :where(&) h2,
   :where(&) h3,
@@ -1094,10 +1096,10 @@ THE SOFTWARE.
   :where(&) h6 {
     text-wrap: balance;
   }
-
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 

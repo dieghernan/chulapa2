@@ -407,6 +407,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .card {
     --bs-card-box-shadow: var(--bs-box-shadow-sm);
@@ -896,6 +897,7 @@ THE SOFTWARE.
     --bs-strength-color: var(--bs-bg-2);
   }
 }
+
 
 @layer components {
   :where(&) .card {

@@ -277,7 +277,7 @@ THE SOFTWARE.
 & .callout-caution { --_callout-subtle: var(--bs-danger-bg-subtle); --_callout-border: var(--bs-danger-border); }
 
 
-/* The drawer close button draws its focus ring in the navbar ink. */
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -307,6 +307,7 @@ THE SOFTWARE.
   outline-color: var(--bs-fg-body);
 }
 
+
 & :where(.chulapa-indexcard, [data-chulapa-terms]) .badge.theme-secondary {
   --bs-secondary-contrast: var(--bs-black);
 }
@@ -324,34 +325,35 @@ THE SOFTWARE.
   --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
 }
 
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
 @layer forms {
   :where(&) .form-control {
     --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-box-shadow: none;
   }
-
   :where(&) .form-control-plaintext {
     --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-box-shadow: none;
   }
-
   :where(&) .check {
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
-
   :where(&) .radio {
     --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
-
   :where(&) .switch {
     --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-color: var(--bs-switch-bg);
   }
-
   :where(&) .form-range:where(:not(.form-range-input)) {
     --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
   }
 }
+
 
 @layer components {
   :where(&) .menu {
@@ -397,6 +399,7 @@ THE SOFTWARE.
     color: inherit;
   }
 
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -405,12 +408,10 @@ THE SOFTWARE.
   :where(&) .h3 {
     letter-spacing: var(--chulapa-heading-letter-spacing);
   }
-
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
-
   :where(&) h1,
   :where(&) h2,
   :where(&) h3,
@@ -419,10 +420,10 @@ THE SOFTWARE.
   :where(&) h6 {
     text-wrap: balance;
   }
-
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
@@ -719,7 +720,7 @@ THE SOFTWARE.
 & .callout-caution { --_callout-subtle: var(--bs-danger-bg-subtle); --_callout-border: var(--bs-danger-border); }
 
 
-/* The drawer close button draws its focus ring in the navbar ink. */
+/* The menus, focus rings and drawer close button take the navbar ink. */
 & .chulapa-navbar .btn-close:focus-visible {
   outline-color: var(--chulapa-skin-nav-fg);
 }
@@ -749,6 +750,7 @@ THE SOFTWARE.
   outline-color: var(--bs-fg-body);
 }
 
+
 & :where(.chulapa-indexcard, [data-chulapa-terms]) .badge.theme-secondary {
   --bs-secondary-contrast: var(--bs-black);
 }
@@ -766,34 +768,35 @@ THE SOFTWARE.
   --bs-progress-bar-bg: var(--bs-primary-fg-emphasis);
 }
 
+/* Bootswatch's component styles, in the cascade layers its compiled CSS
+   puts them in and with their own selectors, so Bootstrap's later and more
+   specific rules and the utilities still win over them as they do there.
+   Each rule restates what the compiled theme changes in Bootstrap's. */
+
 @layer forms {
   :where(&) .form-control {
     --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-box-shadow: none;
   }
-
   :where(&) .form-control-plaintext {
     --bs-control-border-color: var(--bs-border-emphasized);
     --bs-control-box-shadow: none;
   }
-
   :where(&) .check {
     --bs-check-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
-
   :where(&) .radio {
     --bs-radio-border-color: color-mix(in oklch, var(--bs-fg-body) 40%, transparent);
   }
-
   :where(&) .switch {
     --bs-switch-bg: color-mix(in oklch, var(--bs-fg-body) 22%, var(--bs-bg-body));
     --bs-switch-border-color: var(--bs-switch-bg);
   }
-
   :where(&) .form-range:where(:not(.form-range-input)) {
     --bs-range-track-bg: color-mix(in oklch, var(--bs-fg-body) 16%, var(--bs-bg-body));
   }
 }
+
 
 @layer components {
   :where(&) .menu {
@@ -839,6 +842,7 @@ THE SOFTWARE.
     color: inherit;
   }
 
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -847,12 +851,10 @@ THE SOFTWARE.
   :where(&) .h3 {
     letter-spacing: var(--chulapa-heading-letter-spacing);
   }
-
   :where(&) .nav-pills-vertical {
     --bs-nav-pills-border-radius: var(--bs-radius-7);
     --bs-nav-pills-link-border-radius: var(--bs-radius-5);
   }
-
   :where(&) h1,
   :where(&) h2,
   :where(&) h3,
@@ -861,10 +863,10 @@ THE SOFTWARE.
   :where(&) h6 {
     text-wrap: balance;
   }
-
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));

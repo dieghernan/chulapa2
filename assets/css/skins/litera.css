@@ -381,6 +381,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
@@ -473,6 +474,7 @@ THE SOFTWARE.
   :where(&) .list-group {
     font-size: var(--bs-font-size-sm);
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -496,6 +498,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
@@ -886,6 +889,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .btn:where(:not(.btn-lg, .btn-sm, .btn-xs)),
   :where(&) .btn-link:where(:not(.btn-lg, .btn-sm, .btn-xs)),
@@ -978,6 +982,7 @@ THE SOFTWARE.
   :where(&) .list-group {
     font-size: var(--bs-font-size-sm);
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -1001,6 +1006,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline).theme-secondary {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);

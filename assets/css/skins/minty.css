@@ -413,6 +413,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .breadcrumb {
     --bs-breadcrumb-bg: var(--bs-primary-bg-subtle);
@@ -709,6 +710,7 @@ THE SOFTWARE.
     min-width: var(--bs-pagination-min-height);
     border-radius: var(--bs-pagination-border-radius);
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -732,6 +734,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 :root:where([data-bs-theme="dark"]) {
@@ -1147,6 +1150,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .breadcrumb {
     --bs-breadcrumb-bg: var(--bs-primary-bg-subtle);
@@ -1443,6 +1447,7 @@ THE SOFTWARE.
     min-width: var(--bs-pagination-min-height);
     border-radius: var(--bs-pagination-border-radius);
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -1466,6 +1471,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
 }
 }
 

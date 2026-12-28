@@ -93,7 +93,7 @@ SOFTWARE.
 
 .highlight .kc { color: #FF628C; }
 
-.highlight .no, .highlight .ni { color: #3AD900; }
+.highlight .no { color: #3AD900; }
 
 .highlight .ss { color: #3AD900; }
 
@@ -115,7 +115,7 @@ SOFTWARE.
 /* Entities */
 .highlight .nc { color: #ffc600; }
 
-.highlight .nd { color: #ffc600; }
+.highlight .nd, .highlight .ni { color: #ffc600; }
 
 .highlight .nf { color: #ffc600; }
 

@@ -406,6 +406,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .accordion {
     --bs-accordion-bg: var(--bs-bg-2);
@@ -611,6 +612,7 @@ THE SOFTWARE.
     color: inherit;
     text-decoration: underline;
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -634,6 +636,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline):is(.theme-primary, .theme-secondary) {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
@@ -1049,6 +1052,7 @@ THE SOFTWARE.
   }
 }
 
+
 @layer components {
   :where(&) .accordion {
     --bs-accordion-bg: var(--bs-bg-2);
@@ -1254,6 +1258,7 @@ THE SOFTWARE.
     color: inherit;
     text-decoration: underline;
   }
+  
   :where(&) h1,
   :where(&) .h1,
   :where(&) h2,
@@ -1277,6 +1282,7 @@ THE SOFTWARE.
   :where(&) .table {
     font-variant-numeric: tabular-nums;
   }
+
   :where(&) :is(.btn-solid, .btn-outline):is(.theme-primary, .theme-secondary) {
     --bs-btn-hover-bg: color-mix(in oklab, var(--bs-theme-bg) 93%, var(--bs-black));
     --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
