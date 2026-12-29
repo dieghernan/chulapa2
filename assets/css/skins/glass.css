@@ -146,11 +146,11 @@
 --chulapa-footer-link-color: var(--bs-primary-fg);
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
 
-/* Glass is for what floats over the content: the navbar, menus and dialogs.
-   Dialogs carry more text, so they are more opaque. Each mode has its own
-   opacity, because light-dark() only takes colors. The light edge is part of
-   each surface's shadow. */
---glass-opacity-light: 78%;
+/* Glass is for what floats over the content: the navbar, menus, dialogs and
+   floating buttons. Dialogs carry more text, so they are more opaque. Each mode has its own
+   opacity, because light-dark() only takes colors. A faint rim follows the
+   outline of each surface, with a light line inside it in light mode. */
+--glass-opacity-light: 60%;
 --glass-opacity-dark: 71%;
 --glass-dialog-opacity-light: 88%;
 --glass-dialog-opacity-dark: 82%;
@@ -159,7 +159,8 @@
   color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-dark), transparent)
 );
 --glass-filter: blur(20px) saturate(180%);
---glass-edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 14%));
+--glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
+--glass-edge: inset 0 0 0 1px light-dark(rgb(255 255 255 / 70%), transparent);
 
 @media (prefers-reduced-transparency: reduce) {
   --glass-opacity-light: 100%;
@@ -223,6 +224,7 @@
   z-index: -1;
   content: "";
   background-color: var(--glass-nav-bg);
+  box-shadow: inset 0 -1px 0 var(--glass-rim);
   backdrop-filter: var(--glass-filter);
 }
 
@@ -234,6 +236,35 @@
   background-color: color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
 }
 
+/* The floating buttons: the menu one of navbar.style and "On this page". */
+& .chulapa-navbar .chulapa-fab-toggle,
+& .chulapa-sidetoc-toggle > .btn-solid {
+  --_glass-hover-bg: color-mix(in srgb, var(--bs-fg-body) 8%, var(--glass-nav-bg));
+  --bs-btn-color: var(--bs-fg-body);
+  --bs-btn-bg: var(--glass-nav-bg);
+  --bs-btn-border-color: var(--glass-rim);
+  --bs-btn-hover-color: var(--bs-fg-body);
+  --bs-btn-hover-bg: var(--_glass-hover-bg);
+  --bs-btn-hover-border-color: var(--glass-rim);
+  --bs-btn-active-color: var(--bs-fg-body);
+  --bs-btn-active-bg: var(--_glass-hover-bg);
+  --bs-btn-active-border-color: var(--glass-rim);
+  background-clip: padding-box;
+  box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
+  backdrop-filter: var(--glass-filter);
+}
+
+/* The shared CSS paints this one without Bootstrap's tokens. */
+& .chulapa-navbar .chulapa-fab-toggle {
+  background-color: var(--glass-nav-bg);
+  border-color: var(--glass-rim);
+
+  &:is(:hover, :active) {
+    background-color: var(--_glass-hover-bg);
+    border-color: var(--glass-rim);
+  }
+}
+
 & :where(.menu) {
   --bs-menu-bg: light-dark(
     color-mix(in srgb, #ffffff var(--glass-opacity-light), transparent),
@@ -241,6 +272,7 @@
   );
   /* Opaque, because the focus ring takes its contrast from this color. */
   --bs-menu-item-hover-bg: light-dark(var(--bs-bg-3), var(--bs-bg-4));
+  --bs-menu-border-color: var(--glass-rim);
   --bs-menu-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
   backdrop-filter: var(--glass-filter);
 }
@@ -251,6 +283,7 @@
     color-mix(in srgb, #1c1c1e var(--glass-dialog-opacity-dark), transparent)
   );
   --bs-dialog-backdrop-bg: light-dark(rgb(0 0 0 / 25%), rgb(0 0 0 / 55%));
+  --bs-dialog-border-color: var(--glass-rim);
   --bs-dialog-box-shadow: var(--glass-edge), var(--bs-box-shadow-xl);
   backdrop-filter: var(--glass-filter);
 }
@@ -266,6 +299,7 @@
 & :where(.chulapa-navbar .drawer) {
   --bs-drawer-bg: var(--glass-nav-bg);
   --bs-drawer-border-radius: var(--bs-radius-9);
+  --bs-drawer-border-color: var(--glass-rim);
   --bs-drawer-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
 }
 
@@ -512,11 +546,11 @@
 --chulapa-footer-link-color: var(--bs-primary-fg);
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
 
-/* Glass is for what floats over the content: the navbar, menus and dialogs.
-   Dialogs carry more text, so they are more opaque. Each mode has its own
-   opacity, because light-dark() only takes colors. The light edge is part of
-   each surface's shadow. */
---glass-opacity-light: 78%;
+/* Glass is for what floats over the content: the navbar, menus, dialogs and
+   floating buttons. Dialogs carry more text, so they are more opaque. Each mode has its own
+   opacity, because light-dark() only takes colors. A faint rim follows the
+   outline of each surface, with a light line inside it in light mode. */
+--glass-opacity-light: 60%;
 --glass-opacity-dark: 71%;
 --glass-dialog-opacity-light: 88%;
 --glass-dialog-opacity-dark: 82%;
@@ -525,7 +559,8 @@
   color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-dark), transparent)
 );
 --glass-filter: blur(20px) saturate(180%);
---glass-edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 14%));
+--glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
+--glass-edge: inset 0 0 0 1px light-dark(rgb(255 255 255 / 70%), transparent);
 
 @media (prefers-reduced-transparency: reduce) {
   --glass-opacity-light: 100%;
@@ -589,6 +624,7 @@
   z-index: -1;
   content: "";
   background-color: var(--glass-nav-bg);
+  box-shadow: inset 0 -1px 0 var(--glass-rim);
   backdrop-filter: var(--glass-filter);
 }
 
@@ -600,6 +636,35 @@
   background-color: color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
 }
 
+/* The floating buttons: the menu one of navbar.style and "On this page". */
+& .chulapa-navbar .chulapa-fab-toggle,
+& .chulapa-sidetoc-toggle > .btn-solid {
+  --_glass-hover-bg: color-mix(in srgb, var(--bs-fg-body) 8%, var(--glass-nav-bg));
+  --bs-btn-color: var(--bs-fg-body);
+  --bs-btn-bg: var(--glass-nav-bg);
+  --bs-btn-border-color: var(--glass-rim);
+  --bs-btn-hover-color: var(--bs-fg-body);
+  --bs-btn-hover-bg: var(--_glass-hover-bg);
+  --bs-btn-hover-border-color: var(--glass-rim);
+  --bs-btn-active-color: var(--bs-fg-body);
+  --bs-btn-active-bg: var(--_glass-hover-bg);
+  --bs-btn-active-border-color: var(--glass-rim);
+  background-clip: padding-box;
+  box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
+  backdrop-filter: var(--glass-filter);
+}
+
+/* The shared CSS paints this one without Bootstrap's tokens. */
+& .chulapa-navbar .chulapa-fab-toggle {
+  background-color: var(--glass-nav-bg);
+  border-color: var(--glass-rim);
+
+  &:is(:hover, :active) {
+    background-color: var(--_glass-hover-bg);
+    border-color: var(--glass-rim);
+  }
+}
+
 & :where(.menu) {
   --bs-menu-bg: light-dark(
     color-mix(in srgb, #ffffff var(--glass-opacity-light), transparent),
@@ -607,6 +672,7 @@
   );
   /* Opaque, because the focus ring takes its contrast from this color. */
   --bs-menu-item-hover-bg: light-dark(var(--bs-bg-3), var(--bs-bg-4));
+  --bs-menu-border-color: var(--glass-rim);
   --bs-menu-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
   backdrop-filter: var(--glass-filter);
 }
@@ -617,6 +683,7 @@
     color-mix(in srgb, #1c1c1e var(--glass-dialog-opacity-dark), transparent)
   );
   --bs-dialog-backdrop-bg: light-dark(rgb(0 0 0 / 25%), rgb(0 0 0 / 55%));
+  --bs-dialog-border-color: var(--glass-rim);
   --bs-dialog-box-shadow: var(--glass-edge), var(--bs-box-shadow-xl);
   backdrop-filter: var(--glass-filter);
 }
@@ -632,6 +699,7 @@
 & :where(.chulapa-navbar .drawer) {
   --bs-drawer-bg: var(--glass-nav-bg);
   --bs-drawer-border-radius: var(--bs-radius-9);
+  --bs-drawer-border-color: var(--glass-rim);
   --bs-drawer-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
 }
 
