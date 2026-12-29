@@ -25,6 +25,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- On small screens, the floating menu button of `navbar.style: fab` and `dual` sits closer to the corner, at the same height as the "On this page" button and Disfora's, and covers less text ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
+- In dark mode, Disfora's floating button, menus and pop-ups take the dark colors of the skin. They kept the light ones ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
 - A post that starts with its series panel and has no `excerpt` is summarized by its first paragraph in cards, feeds, search results and the page's description. Before, the panel took its place ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - The labels of progress bars are readable in the Expressive, Laurel, Academia, Lux and Versa skins in dark mode, and in Chulapa, Listen, Focal, Deeply, Mickie, Skeeblu and Wandoo. They were white on a light color ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - In the Bootstrap demo, the primary navbar takes the label color of the skin, and screen readers announce the unavailable arrows of the pagination ([#328](https://github.com/dieghernan/chulapa2/issues/328)).

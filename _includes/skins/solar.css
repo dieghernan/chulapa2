@@ -122,7 +122,7 @@
 
   {%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
   & [data-disfora-shadow-host] {
-    --dfs-fill-content: var(--bs-fg-1);
+    --dfs-fill-content: var(--chulapa-disfora-content-alt);
   }
   {%- endif %}
 
