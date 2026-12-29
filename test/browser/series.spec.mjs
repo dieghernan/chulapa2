@@ -52,6 +52,18 @@ test("links a post to its series from the article (#147)", async ({ page }) => {
   expect(graph.find((entry) => entry["@type"] === "WebPage").isPartOf).toEqual({ "@id": new URL("../../../#website", page.url()).href });
 });
 
+test("summarizes a post that starts with its series panel by its own text", async ({ page }) => {
+  const summary = "Related card fixture with a header image only.";
+  await page.goto("test/blog/");
+  const card = page.locator(".chulapa-indexcard").filter({ hasText: "Taxis after dinner" });
+  await expect(card.locator(".p-summary")).toHaveText(summary);
+  await page.goto("test/posts/night-taxi/");
+  await expect(page.locator(".chulapa-series")).toBeVisible();
+  for (const name of ['name="description"', 'property="og:description"']) {
+    await expect(page.locator(`head meta[${name}]`)).toHaveAttribute("content", summary);
+  }
+});
+
 test("shows a page's position in each of its series", async ({ page }) => {
   await page.goto("test/series/walk-start/");
   // Two series side by side; the blank-labelled one stays hidden.

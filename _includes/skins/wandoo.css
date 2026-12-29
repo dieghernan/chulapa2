@@ -16,4 +16,9 @@ color-scheme: light;
 --bs-link-color: #cc2640;
 --chulapa-hero-color: #000000;
 
+/* The primary is light, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
+
 {% include skins/subtle-callouts.css %}

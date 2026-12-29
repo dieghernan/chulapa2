@@ -72,6 +72,8 @@
 --chulapa-footer-color: var(--bs-fg-2);
 --chulapa-footer-link-color: var(--bs-primary-fg);
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
+/* The comments' main buttons are purple, like the skin's own. */
+--chulapa-comments-fill: var(--bs-primary-fg);
 {% include skins/navbar.css hover_background=true %}
 
 /* The current page takes a tonal pill, as in Material's navigation bar. */
@@ -197,4 +199,9 @@
   border-color: transparent;
   border-radius: 0;
   mask: var(--chulapa-avatar-shape) content-box;
+}
+
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }

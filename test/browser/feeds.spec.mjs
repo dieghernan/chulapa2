@@ -12,6 +12,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
   const note = home + "test/notes/market-map/";
   const canonical = note + "?label=a%26b&view=full";
   const tapas = home + "test/posts/tapas/";
+  const noteSummary = "A note from the archive fixture, in its own collection.";
   const titles = ["A map of the market stalls", "Tapas near the markets"];
 
   for (const [file, root] of [["atom.xml", "feed"], ["rss.xml", "rss"]]) {
@@ -27,6 +28,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
         entries: Array.from(doc.querySelectorAll("entry, item"), (entry) => ({
           title: entry.querySelector("title").textContent,
           id: entry.querySelector("id, guid").textContent,
+          summary: entry.querySelector("summary, description").textContent,
           url: entry.querySelector("link").getAttribute("href") ?? entry.querySelector("link").textContent,
         })),
       };
@@ -36,7 +38,9 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
     if (root === "feed") expect(xml.entryLanguages).toEqual(["en-GB", null]);
     expect(xml.self).toBe(home + file);
     if (root === "rss") expect(xml.guidPermalinks).toEqual(["true", "true"]);
-    expect(xml.entries).toEqual([
+    // The note starts with its series panel, which stays out of the summary.
+    expect(xml.entries[0].summary).toBe(`<p>${noteSummary}</p>`);
+    expect(xml.entries.map(({ title, id, url }) => ({ title, id, url }))).toEqual([
       { title: titles[0], id: root === "rss" ? note : canonical, url: canonical },
       { title: titles[1], id: tapas, url: tapas },
     ]);
@@ -52,6 +56,7 @@ test("keeps the feed entry IDs, order, and canonical URLs from Chulapa", async (
     { title: titles[1], id: tapas, url: tapas },
   ]);
   expect(feed.items[0].authors).toEqual([{ name: "Fixture Author", url: home + "test/article/" }]);
+  expect(feed.items[0].summary).toBe(noteSummary);
   expect(feed.items[0].content_html).toContain("A note from the archive fixture");
   expect(feed.items[0].image).toBe(home + "test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg");
   expect(feed.items[1].authors).toEqual([{ name: "Fixture Author", url: home + "test/article/" }]);
@@ -76,6 +81,7 @@ test("advertises all three feeds and links to them from the subscription page", 
   await expect(main.getByRole("heading", { level: 3 })).toHaveText([
     "A map of the market stalls", "Tapas near the markets",
   ]);
+  await expect(main.locator("li", { has: page.getByRole("heading", { level: 3 }) }).first().locator("p")).toHaveText("A note from the archive fixture, in its own collection.");
   for (const [file, type] of Object.entries(formats)) {
     const url = new URL(file, home);
     await expect(page.locator(`head link[rel="alternate"][type="${type}"]`)).toHaveAttribute("href", url.href);

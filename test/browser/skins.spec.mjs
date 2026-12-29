@@ -190,7 +190,7 @@ for (const [skin, corner] of [["lux", "0px"], ["charcoal", "0px"], ["expressive"
   });
 }
 
-test("glass blurs its navbar and menus, and turns opaque with reduced transparency", async ({ page, browserName }) => {
+test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque with reduced transparency", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Only Chromium emulates prefers-reduced-transparency");
   await offline(page);
   const devtools = await page.context().newCDPSession(page);
@@ -206,16 +206,29 @@ test("glass blurs its navbar and menus, and turns opaque with reduced transparen
   await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
   const navbar = page.locator("#site-header .chulapa-navbar");
   const menu = navbar.locator(".menu").first();
-  await transparency("no-preference");
-  expect(await alpha(navbar, "::before")).toBeCloseTo(0.7, 1);
-  expect(await alpha(menu)).toBeCloseTo(0.7, 1);
-  await expect(menu).toHaveCSS("backdrop-filter", /blur/);
-  // The content stays opaque.
-  expect(await alpha(page.locator(".card").first())).toBe(1);
-  await transparency("reduce");
-  expect(await alpha(navbar, "::before")).toBe(1);
-  expect(await alpha(menu)).toBe(1);
-  await expect(menu).toHaveCSS("backdrop-filter", "none");
+  const drawer = navbar.locator(".drawer");
+  const dialog = page.locator(".chulapa-search-dialog");
+  for (const [mode, glass, dialogGlass] of [["light", 0.78, 0.88], ["dark", 0.71, 0.82]]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await transparency("no-preference");
+    await colorMode(page).choose(mode);
+    expect(await alpha(navbar, "::before")).toBeCloseTo(glass, 2);
+    expect(await alpha(menu)).toBeCloseTo(glass, 2);
+    expect(await alpha(dialog)).toBeCloseTo(dialogGlass, 2);
+    await expect(menu).toHaveCSS("backdrop-filter", /blur/);
+    // The content stays opaque.
+    expect(await alpha(page.locator(".card").first())).toBe(1);
+    await transparency("reduce");
+    expect(await alpha(navbar, "::before")).toBe(1);
+    expect(await alpha(menu)).toBe(1);
+    expect(await alpha(dialog)).toBe(1);
+    await expect(menu).toHaveCSS("backdrop-filter", "none");
+    // On phones, the navbar's links are in a drawer.
+    await page.setViewportSize({ width: 390, height: 900 });
+    expect(await alpha(drawer)).toBe(1);
+    await transparency("no-preference");
+    expect(await alpha(drawer)).toBeCloseTo(glass, 2);
+  }
 });
 
 test("expressive keeps Material's palette, pills and tonal hero in both modes", async ({ page }) => {
@@ -992,6 +1005,11 @@ for (const [skin, scheme, alternate] of audited) {
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
+      // Bootstrap starts the carousels on load. Keep them on the first image,
+      // so that a slow audit does not measure an active indicator.
+      await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
+        for (const carousel of document.querySelectorAll("[data-bs-autoplay='true']")) carousel.dataset.bsInterval = "3600000";
+      }));
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
@@ -1099,6 +1117,27 @@ for (const [skin, scheme, alternate] of audited) {
     expect((await readContrast(page.locator(".chulapa-sidetoc .drawer-title"))).text, `${skin} title`).toBeGreaterThanOrEqual(4.5);
     for (const name of ["The market", "The tables"]) {
       expect((await readContrast(index.getByRole("link", { name, exact: true }))).text, `${skin} column ${name}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
+// Bootstrap's white progress labels disappear on a light primary (#328).
+for (const skin of ["academia", "chulapa", "deeply", "expressive", "focal", "laurel", "listen", "lux", "media", "mickie", "skeeblu", "versa", "wandoo"]) {
+  test(`${skin} keeps the labels of progress bars and primary navbars readable`, async ({ page }) => {
+    await page.goto(`test/skins/${skin}/`, { waitUntil: "domcontentloaded" });
+    await page.locator("#states").evaluate((anchor) => {
+      anchor.insertAdjacentHTML("afterend", `
+        <div class="progress" role="progressbar" aria-label="Sample" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar w-50" data-sample="bar">50%</div>
+        </div>
+        <div class="navbar bg-primary"><span data-sample="navbar" style="color: var(--bs-primary-contrast)">Label</span></div>
+      `);
+    });
+    for (const mode of ["light", "dark"]) {
+      await page.locator("html").evaluate((root, mode) => { root.dataset.bsTheme = mode; }, mode);
+      for (const sample of ["bar", "navbar"]) {
+        expect((await readContrast(page.locator(`[data-sample="${sample}"]`))).text, `${sample} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 }

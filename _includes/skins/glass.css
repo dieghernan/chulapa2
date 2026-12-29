@@ -69,16 +69,25 @@
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
 
 /* Glass is for what floats over the content: the navbar, menus and dialogs.
-   Dialogs carry more text, so they are more opaque. The light edge is part of
+   Dialogs carry more text, so they are more opaque. Each mode has its own
+   opacity, because light-dark() only takes colors. The light edge is part of
    each surface's shadow. */
---glass-opacity: 70%;
---glass-dialog-opacity: 86%;
+--glass-opacity-light: 78%;
+--glass-opacity-dark: 71%;
+--glass-dialog-opacity-light: 88%;
+--glass-dialog-opacity-dark: 82%;
+--glass-nav-bg: light-dark(
+  color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-light), transparent),
+  color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-dark), transparent)
+);
 --glass-filter: blur(20px) saturate(180%);
 --glass-edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 14%));
 
 @media (prefers-reduced-transparency: reduce) {
-  --glass-opacity: 100%;
-  --glass-dialog-opacity: 100%;
+  --glass-opacity-light: 100%;
+  --glass-opacity-dark: 100%;
+  --glass-dialog-opacity-light: 100%;
+  --glass-dialog-opacity-dark: 100%;
   --glass-filter: none;
 }
 
@@ -95,7 +104,7 @@
   inset: 0;
   z-index: -1;
   content: "";
-  background-color: color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity), transparent);
+  background-color: var(--glass-nav-bg);
   backdrop-filter: var(--glass-filter);
 }
 
@@ -108,7 +117,10 @@
 }
 
 & :where(.menu) {
-  --bs-menu-bg: color-mix(in srgb, light-dark(#ffffff, #2c2c2e) var(--glass-opacity), transparent);
+  --bs-menu-bg: light-dark(
+    color-mix(in srgb, #ffffff var(--glass-opacity-light), transparent),
+    color-mix(in srgb, #2c2c2e var(--glass-opacity-dark), transparent)
+  );
   /* Opaque, because the focus ring takes its contrast from this color. */
   --bs-menu-item-hover-bg: light-dark(var(--bs-bg-3), var(--bs-bg-4));
   --bs-menu-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
@@ -116,7 +128,10 @@
 }
 
 & :where(.dialog:not(.chulapa-fab-menu)) {
-  --bs-dialog-bg: color-mix(in srgb, light-dark(#ffffff, #1c1c1e) var(--glass-dialog-opacity), transparent);
+  --bs-dialog-bg: light-dark(
+    color-mix(in srgb, #ffffff var(--glass-dialog-opacity-light), transparent),
+    color-mix(in srgb, #1c1c1e var(--glass-dialog-opacity-dark), transparent)
+  );
   --bs-dialog-backdrop-bg: light-dark(rgb(0 0 0 / 25%), rgb(0 0 0 / 55%));
   --bs-dialog-box-shadow: var(--glass-edge), var(--bs-box-shadow-xl);
   backdrop-filter: var(--glass-filter);
@@ -131,7 +146,7 @@
 }
 
 & :where(.chulapa-navbar .drawer) {
-  --bs-drawer-bg: color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity), transparent);
+  --bs-drawer-bg: var(--glass-nav-bg);
   --bs-drawer-border-radius: var(--bs-radius-9);
   --bs-drawer-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
 }

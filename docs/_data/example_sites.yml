@@ -27,7 +27,7 @@
   url: https://dieghernan.github.io/celestial_data/
   repo: https://github.com/dieghernan/celestial_data
   image: celestial-data.webp
-  skin: gitdev-dark
+  skin: butterfly-dim
   text: Datasets of stars, constellations and the Milky Way, with previews.
 - name: Leaflet-providersESP
   url: https://dieghernan.github.io/leaflet-providersESP/
@@ -56,3 +56,9 @@
   image: chulapa2-101.webp
   skin: media
   text: The sample site of the 101 template, ready to copy and make your own.
+- name: chulapa2-remote
+  url: https://dieghernan.github.io/chulapa2-remote/
+  repo: https://github.com/dieghernan/chulapa2-remote
+  image: chulapa2-remote.webp
+  skin: expressive
+  text: A sample site that loads the theme with remote_theme, ready to fork.

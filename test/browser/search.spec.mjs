@@ -320,6 +320,9 @@ test("keeps the series navigation out of the index", async ({ request }) => {
   expect(start.content).toContain("The first stop of the market walk");
   expect(start.content).not.toContain("Part 1 of 4");
   expect(start.content).not.toContain("Series index");
+  // Nor in the automatic excerpt of a post that starts with the panel.
+  const post = documents.find(({ url }) => url.endsWith("/test/posts/night-taxi/"));
+  expect(post.excerpt).toBe("Related card fixture with a header image only.");
 });
 
 test("lists a page's lighter image as its thumbnail", async ({ request }) => {

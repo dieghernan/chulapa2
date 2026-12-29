@@ -26,8 +26,14 @@ for (const [size, width] of Object.entries(widths)) {
     // Bottom end below lg, top end from lg, as in chulapa.
     const box = await button.boundingBox();
     expect(box.x + box.width).toBeGreaterThan(width - 60);
-    if (width < 1024) expect(box.y).toBeGreaterThan(800 - 140);
-    else expect(box.y).toBeLessThan(60);
+    if (width < 1024) {
+      // As far from the bottom as the "On this page" pill, and beside it.
+      const pill = await page.locator(".chulapa-sidetoc-toggle > button").boundingBox();
+      expect(box.y + box.height).toBeCloseTo(pill.y + pill.height, 0);
+      expect(box.x).toBeGreaterThan(pill.x + pill.width);
+    } else {
+      expect(box.y).toBeLessThan(60);
+    }
 
     await button.focus();
     await page.keyboard.press("Enter");

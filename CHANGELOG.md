@@ -23,11 +23,18 @@ The version number now points to the first stable release, `v1.0.0`. A site on `
 - The Butterfly skins follow Bluesky's current look: its new blue, bluish grays, bold headings and pill buttons ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - The Listen skin has white headings, pill buttons and the Figtree typeface instead of Raleway ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - The Media skin has its own dark palette, pill buttons, lighter headings and a darker secondary gray, and its links take the color of the text ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
+- The blog pagination of the documentation, which sites copy, shows the arrows that lead nowhere in gray instead of leaving a gap, and stays centered on every page. It shows up to `paginator_maxnum` numbers on wide screens and 3 on phones. To use it, copy the [updated example](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html) ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - Twitter Lights Out has white text and neutral grays ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - Code blocks and panels are lighter than the page in the Twitter Dim, Butterfly Dim, Listen and GitDev Dark skins, and links in Butterfly Dim are a little lighter ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 
 ### Fixed
 
+- On small screens, the floating menu button of `navbar.style: fab` and `dual` sits closer to the corner, at the same height as the "On this page" button and Disfora's, and covers less text ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
+- In dark mode, Disfora's floating button, menus and pop-ups take the dark colors of the skin. They kept the light ones ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
+- A post that starts with its series panel and has no `excerpt` is summarized by its first paragraph in cards, feeds, search results and the page's description. Before, the panel took its place ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- The labels of progress bars are readable in the Expressive, Laurel, Academia, Lux and Versa skins in dark mode, and in Chulapa, Listen, Focal, Deeply, Mickie, Skeeblu and Wandoo. They were white on a light color ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- In the Bootstrap demo, the primary navbar takes the label color of the skin, and screen readers announce the unavailable arrows of the pagination ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- The checkboxes of task lists have a name for screen readers. Sites with their own interface texts can translate it with `task` ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - Buttons and badges with a dark color have white labels in the Twitter, Butterfly, Navi, Media, Listen, Pear, Focal and Towards skins. Many had black ones that were hard to read ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - In the GitDev skins, subtle primary buttons are gray instead of Bootstrap's blue, and in the light one small gray text reads better on panels ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - Without JavaScript, the top navbar lists all its links, with those of the submenus, instead of a menu button and submenus that do not open ([#323](https://github.com/dieghernan/chulapa2/pull/323)).

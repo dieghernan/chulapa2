@@ -8,7 +8,7 @@
   that starts with a block element, such as <p>.
 {%- endcomment -%}
 {%- assign excerpt_html = '' -%}
-{%- assign excerpt_source = include.document.excerpt | strip -%}
+{%- include snippets/excerpt-source.html document=include.document -%}
 {%- assign excerpt_start = excerpt_source | split: '>' | first | split: ' ' | first | downcase -%}
 {%- assign excerpt_blocks = '<p,<blockquote,<ul,<ol,<dl,<h1,<h2,<h3,<h4,<h5,<h6,<div,<figure,<table,<pre,<hr,<section,<aside' | split: ',' -%}
 {%- if excerpt_source != empty and excerpt_blocks contains excerpt_start -%}

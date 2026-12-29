@@ -23,7 +23,8 @@
   {%- assign metadata_description = site.description | markdownify | strip_html | normalize_whitespace -%}
 {%- endif -%}
 {%- if metadata_description == empty -%}
-  {%- assign metadata_description = page.excerpt | markdownify | strip_html | normalize_whitespace | default: metadata_subtitle -%}
+  {%- include snippets/excerpt-source.html document=page -%}
+  {%- assign metadata_description = excerpt_source | markdownify | strip_html | normalize_whitespace | default: metadata_subtitle -%}
 {%- endif -%}
 {%- include snippets/document-images.html document=page -%}
 {%- assign metadata_page_image = resolved_document_image -%}

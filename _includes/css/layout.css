@@ -92,15 +92,16 @@
    ========================================================================== */
 
 /* As in chulapa: a round button in the navbar's colors, at the bottom end
-   below lg and at the top end from lg. Its menu covers the page with the
+   below lg, as far from the edges as the "On this page" pill and Disfora's
+   button, and at the top end from lg. Its menu covers the page with the
    navbar surface, grown as a circle from the button, and the links slide in
    with a bounce. The nav takes no room of its own. */
 .chulapa-navbar-fab {
   --bs-navbar-padding-y: 0;
   --bs-navbar-min-height: 0;
   --chulapa-fab-size: 3.5rem;
-  --chulapa-fab-inset-x: var(--bs-spacer-7);
-  --chulapa-fab-inset-y: var(--bs-spacer-12);
+  --chulapa-fab-inset-x: var(--bs-spacer-5);
+  --chulapa-fab-inset-y: var(--bs-spacer-5);
   --chulapa-fab-center-x: calc(100% - var(--chulapa-fab-inset-x) - var(--chulapa-fab-size) / 2);
   --chulapa-fab-center-y: calc(100% - var(--chulapa-fab-inset-y) - var(--chulapa-fab-size) / 2);
   --chulapa-fab-slide-from: -100vw;
@@ -118,6 +119,7 @@
 
 @media (width >= 1024px) {
   .chulapa-navbar-fab {
+    --chulapa-fab-inset-x: var(--bs-spacer-7);
     --chulapa-fab-inset-y: var(--bs-spacer-7);
     --chulapa-fab-center-y: calc(var(--chulapa-fab-inset-y) + var(--chulapa-fab-size) / 2);
   }
@@ -1267,6 +1269,8 @@ body {
   --bs-pagination-active-color: var(--_pagination-fill-color);
   --bs-pagination-active-bg: var(--_pagination-fill);
   --bs-pagination-active-border-color: var(--_pagination-fill);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: transparent;
 }
 
 /* A compact group in the middle instead of chulapa's row spread across the

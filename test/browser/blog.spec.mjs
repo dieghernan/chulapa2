@@ -5,16 +5,43 @@ import { readContrast } from "./contrast.mjs";
 const pagination = (page) => page.getByRole("navigation", { name: "Blog pages" });
 const pageNumbers = (page) => pagination(page).locator(".chulapa-pagination-inner .page-link");
 
+async function expectUnavailable(nav, name) {
+  const link = nav.getByRole("link", { name });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("aria-disabled", "true");
+  await expect(link).not.toHaveAttribute("href");
+}
+
+test("keeps the pagination centered below the cards, with 3 numbers on phones", async ({ page }) => {
+  await page.goto("test/blog/");
+  const last = await pagination(page).getByRole("link", { name: "Last page" }).getAttribute("href");
+  for (const path of ["test/blog/", "test/blog/page2/", last]) {
+    await page.goto(path);
+    for (const [width, numbers] of [[320, 3], [390, 3], [1280, 4]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(pageNumbers(page).filter({ visible: true }), `${path} at ${width}px`).toHaveCount(numbers);
+      await expect(pagination(page).getByRole("link", { name: /^Page \d/ }).and(page.locator("[aria-current]"))).toBeVisible();
+      const offset = await page.evaluate(() => {
+        const middle = (first, last) => (first.getBoundingClientRect().left + last.getBoundingClientRect().right) / 2;
+        const links = [...document.querySelectorAll(".chulapa-pagination .page-link")];
+        const card = document.querySelector(".chulapa-indexcard");
+        return middle(links[0], links.at(-1)) - middle(card, card);
+      });
+      expect(Math.abs(offset), `${path} at ${width}px`).toBeLessThanOrEqual(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+  }
+});
+
 test("pages through the blog with chulapa's pagination", async ({ page }) => {
   await page.goto("test/blog/");
   const nav = pagination(page);
   // paginate: 2 cards on each page.
   await expect(page.locator(".chulapa-indexcard")).toHaveCount(2);
-  // First and previous stay hidden on the first page, keeping the row's spacing.
-  await expect(nav.getByRole("link", { name: "First page" })).toBeHidden();
-  await expect(nav.getByRole("link", { name: "Previous page" })).toBeHidden();
-  // paginator_maxnum: 3 numbers, the current one marked.
-  await expect(pageNumbers(page)).toHaveText(["Page 1", "Page 2", "Page 3"]);
+  // First and previous lead nowhere on the first page.
+  for (const name of ["First page", "Previous page"]) await expectUnavailable(nav, name);
+  // paginator_maxnum: 4 numbers, the current one marked.
+  await expect(pageNumbers(page)).toHaveText(["Page 1", "Page 2", "Page 3", "Page 4"]);
   await expect(nav.getByRole("link", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
   const last = nav.getByRole("link", { name: "Last page" });
   const total = Number((await last.getAttribute("href")).match(/page(\d+)\/$/)[1]);
@@ -23,15 +50,13 @@ test("pages through the blog with chulapa's pagination", async ({ page }) => {
   await nav.getByRole("link", { name: "Next page" }).click();
   await expect(page).toHaveURL(/\/test\/blog\/page2\/$/);
   await expect(nav.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
-  // Previous already reaches the first page.
-  await expect(nav.getByRole("link", { name: "First page" })).toBeHidden();
+  await expect(nav.getByRole("link", { name: "First page" })).toHaveAttribute("href", /\/test\/blog\/$/);
   await expect(nav.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", /\/test\/blog\/$/);
 
   await last.click();
   await expect(page).toHaveURL(new RegExp(`/test/blog/page${total}/$`));
-  await expect(pageNumbers(page)).toHaveText([total - 2, total - 1, total].map((number) => `Page ${number}`));
-  await expect(nav.getByRole("link", { name: "Next page" })).toBeHidden();
-  await expect(nav.getByRole("link", { name: "Last page" })).toBeHidden();
+  await expect(pageNumbers(page)).toHaveText([total - 3, total - 2, total - 1, total].map((number) => `Page ${number}`));
+  for (const name of ["Next page", "Last page"]) await expectUnavailable(nav, name);
   await nav.getByRole("link", { name: "First page" }).click();
   await expect(page).toHaveURL(/\/test\/blog\/$/);
 });
