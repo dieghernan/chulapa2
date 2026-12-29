@@ -81,7 +81,7 @@ test("advertises all three feeds and links to them from the subscription page", 
   await expect(main.getByRole("heading", { level: 3 })).toHaveText([
     "A map of the market stalls", "Tapas near the markets",
   ]);
-  await expect(main.getByRole("listitem").first().locator("p")).toHaveText("A note from the archive fixture, in its own collection.");
+  await expect(main.locator("li", { has: page.getByRole("heading", { level: 3 }) }).first().locator("p")).toHaveText("A note from the archive fixture, in its own collection.");
   for (const [file, type] of Object.entries(formats)) {
     const url = new URL(file, home);
     await expect(page.locator(`head link[rel="alternate"][type="${type}"]`)).toHaveAttribute("href", url.href);
