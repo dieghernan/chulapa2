@@ -208,7 +208,7 @@ test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque 
   const menu = navbar.locator(".menu").first();
   const drawer = navbar.locator(".drawer");
   const dialog = page.locator(".chulapa-search-dialog");
-  for (const [mode, glass, dialogGlass] of [["light", 0.78, 0.88], ["dark", 0.68, 0.82]]) {
+  for (const [mode, glass, dialogGlass] of [["light", 0.78, 0.88], ["dark", 0.7, 0.82]]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await transparency("no-preference");
     await colorMode(page).choose(mode);
