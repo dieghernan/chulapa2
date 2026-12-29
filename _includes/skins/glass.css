@@ -69,9 +69,10 @@
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
 
 /* Glass is for what floats over the content: the navbar, menus, dialogs and
-   floating buttons. Dialogs carry more text, so they are more opaque. Each mode has its own
-   opacity, because light-dark() only takes colors. A faint rim follows the
-   outline of each surface, with a light line inside it in light mode. */
+   floating buttons. Dialogs carry more text, so they are more opaque. Each
+   mode has its own opacity, because light-dark() only takes colors. A faint
+   rim follows the outline of each surface, with a light line inside it in
+   light mode. */
 --glass-opacity-light: 60%;
 --glass-opacity-dark: 71%;
 --glass-dialog-opacity-light: 88%;
@@ -84,12 +85,16 @@
 --glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
 --glass-edge: inset 0 0 0 1px light-dark(rgb(255 255 255 / 70%), transparent);
 
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   --glass-opacity-light: 100%;
   --glass-opacity-dark: 100%;
   --glass-dialog-opacity-light: 100%;
   --glass-dialog-opacity-dark: 100%;
   --glass-filter: none;
+}
+
+@media (prefers-contrast: more) {
+  --glass-rim: var(--bs-fg-4);
 }
 
 {% include skins/navbar.css hover_background=true %}
@@ -154,6 +159,8 @@
   );
   /* Opaque, because the focus ring takes its contrast from this color. */
   --bs-menu-item-hover-bg: light-dark(var(--bs-bg-3), var(--bs-bg-4));
+  /* Concentric with the menu: its radius less its padding. */
+  --bs-menu-item-border-radius: var(--bs-radius-6);
   --bs-menu-border-color: var(--glass-rim);
   --bs-menu-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
   backdrop-filter: var(--glass-filter);
@@ -175,6 +182,15 @@
 @media (width >= 576px) {
   & :where(.dialog:not([class*="dialog-fullscreen"]), .sm-down\:dialog-fullscreen) {
     --bs-dialog-border-radius: var(--bs-radius-9);
+  }
+}
+
+/* A dialog that fills the screen, as the search one does on phones, has no
+   page around it to show. */
+@media (width < 576px) {
+  & :where(.dialog[class*="dialog-fullscreen"]) {
+    --glass-dialog-opacity-light: 100%;
+    --glass-dialog-opacity-dark: 100%;
   }
 }
 

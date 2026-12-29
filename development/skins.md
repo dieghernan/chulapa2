@@ -325,7 +325,8 @@ the refraction of Liquid Glass.
 - **Glass.** Only what floats is translucent, as the guidelines ask: the
   navbar, its drawer, menus, dialogs, the floating menu button and "On this
   page". The table of contents drawer stays opaque, and so does
-  everything with `prefers-reduced-transparency`. Check the glass with that
+  everything with `prefers-reduced-transparency` or `prefers-contrast: more`,
+  and a dialog that fills a phone's screen. Check the glass with that
   preference off: Windows sets it when its transparency effects are off.
 - **Opacity.** Each mode has its own. Over plain black in light mode and plain
   white in dark mode, the current link of the navbar reads 5.06:1 and 4.63:1.
@@ -333,7 +334,8 @@ the refraction of Liquid Glass.
 - **Rim.** A faint line follows the outline of each surface. On the floating
   buttons it reads 1.32:1 on the light page and 2.16:1 on the dark one, below
   the 3:1 of other control boundaries. Their icon and label identify them, and
-  read 4.9:1 or more.
+  read 4.9:1 or more. With `prefers-contrast: more`, the rim takes the color of
+  the fields' outline, above 3:1.
 - **Navbar.** Its glass is a `::before` layer, as in Bootstrap's
   `.navbar-translucent`, so its own background reads as transparent.
 - **Palette.** Apple's grays and its increased-contrast system colors, because
