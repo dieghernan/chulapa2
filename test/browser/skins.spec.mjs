@@ -1009,9 +1009,13 @@ for (const [skin, scheme, alternate] of audited) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
       // Bootstrap starts the carousels on load. Keep them on the first image,
-      // so that a slow audit does not measure an active indicator.
+      // so that a slow audit does not measure an active indicator. ScrollSpy
+      // also changes colors while the page settles: without it, the table of
+      // contents keeps its first link active and the others at rest.
       await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
         for (const carousel of document.querySelectorAll("[data-bs-autoplay='true']")) carousel.dataset.bsInterval = "3600000";
+        document.querySelector("[data-bs-target='#chulapa-toc']")?.removeAttribute("data-bs-spy");
+        document.querySelector("#chulapa-toc .nav-link")?.classList.add("active");
       }));
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });

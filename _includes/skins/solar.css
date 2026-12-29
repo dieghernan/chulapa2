@@ -132,6 +132,12 @@
   }
 }
 
+/* In light mode, the links of the tables of contents turn a darker green on
+   hover and focus, because Solar's own reads 2.75:1 on their surface. */
+&:where([data-bs-theme="light"]) :where(#chulapa-toc, #markdown-toc, #sidetoc) {
+  --bs-link-hover-color: var(--bs-green-700);
+}
+
 /* The search dialog takes the page's surface, where its links and muted text
    are readable, instead of the skin's dialog fill. */
 & .chulapa-search-dialog {
