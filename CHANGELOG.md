@@ -24,6 +24,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- A post that starts with its series panel and has no `excerpt` is summarized by its first paragraph in cards, feeds, search results and the page's description. Before, the panel took its place ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- The labels of progress bars are readable in the Expressive, Laurel, Academia, Lux and Versa skins in dark mode, and in Chulapa, Listen, Focal, Deeply, Mickie, Skeeblu and Wandoo. They were white on a light color ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- In the Bootstrap demo, the primary navbar takes the label color of the skin, and screen readers announce the unavailable arrows of the pagination ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- The checkboxes of task lists have a name for screen readers. Sites with their own interface texts can translate it with `task` ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - Buttons and badges with a dark color have white labels in the Twitter, Butterfly, Navi, Media, Listen, Pear, Focal and Towards skins. Many had black ones that were hard to read ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - In the GitDev skins, subtle primary buttons are gray instead of Bootstrap's blue, and in the light one small gray text reads better on panels ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - Without JavaScript, the top navbar lists all its links, with those of the submenus, instead of a menu button and submenus that do not open ([#323](https://github.com/dieghernan/chulapa2/pull/323)).

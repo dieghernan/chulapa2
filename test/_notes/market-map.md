@@ -11,6 +11,11 @@ header_type: post
 tags: [stalls, prices]
 show_date: true
 show_related: true
+series:
+  - id: night-out
+    order: 3
 ---
+
+{% include snippets/series-chapters.html %}
 
 A note from the archive fixture, in its own collection.

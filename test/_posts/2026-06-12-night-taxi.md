@@ -13,4 +13,6 @@ header_img: /test/_fixtures/juan-gomez-XO3v5IAeAR4-unsplash.jpg
 image_small: /test/assets/img/juan-gomez-small.webp
 ---
 
+{% include snippets/series-chapters.html %}
+
 Related card fixture with a header image only.

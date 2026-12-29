@@ -291,6 +291,16 @@ test("renders the public Bootstrap demo with remote sample photos", async ({ pag
   expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) expect(source).toMatch(/^https:\/\/picsum\.photos\/seed\//);
 
+  // The primary navbar follows the page's color mode, with one label color.
+  const navbar = demo.getByRole("navigation", { name: "Primary navbar example" });
+  await expect(navbar).not.toHaveAttribute("data-bs-theme");
+  const label = await navbar.locator(".navbar-brand").evaluate((brand) => getComputedStyle(brand).color);
+  for (const link of await navbar.locator(".nav-link").all()) await expect(link).toHaveCSS("color", label);
+  // The unavailable arrows have a name without ARIA on a plain span.
+  const arrow = demo.getByRole("navigation", { name: "Default pagination" }).locator(".disabled .page-link");
+  await expect(arrow).toContainText("Previous");
+  await expect(arrow).not.toHaveAttribute("aria-label");
+
   const popover = demo.locator('[data-bs-toggle="popover"]').first();
   await popover.click();
   await expect(page.locator(".popover")).toBeVisible();

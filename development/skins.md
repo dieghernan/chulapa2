@@ -153,6 +153,33 @@ keep Bootswatch's reading.
 | Vapor | Focus rings of the compositions use the body text, as in Sketchy, and the footer has no blend. |
 | Yeti | Menus, drawer title, tags and Project links use black on the primary. The footer has no blend. |
 
+### Progress bar labels
+
+Bootstrap writes them in white, whatever the primary. Lux and Versa have a
+white primary in dark mode, where the labels read 1:1, so both take the
+primary's label color: 17.4:1 and 18.1:1. It is an exception to Bootswatch,
+by maintainer decision. Their primary navbar stays dark in dark mode, and so
+its label color stays white. The other skins keep the stock reading:
+
+| Below 4.5:1 | Label |
+| --- | ---: |
+| Cerulean | 3.02:1 |
+| Cosmo | 3.97:1 |
+| Cyborg | 3.04:1 |
+| Journal | 3.14:1 |
+| Litera | 3.71:1 |
+| Lumen | 3.82:1 |
+| Materia | 3.12:1 |
+| Minty | 2.08:1 |
+| Morph | 3.29:1 |
+| Quartz | 4.03:1 |
+| Sketchy | 1.61:1 |
+| Slate | 3.91:1 |
+| Solar | 3.21:1 |
+| Superhero | 3.40:1 |
+| United | 3.65:1 |
+| Yeti | 3.85:1 |
+
 ### Quartz
 
 - Its menus, alerts, cards, list groups, toasts and popovers keep the frosted
@@ -185,6 +212,9 @@ original look; readings below 4.5:1 go in the register.
   Outline buttons use Bootstrap's role foregrounds, because TopHat's own fall
   below 4:1 in 43 of 72 cases. Graymor keeps square buttons, fields and cards.
 - **Callouts.** All 12 include `subtle-callouts.css`.
+- **Progress bars.** Deeply, Mickie, Skeeblu and Wandoo use the primary's label
+  color, because the original labels read 1.46:1 to 3.63:1. Hollar's white
+  stays at 4.48:1.
 
 ### Filled cards
 
@@ -335,6 +365,9 @@ its White and Gray 100 themes.
   `--bs-fg-3` that reads on them. Bootstrap's are darker than those pages or
   blend with them. GitDev Dark's first one is as light as the function names in
   code allow.
+- **Progress bars.** Skins with a light primary, in one mode or both, give the
+  labels the primary's label color, because Bootstrap's white disappears on it.
+  Universal keeps white, at 3.99:1.
 - **Pill buttons.** The Butterfly skins, Listen and Media include
   `pill-buttons.css`, after Bluesky, Spotify and Medium.
 - **Butterfly.** Bluesky's `#006aff` and its bluish grays. Links are darker

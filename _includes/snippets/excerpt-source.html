@@ -1,0 +1,26 @@
+{%- comment -%}
+  Sets excerpt_source to include.document's excerpt without a series panel.
+  Jekyll takes the first block of a page as its excerpt, which is the panel
+  when the page starts with snippets/series-chapters.html. The markers of the
+  panel tell it apart. Without other text in the excerpt, the first paragraph
+  after the panel takes its place.
+  A document that Jekyll has not rendered yet, such as a later post in the
+  related posts, has its source as content, so the include tag marks the panel.
+{%- endcomment -%}
+{%- assign excerpt_source = include.document.excerpt | strip -%}
+{%- if excerpt_source contains '<!-- /chulapa-search-skip -->' -%}
+  {%- assign excerpt_before = excerpt_source | split: '<!-- chulapa-search-skip -->' | first -%}
+  {%- assign excerpt_source = excerpt_source | split: '<!-- /chulapa-search-skip -->' | shift | join: ' ' | prepend: excerpt_before | strip -%}
+  {%- assign excerpt_text = excerpt_source | strip_html | strip -%}
+  {%- if excerpt_text == empty -%}
+    {%- assign excerpt_after = include.document.content | split: '<!-- /chulapa-search-skip -->' | shift | join: ' ' -%}
+    {%- if excerpt_after == empty -%}
+      {%- capture excerpt_tag_end -%}{% raw %}%}{% endraw %}{%- endcapture -%}
+      {%- assign excerpt_after = include.document.content | split: 'snippets/series-chapters.html' | shift | join: ' ' | split: excerpt_tag_end | shift | join: excerpt_tag_end | markdownify -%}
+    {%- endif -%}
+    {%- assign excerpt_source = excerpt_after | split: '<p>' | slice: 1, 1 | first | split: '</p>' | first | strip -%}
+    {%- unless excerpt_source == empty -%}
+      {%- assign excerpt_source = excerpt_source | prepend: '<p>' | append: '</p>' -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}

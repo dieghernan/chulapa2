@@ -65,4 +65,9 @@
   --bs-table-color: white;
 }
 
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
+
 {% include skins/subtle-callouts.css %}

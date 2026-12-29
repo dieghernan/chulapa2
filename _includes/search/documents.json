@@ -56,7 +56,8 @@
   {%- endfor -%}
   {%- assign search_text = search_text | strip_html | normalize_whitespace | truncatewords: search_words, '' -%}
   {%- assign search_subtitle = doc.subtitle | markdownify | strip_html | normalize_whitespace -%}
-  {%- assign search_excerpt = doc.excerpt | default: doc.description | markdownify | strip_html | normalize_whitespace -%}
+  {%- include snippets/excerpt-source.html document=doc -%}
+  {%- assign search_excerpt = excerpt_source | default: doc.description | markdownify | strip_html | normalize_whitespace -%}
   {%- assign search_title_html = doc.title | markdownify -%}
   {%- assign search_title = search_title_html | strip_html | normalize_whitespace -%}
   {%- unless search_first %},{% endunless %}{%- assign search_first = false -%}

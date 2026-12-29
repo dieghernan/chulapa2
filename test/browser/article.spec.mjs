@@ -505,7 +505,7 @@ test("shows task lists with Bootstrap's check and no bullets", async ({ page }) 
   const list = page.locator("ul.task-list");
   await expect(list).toHaveCSS("list-style-type", "none");
   await expect(list).toHaveCSS("padding-inline-start", "0px");
-  const boxes = list.getByRole("checkbox");
+  const boxes = list.getByRole("checkbox", { name: "Task" });
   await expect(boxes).toHaveCount(2);
   await expect(boxes.first()).toBeChecked();
   await expect(boxes.first()).toHaveClass(/\bcheck\b/);

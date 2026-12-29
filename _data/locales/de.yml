@@ -6,6 +6,7 @@ heading_permalink: Permalink zu %heading%
 author: Autor
 table_of_contents: Inhaltsverzeichnis
 comments: Kommentare
+task: Aufgabe
 
 disqus:
   noscript: "Aktiviere JavaScript, um die %link% zu sehen."
