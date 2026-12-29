@@ -219,6 +219,11 @@
   --bs-table-color: white;
 }
 
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
+
 /* Use the skin's tinted alert surfaces, borders and corners, and keep the
    callout's band, title and icon. */
 & :is(.callout-note, .callout-tip, .callout-important, .callout-warning,
@@ -451,6 +456,11 @@
 & :where(.table thead) {
   --bs-table-bg: light-dark(#003449, var(--bs-bg-3));
   --bs-table-color: white;
+}
+
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }
 
 /* Use the skin's tinted alert surfaces, borders and corners, and keep the

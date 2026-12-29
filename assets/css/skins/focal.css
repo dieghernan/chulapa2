@@ -199,6 +199,11 @@
   font-family: var(--bs-body-font-family);
   font-weight: 600;
 }
+
+/* The primary is light, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -398,6 +403,11 @@
 & :where(.chulapa-navbar, footer) {
   font-family: var(--bs-body-font-family);
   font-weight: 600;
+}
+
+/* The primary is light, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }
 color-scheme: dark;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */

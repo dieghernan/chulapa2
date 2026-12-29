@@ -208,6 +208,12 @@
 & :where(.btn, .btn-solid, .btn-outline, .btn-subtle, .btn-text, .btn-icon) {
   --bs-btn-border-radius: var(--bs-radius-pill);
 }
+
+
+/* The primary is light, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
 }
 :root:where([data-bs-theme="light"]) {
   & :where(.chulapa-series-progress) {
@@ -418,6 +424,11 @@
   --bs-btn-border-radius: var(--bs-radius-pill);
 }
 
+
+/* The primary is light, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
 color-scheme: light;
 /* Tint semantic surfaces while retaining Bootstrap's primitive scales. */
 --bs-bg-body: light-dark(

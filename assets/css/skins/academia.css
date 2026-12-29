@@ -215,6 +215,11 @@
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard):not(:where(.chulapa-landing *)) .bi {
   color: var(--bs-primary-fg);
 }
+
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -430,6 +435,11 @@
 /* Icons use the readable primary foreground on both page surfaces. */
 & :where(.chulapa-author, .chulapa-share-links, .chulapa-cloud-entry, .chulapa-indexcard):not(:where(.chulapa-landing *)) .bi {
   color: var(--bs-primary-fg);
+}
+
+/* The primary is light in dark mode, so progress labels take its own label color. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
 }
 }
 

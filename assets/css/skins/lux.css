@@ -628,6 +628,16 @@ THE SOFTWARE.
     font-size: var(--bs-popover-header-font-size);
   }
 }
+
+/* chulapa2's exception to Bootswatch: the primary is white in dark mode, where
+   its progress labels were white too. The primary navbar stays dark there, so
+   its label color stays white. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
+& :where(.navbar.bg-primary) {
+  --bs-primary-contrast: var(--bs-white);
+}
 }
 :root:where([data-bs-theme="dark"]) {
   & :where(.chulapa-series-progress) {
@@ -1256,6 +1266,16 @@ THE SOFTWARE.
   :where(&) .popover-header {
     font-size: var(--bs-popover-header-font-size);
   }
+}
+
+/* chulapa2's exception to Bootswatch: the primary is white in dark mode, where
+   its progress labels were white too. The primary navbar stays dark there, so
+   its label color stays white. */
+& :where(.progress, .progress-stacked) {
+  --bs-progress-bar-color: var(--bs-primary-contrast);
+}
+& :where(.navbar.bg-primary) {
+  --bs-primary-contrast: var(--bs-white);
 }
 }
 
