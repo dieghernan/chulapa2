@@ -14,6 +14,7 @@ heading_permalink: Permalink to %heading%
 author: Author
 table_of_contents: Table of contents
 comments: Comments
+task: Task
 
 disqus:
   noscript: "Please enable JavaScript to view the %link%."

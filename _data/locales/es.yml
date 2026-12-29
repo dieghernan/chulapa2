@@ -6,6 +6,7 @@ heading_permalink: Enlace permanente a %heading%
 author: Autoría
 table_of_contents: Índice
 comments: Comentarios
+task: Tarea
 
 disqus:
   noscript: "Activa JavaScript para ver los %link%."

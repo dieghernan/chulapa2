@@ -1267,6 +1267,8 @@ body {
   --bs-pagination-active-color: var(--_pagination-fill-color);
   --bs-pagination-active-bg: var(--_pagination-fill);
   --bs-pagination-active-border-color: var(--_pagination-fill);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: transparent;
 }
 
 /* A compact group in the middle instead of chulapa's row spread across the

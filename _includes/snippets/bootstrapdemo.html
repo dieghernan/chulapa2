@@ -19,8 +19,16 @@
     <h2 id="bsd-navbars">Navbars</h2>
     {%- assign navbars = 'primary,dark,light,translucent' | split: ',' -%}
     {%- for variant in navbars %}
+    {%- comment %} The primary navbar and its drawer take the label color of the skin's primary. {% endcomment %}
+    {%- assign drawer_attrs = 'class="drawer drawer-end"' -%}
+    {%- assign control_attrs = '' -%}
+    {%- assign links_attrs = '' -%}
     {%- case variant -%}
-      {%- when 'primary' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-primary" data-bs-theme="dark"' -%}
+      {%- when 'primary' -%}
+        {%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-primary" style="--bs-navbar-color: var(--bs-primary-contrast); --bs-navbar-hover-color: var(--bs-primary-contrast); --bs-navbar-active-color: var(--bs-primary-contrast); --bs-navbar-brand-color: var(--bs-primary-contrast); --bs-navbar-brand-hover-color: var(--bs-primary-contrast)"' -%}
+        {%- assign drawer_attrs = 'class="drawer drawer-end bg-primary" style="--bs-drawer-color: var(--bs-primary-contrast)"' -%}
+        {%- assign control_attrs = ' style="color: var(--bs-primary-contrast)"' -%}
+        {%- assign links_attrs = ' style="--bs-nav-link-color: var(--bs-primary-contrast); --bs-nav-link-hover-color: var(--bs-primary-contrast)"' -%}
       {%- when 'dark' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1" data-bs-theme="dark"' -%}
       {%- when 'light' -%}{%- assign navbar_attrs = 'class="navbar md:navbar-expand bg-1" data-bs-theme="light"' -%}
       {%- else -%}{%- assign navbar_attrs = 'class="navbar navbar-translucent md:navbar-expand border"' -%}
@@ -28,18 +36,18 @@
     <nav {{ navbar_attrs }} aria-label="{{ variant | capitalize }} navbar example">
       <div class="container-fluid">
         <a class="navbar-brand" href="#bsd-navbars">{{ variant | capitalize }}</a>
-        <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+        <button class="btn-icon navbar-toggler"{{ control_attrs }} type="button" data-bs-toggle="drawer"
                 data-bs-target="#bsd-navbar-{{ variant }}" aria-controls="bsd-navbar-{{ variant }}"
                 aria-label="Toggle {{ variant }} navigation">
           <span class="navbar-toggler-icon" aria-hidden="true"></span>
         </button>
-        <dialog class="drawer drawer-end" id="bsd-navbar-{{ variant }}" tabindex="-1" aria-labelledby="bsd-navbar-{{ variant }}-title">
+        <dialog {{ drawer_attrs }} id="bsd-navbar-{{ variant }}" tabindex="-1" aria-labelledby="bsd-navbar-{{ variant }}-title">
           <div class="drawer-header">
-            <p class="drawer-title h5" id="bsd-navbar-{{ variant }}-title">{{ variant | capitalize }} menu</p>
-            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+            <p class="drawer-title h5"{{ control_attrs }} id="bsd-navbar-{{ variant }}-title">{{ variant | capitalize }} menu</p>
+            <button type="button" class="btn-close"{{ control_attrs }} data-bs-dismiss="drawer" aria-label="Close"></button>
           </div>
           <div class="drawer-body">
-            <ul class="nav navbar-nav me-auto">
+            <ul class="nav navbar-nav me-auto"{{ links_attrs }}>
               <li class="nav-item"><a class="nav-link active" aria-current="page" href="#bsd-navbars">Home</a></li>
               <li class="nav-item"><a class="nav-link" href="#bsd-buttons">Features</a></li>
               <li class="nav-item"><a class="nav-link" href="#bsd-tables">Pricing</a></li>
@@ -852,7 +860,7 @@
         {%- for size in pager_sizes %}
         <nav aria-label="{{ size | capitalize }} pagination">
           <ul class="pagination{% unless size == 'default' %} pagination-{{ size }}{% endunless %} flex-wrap">
-            <li class="page-item disabled"><span class="page-link" aria-label="Previous"><span aria-hidden="true">&laquo;</span></span></li>
+            <li class="page-item disabled"><span class="page-link"><span aria-hidden="true">&laquo;</span><span class="visually-hidden">Previous</span></span></li>
             <li class="page-item active"><a class="page-link" href="#bsd-navs" aria-current="page">1</a></li>
             {%- for i in (2..5) %}
             <li class="page-item"><a class="page-link" href="#bsd-navs">{{ i }}</a></li>

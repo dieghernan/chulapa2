@@ -53,7 +53,8 @@
       Chulapa set display: block on the table instead, which shrank short
       tables and split the table from its box. Tables without attributes
       take Bootstrap's compact striped table; tables with a Kramdown class
-      keep their own. Task list boxes take Bootstrap's check.
+      keep their own. Task list boxes take Bootstrap's check and a name for
+      screen readers, which announce the state.
     {% endcomment %}
     {%- comment %} Markdown image captions become figures, so a caption takes its image's width. {% endcomment %}
     {%- capture main_open -%}
@@ -68,6 +69,10 @@
     {%- endif %}
     {%- capture page_body %}{% include snippets/figure-captions.html html=main_content %}{% endcapture %}
     {%- assign page_body = page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' %}
+    {%- if page_body contains 'class="task-list-item-checkbox check"' %}
+      {%- capture task_attrs %}class="task-list-item-checkbox check" aria-label="{{ ui.task | default: ui_en.task | escape }}"{% endcapture %}
+      {%- assign page_body = page_body | replace: 'class="task-list-item-checkbox check"', task_attrs %}
+    {%- endif %}
     {%- if page.show_comments %}
       {%- capture comments_section %}{% include components/comments.html %}{% endcapture %}
       {%- if comments_section != '' %}

@@ -63,7 +63,7 @@ sitemap: false
     {%- include snippets/document-images.html document=document -%}
     {%- assign entry_image = resolved_document_image | default: site.social_image | default: site.og_image -%}
     {%- assign entry_tags = document.tags | sort -%}
-    {%- assign entry_excerpt = document.excerpt | strip -%}
+    {%- include snippets/excerpt-source.html document=document -%}
     {%- capture item_html -%}
       {%- if document.subtitle -%}
         {{ document.subtitle | markdownify | strip }}
@@ -76,8 +76,8 @@ sitemap: false
       <dc:creator>{{ identity_name | xml_escape }}</dc:creator>
       {% endif -%}
       <title>{{ feed_plain_text | xml_escape }}</title>
-      {% if entry_excerpt != empty -%}
-      <description>{{ entry_excerpt | xml_escape }}</description>
+      {% if excerpt_source != empty -%}
+      <description>{{ excerpt_source | xml_escape }}</description>
       <content:encoded>{{ item_html | xml_escape }}</content:encoded>
       {% else -%}
       <description>{{ item_html | xml_escape }}</description>

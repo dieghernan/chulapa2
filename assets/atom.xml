@@ -88,7 +88,8 @@ sitemap: false
       <uri>{{ identity_url | absolute_url | xml_escape }}</uri>
       {%- endif %}
     </author>
-    <summary type="html">{{ document.excerpt | xml_escape }}</summary>
+    {%- include snippets/excerpt-source.html document=document %}
+    <summary type="html">{{ excerpt_source | xml_escape }}</summary>
     <category term="{{ document.collection | xml_escape }}" />
     {% for tag in entry_tags -%}
     <category term="{{ tag | xml_escape }}" />
