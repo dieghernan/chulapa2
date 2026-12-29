@@ -190,7 +190,7 @@ for (const [skin, corner] of [["lux", "0px"], ["charcoal", "0px"], ["expressive"
   });
 }
 
-test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque with reduced transparency", async ({ page, browserName }) => {
+test("glass blurs its navbar, menus, dialogs and floating button in both modes, and turns opaque with reduced transparency", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Only Chromium emulates prefers-reduced-transparency");
   await offline(page);
   const devtools = await page.context().newCDPSession(page);
@@ -203,12 +203,13 @@ test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque 
     pixel.fillRect(0, 0, 1, 1);
     return pixel.getImageData(0, 0, 1, 1).data[3] / 255;
   }, pseudo);
-  await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
+  await page.goto("test/skins/glass/test/article/sink/", { waitUntil: "domcontentloaded" });
   const navbar = page.locator("#site-header .chulapa-navbar");
   const menu = navbar.locator(".menu").first();
   const drawer = navbar.locator(".drawer");
+  const contents = page.locator(".chulapa-sidetoc-toggle > button");
   const dialog = page.locator(".chulapa-search-dialog");
-  for (const [mode, glass, dialogGlass] of [["light", 0.78, 0.88], ["dark", 0.71, 0.82]]) {
+  for (const [mode, glass, dialogGlass] of [["light", 0.6, 0.88], ["dark", 0.71, 0.82]]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await transparency("no-preference");
     await colorMode(page).choose(mode);
@@ -217,17 +218,19 @@ test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque 
     expect(await alpha(dialog)).toBeCloseTo(dialogGlass, 2);
     await expect(menu).toHaveCSS("backdrop-filter", /blur/);
     // The content stays opaque.
-    expect(await alpha(page.locator(".card").first())).toBe(1);
+    expect(await alpha(page.locator(".callout-note").first())).toBe(1);
     await transparency("reduce");
     expect(await alpha(navbar, "::before")).toBe(1);
     expect(await alpha(menu)).toBe(1);
     expect(await alpha(dialog)).toBe(1);
     await expect(menu).toHaveCSS("backdrop-filter", "none");
-    // On phones, the navbar's links are in a drawer.
+    // On phones, the navbar's links are in a drawer, and "On this page" floats.
     await page.setViewportSize({ width: 390, height: 900 });
     expect(await alpha(drawer)).toBe(1);
+    expect(await alpha(contents)).toBe(1);
     await transparency("no-preference");
     expect(await alpha(drawer)).toBeCloseTo(glass, 2);
+    expect(await alpha(contents)).toBeCloseTo(glass, 2);
   }
 });
 
