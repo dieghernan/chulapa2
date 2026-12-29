@@ -190,7 +190,7 @@ for (const [skin, corner] of [["lux", "0px"], ["charcoal", "0px"], ["expressive"
   });
 }
 
-test("glass blurs its navbar and menus, and turns opaque with reduced transparency", async ({ page, browserName }) => {
+test("glass blurs its navbar, menus and dialogs in both modes, and turns opaque with reduced transparency", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Only Chromium emulates prefers-reduced-transparency");
   await offline(page);
   const devtools = await page.context().newCDPSession(page);
@@ -206,16 +206,29 @@ test("glass blurs its navbar and menus, and turns opaque with reduced transparen
   await page.goto("test/skins/glass/", { waitUntil: "domcontentloaded" });
   const navbar = page.locator("#site-header .chulapa-navbar");
   const menu = navbar.locator(".menu").first();
-  await transparency("no-preference");
-  expect(await alpha(navbar, "::before")).toBeCloseTo(0.7, 1);
-  expect(await alpha(menu)).toBeCloseTo(0.7, 1);
-  await expect(menu).toHaveCSS("backdrop-filter", /blur/);
-  // The content stays opaque.
-  expect(await alpha(page.locator(".card").first())).toBe(1);
-  await transparency("reduce");
-  expect(await alpha(navbar, "::before")).toBe(1);
-  expect(await alpha(menu)).toBe(1);
-  await expect(menu).toHaveCSS("backdrop-filter", "none");
+  const drawer = navbar.locator(".drawer");
+  const dialog = page.locator(".chulapa-search-dialog");
+  for (const [mode, glass, dialogGlass] of [["light", 0.78, 0.88], ["dark", 0.68, 0.82]]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await transparency("no-preference");
+    await colorMode(page).choose(mode);
+    expect(await alpha(navbar, "::before")).toBeCloseTo(glass, 2);
+    expect(await alpha(menu)).toBeCloseTo(glass, 2);
+    expect(await alpha(dialog)).toBeCloseTo(dialogGlass, 2);
+    await expect(menu).toHaveCSS("backdrop-filter", /blur/);
+    // The content stays opaque.
+    expect(await alpha(page.locator(".card").first())).toBe(1);
+    await transparency("reduce");
+    expect(await alpha(navbar, "::before")).toBe(1);
+    expect(await alpha(menu)).toBe(1);
+    expect(await alpha(dialog)).toBe(1);
+    await expect(menu).toHaveCSS("backdrop-filter", "none");
+    // On phones, the navbar's links are in a drawer.
+    await page.setViewportSize({ width: 390, height: 900 });
+    expect(await alpha(drawer)).toBe(1);
+    await transparency("no-preference");
+    expect(await alpha(drawer)).toBeCloseTo(glass, 2);
+  }
 });
 
 test("expressive keeps Material's palette, pills and tonal hero in both modes", async ({ page }) => {
