@@ -16,3 +16,4 @@ image_small: /test/assets/img/juan-gomez-small.webp
 {% include snippets/series-chapters.html %}
 
 Related card fixture with a header image only.
+{: .lead}

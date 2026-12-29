@@ -18,9 +18,12 @@
       {%- capture excerpt_tag_end -%}{% raw %}%}{% endraw %}{%- endcapture -%}
       {%- assign excerpt_after = include.document.content | split: 'snippets/series-chapters.html' | shift | join: ' ' | split: excerpt_tag_end | shift | join: excerpt_tag_end | markdownify -%}
     {%- endif -%}
-    {%- assign excerpt_source = excerpt_after | split: '<p>' | slice: 1, 1 | first | split: '</p>' | first | strip -%}
+    {%- comment -%} A paragraph can carry attributes, as in <p class="lead">. {%- endcomment -%}
+    {%- assign excerpt_source = excerpt_after | replace: '<p ', '<p><p ' | split: '<p>' | slice: 1, 1 | first | split: '</p>' | first | strip -%}
+    {%- assign excerpt_start = excerpt_source | slice: 0, 3 -%}
     {%- unless excerpt_source == empty -%}
-      {%- assign excerpt_source = excerpt_source | prepend: '<p>' | append: '</p>' -%}
+      {%- unless excerpt_start == '<p ' -%}{%- assign excerpt_source = excerpt_source | prepend: '<p>' -%}{%- endunless -%}
+      {%- assign excerpt_source = excerpt_source | append: '</p>' -%}
     {%- endunless -%}
   {%- endif -%}
 {%- endif -%}
