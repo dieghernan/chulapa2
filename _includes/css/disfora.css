@@ -26,7 +26,8 @@
   inherits: true;
   initial-value: transparent;
 }
-{% endfor %}
+{%- endfor %}
+
 body {
   --chulapa-disfora-surface: var(--bs-bg-body);
   --chulapa-disfora-content: var(--bs-fg-body);
