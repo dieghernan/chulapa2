@@ -71,8 +71,8 @@
 /* Glass is for what floats over the content: the navbar, menus and dialogs.
    Dialogs carry more text, so they are more opaque. The light edge is part of
    each surface's shadow. */
---glass-opacity: 70%;
---glass-dialog-opacity: 86%;
+--glass-opacity: light-dark(78%, 68%);
+--glass-dialog-opacity: light-dark(88%, 82%);
 --glass-filter: blur(20px) saturate(180%);
 --glass-edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 14%));
 
