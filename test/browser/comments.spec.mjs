@@ -131,6 +131,33 @@ test("maps the skin tokens to Disfora's public variables in both color modes", a
     expect(fills.layerButton, mode).toEqual(fills.accent);
   }
 
+  // Disfora resets color-scheme on the layer of its floating button and menus.
+  for (const mode of ["light", "dark"]) {
+    await page.evaluate(theme => document.documentElement.setAttribute("data-bs-theme", theme), mode);
+    const { layer, theme } = await page.evaluate(() => {
+      const names = { "--dfs-surface": "--bs-bg-body", "--dfa-color-fill": "--bs-accent-fg-emphasis", "--dfs-edge": "--bs-border-color" };
+      const host = document.createElement("div");
+      host.setAttribute("data-disfora-shadow-host", "");
+      host.style.setProperty("color-scheme", "initial", "important");
+      document.body.append(host);
+      const read = (parent, name) => {
+        const probe = document.createElement("span");
+        probe.style.backgroundColor = `var(${name})`;
+        parent.append(probe);
+        const color = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return color;
+      };
+      const result = {
+        layer: Object.keys(names).map(name => read(host, name)),
+        theme: Object.values(names).map(name => read(document.body, name)),
+      };
+      host.remove();
+      return result;
+    });
+    expect(layer, mode).toEqual(theme);
+  }
+
   await page.goto("test/comments/disfora-options/enabled/");
   const dashboard = await readDisforaHost(page);
   expect(dashboard.widget.slice(0, 3)).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)", "3px"]);

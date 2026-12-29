@@ -39,7 +39,7 @@ jobs:
     - run: npm ci
     - run: npx playwright install --with-deps ${{ matrix.browser }}
     - run: >-
-        npx playwright test auto-themer color-mode disclosure docs-chat gallery navbar
+        npx playwright test auto-themer color-mode comments disclosure docs-chat gallery navbar
         search series site snippets
       env:
         CHULAPA2_TEST_BROWSER: ${{ matrix.browser }}

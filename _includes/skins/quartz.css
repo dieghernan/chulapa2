@@ -177,6 +177,7 @@
 
   {%- if site.comments.provider == 'disfora' and site.comments.disfora.theme_styles != false %}
   & [data-disfora-shadow-host] {
+    --dfs-surface-alt: var(--bs-purple-600);
     --dfs-fill: var(--bs-purple-600);
   }
   {%- endif %}
