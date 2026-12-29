@@ -992,6 +992,11 @@ for (const [skin, scheme, alternate] of audited) {
   for (const { label, path, targets } of componentPages) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
+      // Bootstrap starts the carousels on load. Keep them on the first image,
+      // so that a slow audit does not measure an active indicator.
+      await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
+        for (const carousel of document.querySelectorAll("[data-bs-autoplay='true']")) carousel.dataset.bsInterval = "3600000";
+      }));
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`test/skins/${skin}/${path}`, { waitUntil: "domcontentloaded" });
