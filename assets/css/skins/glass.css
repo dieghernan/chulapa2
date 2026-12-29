@@ -151,7 +151,7 @@
    opacity, because light-dark() only takes colors. The light edge is part of
    each surface's shadow. */
 --glass-opacity-light: 78%;
---glass-opacity-dark: 68%;
+--glass-opacity-dark: 70%;
 --glass-dialog-opacity-light: 88%;
 --glass-dialog-opacity-dark: 82%;
 --glass-nav-bg: light-dark(
@@ -517,7 +517,7 @@
    opacity, because light-dark() only takes colors. The light edge is part of
    each surface's shadow. */
 --glass-opacity-light: 78%;
---glass-opacity-dark: 68%;
+--glass-opacity-dark: 70%;
 --glass-dialog-opacity-light: 88%;
 --glass-dialog-opacity-dark: 82%;
 --glass-nav-bg: light-dark(
