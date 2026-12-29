@@ -11,7 +11,7 @@ The version number now points to the first stable release, `v1.0.0`. A site on `
 ### Added
 
 - The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
-- The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus, dialogs and floating buttons over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
+- The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus, dialogs and floating buttons over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency or more contrast. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
 - The `charcoal` skin, inspired by IBM's Carbon Design System, has square corners, layered grays, light IBM Plex headings and fields with only a bottom line, with its own light and dark palettes. Set `skin: charcoal` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
 
 ### Changed
@@ -54,6 +54,7 @@ The version number now points to the first stable release, `v1.0.0`. A site on `
 - Search results are readable in every skin. In Vapor, Quartz, Solar, Superhero, Cyborg and Slate, the search dialog takes the page's background instead of the skin's dialog color ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - The close buttons of the search and of the side table of contents show a clear focus ring in every skin ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 - The table of contents of the `morph` skin is readable in light mode ([#324](https://github.com/dieghernan/chulapa2/pull/324)).
+- In the light mode of the `solar` skin, the links of the tables of contents turn a darker green on hover and focus, so they stay readable ([#334](https://github.com/dieghernan/chulapa2/pull/334)).
 - The dates of related articles in seven skins and the share icons of Academia's landing pages have enough contrast ([#320](https://github.com/dieghernan/chulapa2/pull/320)).
 
 ## v0.1.0-alpha.1 (2026-12-23)

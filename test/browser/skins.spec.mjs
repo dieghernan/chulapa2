@@ -231,6 +231,28 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
     await transparency("no-preference");
     expect(await alpha(drawer)).toBeCloseTo(glass, 2);
     expect(await alpha(contents)).toBeCloseTo(glass, 2);
+    // The search fills the screen there, so it is opaque.
+    expect(await alpha(dialog)).toBe(1);
+  }
+});
+
+test("glass turns opaque and marks its rim with more contrast", async ({ page }) => {
+  await offline(page);
+  await page.emulateMedia({ contrast: "more" });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("test/skins/glass/test/article/sink/", { waitUntil: "domcontentloaded" });
+  const contents = page.locator(".chulapa-sidetoc-toggle > button");
+  for (const [mode, background] of [["light", "rgb(255, 255, 255)"], ["dark", "rgb(28, 28, 30)"]]) {
+    await page.locator("html").evaluate((html, mode) => { html.dataset.bsTheme = mode; }, mode);
+    await expect.poll(() => contents.evaluate((button) => {
+      const pixel = document.createElement("canvas").getContext("2d");
+      pixel.fillStyle = getComputedStyle(button).backgroundColor;
+      pixel.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data;
+      return a === 255 ? `rgb(${r}, ${g}, ${b})` : "translucent";
+    })).toBe(background);
+    await expect(contents).toHaveCSS("backdrop-filter", "none");
+    expect((await readContrast(contents)).border, mode).toBeGreaterThanOrEqual(3);
   }
 });
 
@@ -1009,9 +1031,13 @@ for (const [skin, scheme, alternate] of audited) {
     test(`${skin} renders the ${label} accessibly`, async ({ page }) => {
       await offline(page);
       // Bootstrap starts the carousels on load. Keep them on the first image,
-      // so that a slow audit does not measure an active indicator.
+      // so that a slow audit does not measure an active indicator. ScrollSpy
+      // also changes colors while the page settles: without it, the table of
+      // contents keeps its first link active and the others at rest.
       await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
         for (const carousel of document.querySelectorAll("[data-bs-autoplay='true']")) carousel.dataset.bsInterval = "3600000";
+        document.querySelector("[data-bs-target='#chulapa-toc']")?.removeAttribute("data-bs-spy");
+        document.querySelector("#chulapa-toc .nav-link")?.classList.add("active");
       }));
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
