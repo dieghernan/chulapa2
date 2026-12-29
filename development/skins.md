@@ -150,6 +150,7 @@ keep Bootswatch's reading.
 | Sandstone | Content links keep its green in dark mode, and navigation keeps the blue primary. |
 | Sketchy | Compositions repeat its hand-drawn corners: code blocks the framed `pre`, panels and images the cards, callouts the alerts, table of contents links the pills, the avatar the radios. The full-screen search dialog has square corners. Card groups keep square joins. |
 | Slate, Solar | Text on raised and tinted surfaces uses the skin's lighter gray. |
+| Solar | In light mode, the links of the tables of contents take its green two steps darker on hover and focus, 6.58:1 instead of 2.75:1. |
 | Vapor | Focus rings of the compositions use the body text, as in Sketchy, and the footer has no blend. |
 | Yeti | Menus, drawer title, tags and Project links use black on the primary. The footer has no blend. |
 
