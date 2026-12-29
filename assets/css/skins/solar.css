@@ -373,7 +373,7 @@ THE SOFTWARE.
     color: var(--bs-fg-body);
   }
   & [data-disfora-shadow-host] {
-    --dfs-fill-content: var(--bs-fg-1);
+    --dfs-fill-content: var(--chulapa-disfora-content-alt);
   }
 
   & :where(#chulapa-toc, #markdown-toc, #sidetoc) {
@@ -934,7 +934,7 @@ THE SOFTWARE.
     color: var(--bs-fg-body);
   }
   & [data-disfora-shadow-host] {
-    --dfs-fill-content: var(--bs-fg-1);
+    --dfs-fill-content: var(--chulapa-disfora-content-alt);
   }
 
   & :where(#chulapa-toc, #markdown-toc, #sidetoc) {

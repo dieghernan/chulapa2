@@ -150,6 +150,8 @@
 --chulapa-footer-color: var(--bs-fg-2);
 --chulapa-footer-link-color: var(--bs-primary-fg);
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
+/* The comments' main buttons are purple, like the skin's own. */
+--chulapa-comments-fill: var(--bs-primary-fg);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);
@@ -486,6 +488,8 @@
 --chulapa-footer-color: var(--bs-fg-2);
 --chulapa-footer-link-color: var(--bs-primary-fg);
 --chulapa-footer-link-hover-color: var(--bs-primary-fg-emphasis);
+/* The comments' main buttons are purple, like the skin's own. */
+--chulapa-comments-fill: var(--bs-primary-fg);
 & :where(.chulapa-navbar) {
   --bs-bg-1: var(--chulapa-skin-nav-bg);
   --bs-navbar-color: var(--chulapa-skin-nav-fg);

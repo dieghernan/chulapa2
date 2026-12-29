@@ -405,6 +405,7 @@ THE SOFTWARE.
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
   & [data-disfora-shadow-host] {
+    --dfs-surface-alt: var(--bs-purple-600);
     --dfs-fill: var(--bs-purple-600);
   }
 
@@ -1098,6 +1099,7 @@ THE SOFTWARE.
     --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
   }
   & [data-disfora-shadow-host] {
+    --dfs-surface-alt: var(--bs-purple-600);
     --dfs-fill: var(--bs-purple-600);
   }
 
