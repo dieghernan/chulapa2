@@ -56,7 +56,7 @@ List those you use under `plugins`, and in the `Gemfile`:
 | --- | --- | --- |
 | `paginate` | | Documents on each page of the blog index. |
 | `paginate_path` | | Path of the later pages, such as `/blog/page:num/`. |
-| `paginator_maxnum` | `3` | Most page numbers shown, at least 2. |
+| `paginator_maxnum` | `3` | Most page numbers shown, at least 2. Phones show up to 3. |
 
 Pagination needs a blog index page, such as `blog/index.html`, with the
 pagination markup in a `<nav class="chulapa-pagination">`. Start from the

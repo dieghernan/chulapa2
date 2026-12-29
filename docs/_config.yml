@@ -235,7 +235,7 @@ collections:
 # Blog pagination.
 paginate            :     4
 paginate_path       :     "/blog/page:num/"
-paginator_maxnum    :     3
+paginator_maxnum    :     6
 
 # Front matter defaults.
 defaults:
