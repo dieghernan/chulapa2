@@ -217,7 +217,11 @@ for (const width of [390, 1280]) {
       await route.continue();
     });
     await page.goto("test/dual/test/headers/image-sized/", { waitUntil: "domcontentloaded" });
-    await page.evaluate(() => document.fonts.ready);
+    // WebKit can wait for the blocked images before resolving document.fonts.ready.
+    await page.evaluate(async () => {
+      const loading = [...document.fonts].filter((font) => font.status === "loading");
+      await Promise.allSettled(loading.map((font) => font.loaded));
+    });
     const images = page.locator(".chulapa-header-image, main article p img");
     const boxes = () => images.evaluateAll((items) => items.map((item) => {
       const { width, height } = item.getBoundingClientRect();
