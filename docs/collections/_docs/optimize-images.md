@@ -44,11 +44,13 @@ header_image_width: 1200
 header_image_height: 800
 ```
 
-If you omit `social_image` on the page, the sharing preview uses the header
-photo and inherits its dimensions when you supply both. If you already set `social_image_width` and
-`social_image_height` on the page, the header can use those values too.
-Each explicit value takes precedence for its own use. Set `social_image`
-to keep the two sets of dimensions independent.
+If you omit `social_image`, the sharing preview uses the header photo.
+You can give its dimensions once, either as the header pair above or as
+`social_image_width` and `social_image_height` on the page. The header uses
+its own complete pair first. The preview inherits the header pair only
+when you omit both social dimensions.
+
+With an explicit `social_image`, each image uses its own dimensions.
 
 Reload the page at phone and desktop widths. The photo should stay
 centered above the title. If you use `image_small`, keep the same proportions

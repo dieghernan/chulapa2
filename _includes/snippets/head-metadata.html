@@ -92,13 +92,7 @@
 {%- endfor %}
 {%- if metadata_image != empty %}
     <meta property="og:image" content="{{ metadata_image | escape }}">
-  {%- comment -%} Without a page sharing image, the header precedes every site fallback. {%- endcomment -%}
-  {%- assign shares_header = false -%}
-  {%- if resolved_sharing_image == empty and resolved_header_image != empty -%}
-    {%- assign shares_header = true -%}
-    {%- assign header_width = page.header_image_width | default: page.header_img_width | plus: 0 | floor -%}
-    {%- assign header_height = page.header_image_height | default: page.header_img_height | plus: 0 | floor -%}
-  {%- endif -%}
+  {%- include snippets/header-dimensions.html -%}
   {%- assign image_fields = 'alt,width,height,type' | split: ',' -%}
   {%- for field in image_fields %}
     {%- assign image_key = 'social_image_' | append: field -%}
@@ -110,11 +104,11 @@
     {%- if image_value == empty and shares_header -%}
       {%- if field == 'alt' -%}
         {%- assign image_value = resolved_header_image_alt | strip -%}
-      {%- elsif header_width > 0 and header_height > 0 -%}
+      {%- elsif share_dimensions -%}
         {%- if field == 'width' -%}
-          {%- assign image_value = header_width -%}
+          {%- assign image_value = photo_width -%}
         {%- elsif field == 'height' -%}
-          {%- assign image_value = header_height -%}
+          {%- assign image_value = photo_height -%}
         {%- endif -%}
       {%- endif -%}
     {%- endif -%}

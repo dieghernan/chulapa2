@@ -118,6 +118,23 @@ test("shares dimensions only when the page omits its sharing image", async ({ pa
   await expect(height).toHaveAttribute("content", "80");
 });
 
+test("never combines header and sharing dimensions into a pair", async ({ page }) => {
+  for (const name of ["image-mixed", "image-partial-social"]) {
+    await page.goto(`test/dual/test/headers/${name}/`);
+    const photo = page.locator(".chulapa-header-image");
+    await expect(photo).toHaveCount(1);
+    if (name === "image-mixed") {
+      await expect(photo).not.toHaveAttribute("width");
+      await expect(photo).not.toHaveAttribute("height");
+    } else {
+      await expect(photo).toHaveAttribute("width", "120");
+      await expect(photo).toHaveAttribute("height", "80");
+    }
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveCount(0);
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", "160");
+  }
+});
+
 for (const width of [390, 1280]) {
   test(`renders base headers with and without a banner at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

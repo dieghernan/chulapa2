@@ -1,0 +1,16 @@
+{%- assign photo_width = page.header_image_width | default: page.header_img_width | plus: 0 | floor -%}
+{%- assign photo_height = page.header_image_height | default: page.header_img_height | plus: 0 | floor -%}
+{%- assign shares_header = false -%}
+{%- assign share_dimensions = false -%}
+{%- comment -%} Without a page sharing image, the header precedes every site fallback. {%- endcomment -%}
+{%- if resolved_sharing_image == empty and resolved_header_image != empty -%}
+  {%- assign shares_header = true -%}
+  {%- assign social_width = page.social_image_width | default: page.og_image_width | strip -%}
+  {%- assign social_height = page.social_image_height | default: page.og_image_height | strip -%}
+  {%- if photo_width <= 0 or photo_height <= 0 -%}
+    {%- assign photo_width = social_width | plus: 0 | floor -%}
+    {%- assign photo_height = social_height | plus: 0 | floor -%}
+  {%- elsif social_width == empty and social_height == empty -%}
+    {%- assign share_dimensions = true -%}
+  {%- endif -%}
+{%- endif -%}
