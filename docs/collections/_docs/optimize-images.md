@@ -34,7 +34,7 @@ explains when the theme loads each image.
 
 ## Reserve space for a header image
 
-For an `image` header, add the photo's width and height in pixels to the
+For an `image` header, add the original `header_image` file's dimensions in pixels to the
 page's front matter so the title stays in place while the photo loads.
 
 ```yaml
@@ -45,7 +45,7 @@ header_image_height: 800
 ```
 
 If you omit `social_image` on the page, the sharing preview uses the header
-photo and its dimensions. If you already set `social_image_width` and
+photo and inherits its dimensions when you supply both. If you already set `social_image_width` and
 `social_image_height` on the page, the header can use those values too.
 Each explicit value takes precedence for its own use. Set `social_image`
 to keep the two sets of dimensions independent.

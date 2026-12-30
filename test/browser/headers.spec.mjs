@@ -103,6 +103,12 @@ test("shares dimensions only when the page omits its sharing image", async ({ pa
   await expect(photo).toHaveAttribute("width", "120");
   await expect(photo).toHaveAttribute("height", "80");
 
+  await page.goto("test/dual/test/headers/image-incomplete/");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).not.toHaveAttribute("width");
+  await expect(width).toHaveCount(0);
+  await expect(height).toHaveCount(0);
+
   // Even identical URLs keep separate dimensions when social_image is explicit.
   await page.goto("test/dual/test/headers/image-separate/");
   await expect(photo).toHaveCount(1);

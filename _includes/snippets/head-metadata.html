@@ -92,6 +92,13 @@
 {%- endfor %}
 {%- if metadata_image != empty %}
     <meta property="og:image" content="{{ metadata_image | escape }}">
+  {%- comment -%} Without a page sharing image, the header precedes every site fallback. {%- endcomment -%}
+  {%- assign shares_header = false -%}
+  {%- if resolved_sharing_image == empty and resolved_header_image != empty -%}
+    {%- assign shares_header = true -%}
+    {%- assign header_width = page.header_image_width | default: page.header_img_width | plus: 0 | floor -%}
+    {%- assign header_height = page.header_image_height | default: page.header_img_height | plus: 0 | floor -%}
+  {%- endif -%}
   {%- assign image_fields = 'alt,width,height,type' | split: ',' -%}
   {%- for field in image_fields %}
     {%- assign image_key = 'social_image_' | append: field -%}
@@ -100,13 +107,15 @@
     {%- if image_value == empty and metadata_page_image == empty and metadata_site_image != empty -%}
       {%- assign image_value = site[image_key] | default: site[legacy_image_key] | strip -%}
     {%- endif -%}
-    {%- if image_value == empty and resolved_sharing_image == empty and resolved_header_image != empty -%}
+    {%- if image_value == empty and shares_header -%}
       {%- if field == 'alt' -%}
         {%- assign image_value = resolved_header_image_alt | strip -%}
-      {%- elsif field == 'width' or field == 'height' -%}
-        {%- assign header_key = 'header_image_' | append: field -%}
-        {%- assign legacy_header_key = 'header_img_' | append: field -%}
-        {%- assign image_value = page[header_key] | default: page[legacy_header_key] | strip -%}
+      {%- elsif header_width > 0 and header_height > 0 -%}
+        {%- if field == 'width' -%}
+          {%- assign image_value = header_width -%}
+        {%- elsif field == 'height' -%}
+          {%- assign image_value = header_height -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
     {%- if image_value != empty %}

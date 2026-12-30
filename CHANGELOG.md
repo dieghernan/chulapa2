@@ -7,7 +7,6 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 ### Added
 
 - Set `header_image_width` and `header_image_height` to the original dimensions in pixels to keep the title in place while an `image` header loads. When the page omits `social_image`, the header and sharing preview share dimensions ([#335](https://github.com/dieghernan/chulapa2/pull/335)).
-
 - The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
 - The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus, dialogs and floating buttons over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency or more contrast. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
 - The `charcoal` skin, inspired by IBM's Carbon Design System, has square corners, layered grays, light IBM Plex headings and fields with only a bottom line, with its own light and dark palettes. Set `skin: charcoal` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
