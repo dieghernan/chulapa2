@@ -158,6 +158,42 @@ for (const width of [390, 1280]) {
     await expectEditorialColumn(page, width === 390 ? 1 : 8 / 12);
   });
 
+  test(`reserves space for header and Markdown images at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    let release;
+    const pending = new Promise((resolve) => { release = resolve; });
+    await page.route(/\.(jpg|webp|svg)$/, async (route) => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto("test/dual/test/headers/image-sized/", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    const images = page.locator(".chulapa-header-image, main article p img");
+    const boxes = () => images.evaluateAll((items) => items.map((item) => {
+      const { width, height } = item.getBoundingClientRect();
+      return { width, height };
+    }));
+    const title = page.locator(".chulapa-header h1");
+    const top = (await title.boundingBox()).y;
+    const before = await boxes();
+    release();
+    await images.evaluateAll((items) => Promise.all(items.map((item) => item.decode())));
+    expect((await title.boundingBox()).y).toBeCloseTo(top, 0);
+    const after = await boxes();
+    for (const [index, box] of after.entries()) {
+      expect(box.width).toBeCloseTo(before[index].width, 0);
+      expect(box.height).toBeCloseTo(before[index].height, 0);
+    }
+    const [photo, landscape, small] = after;
+    expect(photo.height).toBeCloseTo(width === 390 ? 270 : 225, 0);
+    expect(photo.width / photo.height).toBeCloseTo(3118 / 4157, 3);
+    expect(landscape.width).toBeLessThanOrEqual(Math.min(width, 800));
+    expect(landscape.width / landscape.height).toBeCloseTo(2, 2);
+    expect(small).toEqual({ width: 120, height: 80 });
+    await selectDarkMode(page);
+    expect(await boxes()).toEqual(after);
+  });
+
   test(`renders image headers with and without a photo at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("test/dual/test/headers/image-photo/");

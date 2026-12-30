@@ -503,13 +503,20 @@
 
 .chulapa-header-image {
   max-inline-size: 100%;
-  max-block-size: 30vh;
+  --_photo-limit: 30vh;
+  max-block-size: var(--_photo-limit);
 }
 
 @media (width >= 1024px) {
   .chulapa-header-image {
-    max-block-size: 25vh;
+    --_photo-limit: 25vh;
   }
+}
+
+/* Cap the width too so a height limit never stretches a sized photo. */
+.chulapa-header-image[width][height] {
+  block-size: auto;
+  max-inline-size: min(100%, calc(var(--_photo-limit) * var(--_photo-ratio)));
 }
 
 .chulapa-hero {

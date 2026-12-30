@@ -26,8 +26,13 @@
 <header class="chulapa-header {% if header_type == 'post' %}text-start{% else %}text-center{% endif %}{% if is_hero %} chulapa-hero{% if header_type == 'splash' %} chulapa-splash{% endif %} d-flex align-items-center position-relative z-0{% unless header_image == empty %} chulapa-hero-photo{% endunless %}{% endif %}">
   {%- unless header_image == empty %}
   {%- if header_type == 'image' %}
+    {%- assign photo_width = page.header_image_width | default: page.header_img_width | plus: 0 | floor %}
+    {%- assign photo_height = page.header_image_height | default: page.header_img_height | plus: 0 | floor %}
   <div class="lg:container">
     {{ header_source }}<img class="chulapa-header-image d-block mx-auto" src="{{ header_image | absolute_url | escape_once }}" fetchpriority="high"
+         {% if photo_width > 0 and photo_height > 0 and header_image == resolved_header_image -%}
+         width="{{ photo_width }}" height="{{ photo_height }}" style="--_photo-ratio: {{ photo_width }} / {{ photo_height }}"
+         {% endif -%}
          alt="{{ resolved_header_image_alt | escape }}">{{ header_source_end }}
   </div>
   {%- elsif is_hero %}
