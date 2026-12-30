@@ -85,6 +85,33 @@ async function readHaloContrast(page, heading) {
   }, [behind, glyphs, halo]);
 }
 
+test("shares dimensions only when the page omits its sharing image", async ({ page }) => {
+  const photo = page.locator(".chulapa-header-image");
+  const width = page.locator('meta[property="og:image:width"]');
+  const height = page.locator('meta[property="og:image:height"]');
+
+  await page.goto("test/dual/test/headers/image-sized/");
+  await expect(width).toHaveAttribute("content", "3118");
+  await expect(height).toHaveAttribute("content", "4157");
+
+  await page.goto("test/dual/test/metadata/preferred/");
+  await expect(page.locator(".chulapa-header img")).toHaveCount(0);
+  await expect(width).toHaveAttribute("content", "1200");
+  await expect(height).toHaveAttribute("content", "630");
+
+  await page.goto("test/dual/test/headers/image-social-size/");
+  await expect(photo).toHaveAttribute("width", "120");
+  await expect(photo).toHaveAttribute("height", "80");
+
+  // Even identical URLs keep separate dimensions when social_image is explicit.
+  await page.goto("test/dual/test/headers/image-separate/");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).not.toHaveAttribute("width");
+  await expect(photo).not.toHaveAttribute("height");
+  await expect(width).toHaveCount(0);
+  await expect(height).toHaveAttribute("content", "80");
+});
+
 for (const width of [390, 1280]) {
   test(`renders base headers with and without a banner at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
