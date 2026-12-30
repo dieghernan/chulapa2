@@ -85,6 +85,56 @@ async function readHaloContrast(page, heading) {
   }, [behind, glyphs, halo]);
 }
 
+test("shares dimensions only when the page omits its sharing image", async ({ page }) => {
+  const photo = page.locator(".chulapa-header-image");
+  const width = page.locator('meta[property="og:image:width"]');
+  const height = page.locator('meta[property="og:image:height"]');
+
+  await page.goto("test/dual/test/headers/image-sized/");
+  await expect(width).toHaveAttribute("content", "3118");
+  await expect(height).toHaveAttribute("content", "4157");
+
+  await page.goto("test/dual/test/metadata/preferred/");
+  await expect(page.locator(".chulapa-header img")).toHaveCount(0);
+  await expect(width).toHaveAttribute("content", "1200");
+  await expect(height).toHaveAttribute("content", "630");
+
+  await page.goto("test/dual/test/headers/image-social-size/");
+  await expect(photo).toHaveAttribute("width", "120");
+  await expect(photo).toHaveAttribute("height", "80");
+
+  await page.goto("test/dual/test/headers/image-incomplete/");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).not.toHaveAttribute("width");
+  await expect(width).toHaveCount(0);
+  await expect(height).toHaveCount(0);
+
+  // Even identical URLs keep separate dimensions when social_image is explicit.
+  await page.goto("test/dual/test/headers/image-separate/");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).not.toHaveAttribute("width");
+  await expect(photo).not.toHaveAttribute("height");
+  await expect(width).toHaveCount(0);
+  await expect(height).toHaveAttribute("content", "80");
+});
+
+test("never combines header and sharing dimensions into a pair", async ({ page }) => {
+  for (const name of ["image-mixed", "image-partial-social"]) {
+    await page.goto(`test/dual/test/headers/${name}/`);
+    const photo = page.locator(".chulapa-header-image");
+    await expect(photo).toHaveCount(1);
+    if (name === "image-mixed") {
+      await expect(photo).not.toHaveAttribute("width");
+      await expect(photo).not.toHaveAttribute("height");
+    } else {
+      await expect(photo).toHaveAttribute("width", "120");
+      await expect(photo).toHaveAttribute("height", "80");
+    }
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveCount(0);
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute("content", "160");
+  }
+});
+
 for (const width of [390, 1280]) {
   test(`renders base headers with and without a banner at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -156,6 +206,46 @@ for (const width of [390, 1280]) {
     await expect(header.locator(".chulapa-subtitle em")).toHaveText("text-only");
     await expect(header.locator("img")).toHaveCount(0);
     await expectEditorialColumn(page, width === 390 ? 1 : 8 / 12);
+  });
+
+  test(`reserves space for header and Markdown images at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    let release;
+    const pending = new Promise((resolve) => { release = resolve; });
+    await page.route(/\.(jpg|webp|svg)$/, async (route) => {
+      await pending;
+      await route.continue();
+    });
+    await page.goto("test/dual/test/headers/image-sized/", { waitUntil: "domcontentloaded" });
+    // WebKit can wait for the blocked images before resolving document.fonts.ready.
+    await page.evaluate(async () => {
+      const loading = [...document.fonts].filter((font) => font.status === "loading");
+      await Promise.allSettled(loading.map((font) => font.loaded));
+    });
+    const images = page.locator(".chulapa-header-image, main article p img");
+    const boxes = () => images.evaluateAll((items) => items.map((item) => {
+      const { width, height } = item.getBoundingClientRect();
+      return { width, height };
+    }));
+    const title = page.locator(".chulapa-header h1");
+    const top = (await title.boundingBox()).y;
+    const before = await boxes();
+    release();
+    await images.evaluateAll((items) => Promise.all(items.map((item) => item.decode())));
+    expect((await title.boundingBox()).y).toBeCloseTo(top, 0);
+    const after = await boxes();
+    for (const [index, box] of after.entries()) {
+      expect(box.width).toBeCloseTo(before[index].width, 0);
+      expect(box.height).toBeCloseTo(before[index].height, 0);
+    }
+    const [photo, landscape, small] = after;
+    expect(photo.height).toBeCloseTo(width === 390 ? 270 : 225, 0);
+    expect(photo.width / photo.height).toBeCloseTo(3118 / 4157, 3);
+    expect(landscape.width).toBeLessThanOrEqual(Math.min(width, 800));
+    expect(landscape.width / landscape.height).toBeCloseTo(2, 2);
+    expect(small).toEqual({ width: 120, height: 80 });
+    await selectDarkMode(page);
+    expect(await boxes()).toEqual(after);
   });
 
   test(`renders image headers with and without a photo at ${width}px`, async ({ page }) => {

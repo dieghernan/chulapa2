@@ -29,6 +29,33 @@ explains when the theme loads each image.
    ![Rooftops of Madrid](/assets/img/rooftops.webp){: width="1200" height="800"}
    ```
 
+   Use the dimensions of the saved file. On a narrow screen, the image
+   shrinks to fit the text column and keeps its proportions.
+
+## Reserve space for a header image
+
+For an `image` header, add the original `header_image` file's dimensions in pixels to the
+page's front matter so the title stays in place while the photo loads.
+
+```yaml
+header_type: image
+header_image: /assets/img/rooftops.webp
+header_image_width: 1200
+header_image_height: 800
+```
+
+If you omit `social_image`, the sharing preview uses the header photo.
+You can give its dimensions once, either as the header pair above or as
+`social_image_width` and `social_image_height` on the page. The header uses
+its own complete pair first. The preview inherits the header pair only
+when you omit both social dimensions.
+
+With an explicit `social_image`, each image uses its own dimensions.
+
+Reload the page at phone and desktop widths. The photo should stay
+centered above the title. If you use `image_small`, keep the same proportions
+in both files.
+
 ## Speed up a page with many images
 
 Images in the text load with the page and compete with it on slow
