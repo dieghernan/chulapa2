@@ -306,8 +306,34 @@ not move when it loads:</p>
 
     <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">Rooftops of Madrid</span><span class="p">](</span><span class="sx">/assets/img/rooftops.webp</span><span class="p">)</span>{: width="1200" height="800"}
 </code></pre></div>    </div>
+
+    <p>Use the dimensions of the saved file. On a narrow screen, the image
+shrinks to fit the text column and keeps its proportions.</p>
   </li>
 </ol>
+
+<h2 id="reserve-space-for-a-header-image" aria-label="Reserve space for a header image">Reserve space for a header image<a href="#reserve-space-for-a-header-image" class="chulapa-heading-anchor" title="Permalink to Reserve space for a header image"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Reserve space for a header image</span></a></h2>
+
+<p>For an <code class="language-plaintext highlighter-rouge">image</code> header, add the original <code class="language-plaintext highlighter-rouge">header_image</code> file’s dimensions in pixels to the
+page’s front matter so the title stays in place while the photo loads.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">header_type</span><span class="pi">:</span> <span class="s">image</span>
+<span class="na">header_image</span><span class="pi">:</span> <span class="s">/assets/img/rooftops.webp</span>
+<span class="na">header_image_width</span><span class="pi">:</span> <span class="m">1200</span>
+<span class="na">header_image_height</span><span class="pi">:</span> <span class="m">800</span>
+</code></pre></div></div>
+
+<p>If you omit <code class="language-plaintext highlighter-rouge">social_image</code>, the sharing preview uses the header photo.
+You can give its dimensions once, either as the header pair above or as
+<code class="language-plaintext highlighter-rouge">social_image_width</code> and <code class="language-plaintext highlighter-rouge">social_image_height</code> on the page. The header uses
+its own complete pair first. The preview inherits the header pair only
+when you omit both social dimensions.</p>
+
+<p>With an explicit <code class="language-plaintext highlighter-rouge">social_image</code>, each image uses its own dimensions.</p>
+
+<p>Reload the page at phone and desktop widths. The photo should stay
+centered above the title. If you use <code class="language-plaintext highlighter-rouge">image_small</code>, keep the same proportions
+in both files.</p>
 
 <h2 id="speed-up-a-page-with-many-images" aria-label="Speed up a page with many images">Speed up a page with many images<a href="#speed-up-a-page-with-many-images" class="chulapa-heading-anchor" title="Permalink to Speed up a page with many images"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Speed up a page with many images</span></a></h2>
 
@@ -412,7 +438,7 @@ different copies.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#prepare-an-image" class="nav-link">Prepare an image</a></li><li class="nav-item d-block"><a href="#speed-up-a-page-with-many-images" class="nav-link">Speed up a page with many images</a></li><li class="nav-item d-block"><a href="#add-a-lighter-copy-of-a-header-or-cover" class="nav-link">Add a lighter copy of a header or cover</a></li><li class="nav-item d-block"><a href="#use-lighter-copies-in-a-gallery" class="nav-link">Use lighter copies in a gallery</a></li><li class="nav-item d-block"><a href="#check-what-a-page-downloads" class="nav-link">Check what a page downloads</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#prepare-an-image" class="nav-link">Prepare an image</a></li><li class="nav-item d-block"><a href="#reserve-space-for-a-header-image" class="nav-link">Reserve space for a header image</a></li><li class="nav-item d-block"><a href="#speed-up-a-page-with-many-images" class="nav-link">Speed up a page with many images</a></li><li class="nav-item d-block"><a href="#add-a-lighter-copy-of-a-header-or-cover" class="nav-link">Add a lighter copy of a header or cover</a></li><li class="nav-item d-block"><a href="#use-lighter-copies-in-a-gallery" class="nav-link">Use lighter copies in a gallery</a></li><li class="nav-item d-block"><a href="#check-what-a-page-downloads" class="nav-link">Check what a page downloads</a></li></ul>
                 </nav>
               </div>
             </dialog>
