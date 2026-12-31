@@ -2,7 +2,7 @@
 layout: landingpage
 title: '<span class="chulapa">chulapa2</span>'
 subtitle: Blogs, portfolios and personal sites on Bootstrap 6
-excerpt: A Jekyll theme for blogs and personal sites, with 40+ skins, a palette generator and light and dark modes.
+excerpt: A Jekyll theme for blogs and personal sites, with 50+ skins, a palette generator and light and dark modes.
 header_type: splash
 header_image: /assets/img/site/home.webp
 header_image_alt: Light trails on a Madrid motorway at dusk, below the Cuatro Torres skyscrapers.
@@ -24,7 +24,7 @@ project_links:
 <span class="chulapa">chulapa2</span> is an alpha release built on the Bootstrap 6 alpha, so layouts and options may still change. Follow the progress in the [roadmap](https://github.com/dieghernan/chulapa2/issues/3).
 {: .callout-warning}
 
-Pick one of 40+ skins or generate a palette from your own color, write in Markdown, and publish for free on GitHub Pages. <span class="chulapa">chulapa2</span> is a Jekyll theme built on Bootstrap 6, modern CSS and vanilla JavaScript.
+Pick one of 50+ skins or generate a palette from your own color, write in Markdown, and publish for free on GitHub Pages. <span class="chulapa">chulapa2</span> is a Jekyll theme built on Bootstrap 6, modern CSS and vanilla JavaScript.
 {: .fs-lg .text-center .my-8}
 
 {%- assign features = site.data.home_features %}
