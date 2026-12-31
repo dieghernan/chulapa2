@@ -46,11 +46,15 @@ List those you use under `plugins`, and in the `Gemfile`:
 
 | Plugin | Enables |
 | --- | --- |
-| [jekyll-paginate](https://jekyllrb.com/docs/pagination/) | Blog index pagination with `paginate`. |
+| [jekyll-paginate](https://jekyllrb.com/docs/pagination/) | One blog index with `paginate`. |
+| [jekyll-paginate-v2](#multiple-blog-indexes) | Separate indexes for categories or collections. Use only one pagination plugin per site. |
 | [jekyll-sitemap](https://github.com/jekyll/jekyll-sitemap) | `sitemap.xml`, which the 404 page reads to suggest the closest page, and a `robots.txt` that points to it. See [search engines](seo-and-feeds#search-engines). |
 | [jekyll-github-metadata](https://github.com/jekyll/github-metadata) | Fallbacks from the GitHub repository when a setting is missing: the owner's name, profile and avatar for the author, footer, sharing image and publisher; the repository name for the feed title; and the repository description for the RSS description. |
 
 ## Blog pagination
+
+Use `jekyll-paginate` for one blog index. For filtered lists or more than
+one index, see [Multiple blog indexes](#multiple-blog-indexes).
 
 | Key | Default | Effect |
 | --- | --- | --- |
@@ -67,7 +71,6 @@ the configured limit applies at every width. For example, with
 `paginator_maxnum: 7` and ten pages, readers see three numbers at 767 px
 and seven at 768 px.
 
-Only sites with a paginated blog need [jekyll-paginate](https://jekyllrb.com/docs/pagination/).
 Add `gem "jekyll-paginate"` to your `Gemfile`, run `bundle install` and
 add `jekyll-paginate` to the `plugins` list in `_config.yml`.
 
@@ -89,6 +92,52 @@ For five posts per page, set
 
 The plugin paginates posts only and skips posts with `hidden: true`.
 See [Paginated blog index](includes#paginated-blog-index) for a complete example.
+
+### Multiple blog indexes
+
+Use [jekyll-paginate-v2](https://github.com/sverrirs/jekyll-paginate-v2/blob/master/README-GENERATOR.md)
+to give each index its own set of posts or documents. The same `blog`
+layout and [navigation include](includes#custom-blog-navigation) work with both plugins.
+
+1. Replace `jekyll-paginate` with `jekyll-paginate-v2` in your `Gemfile`
+   and the `plugins` list in `_config.yml`. Run `bundle install`.
+2. Remove `paginate`, `paginate_path` and `paginator_maxnum` from
+   `_config.yml`. The plugin rejects the old `paginate` setting.
+3. Add this block to `_config.yml` to show the newest posts first:
+
+```yaml
+pagination:
+  enabled: true
+  per_page: 5
+  permalink: /page:num/
+  sort_reverse: true
+  trail:
+    before: 3
+    after: 3
+```
+
+Enable pagination in each index's front matter. For example, save this
+as `guides/index.html` to list posts in the `guides` category:
+
+```yaml
+---
+layout: blog
+title: Guides
+pagination:
+  enabled: true
+  category: guides
+---
+```
+
+With six matching posts, the sixth appears at `/guides/page2/`. For a
+second index at `/blog/`, copy the example to `blog/index.html`, change
+the title and remove `category: guides` to list all posts. To list a
+collection instead, replace `category: guides` with `collection: projects`
+for a collection named `projects`.
+
+The plugin's `trail` supplies the numbered links. The example shows up to
+seven numbers, including the current page. Below 768 px the theme shows
+up to three. Omit `trail` for arrows only.
 
 ## Series
 

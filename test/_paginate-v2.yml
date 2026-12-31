@@ -1,0 +1,10 @@
+plugins:
+  - jekyll-paginate-v2
+include:
+  - _pagination
+pagination:
+  enabled: true
+  per_page: 1
+  permalink: /p/:num/
+  sort_reverse: true
+unpublished: true
