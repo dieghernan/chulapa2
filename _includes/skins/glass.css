@@ -125,8 +125,14 @@
 /* Tint the controls separately so the gaps can show more of the page. */
 @supports (backdrop-filter: blur(1px)) {
   & :where(.chulapa-navbar:not(.chulapa-navbar-fab)) {
-    --glass-bar: light-dark(rgb(255 255 255 / 25%), rgb(0 0 0 / 40%));
-    --glass-controls: light-dark(rgb(255 255 255 / 46%), rgb(0 0 0 / 43%));
+    --glass-bar: light-dark(
+      color-mix(in srgb, var(--chulapa-skin-nav-bg) 25%, transparent),
+      color-mix(in srgb, var(--chulapa-skin-nav-bg) 40%, transparent)
+    );
+    --glass-controls: light-dark(
+      color-mix(in srgb, var(--chulapa-skin-nav-bg) 47%, transparent),
+      color-mix(in srgb, var(--chulapa-skin-nav-bg) 55%, transparent)
+    );
 
     &::before {
       background-color: var(--glass-bar);

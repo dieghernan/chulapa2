@@ -197,12 +197,13 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
   const transparency = (value) => devtools.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-transparency", value }],
   });
-  const alpha = (locator, pseudo) => locator.evaluate((element, pseudo) => {
+  const background = (locator, pseudo) => locator.evaluate((element, pseudo) => {
     const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     pixel.fillStyle = getComputedStyle(element, pseudo).backgroundColor;
     pixel.fillRect(0, 0, 1, 1);
-    return pixel.getImageData(0, 0, 1, 1).data[3] / 255;
+    return Array.from(pixel.getImageData(0, 0, 1, 1).data);
   }, pseudo);
+  const alpha = async (locator, pseudo) => (await background(locator, pseudo))[3] / 255;
   await page.goto("test/skins/glass/test/article/sink/", { waitUntil: "domcontentloaded" });
   const navbar = page.locator("#site-header .chulapa-navbar");
   const menu = navbar.locator(".menu").first();
@@ -218,8 +219,14 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
     await expect(controls).toHaveCount(3);
     for (const group of await controls.all()) {
       await expect(group).toHaveCSS("box-shadow", /inset/);
-      expect(await alpha(group)).toBeCloseTo(mode === "light" ? 0.46 : 0.43, 2);
+      expect(await alpha(group)).toBeCloseTo(mode === "light" ? 0.47 : 0.55, 2);
     }
+    const override = await page.addStyleTag({ content: ":root { --chulapa-skin-nav-bg: #000 !important; }" });
+    expect((await background(navbar, "::before")).slice(0, 3)).toEqual([0, 0, 0]);
+    for (const group of await controls.all()) {
+      expect((await background(group)).slice(0, 3)).toEqual([0, 0, 0]);
+    }
+    await override.evaluate((element) => element.remove());
     const filter = () => navbar.evaluate((element) => getComputedStyle(element, "::before").backdropFilter);
     expect(await filter()).toContain("blur(3px)");
     expect(await alpha(menu)).toBeCloseTo(glass, 2);
