@@ -12,12 +12,12 @@ async function expectUnavailable(nav, name) {
   await expect(link).not.toHaveAttribute("href");
 }
 
-test("keeps the pagination centered below the cards, with 3 numbers on phones", async ({ page }) => {
+test("keeps pagination centered and limits page numbers to 3 below md", async ({ page }) => {
   await page.goto("test/blog/");
   const last = await pagination(page).getByRole("link", { name: "Last page" }).getAttribute("href");
   for (const path of ["test/blog/", "test/blog/page2/", last]) {
     await page.goto(path);
-    for (const [width, numbers] of [[320, 3], [390, 3], [1280, 4]]) {
+    for (const [width, numbers] of [[320, 3], [390, 3], [767, 3], [768, 4], [992, 4], [1280, 4]]) {
       await page.setViewportSize({ width, height: 900 });
       await expect(pageNumbers(page).filter({ visible: true }), `${path} at ${width}px`).toHaveCount(numbers);
       await expect(pagination(page).getByRole("link", { name: /^Page \d/ }).and(page.locator("[aria-current]"))).toBeVisible();
@@ -51,6 +51,7 @@ test("pages through the blog with chulapa's pagination", async ({ page }) => {
   await expect(page).toHaveURL(/\/test\/blog\/page2\/$/);
   await expect(nav.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
   await expect(nav.getByRole("link", { name: "First page" })).toHaveAttribute("href", /\/test\/blog\/$/);
+  await expect(nav.getByRole("link", { name: "Page 1" })).toHaveAttribute("href", /\/test\/blog\/$/);
   await expect(nav.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", /\/test\/blog\/$/);
 
   await last.click();

@@ -20,6 +20,15 @@ disqus:
   noscript: "Please enable JavaScript to view the %link%."
   link: comments powered by Disqus
 
+blog:
+  label: Blog pages
+  first: First page
+  previous: Previous page
+  page: Page
+  next: Next page
+  last: Last page
+  empty: There are no posts yet.
+
 navbar:
   label: Primary
   toggle: Toggle navigation

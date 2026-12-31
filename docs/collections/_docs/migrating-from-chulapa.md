@@ -119,8 +119,8 @@ These settings and front matter keys behave as in <span class="chulapa">chulapa<
 - Blog indexes paginated with `paginate`, `paginate_path` and
   `paginator_maxnum`, styled through `.chulapa-pagination`, and 404 pages
   that load `assets/js/better404/better404.js` to suggest the closest page
-  from `sitemap.xml`. <span class="chulapa">chulapa2</span> depends on jekyll-paginate and
-  jekyll-sitemap, as <span class="chulapa">chulapa</span> did, and writes <span class="chulapa">chulapa</span>'s `/sitemap.txt`. The
+  from `sitemap.xml`. Keep `jekyll-paginate` for blog pagination and
+  `jekyll-sitemap` for 404 suggestions. The theme also writes <span class="chulapa">chulapa</span>'s `/sitemap.txt`. The
   markup that
   these pages copied from <span class="chulapa">chulapa</span> needs the changes in
   [Blog index and 404 pages](#blog-index-and-404-pages).
@@ -682,12 +682,18 @@ fullscreen if the embed supports it. See [Bootstrap's aspect ratio utilities](ht
 
 <span class="chulapa">chulapa</span> did not distribute a blog index or a 404 page. Its documentation
 provided templates that sites copied into their own pages. <span class="chulapa">chulapa2</span>
-publishes updated templates at
-[`blog/index.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
-and [`_pages/404.html`](https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/404.html).
-Replace an unmodified copy with the <span class="chulapa">chulapa2</span> template and keep your front
-matter. To adapt a customized copy, keep `.chulapa-pagination` on the
-pagination's `<nav>` and update the copied markup:
+provides a [blog layout](includes#paginated-blog-index). Set `layout: blog`
+in your blog's `index.html`, keep your title and header settings and remove
+the copied header, post list and navigation. Keep any introductory text
+and your [pagination settings](configuration#blog-pagination).
+
+To keep a custom blog layout, replace just the pagination logic and its
+`<nav>` with `{% include components/pagination.html %}` after the post list.
+For the 404 page, copy [the updated template](https://github.com/dieghernan/chulapa2/blob/main/docs/_pages/404.html)
+and keep your front matter.
+
+If you maintain your own navigation, keep `.chulapa-pagination` on its
+`<nav>`. Use this table to update custom navigation and 404 pages:
 
 | <span class="chulapa">chulapa</span> | <span class="chulapa">chulapa2</span> |
 | --- | --- |

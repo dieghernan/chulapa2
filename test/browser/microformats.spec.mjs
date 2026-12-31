@@ -18,15 +18,31 @@ test("exposes the article and author microformats outside the site chrome", asyn
   await expect(page.locator('head link[rel="webmention"]')).toHaveCount(0);
 });
 
-test("groups entries in collection and blog feeds without adding an undated date", async ({ page }) => {
+test("groups collection entries without adding an undated date", async ({ page }) => {
   await page.goto("test/archive-notes/test/archive-undated/");
   const archive = page.locator("main.h-feed");
   await expect(archive.locator(".h-entry")).toHaveCount(3);
   const undated = archive.locator(".h-entry").filter({ hasText: "The full list of stalls" });
   await expect(undated.locator(".dt-published")).toHaveCount(0);
   await expect(archive.locator(":scope > .u-url")).toHaveAttribute("href", /\/test\/archive-undated\/$/);
-  await page.goto("test/blog/");
-  await expect(page.locator(".h-feed .h-entry")).toHaveCount(2);
+});
+
+test("exposes each blog page as a feed with its own URL and post authors", async ({ page, baseURL }) => {
+  for (const path of ["test/blog/", "test/blog/page2/"]) {
+    await page.goto(path);
+    const feed = page.locator("main.h-feed");
+    await expect(feed.locator(":scope > .u-url")).toHaveAttribute("href", baseURL + path);
+    await expect(feed.locator("h1.p-name")).toHaveText("Blog");
+    await expect(feed.locator(":scope > .p-author.h-card")).toHaveCount(1);
+    await expect(feed.locator(".e-content")).toHaveCount(0);
+    await expect(feed.locator(".h-entry")).toHaveCount(2);
+    for (const entry of await feed.locator(".h-entry").all()) {
+      await expect(entry.locator(".p-author.h-card")).toHaveCount(1);
+      await expect(entry.locator(".p-name > a.u-url")).toHaveAttribute("href", /^http/);
+      await expect(entry.locator(".dt-published")).toHaveCount(1);
+    }
+    await expect(feed.getByText("Latest posts from Madrid.")).toBeVisible();
+  }
 });
 
 test("names the author of each listed entry (#144)", async ({ page }) => {

@@ -188,7 +188,8 @@ apply to domains and subdomains, not to a path such as `/my-blog/`.
 Pages carry [Microformats2](https://microformats.org/wiki/microformats2)
 classes for IndieWeb readers. A `default` or `landingpage` page is an
 `h-entry`, with its title, address, content, dates, photo and author. The
-listing layouts are an `h-feed` of `h-entry` items, each with its own
+listing layouts, including each page of the [blog](includes#paginated-blog-index),
+are an `h-feed` of `h-entry` items, each with its own
 author. Author cards are `h-card`s. The page's photo carries its
 `social_image_alt`, so services that read Microformats can describe it.
 
