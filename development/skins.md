@@ -329,9 +329,15 @@ the refraction of Liquid Glass.
   everything with `prefers-reduced-transparency` or `prefers-contrast: more`,
   and a dialog that fills a phone's screen. Check the glass with that
   preference off: Windows sets it when its transparency effects are off.
-- **Opacity.** Each mode has its own. Over plain black in light mode and plain
-  white in dark mode, the current link of the navbar reads 5.06:1 and 4.63:1.
-  Measure both again after a change.
+- **Opacity.** The navbar blurs the page by 3px under a 25% white or 40%
+  black tint. The brand, links and controls add a second tint of 46% white
+  or 43% black. Over black in light mode and white in dark mode, the active
+  link reads 4.99:1 and 5.07:1 in Chromium and WebKit. Measure both again
+  after a change.
+- **Floating buttons.** The menu and table of contents buttons share the
+  navbar's 3px blur and highlights. Their focus rings sit inside the tint.
+  On the same extreme backgrounds, the menu icon and table of contents label
+  read at least 5.26:1 in light mode and 4.90:1 in dark mode.
 - **Rim.** A faint line follows the outline of each surface. On the floating
   buttons it reads 1.32:1 on the light page and 2.16:1 on the dark one, below
   the 3:1 of other control boundaries. Their icon and label identify them, and

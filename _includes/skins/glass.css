@@ -81,6 +81,12 @@
   color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-light), transparent),
   color-mix(in srgb, var(--chulapa-skin-nav-bg) var(--glass-opacity-dark), transparent)
 );
+--glass-shine:
+  inset 1px 1px 1px rgb(255 255 255 / 62%),
+  inset -1px -1px 1px rgb(255 255 255 / 32%),
+  inset 0 -2px 3px rgb(0 0 0 / 9%),
+  0 3px 8px rgb(0 0 0 / 15%);
+--glass-control-filter: blur(3px) saturate(180%);
 --glass-filter: blur(20px) saturate(180%);
 --glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
 --glass-edge: inset 0 0 0 1px light-dark(rgb(255 255 255 / 70%), transparent);
@@ -91,6 +97,8 @@
   --glass-dialog-opacity-light: 100%;
   --glass-dialog-opacity-dark: 100%;
   --glass-filter: none;
+  --glass-control-filter: none;
+  --glass-shine: none;
 }
 
 @media (prefers-contrast: more) {
@@ -110,9 +118,47 @@
   inset: 0;
   z-index: -1;
   content: "";
-  background-color: var(--glass-nav-bg);
+  background-color: var(--chulapa-skin-nav-bg);
   box-shadow: inset 0 -1px 0 var(--glass-rim);
-  backdrop-filter: var(--glass-filter);
+}
+
+/* Tint the controls separately so the gaps can show more of the page. */
+@supports (backdrop-filter: blur(1px)) {
+  & :where(.chulapa-navbar:not(.chulapa-navbar-fab)) {
+    --glass-bar: light-dark(rgb(255 255 255 / 25%), rgb(0 0 0 / 40%));
+    --glass-controls: light-dark(rgb(255 255 255 / 46%), rgb(0 0 0 / 43%));
+
+    &::before {
+      background-color: var(--glass-bar);
+      backdrop-filter: var(--glass-control-filter);
+    }
+
+    & :where(.navbar-brand, .drawer:not([open]) .navbar-nav,
+      noscript .navbar-nav, .ms-auto:has(.chulapa-navbar-action)) {
+      background-color: var(--glass-controls);
+      border-radius: var(--bs-radius-pill);
+      box-shadow: var(--glass-shine);
+    }
+
+    & .navbar-brand {
+      padding-inline: .75rem;
+    }
+
+    & .drawer:not([open]):has(+ .ms-auto .chulapa-navbar-action) {
+      margin-inline-end: .5rem;
+    }
+
+    /* Keep focus on the tinted surface even over a busy photo. */
+    & :is(.navbar-brand, .chulapa-navbar-action, .drawer:not([open]) .nav-link):focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -3px;
+    }
+
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      --glass-bar: var(--chulapa-skin-nav-bg);
+      --glass-controls: transparent;
+    }
+  }
 }
 
 & :where(.chulapa-navbar .nav-link) {
@@ -121,6 +167,11 @@
 
 & :where(.chulapa-navbar .navbar-nav .nav-link.active) {
   background-color: color-mix(in srgb, var(--bs-fg-body) 10%, transparent);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  --glass-opacity-light: 100%;
+  --glass-opacity-dark: 100%;
 }
 
 /* The floating buttons: the menu one of navbar.style and "On this page". */
@@ -137,8 +188,13 @@
   --bs-btn-active-bg: var(--_glass-hover-bg);
   --bs-btn-active-border-color: var(--glass-rim);
   background-clip: padding-box;
-  box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
-  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shine);
+  backdrop-filter: var(--glass-control-filter);
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -4px;
+  }
 }
 
 /* The shared CSS paints this one without Bootstrap's tokens. */
