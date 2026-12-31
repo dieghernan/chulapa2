@@ -271,6 +271,10 @@ You can find the transparency setting on your device here.
 - **Windows 11** → Settings → Accessibility → Visual effects → Transparency effects
 - **macOS** → System Settings → Accessibility → Display → Reduce transparency
 - **iOS** → Settings → Accessibility → Display & Text Size → Reduce Transparency
+- **Android** — Settings vary by device and manufacturer. On Samsung Galaxy
+  devices, go to Settings → Accessibility → Vision enhancements →
+  Reduce transparency and blur. Some browsers may not report this preference
+  to websites.
 
 <details markdown="1">
 <summary>Check what your browser reports</summary>
