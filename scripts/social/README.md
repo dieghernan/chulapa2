@@ -1,10 +1,9 @@
 # Social cards
 
-`social-card.html` lays out the sharing images and banners of the project's
-sites: a tag line, the name in the Chulapa typeface, a heading, a short text
-and a closing line on the GitDev navy, beside a photograph that fades into
-it. `capture.mjs` renders it with Playwright. The layout is only for the
-project's own images and is not part of the theme.
+`capture.mjs` renders the project's sharing images and banners with Playwright.
+By default it uses `social-card.html`, with a GitDev navy background.
+Pass `template=101` to use `social-card-101.html`, with a white background
+and the title `chulapa2-101`. Both templates are for the project's own sites.
 
 Run it from the repository root after `npm ci`:
 
@@ -41,8 +40,8 @@ so that caches and social networks fetch it again.
 
 The documentation site shares `home-card.webp` from the home page and every
 page without its own image, and a card for each section page. The
-repositories' GitHub social previews use the same layout at 1280 × 640;
-upload them in each repository's **Settings → Social preview**.
+repositories' GitHub social previews use their respective templates at
+1280 × 640. Upload them in each repository's **Settings → Social preview**.
 
 ```sh
 D=docs/assets/img/site
@@ -53,7 +52,7 @@ node scripts/social/capture.mjs $D/skins-card.webp "tag=Skins" "heading=Pick you
 node scripts/social/capture.mjs $D/demo-card.webp "tag=Demos" "heading=See it in action." "text=Layouts, headers and features,|one page each." "$F" "photo=https://images.pexels.com/photos/39529819/pexels-photo-39529819.jpeg?auto=compress&fm=webp&fit=crop&cs=tinysrgb&w=1200&h=800&crop=middle" "credit=Gran Vía · Madrid"
 node scripts/social/capture.mjs $D/blog-card.webp "tag=Blog" "heading=News and updates." "text=Releases and stories|from the project." "$F" "position=40% 50%"
 node scripts/social/capture.mjs chulapa2-preview.jpg 1280x640 "footer=github.com/dieghernan/chulapa2"
-node scripts/social/capture-101.mjs chulapa2-101-preview.jpg 1280x640 "tag=Starter template · GitHub Pages" "heading=Start your site." "text=Use the 101 template|and publish for free." "footer=github.com/dieghernan/chulapa2-101"
+node scripts/social/capture.mjs chulapa2-101-preview.jpg 1280x640 template=101 "tag=Starter template · GitHub Pages" "heading=Start your site." "text=Use the 101 template|and publish for free." "footer=github.com/dieghernan/chulapa2-101"
 ```
 
 Keep the title on one line: a second line runs into the footer.
@@ -66,4 +65,6 @@ demos page's header photograph, also from Pexels.
 Chulapa typography: Ayuntamiento de Madrid, designed and produced by
 Joancarles Casasín and Pablo Gámez from an idea by Silvia Fernández Palomar,
 CC BY 4.0. Its license is in `assets/fonts/chulapa/LICENCIA DE USO.txt`.
-Inter and Inter Tight are under the SIL Open Font License, in `fonts/`.
+The default card uses Inter and Inter Tight. The 101 card uses Mona Sans
+and Source Serif 4. All four fonts and their SIL Open Font Licenses are in
+`fonts/`.
