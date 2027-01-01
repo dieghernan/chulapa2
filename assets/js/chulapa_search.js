@@ -400,48 +400,54 @@ function render(box, query, results, total = results.length) {
   }
 }
 
+function updateSearchAddress(query) {
+  const address = new URL(window.location.href);
+  if (query) address.searchParams.set("q", query);
+  else address.searchParams.delete("q");
+  window.history.replaceState(null, "", address);
+}
+
+async function showResults(box, { typed, query }, isCurrent) {
+  // A single letter would match most of the site.
+  if (query.length === 1) {
+    render(box, "", []);
+    return;
+  }
+  const isAlgolia = box.dataset.chulapaSearch === "algolia";
+  if (!query) {
+    const results = isAlgolia ? (await algoliaSuggestions(box)).results
+      : (await loadDocuments(box.dataset.suggestions || box.dataset.index))
+        .slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
+    if (isCurrent()) render(box, "", results);
+  } else if (isAlgolia) {
+    const { results, total } = await searchAlgolia(box, query, resultLimit(box));
+    if (isCurrent()) render(box, query, results, total);
+  } else {
+    const search = await loadEngine(box);
+    // A trailing space ends the last word for local search.
+    if (isCurrent()) render(box, query, search(typed));
+  }
+}
+
 for (const box of boxes) {
   const input = box.querySelector("input[type=search]");
   const status = box.querySelector("[role=status]");
-  const isAlgolia = box.dataset.chulapaSearch === "algolia";
   let timer = 0;
   let pending;
   const run = async () => {
     const typed = input.value;
     if (typed === pending?.typed) return;
     // A new run supersedes older responses, even if the reader types the same text again.
-    const request = { typed };
+    const request = { typed, query: typed.trim() };
     pending = request;
-    const query = typed.trim();
     const isCurrent = () => pending === request && typed === input.value;
-    if (box.dataset.mode === "page") {
-      const address = new URL(window.location.href);
-      if (query) address.searchParams.set("q", query);
-      else address.searchParams.delete("q");
-      window.history.replaceState(null, "", address);
-    }
+    if (box.dataset.mode === "page") updateSearchAddress(request.query);
     try {
-      // A single letter would match most of the site.
-      if (query.length === 1) {
-        render(box, "", []);
-        return;
-      }
-      if (!query) {
-        const results = isAlgolia ? (await algoliaSuggestions(box)).results
-          : (await loadDocuments(box.dataset.suggestions || box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
-        if (isCurrent()) render(box, "", results);
-      } else if (isAlgolia) {
-        const { results, total } = await searchAlgolia(box, query, resultLimit(box));
-        if (isCurrent()) render(box, query, results, total);
-      } else {
-        const search = await loadEngine(box);
-        // A trailing space ends the last word for local search.
-        if (isCurrent()) render(box, query, search(typed));
-      }
+      await showResults(box, request, isCurrent);
     } catch (error) {
       if (isCurrent()) {
         render(box, "", []);
-        if (query) status.textContent = message(box, "statusUnavailable");
+        if (request.query) status.textContent = message(box, "statusUnavailable");
       }
       console.error(error);
     } finally {
