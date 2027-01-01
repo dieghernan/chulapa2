@@ -44,6 +44,7 @@ search:
   one: 1 risultato
   other: "%count% risultati"
   unavailable: La ricerca non è disponibile al momento.
+  short: Digita almeno due caratteri.
   noscript: Attiva JavaScript per cercare in questo sito.
 
 breadcrumb:

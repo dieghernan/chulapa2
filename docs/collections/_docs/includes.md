@@ -41,6 +41,14 @@ shows one at a time, with a pause button. Both take:
 | `index_items` | `100` | Most images. |
 | `photoswipe` | `false` | `true` opens the images full screen in [PhotoSwipe](https://photoswipe.com/), loaded from jsDelivr on first use. |
 
+For a masonry gallery with previews of the same proportions, pass both
+`preview_width` and `preview_height` in pixels. The browser reserves space
+before the images load. Omit both for mixed proportions.
+
+```liquid
+{% include snippets/masonry.html internal="gallery" preview_width=800 preview_height=800 %}
+```
+
 `snippets/carousel.html` also takes:
 
 | Parameter | Default | Effect |

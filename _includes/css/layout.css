@@ -1044,6 +1044,13 @@ body {
   display: none;
 }
 
+/* Keep the attribution and footer near the viewport edge while results arrive. */
+@media (scripting: enabled) {
+  .chulapa-search-page {
+    min-block-size: 80svh;
+  }
+}
+
 /* Many skins' primary focus ring is faint on these surfaces. The close
    buttons of the search and of the side table of contents draw it in the
    text color. */
@@ -1509,6 +1516,10 @@ details:not(.accordion-item)[open] > summary::before {
   break-inside: avoid;
 }
 
+.chulapa-masonry-img[width][height] {
+  block-size: auto;
+}
+
 /* Gallery images take the skin's corners. Their PhotoSwipe links share them,
    so the keyboard focus ring follows the image. */
 .chulapa-masonry-img,
@@ -1783,16 +1794,16 @@ article img:not([class]) {
    Chulapa, including its documented .caption class, as in {: .caption} after
    an image. As in Chulapa, image captions share the image's centered 95%
    box and start at its left edge. Table captions stay at the table's start. */
-article :is(figcaption:not([class]), .caption, .figcaption),
+article :is(figcaption:not([class]), .caption),
 article caption {
   font-size: var(--bs-font-size-sm);
   color: var(--bs-fg-3);
 }
-article :is(figcaption:not([class]), .caption, .figcaption):not(caption) {
+article :is(figcaption:not([class]), .caption):not(caption) {
   max-inline-size: 95%;
   margin-inline: auto;
 }
-article figcaption:is(:not([class]), .caption, .figcaption) {
+article figcaption:is(:not([class]), .caption) {
   margin-block-start: var(--bs-spacer-3);
 }
 

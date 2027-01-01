@@ -23,7 +23,7 @@ this page. To use a palette on your site, copy the setting it shows into
 explains.
 
 <form class="catalog-picker" id="highlight-preview" aria-label="Highlighting palette preview">
-  <div class="btn-group catalog-picker-bar">
+  <div class="btn-group catalog-picker-bar shadow">
       <button type="button" class="btn-solid theme-inverse" data-palette-step="-1" aria-label="Previous palette"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <div class="btn-solid theme-inverse catalog-picker-name">
         <i class="bi bi-code-slash" aria-hidden="true"></i>

@@ -20,5 +20,15 @@
 {%- assign goatcounter_scheme = goatcounter_endpoint | slice: 0, 8 -%}
 {%- assign goatcounter_host = goatcounter_endpoint | split: '/' | slice: 2 | first -%}
 {%- if jekyll.environment == 'production' and goatcounter_scheme == 'https://' and goatcounter_host and goatcounter_host != empty %}
-    <script async src="https://gc.zgo.at/count.js" data-goatcounter="{{ goatcounter_endpoint | escape }}"></script>
+    <script>
+      // Count after the page loads, as Google Analytics does, so the
+      // tracker does not compete with the images for the connection.
+      addEventListener("load", () => setTimeout(() => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://gc.zgo.at/count.js";
+        script.dataset.goatcounter = {{ goatcounter_endpoint | jsonify | replace: '<', '\u003c' }};
+        document.head.append(script);
+      }, 1000));
+    </script>
 {%- endif -%}

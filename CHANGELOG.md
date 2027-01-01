@@ -13,6 +13,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Changed
 
+- Pages connect to the jsDelivr CDN before they request Bootstrap, and GoatCounter waits until one second after the page loads, as Google Analytics already does ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
+- Pages load the embed placeholder script only for lazy iframes, and the copy-code script only for code blocks or copy buttons. A plain preformatted block or an iframe without lazy loading no longer downloads those scripts ([#342](https://github.com/dieghernan/chulapa2/issues/342)).
+- MiniSearch and Fuse.js load up to four suggestions before downloading the full index for a query. Sites with a custom search index keep using it for suggestions ([#348](https://github.com/dieghernan/chulapa2/pull/348)).
+- Masonry galleries load the first six images with the page and leave the rest to the browser. For previews with the same proportions, set `preview_width` and `preview_height` in pixels to reserve space and avoid unnecessary downloads ([#347](https://github.com/dieghernan/chulapa2/issues/347)).
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
 - The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
 - The avatar of the author card has a border in the color of the skin, so its shape shows when the image is transparent or has the color of the page ([#326](https://github.com/dieghernan/chulapa2/pull/326)).
@@ -26,6 +30,12 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- The browser title of `/subscribe/` follows the page language, the same as the heading. Sites with their own interface texts can translate it with `feeds.subscribe` ([#344](https://github.com/dieghernan/chulapa2/issues/344)).
+- Copying from a second code block keeps that confirmation until its own two seconds end. Touch screens no longer create a tooltip they never show ([#342](https://github.com/dieghernan/chulapa2/issues/342)).
+- <kbd>Ctrl</kbd>+<kbd>K</kbd> and <kbd>⌘</kbd>+<kbd>K</kbd> open search only when Shift is not held, and only when the page has a search box. A one-character query says that search needs at least two characters. Sites with their own interface texts can translate the notice with `search.short` ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
+- Author profile links and footnote return links have a larger hit area, and the author links sit closer together ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
+- The search page reserves space for results so that the attribution and footer move less as matches appear ([#348](https://github.com/dieghernan/chulapa2/pull/348)).
+- Pressing Enter while typing no longer sends the same search twice. Failed searches clear links from the previous query ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
 - On small screens, the floating menu button of `navbar.style: fab` and `dual` sits closer to the corner, at the same height as the "On this page" button and Disfora's, and covers less text ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
 - In dark mode, Disfora's floating button, menus and pop-ups take the dark colors of the skin. They kept the light ones ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
 - A post that starts with its series panel and has no `excerpt` is summarized by its first paragraph in cards, feeds, search results and the page's description. Before, the panel took its place ([#328](https://github.com/dieghernan/chulapa2/issues/328)).

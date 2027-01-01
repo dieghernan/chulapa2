@@ -2,7 +2,15 @@
 {%- assign crumb_fallback = ui.breadcrumb.home | default: ui_en.breadcrumb.home -%}
 {%- assign crumb_site = site.title | strip_html | strip | default: crumb_fallback -%}
 {%- assign crumb_home = site.navbar.brand.title | strip_html | strip | default: crumb_site -%}
-{%- assign crumb_page = page.title | markdownify | strip_html | strip | default: crumb_site -%}
+{%- assign crumb_page = page.title | markdownify | strip_html | strip -%}
+{%- assign crumb_path = page.url | strip_index -%}
+{%- if crumb_path == '/subscribe/' -%}
+  {%- assign subscribe_title_en = ui_en.feeds.subscribe | strip -%}
+  {%- if crumb_page == empty or crumb_page == subscribe_title_en -%}
+    {%- assign crumb_page = ui.feeds.subscribe | default: ui_en.feeds.subscribe | strip -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign crumb_page = crumb_page | default: crumb_site -%}
 {%- assign crumb_items = '' | split: ',' -%}
 {%- for item in page.breadcrumb_list -%}
   {%- assign crumb_url = item.url | strip -%}

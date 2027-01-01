@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+{%- include snippets/search-options.html -%}
+{%- if search_provider == 'fusejs' or search_provider == 'minisearch' -%}
+{%- include search/documents.json maxwords=site.search.maxwords limit=4 -%}
+{%- else -%}
+[]
+{%- endif -%}

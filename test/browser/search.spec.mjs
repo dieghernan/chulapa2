@@ -96,6 +96,52 @@ test("queries an existing Algolia index through the shared dialog and results pa
   }
 });
 
+test("keeps the search attribution in place as suggestions arrive", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route("https://fixture-dsn.algolia.net/**", async (route) => {
+    await pending;
+    const hits = Array.from({ length: 4 }, (_, i) => ({ title: "Suggestion " + i, url: "/item/" + i }));
+    await route.fulfill({ json: { hits, nbHits: hits.length } });
+  });
+  await page.goto(`${algolia}test/search/`);
+  await page.evaluate(() => document.fonts.ready);
+  const attribution = page.getByRole("link", { name: "Search by Algolia" });
+  const before = await attribution.boundingBox();
+  release();
+  await expect(page.getByRole("status")).toHaveText("Suggested results");
+  expect((await attribution.boundingBox()).y).toBeCloseTo(before.y, 0);
+});
+
+test("submits a pending query once and clears results on failure", async ({ page }) => {
+  const queries = [];
+  await page.route("https://fixture-dsn.algolia.net/**", async (route) => {
+    const { query } = route.request().postDataJSON();
+    queries.push(query);
+    if (query === "error") return route.fulfill({ status: 503 });
+    await route.fulfill({ json: { hits: [{ title: "Tapas dish", url: "/tapas/" }], nbHits: 1 } });
+  });
+  await page.goto(`${algolia}test/search/`);
+  const box = page.locator('[data-mode="page"]');
+  await expect(box.getByRole("status")).toHaveText("Suggested results");
+  const input = box.getByRole("searchbox");
+  await input.evaluate((field) => {
+    field.value = "tapas";
+    field.dispatchEvent(new Event("input"));
+    field.form.requestSubmit();
+    field.form.requestSubmit();
+  });
+  await expect(box.getByRole("status")).toHaveText("1 result");
+  await expect(box.getByRole("link", { name: "Tapas dish" })).toBeVisible();
+  // Give the original input timer time to fire before typing again.
+  await page.waitForTimeout(250);
+  await input.fill("error");
+  await expect(box.getByRole("status")).toHaveText("Search is not available right now.");
+  await expect(box.locator(".chulapa-search-results li")).toHaveCount(0);
+  expect(queries).toEqual(["", "tapas", "error"]);
+});
+
 test("keeps an Algolia content match beyond the start of the snippet", async ({ page }) => {
   const beforeMatch = "A description of the neighborhood. ".repeat(8);
   const content = beforeMatch + "The market serves tapas.";
@@ -123,9 +169,11 @@ for (const [site, library] of [[algolia, null], [fuse, "fuse.js"], [minisearch, 
   test(`shows suggestions before typing with ${site.split("/")[1]}`, async ({ page }) => {
     const libraries = new Set();
     const emptyRequests = [];
+    const indexes = [];
     page.on("request", (request) => {
       const name = new URL(request.url()).pathname.match(/\/npm\/(fuse\.js|minisearch)@/)?.[1];
       if (name) libraries.add(name);
+      if (request.url().endsWith("/assets/search.json")) indexes.push(request.url());
     });
     await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", async (route) => {
       const data = route.request().postDataJSON();
@@ -143,11 +191,13 @@ for (const [site, library] of [[algolia, null], [fuse, "fuse.js"], [minisearch, 
     await expect(dialog.getByRole("listitem")).toHaveCount(4);
     await expect(dialog.getByRole("link", { name: "See all results" })).toHaveCount(0);
     expect(libraries.size).toBe(0);
+    expect(indexes).toHaveLength(0);
     if (!library) expect(emptyRequests[0]).toMatchObject({ query: "", hitsPerPage: 4, analytics: false });
     const input = dialog.getByRole("searchbox");
     await input.fill("tapas");
     await expect(dialog.getByRole("status")).toHaveText(/^\d+ results?$/);
     expect([...libraries]).toEqual(library ? [library] : []);
+    expect(indexes).toHaveLength(library ? 1 : 0);
     await input.clear();
     await expect(dialog.getByRole("status")).toHaveText("Suggested results");
     if (!library) expect(emptyRequests).toHaveLength(1);
@@ -487,6 +537,8 @@ test("keeps local title formatting and highlight positions across HTML entities"
 
 test("indexes only the pages search should list", async ({ page, request }) => {
   const documents = await (await request.get(`${fuse}assets/search.json`)).json();
+  const suggestions = await (await request.get(`${fuse}assets/search-suggestions.json`)).json();
+  expect(suggestions).toEqual(documents.slice(0, 4));
   const urls = documents.map(({ url }) => url);
   expect(urls).toContain("/chulapa2/test/search-fuse/test/posts/tapas/");
   expect(documents.find(({ url }) => url.endsWith("/test/posts/tapas/"))).toMatchObject({

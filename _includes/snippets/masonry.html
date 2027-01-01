@@ -27,6 +27,9 @@
   >
     <img
       class="chulapa-masonry-img"
+      {%- if include.preview_width and include.preview_height %}
+      width="{{ include.preview_width | escape }}" height="{{ include.preview_height | escape }}"
+      {%- endif %}
       src="{{ image_preview | absolute_url | escape }}"
       alt="{{ image_alt | escape }}"
       {%- if forloop.index > 6 %}
@@ -37,6 +40,9 @@
   {%- else %}
   <img
     class="chulapa-masonry-img"
+    {%- if include.preview_width and include.preview_height %}
+    width="{{ include.preview_width | escape }}" height="{{ include.preview_height | escape }}"
+    {%- endif %}
     src="{{ image_preview | absolute_url | escape }}"
     alt="{{ include.image_alts[image] | escape }}"
     {%- if forloop.index > 6 %}

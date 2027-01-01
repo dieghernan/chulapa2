@@ -44,6 +44,7 @@ test("builds masonry galleries from external URLs and internal images", async ({
   await expect(external.locator("img").first()).toHaveAttribute("alt", "");
   await expect(internal.locator('img[src*="pelayo-arbues"]')).toHaveAttribute("alt", "A view of Madrid");
   await expect(external).toHaveCSS("column-count", "3");
+  await expect(page.locator('.chulapa-carousel-img[loading="lazy"]')).toHaveCount(0);
 
   // image_col groups the fixtures; index_sort and index_sort_asc order them by file name.
   const names = await internal.locator("img").evaluateAll((images) => images.map((image) => image.src.split("/").pop()));
@@ -406,18 +407,26 @@ test("keeps only the carousel images after the first lazy, or all of them to sav
   }
 });
 
-test("requests the lazy masonry images once the page loads, without waiting for scroll", async ({ page }) => {
-  await page.route("**/test/snippets/gallery/", async (route) => {
-    const response = await route.fetch();
-    // The script reads the images that the include marks; add one more, far away.
-    const body = (await response.text()).replace("</main>", '<img class="chulapa-masonry-img" id="far" src="/chulapa2/far.jpg" alt="" loading="lazy" style="margin-top: 9000px"></main>');
-    await route.fulfill({ response, body });
-  });
-  await page.route("**/far.jpg", (route) => route.fulfill({ body: photo, contentType: "image/jpeg" }));
-  const requested = page.waitForRequest("**/far.jpg");
-  await page.goto("test/snippets/gallery/");
-  await requested;
-  await expect(page.locator("#far")).toHaveJSProperty("loading", "eager");
+test("keeps distant masonry previews lazy until the reader scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("test/snippets/masonry/");
+  await expect(page.locator('script[src$="/gallery-images.js"]')).toHaveCount(0);
+  const images = page.locator(".chulapa-masonry").first().locator("img");
+  await expect(images).toHaveCount(150);
+  await expect(images.nth(5)).not.toHaveAttribute("loading");
+  await expect(images.nth(6)).toHaveAttribute("loading", "lazy");
+  const last = images.last();
+  await expect(last).toHaveAttribute("width", "120");
+  await expect(last).toHaveAttribute("height", "80");
+  await expect(page.locator(".chulapa-masonry > img")).toHaveAttribute("height", "300");
+  const url = await last.getAttribute("src");
+  const box = await last.boundingBox();
+  expect(box.height).toBeCloseTo(box.width * 2 / 3, 0);
+  await expect(last).toHaveJSProperty("complete", false);
+  const request = page.waitForRequest(url);
+  await last.scrollIntoViewIfNeeded();
+  await request;
+  await expect(last).toHaveJSProperty("naturalWidth", 120);
 });
 
 test("requests the distant carousel images only after the page loads", async ({ page }) => {

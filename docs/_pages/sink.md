@@ -466,7 +466,7 @@ A cobbled street in Madrid.
 </details>
 
 <figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="1800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
+  <img class="img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="1800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
   <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
 </figure>
 
@@ -477,7 +477,7 @@ A cobbled street in Madrid.
 
 ```html
 <figure class="figure">
-  <img class="figure-img img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="1800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
+  <img class="img-fluid rounded" src="https://images.unsplash.com/photo-1793362719415-e0c1a844167f?auto=compress&fm=webp&fit=crop&w=1200&q=80" width="1200" height="1800" alt="A narrow cobbled street in Madrid lined with tall historic buildings">
   <figcaption class="figure-caption">Bootstrap's figure, written in HTML.</figcaption>
 </figure>
 ```

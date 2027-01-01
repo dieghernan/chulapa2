@@ -92,13 +92,15 @@ defaults:
       image_col: kitchen-sink
 ```
 
-Then pass that value as `internal`. `index_sort` orders the images:
+Pass that value as `internal` and sort the images by file name. All three
+illustrations measure 800 × 400 pixels, so the browser can reserve their
+space before they load.
 
 ```liquid
-{% raw %}{% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}{% endraw %}
+{% raw %}{% include snippets/masonry.html internal="kitchen-sink" preview_width=800 preview_height=400 image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}{% endraw %}
 ```
 
-{% include snippets/masonry.html internal="kitchen-sink" image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
+{% include snippets/masonry.html internal="kitchen-sink" preview_width=800 preview_height=400 image_alts=page.gallery_alts index_sort="basename" index_sort_asc=true photoswipe=true %}
 
 ## Without PhotoSwipe
 

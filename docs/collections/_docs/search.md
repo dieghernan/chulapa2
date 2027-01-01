@@ -51,7 +51,8 @@ Restart `jekyll serve` or publish the change.
   `/search?q=madrid` can be linked and shared.
 - Results need every word, find words as they are typed, tolerate typos
   and ignore accents: `cafe` finds "Café".
-- The search library loads from jsDelivr when a visitor first searches.
+- Opening search shows up to four suggestions. The browser downloads the
+  full index and the search library when the query reaches two characters.
 
 ## Choose what is searchable
 

@@ -68,7 +68,7 @@
       {%- capture main_content %}{{ main_open }}{{ content }}</main>{% endcapture %}
     {%- endif %}
     {%- capture page_body %}{% include snippets/figure-captions.html html=main_content %}{% endcapture %}
-    {%- assign page_body = page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' %}
+    {%- assign page_body = page_body | replace: '<table', '<div class="table-responsive"><table' | replace: '<table>', '<table class="table table-sm table-striped">' | replace: '</table>', '</table></div>' | replace: 'class="task-list-item-checkbox"', 'class="task-list-item-checkbox check"' | replace: 'class="reversefootnote"', 'class="reversefootnote d-inline-flex align-items-center p-2"' %}
     {%- if page_body contains 'class="task-list-item-checkbox check"' %}
       {%- capture task_attrs %}class="task-list-item-checkbox check" aria-label="{{ ui.task | default: ui_en.task | escape }}"{% endcapture %}
       {%- assign page_body = page_body | replace: 'class="task-list-item-checkbox check"', task_attrs %}
