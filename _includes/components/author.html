@@ -30,7 +30,7 @@
                 <a class="p-region" href="https://www.google.com/maps/search/?api=1&amp;query={{ author_location | url_encode }}"><i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>{{ author_location | escape }}</a>
                 {%- endif %}
                 {%- if author.links.size > 0 %}
-                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-2 mb-0">
+                <ul class="list-unstyled d-flex flex-wrap lg:justify-content-center gap-1 mb-0">
                   {%- for link in author.links %}
                   {%- assign link_url = link.url | strip %}
                   {%- if link_url contains '@' %}
