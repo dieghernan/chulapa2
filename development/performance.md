@@ -64,7 +64,37 @@ Alternate the [remote home page](https://dieghernan.github.io/chulapa2-remote/) 
 | Home | 272, 368, 368, 216, 200 | 272 |
 | Components | 632, timeout, 424, 400, 360 | 412 |
 
-One click timed out after three seconds and is excluded from the median. Other lab work overlapped some runs. These samples cover the floating dialog, not the standard drawer or field INP. Repeat in isolation and trace style, layout and scripting before changing navigation.
+One click timed out after three seconds and is excluded from the median. Other lab work overlapped some runs. These samples cover the floating dialog, not the standard drawer or field INP. The isolated measurements below separate these costs.
+
+### Isolated menu measurements
+
+Use the default test configuration with test/_navbar-overflow.yml and test/_search.yml. Build a second copy with test/_navbar-fab.yml added. Include unpublished pages. In each build compare /test/article/untitled/ with the root Bootstrap component demo. The local demo differs from the published Components page. Both builds use the same menu links.
+
+Use Chromium 161.0.8219.4 at 390 × 844, DPR 2, touch input and 4× CPU slowdown. Leave the network unthrottled. Reuse one browser context, wait for DOMContentLoaded, document.fonts.ready and another 500 ms, then tap the center of the toggle. Alternate the four cases five times. All 20 dialogs opened.
+
+| Menu | Page | DOM elements | Interaction (ms) | Script (ms) | Style (ms) | Layout (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Floating | Short article | 155 | 112 | 14 | 103 | 7 |
+| Floating | Component demo | 1,523 | 616 | 15 | 554 | 14 |
+| Drawer | Short article | 156 | 136 | 15 | 62 | 6 |
+| Drawer | Component demo | 1,524 | 632 | 17 | 557 | 15 |
+
+Interaction is the longest Event Timing duration with a nonzero interaction ID per tap. The last three columns use CDP Performance.getMetrics deltas from just before the tap until 450 ms after the tap command returned. Each column gives its own median. The counters include work after the first paint and cannot be summed to reconstruct the interaction.
+
+A separate DevTools timeline trace on the component demo recorded two large style updates during the click. In Bootstrap 6.0.0-alpha.2, DialogBase._showElement calls showModal(), then lockScroll measures the root around the dialog-open class change.
+
+| Trace | Modal opening (ms / elements) | Scroll lock (ms / elements) |
+| --- | ---: | ---: |
+| Floating | 393 / 1,158 | 110 / 1,452 |
+| Drawer | 325 / 1,150 | 108 / 1,448 |
+| Floating without navbar.js | 373 / 1,158 | 114 / 1,452 |
+| Floating with reduced motion | 337 / 1,150 | 109 / 1,452 |
+
+These single traces locate work. They do not measure savings from disabling a feature. In a separate control, append a plain dialog with one word to the component demo, open it and read the root offsetWidth. Five runs gave median synchronous times of 135 ms with showModal() and 6 ms with show(). The latter leaves the background interactive. Keep modal focus behavior, scroll locking and Escape handling. Neither shortening the 800 ms reveal nor rewriting navbar.js addresses the two large style updates.
+
+Disabling the theme stylesheet did not remove the cost. In a separate five-pair run, the plain modal took a median 418 ms with the theme and 443 ms without it. Compare within each run only, as timings varied between sessions.
+
+A browser-only experiment applied `content-visibility: auto` and `contain-intrinsic-block-size: auto 750px` to direct sections of #bootstrap-kitchen-sink. In five alternating pairs the floating menu median fell from 672 to 328 ms. The #forms link still landed within one pixel of its target, but the document height went from 7,330 to 13,707 px during that jump. The control stayed at 19,618 px. Keep the existing layout. A section height chosen for one demo is unreliable for arbitrary site content.
 
 ## Fonts and optional code
 
