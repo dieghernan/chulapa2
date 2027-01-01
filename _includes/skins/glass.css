@@ -86,7 +86,8 @@
   inset -1px -1px 1px rgb(255 255 255 / 32%),
   inset 0 -2px 3px rgb(0 0 0 / 9%),
   0 3px 8px rgb(0 0 0 / 15%);
---glass-control-filter: blur(3px) saturate(180%);
+{% assign glass_control_filter = 'blur(3px) saturate(180%)' %}
+--glass-control-filter: {{ glass_control_filter }};
 --glass-panel-filter: blur(8px) saturate(180%);
 --glass-filter: blur(20px) saturate(180%);
 --glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
@@ -202,6 +203,30 @@
   &:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: -4px;
+  }
+}
+
+/* Experimental refraction on the two floating controls. The app-region
+   query is a Chromium proxy, not a test of SVG backdrop rendering. Other
+   engines accept the syntax but may lose the blur when given a URL.
+   Keep the filter list literal in the generated CSS. With var() next to
+   url(), Chromium requested the map again on hover. */
+@supports (-webkit-app-region: inherit) and (backdrop-filter: url(#lens)) {
+  & .chulapa-navbar-fab > .chulapa-fab-toggle {
+    backdrop-filter: {{ glass_control_filter }} url("{{ '/assets/svg/glass-fab.svg' | relative_url }}#lens");
+  }
+
+  @media (width < 1024px) {
+    & .chulapa-sidetoc-toggle > .btn-solid {
+      backdrop-filter: {{ glass_control_filter }} url("{{ '/assets/svg/glass-toc.svg' | relative_url }}#lens");
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    & .chulapa-navbar-fab > .chulapa-fab-toggle,
+    & .chulapa-sidetoc-toggle > .btn-solid {
+      backdrop-filter: none;
+    }
   }
 }
 

@@ -270,6 +270,35 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
   }
 });
 
+test("glass loads the experimental refraction maps only for visible floating controls", async ({ page, browserName, baseURL }) => {
+  test.skip(browserName !== "chromium", "Only Chromium renders SVG backdrop displacement");
+  await offline(page);
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-transparency", value: "no-preference" }],
+  });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/navbar-fab/test/article/toc/", { waitUntil: "domcontentloaded" });
+  const fab = page.locator(".chulapa-navbar-fab > .chulapa-fab-toggle");
+  const toc = page.locator(".chulapa-sidetoc-toggle > button");
+  const maps = [];
+  page.on("response", (response) => {
+    if (response.ok() && response.url().includes("/assets/svg/glass-")) {
+      maps.push(new URL(response.url()).pathname.split("/").pop());
+    }
+  });
+  // Use the Glass stylesheet on the existing fixture with both controls.
+  const css = new URL("test/skins/glass/assets/css/main.css", baseURL).href;
+  await page.locator("#maincss").evaluate((link, url) => { link.href = url; }, css);
+  await expect(fab).toHaveCSS("backdrop-filter", /glass-fab\.svg#lens/);
+  await expect.poll(() => maps).toEqual(["glass-fab.svg"]);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(toc).toHaveCSS("backdrop-filter", /glass-toc\.svg#lens/);
+  await expect.poll(() => maps).toEqual(["glass-fab.svg", "glass-toc.svg"]);
+  await page.emulateMedia({ contrast: "more" });
+  for (const control of [fab, toc]) await expect(control).toHaveCSS("backdrop-filter", "none");
+});
+
 test("glass turns opaque and marks its rim with more contrast", async ({ page }) => {
   await offline(page);
   await page.emulateMedia({ contrast: "more" });

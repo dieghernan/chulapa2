@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- 148 x 44 displacement map. Red and green encode the horizontal and
+       vertical offsets. The neutral center leaves the backdrop in place. -->
+  <filter id="lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage width="100%" height="100%" preserveAspectRatio="none" result="map"
+             href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAAAsCAMAAAC0e2H+AAABIFBMVEXO4YDU3IDa1oC67oCa9ICv4YCA7oCA04DizoDlxoDptoCkxICgroCAu4CAqIDilIC2koCbm4CciICIl4CIioCIg4CCg4CAmICAjICAhYCAhICAgYCDgICAgIBi9IBE7YBP4YAy4YAs3IAn14BqxoBtsoA9v4AdzYATu4B5n4B5kIB5iIB7hIB/gYB5gYBknIBlh4Atn4AyioDibIC2boCbeICbZYCIfICCfYCIc4CIY4CAf4CAfICAe4CAdICAaICAWIDtToDoP4DhMoC6UICRToCmOoCARYCALYDaKYDVJIDOHoCxHYCnDoCAEoB+fYB1e4B2cIB2XoBedoBbXYArcoAhWIBqRIBlMYAuNYAVQIAeMoBgFYBBFoAqJoAyHoA8FVa2AAACZklEQVR42s3SiVpSQRiH8YGiZFHWSBCKIA6LFYjsBKWAhWjsggh6/3fRt8w5WhcwZ94b+H7Pf0Y4HQ6HgF5Rr6k3KvuAfaQ+Qel0OiOcTkYJE/VWef+hMohyWlO5XC6v91Bxn6FUKvXClBEHzyoQeX2HR6rLZrPIejblxIGlApPPd3QUDr9XWqFQYJZlQpRUISkYho7VViwWC4USsAxDmnLCLVVIAlMkchyLxeLKgmPkKgHLMNgEKFbxTJFINBo9gZKKwlvx+JdTVJVQlZMoYLnJxKSk8k6+SpZhGGjKCw+qPPB0QTTZQGKWqQJSHlAej9sT8JHJJhIGqtMSqvIS5QkEgiF7Tawql0pnJsoPKLtNpELUmUTRUO8SyaQuKkFDhUL2mwhVlii/H00aoFhVAZXw6zIUor4BqmKitBgKVIAq64fiqYT8UkkNUQmdUBXtUItKZSXOz6u1mlaolUQ1dEFNtUQtFitGVWuNRkIj1B2jNJlqMpWoC0Y1dRiKUXeI0ub9JhMwLQmlzVTWUIi6GFTrOkxlDrXdEopUzY69ps5kOlssl2BC1CVN1bJZZZoIdQnhVHV7VWiaLXkoRoGqTiq7WJ2JNN3fm6h+v8+qVtMWFpAs08MDo8DUH6Gq3WIWpMwDAak3s0zQVhBpNLoeDIbE6vW63e53ZcGxHpLmZHp8JJWQpuvx1dVwWG+3fwBLbSCaz5fr9QZMrBKmaQwqYA3b4FIaiOZrIG32T09SJSzT+OaGWT8VJ0l7QEmVsEyAItYvxaFos9vvX6iEZQLULfZbcSDasQlRpBJgsoa65f4obUf9o/oL3l2O1fjngJwAAAAASUVORK5CYII="/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>

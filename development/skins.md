@@ -320,8 +320,8 @@ Material's new components, such as split buttons and toolbars, stay out.
 
 ### Glass
 
-It adapts Apple's [Human Interface Guidelines][apple-hig] in CSS only, without
-the refraction of Liquid Glass.
+It adapts Apple's [Human Interface Guidelines][apple-hig] with CSS and two
+static SVG filters. The effect requires no additional JavaScript.
 
 - **Glass.** Only what floats is translucent, as the guidelines ask: the
   navbar, its drawer, menus, dialogs, the floating menu button and "On this
@@ -342,6 +342,13 @@ the refraction of Liquid Glass.
   navbar's 3px blur and highlights. Their focus rings sit inside the tint.
   On the same extreme backgrounds, the menu icon and table of contents label
   read at least 5.26:1 in light mode and 4.90:1 in dark mode.
+- **Experimental refraction.** Only the floating menu and table of contents
+  buttons use the SVG maps in `assets/svg/`. The maps stretch to fit each
+  button, so longer labels also stretch the curved ends. Check the five
+  bundled translations against stripes. The `-webkit-app-region` query
+  currently selects Chromium. Check the rendered result in all three engines
+  because accepting a filter URL does not guarantee that it renders.
+  Firefox and WebKit should keep the plain CSS blur.
 - **Rim.** A faint line follows the outline of each surface. On the floating
   buttons it reads 1.32:1 on the light page and 2.16:1 on the dark one, below
   the 3:1 of other control boundaries. Their icon and label identify them, and
