@@ -47,6 +47,7 @@
      data-status-one="{{ ui.search.one | default: ui_en.search.one | escape }}"
      data-status-other="{{ ui.search.other | default: ui_en.search.other | escape }}"
      data-status-unavailable="{{ ui.search.unavailable | default: ui_en.search.unavailable | escape }}"
+     data-status-short="{{ ui.search.short | default: ui_en.search.short | escape }}"
      {% if search_provider == 'algolia' -%}
      data-index="{{ search_algolia_index | escape }}" data-app="{{ search_algolia_app | escape }}"
      data-search-key="{{ search_algolia_key | escape }}" data-site-root="{{ '/' | absolute_url | escape }}"{% else -%}

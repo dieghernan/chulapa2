@@ -346,6 +346,7 @@ const statusDefaults = {
   statusOne: "1 result",
   statusOther: "%count% results",
   statusUnavailable: "Search is not available right now.",
+  statusShort: "Type at least two characters.",
 };
 const message = (box, key) => box.dataset[key] || statusDefaults[key];
 // Numbers follow the page language; a lang the browser rejects uses its default.
@@ -411,6 +412,8 @@ async function showResults(box, { typed, query }, isCurrent) {
   // A single letter would match most of the site.
   if (query.length === 1) {
     render(box, "", []);
+    const status = box.querySelector("[role=status]");
+    if (status) status.textContent = message(box, "statusShort");
     return;
   }
   const isAlgolia = box.dataset.chulapaSearch === "algolia";
@@ -480,12 +483,15 @@ for (const box of boxes) {
 // Ctrl+K or Cmd+K opens the dialog, or focuses the search page's box.
 const bundle = document.querySelector("script[data-bootstrap-bundle]");
 document.addEventListener("keydown", async (event) => {
-  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== "k") return;
+  if (event.defaultPrevented || event.shiftKey || event.altKey) return;
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  const searchInput = document.querySelector("[data-chulapa-search] input[type=search]");
+  if (!(dialog && bundle) && !searchInput) return;
   event.preventDefault();
   if (dialog && bundle) {
     const { Dialog } = await import(bundle.src);
     if (!dialog.open) Dialog.getOrCreateInstance(dialog).show(document.querySelector(".chulapa-search-toggle"));
   } else {
-    document.querySelector("[data-chulapa-search] input[type=search]")?.focus();
+    searchInput.focus();
   }
 });

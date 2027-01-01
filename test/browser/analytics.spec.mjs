@@ -38,6 +38,8 @@ test("initializes GA4 and leaves GoatCounter off in development", async ({ page 
 });
 
 test("uses a self-hosted GoatCounter endpoint in production and ignores Universal Analytics", async ({ page }) => {
+  const source = await (await page.request.get("test/analytics-goatcounter/")).text();
+  expect(source).not.toMatch(/<script[^>]*gc\.zgo\.at/);
   await page.goto("test/analytics-goatcounter/");
   await expect(page.locator(goatCounter)).toHaveAttribute("data-goatcounter", "https://stats.example.org/count");
   await expect(page.locator(googleTag)).toHaveCount(0);

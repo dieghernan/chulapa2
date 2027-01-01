@@ -3,6 +3,18 @@
 {%- assign metadata_site_title = site.title | strip_html | normalize_whitespace -%}
 {%- assign metadata_page_title = page.title | markdownify | strip_html | normalize_whitespace -%}
 {%- assign metadata_page_path = page.url | strip_index -%}
+{%- comment -%}
+  The built-in subscription page keeps the English title in front matter.
+  Use the same locale string as its heading, including a site override.
+  A custom page with any other title keeps that title.
+{%- endcomment -%}
+{%- if metadata_page_path == '/subscribe/' -%}
+  {%- include snippets/ui.html -%}
+  {%- assign subscribe_title_en = ui_en.feeds.subscribe | strip -%}
+  {%- if metadata_page_title == empty or metadata_page_title == subscribe_title_en -%}
+    {%- assign metadata_page_title = ui.feeds.subscribe | default: ui_en.feeds.subscribe | strip -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign metadata_subtitle = page.subtitle | markdownify | strip_html | normalize_whitespace -%}
 {%- if metadata_page_path == '/' and metadata_subtitle == empty -%}
   {%- assign metadata_subtitle = site.subtitle | markdownify | strip_html | normalize_whitespace -%}
