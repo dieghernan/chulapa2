@@ -470,3 +470,21 @@ test("requests the distant carousel images only after the page loads", async ({ 
   });
   await expect.poll(offset, { timeout: 15000 }).toBeLessThan(3);
 });
+
+test("keeps carousel indicator centers at least 24 pixels apart on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("test/snippets/gallery/");
+  const indicators = page.locator(".chulapa-carousel .carousel-indicators").first();
+  const centers = await indicators.locator("button").evaluateAll((buttons) => buttons.map((button) => {
+    const { x, y, width, height } = button.getBoundingClientRect();
+    return { x: x + width / 2, y: y + height / 2 };
+  }));
+  expect(centers).toHaveLength(5);
+  for (const [i, point] of centers.entries()) {
+    expect(point.x).toBeGreaterThanOrEqual(12);
+    expect(point.x).toBeLessThanOrEqual(308);
+    for (const other of centers.slice(i + 1)) {
+      expect(Math.hypot(point.x - other.x, point.y - other.y)).toBeGreaterThanOrEqual(24);
+    }
+  }
+});

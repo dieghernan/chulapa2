@@ -159,3 +159,22 @@ test.describe("on a touch screen", () => {
     await expect(button.locator(".bi-copy")).toHaveCount(1, { timeout: 4000 });
   });
 });
+
+test("preserves an author's tabindex as code overflows and fits again", async ({ page }) => {
+  await page.route("**/test/snippets/code/", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace("<code>", '<code tabindex="-1">');
+    await route.fulfill({ response, body });
+  });
+  await page.goto("test/snippets/code/");
+  const code = page.locator("pre.chulapa-copy-pre > code").first();
+  for (const width of [100, 2400]) {
+    await code.evaluate((el, width) => {
+      el.style.width = width + "px";
+      el.style.maxWidth = "none";
+      return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }, width);
+    expect(await code.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(width === 100);
+    await expect(code).toHaveAttribute("tabindex", "-1");
+  }
+});

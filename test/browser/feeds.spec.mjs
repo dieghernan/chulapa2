@@ -95,3 +95,15 @@ test("advertises all three feeds and links to them from the subscription page", 
   await expect(main).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+for (const [site, label] of [[preview, "Subscribe"], ["test/explicit-primary/", "Suscribirse"]]) {
+  test(`uses the subscription heading in the title and metadata for ${label}`, async ({ page }) => {
+    await page.goto(site + "subscribe/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(label);
+    const title = label + " · chulapa2";
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", title);
+    const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())["@graph"];
+    expect(graph.find((item) => item["@type"] === "WebPage").name).toBe(label);
+  });
+}

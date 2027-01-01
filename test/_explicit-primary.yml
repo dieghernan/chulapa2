@@ -1,3 +1,5 @@
+# Reuse this build for the Spanish subscription page.
+lang: es-ES
 chulapa-skin:
   highlight: default
   skin: custom-legacy   # Not bundled: adds no skin declarations

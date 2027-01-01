@@ -68,7 +68,7 @@
     {%- endfor %}
   </div>
   <div class="d-flex flex-wrap gap-2 align-items-center mt-3">
-    <div class="carousel-indicators">
+    <div class="carousel-indicators flex-wrap gap-5">
       {%- for landscape in landscapes %}
       <button type="button" data-bs-target="#sink-carousel" data-bs-slide-to="{{ forloop.index0 }}"
               {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}"></button>
