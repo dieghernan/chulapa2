@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Bootstrap 6 showcase · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/skins/demo">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/skins/demo">
@@ -246,6 +247,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -683,7 +685,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
       </form>
     </div>
   </div>
-  <div class="btn-group catalog-picker-bar" role="group" aria-label="Skin preview">
+  <div class="btn-group catalog-picker-bar shadow" role="group" aria-label="Skin preview">
       <button type="button" class="btn-solid theme-inverse" data-skin-step="-1" aria-label="Previous skin"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <button type="button" class="btn-solid theme-inverse catalog-picker-name" id="skin-strip-toggle" data-bs-toggle="collapse" data-bs-target="#skin-strip" aria-expanded="false" aria-controls="skin-strip">
         <i class="bi bi-palette" aria-hidden="true"></i><img width="960" height="540" alt="" hidden="" />
@@ -723,7 +725,6 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
     inline-size: min(100%, 22rem);
     margin-inline: auto;
     border-radius: 99rem;
-    box-shadow: var(--bs-box-shadow);
   }
   .catalog-picker-bar > * {
     flex: 0 0 2.75rem;
@@ -2238,7 +2239,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
       <span class="badge badge-lg rounded-pill theme-info">Large pill</span>
       <p class="h4 mb-0">Heading <span class="badge theme-secondary">New</span></p>
       <button type="button" class="btn-solid theme-primary">Notifications <span class="badge theme-inverse">4</span></button>
-      <button type="button" class="btn-solid theme-primary position-relative">
+      <button type="button" class="btn-solid theme-primary position-relative me-5">
         Inbox
         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill theme-danger">99+<span class="visually-hidden"> unread messages</span></span>
       </button>
@@ -2789,7 +2790,7 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
       </details>
     </div>
     <h3 class="h5">Carousel</h3>
-    <div id="bsd-carousel" class="carousel slide" aria-label="Sample photos">
+    <div id="bsd-carousel" class="carousel" aria-label="Sample photos">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="carousel-indicators">
           <button type="button" data-bs-target="#bsd-carousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -3355,12 +3356,6 @@ to compare the thumbnails, or see the <a href="https://getbootstrap.com/docs/6.0
     }
   });
 </script>
-
-<style>
-  [aria-labelledby="bsd-indicators"] button:has(> .badge.position-absolute.start-100) {
-    margin-inline-end: 1rem;
-  }
-</style>
 
             </div>
           </article>

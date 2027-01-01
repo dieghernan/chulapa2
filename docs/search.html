@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Add site search · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/search">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/search">
@@ -225,6 +226,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -332,7 +334,8 @@ opens it too. Without JavaScript, the icon links to the search page.</li>
 <code class="language-plaintext highlighter-rouge">/search?q=madrid</code> can be linked and shared.</li>
   <li>Results need every word, find words as they are typed, tolerate typos
 and ignore accents: <code class="language-plaintext highlighter-rouge">cafe</code> finds “Café”.</li>
-  <li>The search library loads from jsDelivr when a visitor first searches.</li>
+  <li>Opening search shows up to four suggestions. The browser downloads the
+full index and the search library when the query reaches two characters.</li>
 </ul>
 
 <h2 id="choose-what-is-searchable" aria-label="Choose what is searchable">Choose what is searchable<a href="#choose-what-is-searchable" class="chulapa-heading-anchor" title="Permalink to Choose what is searchable"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Choose what is searchable</span></a></h2>

@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Syntax highlighting palettes · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/syntax-highlighting">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/syntax-highlighting">
@@ -232,6 +233,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -303,7 +305,7 @@ this page. To use a palette on your site, copy the setting it shows into
 explains.</p>
 
 <form class="catalog-picker" id="highlight-preview" aria-label="Highlighting palette preview">
-  <div class="btn-group catalog-picker-bar">
+  <div class="btn-group catalog-picker-bar shadow">
       <button type="button" class="btn-solid theme-inverse" data-palette-step="-1" aria-label="Previous palette"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <div class="btn-solid theme-inverse catalog-picker-name">
         <i class="bi bi-code-slash" aria-hidden="true"></i>
@@ -418,7 +420,6 @@ to see both. The other palettes keep their own colors in both modes.</p>
     inline-size: min(100%, 22rem);
     margin-inline: auto;
     border-radius: 99rem;
-    box-shadow: var(--bs-box-shadow);
   }
   .catalog-picker-bar > * {
     flex: 0 0 2.75rem;

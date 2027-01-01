@@ -887,7 +887,8 @@ Restart `jekyll serve` or publish the change.
   `/search?q=madrid` can be linked and shared.
 - Results need every word, find words as they are typed, tolerate typos
   and ignore accents: `cafe` finds "Café".
-- The search library loads from jsDelivr when a visitor first searches.
+- Opening search shows up to four suggestions. The browser downloads the
+  full index and the search library when the query reaches two characters.
 
 ## Choose what is searchable
 
@@ -1073,7 +1074,9 @@ gtag_id: G-XXXXXXXXXX
 
 - [GoatCounter](https://www.goatcounter.com/) needs the full counting
   address. It counts only in production builds, so local previews do not
-  add visits.
+  add visits. Its script waits until one second after the page loads, to
+  leave the connection to your images. Visits that end before then are not
+  counted.
 - Google Analytics needs a GA4 measurement ID, starting with `G-`. It also
   loads in local previews. Its script waits until one second after the page
   loads, to leave the connection to your images. Visits that end before
@@ -2592,8 +2595,10 @@ shows once it has two members.
 
 MiniSearch and Fuse.js search an index that the theme builds at
 `assets/search.json`. They require every word, match the word being typed as
-a prefix or allow typos, and ignore accents. They load from jsDelivr only
-when a visitor opens the search. Fuse.js loads from a `blob:` URL, so a site
+a prefix or allow typos, and ignore accents. The default search box loads
+up to four suggestions from `assets/search-suggestions.json`. A query of
+two or more characters loads the full index and the library from jsDelivr.
+Fuse.js loads from a `blob:` URL, so a site
 with a strict Content Security Policy adds `blob:` to `script-src`.
 
 Algolia queries an index that you build and publish yourself. For an index
@@ -3422,6 +3427,14 @@ shows one at a time, with a pause button. Both take:
 | `index_items` | `100` | Most images. |
 | `photoswipe` | `false` | `true` opens the images full screen in [PhotoSwipe](https://photoswipe.com/), loaded from jsDelivr on first use. |
 
+For a masonry gallery with previews of the same proportions, pass both
+`preview_width` and `preview_height` in pixels. The browser reserves space
+before the images load. Omit both for mixed proportions.
+
+```liquid
+{% include snippets/masonry.html internal="gallery" preview_width=800 preview_height=800 %}
+```
+
 `snippets/carousel.html` also takes:
 
 | Parameter | Default | Effect |
@@ -3756,7 +3769,7 @@ this page. To use a palette on your site, copy the setting it shows into
 explains.
 
 <form class="catalog-picker" id="highlight-preview" aria-label="Highlighting palette preview">
-  <div class="btn-group catalog-picker-bar">
+  <div class="btn-group catalog-picker-bar shadow">
       <button type="button" class="btn-solid theme-inverse" data-palette-step="-1" aria-label="Previous palette"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <div class="btn-solid theme-inverse catalog-picker-name">
         <i class="bi bi-code-slash" aria-hidden="true"></i>
@@ -4098,12 +4111,13 @@ chulapa2 and the parts that depend on each site.
   and scripts do not delay the text.
 - **Images arrive with the text.** Images in the content load with the
   page, and so do the first six covers of a listing, the first six images
-  of a masonry gallery and the first of a carousel. The other gallery
-  images follow once it has loaded, or as they come into view in browsers
-  that ask to save data. The remaining covers, iframe players and Spotify
-  embeds load as the reader gets close, and embeds show a placeholder
-  meanwhile. The cost is that many images can delay the text on slow
-  connections; [Optimize your images](optimize-images#speed-up-a-page-with-many-images)
+  of a masonry gallery and the first of a carousel. The remaining masonry
+  images, covers, iframe players and Spotify embeds load as the reader
+  approaches them. Embeds show a placeholder while they load. The other
+  carousel images load after the page unless the browser asks to save
+  data, in which case they load as the reader approaches them.
+  Many images can delay the text on slow connections.
+  [Optimize your images](optimize-images#speed-up-a-page-with-many-images)
   shows how to avoid it. YouTube shows a
   preview by default and waits for the reader to select Play before
   requesting the player.

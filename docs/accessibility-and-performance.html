@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Accessibility and performance · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/accessibility-and-performance">
@@ -217,6 +218,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -328,12 +330,13 @@ the browser finishes the stylesheets before it reads the page, so images
 and scripts do not delay the text.</li>
   <li><strong>Images arrive with the text.</strong> Images in the content load with the
 page, and so do the first six covers of a listing, the first six images
-of a masonry gallery and the first of a carousel. The other gallery
-images follow once it has loaded, or as they come into view in browsers
-that ask to save data. The remaining covers, iframe players and Spotify
-embeds load as the reader gets close, and embeds show a placeholder
-meanwhile. The cost is that many images can delay the text on slow
-connections; <a href="optimize-images#speed-up-a-page-with-many-images">Optimize your images</a>
+of a masonry gallery and the first of a carousel. The remaining masonry
+images, covers, iframe players and Spotify embeds load as the reader
+approaches them. Embeds show a placeholder while they load. The other
+carousel images load after the page unless the browser asks to save
+data, in which case they load as the reader approaches them.
+Many images can delay the text on slow connections.
+<a href="optimize-images#speed-up-a-page-with-many-images">Optimize your images</a>
 shows how to avoid it. YouTube shows a
 preview by default and waits for the reader to select Play before
 requesting the player.</li>

@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Public includes · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/includes">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/includes">
@@ -220,6 +221,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -356,6 +358,13 @@ shows one at a time, with a pause button. Both take:</p>
     </tr>
   </tbody>
 </table></div>
+
+<p>For a masonry gallery with previews of the same proportions, pass both
+<code class="language-plaintext highlighter-rouge">preview_width</code> and <code class="language-plaintext highlighter-rouge">preview_height</code> in pixels. The browser reserves space
+before the images load. Omit both for mixed proportions.</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"gallery"</span><span class="w"> </span><span class="na">preview_width</span><span class="o">=</span><span class="mi">800</span><span class="w"> </span><span class="na">preview_height</span><span class="o">=</span><span class="mi">800</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
 
 <p><code class="language-plaintext highlighter-rouge">snippets/carousel.html</code> also takes:</p>
 

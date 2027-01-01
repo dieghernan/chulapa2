@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Skin variables · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/variables">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/variables">
@@ -240,6 +241,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -656,7 +658,7 @@ The links below carry your skin choice to the other previews.</p>
       </form>
     </div>
   </div>
-  <div class="btn-group catalog-picker-bar" role="group" aria-label="Skin preview">
+  <div class="btn-group catalog-picker-bar shadow" role="group" aria-label="Skin preview">
       <button type="button" class="btn-solid theme-inverse" data-skin-step="-1" aria-label="Previous skin"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <button type="button" class="btn-solid theme-inverse catalog-picker-name" id="skin-strip-toggle" data-bs-toggle="collapse" data-bs-target="#skin-strip" aria-expanded="false" aria-controls="skin-strip">
         <i class="bi bi-palette" aria-hidden="true"></i><img width="960" height="540" alt="" hidden="" />
@@ -695,7 +697,6 @@ The links below carry your skin choice to the other previews.</p>
     inline-size: min(100%, 22rem);
     margin-inline: auto;
     border-radius: 99rem;
-    box-shadow: var(--bs-box-shadow);
   }
   .catalog-picker-bar > * {
     flex: 0 0 2.75rem;

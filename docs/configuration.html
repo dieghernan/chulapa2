@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Configuration · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/docs/configuration">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/docs/configuration">
@@ -220,6 +221,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -520,8 +522,10 @@ shows once it has two members.</p>
 
 <p>MiniSearch and Fuse.js search an index that the theme builds at
 <code class="language-plaintext highlighter-rouge">assets/search.json</code>. They require every word, match the word being typed as
-a prefix or allow typos, and ignore accents. They load from jsDelivr only
-when a visitor opens the search. Fuse.js loads from a <code class="language-plaintext highlighter-rouge">blob:</code> URL, so a site
+a prefix or allow typos, and ignore accents. The default search box loads
+up to four suggestions from <code class="language-plaintext highlighter-rouge">assets/search-suggestions.json</code>. A query of
+two or more characters loads the full index and the library from jsDelivr.
+Fuse.js loads from a <code class="language-plaintext highlighter-rouge">blob:</code> URL, so a site
 with a strict Content Security Policy adds <code class="language-plaintext highlighter-rouge">blob:</code> to <code class="language-plaintext highlighter-rouge">script-src</code>.</p>
 
 <p>Algolia queries an index that you build and publish yourself. For an index

@@ -9,6 +9,7 @@
     <!-- Jekyll Version 4.4.1 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <title>Image galleries · chulapa2</title>
     <link rel="canonical" href="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
     <meta property="og:url" content="https://dieghernan.github.io/chulapa2/demo/12-image-galleries">
@@ -210,6 +211,7 @@
                data-status-one="1 result"
                data-status-other="%count% results"
                data-status-unavailable="Search is not available right now."
+               data-status-short="Type at least two characters."
                data-index="chulapa2" data-app="KOIKA5PDQO"
                data-search-key="7f1fe42bef3f03458cb3a911ebc7e0ac" data-site-root="https://dieghernan.github.io/chulapa2/">
             <form role="search" action="/chulapa2/search" method="get">
@@ -424,20 +426,22 @@ this entry to its list.</p>
       <span class="na">image_col</span><span class="pi">:</span> <span class="s">kitchen-sink</span>
 </code></pre></div></div>
 
-<p>Then pass that value as <code class="language-plaintext highlighter-rouge">internal</code>. <code class="language-plaintext highlighter-rouge">index_sort</code> orders the images:</p>
+<p>Pass that value as <code class="language-plaintext highlighter-rouge">internal</code> and sort the images by file name. All three
+illustrations measure 800 × 400 pixels, so the browser can reserve their
+space before they load.</p>
 
-<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">include</span><span class="w"> </span>snippets/masonry.html<span class="w"> </span><span class="na">internal</span><span class="o">=</span><span class="s2">"kitchen-sink"</span><span class="w"> </span><span class="na">preview_width</span><span class="o">=</span><span class="mi">800</span><span class="w"> </span><span class="na">preview_height</span><span class="o">=</span><span class="mi">400</span><span class="w"> </span><span class="na">image_alts</span><span class="o">=</span><span class="nv">page</span><span class="p">.</span><span class="nv">gallery_alts</span><span class="w"> </span><span class="na">index_sort</span><span class="o">=</span><span class="s2">"basename"</span><span class="w"> </span><span class="na">index_sort_asc</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="na">photoswipe</span><span class="o">=</span><span class="kc">true</span><span class="w"> </span><span class="cp">%}</span>
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" aria-label="Open image: Illustrated dunes">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" />
+    <img class="chulapa-masonry-img" width="800" height="400" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/dunes.webp" alt="Illustrated dunes" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" aria-label="Open image: Illustrated green woodland">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" />
+    <img class="chulapa-masonry-img" width="800" height="400" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/forest.webp" alt="Illustrated green woodland" />
   </a>
   <a class="chulapa-photoswipe-item d-block" href="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" aria-label="Open image: Illustrated harbor">
-    <img class="chulapa-masonry-img" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" />
+    <img class="chulapa-masonry-img" width="800" height="400" src="https://dieghernan.github.io/chulapa2/assets/img/kitchen-sink/harbor.webp" alt="Illustrated harbor" />
   </a>
 </div>
 
@@ -488,14 +492,14 @@ this entry to its list.</p>
 </code></pre></div></div>
 
 <div class="chulapa-masonry my-5" data-photoswipe-gallery="masonry">
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=800&amp;q=70" alt="A dark street at night with glowing streetlights" />
-  </a>
   <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Cars driving through a lit tunnel">
     <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1765217506720-387adfcb1634?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=800&amp;q=70" alt="Cars driving through a lit tunnel" />
   </a>
-  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A building covered in graffiti">
-    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1651902519113-1d4be44ffb53?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=800&amp;q=70" alt="A building covered in graffiti" />
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: Blurred city lights at night with green buildings">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1772641913818-bf98485b6299?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=800&amp;q=70" alt="Blurred city lights at night with green buildings" />
+  </a>
+  <a class="chulapa-photoswipe-item d-block" href="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=1200&amp;q=80" aria-label="Open image: A dark street at night with glowing streetlights">
+    <img class="chulapa-masonry-img" src="https://images.unsplash.com/photo-1783880130468-040cada9bf87?auto=compress&amp;fm=webp&amp;fit=crop&amp;w=800&amp;q=70" alt="A dark street at night with glowing streetlights" />
   </a>
 </div>
 
