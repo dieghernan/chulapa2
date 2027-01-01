@@ -37,7 +37,7 @@
       </form>
     </div>
   </div>
-  <div class="btn-group catalog-picker-bar" role="group" aria-label="Skin preview">
+  <div class="btn-group catalog-picker-bar shadow" role="group" aria-label="Skin preview">
       <button type="button" class="btn-solid theme-inverse" data-skin-step="-1" aria-label="Previous skin"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <button type="button" class="btn-solid theme-inverse catalog-picker-name" id="skin-strip-toggle"
               data-bs-toggle="collapse" data-bs-target="#skin-strip" aria-expanded="false" aria-controls="skin-strip">
