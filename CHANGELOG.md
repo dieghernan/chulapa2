@@ -13,6 +13,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Changed
 
+- Pages load the embed placeholder script only for lazy iframes, and the copy-code script only for code blocks or copy buttons. A plain preformatted block or an iframe without lazy loading no longer downloads those scripts ([#342](https://github.com/dieghernan/chulapa2/issues/342)).
 - MiniSearch and Fuse.js load up to four suggestions before downloading the full index for a query. Sites with a custom search index keep using it for suggestions ([#348](https://github.com/dieghernan/chulapa2/pull/348)).
 - Masonry galleries load the first six images with the page and leave the rest to the browser. For previews with the same proportions, set `preview_width` and `preview_height` in pixels to reserve space and avoid unnecessary downloads ([#347](https://github.com/dieghernan/chulapa2/issues/347)).
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).

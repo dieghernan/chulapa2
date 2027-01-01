@@ -27,7 +27,24 @@
     {%- if content contains 'data-chulapa-youtube="' %}
     <script type="module" src="{{ '/assets/js/ch_ytdefer/ch_ytdefer.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains '<iframe' %}
+    {%- comment -%}
+      embeds.js only styles lazy iframes that still have a source. A frame
+      without loading="lazy" does not use it. Image lazy loading does not count.
+    {%- endcomment -%}
+    {%- assign load_embeds = false -%}
+    {%- if content contains '<iframe' -%}
+      {%- assign iframe_parts = content | split: '<iframe' -%}
+      {%- for iframe_part in iframe_parts offset: 1 -%}
+        {%- assign iframe_tag = iframe_part | split: '>' | first -%}
+        {%- if iframe_tag contains 'src=' -%}
+          {%- if iframe_tag contains 'loading="lazy"' or iframe_tag contains "loading='lazy'" or iframe_tag contains 'loading=lazy' -%}
+            {%- assign load_embeds = true -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if load_embeds %}
     <script type="module" src="{{ '/assets/js/embeds.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains 'id="chulapa-sidetoc"' %}
@@ -37,7 +54,24 @@
     {%- if search_provider != '' or content contains 'data-chulapa-search="' %}
     <script type="module" src="{{ '/assets/js/chulapa_search.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains '<pre' or content contains 'data-chulapa-copy="' %}
+    {%- comment -%}
+      The copy script needs a button with data-chulapa-copy, or a pre that
+      has a code child. A plain preformatted block does not get a button.
+    {%- endcomment -%}
+    {%- assign load_clipboard = false -%}
+    {%- if content contains 'data-chulapa-copy="' -%}
+      {%- assign load_clipboard = true -%}
+    {%- elsif content contains '<pre' -%}
+      {%- assign pre_parts = content | split: '<pre' -%}
+      {%- for pre_part in pre_parts offset: 1 -%}
+        {%- assign pre_html = pre_part | split: '</pre>' | first -%}
+        {%- if pre_html contains '<code' -%}
+          {%- assign load_clipboard = true -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if load_clipboard %}
     <script type="module" src="{{ '/assets/js/clipboard/chulapa_clipboard.js' | absolute_url }}" data-chulapa-clipboard
             data-label="{{ ui.copy_code.button | default: ui_en.copy_code.button | escape }}"
             data-copied="{{ ui.copy_code.copied | default: ui_en.copy_code.copied | escape }}"
