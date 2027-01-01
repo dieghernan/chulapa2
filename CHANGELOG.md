@@ -13,6 +13,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Changed
 
+- Masonry galleries load the first six images with the page and leave the rest to the browser. For previews with the same proportions, set `preview_width` and `preview_height` in pixels to reserve space and avoid unnecessary downloads ([#347](https://github.com/dieghernan/chulapa2/issues/347)).
+
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
 - The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
 - The avatar of the author card has a border in the color of the skin, so its shape shows when the image is transparent or has the color of the page ([#326](https://github.com/dieghernan/chulapa2/pull/326)).

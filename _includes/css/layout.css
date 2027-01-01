@@ -1509,6 +1509,10 @@ details:not(.accordion-item)[open] > summary::before {
   break-inside: avoid;
 }
 
+.chulapa-masonry-img[width][height] {
+  block-size: auto;
+}
+
 /* Gallery images take the skin's corners. Their PhotoSwipe links share them,
    so the keyboard focus ring follows the image. */
 .chulapa-masonry-img,

@@ -56,12 +56,13 @@ your content. This page explains the choices built into
   and scripts do not delay the text.
 - **Images arrive with the text.** Images in the content load with the
   page, and so do the first six covers of a listing, the first six images
-  of a masonry gallery and the first of a carousel. The other gallery
-  images follow once it has loaded, or as they come into view in browsers
-  that ask to save data. The remaining covers, iframe players and Spotify
-  embeds load as the reader gets close, and embeds show a placeholder
-  meanwhile. The cost is that many images can delay the text on slow
-  connections; [Optimize your images](optimize-images#speed-up-a-page-with-many-images)
+  of a masonry gallery and the first of a carousel. The remaining masonry
+  images, covers, iframe players and Spotify embeds load as the reader
+  approaches them. Embeds show a placeholder while they load. The other
+  carousel images load after the page unless the browser asks to save
+  data, in which case they load as the reader approaches them.
+  Many images can delay the text on slow connections.
+  [Optimize your images](optimize-images#speed-up-a-page-with-many-images)
   shows how to avoid it. YouTube shows a
   preview by default and waits for the reader to select Play before
   requesting the player.

@@ -10,7 +10,7 @@
     {%- if content contains 'data-bs-ends="stop"' or content contains 'chulapa-carousel' %}
     <script type="module" src="{{ '/assets/js/carousel.js' | absolute_url }}"></script>
     {%- endif %}
-    {%- if content contains 'chulapa-carousel-img' or content contains 'chulapa-masonry-img' %}
+    {%- if content contains 'chulapa-carousel-img' %}
     <script type="module" src="{{ '/assets/js/gallery-images.js' | absolute_url }}"></script>
     {%- endif %}
     {%- if content contains 'data-photoswipe-gallery="' or content contains 'data-photoswipe="image"' %}
