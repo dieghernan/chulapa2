@@ -87,6 +87,7 @@
   inset 0 -2px 3px rgb(0 0 0 / 9%),
   0 3px 8px rgb(0 0 0 / 15%);
 --glass-control-filter: blur(3px) saturate(180%);
+--glass-panel-filter: blur(8px) saturate(180%);
 --glass-filter: blur(20px) saturate(180%);
 --glass-rim: light-dark(rgb(0 0 0 / 12%), rgb(255 255 255 / 18%));
 --glass-edge: inset 0 0 0 1px light-dark(rgb(255 255 255 / 70%), transparent);
@@ -96,6 +97,7 @@
   --glass-opacity-dark: 100%;
   --glass-dialog-opacity-light: 100%;
   --glass-dialog-opacity-dark: 100%;
+  --glass-panel-filter: none;
   --glass-filter: none;
   --glass-control-filter: none;
   --glass-shine: none;
@@ -224,8 +226,8 @@
   /* Concentric with the menu: its radius less its padding. */
   --bs-menu-item-border-radius: var(--bs-radius-6);
   --bs-menu-border-color: var(--glass-rim);
-  --bs-menu-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
-  backdrop-filter: var(--glass-filter);
+  --bs-menu-box-shadow: var(--glass-shine);
+  backdrop-filter: var(--glass-panel-filter);
 }
 
 & :where(.dialog:not(.chulapa-fab-menu)) {
@@ -239,6 +241,11 @@
   backdrop-filter: var(--glass-filter);
 }
 
+& :where(.chulapa-search-dialog) {
+  --bs-dialog-box-shadow: var(--glass-shine);
+  backdrop-filter: var(--glass-panel-filter);
+}
+
 /* Only where the dialog does not fill the screen, as the search one does on
    phones. */
 @media (width >= 576px) {
@@ -250,6 +257,11 @@
 /* A dialog that fills the screen, as the search one does on phones, has no
    page around it to show. */
 @media (width < 576px) {
+  & :where(.chulapa-search-dialog) {
+    --bs-dialog-box-shadow: none;
+    backdrop-filter: none;
+  }
+
   & :where(.dialog[class*="dialog-fullscreen"]) {
     --glass-dialog-opacity-light: 100%;
     --glass-dialog-opacity-dark: 100%;
@@ -260,12 +272,12 @@
   --bs-drawer-bg: var(--glass-nav-bg);
   --bs-drawer-border-radius: var(--bs-radius-9);
   --bs-drawer-border-color: var(--glass-rim);
-  --bs-drawer-box-shadow: var(--glass-edge), var(--bs-box-shadow-lg);
+  --bs-drawer-box-shadow: var(--glass-shine);
 }
 
 /* Only when it is open as a drawer; in the navbar it has no surface. */
 & :where(.chulapa-navbar .drawer[open]) {
-  backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-panel-filter);
 }
 
 /* Headings are tighter, as in San Francisco's display sizes. */

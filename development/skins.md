@@ -334,6 +334,10 @@ the refraction of Liquid Glass.
   add 47% or 55%. Over black in light mode and white in dark mode, the active
   link reads at least 5.06:1 and 4.91:1 in Chromium and WebKit. Recheck
   after a change.
+- **Panels.** Dropdowns, including the color mode menu, the mobile navbar
+  drawer and the search dialog use an 8px blur and the navbar highlights.
+  Full-screen search stays opaque without blur or highlights. Other dialogs
+  keep their 20px blur.
 - **Floating buttons.** The menu and table of contents buttons share the
   navbar's 3px blur and highlights. Their focus rings sit inside the tint.
   On the same extreme backgrounds, the menu icon and table of contents label

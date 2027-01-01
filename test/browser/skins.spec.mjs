@@ -210,6 +210,7 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
   const drawer = navbar.locator(".drawer");
   const contents = page.locator(".chulapa-sidetoc-toggle > button");
   const dialog = page.locator(".chulapa-search-dialog");
+  const panels = [menu, navbar.locator("#site-color-mode-options"), dialog];
   for (const [mode, glass, dialogGlass] of [["light", 0.6, 0.88], ["dark", 0.71, 0.82]]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await transparency("no-preference");
@@ -231,7 +232,10 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
     expect(await filter()).toContain("blur(3px)");
     expect(await alpha(menu)).toBeCloseTo(glass, 2);
     expect(await alpha(dialog)).toBeCloseTo(dialogGlass, 2);
-    await expect(menu).toHaveCSS("backdrop-filter", /blur/);
+    for (const panel of panels) {
+      await expect(panel).toHaveCSS("backdrop-filter", /blur\(8px\)/);
+      await expect(panel).toHaveCSS("box-shadow", /inset/);
+    }
     // The content stays opaque.
     expect(await alpha(page.locator(".callout-note").first())).toBe(1);
     await transparency("reduce");
@@ -242,7 +246,9 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
     expect(await alpha(navbar, "::before")).toBe(1);
     expect(await alpha(menu)).toBe(1);
     expect(await alpha(dialog)).toBe(1);
-    await expect(menu).toHaveCSS("backdrop-filter", "none");
+    for (const panel of panels) {
+      await expect(panel).toHaveCSS("backdrop-filter", "none");
+    }
     // On phones, the navbar's links are in a drawer, and "On this page" floats.
     await page.setViewportSize({ width: 390, height: 900 });
     expect(await alpha(drawer)).toBe(1);
@@ -254,7 +260,12 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
     expect(await alpha(contents)).toBeCloseTo(glass, 2);
     await expect(contents).toHaveCSS("backdrop-filter", /blur\(3px\)/);
     await expect(contents).toHaveCSS("box-shadow", /inset/);
+    await navbar.locator(".navbar-toggler").click();
+    await expect(drawer).toHaveCSS("backdrop-filter", /blur\(8px\)/);
+    await page.keyboard.press("Escape");
+    await expect(drawer).not.toBeVisible();
     // The search fills the screen there, so it is opaque.
+    await expect(dialog).toHaveCSS("backdrop-filter", "none");
     expect(await alpha(dialog)).toBe(1);
   }
 });
