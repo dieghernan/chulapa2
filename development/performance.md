@@ -39,6 +39,22 @@ On the local Algolia page, intercept the search POST and return one hit titled T
 
 The empty Fuse page fetched the complete 88-document search.json within 1.3 seconds of load (31,432 decoded bytes, 31,732 transfer bytes from Jekyll). The [search module](../assets/js/chulapa_search.js) takes four suggestions from that response. Measure larger indexes before introducing another resource.
 
+### Search changes in [#348](https://github.com/dieghernan/chulapa2/pull/348)
+
+On the 88-document Fuse fixture, the four initial suggestions occupy 1,013 bytes compared with 31,432 bytes for the full JSON (96.8% less before typing, uncompressed). Opening search and then typing also costs one small request compared with fetching the index immediately. A direct query skips the suggestions. Custom indexes keep supplying their own suggestions.
+
+The search layout reserves 80svh for the form, results and attribution when scripting is enabled. Bootstrap's `mt-auto` keeps the attribution near the bottom for short lists. This can put the attribution just below the fold. A fixed number of placeholder cards would not match both short and long lists.
+
+For the comparison, use the local Algolia fixture at 390 × 844 and 1440 × 844 in Chromium without throttling. Delay the mock by 600 ms. Return four suggestions for the empty query and either 40 or zero matches for `?q=maps`. Each hit has a unique URL, a short heading and a one-sentence excerpt. Disable the 80svh rule for the control. Sum unexpected layout shifts through 850 ms after load. The table gives the median of five loads per cell. These short measurements isolate layout changes and do not predict production performance.
+
+| Results | Mobile control | Mobile updated | Desktop control | Desktop updated |
+| --- | ---: | ---: | ---: | ---: |
+| Four suggestions | 0.0254 | 0 | 0.0070 | 0 |
+| 40 matches | 0.1357 | 0.0267 | 0.1244 | 0.0147 |
+| No matches | 0.0021 | 0 | 0.0007 | 0 |
+
+Clear the input timer on submit and track the pending request per box to avoid issuing an identical query twice. A newer request supersedes the earlier response. The browser still completes the earlier fetch. This preserves shared suggestion requests and avoids a cancellation path.
+
 ## Mobile navigation
 
 Alternate the [remote home page](https://dieghernan.github.io/chulapa2-remote/) and [Components](https://dieghernan.github.io/chulapa2-remote/sink) five times. Click the floating menu toggle targeting #chulapa-fab-menu 2.6 seconds after DOMContentLoaded. Observe Event Timing with a 16 ms threshold, take the longest duration with an interaction ID and verify the dialog opens within 800 ms.

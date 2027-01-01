@@ -13,8 +13,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Changed
 
+- MiniSearch and Fuse.js load up to four suggestions before downloading the full index for a query. Sites with a custom search index keep using it for suggestions ([#348](https://github.com/dieghernan/chulapa2/pull/348)).
 - Masonry galleries load the first six images with the page and leave the rest to the browser. For previews with the same proportions, set `preview_width` and `preview_height` in pixels to reserve space and avoid unnecessary downloads ([#347](https://github.com/dieghernan/chulapa2/issues/347)).
-
 - The agent skills for sites moved to the `skills/` folder, and `chulapa2-sites` includes the script that it used to download. Run `npx skills update` to update installed copies ([#312](https://github.com/dieghernan/chulapa2/issues/312)).
 - The menu marks the section of a page that is not in it: with a `/docs` item, "Docs" stays marked on `/docs/install`, and with a `/blog/` item, "Blog" stays marked on its posts ([#309](https://github.com/dieghernan/chulapa2/pull/309)).
 - The avatar of the author card has a border in the color of the skin, so its shape shows when the image is transparent or has the color of the page ([#326](https://github.com/dieghernan/chulapa2/pull/326)).
@@ -28,6 +28,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- The search page reserves space for results so that the attribution and footer move less as matches appear ([#348](https://github.com/dieghernan/chulapa2/pull/348)).
+- Pressing Enter while typing no longer sends the same search twice. Failed searches clear links from the previous query ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
 - On small screens, the floating menu button of `navbar.style: fab` and `dual` sits closer to the corner, at the same height as the "On this page" button and Disfora's, and covers less text ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
 - In dark mode, Disfora's floating button, menus and pop-ups take the dark colors of the skin. They kept the light ones ([#331](https://github.com/dieghernan/chulapa2/issues/331)).
 - A post that starts with its series panel and has no `excerpt` is summarized by its first paragraph in cards, feeds, search results and the page's description. Before, the panel took its place ([#328](https://github.com/dieghernan/chulapa2/issues/328)).

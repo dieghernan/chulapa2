@@ -405,27 +405,30 @@ for (const box of boxes) {
   const status = box.querySelector("[role=status]");
   const isAlgolia = box.dataset.chulapaSearch === "algolia";
   let timer = 0;
-  let latestRun = 0;
+  let pending;
   const run = async () => {
-    const runId = ++latestRun;
     const typed = input.value;
+    if (typed === pending?.typed) return;
+    // A new run supersedes older responses, even if the reader types the same text again.
+    const request = { typed };
+    pending = request;
     const query = typed.trim();
-    const isCurrent = () => runId === latestRun && typed === input.value;
+    const isCurrent = () => pending === request && typed === input.value;
     if (box.dataset.mode === "page") {
       const address = new URL(window.location.href);
       if (query) address.searchParams.set("q", query);
       else address.searchParams.delete("q");
       window.history.replaceState(null, "", address);
     }
-    // A single letter would match most of the site.
-    if (query.length === 1) {
-      render(box, "", []);
-      return;
-    }
     try {
+      // A single letter would match most of the site.
+      if (query.length === 1) {
+        render(box, "", []);
+        return;
+      }
       if (!query) {
         const results = isAlgolia ? (await algoliaSuggestions(box)).results
-          : (await loadDocuments(box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
+          : (await loadDocuments(box.dataset.suggestions || box.dataset.index)).slice(0, suggestionLimit).map((item) => ({ item, ranges: {} }));
         if (isCurrent()) render(box, "", results);
       } else if (isAlgolia) {
         const { results, total } = await searchAlgolia(box, query, resultLimit(box));
@@ -437,10 +440,12 @@ for (const box of boxes) {
       }
     } catch (error) {
       if (isCurrent()) {
-        if (!query) render(box, "", []);
-        else status.textContent = message(box, "statusUnavailable");
+        render(box, "", []);
+        if (query) status.textContent = message(box, "statusUnavailable");
       }
       console.error(error);
+    } finally {
+      if (pending === request) pending = undefined;
     }
   };
   input.addEventListener("input", () => {
@@ -451,6 +456,7 @@ for (const box of boxes) {
   if (box.dataset.mode === "page") {
     box.querySelector("form").addEventListener("submit", (event) => {
       event.preventDefault();
+      clearTimeout(timer);
       run();
     });
     const query = new URLSearchParams(window.location.search).get("q");

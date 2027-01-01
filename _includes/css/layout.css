@@ -1044,6 +1044,13 @@ body {
   display: none;
 }
 
+/* Keep the attribution and footer near the viewport edge while results arrive. */
+@media (scripting: enabled) {
+  .chulapa-search-page {
+    min-block-size: 80svh;
+  }
+}
+
 /* Many skins' primary focus ring is faint on these surfaces. The close
    buttons of the search and of the side table of contents draw it in the
    text color. */

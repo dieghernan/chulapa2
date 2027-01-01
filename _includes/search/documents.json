@@ -22,7 +22,7 @@
 {%- endfor -%}
 {%- assign search_docs = search_docs | where_exp: 'doc', 'doc.title' | where_exp: 'doc', 'doc.include_on_search != false' | where_exp: 'doc', "doc.layout != 'search'" -%}
 [
-{%- assign search_first = true -%}
+{%- assign search_count = 0 -%}
 {%- assign search_paths = '' -%}
 {%- for doc in search_docs -%}
   {%- comment -%} Pages written in Markdown or HTML; stylesheets, feeds and indexes stay out. {%- endcomment -%}
@@ -60,7 +60,7 @@
   {%- assign search_excerpt = excerpt_source | default: doc.description | markdownify | strip_html | normalize_whitespace -%}
   {%- assign search_title_html = doc.title | markdownify -%}
   {%- assign search_title = search_title_html | strip_html | normalize_whitespace -%}
-  {%- unless search_first %},{% endunless %}{%- assign search_first = false -%}
+  {%- if search_count > 0 %},{% endif %}{%- assign search_count = search_count | plus: 1 -%}
   {"url":{{ doc.url | relative_url | jsonify }},"title":{{ search_title | jsonify }},"subtitle":{{ search_subtitle | jsonify }},"excerpt":{{ search_excerpt | jsonify }},"tags":{{ doc.tags | default: '' | jsonify }},"categories":{{ doc.categories | default: '' | jsonify }},"content":{{ search_text | jsonify }}
   {%- if search_title_html contains '<code' or search_title_html contains '<em' or search_title_html contains '<strong' or search_title_html contains '<span' %},"title_html":{{ search_title_html | normalize_whitespace | jsonify }}{% endif -%}
   {%- include snippets/document-images.html document=doc -%}
@@ -68,5 +68,6 @@
   {%- unless resolved_image_small == empty -%}{%- assign search_image = resolved_image_small -%}{%- endunless -%}
   {%- if search_image != empty %},"img":{{ search_image | absolute_url | jsonify }}{% endif -%}
   }
+  {%- if search_count == include.limit -%}{%- break -%}{%- endif -%}
 {%- endfor %}
 ]

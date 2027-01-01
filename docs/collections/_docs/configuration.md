@@ -96,8 +96,10 @@ shows once it has two members.
 
 MiniSearch and Fuse.js search an index that the theme builds at
 `assets/search.json`. They require every word, match the word being typed as
-a prefix or allow typos, and ignore accents. They load from jsDelivr only
-when a visitor opens the search. Fuse.js loads from a `blob:` URL, so a site
+a prefix or allow typos, and ignore accents. The default search box loads
+up to four suggestions from `assets/search-suggestions.json`. A query of
+two or more characters loads the full index and the library from jsDelivr.
+Fuse.js loads from a `blob:` URL, so a site
 with a strict Content Security Policy adds `blob:` to `script-src`.
 
 Algolia queries an index that you build and publish yourself. For an index

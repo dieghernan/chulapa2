@@ -3,6 +3,7 @@ layout: default
 title: Long masonry gallery
 permalink: /test/snippets/masonry/
 published: false
+include_on_search: false
 header_type: base
 ---
 
