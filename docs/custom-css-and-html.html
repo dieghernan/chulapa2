@@ -325,6 +325,49 @@ put broad rules in Bootstrap’s <code class="language-plaintext highlighter-rou
 <p>To change colors and fonts, prefer <code class="language-plaintext highlighter-rouge">vars</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>: see
 <a href="auto-themer">Generate a theme from your color</a>.</p>
 
+<h2 id="add-a-custom-icon" aria-label="Add a custom icon">Add a custom icon<a href="#add-a-custom-icon" class="chulapa-heading-anchor" title="Permalink to Add a custom icon"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add a custom icon</span></a></h2>
+
+<p>Save your SVG as <code class="language-plaintext highlighter-rouge">assets/img/profile.svg</code>. Add an entry like this to
+<code class="language-plaintext highlighter-rouge">author.links</code> or <code class="language-plaintext highlighter-rouge">footer.links</code> in <code class="language-plaintext highlighter-rouge">_config.yml</code>. Replace the URL and
+label with your own.</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="pi">-</span> <span class="na">label</span><span class="pi">:</span> <span class="s">Research profile</span>
+  <span class="na">icon</span><span class="pi">:</span> <span class="s">icon-profile</span>
+  <span class="na">url</span><span class="pi">:</span> <span class="s">https://example.org/profile/</span>
+</code></pre></div></div>
+
+<p>Add these rules to <code class="language-plaintext highlighter-rouge">assets/css/custom.scss</code> after the front matter.
+The image scales with the surrounding text and keeps its proportions.
+For a wide logo, increase only <code class="language-plaintext highlighter-rouge">inline-size</code>, for example to <code class="language-plaintext highlighter-rouge">1.25em</code>.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">.icon-profile</span> <span class="p">{</span>
+  <span class="nl">display</span><span class="p">:</span> <span class="nb">inline-block</span><span class="p">;</span>
+  <span class="py">inline-size</span><span class="p">:</span> <span class="nf">max</span><span class="p">(</span><span class="m">1em</span><span class="p">,</span> <span class="m">16px</span><span class="p">);</span>
+  <span class="py">block-size</span><span class="p">:</span> <span class="nf">max</span><span class="p">(</span><span class="m">1em</span><span class="p">,</span> <span class="m">16px</span><span class="p">);</span>
+  <span class="nl">background</span><span class="p">:</span> <span class="nf">url</span><span class="p">(</span><span class="s1">"../img/profile.svg"</span><span class="p">)</span> <span class="nb">center</span> <span class="o">/</span> <span class="nb">contain</span> <span class="nb">no-repeat</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>If you have a dark variant, add a second rule.</p>
+
+<div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">[</span><span class="nt">data-bs-theme</span><span class="o">=</span><span class="s1">"dark"</span><span class="o">]</span> <span class="nc">.icon-profile</span> <span class="p">{</span>
+  <span class="nl">background-image</span><span class="p">:</span> <span class="nf">url</span><span class="p">(</span><span class="s1">"../img/profile-dark.svg"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>For a single-color mark, replace the background declaration with
+<code class="language-plaintext highlighter-rouge">background-color: currentColor</code> and
+<code class="language-plaintext highlighter-rouge">mask: url("../img/profile.svg") center / contain no-repeat</code>.
+Use <code class="language-plaintext highlighter-rouge">forced-color-adjust: preserve-parent-color</code> on the mask so it can
+follow the system link color in forced colors mode.</p>
+
+<p>Author and footer links center the icon automatically. Use
+<code class="language-plaintext highlighter-rouge">vertical-align</code> only if you also place the icon inside a line of text.
+To enlarge the click area without stretching the image, override
+<code class="language-plaintext highlighter-rouge">--chulapa-icon-link-width</code> and <code class="language-plaintext highlighter-rouge">--chulapa-icon-link-height</code> on
+<code class="language-plaintext highlighter-rouge">.chulapa-author .chulapa-icon-list</code> or <code class="language-plaintext highlighter-rouge">.chulapa-footer .chulapa-icon-list</code>.
+Check the link at a narrow width, in both color modes and with the Tab key.</p>
+
 <h2 id="add-html-to-every-page" aria-label="Add HTML to every page">Add HTML to every page<a href="#add-html-to-every-page" class="chulapa-heading-anchor" title="Permalink to Add HTML to every page"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Permalink to Add HTML to every page</span></a></h2>
 
 <p>Create any of these files in <code class="language-plaintext highlighter-rouge">_includes/custom/</code>:</p>
@@ -467,7 +510,7 @@ and the Sass output options.</p>
               </div>
               <div class="drawer-body">
                 <nav id="sidetoc" aria-label="Side table of contents">
-                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-css" class="nav-link">Add CSS</a></li><li class="nav-item d-block"><a href="#add-html-to-every-page" class="nav-link">Add HTML to every page</a></li><li class="nav-item d-block"><a href="#swap-the-stylesheet-with-a-script" class="nav-link">Swap the stylesheet with a script</a></li><li class="nav-item d-block"><a href="#avoid-copying-theme-files" class="nav-link">Avoid copying theme files</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
+                  <ul class="nav flex-column"><li class="nav-item d-block"><a href="#add-css" class="nav-link">Add CSS</a></li><li class="nav-item d-block"><a href="#add-a-custom-icon" class="nav-link">Add a custom icon</a></li><li class="nav-item d-block"><a href="#add-html-to-every-page" class="nav-link">Add HTML to every page</a></li><li class="nav-item d-block"><a href="#swap-the-stylesheet-with-a-script" class="nav-link">Swap the stylesheet with a script</a></li><li class="nav-item d-block"><a href="#avoid-copying-theme-files" class="nav-link">Avoid copying theme files</a></li><li class="nav-item d-block"><a href="#check-the-result" class="nav-link">Check the result</a></li></ul>
                 </nav>
               </div>
             </dialog>
@@ -479,13 +522,13 @@ and the Sass output options.</p>
     <footer class="chulapa-footer mt-auto py-6">
       <div class="lg:container d-flex flex-column gap-5 text-center">
         <nav aria-label="Footer links">
-          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
-            <li><a class="d-flex" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://dieghernan.github.io/chulapa2/docs#get-help" title="Contact" aria-label="Contact"><i class="bi bi-envelope fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://github.com/dieghernan/" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="bi bi-mastodon fs-xl" aria-hidden="true"></i></a></li>
-            <li><a class="d-flex" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="bi bi-bluesky fs-xl" aria-hidden="true"></i></a></li>
+          <ul class="chulapa-icon-list list-unstyled d-flex align-items-center justify-content-center mb-0">
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://dieghernan.github.io/" title="Blog" aria-label="Blog"><i class="bi bi-journal-text fs-xl" aria-hidden="true"></i></a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://dieghernan.github.io/chulapa2/docs#get-help" title="Contact" aria-label="Contact"><i class="bi bi-envelope fs-xl" aria-hidden="true"></i></a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://github.com/dieghernan/" title="GitHub" aria-label="GitHub"><i class="bi bi-github fs-xl" aria-hidden="true"></i></a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://x.com/dhernangomez" title="Twitter/X" aria-label="Twitter/X"><i class="bi bi-twitter-x fs-xl" aria-hidden="true"></i></a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://fosstodon.org/@dhernangomez" title="Mastodon" aria-label="Mastodon"><i class="bi bi-mastodon fs-xl" aria-hidden="true"></i></a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="https://bsky.app/profile/dieghernan.bsky.social" title="Bluesky" aria-label="Bluesky"><i class="bi bi-bluesky fs-xl" aria-hidden="true"></i></a></li>
           </ul>
         </nav>
         <div class="d-flex flex-column gap-3">
