@@ -96,7 +96,7 @@ test("advertises all three feeds and links to them from the subscription page", 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-for (const [site, label] of [[preview, "Subscribe"], ["test/explicit-primary/", "Suscribirse"]]) {
+for (const [site, label] of [[preview, "Subscribe"], ["test/author-github-fallback/", "Suscribirse"]]) {
   test(`uses the subscription heading in the title and metadata for ${label}`, async ({ page }) => {
     await page.goto(site + "subscribe/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(label);
