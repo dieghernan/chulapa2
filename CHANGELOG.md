@@ -4,6 +4,10 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ## Unreleased
 
+## v1.0.0-alpha.2 (2027-01-07)
+
+The version number now points to the first stable release, `v1.0.0`. A site on `v0.1.0-alpha.1` needs no changes to update.
+
 ### Added
 
 - Set `header_image_width` and `header_image_height` to the original dimensions in pixels to keep the title in place while an `image` header loads. When the page omits `social_image`, the header and sharing preview share dimensions ([#335](https://github.com/dieghernan/chulapa2/pull/335)).
