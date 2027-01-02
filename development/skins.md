@@ -308,7 +308,8 @@ Material's new components, such as split buttons and toolbars, stay out.
 - **Palette.** Material's baseline tokens, in both modes. The baseline has no
   success, warning or info, so chulapa2 adds them in the same tones. Role
   labels are fixed, because `contrast-color()` would turn them black in dark
-  mode.
+  mode. The light `fg-4` uses `#76717b` so regular text on the page reads
+  4.52:1. Material's `#79747e` gave 4.33:1. The dark pair stays at 5.87:1.
 - **Surfaces.** Cards, alerts and callouts are tonal, with transparent borders
   that forced colors still draw. Fields keep an outline, since Material's
   soft border reads 1.62:1 on the light page.

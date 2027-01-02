@@ -30,6 +30,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- In the Expressive skin, `.fg-4` text has enough contrast on the light page background ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
 - Code blocks keep an explicit `tabindex` when their content overflows or the window resizes ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
 - Carousel indicators have more space between them and wrap on narrow screens ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
 - The browser title of `/subscribe/` follows the page language, the same as the heading. Sites with their own interface texts can translate it with `feeds.subscribe` ([#344](https://github.com/dieghernan/chulapa2/issues/344)).

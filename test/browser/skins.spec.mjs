@@ -266,6 +266,9 @@ test("expressive keeps Material's palette, pills and tonal hero in both modes", 
     await colorMode(page).choose(mode);
     await expect(page.locator("body")).toHaveCSS("background-color", surface);
     await expect(page.locator("body")).toHaveCSS("font-family", /^"Google Sans Flex"/);
+    const sample = page.locator('[data-contrast="body-text"]');
+    await sample.evaluate((element) => element.classList.add("fg-4"));
+    expect((await readContrast(sample)).text, mode + " .fg-4 on the page").toBeGreaterThanOrEqual(4.5);
     const button = page.locator('[data-contrast="solid-primary"]');
     await expect(button).toHaveCSS("background-color", primary);
     await expect(button).toHaveCSS("color", label);
