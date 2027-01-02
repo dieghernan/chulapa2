@@ -30,6 +30,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- Long titles and excerpts wrap on narrow screens in search pages, dialogs and embedded results, keeping thumbnails in view ([#350](https://github.com/dieghernan/chulapa2/issues/350)).
 - In the Expressive skin, `.fg-4` text has enough contrast on the light page background ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
 - Code blocks keep an explicit `tabindex` when their content overflows or the window resizes ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
 - Carousel indicators have more space between them and wrap on narrow screens ([#346](https://github.com/dieghernan/chulapa2/issues/346)).

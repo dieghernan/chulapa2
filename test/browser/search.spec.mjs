@@ -11,6 +11,46 @@ const post = (site) => `${site}test/posts/tapas/`;
 // Links animate their color on hover; read the final one.
 test.use({ reducedMotion: "reduce" });
 
+for (const site of [algolia, fuse, minisearch]) {
+  test(`wraps long search results with ${site.split("/")[1]}`, async ({ page }) => {
+    const path = "./_includes/custom/custom_head_before_css.html";
+    const records = ["./assets/img/kitchen-sink/harbor.webp", null].map((img, i) => ({
+      url: `/result-${i}/`, title: i ? path : "Custom head", img, content: `chulapa2 ${path}`,
+    }));
+    if (site === algolia) {
+      const hits = records.map(({ url, title, img }) => ({
+        url, title, og_image: img, html: `chulapa2 <code>${path}</code>`,
+        _highlightResult: { html: { matchLevel: "full", value: `<mark>chulapa2</mark> <code>${path}</code>` } },
+      }));
+      await page.route("https://fixture-dsn.algolia.net/**", (route) =>
+        route.fulfill({ headers: { "access-control-allow-origin": "*" }, json: { hits, nbHits: hits.length } }));
+    } else {
+      await page.route("**/assets/search.json", (route) => route.fulfill({ json: records }));
+    }
+
+    for (const mode of ["page", "dialog", ...(site === minisearch ? ["inline"] : [])]) {
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(mode === "dialog" ? post(site) : site + (mode === "page" ? "test/search/" : "404.html"));
+      if (mode === "dialog") await page.getByRole("link", { name: "Search the market" }).click();
+      const box = page.locator(`[data-mode="${mode}"]`);
+      await box.getByRole("searchbox").fill("chulapa2");
+      const results = box.locator(".chulapa-search-results");
+      await expect(results.locator("p mark").first()).toBeVisible();
+      await expect(results.locator("p")).toHaveCount(2);
+      await expect(results.locator("img")).toHaveCount(mode === "page" ? 1 : 0);
+      if (site === algolia) await expect(results.locator("code").first()).toHaveText(path);
+      for (const width of [320, 360, 390, 412, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const overflow = await results.evaluate((list) =>
+          [document.documentElement, list, ...list.querySelectorAll("li, h2, p")].filter(
+            (el) => el.scrollWidth > el.clientWidth
+          ).map((el) => el.tagName));
+        expect(overflow, `${mode} at ${width}px`).toEqual([]);
+      }
+    }
+  });
+}
+
 test("queries an existing Algolia index through the shared dialog and results page", async ({ page }) => {
   const searchRequests = [];
   await page.route("https://fixture-dsn.algolia.net/1/indexes/test%20records/query", async (route) => {

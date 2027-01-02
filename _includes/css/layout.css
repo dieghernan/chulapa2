@@ -1059,6 +1059,12 @@ body {
 }
 
 /* A marked match keeps Bootstrap's highlight without moving or overlapping words around it. */
+/* Bootstrap sets wrapping on inline code, so target paths in code too. */
+.chulapa-search-results,
+.chulapa-search-results code {
+  overflow-wrap: anywhere;
+}
+
 .chulapa-search mark {
   margin-inline: calc(var(--bs-mark-padding) * -1);
   padding-top: 0;
