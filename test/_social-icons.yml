@@ -1,0 +1,11 @@
+chulapa-skin:
+  use-dual-mode: true
+
+footer:
+  links:
+    - {label: Subscribe, icon: bi bi-rss, url: /subscribe/}
+    - {label: Contact, icon: bi bi-envelope, url: /about/}
+    - {label: GitHub, icon: bi bi-github, url: https://github.com/dieghernan}
+    - {label: R-bloggers, icon: icon-r-bloggers, url: https://www.r-bloggers.com/}
+    - {label: Substack, icon: bi bi-substack, url: https://oneworldwithr.substack.com/}
+    - {label: DEV, icon: icon-dev, url: https://dev.to/dieghernan/}

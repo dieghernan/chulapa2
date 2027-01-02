@@ -2,7 +2,7 @@
 <div class="lg:container d-flex flex-column gap-5 text-center">
         {%- if site.footer.links.size > 0 %}
         <nav aria-label="{{ ui.footer.links | default: ui_en.footer.links | escape }}">
-          <ul class="list-unstyled d-flex flex-wrap align-items-center justify-content-center gap-8 mb-0">
+          <ul class="chulapa-icon-list list-unstyled d-flex align-items-center justify-content-center mb-0">
             {%- for link in site.footer.links %}
             {%- assign target = link.url | strip %}
             {%- unless target == empty or link.label == nil %}
@@ -12,7 +12,7 @@
                 {%- endunless %}
               {%- endif %}
             {%- if link.icon %}
-            <li><a class="d-flex" href="{{ target | absolute_url | escape }}" title="{{ link.label | escape }}" aria-label="{{ link.label | escape }}">{% include snippets/icon.html icon=link.icon label=link.label class="fs-xl" %}</a></li>
+            <li class="d-flex"><a class="chulapa-icon-link d-flex align-items-center justify-content-center" href="{{ target | absolute_url | escape }}" title="{{ link.label | escape }}" aria-label="{{ link.label | escape }}">{% include snippets/icon.html icon=link.icon label=link.label class="fs-xl" %}</a></li>
             {%- else %}
             <li><a href="{{ target | absolute_url | escape }}">{{ link.label | escape }}</a></li>
             {%- endif %}

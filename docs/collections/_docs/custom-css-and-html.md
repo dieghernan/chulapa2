@@ -48,6 +48,52 @@ put broad rules in Bootstrap's `custom` layer, which utilities still win:
 To change colors and fonts, prefer `vars` in `_config.yml`: see
 [Generate a theme from your color](auto-themer).
 
+## Add a custom icon
+
+Save your SVG as `assets/img/profile.svg`. Add an entry like this to
+`author.links` or `footer.links` in `_config.yml`. Replace the URL and
+label with your own.
+
+```yaml
+- label: Research profile
+  icon: icon-profile
+  url: https://example.org/profile/
+```
+
+Add these rules to `assets/css/custom.scss` after the front matter.
+The image scales with the surrounding text and keeps its proportions.
+For a wide logo, increase only `inline-size`, for example to `1.25em`.
+
+```css
+.icon-profile {
+  display: inline-block;
+  inline-size: max(1em, 16px);
+  block-size: max(1em, 16px);
+  background: url("../img/profile.svg") center / contain no-repeat;
+}
+```
+
+If you have a dark variant, add a second rule.
+
+```css
+[data-bs-theme="dark"] .icon-profile {
+  background-image: url("../img/profile-dark.svg");
+}
+```
+
+For a single-color mark, replace the background declaration with
+`background-color: currentColor` and
+`mask: url("../img/profile.svg") center / contain no-repeat`.
+Use `forced-color-adjust: preserve-parent-color` on the mask so it can
+follow the system link color in forced colors mode.
+
+Author and footer links center the icon automatically. Use
+`vertical-align` only if you also place the icon inside a line of text.
+To enlarge the click area without stretching the image, override
+`--chulapa-icon-link-width` and `--chulapa-icon-link-height` on
+`.chulapa-author .chulapa-icon-list` or `.chulapa-footer .chulapa-icon-list`.
+Check the link at a narrow width, in both color modes and with the Tab key.
+
 ## Add HTML to every page
 
 Create any of these files in `_includes/custom/`:

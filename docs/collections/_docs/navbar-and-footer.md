@@ -107,7 +107,8 @@ footer:
 - `icon` takes a [Bootstrap Icons](https://icons.getbootstrap.com/) class.
   For Font Awesome classes, such as `fab fa-github`, also set
   `fa_version: 7`. See the
-  [icons reference](configuration#icons).
+  [icons reference](configuration#icons) or [add a custom icon](custom-css-and-html#add-a-custom-icon).
+  Omit `icon` to show the label as a text link.
 - An email address needs no `mailto:`.
 - `/atom.xml` is the theme's feed.
 

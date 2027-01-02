@@ -164,7 +164,7 @@ tokens accepted in `vars`.
 Without Font Awesome, links with Font Awesome classes show their label.
 Any other class, such as `icon-r-bloggers`, renders as
 `<i class="icon-r-bloggers" aria-hidden="true">`, for icons styled in the
-site's own CSS.
+site's own CSS. See [Add a custom icon](custom-css-and-html#add-a-custom-icon).
 
 ## Analytics
 
