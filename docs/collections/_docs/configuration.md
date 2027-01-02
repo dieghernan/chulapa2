@@ -54,13 +54,41 @@ List those you use under `plugins`, and in the `Gemfile`:
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `paginate` | | Documents on each page of the blog index. |
-| `paginate_path` | | Path of the later pages, such as `/blog/page:num/`. |
-| `paginator_maxnum` | `3` | Most page numbers shown, at least 2. Phones show up to 3. |
+| `paginate` | | Maximum number of posts per page. |
+| `paginate_path` | `/page:num` | Path of the later pages, such as `/blog/page:num/`. |
+| `paginator_maxnum` | `3` | Maximum number of visible page numbers, excluding arrows. Values below 2 count as 2. |
 
-Pagination needs a blog index page, such as `blog/index.html`, with the
-pagination markup in a `<nav class="chulapa-pagination">`. Start from the
-[documentation site's blog index](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html).
+We recommend setting `paginator_maxnum` between 3 and 7. Larger values
+can make the navigation wider than the space available.
+
+Below Bootstrap's `md` breakpoint (768 px), the navigation shows up to
+three numbers, or two if you set `paginator_maxnum: 2`. From `md` up,
+the configured limit applies at every width. For example, with
+`paginator_maxnum: 7` and ten pages, readers see three numbers at 767 px
+and seven at 768 px.
+
+Only sites with a paginated blog need [jekyll-paginate](https://jekyllrb.com/docs/pagination/).
+Add `gem "jekyll-paginate"` to your `Gemfile`, run `bundle install` and
+add `jekyll-paginate` to the `plugins` list in `_config.yml`.
+
+The plugin selects one `index.html` with front matter per site. It looks
+in the directory for `paginate_path` and then in its parent directories.
+For example, with `/blog/page:num/`, it prefers `blog/index.html` over
+the home page. If `blog/index.html` is missing, it can paginate the home
+page instead. A Markdown file such as `blog/index.md` does not qualify.
+
+Set `layout: blog` and omit `permalink` in the index's front matter.
+Without the plugin or a matching index, the layout cannot list posts.
+For five posts per page, set
+`paginate: 5` in `_config.yml` and choose the path that matches your index:
+
+| Blog index | `paginate_path` | Second page |
+| --- | --- | --- |
+| `index.html` | `/page:num/` | `/page2/` |
+| `blog/index.html` | `/blog/page:num/` | `/blog/page2/` |
+
+The plugin paginates posts only and skips posts with `hidden: true`.
+See [Paginated blog index](includes#paginated-blog-index) for a complete example.
 
 ## Series
 

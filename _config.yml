@@ -146,10 +146,11 @@ chulapa-skin:
 #   vars:
 
 # D. Content
-# D.1. Blog pagination, for a blog index such as /blog/index.html
+# D.1. Blog pagination requires jekyll-paginate. Set layout: blog without
+# a permalink in blog/index.html and uncomment the settings below.
 # paginate: 5
 # paginate_path: /blog/page:num/
-# paginator_maxnum: 3
+# paginator_maxnum: 3  # Maximum page numbers (minimum 2). Below md (768 px), at most 3.
 
 # D.2. Reading series. Pages join with series: [{id: first-steps, order: 1}]
 # and show it with {% include snippets/series-chapters.html %}.

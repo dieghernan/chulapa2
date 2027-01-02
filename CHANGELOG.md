@@ -6,6 +6,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Added
 
+- Sites using `jekyll-paginate` can set `layout: blog` on their `index.html` for post cards, an IndieWeb feed and pagination. Custom layouts can use `{% include components/pagination.html %}` after the post list ([#329](https://github.com/dieghernan/chulapa2/issues/329)).
 - Set `header_image_width` and `header_image_height` to the original dimensions in pixels to keep the title in place while an `image` header loads. When the page omits `social_image`, the header and sharing preview share dimensions ([#335](https://github.com/dieghernan/chulapa2/pull/335)).
 - The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
 - The `glass` skin, inspired by Apple's Human Interface Guidelines, has a translucent navbar, menus, dialogs and floating buttons over opaque content, with the device's own typeface and its own light and dark palettes. The glass turns opaque for visitors who ask for reduced transparency or more contrast. Set `skin: glass` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).
@@ -24,7 +25,7 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 - The Butterfly skins follow Bluesky's current look: its new blue, bluish grays, bold headings and pill buttons ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - The Listen skin has white headings, pill buttons and the Figtree typeface instead of Raleway ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - The Media skin has its own dark palette, pill buttons, lighter headings and a darker secondary gray, and its links take the color of the text ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
-- The blog pagination of the documentation, which sites copy, shows the arrows that lead nowhere in gray instead of leaving a gap, and stays centered on every page. It shows up to `paginator_maxnum` numbers on wide screens and 3 on phones. To use it, copy the [updated example](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html) ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
+- Blog pagination stays centered on every page and displays unavailable arrows in gray. It shows up to `paginator_maxnum` numbers on wide screens and up to 3 on phones. Replace copied navigation with the new include to get these changes ([#328](https://github.com/dieghernan/chulapa2/issues/328)).
 - Twitter Lights Out has white text and neutral grays ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 - Code blocks and panels are lighter than the page in the Twitter Dim, Butterfly Dim, Listen and GitDev Dark skins, and links in Butterfly Dim are a little lighter ([#327](https://github.com/dieghernan/chulapa2/pull/327)).
 

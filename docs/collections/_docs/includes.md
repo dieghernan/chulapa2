@@ -125,12 +125,6 @@ Both take `cacheddocs`, the documents to show, such as `site.posts` or
 the `include_cached` tag of
 [jekyll-include-cache](https://github.com/benbalter/jekyll-include-cache).
 
-A paginated blog index shows `paginator.posts` with
-`components/indexcards.html` and adds `{% include snippets/microformats-url.html %}`,
-the page's address for [Microformats](seo-and-feeds#microformats). The
-[documentation site's blog index](https://github.com/dieghernan/chulapa2/blob/main/docs/blog/index.html)
-is a complete example.
-
 To link to a tag or category in a cloud page, `snippets/cloud-fragment.html`
 sets `cloud_fragment_id` to its fragment:
 
@@ -138,6 +132,50 @@ sets `cloud_fragment_id` to its fragment:
 {% include snippets/cloud-fragment.html label="madrid" field="tags" %}
 <a href="{{ '/tags/' | relative_url }}#{{ cloud_fragment_id | url_encode }}">madrid</a>
 ```
+
+### Paginated blog index
+
+[Configure blog pagination](configuration#blog-pagination) first. For a
+blog at `/blog/`, save this example as `blog/index.html`:
+
+```html
+---
+layout: blog
+title: Blog
+---
+<p>Notes from my walks around Madrid.</p>
+```
+
+The introduction is optional. The layout adds the post cards and navigation
+and marks the list as an [IndieWeb feed](seo-and-feeds#microformats).
+With `paginate: 5` and six published posts, follow **Next page** from
+`/blog/` to `/blog/page2/` to see the sixth post. The navigation disappears
+when all posts fit on one page.
+
+### Custom blog navigation
+
+If you already have a custom blog index, replace the navigation after
+your post list with `{% include components/pagination.html %}`. It takes
+no parameters and uses `paginator_maxnum` from `_config.yml`. The `blog`
+layout already includes it.
+
+For a compact list instead of cards, save this as `_layouts/compact-blog.html`
+and set `layout: compact-blog` on the same `index.html`:
+
+```liquid
+---
+layout: default
+chulapa_microformats_feed: true
+---
+{{ content }}
+{% include components/simplelist.html cacheddocs=paginator.posts %}
+{% include components/pagination.html %}
+```
+
+Only the index selected by `jekyll-paginate` and its generated pages
+receive `paginator`. Without it the include renders nothing. To show
+recent posts elsewhere, use `cacheddocs=site.posts` as in
+[Document lists](#document-lists).
 
 ## Search box
 

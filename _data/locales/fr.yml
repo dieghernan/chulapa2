@@ -12,6 +12,15 @@ disqus:
   noscript: "Activez JavaScript pour voir les %link%."
   link: commentaires gérés par Disqus
 
+blog:
+  label: Pages du blog
+  first: Première page
+  previous: Page précédente
+  page: Page
+  next: Page suivante
+  last: Dernière page
+  empty: Aucun article pour le moment.
+
 navbar:
   label: Principale
   toggle: Afficher ou masquer la navigation

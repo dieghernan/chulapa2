@@ -1,0 +1,14 @@
+---
+layout: default
+chulapa_microformats_feed: true
+---
+{% unless content == blank %}
+  <div>{{ content }}</div>
+{% endunless %}
+{% if paginator.posts.size > 0 %}
+  {% include components/indexcards.html cacheddocs=paginator.posts %}
+  {% include components/pagination.html %}
+{% elsif site.posts.size == 0 %}
+  {% include snippets/ui.html %}
+  <p>{{ ui.blog.empty | default: ui_en.blog.empty | escape }}</p>
+{% endif %}

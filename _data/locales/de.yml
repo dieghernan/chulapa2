@@ -12,6 +12,15 @@ disqus:
   noscript: "Aktiviere JavaScript, um die %link% zu sehen."
   link: Kommentare von Disqus
 
+blog:
+  label: Blogseiten
+  first: Erste Seite
+  previous: Vorherige Seite
+  page: Seite
+  next: Nächste Seite
+  last: Letzte Seite
+  empty: Es gibt noch keine Beiträge.
+
 navbar:
   label: Hauptnavigation
   toggle: Navigation ein- oder ausblenden
