@@ -283,10 +283,18 @@ test("renders the public Bootstrap demo with remote sample photos", async ({ pag
   await page.route(/picsum\.photos/, (route) => route.abort());
   await page.goto("test/snippets/bootstrapdemo/");
   const demo = page.locator("#bootstrap-demo");
+  const tabs = demo.getByRole("tablist", { name: "Tabs", exact: true });
+  await expect(tabs.getByRole("tab")).toHaveCount(3);
+  await expect(tabs.locator("li:not([role=presentation])")).toHaveCount(0);
   for (const heading of ["Navbars", "Buttons", "Typography", "Tables", "Forms", "Navs", "Indicators",
     "Progress", "Containers", "Dialogs and overlays", "Helpers and utilities"]) {
     await expect(demo.getByRole("heading", { level: 2, name: heading, exact: true })).toBeVisible();
   }
+  const city = demo.locator('[aria-controls="bsd-combobox-search-menu"]').first();
+  await expect(city).toHaveAccessibleName("City with search Select a city…");
+  await city.click();
+  await demo.locator("#bsd-combobox-search-menu [data-bs-value=madrid]").click();
+  await expect(city).toHaveAccessibleName("City with search Madrid");
   const sources = await demo.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src")));
   expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) expect(source).toMatch(/^https:\/\/picsum\.photos\/seed\//);

@@ -30,6 +30,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Fixed
 
+- Code blocks keep an explicit `tabindex` when their content overflows or the window resizes ([#343](https://github.com/dieghernan/chulapa2/issues/343)).
+- Carousel indicators have more space between them and wrap on narrow screens ([#346](https://github.com/dieghernan/chulapa2/issues/346)).
 - The browser title of `/subscribe/` follows the page language, the same as the heading. Sites with their own interface texts can translate it with `feeds.subscribe` ([#344](https://github.com/dieghernan/chulapa2/issues/344)).
 - Copying from a second code block keeps that confirmation until its own two seconds end. Touch screens no longer create a tooltip they never show ([#342](https://github.com/dieghernan/chulapa2/issues/342)).
 - <kbd>Ctrl</kbd>+<kbd>K</kbd> and <kbd>⌘</kbd>+<kbd>K</kbd> open search only when Shift is not held, and only when the page has a search box. A one-character query says that search needs at least two characters. Sites with their own interface texts can translate the notice with `search.short` ([#343](https://github.com/dieghernan/chulapa2/issues/343)).

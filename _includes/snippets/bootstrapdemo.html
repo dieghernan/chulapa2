@@ -712,9 +712,9 @@
         <div class="form-field">
           <span class="form-label" id="bsd-combobox-search-label">City with search</span>
           <button class="form-control combobox-toggle" type="button" data-bs-toggle="combobox"
-                  aria-expanded="false" aria-controls="bsd-combobox-search-menu" aria-labelledby="bsd-combobox-search-label"
+                  aria-expanded="false" aria-controls="bsd-combobox-search-menu" aria-labelledby="bsd-combobox-search-label bsd-combobox-search-value"
                   data-bs-name="city" data-bs-placeholder="Select a city…" data-bs-search="true">
-            <span class="combobox-value">Select a city…</span>
+            <span class="combobox-value" id="bsd-combobox-search-value">Select a city…</span>
             <i class="combobox-caret bi bi-chevron-expand" aria-hidden="true"></i>
           </button>
           <div class="menu" id="bsd-combobox-search-menu">
@@ -768,7 +768,7 @@
     <div class="row g-5">
       <div class="col-12 lg:col-6">
         <h3 class="h5" id="tabs">Tabs</h3>
-        <ul class="nav nav-tabs" role="tablist">
+        <ul class="nav nav-tabs" role="tablist" aria-labelledby="tabs">
           <li class="nav-item" role="presentation">
             <button class="nav-link active" id="bsd-home-tab" data-bs-toggle="tab" data-bs-target="#bsd-home" type="button" role="tab" aria-controls="bsd-home" aria-selected="true">Home</button>
           </li>
@@ -776,16 +776,7 @@
             <button class="nav-link" id="bsd-profile-tab" data-bs-toggle="tab" data-bs-target="#bsd-profile" type="button" role="tab" aria-controls="bsd-profile" aria-selected="false">Profile</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" type="button" disabled>Disabled</button>
-          </li>
-          <li class="nav-item">
-            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Menu</button>
-            <div class="menu">
-              <a class="menu-item" href="#bsd-navs">Action</a>
-              <a class="menu-item" href="#bsd-navs">Another action</a>
-              <hr class="menu-divider">
-              <a class="menu-item" href="#bsd-navs">Separated link</a>
-            </div>
+            <button class="nav-link" type="button" role="tab" aria-selected="false" disabled>Disabled</button>
           </li>
         </ul>
         <div class="tab-content pt-4">
@@ -1269,7 +1260,7 @@
     <h3 class="h5">Carousel</h3>
     <div id="bsd-carousel" class="carousel" aria-label="Sample photos">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <div class="carousel-indicators">
+        <div class="carousel-indicators flex-wrap gap-5">
           {%- for photo in photos %}
           <button type="button" data-bs-target="#bsd-carousel" data-bs-slide-to="{{ forloop.index0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}"></button>
           {%- endfor %}
