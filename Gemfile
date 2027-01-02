@@ -4,6 +4,9 @@ source "https://rubygems.org"
 
 gem "jekyll", "4.4.1"
 
+# Load v2 only in its own fixture process.
+gem "jekyll-paginate-v2", "~> 3.0", require: false
+
 group :jekyll_plugins do
   # chulapa's blog index pagination: paginate, paginate_path and paginator.
   gem "jekyll-paginate", "~> 1.1"

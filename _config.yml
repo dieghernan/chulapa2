@@ -146,7 +146,7 @@ chulapa-skin:
 #   vars:
 
 # D. Content
-# D.1. Blog pagination requires jekyll-paginate. Set layout: blog without
+# D.1. For one index with jekyll-paginate, set layout: blog without
 # a permalink in blog/index.html and uncomment the settings below.
 # paginate: 5
 # paginate_path: /blog/page:num/
@@ -193,7 +193,7 @@ defaults:
 # E. Jekyll
 plugins:
   - jekyll-remote-theme   # Not needed with the gem-based theme.
-  - jekyll-paginate       # Only with blog pagination.
+  - jekyll-paginate       # For multiple indexes, replace this plugin and its settings with jekyll-paginate-v2.
   - jekyll-sitemap        # Feeds the 404 page's suggestion.
 
 include:

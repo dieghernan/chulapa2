@@ -10,6 +10,8 @@ npx playwright install chromium
 npm test
 ```
 
+The [v2 pagination fixtures](http://127.0.0.1:4173/chulapa2/test/v2/posts/) load `jekyll-paginate-v2` in a separate process to avoid loading both pagination plugins together. The other fixtures use `jekyll-paginate`.
+
 Playwright builds and serves the fixtures through `npm run preview:test` on a
 free port, so a running preview or another checkout's test run does not
 interfere. Set `CHULAPA2_TEST_PORT` to choose the port. The suite runs two

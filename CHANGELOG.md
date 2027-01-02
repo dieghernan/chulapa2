@@ -6,6 +6,8 @@ Changes that users of chulapa2 notice, by release. [Issue #38](https://github.co
 
 ### Added
 
+- The `blog` layout and `components/pagination.html` also work with `jekyll-paginate-v2` for separate category and collection indexes. Existing sites using `jekyll-paginate` need no changes ([#339](https://github.com/dieghernan/chulapa2/issues/339)).
+
 - Sites using `jekyll-paginate` can set `layout: blog` on their `index.html` for post cards, an IndieWeb feed and pagination. Custom layouts can use `{% include components/pagination.html %}` after the post list ([#329](https://github.com/dieghernan/chulapa2/issues/329)).
 - Set `header_image_width` and `header_image_height` to the original dimensions in pixels to keep the title in place while an `image` header loads. When the page omits `social_image`, the header and sharing preview share dimensions ([#335](https://github.com/dieghernan/chulapa2/pull/335)).
 - The `expressive` skin, inspired by Material 3 Expressive, has tonal surfaces, rounded headings and pill buttons that square off when pressed, with its own light and dark palettes. Set `skin: expressive` in `chulapa-skin` to use it ([#317](https://github.com/dieghernan/chulapa2/pull/317)).

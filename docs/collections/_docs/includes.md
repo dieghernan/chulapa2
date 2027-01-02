@@ -156,8 +156,9 @@ when all posts fit on one page.
 
 If you already have a custom blog index, replace the navigation after
 your post list with `{% include components/pagination.html %}`. It takes
-no parameters and uses `paginator_maxnum` from `_config.yml`. The `blog`
-layout already includes it.
+no parameters. Numbered links come from `paginator_maxnum` with the classic
+plugin or [`pagination.trail` with v2](configuration#multiple-blog-indexes).
+The `blog` layout already includes it.
 
 For a compact list instead of cards, save this as `_layouts/compact-blog.html`
 and set `layout: compact-blog` on the same `index.html`:
@@ -172,7 +173,7 @@ chulapa_microformats_feed: true
 {% include components/pagination.html %}
 ```
 
-Only the index selected by `jekyll-paginate` and its generated pages
+Only indexes selected by the pagination plugin and their generated pages
 receive `paginator`. Without it the include renders nothing. To show
 recent posts elsewhere, use `cacheddocs=site.posts` as in
 [Document lists](#document-lists).

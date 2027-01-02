@@ -25,7 +25,7 @@ in `_config.yml`. Sharing and search engine keys are in
 | `default` | The navbar, the [header](#header), the article with its options, and the footer. Use it for posts and pages. |
 | `landingpage` | `default` on the hero's colors, from the header to the footer. For a home or product page. |
 | `minimal` | Only the navbar, the content and the footer. For pages that lay out their own content, such as a 404 page or a [full-page app](#full-page-apps). |
-| `blog` | The [paginated blog index](includes#paginated-blog-index) with a card for each post. Requires `jekyll-paginate`. |
+| `blog` | The [paginated blog index](includes#paginated-blog-index) with a card for each post. Requires a [pagination plugin](configuration#blog-pagination). |
 | `archive` | `default` followed by every document by year, newest first. |
 | `indexcategory` | `default` followed by the documents as cards. |
 | `cloudtag`, `cloudcategory` | `default` followed by a tag or category cloud and each term's documents. |
@@ -95,8 +95,8 @@ in `_config.yml`.
 
 ### Listing layouts
 
-Use `layout: blog` only on the `index.html` selected by
-[jekyll-paginate](configuration#blog-pagination). The layout inherits
+Use `layout: blog` on an index configured for
+[blog pagination](configuration#blog-pagination). The layout inherits
 the header and article options from `default`. The page body appears
 above the cards on every page of the blog.
 

@@ -1,41 +1,61 @@
-{%- comment -%}jekyll-paginate uses the same index.html source for every page.{%- endcomment -%}
 {%- if paginator and paginator.total_pages > 1 %}
 {%- include snippets/ui.html -%}
-{%- assign blog_numbers = site.paginator_maxnum | default: 3 | at_least: 2 | at_most: paginator.total_pages %}
-{%- assign blog_last_start = paginator.total_pages | minus: blog_numbers | plus: 1 %}
-{%- assign blog_before = blog_numbers | minus: 1 | divided_by: 2 %}
-{%- assign blog_start = paginator.page | minus: blog_before | at_most: blog_last_start | at_least: 1 %}
-{%- assign blog_end = blog_start | plus: blog_numbers | minus: 1 %}
-{%- assign blog_prelast = paginator.total_pages | minus: 1 %}
-{%- assign blog_middle = paginator.page | at_least: 2 | at_most: blog_prelast %}
-{%- assign blog_first = page.path | remove: 'index.html' | prepend: '/' | relative_url %}
+{%- if paginator.first_page_path %}
+  {%- assign blog_first = paginator.first_page_path %}
+  {%- assign blog_last = paginator.last_page_path %}
+  {%- assign blog_pages = paginator.page_trail %}
+  {%- assign blog_start = blog_pages.first.num %}
+  {%- assign blog_end = blog_pages.last.num %}
+{%- else %}
+  {%- comment -%}jekyll-paginate uses the same index.html source for every page.{%- endcomment %}
+  {%- assign blog_first = page.path | remove: 'index.html' | prepend: '/' %}
+  {%- assign blog_last = site.paginate_path | replace: ':num', paginator.total_pages %}
+  {%- assign blog_numbers = site.paginator_maxnum | default: 3 | at_least: 2 | at_most: paginator.total_pages %}
+  {%- assign blog_last_start = paginator.total_pages | minus: blog_numbers | plus: 1 %}
+  {%- assign blog_before = blog_numbers | minus: 1 | divided_by: 2 %}
+  {%- assign blog_start = paginator.page | minus: blog_before | at_most: blog_last_start | at_least: 1 %}
+  {%- assign blog_end = blog_start | plus: blog_numbers | minus: 1 %}
+  {%- assign blog_pages = (blog_start..blog_end) %}
+{%- endif %}
 <nav class="chulapa-pagination my-5" aria-label="{{ ui.blog.label | default: ui_en.blog.label | escape }}">
   <ul class="pagination justify-content-center">
     {%- if paginator.total_pages > 3 %}
     <li class="page-item{% unless paginator.previous_page %} disabled{% endunless %}">
-      <a class="page-link border-0 px-3 sm:px-4" {% if paginator.previous_page %}href="{{ blog_first }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-skip-start-fill" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.first | default: ui_en.blog.first | escape }}</span></a>
+      <a class="page-link border-0 px-3 sm:px-4" {% if paginator.previous_page %}href="{{ blog_first | relative_url }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-skip-start-fill" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.first | default: ui_en.blog.first | escape }}</span></a>
     </li>
     {%- endif %}
     <li class="page-item{% unless paginator.previous_page %} disabled{% endunless %}">
       <a class="page-link border-0 px-3 sm:px-4" {% if paginator.previous_page %}href="{{ paginator.previous_page_path | relative_url }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.previous | default: ui_en.blog.previous | escape }}</span></a>
     </li>
+    {%- if blog_pages.size > 0 %}
+    {%- assign blog_second = blog_start | plus: 1 %}
+    {%- assign blog_prelast = blog_end | minus: 1 %}
+    {%- assign blog_middle = paginator.page | at_least: blog_second | at_most: blog_prelast %}
     <li class="d-flex">
       <ul class="list-unstyled d-flex justify-content-center chulapa-pagination-inner">
-        {%- for number in (blog_start..blog_end) %}
-        {%- if number == 1 %}{% assign blog_url = blog_first %}{% else %}{% assign blog_url = site.paginate_path | replace: ':num', number | relative_url %}{% endif %}
+        {%- for item in blog_pages %}
+        {%- if item.path %}
+          {%- assign number = item.num %}
+          {%- assign blog_url = item.path %}
+        {%- else %}
+          {%- assign number = item %}
+          {%- assign blog_url = site.paginate_path | replace: ':num', number %}
+          {%- if number == 1 %}{% assign blog_url = blog_first %}{% endif %}
+        {%- endif %}
         {%- assign blog_distance = number | minus: blog_middle | abs %}
         <li class="page-item{% if number == paginator.page %} active{% endif %}{% if blog_distance > 1 %} d-none md:d-block{% endif %}">
-          <a class="page-link border-0" href="{{ blog_url }}"{% if number == paginator.page %} aria-current="page"{% endif %}><span class="visually-hidden">{{ ui.blog.page | default: ui_en.blog.page | escape }} </span>{{ number }}</a>
+          <a class="page-link border-0" href="{{ blog_url | relative_url }}"{% if number == paginator.page %} aria-current="page"{% endif %}><span class="visually-hidden">{{ ui.blog.page | default: ui_en.blog.page | escape }} </span>{{ number }}</a>
         </li>
         {%- endfor %}
       </ul>
     </li>
+    {%- endif %}
     <li class="page-item{% unless paginator.next_page %} disabled{% endunless %}">
       <a class="page-link border-0 px-3 sm:px-4" {% if paginator.next_page %}href="{{ paginator.next_page_path | relative_url }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.next | default: ui_en.blog.next | escape }}</span></a>
     </li>
     {%- if paginator.total_pages > 3 %}
     <li class="page-item{% unless paginator.next_page %} disabled{% endunless %}">
-      <a class="page-link border-0 px-3 sm:px-4" {% if paginator.next_page %}href="{{ site.paginate_path | replace: ':num', paginator.total_pages | relative_url }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-skip-end-fill" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.last | default: ui_en.blog.last | escape }}</span></a>
+      <a class="page-link border-0 px-3 sm:px-4" {% if paginator.next_page %}href="{{ blog_last | relative_url }}"{% else %}role="link" aria-disabled="true"{% endif %}><i class="bi bi-skip-end-fill" aria-hidden="true"></i><span class="visually-hidden">{{ ui.blog.last | default: ui_en.blog.last | escape }}</span></a>
     </li>
     {%- endif %}
   </ul>

@@ -62,6 +62,37 @@ test("pages through the blog with chulapa's pagination", async ({ page }) => {
   await expect(page).toHaveURL(/\/test\/blog\/$/);
 });
 
+test("uses v2 trail paths and keeps the current page visible below md", async ({ page }) => {
+  await page.goto("test/v2/posts/p/4/");
+  const nav = pagination(page);
+  await expect(page.locator("main.h-feed .h-entry")).toHaveCount(1);
+  await expect(nav.getByRole("link", { name: "First page" })).toHaveAttribute("href", "/chulapa2/test/v2/posts/");
+  await expect(nav.getByRole("link", { name: "Last page" })).toHaveAttribute("href", "/chulapa2/test/v2/posts/p/8/");
+  for (const [width, count] of [[767, 3], [768, 7]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(pageNumbers(page).filter({ visible: true })).toHaveCount(count);
+    await expect(nav.locator("[aria-current=page]")).toHaveText("Page 4");
+    await expect(nav.locator("[aria-current=page]")).toBeVisible();
+  }
+  await nav.getByRole("link", { name: "Page 7" }).click();
+  await expect(page).toHaveURL(/\/test\/v2\/posts\/p\/7\/(index\.html)?$/);
+  await nav.getByRole("link", { name: "First page" }).click();
+  await expect(page).toHaveURL(/\/test\/v2\/posts\/$/);
+});
+
+test("keeps v2 category and collection navigation separate without a trail", async ({ page }) => {
+  for (const [index, path] of [["guides", "posts/lavapies"], ["notebook", "notes/[^/]+"]]) {
+    const root = `test/v2/${index}/`;
+    await page.goto(root);
+    const nav = pagination(page);
+    await expect(page.locator("main.h-feed .h-entry h2 .u-url")).toHaveAttribute("href", new RegExp(`/test/${path}/$`));
+    await expect(pageNumbers(page)).toHaveCount(0);
+    await nav.getByRole("link", { name: "Next page" }).click();
+    await expect(page).toHaveURL(new RegExp(`/${root}p/2/$`));
+    await expect(nav.getByRole("link", { name: "Previous page" })).toHaveAttribute("href", `/chulapa2/${root}`);
+  }
+});
+
 test("draws the pagination as chulapa did, in both color modes", async ({ page }) => {
   await page.goto("test/dual/test/blog/page2/");
   for (const mode of ["light", "dark"]) {
