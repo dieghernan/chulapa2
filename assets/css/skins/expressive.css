@@ -46,7 +46,7 @@
 --bs-fg-1: light-dark(#322f35, #e6e0e9);
 --bs-fg-2: light-dark(#49454f, #cac4d0);
 --bs-fg-3: light-dark(#605d66, #aea9b4);
---bs-fg-4: light-dark(#79747e, #938f99);
+--bs-fg-4: light-dark(#76717b, #938f99);
 --bs-border-color: light-dark(#cac4d0, #49454f);
 --bs-primary-base: light-dark(#6750a4, #d0bcff);
 --bs-primary-bg: var(--bs-primary-base);
@@ -384,7 +384,7 @@
 --bs-fg-1: light-dark(#322f35, #e6e0e9);
 --bs-fg-2: light-dark(#49454f, #cac4d0);
 --bs-fg-3: light-dark(#605d66, #aea9b4);
---bs-fg-4: light-dark(#79747e, #938f99);
+--bs-fg-4: light-dark(#76717b, #938f99);
 --bs-border-color: light-dark(#cac4d0, #49454f);
 --bs-primary-base: light-dark(#6750a4, #d0bcff);
 --bs-primary-bg: var(--bs-primary-base);
