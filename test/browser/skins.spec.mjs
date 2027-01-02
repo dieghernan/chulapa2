@@ -197,43 +197,106 @@ test("glass blurs its navbar, menus, dialogs and floating button in both modes, 
   const transparency = (value) => devtools.send("Emulation.setEmulatedMedia", {
     features: [{ name: "prefers-reduced-transparency", value }],
   });
-  const alpha = (locator, pseudo) => locator.evaluate((element, pseudo) => {
+  const background = (locator, pseudo) => locator.evaluate((element, pseudo) => {
     const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
     pixel.fillStyle = getComputedStyle(element, pseudo).backgroundColor;
     pixel.fillRect(0, 0, 1, 1);
-    return pixel.getImageData(0, 0, 1, 1).data[3] / 255;
+    return Array.from(pixel.getImageData(0, 0, 1, 1).data);
   }, pseudo);
+  const alpha = async (locator, pseudo) => (await background(locator, pseudo))[3] / 255;
   await page.goto("test/skins/glass/test/article/sink/", { waitUntil: "domcontentloaded" });
   const navbar = page.locator("#site-header .chulapa-navbar");
   const menu = navbar.locator(".menu").first();
   const drawer = navbar.locator(".drawer");
   const contents = page.locator(".chulapa-sidetoc-toggle > button");
   const dialog = page.locator(".chulapa-search-dialog");
+  const panels = [menu, navbar.locator("#site-color-mode-options"), dialog];
   for (const [mode, glass, dialogGlass] of [["light", 0.6, 0.88], ["dark", 0.71, 0.82]]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await transparency("no-preference");
     await colorMode(page).choose(mode);
-    expect(await alpha(navbar, "::before")).toBeCloseTo(glass, 2);
+    expect(await alpha(navbar, "::before")).toBeCloseTo(mode === "light" ? 0.25 : 0.4, 2);
+    const controls = navbar.locator(".navbar-brand, .navbar-nav, .ms-auto:has(.chulapa-navbar-action)");
+    await expect(controls).toHaveCount(3);
+    for (const group of await controls.all()) {
+      await expect(group).toHaveCSS("box-shadow", /inset/);
+      expect(await alpha(group)).toBeCloseTo(mode === "light" ? 0.47 : 0.55, 2);
+    }
+    const override = await page.addStyleTag({ content: ":root { --chulapa-skin-nav-bg: #000 !important; }" });
+    expect((await background(navbar, "::before")).slice(0, 3)).toEqual([0, 0, 0]);
+    for (const group of await controls.all()) {
+      expect((await background(group)).slice(0, 3)).toEqual([0, 0, 0]);
+    }
+    await override.evaluate((element) => element.remove());
+    const filter = () => navbar.evaluate((element) => getComputedStyle(element, "::before").backdropFilter);
+    expect(await filter()).toContain("blur(3px)");
     expect(await alpha(menu)).toBeCloseTo(glass, 2);
     expect(await alpha(dialog)).toBeCloseTo(dialogGlass, 2);
-    await expect(menu).toHaveCSS("backdrop-filter", /blur/);
+    for (const panel of panels) {
+      await expect(panel).toHaveCSS("backdrop-filter", /blur\(8px\)/);
+      await expect(panel).toHaveCSS("box-shadow", /inset/);
+    }
     // The content stays opaque.
     expect(await alpha(page.locator(".callout-note").first())).toBe(1);
     await transparency("reduce");
+    expect(await filter()).toBe("none");
+    for (const group of await controls.all()) {
+      await expect(group).toHaveCSS("box-shadow", "none");
+    }
     expect(await alpha(navbar, "::before")).toBe(1);
     expect(await alpha(menu)).toBe(1);
     expect(await alpha(dialog)).toBe(1);
-    await expect(menu).toHaveCSS("backdrop-filter", "none");
+    for (const panel of panels) {
+      await expect(panel).toHaveCSS("backdrop-filter", "none");
+    }
     // On phones, the navbar's links are in a drawer, and "On this page" floats.
     await page.setViewportSize({ width: 390, height: 900 });
     expect(await alpha(drawer)).toBe(1);
     expect(await alpha(contents)).toBe(1);
+    await expect(contents).toHaveCSS("backdrop-filter", "none");
+    await expect(contents).toHaveCSS("box-shadow", "none");
     await transparency("no-preference");
     expect(await alpha(drawer)).toBeCloseTo(glass, 2);
     expect(await alpha(contents)).toBeCloseTo(glass, 2);
+    await expect(contents).toHaveCSS("backdrop-filter", /blur\(3px\)/);
+    await expect(contents).toHaveCSS("box-shadow", /inset/);
+    await navbar.locator(".navbar-toggler").click();
+    await expect(drawer).toHaveCSS("backdrop-filter", /blur\(8px\)/);
+    await page.keyboard.press("Escape");
+    await expect(drawer).not.toBeVisible();
     // The search fills the screen there, so it is opaque.
+    await expect(dialog).toHaveCSS("backdrop-filter", "none");
     expect(await alpha(dialog)).toBe(1);
   }
+});
+
+test("glass loads the experimental refraction maps only for visible floating controls", async ({ page, browserName, baseURL }) => {
+  test.skip(browserName !== "chromium", "Only Chromium renders SVG backdrop displacement");
+  await offline(page);
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-transparency", value: "no-preference" }],
+  });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("test/navbar-fab/test/article/toc/", { waitUntil: "domcontentloaded" });
+  const fab = page.locator(".chulapa-navbar-fab > .chulapa-fab-toggle");
+  const toc = page.locator(".chulapa-sidetoc-toggle > button");
+  const maps = [];
+  page.on("response", (response) => {
+    if (response.ok() && response.url().includes("/assets/svg/glass-")) {
+      maps.push(new URL(response.url()).pathname.split("/").pop());
+    }
+  });
+  // Use the Glass stylesheet on the existing fixture with both controls.
+  const css = new URL("test/skins/glass/assets/css/main.css", baseURL).href;
+  await page.locator("#maincss").evaluate((link, url) => { link.href = url; }, css);
+  await expect(fab).toHaveCSS("backdrop-filter", /glass-fab\.svg#lens/);
+  await expect.poll(() => maps).toEqual(["glass-fab.svg"]);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(toc).toHaveCSS("backdrop-filter", /glass-toc\.svg#lens/);
+  await expect.poll(() => maps).toEqual(["glass-fab.svg", "glass-toc.svg"]);
+  await page.emulateMedia({ contrast: "more" });
+  for (const control of [fab, toc]) await expect(control).toHaveCSS("backdrop-filter", "none");
 });
 
 test("glass turns opaque and marks its rim with more contrast", async ({ page }) => {

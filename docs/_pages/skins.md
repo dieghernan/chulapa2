@@ -52,6 +52,9 @@ Click or tap the image to enlarge.
         <p class="card-text fs-sm fst-italic fg-secondary mb-0">
           by {{ skin.author | escape }}{% if skin.adapter %}, adapted for <span class="chulapa">chulapa</span> by {{ skin.adapter | escape }}{% endif %}
         </p>
+        {%- if skin.name == 'glass' %}
+        <a class="fs-sm" href="{{ '/docs/theming#why-glass-can-look-opaque' | relative_url }}">Why Glass can look opaque</a>
+        {%- endif %}
       </div>
       <div class="card-footer text-center bg-transparent border-0 mb-2">
         <a href="{{ preview_url | escape }}" class="badge theme-primary" aria-label="Preview the {{ skin.title | strip_html | escape }} skin">Preview</a>

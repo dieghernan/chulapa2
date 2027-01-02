@@ -320,8 +320,8 @@ Material's new components, such as split buttons and toolbars, stay out.
 
 ### Glass
 
-It adapts Apple's [Human Interface Guidelines][apple-hig] in CSS only, without
-the refraction of Liquid Glass.
+It adapts Apple's [Human Interface Guidelines][apple-hig] with CSS and two
+static SVG filters. The effect requires no additional JavaScript.
 
 - **Glass.** Only what floats is translucent, as the guidelines ask: the
   navbar, its drawer, menus, dialogs, the floating menu button and "On this
@@ -329,9 +329,26 @@ the refraction of Liquid Glass.
   everything with `prefers-reduced-transparency` or `prefers-contrast: more`,
   and a dialog that fills a phone's screen. Check the glass with that
   preference off: Windows sets it when its transparency effects are off.
-- **Opacity.** Each mode has its own. Over plain black in light mode and plain
-  white in dark mode, the current link of the navbar reads 5.06:1 and 4.63:1.
-  Measure both again after a change.
+- **Opacity.** The navbar blurs the page by 3px under a 25% or 40%
+  tint of the configured navbar background. The brand, links and controls
+  add 47% or 55%. Over black in light mode and white in dark mode, the active
+  link reads at least 5.06:1 and 4.91:1 in Chromium and WebKit. Recheck
+  after a change.
+- **Panels.** Dropdowns, including the color mode menu, the mobile navbar
+  drawer and the search dialog use an 8px blur and the navbar highlights.
+  Full-screen search stays opaque without blur or highlights. Other dialogs
+  keep their 20px blur.
+- **Floating buttons.** The menu and table of contents buttons share the
+  navbar's 3px blur and highlights. Their focus rings sit inside the tint.
+  On the same extreme backgrounds, the menu icon and table of contents label
+  read at least 5.26:1 in light mode and 4.90:1 in dark mode.
+- **Experimental refraction.** Only the floating menu and table of contents
+  buttons use the SVG maps in `assets/svg/`. The maps stretch to fit each
+  button, so longer labels also stretch the curved ends. Check the five
+  bundled translations against stripes. The `-webkit-app-region` query
+  currently selects Chromium. Check the rendered result in all three engines
+  because accepting a filter URL does not guarantee that it renders.
+  Firefox and WebKit should keep the plain CSS blur.
 - **Rim.** A faint line follows the outline of each surface. On the floating
   buttons it reads 1.32:1 on the light page and 2.16:1 on the dark one, below
   the 3:1 of other control boundaries. Their icon and label identify them, and

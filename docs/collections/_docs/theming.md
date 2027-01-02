@@ -260,6 +260,35 @@ Universal from
 all under the MIT license, whose notice travels in the generated CSS.
 The legacy name `hootstrap` selects `hollar`.
 
+### Why Glass can look opaque
+
+When your browser reports reduced transparency or increased contrast, Glass
+uses opaque surfaces and removes blur and glass highlights. This is expected.
+You can keep your accessibility preferences and site settings as they are.
+
+You can find the transparency setting on your device here.
+
+- **Windows 11** → Settings → Accessibility → Visual effects → Transparency effects
+- **macOS** → System Settings → Accessibility → Display → Reduce transparency
+- **iOS** → Settings → Accessibility → Display & Text Size → Reduce Transparency
+- **Android** — Settings vary by device and manufacturer. On Samsung Galaxy
+  devices, go to Settings → Accessibility → Vision enhancements →
+  Reduce transparency and blur. Some browsers may not report this preference
+  to websites.
+
+<details markdown="1">
+<summary>Check what your browser reports</summary>
+
+Run these checks in the browser console. If either returns `true`, Glass
+uses opaque surfaces even when the browser supports `backdrop-filter`.
+
+```js
+matchMedia("(prefers-reduced-transparency: reduce)").matches
+matchMedia("(prefers-contrast: more)").matches
+```
+
+</details>
+
 ### Contrast exceptions
 
 Skins keep their authored palettes. Where a color measured below 4.5:1 for
